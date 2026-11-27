@@ -1,0 +1,124 @@
+﻿diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index e1d76b1..e1c8e77 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -48,10 +48,17 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 閽夋鍦ㄨ鍙ｄ笂锛?   70%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.05)}
+   100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+ }
+-.block.hit{animation:blockPop .35s ease-out forwards}
+-.block.miss{animation:blockFade .5s ease-out forwards}
+-@keyframes blockPop{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(1.35);filter:brightness(1.5)}100%{transform:translateX(-50%) scale(0);opacity:0}}
+-@keyframes blockFade{to{opacity:0;transform:translateX(-50%) translateY(40px)}}
++/* 灏嗗師绛旀鍧楃洿鎺ュ仛鎴愮洸鐩掞細绛旀鍖哄煙涓嶇缉灏忥紝鐩掔洊涓庣粨鏋滄爣绛句笉鍙備笌鏂囧瓧娴嬮噺銆?*/
++.block{overflow:visible;background:linear-gradient(#fffdf4,#fff);border-color:#397ac4;box-shadow:0 8px 0 #185fa5}
++.block::before{content:'';position:absolute;left:-4px;right:-4px;top:-9px;height:12px;border:3px solid #185fa5;border-radius:7px;background:#66b8ee;transform-origin:12% 100%;transition:transform .38s ease-out}
++.block.hit::before{transform:translateY(-12px) rotate(-18deg)}
++.block.hit{animation:boxOpen .42s ease-out}
++.block.miss{animation:boxKnock .36s ease-out}
++@keyframes boxOpen{40%{transform:translateX(-50%) scale(1.08)}100%{transform:translateX(-50%) scale(1)}}
++@keyframes boxKnock{25%{transform:translateX(calc(-50% - 7px))}50%{transform:translateX(calc(-50% + 6px))}75%{transform:translateX(calc(-50% - 3px))}100%{transform:translateX(-50%)}}
++.block[data-result]::after{content:attr(data-result);position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);font-size:16px;line-height:1.3;white-space:nowrap;color:#fff;padding:3px 9px;border-radius:12px;background:#176b50}
++.block.answer-wrong[data-result]::after{background:#a33939}
++
+ 
+ /* 搴曢儴榛戞潯锛氶摵婊＄敾闈㈡渶涓嬫柟 70px锛坹=650~720锛夛紝鍦?canvas 涔嬩笂銆佸垎鏁板崱涔嬩笅銆?    鏃㈠綋鍒嗘暟鍗＄殑 UI 搴曟澘锛屽張閬綇灏忛笩涓嬪崐韬紝杩樺師鍘熷"鍗婅韩钘忓湪鐢婚潰澶?鐨勮鎰熴€?*/
+@@ -683,29 +690,11 @@ function b9MoodIcon(c, mood, alpha) {
+       c.closePath(); c.fill(); c.stroke();
+     }
+   } else {
+-    // 鐏伴洦浜?+ 涓ゆ淮闆細浜戝帇鍦ㄥご椤舵涓婃柟锛岄洦婊村線涓や晶鎺?-    const cy = -18;
+-    c.fillStyle = '#B8C6D1';
+-    c.strokeStyle = '#8798A8';
+-    c.lineWidth = 1.6;
+-    // 浜戞湹杞粨锛氬乏鍗婁笁娈佃礉濉炲皵锛屽彸鍗婄敤鐩稿悓鎺у埗鐐瑰彇鍙嶉暅鍍忥紝淇濊瘉涓ユ牸宸﹀彸瀵圭О
+-    c.beginPath();
+-    c.moveTo(cx - 26, cy + 10);
+-    c.bezierCurveTo(cx - 34, cy + 10, cx - 32, cy - 4, cx - 22, cy - 5);
+-    c.bezierCurveTo(cx - 18, cy - 18, cx - 2, cy - 18, cx, cy - 7);
+-    c.bezierCurveTo(cx + 2, cy - 18, cx + 18, cy - 18, cx + 22, cy - 5);
+-    c.bezierCurveTo(cx + 32, cy - 4, cx + 34, cy + 10, cx + 26, cy + 10);
+-    c.closePath(); c.fill(); c.stroke();
+-    c.fillStyle = '#7EC8F0';
+-    c.strokeStyle = '#4E9BC7';
+-    // 涓ゆ淮闆ㄤ互 cx 闀滃儚锛氫綅缃?卤12锛屾按婊存湰韬乏鍙冲绉?-    for (const dx of [-12, 12]) {
+-      c.beginPath();
+-      c.moveTo(cx + dx, cy + 14);
+-      c.quadraticCurveTo(cx + dx + 3, cy + 20, cx + dx, cy + 24);
+-      c.quadraticCurveTo(cx + dx - 3, cy + 20, cx + dx, cy + 14);
+-      c.fill(); c.stroke();
+-    }
++    // 鎶婂師闆ㄤ簯鍙嶉鏇挎崲鎴愯创鐫€澶撮《鐨勫崱閫氶紦鍖咃紝涓嶆敼鍙樿鑹叉湰韬殑閫犲瀷銆?+    c.fillStyle = '#ffb6a6'; c.strokeStyle = '#b85c52'; c.lineWidth = 2;
++    c.beginPath(); c.moveTo(-15, 1); c.quadraticCurveTo(-15, -18, 0, -19);
++    c.quadraticCurveTo(15, -18, 15, 1); c.closePath(); c.fill(); c.stroke();
++    c.fillStyle = '#fff0e4'; c.beginPath(); c.ellipse(-4, -12, 4, 2, -.3, 0, Math.PI * 2); c.fill();
+   }
+   c.restore();
+ }
+@@ -1594,7 +1583,7 @@ const CFG = {
+   ANSWER_ANS_WEIGHT: 1.5,  // 绛旀鏂囨湰鐨勬姌绠楁潈閲嶏細璇讳竴涓瓧鐨勭瓟妗堟瘮璇讳竴涓瓧鐨勯骞叉洿璐规椂锛堣 answerWindowFor锛?   ANSWER_LEN_FROM: 9,      // 闃呰閲忥紙鎶樼畻鍚庯級鈮?姝ゅ€间笉鍔犳椂锛堥搴?p10鈮?.5锛屾渶绠€鐭殑閭ｆ壒涓€绉掍笉澶氱粰锛?   ANSWER_LEN_FULL: 26,     // 闃呰閲忥紙鎶樼畻鍚庯級鈮?姝ゅ€肩粰婊?ANSWER_MS_MAX锛堥搴?p90鈮?5.5锛屽墠 10% 鐨勯鎷挎弧 10 绉掞級
+-  SETTLE_MS: 1500,         // 鍒ゅ畾灞曠ず鏃堕棿
++  SETTLE_MS: 3000,         // 绛旀缁熶竴鎻ず鍚庣殑棣栫増闃呰鏃堕棿
+   SCORE_RIGHT: 10,         // 椤跺鍔犲垎
+   SCORE_WRONG: -5,         // 椤堕敊鎵ｅ垎
+   BODY_KEYS: ['q','r','u','p'],  // 4 涓繙璺濈鎸夐敭锛堥敭鐩樹笂鎺掑垎鍥涘尯锛?-4P 瀵瑰簲 Q/R/U/P锛?@@ -1744,9 +1733,9 @@ const Sfx = {
+   right() {
+     this.tone(523, .18, 0, 'triangle'); this.tone(659, .18, .09, 'triangle'); this.tone(784, .32, .18, 'triangle', .22);
+   },
+-  // 閿欒锛氫笅闄嶄綆闊筹紙G3-E3锛夛紝鐭績澶辫惤
++  // 閿欒锛氫綆棰戠煭鎾炲嚮锛岄伩鍏嶆妸鍙嶉鍋氭垚鍒鸿€崇殑璀︽姤
+   wrong() {
+-    this.tone(196, .22, 0, 'sawtooth', .14); this.tone(155, .34, .12, 'sawtooth', .14);
++    this.tone(125, .16, 0, 'triangle', .18); this.tone(72, .22, .025, 'sine', .2);
+   },
+   // 璧疯烦锛氱煭淇冧笂婊戦煶
+   jump() { this.tone(420, .1, 0, 'square', .1); this.tone(620, .1, .05, 'square', .08); },
+@@ -14601,9 +14590,11 @@ const Game = {
+ 
+     // 鏂瑰潡鍔ㄧ敾 + 绮掑瓙锛堣繛瀵?鈮? 鐨勭矑瀛愭崲鎴愮函閲戣壊锛屼笌骞虫椂鐨勬殩榛勫尯鍒嗗紑锛?     const b = this.blocks[idx];
++    b.delta = delta;                         // 淇濆瓨鐪熷疄寰楀垎锛岀粨绠楁椂杩炲悓绛旀涓€璧峰睍绀?+    b.el.classList.remove('pop');
+     b.el.classList.add(correct ? 'hit' : 'miss');
+-    // 绮掑瓙鍦ㄦ柟鍧椾腑蹇冪垎鍙戯紙涓績闅忔湰杞楂樺彉鍖栵細鍗曡 110 鈫?涓績 +55锛屼袱琛?136 鈫?+68锛?-    this.spawnParticles(this.playerX(idx), CFG.HOVER_TOP + this.blockH / 2, correct, correct && this.combo[idx] >= 3);
++    // 鍙湁寮€鐩掓墠鍠峰嚭褰╃焊锛涙挒閿欎繚鐣欑‖鐩掞紝涓嶆挱鏀惧簡绁濈矑瀛?+    if (correct) this.spawnParticles(this.playerX(idx), CFG.HOVER_TOP, true, this.combo[idx] >= 3);
+ 
+     // 椋樺瓧
+     const ft = document.createElement('div');
+@@ -14627,9 +14618,8 @@ const Game = {
+ 
+   /* ---------- 鐢熸垚绮掑瓙锛氭纭噾鑹蹭笂鎵?/ 閿欒绾㈣壊鍥涙暎 / 杩炲杈炬垚鏃剁函閲戞洿瀵嗭紙gold锛?---------- */
+   spawnParticles(x, y, good, gold) {
+-    const color = good
+-      ? (gold ? ['#ffd93b', '#ffb703', '#fff3b0'] : ['#fac775','#639922','#EF9F27'])
+-      : ['#E24B4A','#a32d2d','#F09595'];
++    const color = gold ? ['#ffd93b','#ffb703','#fff3b0','#f16a8a','#54b7e8']
++      : ['#ffcc4d','#f16a8a','#54b7e8','#72c989','#c393ed'];
+     const n = gold ? 30 : 22;   // 閲戣壊鐞冭繛瀵硅揪鎴愶細绮掑瓙澶氫笁鎴愶紝鎵嬫劅鏇?鐐?
+     for (let i = 0; i < n; i++) {
+       const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 5;
+@@ -14645,10 +14635,16 @@ const Game = {
+     this.state = 'SETTLE';
+     this.phaseStart = performance.now();
+     Sfx.stopTimerLoop();   // 浣滅瓟绐楀彛缁撴潫 鈫?鍋滆蛋鏃跺０
+-    // 鏈綔绛旂殑鐜╁灞曠ず"璺宠繃"鎻愮ず锛堜笉鍔犱笉鎵ｏ級
++    // 鍗充娇鎶㈢瓟鍙戠敓鍦ㄥ嚭鐜板欢杩熷墠锛屼篃瑕佽鎵€鏈夌瓟妗堝彲瑙侊紝鍐嶇粺涓€鎻ず缁撴灉銆?+    if (!this.revealed) this.revealAnswers();
+     this.blocks.forEach((b, i) => {
+-      if (!b.cleared) { b.el.classList.add('miss'); this.moods[i] = 'idle'; }
++      b.el.classList.remove('pending');
++      b.el.classList.toggle('answer-wrong', !b.isCorrect);
++      const score = b.cleared ? ((b.delta > 0 ? '+' : '') + b.delta + ' 鍒?) : '鏈烦 路 0 鍒?;
++      b.el.dataset.result = (b.isCorrect ? '姝ｇ‘' : '閿欒') + ' 路 ' + score;
++      if (!b.cleared) this.moods[i] = 'idle';
+     });
++    if (!this.correctPos.length) $('qSubject').textContent += ' 路 鏈疆娌℃湁姝ｇ‘绛旀';
+   },
+ 
+   /* ---------- 鏈眬缁撴潫锛氭帓鍚嶇粨绠?---------- */
+@@ -15157,7 +15153,9 @@ const Game = {
+     this.particles.forEach(p => {
+       c.globalAlpha = Math.max(0, p.life);
+       c.fillStyle = p.color;
+-      c.beginPath(); c.arc(p.x, p.y, p.size, 0, Math.PI*2); c.fill();
++      // 褰╃焊鍜岀粏闀垮僵甯﹂殢閫熷害鏃嬭浆銆佷笅钀斤紝鑰屼笉鏄師鏉ョ殑鍦嗗舰绮掑瓙銆?+      c.save(); c.translate(p.x, p.y); c.rotate(p.life * 8);
++      c.fillRect(-p.size / 2, -p.size, p.size, p.size * (p.size > 7 ? 3 : 1.3)); c.restore();
+       p.x += p.vx; p.y += p.vy; p.vy += .12; p.life -= .02;
+     });
+     c.globalAlpha = 1;

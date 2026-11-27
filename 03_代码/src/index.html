@@ -48,10 +48,17 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
   70%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.05)}
   100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
 }
-.block.hit{animation:blockPop .35s ease-out forwards}
-.block.miss{animation:blockFade .5s ease-out forwards}
-@keyframes blockPop{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(1.35);filter:brightness(1.5)}100%{transform:translateX(-50%) scale(0);opacity:0}}
-@keyframes blockFade{to{opacity:0;transform:translateX(-50%) translateY(40px)}}
+/* 将原答案块直接做成盲盒：答案区域不缩小，盒盖与结果标签不参与文字测量。 */
+.block{overflow:visible;background:linear-gradient(#fffdf4,#fff);border-color:#397ac4;box-shadow:0 8px 0 #185fa5}
+.block::before{content:'';position:absolute;left:-4px;right:-4px;top:-9px;height:12px;border:3px solid #185fa5;border-radius:7px;background:#66b8ee;transform-origin:12% 100%;transition:transform .38s ease-out}
+.block.hit::before{transform:translateY(-12px) rotate(-18deg)}
+.block.hit{animation:boxOpen .42s ease-out}
+.block.miss{animation:boxKnock .36s ease-out}
+@keyframes boxOpen{40%{transform:translateX(-50%) scale(1.08)}100%{transform:translateX(-50%) scale(1)}}
+@keyframes boxKnock{25%{transform:translateX(calc(-50% - 7px))}50%{transform:translateX(calc(-50% + 6px))}75%{transform:translateX(calc(-50% - 3px))}100%{transform:translateX(-50%)}}
+.block[data-result]::after{content:attr(data-result);position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);font-size:16px;line-height:1.3;white-space:nowrap;color:#fff;padding:3px 9px;border-radius:12px;background:#176b50}
+.block.answer-wrong[data-result]::after{background:#a33939}
+
 
 /* 底部黑条：铺满画面最下方 70px（y=650~720），在 canvas 之上、分数卡之下。
    既当分数卡的 UI 底板，又遮住小鸟下半身，还原原始"半身藏在画面外"的观感。 */
@@ -683,29 +690,11 @@ function b9MoodIcon(c, mood, alpha) {
       c.closePath(); c.fill(); c.stroke();
     }
   } else {
-    // 灰雨云 + 两滴雨：云压在头顶正上方，雨滴往两侧掉
-    const cy = -18;
-    c.fillStyle = '#B8C6D1';
-    c.strokeStyle = '#8798A8';
-    c.lineWidth = 1.6;
-    // 云朵轮廓：左半三段贝塞尔，右半用相同控制点取反镜像，保证严格左右对称
-    c.beginPath();
-    c.moveTo(cx - 26, cy + 10);
-    c.bezierCurveTo(cx - 34, cy + 10, cx - 32, cy - 4, cx - 22, cy - 5);
-    c.bezierCurveTo(cx - 18, cy - 18, cx - 2, cy - 18, cx, cy - 7);
-    c.bezierCurveTo(cx + 2, cy - 18, cx + 18, cy - 18, cx + 22, cy - 5);
-    c.bezierCurveTo(cx + 32, cy - 4, cx + 34, cy + 10, cx + 26, cy + 10);
-    c.closePath(); c.fill(); c.stroke();
-    c.fillStyle = '#7EC8F0';
-    c.strokeStyle = '#4E9BC7';
-    // 两滴雨以 cx 镜像：位置 ±12，水滴本身左右对称
-    for (const dx of [-12, 12]) {
-      c.beginPath();
-      c.moveTo(cx + dx, cy + 14);
-      c.quadraticCurveTo(cx + dx + 3, cy + 20, cx + dx, cy + 24);
-      c.quadraticCurveTo(cx + dx - 3, cy + 20, cx + dx, cy + 14);
-      c.fill(); c.stroke();
-    }
+    // 把原雨云反馈替换成贴着头顶的卡通鼓包，不改变角色本身的造型。
+    c.fillStyle = '#ffb6a6'; c.strokeStyle = '#b85c52'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(-15, 1); c.quadraticCurveTo(-15, -18, 0, -19);
+    c.quadraticCurveTo(15, -18, 15, 1); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#fff0e4'; c.beginPath(); c.ellipse(-4, -12, 4, 2, -.3, 0, Math.PI * 2); c.fill();
   }
   c.restore();
 }
@@ -1594,7 +1583,7 @@ const CFG = {
   ANSWER_ANS_WEIGHT: 1.5,  // 答案文本的折算权重：读一个字的答案比读一个字的题干更费时（见 answerWindowFor）
   ANSWER_LEN_FROM: 9,      // 阅读量（折算后）≤ 此值不加时（题库 p10≈8.5，最简短的那批一秒不多给）
   ANSWER_LEN_FULL: 26,     // 阅读量（折算后）≥ 此值给满 ANSWER_MS_MAX（题库 p90≈25.5，前 10% 的题拿满 10 秒）
-  SETTLE_MS: 1500,         // 判定展示时间
+  SETTLE_MS: 3000,         // 答案统一揭示后的首版阅读时间
   SCORE_RIGHT: 10,         // 顶对加分
   SCORE_WRONG: -5,         // 顶错扣分
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
@@ -1744,9 +1733,9 @@ const Sfx = {
   right() {
     this.tone(523, .18, 0, 'triangle'); this.tone(659, .18, .09, 'triangle'); this.tone(784, .32, .18, 'triangle', .22);
   },
-  // 错误：下降低音（G3-E3），短促失落
+  // 错误：低频短撞击，避免把反馈做成刺耳的警报
   wrong() {
-    this.tone(196, .22, 0, 'sawtooth', .14); this.tone(155, .34, .12, 'sawtooth', .14);
+    this.tone(125, .16, 0, 'triangle', .18); this.tone(72, .22, .025, 'sine', .2);
   },
   // 起跳：短促上滑音
   jump() { this.tone(420, .1, 0, 'square', .1); this.tone(620, .1, .05, 'square', .08); },
@@ -14601,9 +14590,11 @@ const Game = {
 
     // 方块动画 + 粒子（连对 ≥3 的粒子换成纯金色，与平时的暖黄区分开）
     const b = this.blocks[idx];
+    b.delta = delta;                         // 保存真实得分，结算时连同答案一起展示
+    b.el.classList.remove('pop');
     b.el.classList.add(correct ? 'hit' : 'miss');
-    // 粒子在方块中心爆发（中心随本轮框高变化：单行 110 → 中心 +55，两行 136 → +68）
-    this.spawnParticles(this.playerX(idx), CFG.HOVER_TOP + this.blockH / 2, correct, correct && this.combo[idx] >= 3);
+    // 只有开盒才喷出彩纸；撞错保留硬盒，不播放庆祝粒子
+    if (correct) this.spawnParticles(this.playerX(idx), CFG.HOVER_TOP, true, this.combo[idx] >= 3);
 
     // 飘字
     const ft = document.createElement('div');
@@ -14627,9 +14618,8 @@ const Game = {
 
   /* ---------- 生成粒子：正确金色上扬 / 错误红色四散 / 连对达成时纯金更密（gold） ---------- */
   spawnParticles(x, y, good, gold) {
-    const color = good
-      ? (gold ? ['#ffd93b', '#ffb703', '#fff3b0'] : ['#fac775','#639922','#EF9F27'])
-      : ['#E24B4A','#a32d2d','#F09595'];
+    const color = gold ? ['#ffd93b','#ffb703','#fff3b0','#f16a8a','#54b7e8']
+      : ['#ffcc4d','#f16a8a','#54b7e8','#72c989','#c393ed'];
     const n = gold ? 30 : 22;   // 金色球连对达成：粒子多三成，手感更"炸"
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 5;
@@ -14645,10 +14635,16 @@ const Game = {
     this.state = 'SETTLE';
     this.phaseStart = performance.now();
     Sfx.stopTimerLoop();   // 作答窗口结束 → 停走时声
-    // 未作答的玩家展示"跳过"提示（不加不扣）
+    // 即使抢答发生在出现延迟前，也要让所有答案可见，再统一揭示结果。
+    if (!this.revealed) this.revealAnswers();
     this.blocks.forEach((b, i) => {
-      if (!b.cleared) { b.el.classList.add('miss'); this.moods[i] = 'idle'; }
+      b.el.classList.remove('pending');
+      b.el.classList.toggle('answer-wrong', !b.isCorrect);
+      const score = b.cleared ? ((b.delta > 0 ? '+' : '') + b.delta + ' 分') : '未跳 · 0 分';
+      b.el.dataset.result = (b.isCorrect ? '正确' : '错误') + ' · ' + score;
+      if (!b.cleared) this.moods[i] = 'idle';
     });
+    if (!this.correctPos.length) $('qSubject').textContent += ' · 本轮没有正确答案';
   },
 
   /* ---------- 本局结束：排名结算 ---------- */
@@ -15157,7 +15153,9 @@ const Game = {
     this.particles.forEach(p => {
       c.globalAlpha = Math.max(0, p.life);
       c.fillStyle = p.color;
-      c.beginPath(); c.arc(p.x, p.y, p.size, 0, Math.PI*2); c.fill();
+      // 彩纸和细长彩带随速度旋转、下落，而不是原来的圆形粒子。
+      c.save(); c.translate(p.x, p.y); c.rotate(p.life * 8);
+      c.fillRect(-p.size / 2, -p.size, p.size, p.size * (p.size > 7 ? 3 : 1.3)); c.restore();
       p.x += p.vx; p.y += p.vy; p.vy += .12; p.life -= .02;
     });
     c.globalAlpha = 1;
