@@ -1,0 +1,8 @@
+# 行尾规则：游戏主文件为内联 JS 单文件，换行符被改写会污染题面字符串，统一锁定 LF
+* text=auto
+*.html text eol=lf
+*.mjs  text eol=lf
+*.js   text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+*.png  binary
