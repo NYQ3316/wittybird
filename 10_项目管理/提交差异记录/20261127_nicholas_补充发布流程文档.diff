@@ -1,0 +1,150 @@
+提交哈希: 6dd3af6311a11bae2faea239519f1e63c4ebecea
+提交人: NYQ3316 <yonghengqiu8@gmail.com>
+提交时间: 2026-11-27 14:18:03 +0800
+提交说明: 补充 GitHub Pages 发布流程文档，供协作更新同步
+
+=== 变更文件清单 ===
+6dd3af6 补充 GitHub Pages 发布流程文档，供协作更新同步
+ ...217\221\345\270\203\346\265\201\347\250\213.md" | 133 +++++++++++++++++++++
+ 1 file changed, 133 insertions(+)
+
+=== diff 正文 ===
+diff --git "a/09_\346\236\204\345\273\272\344\270\216\345\217\221\345\270\203/\345\217\221\345\270\203\346\265\201\347\250\213.md" "b/09_\346\236\204\345\273\272\344\270\216\345\217\221\345\270\203/\345\217\221\345\270\203\346\265\201\347\250\213.md"
+new file mode 100644
+index 0000000..e6407e9
+--- /dev/null
++++ "b/09_\346\236\204\345\273\272\344\270\216\345\217\221\345\270\203/\345\217\221\345\270\203\346\265\201\347\250\213.md"
+@@ -0,0 +1,133 @@
++# 发布流程 · GitHub Pages
++
++本仓库的游戏通过 **GitHub Pages + GitHub Actions** 发布，正式地址：
++
++**https://nyq3316.github.io/wittybird/**
++
++产出与 databoard 同规格：公开、永久、可分享的 `github.io` 地址。任何推送到 `main` 的改动都会自动同步到线上，无需人工上传文件。
++
++---
++
++## 一、发布架构（先理解再操作）
++
++| 环节 | 位置 | 作用 |
++|------|------|------|
++| 游戏本体 | `03_代码/src/index.html` | 单文件 HTML 游戏，唯一可信来源 |
++| 禁止 Jekyll | `03_代码/src/.nojekyll` | 防止 Pages 用 Jekyll 重写导致资源异常 |
++| 行尾规则 | 根目录 `.gitattributes` | 锁定 html/mjs/js/json 为 LF，防 CRLF 污染内联 JS |
++| 部署工作流 | `.github/workflows/deploy-pages.yml` | push 到 main 时把 `03_代码/src` 发布到 Pages |
++| Pages 构建源 | 仓库设置 `build_type: workflow` | 告诉 GitHub 由 Actions 提供站点内容 |
++
++关键点：**线上内容 = `03_代码/src` 目录的内容**。改了别处的代码不会上线，只有这个目录被发布。
++
++---
++
++## 二、日常协作更新（最常用）
++
++标准流程只有三步：
++
++```
++1. 改代码        → 只改 03_代码/src/index.html（及相关资源）
++2. 本地验证      → 浏览器打开 index.html，或起本地服务确认能玩
++3. 推送到 main   → git add && git commit && git push origin main
++```
++
++推送后 Actions 自动部署，约 30 秒～2 分钟完成。无需手动上传、无需登录 GitHub 网页操作。
++
++多人协作约定：
++
++- 所有更新走 `main`，不建长期功能分支（小团队快速迭代优先）
++- 每次提交写清楚改了什么，便于追溯（见 `10_项目管理/提交差异记录/`）
++- 推送前确认本地能跑通，不要把坏版本推上线
++- 同一时间避免两人同时 push，先 pull 再 push
++
++---
++
++## 三、验证是否发布成功
++
++推送后按此顺序确认：
++
++1. 看 Actions 是否跑完：
++
++   ```
++   https://github.com/NYQ3316/wittybird/actions
++   ```
++   最新一条运行应为绿色 `success`。
++
++2. 打开线上地址并检查内容：
++
++   ```
++   curl -s -L https://nyq3316.github.io/wittybird/ | grep -o '<title>[^<]*</title>'
++   ```
++   应返回 `<title>跳跃答题 · 体感游戏原型</title>`。
++
++3. 浏览器实际打开玩一遍，确认交互正常。
++
++若 Actions 是红的，点进去看失败步骤的日志，常见原因是工作流语法错误或 `03_代码/src` 目录被误删。
++
++---
++
++## 四、首次搭建 / 重建（换新仓库时才做）
++
++日常更新**不需要**做这一步，仅在重建仓库或迁移时参考。
++
++1. 创建公开仓库：
++
++   ```
++   POST https://api.github.com/user/repos
++   { "name": "wittybird", "private": false, "auto_init": false }
++   ```
++
++2. 把 Pages 构建源设为 Actions：
++
++   ```
++   POST https://api.github.com/repos/NYQ3316/wittybird/pages
++   { "build_type": "workflow" }
++   ```
++   返回 `html_url` 即为分配的 Pages 地址。
++
++3. 确认仓库启用 Actions：Settings → Actions → General → 允许所有 workflow。
++
++4. 保证以下三个文件存在且内容正确：
++   - `.github/workflows/deploy-pages.yml`（发布工作流）
++   - `03_代码/src/.nojekyll`
++   - `.gitattributes`
++
++5. 推送 main 触发首次部署。**注意**：新仓库首次 push 有时不自动触发，需手动触发一次：
++
++   ```
++   POST https://api.github.com/repos/NYQ3316/wittybird/actions/workflows/deploy-pages.yml/dispatches
++   { "ref": "main" }
++   ```
++
++6. 按第三节验证线上地址。
++
++---
++
++## 五、手动触发部署（兜底）
++
++正常 push 会自动部署。若需要不产生代码提交就重新发布一次（例如怀疑上次产物异常），手动触发：
++
++- **网页操作**：GitHub 仓库 → Actions → 选择「发布游戏到 GitHub Pages」→ Run workflow → 选 main → 确认
++- **命令行**：见第四节第 5 步的 API 调用
++
++---
++
++## 六、踩过的坑（变更时留意）
++
++| 现象 | 原因 | 处理 |
++|------|------|------|
++| 首次 push 后 Actions 没运行 | 新仓库工作流的常见情况 | 手动触发一次（第五节） |
++| 线上文件比本地小 | 本地工作区 CRLF，仓库按 `.gitattributes` 转 LF | 正常现象；`tr -d '\r'` 归一后内容完全一致 |
++| 打开看到 `127.0.0.1:13389/preview/...` | 那是 WorkBuddy 应用卡片的本地预览代理，不是公网地址 | 直接访问 `https://nyq3316.github.io/wittybird/` |
++| 改了代码但线上没变 | 改的不是 `03_代码/src` 目录，或没 push 到 main | 确认文件路径和 push 结果 |
++| 页面 404 | Pages 未构建或工作流失败 | 查 Actions 日志与 Pages 设置 |
++
++---
++
++## 七、相关链接
++
++- 线上游戏：https://nyq3316.github.io/wittybird/
++- 仓库：https://github.com/NYQ3316/wittybird
++- Actions：https://github.com/NYQ3316/wittybird/actions
++- 参照标杆：https://nyq3316.github.io/databoard/
