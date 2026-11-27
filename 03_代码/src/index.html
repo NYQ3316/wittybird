@@ -236,6 +236,9 @@ body.touch.portrait #rotateHint{display:flex}
 </style>
 </head>
 <body>
+<!-- 答题期间的秒表走时声：整段循环的真实音效，与 index.html 同目录。
+     预加载但不自动播放——浏览器自动播放策略要求用户交互后才可播，由 Sfx.startTimerLoop() 在作答开始时触发。 -->
+<audio id="timerSfx" src="timer-loop.mp3" loop preload="auto"></audio>
 <!-- 手机竖屏提醒：把手机横过来才能完整看到 16:9 的游戏画面 -->
 <div id="rotateHint">
   <div class="rotDevice"></div>
@@ -1747,8 +1750,35 @@ const Sfx = {
   },
   // 起跳：短促上滑音
   jump() { this.tone(420, .1, 0, 'square', .1); this.tone(620, .1, .05, 'square', .08); },
-  // 倒计时滴答
-  tick() { this.tone(880, .05, 0, 'sine', .06); },
+  // 倒计时滴答（已由真实音效替代，保留空实现避免旧调用点报错）
+  tick() { /* 改用 timer-loop.mp3 整段循环，见 startTimerLoop/stopTimerLoop */ },
+
+  /* ---------- 答题期间的秒表走时音效（真实音频，整段循环） ----------
+     音频元素放在 body 里预先加载；这里只做启停，避免反复 new Audio 造成多实例叠加。 */
+  timerEl: null,
+  timerVolume: 1.0,   // 播放增益：素材本身峰值约 -27dB，若听感偏小可调大（上限 1 由浏览器限制）
+  // 取音频元素并应用音量（懒加载，首次调用时才取）
+  getTimerEl() {
+    if (!this.timerEl) this.timerEl = document.getElementById('timerSfx');
+    if (this.timerEl) this.timerEl.volume = this.timerVolume;
+    return this.timerEl;
+  },
+  // 开始走时声：从头播放并循环。浏览器可能因自动播放策略拒绝，静默跳过不影响玩法
+  startTimerLoop() {
+    const el = this.getTimerEl();
+    if (!el) return;
+    try {
+      el.currentTime = 0;
+      const p = el.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch (e) { /* 音频不可用时静默跳过 */ }
+  },
+  // 停止走时声：暂停并归零，保证下一轮从头开始
+  stopTimerLoop() {
+    const el = this.getTimerEl();
+    if (!el) return;
+    try { el.pause(); el.currentTime = 0; } catch (e) { /* 静默跳过 */ }
+  },
   // 1.1 连对：按连对数逐级升调的"叠音"，连得越多越亮（不刺耳，音量压在半档以下）
   combo(n) {
     // 基础音随连对数上移：3 连起才响，8 连封顶（再高也是同一组高音）
@@ -14437,6 +14467,7 @@ const Game = {
       this.answered = Array(this.P).fill(false);
       $('timeTrack').classList.remove('hidden');
       $('timeFill').style.width = '100%';
+      Sfx.startTimerLoop();   // 作答开始 → 走时声从头循环
       return;
     }
 
@@ -14495,6 +14526,7 @@ const Game = {
       this.answered = Array(this.P).fill(false);
       $('timeTrack').classList.remove('hidden');
       $('timeFill').style.width = '100%';
+      Sfx.startTimerLoop();   // 转场结束、作答开始 → 走时声从头循环
     }, dur);
   },
 
@@ -14612,6 +14644,7 @@ const Game = {
   settle() {
     this.state = 'SETTLE';
     this.phaseStart = performance.now();
+    Sfx.stopTimerLoop();   // 作答窗口结束 → 停走时声
     // 未作答的玩家展示"跳过"提示（不加不扣）
     this.blocks.forEach((b, i) => {
       if (!b.cleared) { b.el.classList.add('miss'); this.moods[i] = 'idle'; }
@@ -14621,6 +14654,7 @@ const Game = {
   /* ---------- 本局结束：排名结算 ---------- */
   finish() {
     this.state = 'RESULT';
+    Sfx.stopTimerLoop();   // 整局结束兜底停走时声（正常已在 settle 停过）
     console.log('[公平性自测] 各玩家实际获得正确次数:', this.correctGot.join(','));
     const order = Array.from({length:this.P}, (_,i)=>i).sort((a,b)=>this.scores[b]-this.scores[a]);
     const list = $('rankList'); list.innerHTML = '';
@@ -14882,6 +14916,7 @@ const Game = {
   /* ---------- 返回菜单 ---------- */
   toMenu() {
     this.state = 'MENU';
+    Sfx.stopTimerLoop();   // 中途回菜单 → 停走时声（作答阶段可能仍在响）
     // 1.2：表演进行中直接回菜单（点了"返回选人"或调试），先把表演层与定时器清干净
     this.clearFinale();
     $('result').style.display = 'none';
@@ -14915,9 +14950,7 @@ const Game = {
       const win = this.answerMs || CFG.ANSWER_MS;
       const elapsed = now - this.dropStart;
       $('timeFill').style.width = Math.max(0, 100 - elapsed / win * 100) + '%';
-      // 倒计时滴答（每 0.5s 一次）
-      const sec = Math.floor(elapsed / 500);
-      if (sec !== this.lastTick) { this.lastTick = sec; if (elapsed < win - 500) Sfx.tick(); }
+      // 倒计时走时声已改为 timer-loop.mp3 整段循环（在作答开始时启动），不再逐秒合成滴答
       // 作答窗口结束 → 本轮结算（无论玩家是否跳过）
       if (elapsed >= win) this.settle();
     } else if (this.state === 'SETTLE') {
