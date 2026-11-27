@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071629">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232d72e8'/%3E%3Cpath d='M8 19c4-8 12-8 16 0-5-3-11-3-16 0Z' fill='white'/%3E%3C/svg%3E">
+  <title>跳跃答题 · 项目工作台</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">WITTYBIRD / PROJECT CONTROL</div>
+        <h1>跳跃答题<span>项目工作台</span></h1>
+        <p>把需求、资产、动画、界面和开发状态放在同一张可追溯的进度地图里。</p>
+      </div>
+      <div class="hero-meta">
+        <span class="version-pill" id="workbenchVersion">工作台 v—</span>
+        <span class="sync-state"><i></i> Git 共享数据</span>
+        <a class="game-link" id="gameLink" href="../index.html">打开游戏 ↗</a>
+      </div>
+    </header>
+
+    <section class="summary-grid" aria-label="项目概览">
+      <article class="summary-card summary-total"><span>全部事项</span><strong id="totalCount">0</strong><small>当前工作台清单</small></article>
+      <article class="summary-card"><span>已完成 / 已验证</span><strong id="doneCount">0</strong><small>可进入回归或交付</small></article>
+      <article class="summary-card summary-active"><span>进行中</span><strong id="activeCount">0</strong><small>需要持续跟进</small></article>
+      <article class="summary-card summary-todo"><span>待处理</span><strong id="todoCount">0</strong><small>后续排期入口</small></article>
+      <article class="summary-card summary-later"><span>暂不处理</span><strong id="laterCount">0</strong><small>明确留在范围外</small></article>
+    </section>
+
+    <section class="project-strip" aria-label="项目状态">
+      <div><span class="label">本地游戏版本（未提交）</span><strong id="gameVersion">v—</strong></div>
+      <div><span class="label">代码入口</span><code id="gameEntry">—</code></div>
+      <div><span class="label">数据更新时间</span><strong id="updatedAt">—</strong></div>
+      <div><span class="label">数据口径</span><strong class="warning">反馈已在本地验证，未上线</strong></div>
+    </section>
+
+    <section class="toolbar" aria-label="事项筛选">
+      <div class="toolbar-title"><span class="section-kicker">TRACKER</span><h2>事项追踪</h2><span id="resultCount" class="result-count">0 项</span></div>
+      <div class="filters">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜索事项、备注或文件" autocomplete="off"></label>
+        <label class="select-wrap"><span>分类</span><select id="categoryFilter"><option value="全部分类">全部分类</option></select></label>
+        <label class="select-wrap"><span>状态</span><select id="statusFilter"><option value="全部状态">全部状态</option></select></label>
+        <label class="select-wrap"><span>优先级</span><select id="priorityFilter"><option value="全部优先级">全部优先级</option><option>高</option><option>中</option><option>低</option></select></label>
+      </div>
+    </section>
+
+    <section class="category-tabs" id="categoryTabs" aria-label="分类导航"></section>
+    <section class="item-grid" id="itemGrid" aria-live="polite"></section>
+    <div class="empty-state" id="emptyState" hidden><strong>没有匹配事项</strong><span>换一个关键词或清除筛选条件。</span></div>
+
+    <footer class="footer"><span>数据来源：03_代码/src/workbench/data.js</span><span>状态变更请修改数据文件并提交 Git</span></footer>
+  </main>
+  <script src="./data.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const $ = (selector) => document.querySelector(selector);
+      const categories = ['全部分类', '需求管理', '角色资产', '动画资产', 'UI 资产', '功能开发'];
+      const statuses = ['全部状态', STATUS.DONE, STATUS.VERIFIED, STATUS.ACTIVE, STATUS.TODO, STATUS.LATER];
+      const state = { search: '', category: '全部分类', status: '全部状态', priority: '全部优先级' };
+
+      const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
+      const statusClass = (status) => ({ [STATUS.DONE]: 'done', [STATUS.VERIFIED]: 'verified', [STATUS.ACTIVE]: 'active', [STATUS.TODO]: 'todo', [STATUS.LATER]: 'later' }[status] || 'todo');
+      const priorityClass = (priority) => priority === '高' ? 'priority-high' : priority === '中' ? 'priority-medium' : 'priority-low';
+      const isMatch = (item) => {
+        const query = state.search.trim().toLowerCase();
+        const text = [item.id, item.title, item.note, item.owner, item.file].join(' ').toLowerCase();
+        return (!query || text.includes(query)) && (state.category === '全部分类' || item.category === state.category) && (state.status === '全部状态' || item.status === state.status) && (state.priority === '全部优先级' || item.priority === state.priority);
+      };
+      const renderStats = () => {
+        const done = ITEMS.filter((item) => item.status === STATUS.DONE || item.status === STATUS.VERIFIED).length;
+        $('#totalCount').textContent = ITEMS.length;
+        $('#doneCount').textContent = done;
+        $('#activeCount').textContent = ITEMS.filter((item) => item.status === STATUS.ACTIVE).length;
+        $('#todoCount').textContent = ITEMS.filter((item) => item.status === STATUS.TODO).length;
+        $('#laterCount').textContent = ITEMS.filter((item) => item.status === STATUS.LATER).length;
+        $('#workbenchVersion').textContent = `工作台 v${WORKBENCH_VERSION}`;
+        $('#gameVersion').textContent = `v${PROJECT_META.gameVersion}`;
+        $('#gameEntry').textContent = PROJECT_META.gameEntry;
+        $('#updatedAt').textContent = PROJECT_META.updatedAt;
+      };
+      const renderTabs = () => {
+        $('#categoryTabs').innerHTML = categories.map((category) => `<button class="tab ${state.category === category ? 'selected' : ''}" data-category="${escapeHtml(category)}">${escapeHtml(category)}<b>${category === '全部分类' ? ITEMS.length : ITEMS.filter((item) => item.category === category).length}</b></button>`).join('');
+        document.querySelectorAll('.tab').forEach((button) => button.addEventListener('click', () => { state.category = button.dataset.category; $('#categoryFilter').value = state.category; render(); }));
+      };
+      const renderItems = () => {
+        const filtered = ITEMS.filter(isMatch);
+        $('#resultCount').textContent = `${filtered.length} 项`;
+        $('#emptyState').hidden = filtered.length !== 0;
+        $('#itemGrid').innerHTML = filtered.map((item) => `<article class="item-card ${statusClass(item.status)}">
+          <div class="card-top"><span class="item-id">${escapeHtml(item.id)}</span><span class="status ${statusClass(item.status)}"><i></i>${escapeHtml(item.status)}</span></div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.note)}</p>
+          <div class="card-info"><span class="category-tag">${escapeHtml(item.category)}</span><span class="priority ${priorityClass(item.priority)}">优先级 ${escapeHtml(item.priority)}</span></div>
+          <div class="card-foot"><span>执行方 <b>${escapeHtml(item.owner)}</b></span><code title="关联路径">${escapeHtml(item.file)}</code></div>
+        </article>`).join('');
+      };
+      const render = () => { renderTabs(); renderItems(); };
+      categories.slice(1).forEach((category) => $('#categoryFilter').insertAdjacentHTML('beforeend', `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`));
+      statuses.slice(1).forEach((status) => $('#statusFilter').insertAdjacentHTML('beforeend', `<option value="${escapeHtml(status)}">${escapeHtml(status)}</option>`));
+      $('#searchInput').addEventListener('input', (event) => { state.search = event.target.value; renderItems(); });
+      $('#categoryFilter').addEventListener('change', (event) => { state.category = event.target.value; render(); });
+      $('#statusFilter').addEventListener('change', (event) => { state.status = event.target.value; renderItems(); });
+      $('#priorityFilter').addEventListener('change', (event) => { state.priority = event.target.value; renderItems(); });
+      renderStats();
+      render();
+    })();
+  </script>
+</body>
+</html>
