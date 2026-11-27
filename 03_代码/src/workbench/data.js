@@ -51,6 +51,6 @@ const ITEMS = [
   { id: 'DEV-003', category: '功能开发', title: '浏览器回归：核心反馈与不同盒高', status: STATUS.VERIFIED, priority: '高', owner: '浏览器验收', note: 'Chrome headless 1280×720，pageerror 为 0。', file: '../../06_测试/', updated: '2026-11-27' },
   { id: 'DEV-004', category: '功能开发', title: '游戏主文件 v1.17 变更归档', status: STATUS.ACTIVE, priority: '高', owner: '项目负责人', note: '本地已有未提交改动；工作台提交不得夹带该文件。', file: '../index.html', updated: '2026-11-27' },
   { id: 'DEV-005', category: '功能开发', title: '工作台 Git 共享维护', status: STATUS.ACTIVE, priority: '高', owner: '项目负责人', note: '事项数据写入 data.js，随仓库提交同步。', file: './data.js', updated: '2026-11-27' },
-  { id: 'DEV-006', category: '功能开发', title: '工作台 GitHub Pages 在线入口', status: STATUS.TODO, priority: '高', owner: '项目负责人', note: '工作台文件完成后提交并推送，再验证在线页面。', file: './index.html', updated: '2026-11-27' },
+  { id: 'DEV-006', category: '功能开发', title: '工作台 GitHub Pages 在线入口', status: STATUS.VERIFIED, priority: '高', owner: '项目负责人', note: '已随 main 推送并通过线上浏览器验收，工作台可在线访问。', file: './index.html', updated: '2026-11-27' },
   { id: 'DEV-007', category: '功能开发', title: '玩法规则与 v1.19 题库同步', status: STATUS.LATER, priority: '低', owner: '玩法开发', note: '题库文档明确标注与当前 v1.16 代码未同步，不并入本轮。', file: '../../01_需求/策划案/题库与规则说明_v1.19.md', updated: '2026-11-27' }
 ];

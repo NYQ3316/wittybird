@@ -1,0 +1,201 @@
+提交哈希：0c010c529ffe9db49522d63b41a1bcc773e375ed
+提交人：Nicholas
+提交时间：2026-11-27
+提交说明：新增项目管理工作台
+变更文件清单：
+  新增 03_代码/src/workbench/index.html
+  新增 03_代码/src/workbench/styles.css
+  新增 03_代码/src/workbench/data.js
+
+逐文件 diff：
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/data.js" "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+new file mode 100644
+index 0000000..8415f2f
+--- /dev/null
++++ "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+@@ -0,0 +1,56 @@
++/* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
++const WORKBENCH_VERSION = '0.1.0';
++const PROJECT_META = {
++  name: '跳跃答题体感游戏',
++  gameVersion: '1.17',
++  branch: 'main',
++  repository: 'NYQ3316/wittybird',
++  gameEntry: '../index.html',
++  liveEntry: 'https://nyq3316.github.io/wittybird/',
++  workbenchEntry: './',
++  updatedAt: '2026-11-27'
++};
++
++/* 状态颜色和排序统一由工作台渲染，数据文件只描述事实。 */
++const STATUS = {
++  DONE: '已完成',
++  VERIFIED: '已验证',
++  ACTIVE: '进行中',
++  TODO: '待处理',
++  LATER: '暂不处理'
++};
++
++const ITEMS = [
++  { id: 'REQ-001', category: '需求管理', title: '答对穿过正确答案盲盒', status: STATUS.VERIFIED, priority: '高', owner: '动画开发', note: '角色穿过正确盒体，在盒顶进入庆祝动作。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'REQ-002', category: '需求管理', title: '答对后庆祝定格约 1 秒', status: STATUS.VERIFIED, priority: '高', owner: '动画开发', note: '上升、定格、下落三段式动作；不改计分。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'REQ-003', category: '需求管理', title: '答错撞击错误答案盲盒', status: STATUS.VERIFIED, priority: '高', owner: '动画开发', note: '错误跳跃在盒底附近停住，角色保持撞击姿态。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'REQ-004', category: '需求管理', title: '错误盲盒局部震动并显示砖纹', status: STATUS.VERIFIED, priority: '高', owner: '动画开发', note: '只震动被撞盲盒，不触发全屏震动。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'REQ-005', category: '需求管理', title: '鼓包持续到下一次答题动作结束', status: STATUS.VERIFIED, priority: '高', owner: '动画开发', note: '新动作结束后用新的答题状态替换旧鼓包。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'REQ-006', category: '需求管理', title: '未撞盲盒淡出且不揭示结果', status: STATUS.VERIFIED, priority: '中', owner: '动画开发', note: '限时结束时仅淡出未撞方块，保留重玩和学习空间。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'REQ-007', category: '需求管理', title: '保持计分、抽题和提前结算规则不变', status: STATUS.VERIFIED, priority: '高', owner: '玩法开发', note: '本轮仅调整反馈表现，不改变核心规则。', file: '../index.html', updated: '2026-11-27' },
++
++  { id: 'ROLE-001', category: '角色资产', title: '红蓝双角色程序绘制资产', status: STATUS.DONE, priority: '高', owner: '程序绘制', note: '当前角色由主文件内联绘制，独立源文件仍待归档。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'ROLE-002', category: '角色资产', title: '答对庆祝展翅姿态', status: STATUS.VERIFIED, priority: '高', owner: '动画开发', note: '定格时关闭外层摇摆和内部待机呼吸。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'ROLE-003', category: '角色资产', title: '答错撞击姿态与鼓包图标', status: STATUS.VERIFIED, priority: '高', owner: '动画开发', note: '鼓包由玩家状态持有，跨轮保留至下一次动作结束。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'ROLE-004', category: '角色资产', title: '角色独立源文件与命名归档', status: STATUS.TODO, priority: '中', owner: '美术资产', note: '目前 05_资产管理/美术/角色 只有占位目录，待补齐源文件。', file: '../../05_资产管理/美术/角色/', updated: '2026-11-27' },
++
++  { id: 'ANI-001', category: '动画资产', title: '上升—定格—下落三段式跳跃', status: STATUS.VERIFIED, priority: '高', owner: '动画开发', note: '350ms 上升 + 1000ms 定格 + 350ms 下落。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'ANI-002', category: '动画资产', title: '正确盲盒开盖与粒子反馈', status: STATUS.VERIFIED, priority: '高', owner: '动画开发', note: '正确盒使用 hit 状态，保留开盖和庆祝粒子。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'ANI-003', category: '动画资产', title: '错误盲盒撞击与砖块纹路', status: STATUS.VERIFIED, priority: '高', owner: '动画开发', note: 'miss 状态使用局部 boxKnock，砖缝绘制在盒体背景。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'ANI-004', category: '动画资产', title: '快速重开清理旧局飘字', status: STATUS.VERIFIED, priority: '中', owner: '玩法开发', note: 'Game.start() 清空 floatLayer，避免延迟节点残留。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'ANI-005', category: '动画资产', title: '动作参数与状态动画拆分归档', status: STATUS.LATER, priority: '低', owner: '待定', note: '建议项，是否需要拆分尚未确认；当前参数集中在单文件。', file: '03_代码/src/core/', updated: '2026-11-27' },
++
++  { id: 'UI-001', category: 'UI 资产', title: '题干栏与计时条布局', status: STATUS.VERIFIED, priority: '高', owner: 'UI 开发', note: '题干下移，计时条上提，减少高跳角色遮挡。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'UI-002', category: 'UI 资产', title: '答案盲盒与结果标签', status: STATUS.VERIFIED, priority: '高', owner: 'UI 开发', note: '结果标签按各玩家 jumpAt 单独延迟显示。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'UI-003', category: 'UI 资产', title: '答题飘字与计分反馈', status: STATUS.VERIFIED, priority: '中', owner: 'UI 开发', note: '飘字在动作完成后显示，快速重开会清理旧节点。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'UI-004', category: 'UI 资产', title: '菜单版本角标与浏览器标题', status: STATUS.DONE, priority: '中', owner: '程序开发', note: '均从 CFG.VERSION 读取，当前游戏版本为 v1.17。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'UI-005', category: 'UI 资产', title: '独立 UI 设计稿与切图归档', status: STATUS.TODO, priority: '低', owner: '美术资产', note: '05_资产管理/美术/UI 当前为占位目录，待补齐可复用资产。', file: '../../05_资产管理/美术/UI/', updated: '2026-11-27' },
++
++  { id: 'DEV-001', category: '功能开发', title: 'jumpPose 读取当前跳跃结果', status: STATUS.VERIFIED, priority: '高', owner: '玩法开发', note: '使用 jumpCorrect 隔离当前动作，不依赖上一轮 iconMood。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'DEV-002', category: '功能开发', title: '鼓包生命周期与过期回调保护', status: STATUS.VERIFIED, priority: '高', owner: '玩法开发', note: '通过数组身份、iconAt、jumpAt 和 actionAt 防止跨局污染。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'DEV-003', category: '功能开发', title: '浏览器回归：核心反馈与不同盒高', status: STATUS.VERIFIED, priority: '高', owner: '浏览器验收', note: 'Chrome headless 1280×720，pageerror 为 0。', file: '../../06_测试/', updated: '2026-11-27' },
++  { id: 'DEV-004', category: '功能开发', title: '游戏主文件 v1.17 变更归档', status: STATUS.ACTIVE, priority: '高', owner: '项目负责人', note: '本地已有未提交改动；工作台提交不得夹带该文件。', file: '../index.html', updated: '2026-11-27' },
++  { id: 'DEV-005', category: '功能开发', title: '工作台 Git 共享维护', status: STATUS.ACTIVE, priority: '高', owner: '项目负责人', note: '事项数据写入 data.js，随仓库提交同步。', file: './data.js', updated: '2026-11-27' },
++  { id: 'DEV-006', category: '功能开发', title: '工作台 GitHub Pages 在线入口', status: STATUS.TODO, priority: '高', owner: '项目负责人', note: '工作台文件完成后提交并推送，再验证在线页面。', file: './index.html', updated: '2026-11-27' },
++  { id: 'DEV-007', category: '功能开发', title: '玩法规则与 v1.19 题库同步', status: STATUS.LATER, priority: '低', owner: '玩法开发', note: '题库文档明确标注与当前 v1.16 代码未同步，不并入本轮。', file: '../../01_需求/策划案/题库与规则说明_v1.19.md', updated: '2026-11-27' }
++];
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/index.html" "b/03_\344\273\243\347\240\201/src/workbench/index.html"
+new file mode 100644
+index 0000000..58cf6cc
+--- /dev/null
++++ "b/03_\344\273\243\347\240\201/src/workbench/index.html"
+@@ -0,0 +1,114 @@
++<!doctype html>
++<html lang="zh-CN">
++<head>
++  <meta charset="utf-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1">
++  <meta name="theme-color" content="#071629">
++  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232d72e8'/%3E%3Cpath d='M8 19c4-8 12-8 16 0-5-3-11-3-16 0Z' fill='white'/%3E%3C/svg%3E">
++  <title>跳跃答题 · 项目工作台</title>
++  <link rel="stylesheet" href="./styles.css">
++</head>
++<body>
++  <main class="app-shell">
++    <header class="hero">
++      <div class="hero-copy">
++        <div class="eyebrow">WITTYBIRD / PROJECT CONTROL</div>
++        <h1>跳跃答题<span>项目工作台</span></h1>
++        <p>把需求、资产、动画、界面和开发状态放在同一张可追溯的进度地图里。</p>
++      </div>
++      <div class="hero-meta">
++        <span class="version-pill" id="workbenchVersion">工作台 v—</span>
++        <span class="sync-state"><i></i> Git 共享数据</span>
++        <a class="game-link" id="gameLink" href="../index.html">打开游戏 ↗</a>
++      </div>
++    </header>
++
++    <section class="summary-grid" aria-label="项目概览">
++      <article class="summary-card summary-total"><span>全部事项</span><strong id="totalCount">0</strong><small>当前工作台清单</small></article>
++      <article class="summary-card"><span>已完成 / 已验证</span><strong id="doneCount">0</strong><small>可进入回归或交付</small></article>
++      <article class="summary-card summary-active"><span>进行中</span><strong id="activeCount">0</strong><small>需要持续跟进</small></article>
++      <article class="summary-card summary-todo"><span>待处理</span><strong id="todoCount">0</strong><small>后续排期入口</small></article>
++      <article class="summary-card summary-later"><span>暂不处理</span><strong id="laterCount">0</strong><small>明确留在范围外</small></article>
++    </section>
++
++    <section class="project-strip" aria-label="项目状态">
++      <div><span class="label">本地游戏版本（未提交）</span><strong id="gameVersion">v—</strong></div>
++      <div><span class="label">代码入口</span><code id="gameEntry">—</code></div>
++      <div><span class="label">数据更新时间</span><strong id="updatedAt">—</strong></div>
++      <div><span class="label">数据口径</span><strong class="warning">反馈已在本地验证，未上线</strong></div>
++    </section>
++
++    <section class="toolbar" aria-label="事项筛选">
++      <div class="toolbar-title"><span class="section-kicker">TRACKER</span><h2>事项追踪</h2><span id="resultCount" class="result-count">0 项</span></div>
++      <div class="filters">
++        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜索事项、备注或文件" autocomplete="off"></label>
++        <label class="select-wrap"><span>分类</span><select id="categoryFilter"><option value="全部分类">全部分类</option></select></label>
++        <label class="select-wrap"><span>状态</span><select id="statusFilter"><option value="全部状态">全部状态</option></select></label>
++        <label class="select-wrap"><span>优先级</span><select id="priorityFilter"><option value="全部优先级">全部优先级</option><option>高</option><option>中</option><option>低</option></select></label>
++      </div>
++    </section>
++
++    <section class="category-tabs" id="categoryTabs" aria-label="分类导航"></section>
++    <section class="item-grid" id="itemGrid" aria-live="polite"></section>
++    <div class="empty-state" id="emptyState" hidden><strong>没有匹配事项</strong><span>换一个关键词或清除筛选条件。</span></div>
++
++    <footer class="footer"><span>数据来源：03_代码/src/workbench/data.js</span><span>状态变更请修改数据文件并提交 Git</span></footer>
++  </main>
++  <script src="./data.js"></script>
++  <script>
++    (() => {
++      'use strict';
++      const $ = (selector) => document.querySelector(selector);
++      const categories = ['全部分类', '需求管理', '角色资产', '动画资产', 'UI 资产', '功能开发'];
++      const statuses = ['全部状态', STATUS.DONE, STATUS.VERIFIED, STATUS.ACTIVE, STATUS.TODO, STATUS.LATER];
++      const state = { search: '', category: '全部分类', status: '全部状态', priority: '全部优先级' };
++
++      const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
++      const statusClass = (status) => ({ [STATUS.DONE]: 'done', [STATUS.VERIFIED]: 'verified', [STATUS.ACTIVE]: 'active', [STATUS.TODO]: 'todo', [STATUS.LATER]: 'later' }[status] || 'todo');
++      const priorityClass = (priority) => priority === '高' ? 'priority-high' : priority === '中' ? 'priority-medium' : 'priority-low';
++      const isMatch = (item) => {
++        const query = state.search.trim().toLowerCase();
++        const text = [item.id, item.title, item.note, item.owner, item.file].join(' ').toLowerCase();
++        return (!query || text.includes(query)) && (state.category === '全部分类' || item.category === state.category) && (state.status === '全部状态' || item.status === state.status) && (state.priority === '全部优先级' || item.priority === state.priority);
++      };
++      const renderStats = () => {
++        const done = ITEMS.filter((item) => item.status === STATUS.DONE || item.status === STATUS.VERIFIED).length;
++        $('#totalCount').textContent = ITEMS.length;
++        $('#doneCount').textContent = done;
++        $('#activeCount').textContent = ITEMS.filter((item) => item.status === STATUS.ACTIVE).length;
++        $('#todoCount').textContent = ITEMS.filter((item) => item.status === STATUS.TODO).length;
++        $('#laterCount').textContent = ITEMS.filter((item) => item.status === STATUS.LATER).length;
++        $('#workbenchVersion').textContent = `工作台 v${WORKBENCH_VERSION}`;
++        $('#gameVersion').textContent = `v${PROJECT_META.gameVersion}`;
++        $('#gameEntry').textContent = PROJECT_META.gameEntry;
++        $('#updatedAt').textContent = PROJECT_META.updatedAt;
++      };
++      const renderTabs = () => {
++        $('#categoryTabs').innerHTML = categories.map((category) => `<button class="tab ${state.category === category ? 'selected' : ''}" data-category="${escapeHtml(category)}">${escapeHtml(category)}<b>${category === '全部分类' ? ITEMS.length : ITEMS.filter((item) => item.category === category).length}</b></button>`).join('');
++        document.querySelectorAll('.tab').forEach((button) => button.addEventListener('click', () => { state.category = button.dataset.category; $('#categoryFilter').value = state.category; render(); }));
++      };
++      const renderItems = () => {
++        const filtered = ITEMS.filter(isMatch);
++        $('#resultCount').textContent = `${filtered.length} 项`;
++        $('#emptyState').hidden = filtered.length !== 0;
++        $('#itemGrid').innerHTML = filtered.map((item) => `<article class="item-card ${statusClass(item.status)}">
++          <div class="card-top"><span class="item-id">${escapeHtml(item.id)}</span><span class="status ${statusClass(item.status)}"><i></i>${escapeHtml(item.status)}</span></div>
++          <h3>${escapeHtml(item.title)}</h3>
++          <p>${escapeHtml(item.note)}</p>
++          <div class="card-info"><span class="category-tag">${escapeHtml(item.category)}</span><span class="priority ${priorityClass(item.priority)}">优先级 ${escapeHtml(item.priority)}</span></div>
++          <div class="card-foot"><span>执行方 <b>${escapeHtml(item.owner)}</b></span><code title="关联路径">${escapeHtml(item.file)}</code></div>
++        </article>`).join('');
++      };
++      const render = () => { renderTabs(); renderItems(); };
++      categories.slice(1).forEach((category) => $('#categoryFilter').insertAdjacentHTML('beforeend', `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`));
++      statuses.slice(1).forEach((status) => $('#statusFilter').insertAdjacentHTML('beforeend', `<option value="${escapeHtml(status)}">${escapeHtml(status)}</option>`));
++      $('#searchInput').addEventListener('input', (event) => { state.search = event.target.value; renderItems(); });
++      $('#categoryFilter').addEventListener('change', (event) => { state.category = event.target.value; render(); });
++      $('#statusFilter').addEventListener('change', (event) => { state.status = event.target.value; renderItems(); });
++      $('#priorityFilter').addEventListener('change', (event) => { state.priority = event.target.value; renderItems(); });
++      renderStats();
++      render();
++    })();
++  </script>
++</body>
++</html>
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/styles.css" "b/03_\344\273\243\347\240\201/src/workbench/styles.css"
+new file mode 100644
+index 0000000..5f1a8f9
+--- /dev/null
++++ "b/03_\344\273\243\347\240\201/src/workbench/styles.css"
+@@ -0,0 +1,3 @@
++@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap');
++:root{--ink:#14253d;--muted:#6d7c91;--line:#dce4ee;--surface:#fff;--bg:#f4f7fb;--navy:#071629;--blue:#2d72e8;--teal:#169b82;--orange:#e89a35;--red:#d95d5d;--purple:#8069c7;--shadow:0 12px 30px rgba(19,52,88,.07)}
++*{box-sizing:border-box}html{min-width:320px;background:var(--bg)}body{margin:0;color:var(--ink);font-family:'Noto Sans SC','Microsoft YaHei',sans-serif;background:radial-gradient(circle at 92% 0,#e7efff 0,transparent 30%),var(--bg)}button,input,select{font:inherit}.app-shell{max-width:1440px;margin:0 auto;padding:34px 46px 28px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;padding:10px 0 34px}.eyebrow,.section-kicker{color:#7190b8;font-size:11px;font-weight:800;letter-spacing:2.6px}.hero h1{margin:8px 0 10px;font-size:42px;letter-spacing:-1.5px;line-height:1.18;color:var(--navy)}.hero h1 span{display:block;color:var(--blue);font-size:.54em;letter-spacing:4px;margin-top:7px}.hero p{margin:0;color:var(--muted);font-size:14px}.hero-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.version-pill,.sync-state,.game-link{border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.72);padding:8px 13px;color:var(--muted);font-size:12px;text-decoration:none}.version-pill{font-weight:700;color:#426aa2}.sync-state i{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#38b788;box-shadow:0 0 0 3px rgba(56,183,136,.15)}.game-link{color:var(--blue);font-weight:700}.summary-grid{display:grid;grid-template-columns:1.35fr repeat(4,1fr);gap:12px}.summary-card{min-height:122px;padding:20px 20px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}.summary-card span,.summary-card small{display:block;color:var(--muted);font-size:12px}.summary-card strong{display:block;margin:13px 0 5px;font-size:31px;line-height:1;color:var(--ink)}.summary-total{background:linear-gradient(135deg,#133e75,#1d6ac4);border-color:#1d6ac4}.summary-total span,.summary-total small,.summary-total strong{color:#fff}.summary-active strong{color:var(--orange)}.summary-todo strong{color:var(--red)}.summary-later strong{color:var(--purple)}.project-strip{display:grid;grid-template-columns:1fr 1.7fr 1fr 1.8fr;gap:1px;margin:18px 0 34px;overflow:hidden;border:1px solid var(--line);border-radius:13px;background:var(--line)}.project-strip>div{min-height:67px;padding:13px 17px;background:#fff}.label{display:block;color:#8390a1;font-size:11px;margin-bottom:6px}.project-strip strong,.project-strip code{font-size:13px}.project-strip code{color:#426aa2}.warning{color:#bb6b17}.toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:16px}.toolbar-title{display:flex;align-items:baseline;gap:14px}.toolbar h2{margin:3px 0 0;font-size:25px;letter-spacing:-.5px}.result-count{color:#8b99aa;font-size:12px}.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.search-box,.select-wrap{height:38px;display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;background:#fff;color:#7b8a9d}.search-box{width:225px;padding:0 10px;gap:7px}.search-box span{font-size:22px;line-height:1;color:#92a2b7}.search-box input{width:100%;border:0;outline:0;color:var(--ink);font-size:12px}.search-box input::placeholder{color:#a5afbd}.select-wrap{padding-left:10px;gap:5px}.select-wrap span{font-size:11px}.select-wrap select{border:0;outline:0;background:transparent;color:#334e70;padding:0 8px 0 0;font-size:12px}.category-tabs{display:flex;gap:8px;overflow-x:auto;padding:0 0 13px;border-bottom:1px solid var(--line)}.tab{flex:none;border:0;border-radius:8px;padding:9px 13px;color:#6d7c91;background:transparent;cursor:pointer;font-size:13px}.tab:hover{background:#e9f0fa}.tab.selected{background:#dfeaff;color:#1d65ca;font-weight:700}.tab b{display:inline-flex;justify-content:center;align-items:center;min-width:19px;height:19px;margin-left:7px;border-radius:10px;background:rgba(73,124,208,.12);font-size:10px}.item-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding-top:18px}.item-card{position:relative;min-height:222px;padding:17px 18px 14px;border:1px solid var(--line);border-top:3px solid #b9c8d8;border-radius:12px;background:#fff;box-shadow:0 7px 20px rgba(25,55,91,.04);transition:transform .18s ease,box-shadow .18s ease}.item-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.item-card.done{border-top-color:var(--teal)}.item-card.verified{border-top-color:var(--blue)}.item-card.active{border-top-color:var(--orange)}.item-card.todo{border-top-color:var(--red)}.item-card.later{border-top-color:var(--purple)}.card-top,.card-info,.card-foot{display:flex;align-items:center;justify-content:space-between;gap:9px}.item-id{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#94a1b2;font-size:11px;letter-spacing:.5px}.status{display:inline-flex;align-items:center;gap:5px;color:#718097;font-size:11px}.status i{display:block;width:6px;height:6px;border-radius:50%;background:#a9b5c3}.status.done,.status.verified{color:#147c68}.status.done i,.status.verified i{background:var(--teal)}.status.active{color:#b36a14}.status.active i{background:var(--orange)}.status.todo{color:#b34848}.status.todo i{background:var(--red)}.status.later{color:#7359b0}.status.later i{background:var(--purple)}.item-card h3{margin:17px 0 8px;color:#1a2d47;font-size:16px;line-height:1.45}.item-card p{min-height:43px;margin:0;color:#718097;font-size:12px;line-height:1.75}.card-info{justify-content:flex-start;margin-top:15px}.category-tag,.priority{display:inline-block;padding:4px 8px;border-radius:5px;font-size:10px}.category-tag{color:#4d6f9b;background:#edf3fb}.priority{background:#f5f7fa;color:#7b8795}.priority-high{color:#bd5959;background:#fff0ef}.priority-medium{color:#af741c;background:#fff5df}.priority-low{color:#68778a;background:#f0f3f7}.card-foot{align-items:flex-end;margin-top:15px;padding-top:11px;border-top:1px solid #eef1f5;color:#9ba7b5;font-size:10px}.card-foot b{color:#61728a;font-weight:600}.card-foot code{max-width:48%;overflow:hidden;color:#8493a6;text-overflow:ellipsis;white-space:nowrap;font-size:10px}.empty-state{padding:60px 20px;text-align:center;color:#8493a6}.empty-state strong,.empty-state span{display:block}.empty-state span{margin-top:8px;font-size:12px}.footer{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:#95a1b1;font-size:11px}@media (max-width:1050px){.app-shell{padding:28px 24px}.summary-grid{grid-template-columns:repeat(3,1fr)}.summary-total{grid-column:span 2}.project-strip{grid-template-columns:repeat(2,1fr)}.toolbar{align-items:flex-start;flex-direction:column}.filters{justify-content:flex-start}.item-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:650px){.app-shell{padding:22px 14px}.hero{align-items:flex-start;flex-direction:column;padding-bottom:24px}.hero h1{font-size:32px}.hero-meta{justify-content:flex-start}.summary-grid{grid-template-columns:repeat(2,1fr);gap:8px}.summary-total{grid-column:span 2}.summary-card{min-height:105px;padding:15px}.summary-card strong{font-size:26px}.project-strip{grid-template-columns:1fr;margin-bottom:25px}.item-grid{grid-template-columns:1fr}.filters{width:100%}.search-box{width:100%}.select-wrap{flex:1;justify-content:space-between}.footer{align-items:flex-start;flex-direction:column}}
