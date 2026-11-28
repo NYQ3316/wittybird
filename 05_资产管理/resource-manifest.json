@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 1,
+  "project": "wittybird",
+  "naming": "<类别>-<三位编号>_<英文key>.<ext>",
+  "runtimeCallsChanged": false,
+  "items": [
+    {
+      "id": "ICON-001",
+      "name": "apple",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/fruit/ICON-001_apple.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.apple",
+      "preview": "03_代码/src/assets/icons/ICON-001_apple.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-002",
+      "name": "banana",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/fruit/ICON-002_banana.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.banana",
+      "preview": "03_代码/src/assets/icons/ICON-002_banana.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-003",
+      "name": "watermelon",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/fruit/ICON-003_watermelon.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.watermelon",
+      "preview": "03_代码/src/assets/icons/ICON-003_watermelon.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-004",
+      "name": "sun",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/nature/ICON-004_sun.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.sun",
+      "preview": "03_代码/src/assets/icons/ICON-004_sun.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-005",
+      "name": "moon",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/nature/ICON-005_moon.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.moon",
+      "preview": "03_代码/src/assets/icons/ICON-005_moon.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-006",
+      "name": "star",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/nature/ICON-006_star.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.star",
+      "preview": "03_代码/src/assets/icons/ICON-006_star.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-007",
+      "name": "cloud",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/nature/ICON-007_cloud.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.cloud",
+      "preview": "03_代码/src/assets/icons/ICON-007_cloud.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-008",
+      "name": "tree",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/nature/ICON-008_tree.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.tree",
+      "preview": "03_代码/src/assets/icons/ICON-008_tree.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-009",
+      "name": "flower",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/nature/ICON-009_flower.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.flower",
+      "preview": "03_代码/src/assets/icons/ICON-009_flower.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-010",
+      "name": "carrot",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/fruit/ICON-010_carrot.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.carrot",
+      "preview": "03_代码/src/assets/icons/ICON-010_carrot.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-011",
+      "name": "cat",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/animal/ICON-011_cat.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.cat",
+      "preview": "03_代码/src/assets/icons/ICON-011_cat.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-012",
+      "name": "dog",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/animal/ICON-012_dog.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.dog",
+      "preview": "03_代码/src/assets/icons/ICON-012_dog.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-013",
+      "name": "bird",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/animal/ICON-013_bird.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.bird",
+      "preview": "03_代码/src/assets/icons/ICON-013_bird.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-014",
+      "name": "fish",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/animal/ICON-014_fish.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.fish",
+      "preview": "03_代码/src/assets/icons/ICON-014_fish.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-015",
+      "name": "rabbit",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/animal/ICON-015_rabbit.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.rabbit",
+      "preview": "03_代码/src/assets/icons/ICON-015_rabbit.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-016",
+      "name": "panda",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/animal/ICON-016_panda.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.panda",
+      "preview": "03_代码/src/assets/icons/ICON-016_panda.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-017",
+      "name": "duck",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/animal/ICON-017_duck.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.duck",
+      "preview": "03_代码/src/assets/icons/ICON-017_duck.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-018",
+      "name": "frog",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/animal/ICON-018_frog.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.frog",
+      "preview": "03_代码/src/assets/icons/ICON-018_frog.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-019",
+      "name": "butterfly",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/animal/ICON-019_butterfly.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.butterfly",
+      "preview": "03_代码/src/assets/icons/ICON-019_butterfly.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-020",
+      "name": "bee",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/animal/ICON-020_bee.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.bee",
+      "preview": "03_代码/src/assets/icons/ICON-020_bee.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-021",
+      "name": "car",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/object/ICON-021_car.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.car",
+      "preview": "03_代码/src/assets/icons/ICON-021_car.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-022",
+      "name": "boat",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/object/ICON-022_boat.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.boat",
+      "preview": "03_代码/src/assets/icons/ICON-022_boat.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-023",
+      "name": "plane",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/object/ICON-023_plane.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.plane",
+      "preview": "03_代码/src/assets/icons/ICON-023_plane.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-024",
+      "name": "train",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/object/ICON-024_train.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.train",
+      "preview": "03_代码/src/assets/icons/ICON-024_train.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-025",
+      "name": "house",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/object/ICON-025_house.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.house",
+      "preview": "03_代码/src/assets/icons/ICON-025_house.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-026",
+      "name": "book",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/object/ICON-026_book.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.book",
+      "preview": "03_代码/src/assets/icons/ICON-026_book.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-027",
+      "name": "pencil",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/object/ICON-027_pencil.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.pencil",
+      "preview": "03_代码/src/assets/icons/ICON-027_pencil.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-028",
+      "name": "umbrella",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/object/ICON-028_umbrella.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.umbrella",
+      "preview": "03_代码/src/assets/icons/ICON-028_umbrella.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-029",
+      "name": "ball",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/object/ICON-029_ball.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.ball",
+      "preview": "03_代码/src/assets/icons/ICON-029_ball.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "ICON-030",
+      "name": "balloon",
+      "category": "icon",
+      "file": "05_资产管理/美术/图标/图标库/object/ICON-030_balloon.svg",
+      "runtimeSource": "03_代码/src/index.html#ICONS.balloon",
+      "preview": "03_代码/src/assets/icons/ICON-030_balloon.svg",
+      "status": "已整理"
+    },
+    {
+      "id": "CHAR-BIRD-YELLOW",
+      "name": "小鸟角色-yellow",
+      "category": "character",
+      "file": "05_资产管理/美术/角色/预览/bird-yellow.png",
+      "runtimeSource": "03_代码/src/index.html#B9.yellow + birdDraw()",
+      "preview": "03_代码/src/assets/characters/bird-yellow.png",
+      "status": "实际角色 PNG 预览；代码为运行源"
+    },
+    {
+      "id": "CHAR-BIRD-TEAL",
+      "name": "小鸟角色-teal",
+      "category": "character",
+      "file": "05_资产管理/美术/角色/预览/bird-teal.png",
+      "runtimeSource": "03_代码/src/index.html#B9.teal + birdDraw()",
+      "preview": "03_代码/src/assets/characters/bird-teal.png",
+      "status": "实际角色 PNG 预览；代码为运行源"
+    },
+    {
+      "id": "CHAR-BIRD-BLUE",
+      "name": "小鸟角色-blue",
+      "category": "character",
+      "file": "05_资产管理/美术/角色/预览/bird-blue.png",
+      "runtimeSource": "03_代码/src/index.html#B9.blue + birdDraw()",
+      "preview": "03_代码/src/assets/characters/bird-blue.png",
+      "status": "实际角色 PNG 预览；代码为运行源"
+    },
+    {
+      "id": "CHAR-BIRD-PURPLE",
+      "name": "小鸟角色-purple",
+      "category": "character",
+      "file": "05_资产管理/美术/角色/预览/bird-purple.png",
+      "runtimeSource": "03_代码/src/index.html#B9.purple + birdDraw()",
+      "preview": "03_代码/src/assets/characters/bird-purple.png",
+      "status": "实际角色 PNG 预览；代码为运行源"
+    },
+    {
+      "id": "SCENE-01",
+      "name": "清晨的草地",
+      "category": "scene",
+      "file": "05_资产管理/美术/场景/预览/morning.png",
+      "runtimeSource": "03_代码/src/index.html#SCENES[]",
+      "preview": "03_代码/src/assets/scenes/morning.png",
+      "status": "实际场景 PNG；代码为运行源"
+    },
+    {
+      "id": "SCENE-02",
+      "name": "正午的湖畔",
+      "category": "scene",
+      "file": "05_资产管理/美术/场景/预览/noon.png",
+      "runtimeSource": "03_代码/src/index.html#SCENES[]",
+      "preview": "03_代码/src/assets/scenes/noon.png",
+      "status": "实际场景 PNG；代码为运行源"
+    },
+    {
+      "id": "SCENE-03",
+      "name": "黄昏的山谷",
+      "category": "scene",
+      "file": "05_资产管理/美术/场景/预览/dusk.png",
+      "runtimeSource": "03_代码/src/index.html#SCENES[]",
+      "preview": "03_代码/src/assets/scenes/dusk.png",
+      "status": "实际场景 PNG；代码为运行源"
+    },
+    {
+      "id": "SCENE-04",
+      "name": "傍晚的海边",
+      "category": "scene",
+      "file": "05_资产管理/美术/场景/预览/evening.png",
+      "runtimeSource": "03_代码/src/index.html#SCENES[]",
+      "preview": "03_代码/src/assets/scenes/evening.png",
+      "status": "实际场景 PNG；代码为运行源"
+    },
+    {
+      "id": "SCENE-05",
+      "name": "雪后的原野",
+      "category": "scene",
+      "file": "05_资产管理/美术/场景/预览/snow.png",
+      "runtimeSource": "03_代码/src/index.html#SCENES[]",
+      "preview": "03_代码/src/assets/scenes/snow.png",
+      "status": "实际场景 PNG；代码为运行源"
+    },
+    {
+      "id": "AUD-TIMER-LOOP",
+      "name": "倒计时循环音效",
+      "category": "audio",
+      "file": "05_资产管理/音频/音效/timer-loop.mp3",
+      "runtimeSource": "03_代码/src/index.html#audio#timerSfx",
+      "preview": "03_代码/src/assets/audio/sfx/timer-loop.mp3",
+      "status": "已整理"
+    },
+    {
+      "id": "ANIM-JUMP-CORRECT",
+      "name": "答对跳跃与庆祝动作",
+      "category": "animation",
+      "file": "03_代码/src/index.html",
+      "runtimeSource": "jumpPose()",
+      "preview": null,
+      "status": "代码内资源；当前调用保持不变",
+      "format": "代码驱动动画"
+    },
+    {
+      "id": "ANIM-JUMP-WRONG",
+      "name": "答错撞击动作",
+      "category": "animation",
+      "file": "03_代码/src/index.html",
+      "runtimeSource": "jumpPose()",
+      "preview": null,
+      "status": "代码内资源；当前调用保持不变",
+      "format": "代码驱动动画"
+    },
+    {
+      "id": "ANIM-BOX-HIT",
+      "name": "正确盲盒开盖反馈",
+      "category": "animation",
+      "file": "03_代码/src/index.html",
+      "runtimeSource": "CSS .block.hit",
+      "preview": null,
+      "status": "代码内资源；当前调用保持不变",
+      "format": "代码驱动动画"
+    },
+    {
+      "id": "ANIM-BOX-MISS",
+      "name": "错误盲盒撞击反馈",
+      "category": "animation",
+      "file": "03_代码/src/index.html",
+      "runtimeSource": "CSS .block.miss",
+      "preview": null,
+      "status": "代码内资源；当前调用保持不变",
+      "format": "代码驱动动画"
+    },
+    {
+      "id": "UI-QUESTION",
+      "name": "题目栏与计时条",
+      "category": "ui",
+      "file": "05_资产管理/美术/UI/game-question-live.png",
+      "runtimeSource": "03_代码/src/index.html#questionBar / #timeTrack",
+      "preview": "03_代码/src/assets/ui/game-question-live.png",
+      "status": "线上游戏 v1.16 实际界面截图；代码为运行源",
+      "format": "HTML/CSS / Canvas"
+    },
+    {
+      "id": "UI-ANSWER",
+      "name": "答案盲盒",
+      "category": "ui",
+      "file": "05_资产管理/美术/UI/game-question-live.png",
+      "runtimeSource": "03_代码/src/index.html#.block",
+      "preview": "03_代码/src/assets/ui/game-question-live.png",
+      "status": "线上游戏 v1.16 实际界面截图；代码为运行源",
+      "format": "HTML/CSS / Canvas"
+    },
+    {
+      "id": "UI-SCORE",
+      "name": "玩家计分卡",
+      "category": "ui",
+      "file": "05_资产管理/美术/UI/game-question-live.png",
+      "runtimeSource": "03_代码/src/index.html#.scoreTag",
+      "preview": "03_代码/src/assets/ui/game-question-live.png",
+      "status": "线上游戏 v1.16 实际界面截图；代码为运行源",
+      "format": "HTML/CSS / Canvas"
+    },
+    {
+      "id": "UI-MENU",
+      "name": "游戏菜单与设置",
+      "category": "ui",
+      "file": "05_资产管理/美术/UI/game-menu-live.png",
+      "runtimeSource": "03_代码/src/index.html#menu",
+      "preview": "03_代码/src/assets/ui/game-menu-live.png",
+      "status": "线上游戏 v1.16 实际界面截图；代码为运行源",
+      "format": "HTML/CSS / Canvas"
+    },
+    {
+      "id": "UI-PREVIEW",
+      "name": "游戏界面查看入口",
+      "category": "ui",
+      "file": "03_代码/src/index.html",
+      "runtimeSource": "页面实际运行",
+      "preview": null,
+      "status": "代码内资源；当前调用保持不变",
+      "format": "HTML/CSS / Canvas"
+    },
+    {
+      "id": "AUD-SFX-CORRECT",
+      "name": "答对音效",
+      "category": "audio",
+      "file": "03_代码/src/index.html",
+      "runtimeSource": "Sfx.right()",
+      "preview": null,
+      "status": "代码内资源；当前调用保持不变",
+      "format": "Web Audio 合成"
+    },
+    {
+      "id": "AUD-SFX-WRONG",
+      "name": "答错音效",
+      "category": "audio",
+      "file": "03_代码/src/index.html",
+      "runtimeSource": "Sfx.wrong()",
+      "preview": null,
+      "status": "代码内资源；当前调用保持不变",
+      "format": "Web Audio 合成"
+    },
+    {
+      "id": "AUD-SFX-JUMP",
+      "name": "跳跃音效",
+      "category": "audio",
+      "file": "03_代码/src/index.html",
+      "runtimeSource": "Sfx.jump()",
+      "preview": null,
+      "status": "代码内资源；当前调用保持不变",
+      "format": "Web Audio 合成"
+    },
+    {
+      "id": "AUD-SFX-COMBO",
+      "name": "连击音效",
+      "category": "audio",
+      "file": "03_代码/src/index.html",
+      "runtimeSource": "Sfx.combo()",
+      "preview": null,
+      "status": "代码内资源；当前调用保持不变",
+      "format": "Web Audio 合成"
+    },
+    {
+      "id": "AUD-SFX-WIN",
+      "name": "胜利音效",
+      "category": "audio",
+      "file": "03_代码/src/index.html",
+      "runtimeSource": "Sfx.win()",
+      "preview": null,
+      "status": "代码内资源；当前调用保持不变",
+      "format": "Web Audio 合成"
+    },
+    {
+      "id": "BANK-QUESTION-POOL",
+      "name": "全学科题目池",
+      "category": "question",
+      "file": "03_代码/src/index.html",
+      "runtimeSource": "Q_POOL",
+      "preview": null,
+      "status": "代码内资源；当前调用保持不变",
+      "format": "内嵌 JavaScript 数据"
+    },
+    {
+      "id": "BANK-LOW-GRADE",
+      "name": "低年级题库",
+      "category": "question",
+      "file": "03_代码/src/index.html",
+      "runtimeSource": "LOW_BANK",
+      "preview": null,
+      "status": "代码内资源；当前调用保持不变",
+      "format": "内嵌 JavaScript 数据"
+    },
+    {
+      "id": "BANK-KNOWLEDGE-POINTS",
+      "name": "学科知识点",
+      "category": "question",
+      "file": "03_代码/src/index.html",
+      "runtimeSource": "KP_TAB",
+      "preview": null,
+      "status": "代码内资源；当前调用保持不变",
+      "format": "内嵌 JavaScript 数据"
+    },
+    {
+      "id": "SCENE-PREVIEW",
+      "name": "游戏场景预览",
+      "category": "SCENES[]",
+      "file": "03_代码/src/index.html",
+      "runtimeSource": "Canvas 实际绘制",
+      "preview": null,
+      "status": "代码内资源；当前调用保持不变"
+    },
+    {
+      "id": "CHAR-PREVIEW",
+      "name": "角色预览（四配色）",
+      "category": "B9ORDER / birdDraw()",
+      "file": "03_代码/src/index.html",
+      "runtimeSource": "Canvas 实际绘制",
+      "preview": null,
+      "status": "代码内资源；当前调用保持不变"
+    }
+  ]
+}

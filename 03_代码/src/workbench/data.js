@@ -1,5 +1,5 @@
 /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
-const WORKBENCH_VERSION = '0.1.0';
+const WORKBENCH_VERSION = '0.2.0';
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: '1.17',

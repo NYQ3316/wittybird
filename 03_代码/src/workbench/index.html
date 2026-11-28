@@ -7,6 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232d72e8'/%3E%3Cpath d='M8 19c4-8 12-8 16 0-5-3-11-3-16 0Z' fill='white'/%3E%3C/svg%3E">
   <title>跳跃答题 · 项目工作台</title>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./resource.css">
 </head>
 <body>
   <main class="app-shell">
@@ -38,6 +39,13 @@
       <div><span class="label">数据口径</span><strong class="warning">反馈已在本地验证，未上线</strong></div>
     </section>
 
+    <section class="resource-section" id="resourceLibrary">
+      <div class="resource-heading"><div><span class="section-kicker">ASSET LIBRARY</span><h2>资源管理</h2><p>分类归档、查看与追踪；角色和场景展示游戏绘制快照，菜单展示游戏截图。题库、动画和合成音效在主文件内联实现，可在游戏中查看。</p></div><a class="resource-link" href="#resourceLibrary">资源库 <b id="resourceCount">0</b></a></div>
+      <div class="resource-toolbar"><div class="resource-tabs" id="resourceTabs" aria-label="资源分类"></div><input id="resourceSearch" type="search" placeholder="搜索资源名称、编号或来源" autocomplete="off"></div>
+      <div class="resource-grid" id="resourceGrid"></div>
+      <div class="empty-state" id="resourceEmpty" hidden><strong>没有匹配资源</strong><span>更换分类或搜索词。</span></div>
+    </section>
+
     <section class="toolbar" aria-label="事项筛选">
       <div class="toolbar-title"><span class="section-kicker">TRACKER</span><h2>事项追踪</h2><span id="resultCount" class="result-count">0 项</span></div>
       <div class="filters">
@@ -55,6 +63,8 @@
     <footer class="footer"><span>数据来源：03_代码/src/workbench/data.js</span><span>状态变更请修改数据文件并提交 Git</span></footer>
   </main>
   <script src="./data.js"></script>
+  <script src="./resource-data.js"></script>
+  <script src="./resource-view.js"></script>
   <script>
     (() => {
       'use strict';
