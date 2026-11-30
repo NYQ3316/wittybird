@@ -54,3 +54,111 @@ const ITEMS = [
   { id: 'DEV-006', category: '功能开发', title: '工作台 GitHub Pages 在线入口', status: STATUS.VERIFIED, priority: '高', owner: '项目负责人', note: '已随 main 推送并通过线上浏览器验收，工作台可在线访问。', file: './index.html', updated: '2026-11-27' },
   { id: 'DEV-007', category: '功能开发', title: '玩法规则与 v1.19 题库同步', status: STATUS.LATER, priority: '低', owner: '玩法开发', note: '题库文档明确标注与当前 v1.16 代码未同步，不并入本轮。', file: '../../01_需求/策划案/题库与规则说明_v1.19.md', updated: '2026-11-27' }
 ];
+
+/* 全局需求树以已提交的游戏 v1.16 为基准；规则决策与实现状态分别记录。 */
+const REQUIREMENT_TREE = [
+  { title: '1. 游戏入口与主界面', items: [
+    ['启动游戏、进入主界面', '已实现'], ['四种游戏模式选择', '未实现'],
+    ['游戏设置入口', '待确认'], ['帮助与操作说明', '部分实现']
+  ] },
+  { title: '2. 开局配置与准备', items: [
+    ['题目数量、年级、科目、人数选择', '部分实现', '竞技模式已有配置，其他模式待开发'],
+    ['2V2 固定人数与队伍划分', '未实现'], ['体感识别与准备状态', '未实现', '网页原型使用按键模拟；真实设备接入待核实'],
+    ['人数不足、识别失败处理', '待确认'], ['角色选择与确认', '未实现', '网页原型没有独立角色选择界面']
+  ] },
+  { title: '3. 题库与题目呈现', items: [
+    ['按年级、科目组织与筛选题目', '已实现'], ['各模式题库与阶段题源', '部分实现', '竞技可筛选；新模式待开发'],
+    ['文字题及题干、答案展示', '已实现'], ['图片题及图片展示', '部分实现', '已有内联 SVG 看图题，外部图片支持待核查'],
+    ['语音题及题目音频播放', '未实现'], ['低年级题目配音', '未实现'],
+    ['中高年级直接阅读', '部分实现', '当前整体以阅读为主'], ['配音适用年级与切换规则', '待确认', '起始年级或当前题目年级待定'],
+    ['无题、题目不足及资源加载失败处理', '部分实现', '完整异常处理待核实']
+  ] },
+  { title: '4. 通用对局流程', items: [
+    ['初始化玩家、进入首题', '已实现'], ['抽题、答案分配及作答计时', '已实现'],
+    ['跳跃输入与有效性判断', '部分实现', '已有按键和触屏模拟'],
+    ['答对穿盒与庆祝反馈', '待确认', '本地 v1.17 新效果尚未纳入线上版本'],
+    ['答错撞击与鼓包反馈', '待确认', '本地 v1.17 新效果尚未纳入线上版本'],
+    ['未撞盲盒处理', '待确认', '本地 v1.17 新效果尚未纳入线上版本'],
+    ['成绩展示、下一题与关卡过场', '已实现'], ['各模式结束后进入对应结果流程', '部分实现', '当前只有竞技结果流程']
+  ] },
+  { title: '5. 竞技模式', items: [
+    ['竞技人数、题数及题库配置', '已实现'], ['正确机会分配', '已实现'],
+    ['得分、扣分与倍率', '已实现'], ['对局结束、成绩与排名', '已实现']
+  ] },
+  { title: '6. 2V2 协作对战模式', items: [
+    ['模式配置与分队', '未实现'], ['生命、淘汰与复活', '未实现', '复活参数与递增含义待确认'],
+    ['双方正确机会分配', '未实现', '分配规则待确认'], ['队伍胜负、同时全灭与僵局处理', '未实现', '平局与防僵局规则待确认']
+  ] },
+  { title: '7. 一站到底模式（名称待确认）', items: [
+    ['模式配置与人数选择', '未实现'], ['答对上升、答错下降、未跳不变', '未实现'],
+    ['高度与排名展示', '未实现'], ['高度边界及同高度结算规则', '未实现', '具体规则待确认']
+  ] },
+  { title: '8. 个人升学模式', items: [
+    ['起始年级、题源与单人准备', '未实现'], ['阶段答题进度与答错机会', '未实现'],
+    ['阶段晋升、题库切换与升学动画', '未实现'], ['毕业、止步与结束表演', '未实现'],
+    ['各阶段阈值、毕业与结算规则', '未实现', '具体规则与题源待确认']
+  ] },
+  { title: '9. 结算后与对局中断', items: [
+    ['再来一局、返回选择界面', '已实现'], ['各模式重开与配置保留规则', '部分实现', '竞技可重开，新模式待开发'],
+    ['暂停、继续与主动退出', '待确认'], ['体感断流与恢复', '待确认']
+  ] },
+  { title: '10. 游戏资源与表现', items: [
+    ['角色造型与配件', '部分实现', '现为程序绘制'],
+    ['身体动作与面部表情', '部分实现', '后续拟用序列帧，身体与面部动画独立'],
+    ['游戏场景与 UI', '部分实现', '已有程序表现'], ['题目图形与语音素材', '部分实现', '已有图形，题目语音待制作'],
+    ['音效与倒计时音频', '已实现']
+  ] }
+];
+
+/* 使用原生 details 提供键盘可操作的展开收起，不影响原事项清单。 */
+document.addEventListener('DOMContentLoaded', () => {
+  const resource = document.getElementById('resourceLibrary');
+  if (!resource || document.getElementById('requirementTree')) return;
+  const style = document.createElement('style');
+  style.textContent = `
+    .requirement-tree{margin:24px 0;padding:24px;border:1px solid #dce4ee;border-radius:18px;background:#fff;color:#14253d;box-shadow:0 12px 30px rgba(19,52,88,.07)}
+    .requirement-tree h2{margin:0 0 8px;font-size:22px}.requirement-tree p{margin:0 0 16px;color:#586b82;line-height:1.6}
+    .requirement-tree details{border-top:1px solid #dce4ee}.requirement-tree summary{padding:14px 4px;cursor:pointer;font-weight:700;line-height:1.5}
+    .requirement-tree summary:focus-visible{outline:3px solid #2d72e8;outline-offset:2px}.requirement-tree ul{list-style:none;padding:0 4px 12px;margin:0}
+    .requirement-tree li{display:flex;flex-wrap:wrap;gap:6px 12px;padding:8px 0;line-height:1.5}.requirement-tree .req-name{flex:1 1 190px;min-width:0;overflow-wrap:anywhere}
+    .requirement-tree .req-state{font-weight:700;white-space:nowrap}.requirement-tree .req-done{color:#087154}.requirement-tree .req-partial{color:#895100}.requirement-tree .req-unimplemented{color:#af3434}.requirement-tree .req-unknown{color:#5841a0}.requirement-tree .req-note{flex-basis:100%;color:#586b82;font-size:13px}
+    @media(max-width:600px){.requirement-tree{padding:16px;margin:16px 0}.requirement-tree summary{min-height:44px;box-sizing:border-box}.requirement-tree li{gap:4px 8px}}
+  `;
+  document.head.appendChild(style);
+  const section = document.createElement('section');
+  section.id = 'requirementTree';
+  section.className = 'requirement-tree';
+  section.setAttribute('aria-labelledby', 'requirementTreeTitle');
+  const heading = document.createElement('h2');
+  heading.id = 'requirementTreeTitle';
+  heading.textContent = '全局需求树';
+  const caption = document.createElement('p');
+  caption.textContent = '状态为 2026-11-30 对已提交游戏 v1.16 的盘点，不代表验收通过；后续需重新核对更新，规则待确认另行标注。';
+  section.append(heading, caption);
+  REQUIREMENT_TREE.forEach((group) => {
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = group.title;
+    const list = document.createElement('ul');
+    group.items.forEach(([name, status, note]) => {
+      const item = document.createElement('li');
+      const label = document.createElement('span');
+      label.className = 'req-name';
+      label.textContent = name;
+      const state = document.createElement('span');
+      state.className = `req-state ${{ '已实现': 'req-done', '部分实现': 'req-partial', '未实现': 'req-unimplemented', '待确认': 'req-unknown' }[status]}`;
+      state.textContent = status;
+      item.append(label, state);
+      if (note) {
+        const description = document.createElement('span');
+        description.className = 'req-note';
+        description.textContent = note;
+        item.appendChild(description);
+      }
+      list.appendChild(item);
+    });
+    details.append(summary, list);
+    section.appendChild(details);
+  });
+  resource.before(section);
+});
