@@ -161,4 +161,76 @@ document.addEventListener('DOMContentLoaded', () => {
     section.appendChild(details);
   });
   resource.before(section);
+
+  const toolbar = document.querySelector('.toolbar');
+  const summary = document.querySelector('.summary-grid');
+  const project = document.querySelector('.project-strip');
+  const tabs = document.getElementById('categoryTabs');
+  const grid = document.getElementById('itemGrid');
+  const empty = document.getElementById('emptyState');
+  if (!toolbar || !summary || !project || !tabs || !grid || !empty) return;
+
+  const tracker = document.createElement('section');
+  tracker.id = 'trackerPanel';
+  tracker.setAttribute('aria-label', '事项追踪');
+  toolbar.before(tracker);
+  tracker.append(summary, toolbar, tabs, grid, empty);
+
+  const dashboard = document.createElement('section');
+  dashboard.className = 'module-dashboard';
+  dashboard.setAttribute('aria-label', '工作台模块');
+  const requirementCount = REQUIREMENT_TREE.reduce((total, group) => total + group.items.length, 0);
+  const requirementStates = ['已实现', '部分实现', '未实现', '待确认'].map((status) =>
+    `${status} ${REQUIREMENT_TREE.reduce((total, group) => total + group.items.filter((item) => item[1] === status).length, 0)}`
+  ).join(' · ');
+  const activeCount = ITEMS.filter((item) => item.status === STATUS.ACTIVE).length;
+  const todoCount = ITEMS.filter((item) => item.status === STATUS.TODO).length;
+  const resourceSummary = typeof RESOURCES !== 'undefined' && Array.isArray(RESOURCES)
+    ? `已登记 ${RESOURCES.length} 项资源`
+    : '查看资源分类与详情';
+  dashboard.innerHTML = `
+    <button type="button" class="module-card" data-panel="requirementTree"><span class="module-kicker">REQUIREMENTS</span><strong>全局需求树</strong><span>${REQUIREMENT_TREE.length} 个分类 · ${requirementCount} 项需求</span><span>${requirementStates}</span><small>查看需求与实现状态 →</small></button>
+    <button type="button" class="module-card" data-panel="resourceLibrary"><span class="module-kicker">ASSET LIBRARY</span><strong>资源库</strong><span>${resourceSummary}</span><small>查看资源分类与详情 →</small></button>
+    <button type="button" class="module-card" data-panel="trackerPanel"><span class="module-kicker">TRACKER</span><strong>事项追踪</strong><span>${ITEMS.length} 项事项 · 进行中 ${activeCount} · 待处理 ${todoCount}</span><small>查看事项与进展 →</small></button>`;
+  section.before(dashboard);
+
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'module-back';
+  back.textContent = '← 返回工作台首页';
+  back.hidden = true;
+  dashboard.before(back);
+  const panels = [section, resource, tracker];
+  let lastCard = null;
+  const showPanel = (panel) => {
+    dashboard.hidden = Boolean(panel);
+    project.hidden = Boolean(panel);
+    back.hidden = !panel;
+    panels.forEach((item) => { item.hidden = item !== panel; });
+    if (panel) back.focus();
+    else if (lastCard) lastCard.focus();
+  };
+  const panelFromState = (state) => state && state.workbenchPanel
+    ? panels.find((panel) => panel.id === state.workbenchPanel) || null
+    : null;
+  dashboard.addEventListener('click', (event) => {
+    const card = event.target.closest('button[data-panel]');
+    if (!card) return;
+    lastCard = card;
+    const panel = panels.find((item) => item.id === card.dataset.panel);
+    if (!panel) return;
+    history.pushState({ workbenchPanel: panel.id }, '');
+    showPanel(panel);
+    window.scrollTo(0, 0);
+  });
+  back.addEventListener('click', () => history.back());
+  window.addEventListener('popstate', (event) => {
+    const panel = panelFromState(event.state);
+    if (panel) lastCard = dashboard.querySelector(`[data-panel="${panel.id}"]`);
+    showPanel(panel);
+    window.scrollTo(0, 0);
+  });
+  const initialPanel = panelFromState(history.state);
+  if (initialPanel) lastCard = dashboard.querySelector(`[data-panel="${initialPanel.id}"]`);
+  showPanel(initialPanel);
 });
