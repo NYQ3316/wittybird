@@ -107,6 +107,39 @@ const REQUIREMENT_TREE = [
     ['身体动作与面部表情', '部分实现', '后续拟用序列帧，身体与面部动画独立'],
     ['游戏场景与 UI', '部分实现', '已有程序表现'], ['题目图形与语音素材', '部分实现', '已有图形，题目语音待制作'],
     ['音效与倒计时音频', '已实现']
+  ] },
+  { title: '11. 遥控器界面操作', items: [
+    ['方向键切换焦点与清晰焦点反馈', '未实现', '网页原型菜单未实现方向键焦点导航；真机适配待验证'],
+    ['确认键选择及配置操作', '未实现', '网页原型菜单使用指针操作；平台按键映射待确认'],
+    ['返回键、暂停及退出操作', '未实现', '网页原型未实现遥控器返回键操作；平台按键规则待确认'],
+    ['各页面遥控器操作与边界校验', '待确认', '需覆盖菜单、配置、结算及异常场景']
+  ] },
+  { title: '12. 游戏中体感操作', items: [
+    ['多人独立识别与玩家位置映射', '待确认', '目标支持 1～4 人；设备接入和映射待验证'],
+    ['跳跃识别、输入映射与作答判定', '部分实现', '网页已有键盘和触屏模拟，真实体感接入待验证'],
+    ['多人同时动作与重复输入处理', '待确认', '需验证设备输入及每题有效次数'],
+    ['识别丢失、重新进入与恢复', '待确认', '断流处理及恢复规则待确认'],
+    ['真机识别准确性、响应与反馈', '待确认', '真实设备未验收']
+  ] },
+  { title: '13. 数据埋点', items: [
+    ['游戏进入、退出与基础信息上报', '未实现', '已提交网页原型未发现正式埋点上报；平台接口待确认'],
+    ['模式、人数和开局信息上报', '未实现', '已提交网页原型未发现正式埋点上报；字段口径待确认'],
+    ['对局、答题与结算数据上报', '未实现', '已提交网页原型未发现正式埋点上报；事件与触发时机待确认'],
+    ['暂停、继续及异常退出数据上报', '未实现', '已提交网页原型未发现正式埋点上报；异常边界待确认'],
+    ['埋点校验与平台联调', '待确认', '需核对项目埋点规范及接入方式']
+  ] },
+  { title: '14. 卡路里上报', items: [
+    ['卡路里数据获取与玩家关联', '待确认', '数据来源和玩家标识口径待确认'],
+    ['卡路里计算口径与上报时机', '待确认', '计算责任、单位及上报周期待确认'],
+    ['卡路里数据上报与异常处理', '待确认', '平台接口及中断补报规则待确认'],
+    ['卡路里上报联调与验收', '待确认', '真机数据和平台接收结果待验证']
+  ] },
+  { title: '15. 移植团结引擎', items: [
+    ['引擎工程与目标平台构建', '待确认', '仓库网页原型不代表目标引擎工程完成'],
+    ['游戏流程、玩法与题库迁移', '待确认', '讨论稿提及现有团结代码，实际工程和迁移进度待核实'],
+    ['遥控器、体感与平台能力接入', '待确认', '设备 SDK 和平台接口待确认'],
+    ['素材、动画及音频适配', '待确认', '资源替换与引擎导入规范待核实'],
+    ['目标设备性能、构建与真机验收', '待确认', '性能指标及设备测试结果待确认']
   ] }
 ];
 
@@ -118,8 +151,9 @@ document.addEventListener('DOMContentLoaded', () => {
   style.textContent = `
     .requirement-tree{margin:24px 0;padding:24px;border:1px solid #dce4ee;border-radius:18px;background:#fff;color:#14253d;box-shadow:0 12px 30px rgba(19,52,88,.07)}
     .requirement-tree h2{margin:0 0 8px;font-size:22px}.requirement-tree p{margin:0 0 16px;color:#586b82;line-height:1.6}
-    .requirement-tree details{border-top:1px solid #dce4ee}.requirement-tree summary{padding:14px 4px;cursor:pointer;font-weight:700;line-height:1.5}
-    .requirement-tree summary:focus-visible{outline:3px solid #2d72e8;outline-offset:2px}.requirement-tree ul{list-style:none;padding:0 4px 12px;margin:0}
+    .requirement-tree .req-filter{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 8px;font-weight:700}.requirement-tree select{min-height:44px;max-width:100%;padding:8px 36px 8px 12px;border:1px solid #9aaec4;border-radius:8px;background:#fff;color:#14253d;font:inherit}.requirement-tree select:focus-visible,.requirement-tree summary:focus-visible{outline:3px solid #2d72e8;outline-offset:2px}
+    .requirement-tree .req-filter-info{font-size:13px}.requirement-tree details{border-top:1px solid #dce4ee}.requirement-tree summary{padding:14px 4px;cursor:pointer;font-weight:700;line-height:1.5}.requirement-tree .req-group-title{margin-right:10px}.requirement-tree .req-counts{display:inline-flex;flex-wrap:wrap;gap:5px;vertical-align:middle;font-size:12px}.requirement-tree .req-count{padding:2px 7px;border-radius:6px;background:#edf2f7;white-space:nowrap}.requirement-tree .req-count.req-partial{background:#fff1d7}.requirement-tree .req-count.req-unimplemented{background:#fde8e8}.requirement-tree .req-count.req-unknown{background:#eee8fb}
+    .requirement-tree ul{list-style:none;padding:0 4px 12px;margin:0}.requirement-tree [hidden]{display:none}
     .requirement-tree li{display:flex;flex-wrap:wrap;gap:6px 12px;padding:8px 0;line-height:1.5}.requirement-tree .req-name{flex:1 1 190px;min-width:0;overflow-wrap:anywhere}
     .requirement-tree .req-state{font-weight:700;white-space:nowrap}.requirement-tree .req-done{color:#087154}.requirement-tree .req-partial{color:#895100}.requirement-tree .req-unimplemented{color:#af3434}.requirement-tree .req-unknown{color:#5841a0}.requirement-tree .req-note{flex-basis:100%;color:#586b82;font-size:13px}
     @media(max-width:600px){.requirement-tree{padding:16px;margin:16px 0}.requirement-tree summary{min-height:44px;box-sizing:border-box}.requirement-tree li{gap:4px 8px}}
@@ -135,18 +169,57 @@ document.addEventListener('DOMContentLoaded', () => {
   const caption = document.createElement('p');
   caption.textContent = '状态为 2026-11-30 对已提交游戏 v1.16 的盘点，不代表验收通过；后续需重新核对更新，规则待确认另行标注。';
   section.append(heading, caption);
+  const statuses = ['已实现', '部分实现', '未实现', '待确认'];
+  const stateClasses = { '已实现': 'req-done', '部分实现': 'req-partial', '未实现': 'req-unimplemented', '待确认': 'req-unknown' };
+  const filterLabel = document.createElement('label');
+  filterLabel.className = 'req-filter';
+  filterLabel.append('状态筛选');
+  const filter = document.createElement('select');
+  [['all', '全部'], ['attention', '需关注（未实现、部分实现、待确认）'], ...statuses.map((status) => [status, status])].forEach(([value, text]) => {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = text;
+    filter.appendChild(option);
+  });
+  filterLabel.appendChild(filter);
+  const filterInfo = document.createElement('p');
+  filterInfo.className = 'req-filter-info';
+  filterInfo.textContent = '模块概况始终统计该模块全部事项；筛选仅影响显示的模块和事项，不改变统计口径。需关注包含未实现、部分实现和待确认。';
+  const emptyRequirements = document.createElement('p');
+  emptyRequirements.textContent = '没有符合当前筛选条件的事项。';
+  emptyRequirements.hidden = true;
+  emptyRequirements.setAttribute('role', 'status');
+  section.append(filterLabel, filterInfo, emptyRequirements);
+  const groups = [];
   REQUIREMENT_TREE.forEach((group) => {
     const details = document.createElement('details');
     const summary = document.createElement('summary');
-    summary.textContent = group.title;
+    const title = document.createElement('span');
+    title.className = 'req-group-title';
+    title.textContent = group.title;
+    const counts = document.createElement('span');
+    counts.className = 'req-counts';
+    const total = document.createElement('span');
+    total.className = 'req-count';
+    total.textContent = `总计 ${group.items.length}`;
+    counts.appendChild(total);
+    statuses.forEach((status) => {
+      const count = group.items.filter((item) => item[1] === status).length;
+      const badge = document.createElement('span');
+      badge.className = `req-count ${stateClasses[status]}`;
+      badge.textContent = `${status} ${count}`;
+      counts.appendChild(badge);
+    });
+    summary.append(title, counts);
     const list = document.createElement('ul');
+    const entries = [];
     group.items.forEach(([name, status, note]) => {
       const item = document.createElement('li');
       const label = document.createElement('span');
       label.className = 'req-name';
       label.textContent = name;
       const state = document.createElement('span');
-      state.className = `req-state ${{ '已实现': 'req-done', '部分实现': 'req-partial', '未实现': 'req-unimplemented', '待确认': 'req-unknown' }[status]}`;
+      state.className = `req-state ${stateClasses[status]}`;
       state.textContent = status;
       item.append(label, state);
       if (note) {
@@ -156,9 +229,25 @@ document.addEventListener('DOMContentLoaded', () => {
         item.appendChild(description);
       }
       list.appendChild(item);
+      entries.push({ item, status });
     });
     details.append(summary, list);
     section.appendChild(details);
+    groups.push({ details, entries });
+  });
+  filter.addEventListener('change', () => {
+    let visibleGroups = 0;
+    groups.forEach(({ details, entries }) => {
+      let matches = 0;
+      entries.forEach(({ item, status }) => {
+        const visible = filter.value === 'all' || (filter.value === 'attention' ? status !== '已实现' : status === filter.value);
+        item.hidden = !visible;
+        if (visible) matches += 1;
+      });
+      details.hidden = matches === 0;
+      if (matches) visibleGroups += 1;
+    });
+    emptyRequirements.hidden = visibleGroups !== 0;
   });
   resource.before(section);
 
