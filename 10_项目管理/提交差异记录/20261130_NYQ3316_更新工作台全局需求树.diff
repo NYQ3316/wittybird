@@ -1,0 +1,128 @@
+commit e498992b2f661dddd2dbf743146f6ec8ddd1a591
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Nov 30 18:01:59 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Nov 30 18:01:59 2026 +0800
+
+    鏇存柊宸ヤ綔鍙板叏灞€闇€姹傛爲
+
+M	03_浠ｇ爜/src/workbench/data.js
+ 03_浠ｇ爜/src/workbench/data.js | 108 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 108 insertions(+)
+
+diff --git a/03_浠ｇ爜/src/workbench/data.js b/03_浠ｇ爜/src/workbench/data.js
+index c651a63..657bf13 100644
+--- a/03_浠ｇ爜/src/workbench/data.js
++++ b/03_浠ｇ爜/src/workbench/data.js
+@@ -54,3 +54,111 @@ const ITEMS = [
+   { id: 'DEV-006', category: '鍔熻兘寮€鍙?, title: '宸ヤ綔鍙?GitHub Pages 鍦ㄧ嚎鍏ュ彛', status: STATUS.VERIFIED, priority: '楂?, owner: '椤圭洰璐熻矗浜?, note: '宸查殢 main 鎺ㄩ€佸苟閫氳繃绾夸笂娴忚鍣ㄩ獙鏀讹紝宸ヤ綔鍙板彲鍦ㄧ嚎璁块棶銆?, file: './index.html', updated: '2026-11-27' },
+   { id: 'DEV-007', category: '鍔熻兘寮€鍙?, title: '鐜╂硶瑙勫垯涓?v1.19 棰樺簱鍚屾', status: STATUS.LATER, priority: '浣?, owner: '鐜╂硶寮€鍙?, note: '棰樺簱鏂囨。鏄庣‘鏍囨敞涓庡綋鍓?v1.16 浠ｇ爜鏈悓姝ワ紝涓嶅苟鍏ユ湰杞€?, file: '../../01_闇€姹?绛栧垝妗?棰樺簱涓庤鍒欒鏄巁v1.19.md', updated: '2026-11-27' }
+ ];
++
++/* 鍏ㄥ眬闇€姹傛爲浠ュ凡鎻愪氦鐨勬父鎴?v1.16 涓哄熀鍑嗭紱瑙勫垯鍐崇瓥涓庡疄鐜扮姸鎬佸垎鍒褰曘€?*/
++const REQUIREMENT_TREE = [
++  { title: '1. 娓告垙鍏ュ彛涓庝富鐣岄潰', items: [
++    ['鍚姩娓告垙銆佽繘鍏ヤ富鐣岄潰', '宸插疄鐜?], ['鍥涚娓告垙妯″紡閫夋嫨', '鏈疄鐜?],
++    ['娓告垙璁剧疆鍏ュ彛', '寰呯‘璁?], ['甯姪涓庢搷浣滆鏄?, '閮ㄥ垎瀹炵幇']
++  ] },
++  { title: '2. 寮€灞€閰嶇疆涓庡噯澶?, items: [
++    ['棰樼洰鏁伴噺銆佸勾绾с€佺鐩€佷汉鏁伴€夋嫨', '閮ㄥ垎瀹炵幇', '绔炴妧妯″紡宸叉湁閰嶇疆锛屽叾浠栨ā寮忓緟寮€鍙?],
++    ['2V2 鍥哄畾浜烘暟涓庨槦浼嶅垝鍒?, '鏈疄鐜?], ['浣撴劅璇嗗埆涓庡噯澶囩姸鎬?, '鏈疄鐜?, '缃戦〉鍘熷瀷浣跨敤鎸夐敭妯℃嫙锛涚湡瀹炶澶囨帴鍏ュ緟鏍稿疄'],
++    ['浜烘暟涓嶈冻銆佽瘑鍒け璐ュ鐞?, '寰呯‘璁?], ['瑙掕壊閫夋嫨涓庣‘璁?, '鏈疄鐜?, '缃戦〉鍘熷瀷娌℃湁鐙珛瑙掕壊閫夋嫨鐣岄潰']
++  ] },
++  { title: '3. 棰樺簱涓庨鐩憟鐜?, items: [
++    ['鎸夊勾绾с€佺鐩粍缁囦笌绛涢€夐鐩?, '宸插疄鐜?], ['鍚勬ā寮忛搴撲笌闃舵棰樻簮', '閮ㄥ垎瀹炵幇', '绔炴妧鍙瓫閫夛紱鏂版ā寮忓緟寮€鍙?],
++    ['鏂囧瓧棰樺強棰樺共銆佺瓟妗堝睍绀?, '宸插疄鐜?], ['鍥剧墖棰樺強鍥剧墖灞曠ず', '閮ㄥ垎瀹炵幇', '宸叉湁鍐呰仈 SVG 鐪嬪浘棰橈紝澶栭儴鍥剧墖鏀寔寰呮牳鏌?],
++    ['璇煶棰樺強棰樼洰闊抽鎾斁', '鏈疄鐜?], ['浣庡勾绾ч鐩厤闊?, '鏈疄鐜?],
++    ['涓珮骞寸骇鐩存帴闃呰', '閮ㄥ垎瀹炵幇', '褰撳墠鏁翠綋浠ラ槄璇讳负涓?], ['閰嶉煶閫傜敤骞寸骇涓庡垏鎹㈣鍒?, '寰呯‘璁?, '璧峰骞寸骇鎴栧綋鍓嶉鐩勾绾у緟瀹?],
++    ['鏃犻銆侀鐩笉瓒冲強璧勬簮鍔犺浇澶辫触澶勭悊', '閮ㄥ垎瀹炵幇', '瀹屾暣寮傚父澶勭悊寰呮牳瀹?]
++  ] },
++  { title: '4. 閫氱敤瀵瑰眬娴佺▼', items: [
++    ['鍒濆鍖栫帺瀹躲€佽繘鍏ラ棰?, '宸插疄鐜?], ['鎶介銆佺瓟妗堝垎閰嶅強浣滅瓟璁℃椂', '宸插疄鐜?],
++    ['璺宠穬杈撳叆涓庢湁鏁堟€у垽鏂?, '閮ㄥ垎瀹炵幇', '宸叉湁鎸夐敭鍜岃Е灞忔ā鎷?],
++    ['绛斿绌跨洅涓庡簡绁濆弽棣?, '寰呯‘璁?, '鏈湴 v1.17 鏂版晥鏋滃皻鏈撼鍏ョ嚎涓婄増鏈?],
++    ['绛旈敊鎾炲嚮涓庨紦鍖呭弽棣?, '寰呯‘璁?, '鏈湴 v1.17 鏂版晥鏋滃皻鏈撼鍏ョ嚎涓婄増鏈?],
++    ['鏈挒鐩茬洅澶勭悊', '寰呯‘璁?, '鏈湴 v1.17 鏂版晥鏋滃皻鏈撼鍏ョ嚎涓婄増鏈?],
++    ['鎴愮哗灞曠ず銆佷笅涓€棰樹笌鍏冲崱杩囧満', '宸插疄鐜?], ['鍚勬ā寮忕粨鏉熷悗杩涘叆瀵瑰簲缁撴灉娴佺▼', '閮ㄥ垎瀹炵幇', '褰撳墠鍙湁绔炴妧缁撴灉娴佺▼']
++  ] },
++  { title: '5. 绔炴妧妯″紡', items: [
++    ['绔炴妧浜烘暟銆侀鏁板強棰樺簱閰嶇疆', '宸插疄鐜?], ['姝ｇ‘鏈轰細鍒嗛厤', '宸插疄鐜?],
++    ['寰楀垎銆佹墸鍒嗕笌鍊嶇巼', '宸插疄鐜?], ['瀵瑰眬缁撴潫銆佹垚缁╀笌鎺掑悕', '宸插疄鐜?]
++  ] },
++  { title: '6. 2V2 鍗忎綔瀵规垬妯″紡', items: [
++    ['妯″紡閰嶇疆涓庡垎闃?, '鏈疄鐜?], ['鐢熷懡銆佹窐姹颁笌澶嶆椿', '鏈疄鐜?, '澶嶆椿鍙傛暟涓庨€掑鍚箟寰呯‘璁?],
++    ['鍙屾柟姝ｇ‘鏈轰細鍒嗛厤', '鏈疄鐜?, '鍒嗛厤瑙勫垯寰呯‘璁?], ['闃熶紞鑳滆礋銆佸悓鏃跺叏鐏笌鍍靛眬澶勭悊', '鏈疄鐜?, '骞冲眬涓庨槻鍍靛眬瑙勫垯寰呯‘璁?]
++  ] },
++  { title: '7. 涓€绔欏埌搴曟ā寮忥紙鍚嶇О寰呯‘璁わ級', items: [
++    ['妯″紡閰嶇疆涓庝汉鏁伴€夋嫨', '鏈疄鐜?], ['绛斿涓婂崌銆佺瓟閿欎笅闄嶃€佹湭璺充笉鍙?, '鏈疄鐜?],
++    ['楂樺害涓庢帓鍚嶅睍绀?, '鏈疄鐜?], ['楂樺害杈圭晫鍙婂悓楂樺害缁撶畻瑙勫垯', '鏈疄鐜?, '鍏蜂綋瑙勫垯寰呯‘璁?]
++  ] },
++  { title: '8. 涓汉鍗囧妯″紡', items: [
++    ['璧峰骞寸骇銆侀婧愪笌鍗曚汉鍑嗗', '鏈疄鐜?], ['闃舵绛旈杩涘害涓庣瓟閿欐満浼?, '鏈疄鐜?],
++    ['闃舵鏅嬪崌銆侀搴撳垏鎹笌鍗囧鍔ㄧ敾', '鏈疄鐜?], ['姣曚笟銆佹姝ヤ笌缁撴潫琛ㄦ紨', '鏈疄鐜?],
++    ['鍚勯樁娈甸槇鍊笺€佹瘯涓氫笌缁撶畻瑙勫垯', '鏈疄鐜?, '鍏蜂綋瑙勫垯涓庨婧愬緟纭']
++  ] },
++  { title: '9. 缁撶畻鍚庝笌瀵瑰眬涓柇', items: [
++    ['鍐嶆潵涓€灞€銆佽繑鍥為€夋嫨鐣岄潰', '宸插疄鐜?], ['鍚勬ā寮忛噸寮€涓庨厤缃繚鐣欒鍒?, '閮ㄥ垎瀹炵幇', '绔炴妧鍙噸寮€锛屾柊妯″紡寰呭紑鍙?],
++    ['鏆傚仠銆佺户缁笌涓诲姩閫€鍑?, '寰呯‘璁?], ['浣撴劅鏂祦涓庢仮澶?, '寰呯‘璁?]
++  ] },
++  { title: '10. 娓告垙璧勬簮涓庤〃鐜?, items: [
++    ['瑙掕壊閫犲瀷涓庨厤浠?, '閮ㄥ垎瀹炵幇', '鐜颁负绋嬪簭缁樺埗'],
++    ['韬綋鍔ㄤ綔涓庨潰閮ㄨ〃鎯?, '閮ㄥ垎瀹炵幇', '鍚庣画鎷熺敤搴忓垪甯э紝韬綋涓庨潰閮ㄥ姩鐢荤嫭绔?],
++    ['娓告垙鍦烘櫙涓?UI', '閮ㄥ垎瀹炵幇', '宸叉湁绋嬪簭琛ㄧ幇'], ['棰樼洰鍥惧舰涓庤闊崇礌鏉?, '閮ㄥ垎瀹炵幇', '宸叉湁鍥惧舰锛岄鐩闊冲緟鍒朵綔'],
++    ['闊虫晥涓庡€掕鏃堕煶棰?, '宸插疄鐜?]
++  ] }
++];
++
++/* 浣跨敤鍘熺敓 details 鎻愪緵閿洏鍙搷浣滅殑灞曞紑鏀惰捣锛屼笉褰卞搷鍘熶簨椤规竻鍗曘€?*/
++document.addEventListener('DOMContentLoaded', () => {
++  const resource = document.getElementById('resourceLibrary');
++  if (!resource || document.getElementById('requirementTree')) return;
++  const style = document.createElement('style');
++  style.textContent = `
++    .requirement-tree{margin:24px 0;padding:24px;border:1px solid #dce4ee;border-radius:18px;background:#fff;color:#14253d;box-shadow:0 12px 30px rgba(19,52,88,.07)}
++    .requirement-tree h2{margin:0 0 8px;font-size:22px}.requirement-tree p{margin:0 0 16px;color:#586b82;line-height:1.6}
++    .requirement-tree details{border-top:1px solid #dce4ee}.requirement-tree summary{padding:14px 4px;cursor:pointer;font-weight:700;line-height:1.5}
++    .requirement-tree summary:focus-visible{outline:3px solid #2d72e8;outline-offset:2px}.requirement-tree ul{list-style:none;padding:0 4px 12px;margin:0}
++    .requirement-tree li{display:flex;flex-wrap:wrap;gap:6px 12px;padding:8px 0;line-height:1.5}.requirement-tree .req-name{flex:1 1 190px;min-width:0;overflow-wrap:anywhere}
++    .requirement-tree .req-state{font-weight:700;white-space:nowrap}.requirement-tree .req-done{color:#087154}.requirement-tree .req-partial{color:#895100}.requirement-tree .req-unimplemented{color:#af3434}.requirement-tree .req-unknown{color:#5841a0}.requirement-tree .req-note{flex-basis:100%;color:#586b82;font-size:13px}
++    @media(max-width:600px){.requirement-tree{padding:16px;margin:16px 0}.requirement-tree summary{min-height:44px;box-sizing:border-box}.requirement-tree li{gap:4px 8px}}
++  `;
++  document.head.appendChild(style);
++  const section = document.createElement('section');
++  section.id = 'requirementTree';
++  section.className = 'requirement-tree';
++  section.setAttribute('aria-labelledby', 'requirementTreeTitle');
++  const heading = document.createElement('h2');
++  heading.id = 'requirementTreeTitle';
++  heading.textContent = '鍏ㄥ眬闇€姹傛爲';
++  const caption = document.createElement('p');
++  caption.textContent = '鐘舵€佷负 2026-11-30 瀵瑰凡鎻愪氦娓告垙 v1.16 鐨勭洏鐐癸紝涓嶄唬琛ㄩ獙鏀堕€氳繃锛涘悗缁渶閲嶆柊鏍稿鏇存柊锛岃鍒欏緟纭鍙﹁鏍囨敞銆?;
++  section.append(heading, caption);
++  REQUIREMENT_TREE.forEach((group) => {
++    const details = document.createElement('details');
++    const summary = document.createElement('summary');
++    summary.textContent = group.title;
++    const list = document.createElement('ul');
++    group.items.forEach(([name, status, note]) => {
++      const item = document.createElement('li');
++      const label = document.createElement('span');
++      label.className = 'req-name';
++      label.textContent = name;
++      const state = document.createElement('span');
++      state.className = `req-state ${{ '宸插疄鐜?: 'req-done', '閮ㄥ垎瀹炵幇': 'req-partial', '鏈疄鐜?: 'req-unimplemented', '寰呯‘璁?: 'req-unknown' }[status]}`;
++      state.textContent = status;
++      item.append(label, state);
++      if (note) {
++        const description = document.createElement('span');
++        description.className = 'req-note';
++        description.textContent = note;
++        item.appendChild(description);
++      }
++      list.appendChild(item);
++    });
++    details.append(summary, list);
++    section.appendChild(details);
++  });
++  resource.before(section);
++});
