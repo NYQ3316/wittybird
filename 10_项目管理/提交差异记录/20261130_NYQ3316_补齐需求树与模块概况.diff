@@ -1,0 +1,153 @@
+commit f18302bdfe2ec7d46303600ac8eaabd79f2b8eb7
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Nov 30 19:00:40 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Nov 30 19:00:40 2026 +0800
+
+    琛ラ綈闇€姹傛爲骞跺睍绀烘ā鍧楃姸鎬佹鍐?
+M	03_浠ｇ爜/src/workbench/data.js
+ 03_浠ｇ爜/src/workbench/data.js | 97 +++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 93 insertions(+), 4 deletions(-)
+
+diff --git a/03_浠ｇ爜/src/workbench/data.js b/03_浠ｇ爜/src/workbench/data.js
+index 75b11ae..51a9b40 100644
+--- a/03_浠ｇ爜/src/workbench/data.js
++++ b/03_浠ｇ爜/src/workbench/data.js
+@@ -107,6 +107,39 @@ const REQUIREMENT_TREE = [
+     ['韬綋鍔ㄤ綔涓庨潰閮ㄨ〃鎯?, '閮ㄥ垎瀹炵幇', '鍚庣画鎷熺敤搴忓垪甯э紝韬綋涓庨潰閮ㄥ姩鐢荤嫭绔?],
+     ['娓告垙鍦烘櫙涓?UI', '閮ㄥ垎瀹炵幇', '宸叉湁绋嬪簭琛ㄧ幇'], ['棰樼洰鍥惧舰涓庤闊崇礌鏉?, '閮ㄥ垎瀹炵幇', '宸叉湁鍥惧舰锛岄鐩闊冲緟鍒朵綔'],
+     ['闊虫晥涓庡€掕鏃堕煶棰?, '宸插疄鐜?]
++  ] },
++  { title: '11. 閬ユ帶鍣ㄧ晫闈㈡搷浣?, items: [
++    ['鏂瑰悜閿垏鎹㈢劍鐐逛笌娓呮櫚鐒︾偣鍙嶉', '鏈疄鐜?, '缃戦〉鍘熷瀷鑿滃崟鏈疄鐜版柟鍚戦敭鐒︾偣瀵艰埅锛涚湡鏈洪€傞厤寰呴獙璇?],
++    ['纭閿€夋嫨鍙婇厤缃搷浣?, '鏈疄鐜?, '缃戦〉鍘熷瀷鑿滃崟浣跨敤鎸囬拡鎿嶄綔锛涘钩鍙版寜閿槧灏勫緟纭'],
++    ['杩斿洖閿€佹殏鍋滃強閫€鍑烘搷浣?, '鏈疄鐜?, '缃戦〉鍘熷瀷鏈疄鐜伴仴鎺у櫒杩斿洖閿搷浣滐紱骞冲彴鎸夐敭瑙勫垯寰呯‘璁?],
++    ['鍚勯〉闈㈤仴鎺у櫒鎿嶄綔涓庤竟鐣屾牎楠?, '寰呯‘璁?, '闇€瑕嗙洊鑿滃崟銆侀厤缃€佺粨绠楀強寮傚父鍦烘櫙']
++  ] },
++  { title: '12. 娓告垙涓綋鎰熸搷浣?, items: [
++    ['澶氫汉鐙珛璇嗗埆涓庣帺瀹朵綅缃槧灏?, '寰呯‘璁?, '鐩爣鏀寔 1锝? 浜猴紱璁惧鎺ュ叆鍜屾槧灏勫緟楠岃瘉'],
++    ['璺宠穬璇嗗埆銆佽緭鍏ユ槧灏勪笌浣滅瓟鍒ゅ畾', '閮ㄥ垎瀹炵幇', '缃戦〉宸叉湁閿洏鍜岃Е灞忔ā鎷燂紝鐪熷疄浣撴劅鎺ュ叆寰呴獙璇?],
++    ['澶氫汉鍚屾椂鍔ㄤ綔涓庨噸澶嶈緭鍏ュ鐞?, '寰呯‘璁?, '闇€楠岃瘉璁惧杈撳叆鍙婃瘡棰樻湁鏁堟鏁?],
++    ['璇嗗埆涓㈠け銆侀噸鏂拌繘鍏ヤ笌鎭㈠', '寰呯‘璁?, '鏂祦澶勭悊鍙婃仮澶嶈鍒欏緟纭'],
++    ['鐪熸満璇嗗埆鍑嗙‘鎬с€佸搷搴斾笌鍙嶉', '寰呯‘璁?, '鐪熷疄璁惧鏈獙鏀?]
++  ] },
++  { title: '13. 鏁版嵁鍩嬬偣', items: [
++    ['娓告垙杩涘叆銆侀€€鍑轰笌鍩虹淇℃伅涓婃姤', '鏈疄鐜?, '宸叉彁浜ょ綉椤靛師鍨嬫湭鍙戠幇姝ｅ紡鍩嬬偣涓婃姤锛涘钩鍙版帴鍙ｅ緟纭'],
++    ['妯″紡銆佷汉鏁板拰寮€灞€淇℃伅涓婃姤', '鏈疄鐜?, '宸叉彁浜ょ綉椤靛師鍨嬫湭鍙戠幇姝ｅ紡鍩嬬偣涓婃姤锛涘瓧娈靛彛寰勫緟纭'],
++    ['瀵瑰眬銆佺瓟棰樹笌缁撶畻鏁版嵁涓婃姤', '鏈疄鐜?, '宸叉彁浜ょ綉椤靛師鍨嬫湭鍙戠幇姝ｅ紡鍩嬬偣涓婃姤锛涗簨浠朵笌瑙﹀彂鏃舵満寰呯‘璁?],
++    ['鏆傚仠銆佺户缁強寮傚父閫€鍑烘暟鎹笂鎶?, '鏈疄鐜?, '宸叉彁浜ょ綉椤靛師鍨嬫湭鍙戠幇姝ｅ紡鍩嬬偣涓婃姤锛涘紓甯歌竟鐣屽緟纭'],
++    ['鍩嬬偣鏍￠獙涓庡钩鍙拌仈璋?, '寰呯‘璁?, '闇€鏍稿椤圭洰鍩嬬偣瑙勮寖鍙婃帴鍏ユ柟寮?]
++  ] },
++  { title: '14. 鍗¤矾閲屼笂鎶?, items: [
++    ['鍗¤矾閲屾暟鎹幏鍙栦笌鐜╁鍏宠仈', '寰呯‘璁?, '鏁版嵁鏉ユ簮鍜岀帺瀹舵爣璇嗗彛寰勫緟纭'],
++    ['鍗¤矾閲岃绠楀彛寰勪笌涓婃姤鏃舵満', '寰呯‘璁?, '璁＄畻璐ｄ换銆佸崟浣嶅強涓婃姤鍛ㄦ湡寰呯‘璁?],
++    ['鍗¤矾閲屾暟鎹笂鎶ヤ笌寮傚父澶勭悊', '寰呯‘璁?, '骞冲彴鎺ュ彛鍙婁腑鏂ˉ鎶ヨ鍒欏緟纭'],
++    ['鍗¤矾閲屼笂鎶ヨ仈璋冧笌楠屾敹', '寰呯‘璁?, '鐪熸満鏁版嵁鍜屽钩鍙版帴鏀剁粨鏋滃緟楠岃瘉']
++  ] },
++  { title: '15. 绉绘鍥㈢粨寮曟搸', items: [
++    ['寮曟搸宸ョ▼涓庣洰鏍囧钩鍙版瀯寤?, '寰呯‘璁?, '浠撳簱缃戦〉鍘熷瀷涓嶄唬琛ㄧ洰鏍囧紩鎿庡伐绋嬪畬鎴?],
++    ['娓告垙娴佺▼銆佺帺娉曚笌棰樺簱杩佺Щ', '寰呯‘璁?, '璁ㄨ绋挎彁鍙婄幇鏈夊洟缁撲唬鐮侊紝瀹為檯宸ョ▼鍜岃縼绉昏繘搴﹀緟鏍稿疄'],
++    ['閬ユ帶鍣ㄣ€佷綋鎰熶笌骞冲彴鑳藉姏鎺ュ叆', '寰呯‘璁?, '璁惧 SDK 鍜屽钩鍙版帴鍙ｅ緟纭'],
++    ['绱犳潗銆佸姩鐢诲強闊抽閫傞厤', '寰呯‘璁?, '璧勬簮鏇挎崲涓庡紩鎿庡鍏ヨ鑼冨緟鏍稿疄'],
++    ['鐩爣璁惧鎬ц兘銆佹瀯寤轰笌鐪熸満楠屾敹', '寰呯‘璁?, '鎬ц兘鎸囨爣鍙婅澶囨祴璇曠粨鏋滃緟纭']
+   ] }
+ ];
+ 
+@@ -118,8 +151,9 @@ document.addEventListener('DOMContentLoaded', () => {
+   style.textContent = `
+     .requirement-tree{margin:24px 0;padding:24px;border:1px solid #dce4ee;border-radius:18px;background:#fff;color:#14253d;box-shadow:0 12px 30px rgba(19,52,88,.07)}
+     .requirement-tree h2{margin:0 0 8px;font-size:22px}.requirement-tree p{margin:0 0 16px;color:#586b82;line-height:1.6}
+-    .requirement-tree details{border-top:1px solid #dce4ee}.requirement-tree summary{padding:14px 4px;cursor:pointer;font-weight:700;line-height:1.5}
+-    .requirement-tree summary:focus-visible{outline:3px solid #2d72e8;outline-offset:2px}.requirement-tree ul{list-style:none;padding:0 4px 12px;margin:0}
++    .requirement-tree .req-filter{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 8px;font-weight:700}.requirement-tree select{min-height:44px;max-width:100%;padding:8px 36px 8px 12px;border:1px solid #9aaec4;border-radius:8px;background:#fff;color:#14253d;font:inherit}.requirement-tree select:focus-visible,.requirement-tree summary:focus-visible{outline:3px solid #2d72e8;outline-offset:2px}
++    .requirement-tree .req-filter-info{font-size:13px}.requirement-tree details{border-top:1px solid #dce4ee}.requirement-tree summary{padding:14px 4px;cursor:pointer;font-weight:700;line-height:1.5}.requirement-tree .req-group-title{margin-right:10px}.requirement-tree .req-counts{display:inline-flex;flex-wrap:wrap;gap:5px;vertical-align:middle;font-size:12px}.requirement-tree .req-count{padding:2px 7px;border-radius:6px;background:#edf2f7;white-space:nowrap}.requirement-tree .req-count.req-partial{background:#fff1d7}.requirement-tree .req-count.req-unimplemented{background:#fde8e8}.requirement-tree .req-count.req-unknown{background:#eee8fb}
++    .requirement-tree ul{list-style:none;padding:0 4px 12px;margin:0}.requirement-tree [hidden]{display:none}
+     .requirement-tree li{display:flex;flex-wrap:wrap;gap:6px 12px;padding:8px 0;line-height:1.5}.requirement-tree .req-name{flex:1 1 190px;min-width:0;overflow-wrap:anywhere}
+     .requirement-tree .req-state{font-weight:700;white-space:nowrap}.requirement-tree .req-done{color:#087154}.requirement-tree .req-partial{color:#895100}.requirement-tree .req-unimplemented{color:#af3434}.requirement-tree .req-unknown{color:#5841a0}.requirement-tree .req-note{flex-basis:100%;color:#586b82;font-size:13px}
+     @media(max-width:600px){.requirement-tree{padding:16px;margin:16px 0}.requirement-tree summary{min-height:44px;box-sizing:border-box}.requirement-tree li{gap:4px 8px}}
+@@ -135,18 +169,57 @@ document.addEventListener('DOMContentLoaded', () => {
+   const caption = document.createElement('p');
+   caption.textContent = '鐘舵€佷负 2026-11-30 瀵瑰凡鎻愪氦娓告垙 v1.16 鐨勭洏鐐癸紝涓嶄唬琛ㄩ獙鏀堕€氳繃锛涘悗缁渶閲嶆柊鏍稿鏇存柊锛岃鍒欏緟纭鍙﹁鏍囨敞銆?;
+   section.append(heading, caption);
++  const statuses = ['宸插疄鐜?, '閮ㄥ垎瀹炵幇', '鏈疄鐜?, '寰呯‘璁?];
++  const stateClasses = { '宸插疄鐜?: 'req-done', '閮ㄥ垎瀹炵幇': 'req-partial', '鏈疄鐜?: 'req-unimplemented', '寰呯‘璁?: 'req-unknown' };
++  const filterLabel = document.createElement('label');
++  filterLabel.className = 'req-filter';
++  filterLabel.append('鐘舵€佺瓫閫?);
++  const filter = document.createElement('select');
++  [['all', '鍏ㄩ儴'], ['attention', '闇€鍏虫敞锛堟湭瀹炵幇銆侀儴鍒嗗疄鐜般€佸緟纭锛?], ...statuses.map((status) => [status, status])].forEach(([value, text]) => {
++    const option = document.createElement('option');
++    option.value = value;
++    option.textContent = text;
++    filter.appendChild(option);
++  });
++  filterLabel.appendChild(filter);
++  const filterInfo = document.createElement('p');
++  filterInfo.className = 'req-filter-info';
++  filterInfo.textContent = '妯″潡姒傚喌濮嬬粓缁熻璇ユā鍧楀叏閮ㄤ簨椤癸紱绛涢€変粎褰卞搷鏄剧ず鐨勬ā鍧楀拰浜嬮」锛屼笉鏀瑰彉缁熻鍙ｅ緞銆傞渶鍏虫敞鍖呭惈鏈疄鐜般€侀儴鍒嗗疄鐜板拰寰呯‘璁ゃ€?;
++  const emptyRequirements = document.createElement('p');
++  emptyRequirements.textContent = '娌℃湁绗﹀悎褰撳墠绛涢€夋潯浠剁殑浜嬮」銆?;
++  emptyRequirements.hidden = true;
++  emptyRequirements.setAttribute('role', 'status');
++  section.append(filterLabel, filterInfo, emptyRequirements);
++  const groups = [];
+   REQUIREMENT_TREE.forEach((group) => {
+     const details = document.createElement('details');
+     const summary = document.createElement('summary');
+-    summary.textContent = group.title;
++    const title = document.createElement('span');
++    title.className = 'req-group-title';
++    title.textContent = group.title;
++    const counts = document.createElement('span');
++    counts.className = 'req-counts';
++    const total = document.createElement('span');
++    total.className = 'req-count';
++    total.textContent = `鎬昏 ${group.items.length}`;
++    counts.appendChild(total);
++    statuses.forEach((status) => {
++      const count = group.items.filter((item) => item[1] === status).length;
++      const badge = document.createElement('span');
++      badge.className = `req-count ${stateClasses[status]}`;
++      badge.textContent = `${status} ${count}`;
++      counts.appendChild(badge);
++    });
++    summary.append(title, counts);
+     const list = document.createElement('ul');
++    const entries = [];
+     group.items.forEach(([name, status, note]) => {
+       const item = document.createElement('li');
+       const label = document.createElement('span');
+       label.className = 'req-name';
+       label.textContent = name;
+       const state = document.createElement('span');
+-      state.className = `req-state ${{ '宸插疄鐜?: 'req-done', '閮ㄥ垎瀹炵幇': 'req-partial', '鏈疄鐜?: 'req-unimplemented', '寰呯‘璁?: 'req-unknown' }[status]}`;
++      state.className = `req-state ${stateClasses[status]}`;
+       state.textContent = status;
+       item.append(label, state);
+       if (note) {
+@@ -156,9 +229,25 @@ document.addEventListener('DOMContentLoaded', () => {
+         item.appendChild(description);
+       }
+       list.appendChild(item);
++      entries.push({ item, status });
+     });
+     details.append(summary, list);
+     section.appendChild(details);
++    groups.push({ details, entries });
++  });
++  filter.addEventListener('change', () => {
++    let visibleGroups = 0;
++    groups.forEach(({ details, entries }) => {
++      let matches = 0;
++      entries.forEach(({ item, status }) => {
++        const visible = filter.value === 'all' || (filter.value === 'attention' ? status !== '宸插疄鐜? : status === filter.value);
++        item.hidden = !visible;
++        if (visible) matches += 1;
++      });
++      details.hidden = matches === 0;
++      if (matches) visibleGroups += 1;
++    });
++    emptyRequirements.hidden = visibleGroups !== 0;
+   });
+   resource.before(section);
+ 
