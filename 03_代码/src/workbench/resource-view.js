@@ -26,16 +26,19 @@
     return `<div class="resource-params">${actual ? `<p><b>实际参数</b><span>${escapeHtml(format(actual))}</span></p>` : ''}${suggested ? `<p><b>建议值，待确认</b><span>${escapeHtml(format(suggested))}</span></p>` : ''}</div>`;
   };
   const previewMarkup = (item) => {
-    if (item.category === 'ui' && item.preview && !item.previewIsComponent && item.previewKind !== '独立组件') return '<div class="resource-preview placeholder-preview"><span>程序界面 · 非独立素材</span><small>整页截图不作为组件预览</small></div>';
+    if (item.category === 'ui' && item.preview && !item.previewIsComponent && item.previewKind !== '独立组件') return '';
     if (item.preview && ['icon','character','scene','ui'].includes(item.category) && /\.(svg|png|jpe?g|webp)$/i.test(item.preview))
       return `<button type="button" class="resource-preview image-preview ${item.category}-preview" data-preview="${escapeHtml(item.preview)}" data-title="${escapeHtml(item.name)}" aria-label="放大查看${escapeHtml(item.name)}"><img src="${escapeHtml(item.preview)}" alt="${escapeHtml(item.name)}"><span class="preview-hint">点击放大</span></button>`;
     if (item.preview && item.category === 'audio') return `<div class="resource-preview audio-preview"><span>♫</span><audio controls preload="none" src="${escapeHtml(item.preview)}"></audio></div>`;
-    const programmatic = item.type === '程序绘制' || item.type === '程序动画' || item.format === '程序绘制' || item.format === '程序动画' || ['animation','scene','character'].includes(item.category) && !item.preview;
-    return `<div class="resource-preview placeholder-preview"><span>${programmatic ? '程序表现 · 非独立素材' : '暂无独立预览'}</span><small>${escapeHtml(item.format || '代码内资源')} · 请在游戏中查看</small></div>`;
+    return '';
   };
   const cardMarkup = (item) => {
     const note = ['character','scene','expression'].includes(item.category) && item.preview ? '程序绘制快照 · 非独立正式素材' : item.category === 'icon' ? '程序图标导出副本 · 非独立正式素材' : ['ui','animation','expression','accessory'].includes(item.category) || item.type === '程序绘制' || item.type === '程序动画' || item.format === 'Web Audio 合成' ? '程序表现 · 非独立正式素材' : item.note || '';
-    return `<article class="resource-card"><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${previewMarkup(item)}<h3>${escapeHtml(item.name)}</h3>${note ? `<p class="resource-note">${escapeHtml(note)}</p>` : ''}${item.note && item.note !== note ? `<p class="resource-note">${escapeHtml(item.note)}</p>` : ''}${paramsMarkup(item)}<div class="resource-meta"><span class="resource-status">${escapeHtml(statusOf(item))}</span>${changedIds.has(item.id) ? '<span>本次有变化</span>' : ''}</div></article>`;
+    const preview = previewMarkup(item);
+    const status = statusOf(item);
+    const statusClass = allowedStatuses.indexOf(status);
+    const previewNote = preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
+    return `<article class="resource-card ${preview ? 'has-preview' : 'compact-resource'}"><div class="resource-card-heading"><h3>${escapeHtml(item.name)}</h3><span class="resource-status status-${statusClass}">${escapeHtml(status)}</span>${changedIds.has(item.id) ? '<span class="resource-changed">本次有变化</span>' : ''}</div>${preview}${previewNote ? `<p class="preview-source-note">${escapeHtml(previewNote)}</p>` : ''}<details class="resource-details"><summary>查看详情</summary><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${item.source ? `<p class="resource-source"><b>来源：</b>${escapeHtml(item.source)}</p>` : ''}${note ? `<p class="resource-note">${escapeHtml(note)}</p>` : ''}${item.note && item.note !== note ? `<p class="resource-note">${escapeHtml(item.note)}</p>` : ''}${paramsMarkup(item)}</details></article>`;
   };
   const candidateName = (value) => {
     const path = String(value || '').split(/[\\/]/).pop() || '未命名候选';
@@ -103,6 +106,7 @@
     $('#resourceGrid').innerHTML = [...groups].map(([parent, children]) => {
       const parentKey = JSON.stringify([activeView, parent]);
       const parentItems = [...children.values()].flat();
+      if (activeView === 'type') return `<details class="resource-tree-group" data-tree-key="${escapeHtml(parentKey)}"${opened(parentKey)}><summary>${escapeHtml(parent)} ${groupStats(parentItems)}</summary><div class="resource-tree-items">${parentItems.map(cardMarkup).join('')}</div></details>`;
       return `<details class="resource-tree-group" data-tree-key="${escapeHtml(parentKey)}"${opened(parentKey)}><summary>${escapeHtml(parent)} ${groupStats(parentItems)}</summary>${[...children].map(([child, items]) => {
         const childKey = JSON.stringify([activeView, parent, child]);
         return `<details class="resource-tree-branch" data-tree-key="${escapeHtml(childKey)}"${opened(childKey)}><summary>${escapeHtml(child)} ${groupStats(items)}</summary><div class="resource-tree-items">${items.map(cardMarkup).join('')}</div></details>`;
@@ -147,7 +151,7 @@
       renderCandidates(data);
       renderHistory(data);
       const baseline = typeof data.gitHead === 'string' && /^[a-f0-9]{7,64}$/i.test(data.gitHead) ? `基准提交 ${data.gitHead.slice(0, 12)}。` : '基准提交不可确认。';
-      $('#inventorySummary').textContent = `已提交文件自动盘点：${data.summary.text} ${baseline}不含本地未提交内容；之后文件变化可能使状态失效。`;
+      $('#inventorySummary').textContent = `盘点基于已提交文件，${baseline} 本地修改及后续变化需重新核实。`;
       render();
     }).catch(() => { inventoryRecords.clear(); changedIds.clear(); $('#inventorySummary').textContent = '自动盘点加载失败，所有资源的状态均为待确认。'; $('#inventoryHistory').innerHTML = '<p>历史记录加载失败。</p>'; $('#candidateCount').textContent = '—'; $('#inventoryCandidates').innerHTML = '<p>候选清单加载失败。</p>'; render(); });
   } else {
