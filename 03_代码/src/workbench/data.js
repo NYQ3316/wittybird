@@ -285,18 +285,31 @@ document.addEventListener('DOMContentLoaded', () => {
     <span class="module-legend">${items.map(({ label, count, color }) => `<span class="module-stat ${color}">${label} <b>${count}</b></span>`).join('')}</span>
     <span class="module-note">共 ${total} 项 · 按当前记录状态统计</span>`;
   const resourceSummary = typeof RESOURCES !== 'undefined' && Array.isArray(RESOURCES)
-    ? `已登记 <b>${RESOURCES.length}</b> 项`
-    : '登记数量未统计';
-  const resourceCategories = typeof RESOURCES !== 'undefined' && Array.isArray(RESOURCES) && typeof RESOURCE_CATEGORIES !== 'undefined' && Array.isArray(RESOURCE_CATEGORIES)
-    ? RESOURCE_CATEGORIES.map(({ id, name }) => ({ name, count: RESOURCES.filter((item) => item.category === id).length }))
-      .filter(({ count }) => count > 0).sort((a, b) => b.count - a.count)
-      .map(({ name, count }) => `<span class="module-stat complete">${name} <b>${count}</b></span>`).join('')
-    : '';
+    ? `已登记 <b>${RESOURCES.length}</b> 个坑位/条目`
+    : '坑位/条目数量待确认';
   dashboard.innerHTML = `
     <button type="button" class="module-card" data-panel="requirementTree"><span class="module-kicker">REQUIREMENTS</span><strong>全局需求树</strong><span class="module-intro">${REQUIREMENT_TREE.length} 个模块 · ${requirementCount} 项需求</span>${distribution(requirementDistribution, requirementCount)}<span class="module-note">基于已提交游戏 v1.16 盘点，不代表验收</span><small>查看需求与实现状态 →</small></button>
-    <button type="button" class="module-card" data-panel="resourceLibrary"><span class="module-kicker">ASSET LIBRARY</span><strong>资源库</strong><span class="module-intro">资源目录概览</span><span class="module-resource-count">${resourceSummary}</span><span class="module-legend">${resourceCategories}</span><span class="module-resource-status">资源完成度未统计</span><span class="module-note">登记数量不代表完成度，资源情况以详情为准</span><small>查看资源分类与详情 →</small></button>
+    <button type="button" class="module-card" data-panel="resourceLibrary"><span class="module-kicker">ASSET LIBRARY</span><strong>资源库</strong><span class="module-intro">资源需求坑位概览</span><span class="module-resource-count">${resourceSummary}</span><span class="module-resource-status" data-resource-status>状态待确认</span><span class="module-note">基于发布时已提交文件盘点；后续变化需重新核对</span><small>查看资源分类与详情 →</small></button>
     <button type="button" class="module-card" data-panel="trackerPanel"><span class="module-kicker">TRACKER</span><strong>事项追踪</strong><span class="module-intro">${ITEMS.length} 项工作事项</span>${distribution(trackerDistribution, ITEMS.length)}<span class="module-note">已验证与已完成分别展示；与需求树独立统计</span><small>查看事项与进展 →</small></button>`;
   section.before(dashboard);
+  const resourceStatus = dashboard.querySelector('[data-resource-status]');
+  if (location.protocol !== 'file:' && typeof RESOURCES !== 'undefined' && Array.isArray(RESOURCES)) {
+    fetch('./auto-inventory.json', { cache: 'no-store' }).then((response) => {
+      if (!response.ok) throw new Error('盘点数据不可用');
+      return response.json();
+    }).then((data) => {
+      if (!Array.isArray(data.records) || !Array.isArray(data.changes) || !Array.isArray(data.history) || !data.summary || typeof data.summary.text !== 'string') throw new Error('盘点数据格式不正确');
+      const statuses = ['已接入', '有素材未接入', '程序表现待抽离', '缺失', '待确认'];
+      const records = new Map(data.records.filter((record) => typeof record.id === 'string').map((record) => [record.id, record]));
+      const counts = new Map(statuses.map((status) => [status, 0]));
+      RESOURCES.forEach((item) => {
+        const status = records.get(item.id)?.status;
+        const effectiveStatus = statuses.includes(status) ? status : '待确认';
+        counts.set(effectiveStatus, counts.get(effectiveStatus) + 1);
+      });
+      resourceStatus.textContent = statuses.filter((status) => counts.get(status)).map((status) => `${status} ${counts.get(status)}`).join(' · ') || '暂无坑位/条目';
+    }).catch(() => { resourceStatus.textContent = '状态待确认'; });
+  }
 
   const back = document.createElement('button');
   back.type = 'button';

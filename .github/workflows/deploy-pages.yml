@@ -24,6 +24,11 @@ jobs:
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 生成已提交资源盘点与 Git 历史摘要
+        run: python3 08_工具脚本/generate-inventory.py 03_代码/src/workbench/auto-inventory.json
 
       - name: 配置 Pages
         uses: actions/configure-pages@v5

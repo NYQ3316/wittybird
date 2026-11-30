@@ -3,35 +3,158 @@
   'use strict';
   const $ = (selector) => document.querySelector(selector);
   let activeCategory = 'all';
-  const escapeHtml = (value) => String(value).replace(/[&<>\'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
+  let activeView = 'type';
+  let zoom = 1;
+  const escapeHtml = (value) => String(value ?? '').replace(/[&<>\'\"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
+  let inventoryRecords = new Map();
+  let changedIds = new Set();
+  const allowedStatuses = ['已接入','有素材未接入','程序表现待抽离','缺失','待确认'];
+  const statusOf = (item) => allowedStatuses.includes(inventoryRecords.get(item.id)?.status) ? inventoryRecords.get(item.id).status : '待确认';
+  const groupStats = (items) => {
+    const labels = [['缺失', '缺失'], ['有素材未接入', '未接入'], ['程序表现待抽离', '待抽离'], ['待确认', '待确认']];
+    const counts = labels.map(([status, label]) => [label, items.filter((item) => statusOf(item) === status).length]).filter(([, count]) => count > 0);
+    return `<span class="tree-count">${items.length} 项</span>${counts.length ? `<span class="tree-stats">${counts.map(([label, count]) => `${label} ${count}`).join(' · ')}</span>` : ''}`;
+  };
+  const roleOf = (item) => { const role = item.roleName || item.role || item.character || (item.id.startsWith('CHAR-BIRD-') ? item.id.slice(10).toLowerCase() : item.category === 'character' ? item.name : '通用资源'); return ({yellow:'黄色小鸟',teal:'青绿色小鸟',blue:'蓝色小鸟',purple:'紫色小鸟'})[role] || role; };
+  const groupOf = (item) => item.group || ({character:'角色造型',animation:'身体动作',expression:'表情',accessory:'配件'}[item.category] || (RESOURCE_CATEGORIES.find((category) => category.id === item.category) || {}).name || '其他');
+  const openGroups = new Set();
+  const paramsMarkup = (item) => {
+    const actual = item.actualParams || item.params;
+    const suggested = item.suggestedParams || item.recommendedParams;
+    const format = (value) => typeof value === 'object' ? Object.entries(value).map(([key, val]) => `${key}: ${val}`).join(' · ') : String(value);
+    if (!actual && !suggested) return '';
+    return `<div class="resource-params">${actual ? `<p><b>实际参数</b><span>${escapeHtml(format(actual))}</span></p>` : ''}${suggested ? `<p><b>建议值，待确认</b><span>${escapeHtml(format(suggested))}</span></p>` : ''}</div>`;
+  };
+  const previewMarkup = (item) => {
+    if (item.category === 'ui' && item.preview && !item.previewIsComponent && item.previewKind !== '独立组件') return '<div class="resource-preview placeholder-preview"><span>程序界面 · 非独立素材</span><small>整页截图不作为组件预览</small></div>';
+    if (item.preview && ['icon','character','scene','ui'].includes(item.category) && /\.(svg|png|jpe?g|webp)$/i.test(item.preview))
+      return `<button type="button" class="resource-preview image-preview ${item.category}-preview" data-preview="${escapeHtml(item.preview)}" data-title="${escapeHtml(item.name)}" aria-label="放大查看${escapeHtml(item.name)}"><img src="${escapeHtml(item.preview)}" alt="${escapeHtml(item.name)}"><span class="preview-hint">点击放大</span></button>`;
+    if (item.preview && item.category === 'audio') return `<div class="resource-preview audio-preview"><span>♫</span><audio controls preload="none" src="${escapeHtml(item.preview)}"></audio></div>`;
+    const programmatic = item.type === '程序绘制' || item.type === '程序动画' || item.format === '程序绘制' || item.format === '程序动画' || ['animation','scene','character'].includes(item.category) && !item.preview;
+    return `<div class="resource-preview placeholder-preview"><span>${programmatic ? '程序表现 · 非独立素材' : '暂无独立预览'}</span><small>${escapeHtml(item.format || '代码内资源')} · 请在游戏中查看</small></div>`;
+  };
+  const cardMarkup = (item) => {
+    const note = ['character','scene','expression'].includes(item.category) && item.preview ? '程序绘制快照 · 非独立正式素材' : item.category === 'icon' ? '程序图标导出副本 · 非独立正式素材' : ['ui','animation','expression','accessory'].includes(item.category) || item.type === '程序绘制' || item.type === '程序动画' || item.format === 'Web Audio 合成' ? '程序表现 · 非独立正式素材' : item.note || '';
+    return `<article class="resource-card"><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${previewMarkup(item)}<h3>${escapeHtml(item.name)}</h3>${note ? `<p class="resource-note">${escapeHtml(note)}</p>` : ''}${item.note && item.note !== note ? `<p class="resource-note">${escapeHtml(item.note)}</p>` : ''}${paramsMarkup(item)}<div class="resource-meta"><span class="resource-status">${escapeHtml(statusOf(item))}</span>${changedIds.has(item.id) ? '<span>本次有变化</span>' : ''}</div></article>`;
+  };
+  const candidateName = (value) => {
+    const path = String(value || '').split(/[\\/]/).pop() || '未命名候选';
+    try { return decodeURIComponent(path); } catch { return path; }
+  };
+  const candidateLabel = (candidate, index, candidates) => {
+    const parts = String(candidate.path || '').split(/[\\/]/).filter(Boolean);
+    const name = candidateName(candidate.path);
+    if (candidates.filter((entry) => candidateName(entry.path) === name).length < 2) return name;
+    const parent = parts.length > 1 ? parts[parts.length - 2] : '';
+    const sameParent = candidates.filter((entry) => {
+      const entryParts = String(entry.path || '').split(/[\\/]/).filter(Boolean);
+      return candidateName(entry.path) === name && (entryParts[entryParts.length - 2] || '') === parent;
+    });
+    if (sameParent.length < 2 && parent) return `${name}（${parent}）`;
+    const occurrence = sameParent.findIndex((entry) => entry === candidate) + 1;
+    return `${name}（${parent || '来源未区分'} · 同名候选 ${occurrence || index + 1}）`;
+  };
+  const changeName = (change) => change.id?.startsWith('UNMAPPED:') ? candidateName(change.id.slice('UNMAPPED:'.length)) : change.id || '未知节点';
+  const renderCandidates = (data) => {
+    if (!Array.isArray(data.candidates)) {
+      $('#candidateCount').textContent = '—';
+      $('#inventoryCandidates').innerHTML = '<p>发布盘点未提供候选清单。</p>';
+      return;
+    }
+    const candidates = data.candidates;
+    $('#candidateCount').textContent = candidates.length;
+    $('#inventoryCandidates').innerHTML = candidates.length
+      ? `<div class="candidate-list">${candidates.map((candidate, index) => { const label = candidateLabel(candidate, index, candidates); return `<div class="candidate-item"><span class="candidate-name" title="${escapeHtml(label)}">${escapeHtml(label)}</span><span class="candidate-status">待确认</span></div>`; }).join('')}</div>`
+      : '<p>暂无未登记候选文件。</p>';
+  };
+  const renderHistory = (data) => {
+    const container = $('#inventoryHistory');
+    if (!Array.isArray(data.history)) throw new Error('历史数据格式不正确');
+    if (!data.history.length) {
+      container.innerHTML = '<p>近期暂无资产变化记录。</p>';
+      return;
+    }
+    const range = data.historyRange ? `记录范围：${escapeHtml(data.historyRange.firstCommit || '')} 至 ${escapeHtml(data.historyRange.lastCommit || '')}。` : '记录范围以发布盘点数据为准。';
+    const entries = [...data.history].reverse().map((entry) => {
+      const changes = Array.isArray(entry.changes) ? entry.changes : [];
+      const changeList = entry.available === false ? '<p>该提交的资源数据不可用，无法判断资产变化。</p>' : changes.length ? `<ul>${changes.map((change) => `<li>${escapeHtml(change.category || '资源')} · ${escapeHtml(changeName(change))}</li>`).join('')}</ul>` : '<p>本次没有资产节点变化。</p>';
+      const date = entry.committedAt ? new Date(entry.committedAt) : null;
+      const time = date && !Number.isNaN(date.valueOf()) ? date.toLocaleString('zh-CN') : '时间未知';
+      return `<article class="inventory-history-item"><header><span>${escapeHtml(entry.summary || entry.message || '提交资产变化')}</span><time>${escapeHtml(time)}</time></header>${changeList}</article>`;
+    }).join('');
+    container.innerHTML = `<p>${range}</p><div class="inventory-history-list">${entries}</div>`;
+  };
   const render = () => {
     const query = $('#resourceSearch').value.trim().toLowerCase();
-    const rows = RESOURCES.filter((item) => (activeCategory === 'all' || item.category === activeCategory) && (!query || [item.id,item.name,item.source,item.format].join(' ').toLowerCase().includes(query)));
-    $('#resourceCount').textContent = RESOURCES.length;
+    const status = $('#resourceStatus').value;
+    const rows = RESOURCES.filter((item) => (activeCategory === 'all' || item.category === activeCategory) && (status === 'all' || statusOf(item) === status) && (!query || [item.id,item.name,item.format,item.role,item.roleName,item.source,item.note,statusOf(item),item.type].join(' ').toLowerCase().includes(query)));
+    $('#resourceCount').textContent = rows.length;
     $('#resourceEmpty').hidden = rows.length > 0;
-    $('#resourceGrid').innerHTML = rows.map((item) => {
-      const preview = item.preview && ['icon','character','scene','ui'].includes(item.category) && /\.(svg|png)$/i.test(item.preview)
-        ? `<div class="resource-preview ${item.category}-preview"><img src="${escapeHtml(item.preview)}" alt="${escapeHtml(item.name)}"></div>`
-        : item.preview && item.category === 'audio'
-          ? `<div class="resource-preview audio-preview"><span>♫</span><audio controls preload="none" src="${escapeHtml(item.preview)}"></audio></div>`
-          : `<div class="resource-preview placeholder-preview"><span>暂无独立预览</span><small>${escapeHtml(item.format || '代码内资源')} · 请在游戏中查看</small></div>`;
-      const openLink = item.category === 'icon' || item.category === 'audio'
-        ? `<a class="resource-open" href="${escapeHtml(item.path)}" target="_blank" rel="noopener">查看文件 ↗</a>`
-        : `<a class="resource-open" href="../index.html" target="_blank" rel="noopener">在游戏中查看 ↗</a>`;
-      const note = item.category === 'character' && item.preview && /\.png$/i.test(item.preview) ? '<p>游戏角色绘制快照；当前角色仍由游戏代码绘制。</p>' : ['scene','ui'].includes(item.category) && item.preview && /\.png$/i.test(item.preview) ? '<p>游戏运行截图/绘制快照；当前表现仍以游戏代码为准。</p>' : '';
-      const archive = item.archivePath ? `<code class="resource-archive" title="规范归档路径">归档：${escapeHtml(item.archivePath)}</code>` : '';
-      return `<article class="resource-card"><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${preview}<h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.source)}</p>${note}<div class="resource-card-foot"><code title="运行或查看路径">${escapeHtml(item.path)}</code>${archive}${openLink}</div></article>`;
+    const groups = new Map();
+    rows.forEach((item) => {
+      const categoryName = (RESOURCE_CATEGORIES.find((category) => category.id === item.category) || {}).name || '其他';
+      const parent = activeView === 'type' ? categoryName : roleOf(item);
+      const child = groupOf(item);
+      if (!groups.has(parent)) groups.set(parent, new Map());
+      if (!groups.get(parent).has(child)) groups.get(parent).set(child, []);
+      groups.get(parent).get(child).push(item);
+    });
+    const opened = (key) => openGroups.has(key) || query ? ' open' : '';
+    $('#resourceGrid').innerHTML = [...groups].map(([parent, children]) => {
+      const parentKey = JSON.stringify([activeView, parent]);
+      const parentItems = [...children.values()].flat();
+      return `<details class="resource-tree-group" data-tree-key="${escapeHtml(parentKey)}"${opened(parentKey)}><summary>${escapeHtml(parent)} ${groupStats(parentItems)}</summary>${[...children].map(([child, items]) => {
+        const childKey = JSON.stringify([activeView, parent, child]);
+        return `<details class="resource-tree-branch" data-tree-key="${escapeHtml(childKey)}"${opened(childKey)}><summary>${escapeHtml(child)} ${groupStats(items)}</summary><div class="resource-tree-items">${items.map(cardMarkup).join('')}</div></details>`;
+      }).join('')}</details>`;
     }).join('');
   };
   const categories = [{id:'all',name:'全部资源'},...RESOURCE_CATEGORIES.map(({id,name})=>({id,name}))];
   $('#resourceTabs').innerHTML = categories.map((item) => `<button type="button" class="resource-tab ${item.id === activeCategory ? 'selected' : ''}" data-category="${escapeHtml(item.id)}">${escapeHtml(item.name)} <b>${item.id === 'all' ? RESOURCES.length : RESOURCES.filter((resource)=>resource.category===item.id).length}</b></button>`).join('');
-  $('#resourceTabs').addEventListener('click', (event) => {
-    const button = event.target.closest('[data-category]');
-    if (!button) return;
-    activeCategory = button.dataset.category;
-    $('#resourceTabs').querySelectorAll('.resource-tab').forEach((tab) => tab.classList.toggle('selected', tab === button));
-    render();
-  });
+  $('#resourceStatus').insertAdjacentHTML('beforeend', allowedStatuses.map((status) => `<option value="${escapeHtml(status)}">${escapeHtml(status)}</option>`).join(''));
+  $('#resourceTabs').addEventListener('click', (event) => { const button = event.target.closest('[data-category]'); if (!button) return; activeCategory = button.dataset.category; $('#resourceTabs').querySelectorAll('.resource-tab').forEach((tab) => tab.classList.toggle('selected', tab === button)); render(); });
+  $('#resourceViewModes').addEventListener('click', (event) => { const button = event.target.closest('[data-view]'); if (!button) return; activeView = button.dataset.view; $('#resourceViewModes').querySelectorAll('.resource-mode').forEach((mode) => mode.classList.toggle('selected', mode === button)); render(); });
+  $('#resourceGrid').addEventListener('toggle', (event) => { const key = event.target.dataset.treeKey; if (!key || $('#resourceSearch').value.trim()) return; if (event.target.open) openGroups.add(key); else openGroups.delete(key); }, true);
   $('#resourceSearch').addEventListener('input', render);
+  $('#resourceStatus').addEventListener('change', render);
+  const dialog = $('#resourceLightbox');
+  const applyZoom = () => { const image = $('#lightboxCanvas img'); if (image) image.style.transform = `scale(${zoom})`; };
+  $('#resourceGrid').addEventListener('click', (event) => { const trigger = event.target.closest('[data-preview]'); if (!trigger) return; zoom = 1; $('#lightboxTitle').textContent = trigger.dataset.title; $('#lightboxCanvas').innerHTML = `<img src="${escapeHtml(trigger.dataset.preview)}" alt="${escapeHtml(trigger.dataset.title)}">`; applyZoom(); dialog.showModal(); });
+  $('#zoomIn').addEventListener('click', () => { zoom = Math.min(zoom + .25, 4); applyZoom(); });
+  $('#zoomOut').addEventListener('click', () => { zoom = Math.max(zoom - .25, .5); applyZoom(); });
+  $('#zoomReset').addEventListener('click', () => { zoom = 1; applyZoom(); });
+  $('#lightboxClose').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  if (location.protocol !== 'file:') {
+    fetch('../index.html', {cache:'no-store'}).then((response) => {
+      if (!response.ok) throw new Error('游戏版本不可用');
+      return response.text();
+    }).then((html) => {
+      const versionPattern = new RegExp('\\bVERSION\\s*:\\s*[\u0027\u0022]([0-9]+(?:\\.[0-9]+)+)[\u0027\u0022]');
+      const match = html.match(versionPattern);
+      if (!match) throw new Error('未找到游戏版本');
+      $('#gameVersion').textContent = `v${match[1]}`;
+    }).catch(() => { $('#gameVersion').textContent = '待确认'; });
+  }
+  if (location.protocol !== 'file:') {
+    fetch('./auto-inventory.json', {cache:'no-store'}).then((response) => {
+      if (!response.ok) throw new Error('盘点数据不可用');
+      return response.json();
+    }).then((data) => {
+      if (!Array.isArray(data.records) || !Array.isArray(data.changes) || !data.summary || typeof data.summary.text !== 'string') throw new Error('盘点数据格式不正确');
+      inventoryRecords = new Map(data.records.filter((record) => typeof record.id === 'string').map((record) => [record.id, record]));
+      changedIds = new Set(data.changes.map((change) => change.id));
+      renderCandidates(data);
+      renderHistory(data);
+      const baseline = typeof data.gitHead === 'string' && /^[a-f0-9]{7,64}$/i.test(data.gitHead) ? `基准提交 ${data.gitHead.slice(0, 12)}。` : '基准提交不可确认。';
+      $('#inventorySummary').textContent = `已提交文件自动盘点：${data.summary.text} ${baseline}不含本地未提交内容；之后文件变化可能使状态失效。`;
+      render();
+    }).catch(() => { inventoryRecords.clear(); changedIds.clear(); $('#inventorySummary').textContent = '自动盘点加载失败，所有资源的状态均为待确认。'; $('#inventoryHistory').innerHTML = '<p>历史记录加载失败。</p>'; $('#candidateCount').textContent = '—'; $('#inventoryCandidates').innerHTML = '<p>候选清单加载失败。</p>'; render(); });
+  } else {
+    $('#inventorySummary').textContent = '本地文件无法加载发布盘点数据，所有资源状态均为待确认。';
+    $('#inventoryHistory').innerHTML = '<p>本地无法加载历史记录。</p>';
+    $('#candidateCount').textContent = '—';
+    $('#inventoryCandidates').innerHTML = '<p>本地无法加载候选清单。</p>';
+  }
   render();
 })();
