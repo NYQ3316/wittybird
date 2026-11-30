@@ -268,19 +268,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const dashboard = document.createElement('section');
   dashboard.className = 'module-dashboard';
   dashboard.setAttribute('aria-label', '工作台模块');
-  const requirementCount = REQUIREMENT_TREE.reduce((total, group) => total + group.items.length, 0);
-  const requirementStates = ['已实现', '部分实现', '未实现', '待确认'].map((status) =>
-    `${status} ${REQUIREMENT_TREE.reduce((total, group) => total + group.items.filter((item) => item[1] === status).length, 0)}`
-  ).join(' · ');
-  const activeCount = ITEMS.filter((item) => item.status === STATUS.ACTIVE).length;
-  const todoCount = ITEMS.filter((item) => item.status === STATUS.TODO).length;
+  const requirementItems = REQUIREMENT_TREE.flatMap((group) => group.items);
+  const requirementCount = requirementItems.length;
+  const requirementDistribution = [
+    ['已实现', 'done'], ['部分实现', 'partial'], ['未实现', 'missing'], ['待确认', 'unknown']
+  ].map(([label, color]) => ({ label, color, count: requirementItems.filter((item) => item[1] === label).length }));
+  const trackerDistribution = [
+    [STATUS.VERIFIED, 'done'], [STATUS.DONE, 'complete'], [STATUS.ACTIVE, 'partial'],
+    [STATUS.TODO, 'missing'], [STATUS.LATER, 'unknown']
+  ].map(([label, color]) => ({ label, color, count: ITEMS.filter((item) => item.status === label).length }));
+  const distribution = (items, total) => `
+    <span class="module-distribution" aria-hidden="true">${items.map(({ count, color }) => `<span class="module-segment ${color}" style="flex:${count}"></span>`).join('')}</span>
+    <span class="module-legend">${items.map(({ label, count, color }) => `<span class="module-stat ${color}">${label} <b>${count}</b></span>`).join('')}</span>
+    <span class="module-note">共 ${total} 项 · 按当前记录状态统计</span>`;
   const resourceSummary = typeof RESOURCES !== 'undefined' && Array.isArray(RESOURCES)
-    ? `已登记 ${RESOURCES.length} 项资源`
-    : '查看资源分类与详情';
+    ? `已登记 <b>${RESOURCES.length}</b> 项`
+    : '登记数量未统计';
+  const resourceCategories = typeof RESOURCES !== 'undefined' && Array.isArray(RESOURCES) && typeof RESOURCE_CATEGORIES !== 'undefined' && Array.isArray(RESOURCE_CATEGORIES)
+    ? RESOURCE_CATEGORIES.map(({ id, name }) => ({ name, count: RESOURCES.filter((item) => item.category === id).length }))
+      .filter(({ count }) => count > 0).sort((a, b) => b.count - a.count)
+      .map(({ name, count }) => `<span class="module-stat complete">${name} <b>${count}</b></span>`).join('')
+    : '';
   dashboard.innerHTML = `
-    <button type="button" class="module-card" data-panel="requirementTree"><span class="module-kicker">REQUIREMENTS</span><strong>全局需求树</strong><span>${REQUIREMENT_TREE.length} 个分类 · ${requirementCount} 项需求</span><span>${requirementStates}</span><small>查看需求与实现状态 →</small></button>
-    <button type="button" class="module-card" data-panel="resourceLibrary"><span class="module-kicker">ASSET LIBRARY</span><strong>资源库</strong><span>${resourceSummary}</span><small>查看资源分类与详情 →</small></button>
-    <button type="button" class="module-card" data-panel="trackerPanel"><span class="module-kicker">TRACKER</span><strong>事项追踪</strong><span>${ITEMS.length} 项事项 · 进行中 ${activeCount} · 待处理 ${todoCount}</span><small>查看事项与进展 →</small></button>`;
+    <button type="button" class="module-card" data-panel="requirementTree"><span class="module-kicker">REQUIREMENTS</span><strong>全局需求树</strong><span class="module-intro">${REQUIREMENT_TREE.length} 个模块 · ${requirementCount} 项需求</span>${distribution(requirementDistribution, requirementCount)}<span class="module-note">基于已提交游戏 v1.16 盘点，不代表验收</span><small>查看需求与实现状态 →</small></button>
+    <button type="button" class="module-card" data-panel="resourceLibrary"><span class="module-kicker">ASSET LIBRARY</span><strong>资源库</strong><span class="module-intro">资源目录概览</span><span class="module-resource-count">${resourceSummary}</span><span class="module-legend">${resourceCategories}</span><span class="module-resource-status">资源完成度未统计</span><span class="module-note">登记数量不代表完成度，资源情况以详情为准</span><small>查看资源分类与详情 →</small></button>
+    <button type="button" class="module-card" data-panel="trackerPanel"><span class="module-kicker">TRACKER</span><strong>事项追踪</strong><span class="module-intro">${ITEMS.length} 项工作事项</span>${distribution(trackerDistribution, ITEMS.length)}<span class="module-note">已验证与已完成分别展示；与需求树独立统计</span><small>查看事项与进展 →</small></button>`;
   section.before(dashboard);
 
   const back = document.createElement('button');
