@@ -1,0 +1,692 @@
+commit 8be990c6cfda89c49ec4dbd96b0ca7bf171e28df
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Nov 30 22:22:29 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Nov 30 22:22:29 2026 +0800
+
+    完善资源坑位盘点与状态管理
+---
+ .github/workflows/deploy-pages.yml     |   5 +
+ 03_代码/src/workbench/data.js          |  29 ++--
+ 03_代码/src/workbench/index.html       |  13 +-
+ 03_代码/src/workbench/resource-data.js |  83 +++++++++--
+ 03_代码/src/workbench/resource-view.js | 167 +++++++++++++++++++---
+ 03_代码/src/workbench/resource.css     |  16 ++-
+ 08_工具脚本/generate-inventory.py      | 244 +++++++++++++++++++++++++++++++++
+ 7 files changed, 503 insertions(+), 54 deletions(-)
+
+diff --git a/.github/workflows/deploy-pages.yml b/.github/workflows/deploy-pages.yml
+index 3263668..2d2af82 100644
+--- a/.github/workflows/deploy-pages.yml
++++ b/.github/workflows/deploy-pages.yml
+@@ -24,6 +24,11 @@ jobs:
+     steps:
+       - name: 检出代码
+         uses: actions/checkout@v4
++        with:
++          fetch-depth: 0
++
++      - name: 生成已提交资源盘点与 Git 历史摘要
++        run: python3 08_工具脚本/generate-inventory.py 03_代码/src/workbench/auto-inventory.json
+ 
+       - name: 配置 Pages
+         uses: actions/configure-pages@v5
+diff --git a/03_代码/src/workbench/data.js b/03_代码/src/workbench/data.js
+index 931639a..7175800 100644
+--- a/03_代码/src/workbench/data.js
++++ b/03_代码/src/workbench/data.js
+@@ -285,18 +285,31 @@ document.addEventListener('DOMContentLoaded', () => {
+     <span class="module-legend">${items.map(({ label, count, color }) => `<span class="module-stat ${color}">${label} <b>${count}</b></span>`).join('')}</span>
+     <span class="module-note">共 ${total} 项 · 按当前记录状态统计</span>`;
+   const resourceSummary = typeof RESOURCES !== 'undefined' && Array.isArray(RESOURCES)
+-    ? `已登记 <b>${RESOURCES.length}</b> 项`
+-    : '登记数量未统计';
+-  const resourceCategories = typeof RESOURCES !== 'undefined' && Array.isArray(RESOURCES) && typeof RESOURCE_CATEGORIES !== 'undefined' && Array.isArray(RESOURCE_CATEGORIES)
+-    ? RESOURCE_CATEGORIES.map(({ id, name }) => ({ name, count: RESOURCES.filter((item) => item.category === id).length }))
+-      .filter(({ count }) => count > 0).sort((a, b) => b.count - a.count)
+-      .map(({ name, count }) => `<span class="module-stat complete">${name} <b>${count}</b></span>`).join('')
+-    : '';
++    ? `已登记 <b>${RESOURCES.length}</b> 个坑位/条目`
++    : '坑位/条目数量待确认';
+   dashboard.innerHTML = `
+     <button type="button" class="module-card" data-panel="requirementTree"><span class="module-kicker">REQUIREMENTS</span><strong>全局需求树</strong><span class="module-intro">${REQUIREMENT_TREE.length} 个模块 · ${requirementCount} 项需求</span>${distribution(requirementDistribution, requirementCount)}<span class="module-note">基于已提交游戏 v1.16 盘点，不代表验收</span><small>查看需求与实现状态 →</small></button>
+-    <button type="button" class="module-card" data-panel="resourceLibrary"><span class="module-kicker">ASSET LIBRARY</span><strong>资源库</strong><span class="module-intro">资源目录概览</span><span class="module-resource-count">${resourceSummary}</span><span class="module-legend">${resourceCategories}</span><span class="module-resource-status">资源完成度未统计</span><span class="module-note">登记数量不代表完成度，资源情况以详情为准</span><small>查看资源分类与详情 →</small></button>
++    <button type="button" class="module-card" data-panel="resourceLibrary"><span class="module-kicker">ASSET LIBRARY</span><strong>资源库</strong><span class="module-intro">资源需求坑位概览</span><span class="module-resource-count">${resourceSummary}</span><span class="module-resource-status" data-resource-status>状态待确认</span><span class="module-note">基于发布时已提交文件盘点；后续变化需重新核对</span><small>查看资源分类与详情 →</small></button>
+     <button type="button" class="module-card" data-panel="trackerPanel"><span class="module-kicker">TRACKER</span><strong>事项追踪</strong><span class="module-intro">${ITEMS.length} 项工作事项</span>${distribution(trackerDistribution, ITEMS.length)}<span class="module-note">已验证与已完成分别展示；与需求树独立统计</span><small>查看事项与进展 →</small></button>`;
+   section.before(dashboard);
++  const resourceStatus = dashboard.querySelector('[data-resource-status]');
++  if (location.protocol !== 'file:' && typeof RESOURCES !== 'undefined' && Array.isArray(RESOURCES)) {
++    fetch('./auto-inventory.json', { cache: 'no-store' }).then((response) => {
++      if (!response.ok) throw new Error('盘点数据不可用');
++      return response.json();
++    }).then((data) => {
++      if (!Array.isArray(data.records) || !Array.isArray(data.changes) || !Array.isArray(data.history) || !data.summary || typeof data.summary.text !== 'string') throw new Error('盘点数据格式不正确');
++      const statuses = ['已接入', '有素材未接入', '程序表现待抽离', '缺失', '待确认'];
++      const records = new Map(data.records.filter((record) => typeof record.id === 'string').map((record) => [record.id, record]));
++      const counts = new Map(statuses.map((status) => [status, 0]));
++      RESOURCES.forEach((item) => {
++        const status = records.get(item.id)?.status;
++        const effectiveStatus = statuses.includes(status) ? status : '待确认';
++        counts.set(effectiveStatus, counts.get(effectiveStatus) + 1);
++      });
++      resourceStatus.textContent = statuses.filter((status) => counts.get(status)).map((status) => `${status} ${counts.get(status)}`).join(' · ') || '暂无坑位/条目';
++    }).catch(() => { resourceStatus.textContent = '状态待确认'; });
++  }
+ 
+   const back = document.createElement('button');
+   back.type = 'button';
+diff --git a/03_代码/src/workbench/index.html b/03_代码/src/workbench/index.html
+index 8b32300..856477c 100644
+--- a/03_代码/src/workbench/index.html
++++ b/03_代码/src/workbench/index.html
+@@ -33,17 +33,22 @@
+     </section>
+ 
+     <section class="project-strip" aria-label="项目状态">
+-      <div><span class="label">本地游戏版本（未提交）</span><strong id="gameVersion">v—</strong></div>
++      <div><span class="label">当前工作台同源游戏版本</span><strong id="gameVersion">待确认</strong></div>
+       <div><span class="label">代码入口</span><code id="gameEntry">—</code></div>
+       <div><span class="label">数据更新时间</span><strong id="updatedAt">—</strong></div>
+       <div><span class="label">数据口径</span><strong class="warning">反馈已在本地验证，未上线</strong></div>
+     </section>
+ 
+     <section class="resource-section" id="resourceLibrary">
+-      <div class="resource-heading"><div><span class="section-kicker">ASSET LIBRARY</span><h2>资源管理</h2><p>分类归档、查看与追踪；角色和场景展示游戏绘制快照，菜单展示游戏截图。题库、动画和合成音效在主文件内联实现，可在游戏中查看。</p></div><a class="resource-link" href="#resourceLibrary">资源库 <b id="resourceCount">0</b></a></div>
+-      <div class="resource-toolbar"><div class="resource-tabs" id="resourceTabs" aria-label="资源分类"></div><input id="resourceSearch" type="search" placeholder="搜索资源名称、编号或来源" autocomplete="off"></div>
++      <div class="resource-heading"><div><span class="section-kicker">ASSET LIBRARY</span><h2>资源管理</h2><p>按类型或角色展开资源树；程序绘制快照与图标导出副本仅供预览，并非独立正式素材。状态以已提交版本为基准，关联文件变化后需重新核实。</p></div><a class="resource-link" href="#resourceLibrary">匹配资源 <b id="resourceCount">0</b></a></div>
++      <p class="inventory-summary" id="inventorySummary" aria-live="polite">自动盘点仅在发布时生成；本地暂无发布盘点数据，所有资源状态待确认。</p>
++      <details class="inventory-history"><summary>近期资产变化</summary><div id="inventoryHistory"><p>等待发布盘点数据。</p></div></details>
++      <details class="inventory-candidates"><summary>未登记候选 <span id="candidateCount">—</span></summary><p class="candidate-caption">以下仅为未映射的已提交文件候选，不计入正式资产；名称仅供核对。</p><div id="inventoryCandidates"><p>等待发布盘点数据。</p></div></details>
++      <details class="inventory-guide"><summary>状态与参数说明</summary><p>已接入：素材已被游戏引用；有素材未接入：已发现素材但未确认接入；程序表现待抽离：当前由程序实现，非独立素材；缺失：未发现对应素材；待确认：证据不足或盘点不可用。状态仅反映盘点基准，不代表最终验收结论。</p><p>状态由人工盘点声明，系统只检测已提交关联文件的变化，不能自动验证素材内容。游戏主文件变化可能导致多项状态变为待确认。人工复核时，须将节点的 reviewBase 新设为该复核提交的第一父提交完整 SHA，且该次提交不得修改关联文件或该节点除 status、reviewBase 外的定义；仅修改 status 不构成有效复核。</p><p>实际参数以已核实的运行信息为准；建议值仅供评估，具体规格需确认。盘点基于发布时的已提交文件，不含本地未提交内容；之后文件变化可能使状态失效，请重新盘点核对。</p></details>
++      <div class="resource-toolbar"><div class="resource-controls"><div class="resource-view-modes" id="resourceViewModes" aria-label="资产树视图"><button type="button" class="resource-mode selected" data-view="type">按类型</button><button type="button" class="resource-mode" data-view="role">按角色</button></div><div class="resource-tabs" id="resourceTabs" aria-label="资源分类"></div></div><div class="resource-filters"><select id="resourceStatus" aria-label="资源状态"><option value="all">全部状态</option></select><input id="resourceSearch" type="search" placeholder="搜索资源名称、编号或来源" autocomplete="off"></div></div>
+       <div class="resource-grid" id="resourceGrid"></div>
+       <div class="empty-state" id="resourceEmpty" hidden><strong>没有匹配资源</strong><span>更换分类或搜索词。</span></div>
++      <dialog class="resource-lightbox" id="resourceLightbox" aria-label="资源预览"><div class="lightbox-toolbar"><strong id="lightboxTitle">资源预览</strong><div><button type="button" id="zoomOut" aria-label="缩小">−</button><button type="button" id="zoomReset">重置</button><button type="button" id="zoomIn" aria-label="放大">+</button><button type="button" id="lightboxClose" aria-label="关闭">关闭</button></div></div><div class="lightbox-canvas" id="lightboxCanvas"></div></dialog>
+     </section>
+ 
+     <section class="toolbar" aria-label="事项筛选">
+@@ -89,7 +94,7 @@
+         $('#todoCount').textContent = ITEMS.filter((item) => item.status === STATUS.TODO).length;
+         $('#laterCount').textContent = ITEMS.filter((item) => item.status === STATUS.LATER).length;
+         $('#workbenchVersion').textContent = `工作台 v${WORKBENCH_VERSION}`;
+-        $('#gameVersion').textContent = `v${PROJECT_META.gameVersion}`;
++        $('#gameVersion').textContent = '待确认';
+         $('#gameEntry').textContent = PROJECT_META.gameEntry;
+         $('#updatedAt').textContent = PROJECT_META.updatedAt;
+       };
+diff --git a/03_代码/src/workbench/resource-data.js b/03_代码/src/workbench/resource-data.js
+index 26aba77..f221e11 100644
+--- a/03_代码/src/workbench/resource-data.js
++++ b/03_代码/src/workbench/resource-data.js
+@@ -2,11 +2,15 @@
+ const RESOURCE_CATEGORIES = [
+   { id: 'character', name: '角色', description: '游戏内绘制的小鸟角色及配色；预览副本，当前渲染仍由游戏代码执行。' },
+   { id: 'animation', name: '动画', description: '答题跳跃、庆祝、撞击等动作；当前由游戏代码驱动，资源入口先登记原实现位置。' },
++  { id: 'expression', name: '表情', description: '角色的正常、答对及答错表情，当前由程序绘制。' },
++  { id: 'accessory', name: '配件', description: '角色造型中由程序绘制的配件图层，并非独立素材。' },
+   { id: 'scene', name: '场景', description: '游戏 Canvas 绘制场景；当前由代码绘制，后续可在此增加场景快照和替换版本。' },
+   { id: 'icon', name: '题目图标', description: '30 个看图题 SVG 图标；从游戏内联图标源生成可浏览的标准 SVG 副本，不改变游戏引用。' },
+   { id: 'ui', name: 'UI', description: '游戏题目栏、答案块、计分卡等界面；现有实现为 HTML/CSS，可从此查看游戏页面。' },
+   { id: 'audio', name: '音频', description: '倒计时音频文件与 Web Audio 程序合成音效。' },
+-  { id: 'question', name: '题库', description: '题目目前以内嵌数据存在游戏主文件；此入口指向实际运行源，未复制或改写题库。' }
++  { id: 'question', name: '题库', description: '题目目前以内嵌数据存在游戏主文件；此入口指向实际运行源，未复制或改写题库。' },
++  { id: 'recommendation', name: '建议待确认', description: '盘点中提出的建议，并非已确认需求；交付规格待确认。' },
++  { id: 'mode', name: '模式缺口', description: '新模式相关资源坑位；表现形式及资源明细待确认。' }
+ ];
+ const RESOURCES = [
+   ...[
+@@ -14,26 +18,65 @@ const RESOURCES = [
+     ['CHAR-BIRD-TEAL', '小鸟角色·青绿色', 'character', '游戏代码：B9.teal / birdDraw()', '程序绘制', '../index.html'],
+     ['CHAR-BIRD-BLUE', '小鸟角色·蓝色', 'character', '游戏代码：B9.blue / birdDraw()', '程序绘制', '../index.html'],
+     ['CHAR-BIRD-PURPLE', '小鸟角色·紫色', 'character', '游戏代码：B9.purple / birdDraw()', '程序绘制', '../index.html']
+-  ].map(([id,name,category,source,format,path])=>({id,name,category,source,format,path,type:'程序绘制',preview:`../assets/characters/bird-${id.replace('CHAR-BIRD-','').toLowerCase()}.png`,archivePath:`../../../05_资产管理/美术/角色/预览/bird-${id.replace('CHAR-BIRD-','').toLowerCase()}.png`})),
++  ].map(([id,name,category,source,format,path])=>({id,name,category,source,format,path,type:'程序绘制',role:id.replace('CHAR-BIRD-','').toLowerCase(),status:'待确认',previewKind:'程序绘制快照',note:'PNG 为程序绘制快照，不是游戏运行所需的独立角色素材。',preview:`../assets/characters/bird-${id.replace('CHAR-BIRD-','').toLowerCase()}.png`,archivePath:`../../../05_资产管理/美术/角色/预览/bird-${id.replace('CHAR-BIRD-','').toLowerCase()}.png`})),
+   ...[
+-    ['ANIM-JUMP-CORRECT','答对跳跃与庆祝动作','游戏代码：jumpPose() / 玩家绘制逻辑'],
+-    ['ANIM-JUMP-WRONG','答错撞击动作','游戏代码：jumpPose() / 玩家绘制逻辑'],
+-    ['ANIM-BOX-HIT','正确盲盒开盖反馈','游戏代码：答案块 hit 状态 / CSS 动画'],
+-    ['ANIM-BOX-MISS','错误盲盒撞击反馈','游戏代码：答案块 miss 状态 / CSS 动画']
+-  ].map(([id,name,source])=>({id,name,category:'animation',source,format:'程序动画',path:'../index.html'})),
++    ['ANIM-BOX-HIT','正确盲盒反馈','游戏代码：答案块正确反馈'],
++    ['ANIM-BOX-MISS','错误盲盒反馈','游戏代码：答案块错误反馈']
++  ].map(([id,name,source])=>({id,name,category:'animation',source,format:'程序动画',path:'../index.html',status:'待确认',previewKind:'程序预览',note:'由游戏运行时绘制/驱动，不是独立动画素材。'})),
++  ...['yellow','teal','blue','purple'].flatMap((role,index)=>[
++    ...[
++      ['JUMP','跳跃动作','birdDraw() / 玩家跳跃绘制逻辑'],
++      ['CORRECT','答对动作','birdDraw() / 答对状态'],
++      ['WRONG','答错动作','birdDraw() / 答错状态'],
++      ['IDLE','待机动作','birdDraw() / 待机呼吸与轻摆']
++    ].map(([action,title,source])=>({id:`ANIM-${role.toUpperCase()}-${action}`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·${title}`,category:'animation',role,source:`游戏代码：${source}；角色 ci=${index}`,format:'程序动画',path:'../index.html',status:'待确认',previewKind:'程序预览',note:'动作由游戏主文件运行时绘制/驱动，不是独立动画素材。'})),
++    {id:`FACE-${role.toUpperCase()}-NORMAL`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·正常表情`,category:'expression',role,source:`游戏代码：B9.${role} 图层 / b9Head()`,format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'表情随角色由程序绘制，不是独立素材。'},
++    {id:`FACE-${role.toUpperCase()}-HAPPY`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·答对表情`,category:'expression',role,source:'游戏代码：b9Head(mood="happy") / b9MoodIcon()',format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'答对闭眼笑脸及头顶星星；当前无单独表情文件。'},
++    {id:`FACE-${role.toUpperCase()}-SAD`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·答错表情`,category:'expression',role,source:'游戏代码：b9Head(mood="sad") / b9MoodIcon()',format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'答错表情及头顶乌云由代码绘制；当前无单独表情文件。'}
++  ]),
++  ...[
++    ['ACC-YELLOW-HEADBAND','黄色角色·头带','band','B9.yellow.L'],
++    ['ACC-TEAL-HAT','青绿色角色·帽子与帽檐线','hat / hatLine','B9.teal.L'],
++    ['ACC-TEAL-BELT','青绿色角色·腰带','belt','B9.teal.L'],
++    ['ACC-BLUE-GOGGLE','蓝色角色·护目镜与镜片','goggle / lens','B9.blue.L'],
++    ['ACC-BLUE-BOW','蓝色角色·蝴蝶结','bow','B9.blue.L'],
++    ['ACC-YELLOW-SCARF','黄色角色·围巾','scarf / scarfDn','B9.yellow.L'],
++    ['ACC-PURPLE-MINT','紫色角色·薄荷色装饰层','mint','B9.purple.L'],
++    ['ACC-PURPLE-HEADPHONES','紫色角色·耳机及左右耳罩','phone / earcupL / earcupR','B9.purple.L']
++  ].map(([id,name,part,source])=>({id,name,category:'accessory',role:id.includes('YELLOW')?'yellow':id.includes('TEAL')?'teal':id.includes('BLUE')?'blue':'purple',source:`游戏代码：${source}（图层 ${part}）`,format:'程序绘制图层',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'配件直接嵌在角色代码图层中，并非独立文件；准确设计命名待确认。'})),
+   ...[
+     ['SCENE-01','清晨的草地','morning'],['SCENE-02','正午的湖畔','noon'],['SCENE-03','黄昏的山谷','dusk'],['SCENE-04','傍晚的海边','evening'],['SCENE-05','雪后的原野','snow']
+-  ].map(([id,name,key])=>({id,name,category:'scene',source:'游戏代码：SCENES[] / Canvas 场景快照',format:'PNG 场景图',path:'../index.html',preview:`../assets/scenes/${key}.png`,archivePath:`../../../05_资产管理/美术/场景/预览/${key}.png`})),
++  ].map(([id,name,key])=>({id,name,category:'scene',source:'游戏代码：SCENES[] / Canvas 场景快照',format:'PNG 场景预览',path:'../index.html',status:'待确认',preview:`../assets/scenes/${key}.png`,previewKind:'程序绘制快照',archivePath:`../../../05_资产管理/美术/场景/预览/${key}.png`,note:'预览 PNG 为程序绘制快照，不是游戏运行依赖的场景素材。'})),
++  ...[
++    ['UI-QUESTION','题目栏与计时条','game-question-live.png'],['UI-ANSWER','答案盲盒','game-question-live.png'],['UI-SCORE','玩家计分卡','game-question-live.png'],['UI-MENU','游戏菜单与设置','game-menu-live.png'],
++    ['UI-ROUND','关卡过场卡片',''],['UI-RESULT','结算界面',''],['UI-FINALE','冠军登场界面',''],['UI-BOTTOM','底部信息栏',''],['UI-ROTATE','竖屏提示',''],['UI-FLOAT','答题飘字反馈','']
++  ].map(([id,name,image])=>({id,name,category:'ui',source:'游戏界面由 index.html 内联 HTML/CSS 实现',format:'网页界面',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'独立 UI 源素材及交付规格待确认。'})),
+   ...[
+-    ['UI-QUESTION','题目栏与计时条','game-question-live.png'],['UI-ANSWER','答案盲盒','game-question-live.png'],['UI-SCORE','玩家计分卡','game-question-live.png'],['UI-MENU','游戏菜单与设置','game-menu-live.png']
+-  ].map(([id,name,image])=>({id,name,category:'ui',source:'线上游戏 v1.16 界面截图；游戏代码：index.html 内联 HTML/CSS',format:'网页界面',path:'../index.html',preview:`../assets/ui/${image}`,archivePath:`../../../05_资产管理/美术/UI/${image}`})),
+-  {id:'AUD-TIMER-LOOP',name:'倒计时循环音效',category:'audio',source:'03_代码/src/timer-loop.mp3',format:'MP3 音频',path:'../assets/audio/sfx/timer-loop.mp3',archivePath:'../../../05_资产管理/音频/音效/timer-loop.mp3',preview:'../assets/audio/sfx/timer-loop.mp3'},
++    ['UI-SOURCE-RECOMMEND','UI 独立源文件归档建议','待确认是否需要独立 UI 设计稿/切图；现有游戏界面由 HTML/CSS 实现。'],
++    ['ICON-SPEC-RECOMMEND','题目图标规格确认建议','待确认 SVG 图标的交付规范与导出要求；当前目录不据此假定尺寸、色彩或命名参数。'],
++    ['AUDIO-SPEC-RECOMMEND','音效源文件归档建议','答题音效为 Web Audio 合成；是否需要外部音频文件与音频交付规格待确认。']
++  ].map(([id,name,note])=>({id,name,category:'recommendation',source:'资产盘点建议',format:'建议项',path:'../index.html',status:'待确认',note,previewKind:'无预览'})),
++  {id:'AUD-TIMER-LOOP',name:'倒计时循环音效',category:'audio',source:'03_代码/src/timer-loop.mp3（游戏实际引用）',format:'MP3 音频',path:'../timer-loop.mp3',archivePath:'../../../05_资产管理/音频/音效/timer-loop.mp3',preview:'../timer-loop.mp3'},
+   ...[
+-    ['AUD-SFX-CORRECT','答对音效','Sfx.right()'],['AUD-SFX-WRONG','答错音效','Sfx.wrong()'],['AUD-SFX-JUMP','跳跃音效','Sfx.jump()'],['AUD-SFX-COMBO','连击音效','Sfx.combo()'],['AUD-SFX-WIN','胜利音效','Sfx.win()']
+-  ].map(([id,name,method])=>({id,name,category:'audio',source:`游戏代码：${method}`,format:'Web Audio 合成',path:'../index.html'})),
++    ['AUD-SFX-CORRECT','答对音效','Sfx.right()'],['AUD-SFX-WRONG','答错音效','Sfx.wrong()'],['AUD-SFX-JUMP','跳跃音效','Sfx.jump()'],['AUD-SFX-COMBO','连击音效','Sfx.combo()'],['AUD-SFX-WIN','胜利音效','Sfx.win()'],['AUD-SFX-LEVEL','分关门铃','Sfx.level()'],['AUD-SFX-FINALE','冠军登场音效','Sfx.finale()']
++  ].map(([id,name,method])=>({id,name,category:'audio',source:`游戏代码：${method}`,format:'Web Audio 合成音效',path:'../index.html',status:'待确认',previewKind:'无独立音频文件',note:'实时合成，不是随包音频素材；音频交付规格待确认。'})),
+   ...[
+     ['BANK-QUESTION-POOL','全学科题目池','Q_POOL'],['BANK-LOW-GRADE','低年级题库','LOW_BANK'],['BANK-KNOWLEDGE-POINTS','学科知识点','KP_TAB']
+-  ].map(([id,name,source])=>({id,name,category:'question',source:`游戏代码：${source}`,format:'内嵌 JavaScript 数据',path:'../index.html'})),
++  ].map(([id,name,source])=>({id,name,category:'question',source:`游戏代码：${source}`,format:'内嵌 JavaScript 数据',path:'../index.html',status:'已接入',note:'已提交 v1.16 将题库数据内嵌于游戏主文件。'})),
++  ...[
++    ['Q-TEXT','文字题题干及答案','question','程序表现待抽离','已提交 v1.16 使用内嵌题库数据展示文字题干和答案；非独立题库文件。'],
++    ['Q-IMAGE','图片题图形与题目关联','question','程序表现待抽离','已提交 v1.16 使用内联 SVG 看图题；外部图片题支持待核实。'],
++    ['Q-VOICE','语音题题目音频','question','缺失','需求树明确语音题；盘点已提交 v1.16 游戏主文件与随包资产，未发现语音题音频及播放实现。'],
++    ['AUD-LOW-VOICE','低年级题目配音','audio','缺失','需求树明确低年级配音；盘点已提交 v1.16 游戏主文件与随包资产，未发现题目配音及播放实现，适用年级规则待确认。']
++  ].map(([id,name,category,status,note])=>({id,name,category,status,note,source:'需求树与已提交 v1.16',format:'待确认',path:'../index.html',previewKind:'无独立预览'})),
++  ...[
++    ['MODE-SELECT','模式选择界面','四种模式选择尚未实现，界面及素材待确认。'],
++    ['MODE-2V2','2V2 分队、生命及复活表现','分队、生命与复活未实现；具体素材、规则待确认。'],
++    ['MODE-HEIGHT','一站到底高度及排名表现','高度与排名未实现；具体素材与模式名称待确认。'],
++    ['MODE-PROMOTION','升学阶段与晋升表现','阶段晋升、题库切换和升学动画未实现；具体素材待确认。'],
++    ['MODE-GRADUATE','升学毕业与止步表现','毕业、止步与结束表演未实现；具体素材待确认。'],
++    ['MODE-RESULT','新模式结算界面','目前仅有竞技结果流程；新模式结算表现待确认。']
++  ].map(([id,name,note])=>({id,name,category:'mode',status:'待确认',note,source:'REQUIREMENT_TREE：新模式待开发',format:'待确认',path:'../index.html',previewKind:'无预览'})),
+   ...[
+     ['UI-PREVIEW','游戏界面预览','游戏运行入口','HTML/CSS + Canvas'],
+     ['SCENE-PREVIEW','游戏场景预览','SCENES[] / Canvas 渲染','程序绘制'],
+@@ -46,5 +89,15 @@ const ICON_RESOURCE_NAMES = {
+   car:'汽车', boat:'帆船', plane:'飞机', train:'火车', house:'房子', book:'书本', pencil:'铅笔', umbrella:'雨伞', ball:'球', balloon:'气球'
+ };
+ RESOURCES.push(...Object.entries(ICON_RESOURCE_NAMES).map(([key,name],index)=>({
+-  id:`ICON-${String(index+1).padStart(3,'0')}`, name, category:'icon', source:`ICONS.${key}（游戏内联 SVG）`, format:'SVG', path:`../assets/icons/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`, archivePath:`../../../05_资产管理/美术/图标/图标库/${({apple:'fruit',banana:'fruit',watermelon:'fruit',carrot:'fruit',sun:'nature',moon:'nature',star:'nature',cloud:'nature',tree:'nature',flower:'nature',cat:'animal',dog:'animal',bird:'animal',fish:'animal',rabbit:'animal',panda:'animal',duck:'animal',frog:'animal',butterfly:'animal',bee:'animal',car:'object',boat:'object',plane:'object',train:'object',house:'object',book:'object',pencil:'object',umbrella:'object',ball:'object',balloon:'object'})[key]}/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`, preview:`../assets/icons/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`
++  id:`ICON-${String(index+1).padStart(3,'0')}`, name, category:'icon', source:`ICONS.${key}（游戏内联 SVG）`, format:'SVG 预览副本', status:'待确认', previewKind:'内联图标 SVG 副本', note:'游戏实际使用主文件内联 SVG；此文件为可浏览副本，交付规格待确认。', path:`../assets/icons/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`, archivePath:`../../../05_资产管理/美术/图标/图标库/${({apple:'fruit',banana:'fruit',watermelon:'fruit',carrot:'fruit',sun:'nature',moon:'nature',star:'nature',cloud:'nature',tree:'nature',flower:'nature',cat:'animal',dog:'animal',bird:'animal',fish:'animal',rabbit:'animal',panda:'animal',duck:'animal',frog:'animal',butterfly:'animal',bee:'animal',car:'object',boat:'object',plane:'object',train:'object',house:'object',book:'object',pencil:'object',umbrella:'object',ball:'object',balloon:'object'})[key]}/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`, preview:`../assets/icons/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`
+ })));
++
++for (const resource of RESOURCES) {
++  if (!resource.status) resource.status = '待确认';
++  if (resource.id === 'AUD-TIMER-LOOP') { resource.status = '已接入'; resource.actualParams = '游戏运行时循环播放；播放音量设置为 1.0。'; resource.note = '已提交 v1.16 通过 audio 元素引用 timer-loop.mp3。'; }
++  if (resource.category === 'icon') resource.status = '程序表现待抽离';
++  if (resource.category === 'audio' && resource.id.startsWith('AUD-SFX-')) resource.status = '程序表现待抽离';
++  if (['character', 'scene', 'accessory', 'animation', 'expression', 'ui'].includes(resource.category) && !resource.id.endsWith('PREVIEW')) resource.status = '程序表现待抽离';
++  if (!resource.note) resource.note = '游戏运行入口预览，不是独立素材；盘点以已提交 v1.16 为准。';
++  if (['character','animation','expression'].includes(resource.category)) resource.suggestedParams = '建议方案待确认：身体与表情独立制作序列帧，尺寸、帧率及时长待确认。';
++}
+diff --git a/03_代码/src/workbench/resource-view.js b/03_代码/src/workbench/resource-view.js
+index a32a85b..3b92391 100644
+--- a/03_代码/src/workbench/resource-view.js
++++ b/03_代码/src/workbench/resource-view.js
+@@ -3,35 +3,158 @@
+   'use strict';
+   const $ = (selector) => document.querySelector(selector);
+   let activeCategory = 'all';
+-  const escapeHtml = (value) => String(value).replace(/[&<>\'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
++  let activeView = 'type';
++  let zoom = 1;
++  const escapeHtml = (value) => String(value ?? '').replace(/[&<>\'\"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
++  let inventoryRecords = new Map();
++  let changedIds = new Set();
++  const allowedStatuses = ['已接入','有素材未接入','程序表现待抽离','缺失','待确认'];
++  const statusOf = (item) => allowedStatuses.includes(inventoryRecords.get(item.id)?.status) ? inventoryRecords.get(item.id).status : '待确认';
++  const groupStats = (items) => {
++    const labels = [['缺失', '缺失'], ['有素材未接入', '未接入'], ['程序表现待抽离', '待抽离'], ['待确认', '待确认']];
++    const counts = labels.map(([status, label]) => [label, items.filter((item) => statusOf(item) === status).length]).filter(([, count]) => count > 0);
++    return `<span class="tree-count">${items.length} 项</span>${counts.length ? `<span class="tree-stats">${counts.map(([label, count]) => `${label} ${count}`).join(' · ')}</span>` : ''}`;
++  };
++  const roleOf = (item) => { const role = item.roleName || item.role || item.character || (item.id.startsWith('CHAR-BIRD-') ? item.id.slice(10).toLowerCase() : item.category === 'character' ? item.name : '通用资源'); return ({yellow:'黄色小鸟',teal:'青绿色小鸟',blue:'蓝色小鸟',purple:'紫色小鸟'})[role] || role; };
++  const groupOf = (item) => item.group || ({character:'角色造型',animation:'身体动作',expression:'表情',accessory:'配件'}[item.category] || (RESOURCE_CATEGORIES.find((category) => category.id === item.category) || {}).name || '其他');
++  const openGroups = new Set();
++  const paramsMarkup = (item) => {
++    const actual = item.actualParams || item.params;
++    const suggested = item.suggestedParams || item.recommendedParams;
++    const format = (value) => typeof value === 'object' ? Object.entries(value).map(([key, val]) => `${key}: ${val}`).join(' · ') : String(value);
++    if (!actual && !suggested) return '';
++    return `<div class="resource-params">${actual ? `<p><b>实际参数</b><span>${escapeHtml(format(actual))}</span></p>` : ''}${suggested ? `<p><b>建议值，待确认</b><span>${escapeHtml(format(suggested))}</span></p>` : ''}</div>`;
++  };
++  const previewMarkup = (item) => {
++    if (item.category === 'ui' && item.preview && !item.previewIsComponent && item.previewKind !== '独立组件') return '<div class="resource-preview placeholder-preview"><span>程序界面 · 非独立素材</span><small>整页截图不作为组件预览</small></div>';
++    if (item.preview && ['icon','character','scene','ui'].includes(item.category) && /\.(svg|png|jpe?g|webp)$/i.test(item.preview))
++      return `<button type="button" class="resource-preview image-preview ${item.category}-preview" data-preview="${escapeHtml(item.preview)}" data-title="${escapeHtml(item.name)}" aria-label="放大查看${escapeHtml(item.name)}"><img src="${escapeHtml(item.preview)}" alt="${escapeHtml(item.name)}"><span class="preview-hint">点击放大</span></button>`;
++    if (item.preview && item.category === 'audio') return `<div class="resource-preview audio-preview"><span>♫</span><audio controls preload="none" src="${escapeHtml(item.preview)}"></audio></div>`;
++    const programmatic = item.type === '程序绘制' || item.type === '程序动画' || item.format === '程序绘制' || item.format === '程序动画' || ['animation','scene','character'].includes(item.category) && !item.preview;
++    return `<div class="resource-preview placeholder-preview"><span>${programmatic ? '程序表现 · 非独立素材' : '暂无独立预览'}</span><small>${escapeHtml(item.format || '代码内资源')} · 请在游戏中查看</small></div>`;
++  };
++  const cardMarkup = (item) => {
++    const note = ['character','scene','expression'].includes(item.category) && item.preview ? '程序绘制快照 · 非独立正式素材' : item.category === 'icon' ? '程序图标导出副本 · 非独立正式素材' : ['ui','animation','expression','accessory'].includes(item.category) || item.type === '程序绘制' || item.type === '程序动画' || item.format === 'Web Audio 合成' ? '程序表现 · 非独立正式素材' : item.note || '';
++    return `<article class="resource-card"><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${previewMarkup(item)}<h3>${escapeHtml(item.name)}</h3>${note ? `<p class="resource-note">${escapeHtml(note)}</p>` : ''}${item.note && item.note !== note ? `<p class="resource-note">${escapeHtml(item.note)}</p>` : ''}${paramsMarkup(item)}<div class="resource-meta"><span class="resource-status">${escapeHtml(statusOf(item))}</span>${changedIds.has(item.id) ? '<span>本次有变化</span>' : ''}</div></article>`;
++  };
++  const candidateName = (value) => {
++    const path = String(value || '').split(/[\\/]/).pop() || '未命名候选';
++    try { return decodeURIComponent(path); } catch { return path; }
++  };
++  const candidateLabel = (candidate, index, candidates) => {
++    const parts = String(candidate.path || '').split(/[\\/]/).filter(Boolean);
++    const name = candidateName(candidate.path);
++    if (candidates.filter((entry) => candidateName(entry.path) === name).length < 2) return name;
++    const parent = parts.length > 1 ? parts[parts.length - 2] : '';
++    const sameParent = candidates.filter((entry) => {
++      const entryParts = String(entry.path || '').split(/[\\/]/).filter(Boolean);
++      return candidateName(entry.path) === name && (entryParts[entryParts.length - 2] || '') === parent;
++    });
++    if (sameParent.length < 2 && parent) return `${name}（${parent}）`;
++    const occurrence = sameParent.findIndex((entry) => entry === candidate) + 1;
++    return `${name}（${parent || '来源未区分'} · 同名候选 ${occurrence || index + 1}）`;
++  };
++  const changeName = (change) => change.id?.startsWith('UNMAPPED:') ? candidateName(change.id.slice('UNMAPPED:'.length)) : change.id || '未知节点';
++  const renderCandidates = (data) => {
++    if (!Array.isArray(data.candidates)) {
++      $('#candidateCount').textContent = '—';
++      $('#inventoryCandidates').innerHTML = '<p>发布盘点未提供候选清单。</p>';
++      return;
++    }
++    const candidates = data.candidates;
++    $('#candidateCount').textContent = candidates.length;
++    $('#inventoryCandidates').innerHTML = candidates.length
++      ? `<div class="candidate-list">${candidates.map((candidate, index) => { const label = candidateLabel(candidate, index, candidates); return `<div class="candidate-item"><span class="candidate-name" title="${escapeHtml(label)}">${escapeHtml(label)}</span><span class="candidate-status">待确认</span></div>`; }).join('')}</div>`
++      : '<p>暂无未登记候选文件。</p>';
++  };
++  const renderHistory = (data) => {
++    const container = $('#inventoryHistory');
++    if (!Array.isArray(data.history)) throw new Error('历史数据格式不正确');
++    if (!data.history.length) {
++      container.innerHTML = '<p>近期暂无资产变化记录。</p>';
++      return;
++    }
++    const range = data.historyRange ? `记录范围：${escapeHtml(data.historyRange.firstCommit || '')} 至 ${escapeHtml(data.historyRange.lastCommit || '')}。` : '记录范围以发布盘点数据为准。';
++    const entries = [...data.history].reverse().map((entry) => {
++      const changes = Array.isArray(entry.changes) ? entry.changes : [];
++      const changeList = entry.available === false ? '<p>该提交的资源数据不可用，无法判断资产变化。</p>' : changes.length ? `<ul>${changes.map((change) => `<li>${escapeHtml(change.category || '资源')} · ${escapeHtml(changeName(change))}</li>`).join('')}</ul>` : '<p>本次没有资产节点变化。</p>';
++      const date = entry.committedAt ? new Date(entry.committedAt) : null;
++      const time = date && !Number.isNaN(date.valueOf()) ? date.toLocaleString('zh-CN') : '时间未知';
++      return `<article class="inventory-history-item"><header><span>${escapeHtml(entry.summary || entry.message || '提交资产变化')}</span><time>${escapeHtml(time)}</time></header>${changeList}</article>`;
++    }).join('');
++    container.innerHTML = `<p>${range}</p><div class="inventory-history-list">${entries}</div>`;
++  };
+   const render = () => {
+     const query = $('#resourceSearch').value.trim().toLowerCase();
+-    const rows = RESOURCES.filter((item) => (activeCategory === 'all' || item.category === activeCategory) && (!query || [item.id,item.name,item.source,item.format].join(' ').toLowerCase().includes(query)));
+-    $('#resourceCount').textContent = RESOURCES.length;
++    const status = $('#resourceStatus').value;
++    const rows = RESOURCES.filter((item) => (activeCategory === 'all' || item.category === activeCategory) && (status === 'all' || statusOf(item) === status) && (!query || [item.id,item.name,item.format,item.role,item.roleName,item.source,item.note,statusOf(item),item.type].join(' ').toLowerCase().includes(query)));
++    $('#resourceCount').textContent = rows.length;
+     $('#resourceEmpty').hidden = rows.length > 0;
+-    $('#resourceGrid').innerHTML = rows.map((item) => {
+-      const preview = item.preview && ['icon','character','scene','ui'].includes(item.category) && /\.(svg|png)$/i.test(item.preview)
+-        ? `<div class="resource-preview ${item.category}-preview"><img src="${escapeHtml(item.preview)}" alt="${escapeHtml(item.name)}"></div>`
+-        : item.preview && item.category === 'audio'
+-          ? `<div class="resource-preview audio-preview"><span>♫</span><audio controls preload="none" src="${escapeHtml(item.preview)}"></audio></div>`
+-          : `<div class="resource-preview placeholder-preview"><span>暂无独立预览</span><small>${escapeHtml(item.format || '代码内资源')} · 请在游戏中查看</small></div>`;
+-      const openLink = item.category === 'icon' || item.category === 'audio'
+-        ? `<a class="resource-open" href="${escapeHtml(item.path)}" target="_blank" rel="noopener">查看文件 ↗</a>`
+-        : `<a class="resource-open" href="../index.html" target="_blank" rel="noopener">在游戏中查看 ↗</a>`;
+-      const note = item.category === 'character' && item.preview && /\.png$/i.test(item.preview) ? '<p>游戏角色绘制快照；当前角色仍由游戏代码绘制。</p>' : ['scene','ui'].includes(item.category) && item.preview && /\.png$/i.test(item.preview) ? '<p>游戏运行截图/绘制快照；当前表现仍以游戏代码为准。</p>' : '';
+-      const archive = item.archivePath ? `<code class="resource-archive" title="规范归档路径">归档：${escapeHtml(item.archivePath)}</code>` : '';
+-      return `<article class="resource-card"><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${preview}<h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.source)}</p>${note}<div class="resource-card-foot"><code title="运行或查看路径">${escapeHtml(item.path)}</code>${archive}${openLink}</div></article>`;
++    const groups = new Map();
++    rows.forEach((item) => {
++      const categoryName = (RESOURCE_CATEGORIES.find((category) => category.id === item.category) || {}).name || '其他';
++      const parent = activeView === 'type' ? categoryName : roleOf(item);
++      const child = groupOf(item);
++      if (!groups.has(parent)) groups.set(parent, new Map());
++      if (!groups.get(parent).has(child)) groups.get(parent).set(child, []);
++      groups.get(parent).get(child).push(item);
++    });
++    const opened = (key) => openGroups.has(key) || query ? ' open' : '';
++    $('#resourceGrid').innerHTML = [...groups].map(([parent, children]) => {
++      const parentKey = JSON.stringify([activeView, parent]);
++      const parentItems = [...children.values()].flat();
++      return `<details class="resource-tree-group" data-tree-key="${escapeHtml(parentKey)}"${opened(parentKey)}><summary>${escapeHtml(parent)} ${groupStats(parentItems)}</summary>${[...children].map(([child, items]) => {
++        const childKey = JSON.stringify([activeView, parent, child]);
++        return `<details class="resource-tree-branch" data-tree-key="${escapeHtml(childKey)}"${opened(childKey)}><summary>${escapeHtml(child)} ${groupStats(items)}</summary><div class="resource-tree-items">${items.map(cardMarkup).join('')}</div></details>`;
++      }).join('')}</details>`;
+     }).join('');
+   };
+   const categories = [{id:'all',name:'全部资源'},...RESOURCE_CATEGORIES.map(({id,name})=>({id,name}))];
+   $('#resourceTabs').innerHTML = categories.map((item) => `<button type="button" class="resource-tab ${item.id === activeCategory ? 'selected' : ''}" data-category="${escapeHtml(item.id)}">${escapeHtml(item.name)} <b>${item.id === 'all' ? RESOURCES.length : RESOURCES.filter((resource)=>resource.category===item.id).length}</b></button>`).join('');
+-  $('#resourceTabs').addEventListener('click', (event) => {
+-    const button = event.target.closest('[data-category]');
+-    if (!button) return;
+-    activeCategory = button.dataset.category;
+-    $('#resourceTabs').querySelectorAll('.resource-tab').forEach((tab) => tab.classList.toggle('selected', tab === button));
+-    render();
+-  });
++  $('#resourceStatus').insertAdjacentHTML('beforeend', allowedStatuses.map((status) => `<option value="${escapeHtml(status)}">${escapeHtml(status)}</option>`).join(''));
++  $('#resourceTabs').addEventListener('click', (event) => { const button = event.target.closest('[data-category]'); if (!button) return; activeCategory = button.dataset.category; $('#resourceTabs').querySelectorAll('.resource-tab').forEach((tab) => tab.classList.toggle('selected', tab === button)); render(); });
++  $('#resourceViewModes').addEventListener('click', (event) => { const button = event.target.closest('[data-view]'); if (!button) return; activeView = button.dataset.view; $('#resourceViewModes').querySelectorAll('.resource-mode').forEach((mode) => mode.classList.toggle('selected', mode === button)); render(); });
++  $('#resourceGrid').addEventListener('toggle', (event) => { const key = event.target.dataset.treeKey; if (!key || $('#resourceSearch').value.trim()) return; if (event.target.open) openGroups.add(key); else openGroups.delete(key); }, true);
+   $('#resourceSearch').addEventListener('input', render);
++  $('#resourceStatus').addEventListener('change', render);
++  const dialog = $('#resourceLightbox');
++  const applyZoom = () => { const image = $('#lightboxCanvas img'); if (image) image.style.transform = `scale(${zoom})`; };
++  $('#resourceGrid').addEventListener('click', (event) => { const trigger = event.target.closest('[data-preview]'); if (!trigger) return; zoom = 1; $('#lightboxTitle').textContent = trigger.dataset.title; $('#lightboxCanvas').innerHTML = `<img src="${escapeHtml(trigger.dataset.preview)}" alt="${escapeHtml(trigger.dataset.title)}">`; applyZoom(); dialog.showModal(); });
++  $('#zoomIn').addEventListener('click', () => { zoom = Math.min(zoom + .25, 4); applyZoom(); });
++  $('#zoomOut').addEventListener('click', () => { zoom = Math.max(zoom - .25, .5); applyZoom(); });
++  $('#zoomReset').addEventListener('click', () => { zoom = 1; applyZoom(); });
++  $('#lightboxClose').addEventListener('click', () => dialog.close());
++  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
++  if (location.protocol !== 'file:') {
++    fetch('../index.html', {cache:'no-store'}).then((response) => {
++      if (!response.ok) throw new Error('游戏版本不可用');
++      return response.text();
++    }).then((html) => {
++      const versionPattern = new RegExp('\\bVERSION\\s*:\\s*[\u0027\u0022]([0-9]+(?:\\.[0-9]+)+)[\u0027\u0022]');
++      const match = html.match(versionPattern);
++      if (!match) throw new Error('未找到游戏版本');
++      $('#gameVersion').textContent = `v${match[1]}`;
++    }).catch(() => { $('#gameVersion').textContent = '待确认'; });
++  }
++  if (location.protocol !== 'file:') {
++    fetch('./auto-inventory.json', {cache:'no-store'}).then((response) => {
++      if (!response.ok) throw new Error('盘点数据不可用');
++      return response.json();
++    }).then((data) => {
++      if (!Array.isArray(data.records) || !Array.isArray(data.changes) || !data.summary || typeof data.summary.text !== 'string') throw new Error('盘点数据格式不正确');
++      inventoryRecords = new Map(data.records.filter((record) => typeof record.id === 'string').map((record) => [record.id, record]));
++      changedIds = new Set(data.changes.map((change) => change.id));
++      renderCandidates(data);
++      renderHistory(data);
++      const baseline = typeof data.gitHead === 'string' && /^[a-f0-9]{7,64}$/i.test(data.gitHead) ? `基准提交 ${data.gitHead.slice(0, 12)}。` : '基准提交不可确认。';
++      $('#inventorySummary').textContent = `已提交文件自动盘点：${data.summary.text} ${baseline}不含本地未提交内容；之后文件变化可能使状态失效。`;
++      render();
++    }).catch(() => { inventoryRecords.clear(); changedIds.clear(); $('#inventorySummary').textContent = '自动盘点加载失败，所有资源的状态均为待确认。'; $('#inventoryHistory').innerHTML = '<p>历史记录加载失败。</p>'; $('#candidateCount').textContent = '—'; $('#inventoryCandidates').innerHTML = '<p>候选清单加载失败。</p>'; render(); });
++  } else {
++    $('#inventorySummary').textContent = '本地文件无法加载发布盘点数据，所有资源状态均为待确认。';
++    $('#inventoryHistory').innerHTML = '<p>本地无法加载历史记录。</p>';
++    $('#candidateCount').textContent = '—';
++    $('#inventoryCandidates').innerHTML = '<p>本地无法加载候选清单。</p>';
++  }
+   render();
+ })();
+diff --git a/03_代码/src/workbench/resource.css b/03_代码/src/workbench/resource.css
+index f7d7ddc..9fe5324 100644
+--- a/03_代码/src/workbench/resource.css
++++ b/03_代码/src/workbench/resource.css
+@@ -1,8 +1,14 @@
+ /* 资源库：保持与项目工作台一致的响应式卡片布局。 */
++.inventory-history>summary,.inventory-candidates>summary,.inventory-guide>summary{cursor:pointer;color:var(--navy);font-size:13px;font-weight:700}.inventory-history[open]>summary,.inventory-candidates[open]>summary,.inventory-guide[open]>summary{margin-bottom:8px}.inventory-candidates>summary span{margin-left:5px;color:var(--muted);font-size:11px}.inventory-guide{margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}.inventory-guide p{margin:6px 0;color:var(--muted);font-size:12px;line-height:1.6}.resource-tree-group>summary .tree-stats,.resource-tree-branch>summary .tree-stats{color:#8a5d17;line-height:1.7}
+ .resource-section{margin:34px 0 38px;padding:24px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.78);box-shadow:var(--shadow)}
+ .resource-heading{display:flex;justify-content:space-between;align-items:center;gap:20px}.resource-heading h2{margin:5px 0;font-size:25px;color:var(--navy)}.resource-heading p{margin:0;color:var(--muted);font-size:13px}.resource-link,.resource-open{color:var(--blue);font-size:12px;font-weight:700;text-decoration:none}.resource-link{border:1px solid var(--line);border-radius:20px;padding:8px 12px}
+-.resource-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:20px 0 16px}.resource-tabs{display:flex;gap:8px;flex-wrap:wrap}.resource-tab{border:1px solid var(--line);border-radius:18px;padding:8px 12px;background:#fff;color:var(--muted);cursor:pointer;font-size:12px}.resource-tab b{margin-left:4px;color:#8091a8}.resource-tab.selected{background:#e9f1ff;border-color:#bcd2f5;color:#225db3}.resource-toolbar input{min-width:230px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);outline:none}
+-.resource-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.resource-card{min-width:0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}.resource-card-top{display:flex;justify-content:space-between;gap:8px;padding:12px 13px 0;color:var(--muted);font-size:10px}.resource-card-top code,.resource-card-foot code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.resource-card h3{margin:10px 13px 5px;font-size:15px}.resource-card p{min-height:34px;margin:0 13px 10px;color:var(--muted);font-size:11px;line-height:1.5}
+-.resource-preview{height:128px;margin:10px 12px 0;border-radius:10px;background:#f3f7fc;display:flex;align-items:center;justify-content:center;overflow:hidden}.resource-preview img{width:100%;height:100%;object-fit:contain}.icon-preview img{width:98px;height:98px}.scene-preview img,.ui-preview img{object-fit:contain}.audio-preview{flex-direction:column;gap:5px}.audio-preview span{font-size:27px;color:var(--blue)}.audio-preview audio{width:90%;height:34px}.placeholder-preview{flex-direction:column;color:#496a95;gap:7px}.placeholder-preview span{font-weight:800;font-size:15px}.placeholder-preview small{color:var(--muted);font-size:10px}
+-.resource-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px 13px;border-top:1px solid #edf1f6;flex-wrap:wrap}.resource-card-foot code{font-size:9px;color:#8794a7}.resource-archive{color:#496a95;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.resource-open{white-space:nowrap}.resource-tab:focus-visible,.resource-open:focus-visible,.resource-link:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+-@media(max-width:720px){.resource-section{padding:16px;margin:24px 0}.resource-heading{align-items:flex-start}.resource-heading h2{font-size:21px}.resource-toolbar{align-items:stretch;flex-direction:column}.resource-toolbar input{width:100%;min-width:0}.resource-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.resource-tab{white-space:nowrap}.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.resource-preview{height:104px;margin:8px 8px 0}.resource-card h3{font-size:13px;margin:8px 9px 4px}.resource-card p{font-size:10px;margin:0 9px 8px}.resource-card-foot{align-items:flex-start;flex-direction:column;padding:8px 9px 10px}}
++.inventory-summary{margin:16px 0 0;padding:10px 12px;border-radius:9px;background:#f3f7fc;color:#53657c;font-size:12px;line-height:1.5}
++.inventory-history{margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}.inventory-history h3{margin:0 0 8px;color:var(--navy);font-size:13px}.inventory-history p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.inventory-history-list{display:grid;gap:8px;max-height:260px;overflow:auto}.inventory-history-item{padding:8px 10px;border-radius:8px;background:#f5f8fc}.inventory-history-item header{display:flex;justify-content:space-between;gap:10px;color:var(--navy);font-size:11px;font-weight:700}.inventory-history-item time{color:var(--muted);font-size:10px;font-weight:400}.inventory-history-item ul{margin:6px 0 0;padding-left:18px;color:#53657c;font-size:11px;line-height:1.5}
++.inventory-candidates{margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}.inventory-candidates h3{margin:0 0 6px;color:var(--navy);font-size:13px}.inventory-candidates h3 span{margin-left:5px;color:var(--muted);font-size:11px}.candidate-caption{margin:0 0 8px;color:var(--muted);font-size:11px}.candidate-list{display:flex;flex-wrap:wrap;gap:7px}.candidate-item{display:flex;align-items:center;gap:8px;max-width:100%;padding:6px 9px;border:1px solid #eadfbd;border-radius:8px;background:#fffbef;font-size:11px}.candidate-name{max-width:min(60vw,440px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#49596c}.candidate-status{flex:none;color:#8a5d17;font-weight:700}.inventory-candidates>div>p{margin:0;color:var(--muted);font-size:12px}
++.resource-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:20px 0 16px}.resource-controls,.resource-filters,.resource-tabs,.resource-view-modes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.resource-tab,.resource-mode{border:1px solid var(--line);border-radius:18px;padding:8px 12px;background:#fff;color:var(--muted);cursor:pointer;font-size:12px}.resource-tab b{margin-left:4px;color:#8091a8}.resource-tab.selected,.resource-mode.selected{background:#e9f1ff;border-color:#bcd2f5;color:#225db3}.resource-filters input,.resource-filters select{min-width:210px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);outline:none}.resource-filters select{min-width:130px}
++.resource-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.resource-card{min-width:0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}.resource-card-top{display:flex;justify-content:space-between;gap:8px;padding:12px 13px 0;color:var(--muted);font-size:10px}.resource-card-top code,.resource-card-foot code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.resource-card h3{margin:10px 13px 5px;font-size:15px}.resource-card p{min-height:34px;margin:0 13px 10px;color:var(--muted);font-size:11px;line-height:1.5}.resource-card .resource-note{min-height:0;color:#8a5d17}.resource-preview{width:calc(100% - 24px);height:128px;margin:10px 12px 0;border:0;border-radius:10px;background:#f3f7fc;display:flex;align-items:center;justify-content:center;overflow:hidden}.image-preview{position:relative;cursor:zoom-in;padding:0}.resource-preview img{width:100%;height:100%;object-fit:contain}.icon-preview img{width:98px;height:98px}.scene-preview img,.ui-preview img{object-fit:contain}.preview-hint{position:absolute;right:7px;bottom:6px;padding:4px 7px;border-radius:6px;background:rgba(7,22,41,.72);color:#fff;font-size:10px;opacity:0;transition:opacity .15s}.image-preview:hover .preview-hint,.image-preview:focus-visible .preview-hint{opacity:1}.audio-preview{flex-direction:column;gap:5px}.audio-preview span{font-size:27px;color:var(--blue)}.audio-preview audio{width:90%;height:34px}.placeholder-preview{flex-direction:column;color:#496a95;gap:7px}.placeholder-preview span{font-weight:800;font-size:13px}.placeholder-preview small{color:var(--muted);font-size:10px}.resource-params{margin:0 13px 10px;padding:8px 9px;border-radius:8px;background:#f5f8fc}.resource-params p{display:flex;justify-content:space-between;gap:8px;min-height:0;margin:3px 0;color:#53657c}.resource-params b{white-space:nowrap;color:#314963}.resource-params span{text-align:right;overflow-wrap:anywhere}.resource-meta{display:flex;gap:7px;align-items:center;margin:0 13px 10px;color:#7b899b;font-size:10px}.resource-status{padding:3px 8px;border-radius:20px;background:#edf2f7;color:#60718a}.resource-status.status-已完成,.resource-status.status-已验证{background:#e5f5ec;color:#28794a}.resource-status.status-进行中{background:#e9f1ff;color:#225db3}.resource-status.status-待处理{background:#fff4dc;color:#93610b}.resource-status.status-暂不处理{background:#f0edf6;color:#675485}
++.resource-grid{display:block}.resource-tree-group{margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}.resource-tree-group>summary,.resource-tree-branch>summary,.resource-tree-leaf>summary{padding:12px 14px;cursor:pointer;color:var(--navy);font-size:14px;font-weight:700}.resource-tree-group>summary span,.resource-tree-branch>summary span{margin-left:7px;color:var(--muted);font-size:11px;font-weight:400}.resource-tree-branch{margin:0 12px 10px;border:1px solid #e6edf5;border-radius:9px}.resource-tree-branch>summary{background:#f6f9fd;font-size:13px}.resource-tree-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:10px}.resource-tree-leaf{min-width:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.resource-tree-leaf>summary{font-size:12px}.resource-tree-leaf .resource-card{border:0;border-top:1px solid var(--line);border-radius:0}.resource-tree-group summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
++.resource-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px 13px;border-top:1px solid #edf1f6;flex-wrap:wrap}.resource-card-foot code{font-size:9px;color:#8794a7}.resource-archive{color:#496a95;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.resource-open{white-space:nowrap}.resource-tab:focus-visible,.resource-mode:focus-visible,.resource-open:focus-visible,.resource-link:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
++.resource-lightbox{width:min(94vw,1100px);height:min(90vh,820px);max-width:none;max-height:none;padding:0;border:1px solid #dce5ef;border-radius:14px;background:#fff;box-shadow:0 24px 80px rgba(7,22,41,.3)}.resource-lightbox::backdrop{background:rgba(7,22,41,.72)}.lightbox-toolbar{height:54px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);color:var(--navy)}.lightbox-toolbar>div{display:flex;gap:7px}.lightbox-toolbar button{padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}.lightbox-canvas{height:calc(100% - 54px);overflow:auto;display:flex;align-items:center;justify-content:center;background-color:#f5f7fa;background-image:linear-gradient(45deg,#e9edf2 25%,transparent 25%),linear-gradient(-45deg,#e9edf2 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e9edf2 75%),linear-gradient(-45deg,transparent 75%,#e9edf2 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}.lightbox-canvas img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;transition:transform .12s ease}
++@media(max-width:720px){.resource-controls,.resource-filters,.resource-tabs,.resource-view-modes{min-width:0;max-width:100%}.resource-tabs{width:100%}}
++@media(max-width:720px){.resource-section{padding:16px;margin:24px 0}.resource-heading{align-items:flex-start}.resource-heading h2{font-size:21px}.resource-toolbar{align-items:stretch;flex-direction:column}.resource-controls,.resource-filters{align-items:stretch;flex-direction:column}.resource-filters input,.resource-filters select{width:100%;min-width:0}.resource-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.resource-tab{white-space:nowrap}.resource-grid,.resource-tree-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.resource-preview{height:104px;margin:8px 8px 0;width:calc(100% - 16px)}.resource-card h3{font-size:13px;margin:8px 9px 4px}.resource-card p{font-size:10px;margin:0 9px 8px}.resource-card-foot{align-items:flex-start;flex-direction:column;padding:8px 9px 10px}.resource-lightbox{width:96vw;height:85vh}.lightbox-toolbar{padding:0 8px}.lightbox-toolbar button{padding:6px}}
+diff --git a/08_工具脚本/generate-inventory.py b/08_工具脚本/generate-inventory.py
+new file mode 100644
+index 0000000..61fe1e5
+--- /dev/null
++++ b/08_工具脚本/generate-inventory.py
+@@ -0,0 +1,244 @@
++#!/usr/bin/env python3
++"""从 Git 提交中的工作台资源节点生成状态盘点和有限范围历史摘要。"""
++import json
++import os
++import posixpath
++from datetime import datetime, timezone
++from pathlib import Path
++import subprocess
++import sys
++
++ROOT = Path(__file__).resolve().parent.parent
++SOURCE = '03_代码/src/workbench/resource-data.js'
++ALLOWED_STATUSES = {'已接入', '有素材未接入', '程序表现待抽离', '缺失', '待确认'}
++ALLOWED_CATEGORIES = {'icon', 'character', 'scene', 'audio', 'animation', 'expression', 'accessory', 'ui', 'question', 'recommendation', 'mode'}
++ASSET_ROOTS = ('05_资产管理/', '03_代码/src/assets/')
++CODE_BACKED_CATEGORIES = {'icon', 'character', 'animation', 'expression', 'accessory', 'scene', 'ui', 'audio', 'question'}
++
++
++def git(*args):
++    return subprocess.check_output(['git', *args], cwd=ROOT)
++
++
++def exists_at(commit, path):
++    return subprocess.run(['git', 'cat-file', '-e', f'{commit}:{path}'], cwd=ROOT,
++                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
++                          check=False).returncode == 0
++
++
++def nodes_at(commit):
++    result = subprocess.run(['git', 'show', f'{commit}:{SOURCE}'], cwd=ROOT,
++                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
++    if result.returncode:
++        return None
++    extractor = "const vm=require('node:vm');let s='';process.stdin.setEncoding('utf8');process.stdin.on('data',c=>s+=c);process.stdin.on('end',()=>{const result=vm.runInNewContext(s+'\\n;JSON.stringify(RESOURCES)',{}, {timeout:1000});process.stdout.write(result)});"
++    data = subprocess.run(['node', '-e', extractor], input=result.stdout,
++                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, cwd=ROOT)
++    nodes = json.loads(data.stdout.decode('utf-8'))
++    if not isinstance(nodes, list) or any(not isinstance(node, dict) or not isinstance(node.get('id'), str) for node in nodes):
++        raise ValueError(f'无效资源节点清单：{commit}')
++    if len({node['id'] for node in nodes}) != len(nodes):
++        raise ValueError(f'资源节点 ID 重复：{commit}')
++    return nodes
++
++
++def dependencies(item):
++    paths = set()
++    for field in ('path', 'preview', 'archivePath'):
++        value = item.get(field)
++        if isinstance(value, str) and value:
++            path = posixpath.normpath(posixpath.join('03_代码/src/workbench', value.split('#', 1)[0]))
++            if path.startswith(('03_代码/', '05_资产管理/')):
++                paths.add(path)
++    category = normalize_category(item.get('category', ''))
++    if category in CODE_BACKED_CATEGORIES:
++        paths.add('03_代码/src/index.html')
++    return paths
++
++
++def directory_dependencies(item):
++    paths = set()
++    for field in ('path', 'preview', 'archivePath'):
++        value = item.get(field)
++        if isinstance(value, str) and value.split('#', 1)[0].endswith('/'):
++            path = posixpath.normpath(posixpath.join('03_代码/src/workbench', value.split('#', 1)[0]))
++            if path.startswith(('03_代码/', '05_资产管理/')):
++                paths.add(path)
++    return paths
++
++
++def dependency_changes(paths, directories, changed_paths):
++    return {changed for changed in changed_paths
++            if any(changed == path or path in directories and changed.startswith(path + '/') for path in paths)}
++
++
++def asset_files_at(commit):
++    files = git('ls-tree', '-r', '-z', '--name-only', commit).decode('utf-8').split('\0')
++    return {path for path in files if path.startswith(ASSET_ROOTS)
++            and posixpath.splitext(path)[1].lower() in {'.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif',
++                                                        '.mp3', '.wav', '.ogg', '.m4a', '.mp4', '.webm',
++                                                        '.woff', '.woff2', '.ttf', '.otf', '.psd', '.aseprite'}}
++
++
++def asset_candidates(commit, nodes):
++    mapped = set().union(*(dependencies(item) for item in nodes.values())) if nodes else set()
++    directories = set().union(*(directory_dependencies(item) for item in nodes.values())) if nodes else set()
++    return {path for path in asset_files_at(commit)
++            if path not in mapped and not any(path.startswith(directory + '/') for directory in directories)}
++
++
++def normalize_category(category):
++    return {'SCENES[]': 'scene', 'B9ORDER / birdDraw()': 'character'}.get(category, category)
++
++
++def node_changes(commit, parent, old_nodes, nodes, prior):
++    changed_paths = set(git('diff', '--name-only', '-z', '--no-renames', parent, commit, '--').decode('utf-8').split('\0')) if parent else set()
++    changes = []
++    effective = dict(prior)
++    for item_id in sorted(set(old_nodes) | set(nodes)):
++        old = old_nodes.get(item_id)
++        item = nodes.get(item_id)
++        if item is None:
++            changes.append({'id': item_id, 'category': normalize_category(old.get('category', '')) if old else '待确认',
++                            'reason': '资源节点已移除，需确认'})
++            continue
++        category = normalize_category(item.get('category', ''))
++        category = category if category in ALLOWED_CATEGORIES else '待确认'
++        if old is None:
++            status = item.get('status')
++            effective[item_id] = status if status in ALLOWED_STATUSES else '待确认'
++            changes.append({'id': item_id, 'category': category, 'reason': '资源节点新增，采用节点声明状态；不等于独立验收结论'})
++            continue
++        touched = sorted(dependency_changes(dependencies(item) | dependencies(old),
++                                            directory_dependencies(item) | directory_dependencies(old), changed_paths))
++        old_definition = {key: value for key, value in old.items() if key not in ('status', 'reviewBase')}
++        new_definition = {key: value for key, value in item.items() if key not in ('status', 'reviewBase')}
++        review_changed = old.get('reviewBase') != item.get('reviewBase')
++        reviewed = (review_changed and item.get('reviewBase') == parent and parent
++                    and item.get('status') in ALLOWED_STATUSES
++                    and old_definition == new_definition and not touched)
++        first_status = old.get('status') not in ALLOWED_STATUSES and item.get('status') in ALLOWED_STATUSES
++        if reviewed:
++            effective[item_id] = item['status']
++            changes.append({'id': item_id, 'category': category,
++                            'reason': '人工复核声明，基准提交：' + parent + '；不等于独立验收结论'})
++        elif first_status and not touched and not review_changed:
++            effective[item_id] = item['status']
++            changes.append({'id': item_id, 'category': category, 'reason': '首次建立节点状态基线；不等于独立验收结论'})
++        elif touched or old != item:
++            reasons = []
++            if touched:
++                reasons.append('关联文件变更：' + '、'.join(touched))
++            if old_definition != new_definition:
++                reasons.append('节点定义变更')
++            if review_changed or old.get('status') != item.get('status'):
++                reasons.append('未满足人工复核条件')
++            changes.append({'id': item_id, 'category': category, 'reason': '；'.join(reasons)})
++            effective[item_id] = '待确认'
++        else:
++            if item_id not in effective:
++                status = item.get('status')
++                effective[item_id] = status if status in ALLOWED_STATUSES else '待确认'
++    return changes, effective
++
++
++def main():
++    output = Path(sys.argv[1])
++    head_result = subprocess.run(['git', 'rev-parse', '--verify', 'HEAD'], cwd=ROOT,
++                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
++    if head_result.returncode:
++        raise SystemExit('Git 历史为空或不可用，无法生成资源盘点')
++    head = head_result.stdout.decode().strip()
++    commits = git('rev-list', '--first-parent', head).decode().splitlines()
++    commits.reverse()
++    if not commits:
++        raise SystemExit('Git 历史为空，无法生成资源盘点')
++
++    nodes_by_commit = {}
++    for commit in commits:
++        nodes = nodes_at(commit)
++        if nodes is not None:
++            nodes_by_commit[commit] = {node['id']: node for node in nodes}
++    current_nodes = nodes_by_commit.get(head)
++    if current_nodes is None:
++        raise SystemExit('当前提交缺少资源节点数据，无法生成盘点')
++
++    first_nodes = nodes_by_commit.get(commits[0], {})
++    effective = {item_id: item.get('status') if item.get('status') in ALLOWED_STATUSES else '待确认'
++                 for item_id, item in first_nodes.items()}
++    history = []
++    for index, commit in enumerate(commits[1:], start=1):
++        nodes = nodes_by_commit.get(commit)
++        parent = commits[index - 1]
++        old_nodes = nodes_by_commit.get(parent, {})
++        if nodes is None:
++            effective.clear()
++            history.append({'commit': commit, 'parent': parent,
++                            'committedAt': git('show', '-s', '--format=%cI', commit).decode().strip(),
++                            'message': git('show', '-s', '--format=%s', commit).decode('utf-8', errors='replace').strip(),
++                            'summary': '此提交缺少资源节点数据，无法比较', 'changes': [], 'available': False})
++            continue
++        changes, updates = node_changes(commit, parent, old_nodes, nodes, effective)
++        old_candidates = asset_candidates(parent, old_nodes)
++        new_candidates = asset_candidates(commit, nodes)
++        changed_paths = set(git('diff', '--name-only', '-z', '--no-renames', parent, commit, '--').decode('utf-8').split('\0'))
++        for path in sorted(new_candidates - old_candidates):
++            changes.append({'id': 'UNMAPPED:' + path, 'category': '待确认',
++                            'reason': '发现未映射资产文件，需确认是否为正式资源或副本'})
++        for path in sorted(old_candidates - new_candidates):
++            changes.append({'id': 'UNMAPPED:' + path, 'category': '待确认',
++                            'reason': '未映射资产文件已移除，需确认'})
++        for path in sorted(changed_paths & old_candidates & new_candidates):
++            changes.append({'id': 'UNMAPPED:' + path, 'category': '待确认',
++                            'reason': '未映射资产文件有变更，需确认是否为正式资源或副本'})
++        for item_id in old_nodes.keys() - nodes.keys():
++            effective.pop(item_id, None)
++        effective.update(updates)
++        categories = {}
++        for change in changes:
++            category = change['category']
++            categories[category] = categories.get(category, 0) + 1
++        summary = ('涉及 ' + '、'.join(f'{category} {count} 项' for category, count in sorted(categories.items()))
++                   if changes else '未检测到资源节点或关联文件变化')
++        history.append({'commit': commit, 'parent': parent,
++                        'committedAt': git('show', '-s', '--format=%cI', commit).decode().strip(),
++                        'message': git('show', '-s', '--format=%s', commit).decode('utf-8', errors='replace').strip(),
++                        'summary': summary, 'changes': changes})
++
++    records = []
++    for item_id, item in current_nodes.items():
++        category = normalize_category(item.get('category', ''))
++        category = category if category in ALLOWED_CATEGORIES else '待确认'
++        paths = dependencies(item)
++        missing = sorted(path for path in paths if not exists_at(head, path))
++        status = effective.get(item_id, '待确认')
++        reason = '沿用最近提交的资源节点状态；状态不等于独立验收结论。' if status != '待确认' else '资源状态或关联变更无法可靠核实，需人工确认。'
++        if missing:
++            status = '待确认'
++            reason = '资源状态或关联变更无法可靠核实，需人工确认。 关联路径在当前提交中不可验证：' + '、'.join(missing)
++        records.append({'id': item_id, 'path': item.get('path') or '', 'category': category,
++                        'role': item.get('role'), 'status': status, 'reason': reason})
++
++    candidates = [{'path': path, 'status': '待确认',
++                   'reason': '已提交文件尚未映射到资源节点，可能为副本或其他文件，需人工确认'}
++                  for path in sorted(asset_candidates(head, current_nodes))]
++    current_changes = history[-1]['changes'] if history else []
++    status_counts = {status: sum(record['status'] == status for record in records) for status in sorted(ALLOWED_STATUSES)}
++    text = f"资源节点 {len(records)} 项，另有 {len(candidates)} 个未映射资产文件待确认；Git 第一父链历史回溯 {len(history)} 次提交，最新提交涉及 {len(current_changes)} 个节点或候选文件变更。"
++    text += ' 历史来源为 Git 提交记录，发布 JSON 每次部署重算。'
++    result = {'gitHead': head, 'generatedAt': datetime.now(timezone.utc).isoformat(),
++              'historyRange': {'firstCommit': commits[0], 'lastCommit': head, 'firstParentChain': True},
++              'summary': {'total': len(records), 'changed': len(current_changes),
++                          'pending': status_counts['待确认'], 'candidateCount': len(candidates),
++                          'byStatus': status_counts, 'text': text},
++              'records': records, 'candidates': candidates, 'changes': current_changes, 'history': history}
++    output.parent.mkdir(parents=True, exist_ok=True)
++    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
++    if os.environ.get('GITHUB_STEP_SUMMARY'):
++        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as report:
++            report.write(f'## 自动盘点\n\n提交：`{head}`\n\n{text}\n')
++    print(text)
++
++
++if __name__ == '__main__':
++    main()
