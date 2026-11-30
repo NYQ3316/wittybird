@@ -1,0 +1,85 @@
+commit 9b82e4a80cab704014fe62d6b88548f065c9db30
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Nov 30 22:39:46 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Nov 30 22:39:46 2026 +0800
+
+    精简资源库并突出坑位状态
+---
+ 03_代码/src/workbench/index.html       |  2 +-
+ 03_代码/src/workbench/resource-view.js | 14 +++++++++-----
+ 03_代码/src/workbench/resource.css     |  4 ++++
+ 3 files changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/03_代码/src/workbench/index.html b/03_代码/src/workbench/index.html
+index 856477c..27da5e7 100644
+--- a/03_代码/src/workbench/index.html
++++ b/03_代码/src/workbench/index.html
+@@ -40,7 +40,7 @@
+     </section>
+ 
+     <section class="resource-section" id="resourceLibrary">
+-      <div class="resource-heading"><div><span class="section-kicker">ASSET LIBRARY</span><h2>资源管理</h2><p>按类型或角色展开资源树；程序绘制快照与图标导出副本仅供预览，并非独立正式素材。状态以已提交版本为基准，关联文件变化后需重新核实。</p></div><a class="resource-link" href="#resourceLibrary">匹配资源 <b id="resourceCount">0</b></a></div>
++      <div class="resource-heading"><div><span class="section-kicker">ASSET LIBRARY</span><h2>资源管理</h2><p>按类型或角色查看资源、预览与状态。</p></div><a class="resource-link" href="#resourceLibrary">匹配资源 <b id="resourceCount">0</b></a></div>
+       <p class="inventory-summary" id="inventorySummary" aria-live="polite">自动盘点仅在发布时生成；本地暂无发布盘点数据，所有资源状态待确认。</p>
+       <details class="inventory-history"><summary>近期资产变化</summary><div id="inventoryHistory"><p>等待发布盘点数据。</p></div></details>
+       <details class="inventory-candidates"><summary>未登记候选 <span id="candidateCount">—</span></summary><p class="candidate-caption">以下仅为未映射的已提交文件候选，不计入正式资产；名称仅供核对。</p><div id="inventoryCandidates"><p>等待发布盘点数据。</p></div></details>
+diff --git a/03_代码/src/workbench/resource-view.js b/03_代码/src/workbench/resource-view.js
+index 3b92391..3f2b195 100644
+--- a/03_代码/src/workbench/resource-view.js
++++ b/03_代码/src/workbench/resource-view.js
+@@ -26,16 +26,19 @@
+     return `<div class="resource-params">${actual ? `<p><b>实际参数</b><span>${escapeHtml(format(actual))}</span></p>` : ''}${suggested ? `<p><b>建议值，待确认</b><span>${escapeHtml(format(suggested))}</span></p>` : ''}</div>`;
+   };
+   const previewMarkup = (item) => {
+-    if (item.category === 'ui' && item.preview && !item.previewIsComponent && item.previewKind !== '独立组件') return '<div class="resource-preview placeholder-preview"><span>程序界面 · 非独立素材</span><small>整页截图不作为组件预览</small></div>';
++    if (item.category === 'ui' && item.preview && !item.previewIsComponent && item.previewKind !== '独立组件') return '';
+     if (item.preview && ['icon','character','scene','ui'].includes(item.category) && /\.(svg|png|jpe?g|webp)$/i.test(item.preview))
+       return `<button type="button" class="resource-preview image-preview ${item.category}-preview" data-preview="${escapeHtml(item.preview)}" data-title="${escapeHtml(item.name)}" aria-label="放大查看${escapeHtml(item.name)}"><img src="${escapeHtml(item.preview)}" alt="${escapeHtml(item.name)}"><span class="preview-hint">点击放大</span></button>`;
+     if (item.preview && item.category === 'audio') return `<div class="resource-preview audio-preview"><span>♫</span><audio controls preload="none" src="${escapeHtml(item.preview)}"></audio></div>`;
+-    const programmatic = item.type === '程序绘制' || item.type === '程序动画' || item.format === '程序绘制' || item.format === '程序动画' || ['animation','scene','character'].includes(item.category) && !item.preview;
+-    return `<div class="resource-preview placeholder-preview"><span>${programmatic ? '程序表现 · 非独立素材' : '暂无独立预览'}</span><small>${escapeHtml(item.format || '代码内资源')} · 请在游戏中查看</small></div>`;
++    return '';
+   };
+   const cardMarkup = (item) => {
+     const note = ['character','scene','expression'].includes(item.category) && item.preview ? '程序绘制快照 · 非独立正式素材' : item.category === 'icon' ? '程序图标导出副本 · 非独立正式素材' : ['ui','animation','expression','accessory'].includes(item.category) || item.type === '程序绘制' || item.type === '程序动画' || item.format === 'Web Audio 合成' ? '程序表现 · 非独立正式素材' : item.note || '';
+-    return `<article class="resource-card"><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${previewMarkup(item)}<h3>${escapeHtml(item.name)}</h3>${note ? `<p class="resource-note">${escapeHtml(note)}</p>` : ''}${item.note && item.note !== note ? `<p class="resource-note">${escapeHtml(item.note)}</p>` : ''}${paramsMarkup(item)}<div class="resource-meta"><span class="resource-status">${escapeHtml(statusOf(item))}</span>${changedIds.has(item.id) ? '<span>本次有变化</span>' : ''}</div></article>`;
++    const preview = previewMarkup(item);
++    const status = statusOf(item);
++    const statusClass = allowedStatuses.indexOf(status);
++    const previewNote = preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
++    return `<article class="resource-card ${preview ? 'has-preview' : 'compact-resource'}"><div class="resource-card-heading"><h3>${escapeHtml(item.name)}</h3><span class="resource-status status-${statusClass}">${escapeHtml(status)}</span>${changedIds.has(item.id) ? '<span class="resource-changed">本次有变化</span>' : ''}</div>${preview}${previewNote ? `<p class="preview-source-note">${escapeHtml(previewNote)}</p>` : ''}<details class="resource-details"><summary>查看详情</summary><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${item.source ? `<p class="resource-source"><b>来源：</b>${escapeHtml(item.source)}</p>` : ''}${note ? `<p class="resource-note">${escapeHtml(note)}</p>` : ''}${item.note && item.note !== note ? `<p class="resource-note">${escapeHtml(item.note)}</p>` : ''}${paramsMarkup(item)}</details></article>`;
+   };
+   const candidateName = (value) => {
+     const path = String(value || '').split(/[\\/]/).pop() || '未命名候选';
+@@ -103,6 +106,7 @@
+     $('#resourceGrid').innerHTML = [...groups].map(([parent, children]) => {
+       const parentKey = JSON.stringify([activeView, parent]);
+       const parentItems = [...children.values()].flat();
++      if (activeView === 'type') return `<details class="resource-tree-group" data-tree-key="${escapeHtml(parentKey)}"${opened(parentKey)}><summary>${escapeHtml(parent)} ${groupStats(parentItems)}</summary><div class="resource-tree-items">${parentItems.map(cardMarkup).join('')}</div></details>`;
+       return `<details class="resource-tree-group" data-tree-key="${escapeHtml(parentKey)}"${opened(parentKey)}><summary>${escapeHtml(parent)} ${groupStats(parentItems)}</summary>${[...children].map(([child, items]) => {
+         const childKey = JSON.stringify([activeView, parent, child]);
+         return `<details class="resource-tree-branch" data-tree-key="${escapeHtml(childKey)}"${opened(childKey)}><summary>${escapeHtml(child)} ${groupStats(items)}</summary><div class="resource-tree-items">${items.map(cardMarkup).join('')}</div></details>`;
+@@ -147,7 +151,7 @@
+       renderCandidates(data);
+       renderHistory(data);
+       const baseline = typeof data.gitHead === 'string' && /^[a-f0-9]{7,64}$/i.test(data.gitHead) ? `基准提交 ${data.gitHead.slice(0, 12)}。` : '基准提交不可确认。';
+-      $('#inventorySummary').textContent = `已提交文件自动盘点：${data.summary.text} ${baseline}不含本地未提交内容；之后文件变化可能使状态失效。`;
++      $('#inventorySummary').textContent = `盘点基于已提交文件，${baseline} 本地修改及后续变化需重新核实。`;
+       render();
+     }).catch(() => { inventoryRecords.clear(); changedIds.clear(); $('#inventorySummary').textContent = '自动盘点加载失败，所有资源的状态均为待确认。'; $('#inventoryHistory').innerHTML = '<p>历史记录加载失败。</p>'; $('#candidateCount').textContent = '—'; $('#inventoryCandidates').innerHTML = '<p>候选清单加载失败。</p>'; render(); });
+   } else {
+diff --git a/03_代码/src/workbench/resource.css b/03_代码/src/workbench/resource.css
+index 9fe5324..d589760 100644
+--- a/03_代码/src/workbench/resource.css
++++ b/03_代码/src/workbench/resource.css
+@@ -10,5 +10,9 @@
+ .resource-grid{display:block}.resource-tree-group{margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}.resource-tree-group>summary,.resource-tree-branch>summary,.resource-tree-leaf>summary{padding:12px 14px;cursor:pointer;color:var(--navy);font-size:14px;font-weight:700}.resource-tree-group>summary span,.resource-tree-branch>summary span{margin-left:7px;color:var(--muted);font-size:11px;font-weight:400}.resource-tree-branch{margin:0 12px 10px;border:1px solid #e6edf5;border-radius:9px}.resource-tree-branch>summary{background:#f6f9fd;font-size:13px}.resource-tree-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:10px}.resource-tree-leaf{min-width:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.resource-tree-leaf>summary{font-size:12px}.resource-tree-leaf .resource-card{border:0;border-top:1px solid var(--line);border-radius:0}.resource-tree-group summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+ .resource-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px 13px;border-top:1px solid #edf1f6;flex-wrap:wrap}.resource-card-foot code{font-size:9px;color:#8794a7}.resource-archive{color:#496a95;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.resource-open{white-space:nowrap}.resource-tab:focus-visible,.resource-mode:focus-visible,.resource-open:focus-visible,.resource-link:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+ .resource-lightbox{width:min(94vw,1100px);height:min(90vh,820px);max-width:none;max-height:none;padding:0;border:1px solid #dce5ef;border-radius:14px;background:#fff;box-shadow:0 24px 80px rgba(7,22,41,.3)}.resource-lightbox::backdrop{background:rgba(7,22,41,.72)}.lightbox-toolbar{height:54px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);color:var(--navy)}.lightbox-toolbar>div{display:flex;gap:7px}.lightbox-toolbar button{padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}.lightbox-canvas{height:calc(100% - 54px);overflow:auto;display:flex;align-items:center;justify-content:center;background-color:#f5f7fa;background-image:linear-gradient(45deg,#e9edf2 25%,transparent 25%),linear-gradient(-45deg,#e9edf2 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e9edf2 75%),linear-gradient(-45deg,transparent 75%,#e9edf2 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}.lightbox-canvas img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;transition:transform .12s ease}
++/* 坑位名称与状态常显，补充信息按需展开。 */
++.resource-card .preview-source-note{min-height:0;margin:6px 13px 0;color:#805000;font-size:11px}.resource-details .resource-source{min-height:0;margin:8px 0 0;overflow-wrap:anywhere}.compact-resource .resource-card-heading,.compact-resource .resource-details{min-width:0;max-width:100%}.compact-resource .resource-card-heading{flex-basis:min(240px,100%)}.compact-resource .resource-details[open]{overflow-wrap:anywhere}
++.resource-card-heading{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:12px 13px 0}.resource-card .resource-card-heading h3{margin:0;min-width:0;overflow-wrap:anywhere}.resource-status{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.4;white-space:nowrap}.resource-status.status-0{background:#dcf6e7;color:#17663b}.resource-status.status-1{background:#fff0ce;color:#805000}.resource-status.status-2{background:#e7eaff;color:#3c45a0}.resource-status.status-3{background:#ffe4e3;color:#a52d29}.resource-status.status-4{background:#e9eef4;color:#46576a}.resource-changed{font-size:11px;color:#775300}.resource-details{padding:9px 13px 12px}.resource-details>summary{width:fit-content;cursor:pointer;color:#225db3;font-size:12px;font-weight:700}.resource-details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.resource-details .resource-card-top{padding:9px 0 0}.resource-details .resource-note{margin:8px 0 0}.resource-details .resource-params{margin:8px 0 0}.compact-resource{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:0 12px}.compact-resource .resource-card-heading{padding:9px 12px;flex:1 1 240px}.compact-resource .resource-details{padding:9px 12px}.compact-resource .resource-details[open]{flex:1 1 100%;border-top:1px solid var(--line)}
++.compact-resource .resource-card-heading{flex-basis:min(240px,100%)}
+ @media(max-width:720px){.resource-controls,.resource-filters,.resource-tabs,.resource-view-modes{min-width:0;max-width:100%}.resource-tabs{width:100%}}
+ @media(max-width:720px){.resource-section{padding:16px;margin:24px 0}.resource-heading{align-items:flex-start}.resource-heading h2{font-size:21px}.resource-toolbar{align-items:stretch;flex-direction:column}.resource-controls,.resource-filters{align-items:stretch;flex-direction:column}.resource-filters input,.resource-filters select{width:100%;min-width:0}.resource-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.resource-tab{white-space:nowrap}.resource-grid,.resource-tree-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.resource-preview{height:104px;margin:8px 8px 0;width:calc(100% - 16px)}.resource-card h3{font-size:13px;margin:8px 9px 4px}.resource-card p{font-size:10px;margin:0 9px 8px}.resource-card-foot{align-items:flex-start;flex-direction:column;padding:8px 9px 10px}.resource-lightbox{width:96vw;height:85vh}.lightbox-toolbar{padding:0 8px}.lightbox-toolbar button{padding:6px}}
