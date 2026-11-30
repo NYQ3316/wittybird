@@ -1,0 +1,160 @@
+commit 76f03f2f209ad4b8276e8d1593998e2d74b81140
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Tue Dec 1 00:15:18 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Tue Dec 1 00:15:18 2026 +0800
+
+    并排展示四角色动作缩略图
+---
+ .../previews/actions-v116/blue-correct.png"        | Bin 0 -> 11613 bytes
+ .../workbench/previews/actions-v116/blue-idle.png" | Bin 0 -> 10487 bytes
+ .../workbench/previews/actions-v116/blue-jump.png" | Bin 0 -> 10776 bytes
+ .../previews/actions-v116/blue-wrong.png"          | Bin 0 -> 11370 bytes
+ .../previews/actions-v116/purple-correct.png"      | Bin 0 -> 10743 bytes
+ .../previews/actions-v116/purple-idle.png"         | Bin 0 -> 10085 bytes
+ .../previews/actions-v116/purple-jump.png"         | Bin 0 -> 10582 bytes
+ .../previews/actions-v116/purple-wrong.png"        | Bin 0 -> 10582 bytes
+ .../previews/actions-v116/teal-correct.png"        | Bin 0 -> 10576 bytes
+ .../workbench/previews/actions-v116/teal-idle.png" | Bin 0 -> 9776 bytes
+ .../workbench/previews/actions-v116/teal-jump.png" | Bin 0 -> 9952 bytes
+ .../previews/actions-v116/teal-wrong.png"          | Bin 0 -> 10266 bytes
+ .../previews/actions-v116/yellow-correct.png"      | Bin 0 -> 10907 bytes
+ .../previews/actions-v116/yellow-idle.png"         | Bin 0 -> 6553 bytes
+ .../previews/actions-v116/yellow-jump.png"         | Bin 0 -> 6701 bytes
+ .../previews/actions-v116/yellow-wrong.png"        | Bin 0 -> 10601 bytes
+ .../src/workbench/resource-view.js"                |  23 +++++++++++++++------
+ .../src/workbench/resource.css"                    |   7 ++++++-
+ 18 files changed, 23 insertions(+), 7 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/blue-correct.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/blue-correct.png"
+new file mode 100644
+index 0000000..f6abf29
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/blue-correct.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/blue-idle.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/blue-idle.png"
+new file mode 100644
+index 0000000..1ae4b30
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/blue-idle.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/blue-jump.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/blue-jump.png"
+new file mode 100644
+index 0000000..ee4a35f
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/blue-jump.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/blue-wrong.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/blue-wrong.png"
+new file mode 100644
+index 0000000..5c24766
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/blue-wrong.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/purple-correct.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/purple-correct.png"
+new file mode 100644
+index 0000000..192ceb9
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/purple-correct.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/purple-idle.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/purple-idle.png"
+new file mode 100644
+index 0000000..a11fe95
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/purple-idle.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/purple-jump.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/purple-jump.png"
+new file mode 100644
+index 0000000..6be1fb7
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/purple-jump.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/purple-wrong.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/purple-wrong.png"
+new file mode 100644
+index 0000000..8ac1df6
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/purple-wrong.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/teal-correct.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/teal-correct.png"
+new file mode 100644
+index 0000000..b6c9558
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/teal-correct.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/teal-idle.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/teal-idle.png"
+new file mode 100644
+index 0000000..4785219
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/teal-idle.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/teal-jump.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/teal-jump.png"
+new file mode 100644
+index 0000000..e0e5e13
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/teal-jump.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/teal-wrong.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/teal-wrong.png"
+new file mode 100644
+index 0000000..10427fe
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/teal-wrong.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/yellow-correct.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/yellow-correct.png"
+new file mode 100644
+index 0000000..53bf88d
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/yellow-correct.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/yellow-idle.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/yellow-idle.png"
+new file mode 100644
+index 0000000..30db4c2
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/yellow-idle.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/yellow-jump.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/yellow-jump.png"
+new file mode 100644
+index 0000000..aeeb8a0
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/yellow-jump.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/yellow-wrong.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/yellow-wrong.png"
+new file mode 100644
+index 0000000..3d7350b
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/actions-v116/yellow-wrong.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/resource-view.js" "b/03_\344\273\243\347\240\201/src/workbench/resource-view.js"
+index 7c5cfce..4a345c8 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/resource-view.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/resource-view.js"
+@@ -25,20 +25,30 @@
+     if (!actual && !suggested) return '';
+     return `<div class="resource-params">${actual ? `<p><b>实际参数</b><span>${escapeHtml(format(actual))}</span></p>` : ''}${suggested ? `<p><b>建议值，待确认</b><span>${escapeHtml(format(suggested))}</span></p>` : ''}</div>`;
+   };
+-  const previewMarkup = (item) => {
++  // 工作台专用的 v1.16 代表帧，不写入资源盘点，也不作为游戏素材。
++  const actionPreview = (item) => {
++    const match = /^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-(IDLE|JUMP|WRONG|CORRECT)$/.exec(item.id);
++    if (!match) return '';
++    return `./previews/actions-v116/${match[1].toLowerCase()}-${match[2].toLowerCase()}.png`;
++  };
++  const previewMarkup = (item, actionFrame) => {
+     if (item.category === 'ui' && item.preview && !item.previewIsComponent && item.previewKind !== '独立组件') return '';
+-    if (item.preview && ['icon','character','scene','ui'].includes(item.category) && /\.(svg|png|jpe?g|webp)$/i.test(item.preview))
+-      return `<button type="button" class="resource-preview image-preview ${item.category}-preview" data-preview="${escapeHtml(item.preview)}" data-title="${escapeHtml(item.name)}" aria-label="放大查看${escapeHtml(item.name)}"><img src="${escapeHtml(item.preview)}" alt="${escapeHtml(item.name)}"><span class="preview-hint">点击放大</span></button>`;
++    const image = actionFrame || (['icon','character','scene','ui'].includes(item.category) ? item.preview : '');
++    if (image && /\.(svg|png|jpe?g|webp)$/i.test(image)) {
++      const title = `${item.name}${actionFrame ? ' · v1.16 代表帧' : ''}`;
++      return `<button type="button" class="resource-preview image-preview ${item.category}-preview" data-preview="${escapeHtml(image)}" data-title="${escapeHtml(title)}" aria-label="放大查看${escapeHtml(title)}"><img src="${escapeHtml(image)}" alt="${escapeHtml(title)}" loading="lazy"><span class="preview-hint">点击放大</span></button>`;
++    }
+     if (item.preview && item.category === 'audio') return `<div class="resource-preview audio-preview"><span>♫</span><audio controls preload="none" src="${escapeHtml(item.preview)}"></audio></div>`;
+     return '';
+   };
+   const cardMarkup = (item) => {
++    const actionFrame = item.category === 'animation' ? actionPreview(item) : '';
+     const note = ['character','scene','expression'].includes(item.category) && item.preview ? '程序绘制快照 · 非独立正式素材' : item.category === 'icon' ? '程序图标导出副本 · 非独立正式素材' : ['ui','animation','expression','accessory'].includes(item.category) || item.type === '程序绘制' || item.type === '程序动画' || item.format === 'Web Audio 合成' ? '程序表现 · 非独立正式素材' : item.note || '';
+-    const preview = previewMarkup(item);
++    const preview = previewMarkup(item, actionFrame);
+     const itemNote = /^FACE-(YELLOW|TEAL|BLUE|PURPLE)-SAD$/.test(item.id) ? '答错表情及头顶鼓包由代码绘制；当前无单独表情文件。基于 v1.16，后续变化需复核。' : item.note;
+     const status = statusOf(item);
+     const statusClass = allowedStatuses.indexOf(status);
+-    const previewNote = preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
++    const previewNote = actionFrame ? '程序代表帧 · 非正式素材' : preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
+     return `<article class="resource-card ${preview ? 'has-preview' : 'compact-resource'}"><div class="resource-card-heading"><h3>${escapeHtml(item.name)}</h3><span class="resource-status status-${statusClass}">${escapeHtml(status)}</span>${changedIds.has(item.id) ? '<span class="resource-changed">本次有变化</span>' : ''}</div>${preview}${previewNote ? `<p class="preview-source-note">${escapeHtml(previewNote)}</p>` : ''}<details class="resource-details"><summary>查看详情</summary><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${item.source ? `<p class="resource-source"><b>来源：</b>${escapeHtml(item.source)}</p>` : ''}${note ? `<p class="resource-note">${escapeHtml(note)}</p>` : ''}${itemNote && itemNote !== note ? `<p class="resource-note">${escapeHtml(itemNote)}</p>` : ''}${paramsMarkup(item)}</details></article>`;
+   };
+   const candidateName = (value) => {
+@@ -102,7 +112,8 @@
+       const matched = items.filter((item) => matching(item, key));
+       if (!matched.length) return '';
+       const treeKey = JSON.stringify(['type', '动画', key]);
+-      return `<details class="resource-tree-branch action-branch" data-tree-key="${escapeHtml(treeKey)}"${opened(treeKey)}><summary>${escapeHtml(label)} ${groupStats(matched)}<span class="action-context">${escapeHtml(context)}</span></summary><div class="resource-tree-items">${matched.map(cardMarkup).join('')}</div></details>`;
++      const layout = key.startsWith('BOX-') ? 'resource-tree-items' : 'resource-tree-items action-card-grid';
++      return `<details class="resource-tree-branch action-branch" data-tree-key="${escapeHtml(treeKey)}"${opened(treeKey)}><summary>${escapeHtml(label)} ${groupStats(matched)}<span class="action-context">${escapeHtml(context)}</span></summary><div class="${layout}">${matched.map(cardMarkup).join('')}</div></details>`;
+     }).join('');
+     const remaining = items.filter((item) => !types.some(([key]) => matching(item, key)));
+     return `<div class="action-overview"><p><b>角色表现：2 种连续基础动作（待机、跳跃）；1 种静态姿势（答错）；1 种冠军组合表现。</b>这是本次梳理的分类口径，不代表穷尽所有游戏动效。</p><p>跳跃包含腿部变化和拍翅；冠军登场组合悬浮、拍翅与开心表情，复用拍翅表现，未单列资源坑位。答对表情和 2 种盲盒对象反馈另算，不混入角色动作数；正常、开心、难过表情独立统计。</p><p>依据 v1.16 游戏代码梳理，主文件或盘点基准变化及本地修改均需重新核查。四角色共用逻辑，均为程序表现，数量不代表正式独立素材数。</p></div>${branches}${remaining.length ? `<div class="resource-tree-items">${remaining.map(cardMarkup).join('')}</div>` : ''}`;
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/resource.css" "b/03_\344\273\243\347\240\201/src/workbench/resource.css"
+index 201b090..289c50f 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/resource.css"
++++ "b/03_\344\273\243\347\240\201/src/workbench/resource.css"
+@@ -13,7 +13,12 @@
+ .resource-lightbox{width:min(94vw,1100px);height:min(90vh,820px);max-width:none;max-height:none;padding:0;border:1px solid #dce5ef;border-radius:14px;background:#fff;box-shadow:0 24px 80px rgba(7,22,41,.3)}.resource-lightbox::backdrop{background:rgba(7,22,41,.72)}.lightbox-toolbar{height:54px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);color:var(--navy)}.lightbox-toolbar>div{display:flex;gap:7px}.lightbox-toolbar button{padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}.lightbox-canvas{height:calc(100% - 54px);overflow:auto;display:flex;align-items:center;justify-content:center;background-color:#f5f7fa;background-image:linear-gradient(45deg,#e9edf2 25%,transparent 25%),linear-gradient(-45deg,#e9edf2 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e9edf2 75%),linear-gradient(-45deg,transparent 75%,#e9edf2 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}.lightbox-canvas img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;transition:transform .12s ease}
+ /* 坑位名称与状态常显，补充信息按需展开。 */
+ .resource-card .preview-source-note{min-height:0;margin:6px 13px 0;color:#805000;font-size:11px}.resource-details .resource-source{min-height:0;margin:8px 0 0;overflow-wrap:anywhere}.compact-resource .resource-card-heading,.compact-resource .resource-details{min-width:0;max-width:100%}.compact-resource .resource-card-heading{flex-basis:min(240px,100%)}.compact-resource .resource-details[open]{overflow-wrap:anywhere}
+-.resource-card-heading{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:12px 13px 0}.resource-card .resource-card-heading h3{margin:0;min-width:0;overflow-wrap:anywhere}.resource-status{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.4;white-space:nowrap}.resource-status.status-0{background:#dcf6e7;color:#17663b}.resource-status.status-1{background:#fff0ce;color:#805000}.resource-status.status-2{background:#e7eaff;color:#3c45a0}.resource-status.status-3{background:#ffe4e3;color:#a52d29}.resource-status.status-4{background:#e9eef4;color:#46576a}.resource-changed{font-size:11px;color:#775300}.resource-details{padding:9px 13px 12px}.resource-details>summary{width:fit-content;cursor:pointer;color:#225db3;font-size:12px;font-weight:700}.resource-details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.resource-details .resource-card-top{padding:9px 0 0}.resource-details .resource-note{margin:8px 0 0}.resource-details .resource-params{margin:8px 0 0}.compact-resource{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:0 12px}.compact-resource .resource-card-heading{padding:9px 12px;flex:1 1 240px}.compact-resource .resource-details{padding:9px 12px}.compact-resource .resource-details[open]{flex:1 1 100%;border-top:1px solid var(--line)}
++.resource-card-heading{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:12px 13px 0}.resource-card .resource-card-heading h3{margin:0;min-width:0;overflow-wrap:anywhere}.resource-status{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.4;white-space:nowrap}.resource-status.status-0{background:#dcf6e7;color:#17663b}.resource-status.status-1{background:#fff0ce;color:#805000}.resource-status.status-2{background:#e7eaff;color:#3c45a0}.resource-status.status-3{background:#ffe4e3;color:#a52d29}.resource-status.status-4{background:#e9eef4;color:#46576a}.resource-changed{font-size:11px;color:#775300}.resource-details{padding:9px 13px 12px}.resource-details>summary{width:fit-content;cursor:pointer;color:#225db3;font-size:12px;font-weight:700}.resource-details>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.resource-details .resource-card-top{padding:9px 0 0}.resource-details .resource-note{margin:8px 0 0}.resource-details .resource-params{margin:8px 0 0}.compact-resource{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:0 12px}.compact-resource .resource-card-heading{padding:9px 12px;flex:1 1 240px}.compact-resource .resource-details{padding:9px 12px}.compact-resource .resource-details[open]{flex:1 1 100%;border-top:1px solid var(--line)}/* 动作组内并排对比四个角色；窄屏保持两列。 */
++.resource-tree-items.action-card-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
++.action-card-grid .resource-card{align-self:start}
++.action-card-grid .resource-card-heading{display:grid;justify-items:start;min-height:66px}
++.action-card-grid .animation-preview{height:clamp(92px,10vw,128px);background:#e6f2fa}
++@media(max-width:720px){.resource-tree-items.action-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.action-card-grid .resource-card-heading{padding:9px 8px 0}.action-card-grid .resource-status{max-width:100%;white-space:normal}.action-card-grid .resource-card .preview-source-note{margin-inline:8px}.action-card-grid .resource-details{padding-inline:8px}}
+ .compact-resource .resource-card-heading{flex-basis:min(240px,100%)}
+ @media(max-width:720px){.resource-controls,.resource-filters,.resource-tabs,.resource-view-modes{min-width:0;max-width:100%}.resource-tabs{width:100%}}
+ @media(max-width:720px){.resource-section{padding:16px;margin:24px 0}.resource-heading{align-items:flex-start}.resource-heading h2{font-size:21px}.resource-toolbar{align-items:stretch;flex-direction:column}.resource-controls,.resource-filters{align-items:stretch;flex-direction:column}.resource-filters input,.resource-filters select{width:100%;min-width:0}.resource-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.resource-tab{white-space:nowrap}.resource-grid,.resource-tree-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.resource-preview{height:104px;margin:8px 8px 0;width:calc(100% - 16px)}.resource-card h3{font-size:13px;margin:8px 9px 4px}.resource-card p{font-size:10px;margin:0 9px 8px}.resource-card-foot{align-items:flex-start;flex-direction:column;padding:8px 9px 10px}.resource-lightbox{width:96vw;height:85vh}.lightbox-toolbar{padding:0 8px}.lightbox-toolbar button{padding:6px}}
