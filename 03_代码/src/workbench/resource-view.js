@@ -25,20 +25,30 @@
     if (!actual && !suggested) return '';
     return `<div class="resource-params">${actual ? `<p><b>实际参数</b><span>${escapeHtml(format(actual))}</span></p>` : ''}${suggested ? `<p><b>建议值，待确认</b><span>${escapeHtml(format(suggested))}</span></p>` : ''}</div>`;
   };
-  const previewMarkup = (item) => {
+  // 工作台专用的 v1.16 代表帧，不写入资源盘点，也不作为游戏素材。
+  const actionPreview = (item) => {
+    const match = /^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-(IDLE|JUMP|WRONG|CORRECT)$/.exec(item.id);
+    if (!match) return '';
+    return `./previews/actions-v116/${match[1].toLowerCase()}-${match[2].toLowerCase()}.png`;
+  };
+  const previewMarkup = (item, actionFrame) => {
     if (item.category === 'ui' && item.preview && !item.previewIsComponent && item.previewKind !== '独立组件') return '';
-    if (item.preview && ['icon','character','scene','ui'].includes(item.category) && /\.(svg|png|jpe?g|webp)$/i.test(item.preview))
-      return `<button type="button" class="resource-preview image-preview ${item.category}-preview" data-preview="${escapeHtml(item.preview)}" data-title="${escapeHtml(item.name)}" aria-label="放大查看${escapeHtml(item.name)}"><img src="${escapeHtml(item.preview)}" alt="${escapeHtml(item.name)}"><span class="preview-hint">点击放大</span></button>`;
+    const image = actionFrame || (['icon','character','scene','ui'].includes(item.category) ? item.preview : '');
+    if (image && /\.(svg|png|jpe?g|webp)$/i.test(image)) {
+      const title = `${item.name}${actionFrame ? ' · v1.16 代表帧' : ''}`;
+      return `<button type="button" class="resource-preview image-preview ${item.category}-preview" data-preview="${escapeHtml(image)}" data-title="${escapeHtml(title)}" aria-label="放大查看${escapeHtml(title)}"><img src="${escapeHtml(image)}" alt="${escapeHtml(title)}" loading="lazy"><span class="preview-hint">点击放大</span></button>`;
+    }
     if (item.preview && item.category === 'audio') return `<div class="resource-preview audio-preview"><span>♫</span><audio controls preload="none" src="${escapeHtml(item.preview)}"></audio></div>`;
     return '';
   };
   const cardMarkup = (item) => {
+    const actionFrame = item.category === 'animation' ? actionPreview(item) : '';
     const note = ['character','scene','expression'].includes(item.category) && item.preview ? '程序绘制快照 · 非独立正式素材' : item.category === 'icon' ? '程序图标导出副本 · 非独立正式素材' : ['ui','animation','expression','accessory'].includes(item.category) || item.type === '程序绘制' || item.type === '程序动画' || item.format === 'Web Audio 合成' ? '程序表现 · 非独立正式素材' : item.note || '';
-    const preview = previewMarkup(item);
+    const preview = previewMarkup(item, actionFrame);
     const itemNote = /^FACE-(YELLOW|TEAL|BLUE|PURPLE)-SAD$/.test(item.id) ? '答错表情及头顶鼓包由代码绘制；当前无单独表情文件。基于 v1.16，后续变化需复核。' : item.note;
     const status = statusOf(item);
     const statusClass = allowedStatuses.indexOf(status);
-    const previewNote = preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
+    const previewNote = actionFrame ? '程序代表帧 · 非正式素材' : preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
     return `<article class="resource-card ${preview ? 'has-preview' : 'compact-resource'}"><div class="resource-card-heading"><h3>${escapeHtml(item.name)}</h3><span class="resource-status status-${statusClass}">${escapeHtml(status)}</span>${changedIds.has(item.id) ? '<span class="resource-changed">本次有变化</span>' : ''}</div>${preview}${previewNote ? `<p class="preview-source-note">${escapeHtml(previewNote)}</p>` : ''}<details class="resource-details"><summary>查看详情</summary><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${item.source ? `<p class="resource-source"><b>来源：</b>${escapeHtml(item.source)}</p>` : ''}${note ? `<p class="resource-note">${escapeHtml(note)}</p>` : ''}${itemNote && itemNote !== note ? `<p class="resource-note">${escapeHtml(itemNote)}</p>` : ''}${paramsMarkup(item)}</details></article>`;
   };
   const candidateName = (value) => {
@@ -102,7 +112,8 @@
       const matched = items.filter((item) => matching(item, key));
       if (!matched.length) return '';
       const treeKey = JSON.stringify(['type', '动画', key]);
-      return `<details class="resource-tree-branch action-branch" data-tree-key="${escapeHtml(treeKey)}"${opened(treeKey)}><summary>${escapeHtml(label)} ${groupStats(matched)}<span class="action-context">${escapeHtml(context)}</span></summary><div class="resource-tree-items">${matched.map(cardMarkup).join('')}</div></details>`;
+      const layout = key.startsWith('BOX-') ? 'resource-tree-items' : 'resource-tree-items action-card-grid';
+      return `<details class="resource-tree-branch action-branch" data-tree-key="${escapeHtml(treeKey)}"${opened(treeKey)}><summary>${escapeHtml(label)} ${groupStats(matched)}<span class="action-context">${escapeHtml(context)}</span></summary><div class="${layout}">${matched.map(cardMarkup).join('')}</div></details>`;
     }).join('');
     const remaining = items.filter((item) => !types.some(([key]) => matching(item, key)));
     return `<div class="action-overview"><p><b>角色表现：2 种连续基础动作（待机、跳跃）；1 种静态姿势（答错）；1 种冠军组合表现。</b>这是本次梳理的分类口径，不代表穷尽所有游戏动效。</p><p>跳跃包含腿部变化和拍翅；冠军登场组合悬浮、拍翅与开心表情，复用拍翅表现，未单列资源坑位。答对表情和 2 种盲盒对象反馈另算，不混入角色动作数；正常、开心、难过表情独立统计。</p><p>依据 v1.16 游戏代码梳理，主文件或盘点基准变化及本地修改均需重新核查。四角色共用逻辑，均为程序表现，数量不代表正式独立素材数。</p></div>${branches}${remaining.length ? `<div class="resource-tree-items">${remaining.map(cardMarkup).join('')}</div>` : ''}`;
