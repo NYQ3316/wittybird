@@ -1,5 +1,5 @@
 /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
-const WORKBENCH_VERSION = '0.2.1';
+const WORKBENCH_VERSION = '0.2.2';
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: '1.17',
@@ -20,24 +20,32 @@ const STATUS = {
   LATER: '暂不处理'
 };
 
+const UI_PAGE_GROUPS = [
+  { id: 'entry', title: '入口', subtitle: '选择玩法', pages: ['PAGE-01'] },
+  { id: 'setup', title: '开局配置与准备', subtitle: '按模式逐步完成', pages: ['PAGE-02', 'PAGE-17', 'PAGE-03', 'PAGE-04', 'PAGE-05', 'PAGE-06'] },
+  { id: 'play', title: '进入对局', subtitle: '四种模式分支', pages: ['PAGE-07', 'PAGE-08', 'PAGE-09', 'PAGE-10'] },
+  { id: 'end', title: '结束与中断', subtitle: '结算、暂停、退出', pages: ['PAGE-11', 'PAGE-12', 'PAGE-13'] },
+  { id: 'overlay', title: '流程覆盖层', subtitle: '附着于页面之上', pages: ['PAGE-14', 'PAGE-15', 'PAGE-16'] }
+];
+
 const UI_PAGE_OVERVIEW = [
-  { id: 'PAGE-01', title: '主界面／模式选择', type: '独立页面', modes: '全模式', status: '缺失', note: 'v1.16 只有合并式菜单，没有四模式入口、默认焦点与方向切换。', source: '游戏主界面需求.md' },
-  { id: 'PAGE-02', title: '题目数量选择', type: '独立配置页面', modes: '知识抢答', status: '部分存在', note: '旧菜单含轮次配置，尚未按需求拆页并提供 12、24、36、60 题选项与默认值。', source: '开局配置与准备需求.md' },
-  { id: 'PAGE-17', title: '胜利数量选择', type: '独立配置页面', modes: '冲顶大战', status: '缺失', note: '缺少 6、12、23 级目标选择；名称和级数为待试玩验证的初版。', source: '开局配置与准备需求.md' },
-  { id: 'PAGE-03', title: '起始年级选择', type: '独立配置页面', modes: '全模式', status: '部分存在', note: '旧菜单有年级选项；缺少 1～6 年级页卡及年级科目图标信息。', source: '开局配置与准备需求.md' },
-  { id: 'PAGE-04', title: '人数选择', type: '独立配置页面', modes: '知识抢答、冲顶大战', status: '部分存在', note: 'v1.16 有竞技人数配置，但未按模式限制人数并拆分为独立配置页面；合伙竞答固定四人并在准备页显示队伍，不新增分队页面。', source: '开局配置与准备需求.md' },
-  { id: 'PAGE-05', title: '体感准备', type: '独立页面', modes: '全模式', status: '缺失', note: '无玩家识别状态、所需人数、准备确认、角色分配展示或返回上一步流程。', source: '开局配置与准备需求.md' },
-  { id: 'PAGE-06', title: '体感选科', type: '互动场景／局前环节', modes: '知识抢答', status: '缺失', note: '需求为体感准备之后滚动科目、跳跃顶选、固定科目砖；不是普通勾选菜单。', source: '开局配置与准备需求.md' },
-  { id: 'PAGE-07', title: '知识抢答对局', type: '游戏页面', modes: '知识抢答', status: '已存在', note: 'v1.16 已有题干、计时、答案方块、玩家状态与竞技流程；这些属于页面内组件，不单独计页。', source: '模式设计_竞技模式.md；已提交游戏 v1.16' },
-  { id: 'PAGE-08', title: '冲顶大战对局', type: '游戏页面', modes: '冲顶大战', status: '缺失', note: '缺少级数进退、台阶、多人同屏冲顶及目标达成流程。', source: '模式设计_冲顶大战.md' },
-  { id: 'PAGE-09', title: '合伙竞答对局', type: '游戏页面', modes: '合伙竞答', status: '缺失', note: '缺少团队生命、拳头能量、队友救援与队伍胜负等模式专属局内表现。', source: '模式设计_2v2协作对战.md' },
-  { id: 'PAGE-10', title: '升学挑战对局', type: '游戏页面', modes: '升学挑战', status: '缺失', note: '缺少年级进度、升年级、毕业考试及证书流程表现。', source: '模式设计_升学模式.md' },
-  { id: 'PAGE-11', title: '结算页面', type: '独立页面（按模式展示）', modes: '全模式', status: '部分存在', note: 'v1.16 有知识抢答通用排名页；冲顶、合伙竞答、升学挑战的结算信息与差异化版式未实现。', source: '对局中断与结算需求.md；各模式设计稿' },
-  { id: 'PAGE-12', title: '暂停页面', type: '独立页面／暂停菜单', modes: '全模式', status: '缺失', note: '需求包含继续、返回主界面；暂停时冻结题目、计时与对局动画。v1.16 无 PAUSE 状态。', source: '对局中断与结算需求.md' },
-  { id: 'PAGE-13', title: '中断作废提示', type: '覆盖层／提示', modes: '全模式；中途退出或全员断流', status: '缺失', note: '本局作废并返回主界面，不进入结算；不得展示冠军或领先者结果。', source: '对局中断与结算需求.md' },
-  { id: 'PAGE-14', title: '冠军表演', type: '结算流程覆盖层', modes: '知识抢答', status: '已存在', note: 'v1.16 有冠军表演层，属于结算流程过场，不单独作为普通页面；需与结算页联动验收。', source: '对局中断与结算需求.md；已提交游戏 v1.16' },
-  { id: 'PAGE-15', title: '关卡／阶段过场', type: '流程覆盖层', modes: '全模式；各模式过关节点不同', status: '部分存在', note: 'v1.16 有通用关卡过场；冲顶、合伙竞答及升学挑战的升级、阶段切换和毕业节点表现未实现。', source: '各模式设计稿；已提交游戏 v1.16' },
-  { id: 'PAGE-16', title: '屏幕方向提示', type: '系统提示覆盖层', modes: '全模式（移动端横竖屏适配）', status: '已存在', note: 'v1.16 有竖屏提示层；作为辅助提示覆盖层列示，不属于核心游戏页面。', source: '已提交游戏 v1.16' }
+  { id: 'PAGE-01', title: '主界面／模式选择', type: '独立页面', modes: '全模式', stage: '入口', status: '缺失', note: '当前原型没有四模式入口与模式切换。', source: '游戏主界面需求.md', preview: 'modes' },
+  { id: 'PAGE-02', title: '题目数量选择', type: '配置页', modes: '知识抢答', stage: '开局配置', status: '部分存在', note: '旧菜单有轮次配置；未按需求拆页，题数选项和默认值未对齐。', source: '开局配置与准备需求.md', preview: 'options', previewImage: '../assets/ui/game-menu.png' },
+  { id: 'PAGE-17', title: '胜利数量选择', type: '配置页', modes: '冲顶大战', stage: '开局配置', status: '缺失', note: '6／12／23 级目标选择未实现，档位仍待试玩验证。', source: '开局配置与准备需求.md', preview: 'options' },
+  { id: 'PAGE-03', title: '起始年级选择', type: '配置页', modes: '全模式', stage: '开局配置', status: '部分存在', note: '有年级选项；缺少年级卡和科目图标。', source: '开局配置与准备需求.md', preview: 'grades' },
+  { id: 'PAGE-04', title: '人数选择', type: '配置页', modes: '知识抢答、冲顶大战', stage: '开局配置', status: '部分存在', note: '有竞技人数配置；模式人数限制未完成。合伙竞答固定四人，在准备页显示分队。', source: '开局配置与准备需求.md', preview: 'players' },
+  { id: 'PAGE-05', title: '体感准备', type: '独立页面', modes: '全模式', stage: '开局准备', status: '缺失', note: '缺少玩家识别、准备确认和角色展示。', source: '开局配置与准备需求.md', preview: 'ready' },
+  { id: 'PAGE-06', title: '体感选科', type: '互动场景', modes: '知识抢答', stage: '开局准备', status: '缺失', note: '准备后进入；科目滚动，玩家跳跃顶选并站上科目砖。', source: '开局配置与准备需求.md', preview: 'subjects' },
+  { id: 'PAGE-07', title: '知识抢答对局', type: '游戏页面', modes: '知识抢答', stage: '对局', status: '已存在', note: 'v1.16 有题干、计时、答案块和玩家状态。', source: '模式设计_竞技模式.md；已提交游戏 v1.16', preview: 'game' },
+  { id: 'PAGE-08', title: '冲顶大战对局', type: '游戏页面', modes: '冲顶大战', stage: '对局', status: '缺失', note: '缺少级数进退、台阶与多人冲顶流程。', source: '模式设计_冲顶大战.md', preview: 'game' },
+  { id: 'PAGE-09', title: '合伙竞答对局', type: '游戏页面', modes: '合伙竞答', stage: '对局', status: '缺失', note: '缺少团队生命、拳头能量、救援和队伍胜负表现。', source: '模式设计_2v2协作对战.md', preview: 'teams' },
+  { id: 'PAGE-10', title: '升学挑战对局', type: '游戏页面', modes: '升学挑战', stage: '对局', status: '缺失', note: '缺少年级进度、升学与毕业考试流程。', source: '模式设计_升学模式.md', preview: 'progress' },
+  { id: 'PAGE-11', title: '结算页面', type: '独立页面', modes: '全模式', stage: '结束与中断', status: '部分存在', note: '已有知识抢答通用排名；其余模式结算内容未实现。', source: '对局中断与结算需求.md；各模式设计稿', preview: 'results' },
+  { id: 'PAGE-12', title: '暂停页面', type: '暂停菜单', modes: '全模式', stage: '结束与中断', status: '缺失', note: '提供继续与返回主界面；暂停时冻结对局。', source: '对局中断与结算需求.md', preview: 'pause' },
+  { id: 'PAGE-13', title: '中断作废提示', type: '覆盖层提示', modes: '中途退出或全员断流', stage: '结束与中断', status: '缺失', note: '本局作废并返回主界面，不进入结算。', source: '对局中断与结算需求.md', preview: 'notice' },
+  { id: 'PAGE-14', title: '冠军表演', type: '结算覆盖层', modes: '知识抢答', stage: '流程覆盖层', status: '已存在', note: 'v1.16 有冠军表演；是结算过场，不单独算普通页面。', source: '对局中断与结算需求.md；已提交游戏 v1.16', preview: 'champion' },
+  { id: 'PAGE-15', title: '关卡／阶段过场', type: '流程覆盖层', modes: '全模式', stage: '流程覆盖层', status: '部分存在', note: '已有通用关卡过场；新模式阶段表现待实现。', source: '各模式设计稿；已提交游戏 v1.16', preview: 'transition' },
+  { id: 'PAGE-16', title: '屏幕方向提示', type: '系统提示', modes: '移动端', stage: '流程覆盖层', status: '已存在', note: 'v1.16 有竖屏提示层，属于辅助提示。', source: '已提交游戏 v1.16', preview: 'rotate' }
 ];
 
 const ITEMS = [
@@ -198,10 +206,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!resource || document.getElementById('requirementTree')) return;
   const style = document.createElement('style');
   style.textContent = `
+    .ui-flowline{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:8px 2px 14px}.ui-flow-step{flex:0 0 auto;padding:7px 12px;border:1px solid #dce4ee;border-radius:20px;background:#f7f9fc;color:#425875;font-size:12px;font-weight:700}.ui-flow-arrow{color:#91a1b6}.ui-page-group{margin:10px 0;border:1px solid #e1e7ef;border-radius:12px;overflow:hidden}.ui-page-group>summary{display:flex;align-items:center;gap:9px;padding:11px 14px;background:#f7f9fc;cursor:pointer;list-style:none}.ui-page-group>summary::-webkit-details-marker{display:none}.ui-page-group>summary:before{content:'›';color:#4774ad;font-size:18px}.ui-page-group[open]>summary:before{content:'⌄'}.ui-group-title{font-weight:800}.ui-group-subtitle,.ui-group-count{color:#718096;font-size:12px}.ui-group-count{margin-left:auto}.ui-group-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:10px 12px 12px}.ui-page-card{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;align-items:center;padding:9px;border:1px solid #e1e7ef;border-left:3px solid #8069c7;border-radius:10px;background:#fff}.ui-page-card.present{border-left-color:#169b82}.ui-page-card.partial{border-left-color:#e89a35}.ui-page-card.missing{border-left-color:#d95d5d}.ui-page-thumb{display:block;width:132px;height:74px;border-radius:7px;background:#eaf1fb}.ui-page-card summary{cursor:pointer;list-style:none}.ui-page-card summary::-webkit-details-marker{display:none}.ui-page-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ui-page-name strong{font-size:14px}.ui-page-state{padding:3px 6px;border-radius:10px;background:#f1edfa;color:#5841a0;font-size:10px;font-weight:800}.ui-page-card.present .ui-page-state{background:#e4f5ed;color:#087154}.ui-page-card.partial .ui-page-state{background:#fff1d7;color:#895100}.ui-page-card.missing .ui-page-state{background:#fde8e8;color:#af3434}.ui-page-brief{margin:5px 0 0;color:#586b82;font-size:12px;line-height:1.4}.ui-page-more{margin-top:7px;padding-top:6px;border-top:1px solid #edf0f5;color:#718096;font-size:11px;line-height:1.45}.ui-page-more a{color:#426aa2}.ui-page-scope{margin-top:12px}.ui-page-scope p{font-size:12px}
+    @media(max-width:760px){.ui-page-overview{padding:16px;margin:16px 0}.ui-page-heading{display:block}.ui-page-counts{justify-content:flex-start;margin-top:12px}.ui-group-pages{grid-template-columns:1fr}.ui-page-card{grid-template-columns:112px minmax(0,1fr)}.ui-page-thumb{width:112px;height:66px}.ui-group-subtitle{display:none}}
     .ui-page-overview{margin:24px 0;padding:24px;border:1px solid #dce4ee;border-radius:18px;background:#fff;color:#14253d;box-shadow:0 12px 30px rgba(19,52,88,.07)}
-    .ui-page-overview[hidden]{display:none}.ui-page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:20px}.ui-page-heading h2{margin:5px 0 8px;font-size:22px}.ui-page-heading p{max-width:760px;margin:0;color:#586b82;line-height:1.6}.ui-page-counts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}.ui-page-count{display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:9px;background:#f1edfa;color:#5841a0;font-size:13px;font-weight:700;white-space:nowrap}.ui-page-count b{font-size:20px}.ui-page-count.present{background:#e4f5ed;color:#087154}.ui-page-count.partial{background:#fff1d7;color:#895100}.ui-page-count.missing{background:#fde8e8;color:#af3434}.ui-page-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ui-page-card{padding:16px;border:1px solid #dce4ee;border-left:4px solid #8069c7;border-radius:12px;background:#fff}.ui-page-card.present{border-left-color:#169b82}.ui-page-card.partial{border-left-color:#e89a35}.ui-page-card.missing{border-left-color:#d95d5d}.ui-page-card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#60728a;font-size:12px}.ui-page-card-top code{color:#426aa2;font-weight:700}.ui-page-card-top strong{margin-left:auto;color:#5841a0}.ui-page-card.present .ui-page-card-top strong{color:#087154}.ui-page-card.partial .ui-page-card-top strong{color:#895100}.ui-page-card.missing .ui-page-card-top strong{color:#af3434}.ui-page-card h3{margin:10px 0 5px;font-size:17px}.ui-page-card p{margin:7px 0;color:#586b82;font-size:13px;line-height:1.6}.ui-page-card .ui-page-modes{color:#426aa2;font-weight:700}.ui-page-card small{display:block;margin-top:10px;color:#718096;line-height:1.5}.ui-page-scope{margin-top:16px;border-top:1px solid #dce4ee;color:#586b82}.ui-page-scope summary{padding:12px 2px;cursor:pointer;font-weight:700;color:#426aa2}.ui-page-scope p{margin:0 0 4px;line-height:1.6}
-    @media(max-width:700px){.ui-page-overview{padding:16px;margin:16px 0}.ui-page-heading{display:block}.ui-page-counts{justify-content:flex-start;margin-top:14px}.ui-page-list{grid-template-columns:1fr}}
     .requirement-tree{margin:24px 0;padding:24px;border:1px solid #dce4ee;border-radius:18px;background:#fff;color:#14253d;box-shadow:0 12px 30px rgba(19,52,88,.07)}
+    .ui-page-overview[hidden]{display:none}.ui-page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:18px}.ui-page-heading h2{margin:5px 0 7px;font-size:22px}.ui-page-heading p{margin:0;color:#586b82;font-size:13px;line-height:1.5}.ui-page-counts{display:flex;flex-wrap:wrap;gap:7px}.ui-page-count{display:flex;align-items:center;gap:5px;padding:6px 9px;border-radius:8px;background:#f1edfa;color:#5841a0;font-size:12px;font-weight:700}.ui-page-count b{font-size:18px}.ui-page-count.present{background:#e4f5ed;color:#087154}.ui-page-count.partial{background:#fff1d7;color:#895100}.ui-page-count.missing{background:#fde8e8;color:#af3434}.ui-thumb-label{display:block;margin-top:3px;color:#718096;font-size:10px}.ui-page-thumb{object-fit:cover}.ui-page-scope{border-top:1px solid #dce4ee;color:#586b82}.ui-page-scope summary{padding:10px 2px;cursor:pointer;font-weight:700;color:#426aa2}.ui-page-scope p{line-height:1.5}@media(max-width:760px){.ui-page-overview{padding:16px}.ui-page-heading{display:block}.ui-page-counts{margin-top:12px}}
     .requirement-tree h2{margin:0 0 8px;font-size:22px}.requirement-tree p{margin:0 0 16px;color:#586b82;line-height:1.6}
     .requirement-tree .req-filter{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 8px;font-weight:700}.requirement-tree select{min-height:44px;max-width:100%;padding:8px 36px 8px 12px;border:1px solid #9aaec4;border-radius:8px;background:#fff;color:#14253d;font:inherit}.requirement-tree select:focus-visible,.requirement-tree summary:focus-visible{outline:3px solid #2d72e8;outline-offset:2px}
     .requirement-tree .req-filter-info{font-size:13px}.requirement-tree details{border-top:1px solid #dce4ee}.requirement-tree summary{padding:14px 4px;cursor:pointer;font-weight:700;line-height:1.7}.requirement-tree .req-group-title{margin-right:10px}.requirement-tree .req-counts{display:inline-flex;flex-wrap:wrap;gap:5px;vertical-align:middle;font-size:12px;font-weight:600}.requirement-tree .req-count{padding:2px 7px;border-radius:6px;white-space:nowrap}.requirement-tree .req-count.req-done{background:#e4f5ed}.requirement-tree .req-count.req-partial{background:#fff1d7}.requirement-tree .req-count.req-unimplemented{background:#fde8e8}.requirement-tree .req-count.req-unknown{background:#eee8fb}
@@ -219,11 +228,42 @@ document.addEventListener('DOMContentLoaded', () => {
     status,
     count: UI_PAGE_OVERVIEW.filter((page) => page.status === status).length
   }));
+  /* 缩略图只表达页面结构，不冒充已存在的游戏截图或最终设计稿。 */
+  const uiPreview = (page) => {
+    const rectangle = (x, y, width, height, fill, rx = 4) => `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${rx}" fill="${fill}"/>`;
+    const shapes = {
+      modes: () => [20, 59, 98, 137].map((x) => rectangle(x, 38, 33, 37, '#8bb3ed')).join(''),
+      options: () => [31, 72, 113, 154].map((x) => rectangle(x, 43, 31, 28, '#9ebde8')).join(''),
+      grades: () => [16, 44, 72, 100, 128, 156].map((x) => rectangle(x, 38, 24, 35, '#9ebde8')).join(''),
+      players: () => [29, 72, 115, 158].map((x) => `<circle cx="${x}" cy="50" r="11" fill="#90b5e8"/>${rectangle(x - 12, 65, 24, 8, '#c5d8f3')}`).join(''),
+      ready: () => [29, 72, 115, 158].map((x) => `<circle cx="${x}" cy="47" r="11" fill="#90b5e8"/>${rectangle(x - 13, 63, 26, 10, '#b8dcce')}`).join(''),
+      subjects: () => [38, 78, 118, 158].map((x) => `${rectangle(x - 13, 31, 26, 20, '#81a8df')}<circle cx="${x}" cy="70" r="8" fill="#f3c574"/>`).join(''),
+      game: () => rectangle(30, 25, 132, 10, '#a8c4e9') + [31, 74, 117, 160].map((x) => rectangle(x - 12, 47, 24, 20, '#8bb3ed') + `<circle cx="${x}" cy="77" r="7" fill="#f3c574"/>`).join(''),
+      teams: () => rectangle(17, 28, 76, 8, '#e7a5a5') + rectangle(99, 28, 76, 8, '#a8bfe9') + [37, 69, 123, 155].map((x, i) => `<circle cx="${x}" cy="63" r="10" fill="${i < 2 ? '#de9090' : '#8aaee3'}"/>`).join(''),
+      progress: () => rectangle(22, 26, 148, 9, '#c3d5ed') + rectangle(22, 26, 83, 9, '#87b2e7') + rectangle(48, 45, 96, 11, '#b9d0ed') + rectangle(58, 65, 76, 10, '#d8e4f4'),
+      results: () => [34, 48, 62, 76].map((y, i) => rectangle(35, y, 122, 10, i === 0 ? '#f0d28b' : '#c6d8ef')).join(''),
+      pause: () => rectangle(54, 22, 84, 65, '#fff') + rectangle(76, 42, 40, 10, '#91b7e9') + rectangle(76, 60, 40, 10, '#c5d8ee'),
+      notice: () => rectangle(48, 25, 96, 57, '#fff') + rectangle(72, 38, 48, 8, '#ecbaba') + rectangle(65, 56, 62, 8, '#c6d8ef'),
+      champion: () => `<circle cx="96" cy="49" r="18" fill="#f0d28b"/>` + rectangle(60, 73, 72, 8, '#e6c87f'),
+      transition: () => rectangle(42, 34, 108, 35, '#fff') + rectangle(66, 47, 60, 9, '#a4c0e8'),
+      rotate: () => rectangle(73, 24, 46, 60, '#fff', 6) + rectangle(80, 33, 32, 39, '#aac4e9')
+    };
+    const graphic = (shapes[page.preview] || shapes.notice)();
+    if (page.previewImage) return `<img class="ui-page-thumb" src="${page.previewImage}" alt="已存在菜单截图，用于说明旧菜单中的配置区；不是独立配置页" loading="lazy"><span class="ui-thumb-label">现有原型截图 · 旧合并菜单</span>`;
+    return `<svg class="ui-page-thumb" viewBox="0 0 192 108" role="img" aria-label="${page.title}结构示意，非游戏截图"><rect width="192" height="108" rx="8" fill="#eaf1fb"/>${rectangle(14, 10, 164, 7, '#cadcf1')}${graphic}</svg><span class="ui-thumb-label">页面结构示意</span>`;
+  };
+  const uiPageById = new Map(UI_PAGE_OVERVIEW.map((page) => [page.id, page]));
+  /* 页面只归属一个流程节点；同一页面在多个模式中复用不重复计数。 */
+  const renderUiPage = (page) => {
+    const stateClass = { '已存在': 'present', '部分存在': 'partial', '缺失': 'missing', '待确认': 'unknown' }[page.status] || 'unknown';
+    return `<article class="ui-page-card ${stateClass}"><div>${uiPreview(page)}</div><details><summary><span class="ui-page-name"><strong>${page.title}</strong><span class="ui-page-state">${page.status}</span></span><p class="ui-page-brief">${page.modes} · ${page.type}</p><p class="ui-page-brief">查看说明 ›</p></summary><div class="ui-page-more"><div>${page.note}</div><div>依据：${page.source}</div><div>${page.id} · ${page.stage}</div><div>${page.previewImage ? '旧合并菜单截图为本地 v1.17 参考，不用于 v1.16 实现状态判断。' : '预览为结构示意，非游戏截图或最终设计稿。'}</div></div></details></article>`;
+  };
   uiPanel.innerHTML = `
-    <div class="ui-page-heading"><div><span class="section-kicker">UI PAGE MAP</span><h2 id="uiPageOverviewTitle">UI 页面总览</h2><p>按页面与场景统计需求；局内组件保留在页面内，不单独计页。状态依据已提交游戏 v1.16 静态盘点，不代表验收。</p></div>
+    <div class="ui-page-heading"><div><span class="section-kicker">UI PAGE MAP</span><h2 id="uiPageOverviewTitle">UI 页面总览</h2><p>按流程查看页面归属 · 原型图与示意图分别标注</p></div>
     <div class="ui-page-counts" aria-label="页面状态统计">${uiCounts.map(({ status, count }) => `<span class="ui-page-count ${status === '已存在' ? 'present' : status === '部分存在' ? 'partial' : status === '缺失' ? 'missing' : 'unknown'}"><b>${count}</b>${status}</span>`).join('')}</div></div>
-    <div class="ui-page-list">${UI_PAGE_OVERVIEW.map((page) => `<article class="ui-page-card ${page.status === '已存在' ? 'present' : page.status === '部分存在' ? 'partial' : page.status === '缺失' ? 'missing' : 'unknown'}"><div class="ui-page-card-top"><code>${page.id}</code><span>${page.type}</span><strong>${page.status}</strong></div><h3>${page.title}</h3><p class="ui-page-modes">适用：${page.modes}</p><p>${page.note}</p><small>依据：${page.source}</small></article>`).join('')}</div>
-    <details class="ui-page-scope"><summary>页面统计口径</summary><p>答案方块、计时条、生命、拳头能量、救援进度、断流标识等属于对局页面内组件或状态，不独立计为页面；冠军表演作为结算流程覆盖层列示。需求文档写明不等于游戏功能已经实现。</p></details>`;
+    <nav class="ui-flowline" aria-label="游戏页面流程"><span class="ui-flow-step">入口</span><span class="ui-flow-arrow">›</span><span class="ui-flow-step">局前配置</span><span class="ui-flow-arrow">›</span><span class="ui-flow-step">体感准备</span><span class="ui-flow-arrow">›</span><span class="ui-flow-step">对局</span><span class="ui-flow-arrow">›</span><span class="ui-flow-step">结算</span></nav>
+    <div class="ui-page-tree">${UI_PAGE_GROUPS.map((group) => `<details class="ui-page-group" ${group.id === 'entry' ? 'open' : ''}><summary><span class="ui-group-title">${group.title}</span><span class="ui-group-subtitle">${group.subtitle}</span><span class="ui-group-count">${group.pages.length} 项</span></summary><div class="ui-group-pages">${group.pages.map((id) => uiPageById.get(id)).filter(Boolean).map(renderUiPage).join('')}</div></details>`).join('')}</div>
+    <details class="ui-page-scope"><summary>统计说明</summary><p>页面按流程归属；覆盖层单列。答案方块、计时条、生命、救援与断流状态属于页面内部，不另计页面。状态依据已提交游戏 v1.16 静态盘点，不代表验收。</p></details>`;
   resource.before(uiPanel);
 
   const section = document.createElement('section');
