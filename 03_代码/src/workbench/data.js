@@ -1,5 +1,5 @@
 /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
-const WORKBENCH_VERSION = '0.2.3';
+const WORKBENCH_VERSION = '0.2.4';
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: '1.17',
@@ -8,7 +8,7 @@ const PROJECT_META = {
   gameEntry: '../index.html',
   liveEntry: 'https://nyq3316.github.io/wittybird/',
   workbenchEntry: './',
-  updatedAt: '2026-11-27'
+  updatedAt: '2026-12-02'
 };
 
 /* 状态颜色和排序统一由工作台渲染，数据文件只描述事实。 */
@@ -26,7 +26,8 @@ const UI_PAGE_GROUPS = [
   { id: 'shared', title: '共用开局界面', stages: [{ title: '按模式复用', pages: ['PAGE-03', 'PAGE-04', 'PAGE-05'] }] },
   { id: 'summit', title: '答题冲顶（冲顶大战）', setup: ['PAGE-17', 'PAGE-03', 'PAGE-04', 'PAGE-05'], stages: [
     { title: '局前配置', pages: ['PAGE-17'] },
-    { title: '对局 → 目标达成', pages: ['PAGE-08', 'PAGE-18'] }
+    { title: '对局 → 同题统一判胜', pages: ['PAGE-08'] },
+    { title: '正常结束 → 胜负表演 → 级数榜', pages: ['PAGE-31', 'PAGE-18'] }
   ] },
   { id: 'quiz', title: '知识抢答', setup: ['PAGE-02', 'PAGE-03', 'PAGE-04', 'PAGE-05', 'PAGE-06'], stages: [
     { title: '局前配置与体感选科', pages: ['PAGE-02', 'PAGE-06'] },
@@ -37,11 +38,12 @@ const UI_PAGE_GROUPS = [
     { title: '入学 → 年级准备 → 普通答题', pages: ['PAGE-20', 'PAGE-21', 'PAGE-10'] },
     { title: '普通年级达标 ↻ 下一年级', pages: ['PAGE-22'] },
     { title: '考试年级达标 → 考试', pages: ['PAGE-23', 'PAGE-24'] },
-    { title: '考试通过／挑战止步 → 结算', pages: ['PAGE-25', 'PAGE-26', 'PAGE-28'] }
+    { title: '考试通过 → 对局内毕业表演', pages: ['PAGE-25'] },
+    { title: '止步／考试失败或学段毕业 → 成长记录', pages: ['PAGE-28'] }
   ] },
   { id: 'teams', title: '合伙竞答', setup: ['PAGE-03', 'PAGE-05'], stages: [
     { title: '常规对局 → 决胜阶段', pages: ['PAGE-09', 'PAGE-29'] },
-    { title: '正常结束 → 队伍与个人战报', pages: ['PAGE-30'] }
+    { title: '正常结束 → 胜负表演 → 队伍战报', pages: ['PAGE-32', 'PAGE-30'] }
   ] },
   { id: 'exceptions', title: '暂停、中断与设备提示', stages: [
     { title: '对局中支路', pages: ['PAGE-12', 'PAGE-13'] },
@@ -52,11 +54,11 @@ const UI_PAGE_GROUPS = [
 const UI_SOURCES = {
   entry: '《游戏主界面需求》§2–4',
   setup: '《开局配置与准备需求》',
-  end: '《对局中断与结算需求》',
-  quiz: '《模式设计_竞技模式》',
-  summit: '《模式设计_冲顶大战》',
-  school: '《模式设计_升学模式》',
-  teams: '《模式设计_2v2协作对战》',
+  end: '《对局中断与结算需求 v1.0》',
+  quiz: '《模式设计_竞技模式 v1.1》',
+  summit: '《模式设计_冲顶大战 v1.1》',
+  school: '《模式设计_升学模式 v1.1》',
+  teams: '《模式设计_2v2协作对战 v1.1》',
   flow: '1099《跳跃答题》流程图本地导出',
   base: '已提交 v1.16（2b55ec4）'
 };
@@ -69,28 +71,29 @@ const UI_PAGE_OVERVIEW = [
   { id: 'PAGE-05', title: '体感准备', type: '独立页面', modes: '四模式共用', status: '缺失', preview: 'ready', path: '最后一个配置页 → 全部所需玩家识别并确认 → 对应模式下一节点', note: '含站位、识别、准备、人数门槛和角色展示；合伙固定四人在这里标出红蓝队，升学固定一人。不设分队页或角色选择页。返回上一步；知识抢答从选科返回时清空选科结果。', source: `${UI_SOURCES.setup} §4–7` },
   { id: 'PAGE-06', title: '体感选科', type: '互动场景', modes: '知识抢答', status: '缺失', preview: 'subjects', path: '准备完成 → 跳跃顶选滚动科目 → 开场过场', note: '含滚动、上移固定、落到科目砖等场内状态；无人选时随机一科。重复与未选满口径待定，不另算页面。', source: `${UI_SOURCES.setup} §3.4、§7` },
   { id: 'PAGE-07', title: '知识抢答对局', type: '游戏场景', modes: '知识抢答', status: '已存在', preview: 'game', path: '开局或换关 → 出题／作答／揭晓 → 下一题、换关或冠军表演', note: '题干、图题、计时、答案块、得分与倍率、末段金色题栏均归本场景。v1.16 有对局和单题揭晓；不据此判断新版盲盒及延长揭晓已验收。', source: `${UI_SOURCES.quiz} §2、§6–7；${UI_SOURCES.base} DROP/SETTLE` },
-  { id: 'PAGE-08', title: '冲顶大战对局', type: '游戏场景', modes: '答题冲顶', status: '缺失', preview: 'summit', path: '准备完成 → 台阶答题 → 同题全员落稳后判胜 → 下一题或级数榜', note: '含台阶、全员同屏镜头、级数、起步引导、答题揭晓及距目标 2／1 级的冲顶提示。镜头、背景和升降反馈均为场内状态，不另立过场。', source: `${UI_SOURCES.summit} §4–5、§7–9` },
-  { id: 'PAGE-09', title: '合伙竞答对局', type: '游戏场景', modes: '合伙竞答', status: '缺失', preview: 'teams', path: '四人准备完成 → 同题统一结算 → 下一题、决胜提示或战报', note: '含生命、拳头与抵消、救援与复活、答案掉落和持续决胜标识。它们是对局内状态，不另计页面。', source: `${UI_SOURCES.teams} §2.2、§5–7、§11–12` },
-  { id: 'PAGE-10', title: '普通年级挑战', type: '游戏场景', modes: '升学挑战', status: '缺失', preview: 'progress', path: '年级准备完成 → 答题揭晓 → 下一题／升年级／考试／颁证', note: '含 2～4 个答案、初始未选中、移动焦点、未选先跳提示、读题揭晓及年级进度。这里不使用考试错题额度。', source: `${UI_SOURCES.school} §4–6、§8` },
-  { id: 'PAGE-11', title: '知识抢答结算 · 小红花榜', type: '结果页', modes: '知识抢答', status: '部分存在', preview: 'results', path: '冠军表演结束或跳过 → 小红花榜 → 重走题数配置或返回主界面', note: '原型有小红花榜、金色冠军行及重开／返回，但重开沿用原配置直接开局，返回只到旧菜单；未接四模式的开局与焦点。新版同分并列口径照需求验收。', source: `${UI_SOURCES.end} §2、§4.1、§6；${UI_SOURCES.base} #result` },
-  { id: 'PAGE-12', title: '暂停菜单', type: '覆盖层', modes: '四模式共用', status: '缺失', preview: 'pause', path: '答题中触发暂停 → 继续原题，或退出并作废', note: '暂停冻结题目、倒计时和动画，不泄露答案；PC 和主机按键映射待确认。', source: `${UI_SOURCES.end} §3.1` },
-  { id: 'PAGE-13', title: '对局中断／作废提示', type: '流程提示', modes: '四模式共用', status: '缺失', preview: 'notice', path: '中途退出／全员断流 → 作废 → 回到主界面（平台退出按平台规则）', note: '沿用一类提示，不显示冠军、证书、战报或排名。全员断流待恢复，等待上限待确认；单人断流及恢复提示跟随玩家位置，不另计节点。', source: `${UI_SOURCES.end} §3.2–3.4、§5` },
-  { id: 'PAGE-14', title: '冠军表演', type: '结算前过场', modes: '知识抢答', status: '已存在', preview: 'champion', path: '末题结算 → 冠军／并列演出 → 排名（可跳过）', note: 'v1.16 有独立暗场、聚光与角色演出，先表演后排名。', source: `${UI_SOURCES.end} §4.1；${UI_SOURCES.base} #finale` },
+  { id: 'PAGE-08', title: '冲顶大战对局', type: '游戏场景', modes: '答题冲顶', status: '缺失', preview: 'summit', path: '台阶答题 → 同题全员落稳后判胜 → 下一题或胜负表演', note: '含台阶、全员同屏镜头、级数、起步引导及距目标 2／1 级提示。同题多人达标并列第一，不按跳跃先后或识别速度分胜负。', source: `${UI_SOURCES.summit} §4–5、§7–9；${UI_SOURCES.end} §5.2` },
+  { id: 'PAGE-09', title: '合伙竞答对局', type: '游戏场景', modes: '合伙竞答', status: '缺失', preview: 'teams', path: '四人准备完成 → 同题统一结算 → 下一题、决胜提示或胜负表演', note: '生命、拳头、抵消、救援复活、掉落和持续决胜标识是页内状态。第 25 题起正常未撞掉的正确方块可掉落伤人；识别断流按共用稿不撞不受伤。', source: `${UI_SOURCES.teams} §5–7、§9–12；${UI_SOURCES.end} 第四节「体感断流」` },
+  { id: 'PAGE-10', title: '普通年级挑战', type: '游戏场景', modes: '升学挑战', status: '缺失', preview: 'progress', path: '年级准备 → 答题揭晓 → 下一题／升年级／考试／止步结算', note: '进度上限按年级从 10 增至 25 格，新年级进度归 0。答对 +1、答错 −1，未提交不扣；1→0 仍继续，0 格再答错才止步。', source: `${UI_SOURCES.school} §4–6、§8` },
+  { id: 'PAGE-11', title: '知识抢答结算 · 小红花榜', type: '结果页', modes: '知识抢答', status: '部分存在', preview: 'results', path: '冠军表演结束或跳过 → 小红花榜 → 重走题数配置或返回主界面', note: 'v1.16 有小红花榜、金色冠军行及重开／返回；同分冠军在表演中合并列名，但成绩榜仍逐行编号。新版要求榜单同分并列，重开完整配置、返回恢复模式焦点。', source: `${UI_SOURCES.end} §2、§5.1；${UI_SOURCES.base} #result` },
+  { id: 'PAGE-12', title: '暂停菜单', type: '覆盖层', modes: '四模式共用', status: '缺失', preview: 'pause', path: '答题中暂停 → 继续原题，或退出并作废', note: '冻结题目、倒计时和对局动画，不泄露答案；PC 和主机暂停按键映射待确认。', source: `${UI_SOURCES.end} 第四节「主动暂停」` },
+  { id: 'PAGE-13', title: '对局中断／作废提示', type: '流程提示', modes: '四模式共用', status: '缺失', preview: 'notice', path: '中途退出 → 作废并返回；全员断流 → 作废，识别恢复后回主界面', note: '返回恢复该模式焦点，平台退出按平台规则。两条分支均不播正常胜负表演、不结算；全员断流等待上限待定。单人断流提示随玩家位置，从下一题恢复，不另计节点。', source: `${UI_SOURCES.end} 第四节「对局中断」、§6` },
+  { id: 'PAGE-14', title: '冠军表演', type: '结算前过场', modes: '知识抢答', status: '已存在', preview: 'champion', path: '末题结算 → 冠军／并列演出 → 排名（原型可跳过）', note: 'v1.16 有暗场、聚光与角色演出，最长约 4.2 秒；新版提出放大冠军鸟、王冠和彩带，并列冠军同屏。', source: `${UI_SOURCES.end} §3、§5.1；${UI_SOURCES.quiz} §6；${UI_SOURCES.base} #finale` },
   { id: 'PAGE-15', title: '换关过场', type: '对局中过场', modes: '知识抢答', status: '已存在', preview: 'transition', path: '做完每组 12 题且仍有后续题 → 换场景与关卡标题 → 继续答题', note: '原型为约 2.6 秒的换关表现；与开场可共用程序模板，不等同于其他模式的阶段提示。', source: `${UI_SOURCES.quiz} §6；${UI_SOURCES.base} #roundCard / LEVEL_INTRO_MS` },
   { id: 'PAGE-16', title: '请切换横屏', type: '设备覆盖层', modes: '触屏端', status: '已存在', preview: 'rotate', path: '触屏端竖屏 → 显示提示 → 横屏后解除覆盖', note: 'v1.16 有全屏方向提示；是设备条件，不等同退出或结算。', source: `${UI_SOURCES.base} #rotateHint` },
   { id: 'PAGE-17', title: '胜利数量选择', type: '配置页', modes: '答题冲顶', status: '缺失', preview: 'options3', path: '确认答题冲顶 → 选择目标台阶数 → 起始年级', note: '6／12／23 级为初版，默认中局 12 级，级数和档名待试玩。', source: `${UI_SOURCES.setup} §3.2` },
-  { id: 'PAGE-18', title: '冲顶大战结算 · 级数榜', type: '结果页', modes: '答题冲顶', status: '缺失', preview: 'summitResult', path: '同题结算后有人达标 → 级数榜 → 重走胜利数量配置或返回', note: '同题达标可并列第一；显示最终级数、名次、目标与答题次数。胜利／失败庆祝挂在该结果页，目前没有单独演出阶段的要求。', source: `${UI_SOURCES.summit} §5、§9.1；${UI_SOURCES.end} §2、§4.2` },
+  { id: 'PAGE-18', title: '冲顶大战结算 · 级数榜', type: '结果页', modes: '答题冲顶', status: '缺失', preview: 'summitResult', path: '胜负表演 → 淡入级数榜 → 重走胜利数量配置或返回', note: '达标者同为第一，其余按最终级数排名，同级并列。显示名次、级数、答对／答错次数、目标级数和完成题数。', source: `${UI_SOURCES.end} §2、§3、§5.2` },
   { id: 'PAGE-19', title: '开场过场', type: '对局前过场', modes: '知识抢答', status: '已存在', preview: 'opening', path: '新局开始 → 开场短版 → 第 1 题', note: '原型已有约 1.2 秒开场，由旧合并菜单触发；新流程应从体感选科接入。', source: `${UI_SOURCES.quiz} §6；${UI_SOURCES.base} #roundCard / OPENING_INTRO_MS` },
   { id: 'PAGE-20', title: '入学／首次规则提示', type: '流程提示', modes: '升学挑战', status: '缺失', preview: 'opening', path: '首次体感准备完成 → 读入学规则 → 首个年级准备', note: '说明左右移动、跳跃提交、进度变化和 0 格答错颁证。只在首次入学，不是每级的目标提示；两者可共用版式，是否同屏待定。', source: `${UI_SOURCES.school} §2、§3.2、§8` },
   { id: 'PAGE-21', title: '年级开始／本级目标', type: '流程提示', modes: '升学挑战', status: '缺失', preview: 'level', path: '首次进入或升入下一年级 → 展示目标 → 出第 1 题', note: '显示当前年级、目标、起始进度；过场时长和确认方式待定。', source: `${UI_SOURCES.school} §4、§8` },
   { id: 'PAGE-22', title: '升学表演 · 升学动画与成绩单', type: '晋级过场', modes: '升学挑战', status: '缺失', preview: 'promotion', path: '非考试年级达标 → 最后一题揭晓 → 升学表演 → 下一年级准备', note: '突出完成年级及即将进入的新年级，展示轻量成绩单。原图另有「考试通过 → 升学动画 → 继续」的连线；专项稿普通年级采用本过场，考试通过后的去向单独待确认。', source: `${UI_SOURCES.flow}「升学动画」；${UI_SOURCES.school} §2、§4、§8` },
   { id: 'PAGE-23', title: '毕业考试准备', type: '流程提示', modes: '升学挑战', status: '缺失', preview: 'examReady', path: '6／9／12／16 年级达标 → 说明考试目标及错题额度 → 考试出题', note: '四学段复用，画面不能把普通进度带进考试，也不展示生命值；计题与限错冲突见下方待确认。', source: `${UI_SOURCES.school} §4、§7` },
-  { id: 'PAGE-24', title: '毕业考试答题', type: '游戏场景', modes: '升学挑战', status: '缺失', preview: 'exam', path: '考试准备完成 → 考试答题／揭晓 → 下一题／毕业表演／颁证', note: '保持选择和揭晓操作，HUD 换为已答数与剩余错题额度。6／9／12／16 为同一需求模板的四个学段变体。', source: `${UI_SOURCES.school} §5、§7–8` },
-  { id: 'PAGE-25', title: '毕业表演', type: '毕业过场', modes: '升学挑战', status: '缺失', preview: 'graduation', path: '毕业考试通过、末题揭晓 → 毕业表演 → 结算或续升（低学段待定）', note: '独立表演节点；16 年级毕业是最高终点。流程图与专项稿对较低学段考试通过后是否继续有差异，不提前锁定去向。', source: `${UI_SOURCES.flow}「毕业表演」；${UI_SOURCES.school} §1.3、§2、§7–8` },
-  { id: 'PAGE-26', title: '结束表演 · 颁证／鼓励奖状', type: '结算前过场', modes: '升学挑战', status: '缺失', preview: 'certificate', path: '普通年级止步或考试未通过 → 本题揭晓 → 颁证演出 → 升学结算', note: '普通止步颁上一个完成年级的证书；尚无完成年级发不标年级的鼓励奖状；考试失败发当前考试年级证书。四学段证书底板和鼓励奖状共五套视觉，不是五个页面。', source: `${UI_SOURCES.flow}「结束表演」；${UI_SOURCES.school} §6.3、§7；${UI_SOURCES.end} §4.4–4.5` },
-  { id: 'PAGE-28', title: '升学挑战结算 · 成长记录', type: '结果页', modes: '升学挑战', status: '缺失', preview: 'schoolResult', path: '毕业或颁证表演完成 → 成长记录 → 重走起始年级配置或返回', note: '区分起始／到达／完成／证书年级，统计每级答题和考试额度。退出与全员断流遵循共用作废分支，不发证也不进入本页。', source: `${UI_SOURCES.school} §9；${UI_SOURCES.end} §2–3、§4.4` },
-  { id: 'PAGE-29', title: '第 25 题前 · 决胜规则提示', type: '对局中流程提示', modes: '合伙竞答', status: '缺失', preview: 'decisive', path: '第 24 题结束且比赛继续 → 提示新规则 → 第 25 题', note: '明确正确方块未撞掉会掉落。一次性提示单列，持续阶段标识仍挂对局；全屏、覆盖层或页内条幅待定。', source: `${UI_SOURCES.teams} §7.2、§11–12` },
-  { id: 'PAGE-30', title: '合伙竞答结算 · 队伍战报', type: '结果页', modes: '合伙竞答', status: '缺失', preview: 'teamResult', path: '单队全灭或双方同题全灭 → 队伍／个人战报 → 重走起始年级配置或返回', note: '两队同题全灭显示平局；区分进攻触发、抵消、命中与三类伤害。胜负庆祝挂本结果页，不单列独立过场。', source: `${UI_SOURCES.teams} §10、§12.1；${UI_SOURCES.end} §2、§4.3` }
+  { id: 'PAGE-24', title: '毕业考试答题', type: '游戏场景', modes: '升学挑战', status: '缺失', preview: 'exam', path: '考试准备 → 答题／揭晓 → 下一题／对局内毕业表演／失败结算', note: '四学段共用。HUD 显示已答数和剩余错题额度，不显示生命值；未提交不耗题数或额度。错题计数和第三次错题的终止边界待确认。', source: `${UI_SOURCES.school} §5、§7–8` },
+  { id: 'PAGE-25', title: '毕业表演', type: '对局中过场', modes: '升学挑战', status: '缺失', preview: 'graduation', path: '考试通过、末题揭晓 → 对局内毕业表演 → 结算或续升（低学段待定）', note: '毕业表演独立于结算页内颁证。16 年级毕业是最高终点；较低学段能否继续升学，流程图与专项稿有差异。', source: `${UI_SOURCES.end} §3、§5.4；${UI_SOURCES.school} §7；${UI_SOURCES.flow}「毕业表演」` },
+  { id: 'PAGE-28', title: '升学挑战结算 · 成长记录', type: '结果页', modes: '升学挑战', status: '缺失', preview: 'schoolResult', path: '普通止步／考试失败 → 本页颁证动画 → 展开成绩；毕业分支见毕业表演', note: '区分起始、到达、完成和证书年级，展示每级答题统计及已发生的考试数据。中途退出与全员断流作废，不进入本页。', source: `${UI_SOURCES.school} §6.3、§7、§9；${UI_SOURCES.end} §2、§5.4–5.5`, extra: { title: '页内阶段 · 颁证／鼓励奖状', preview: 'certificate', note: '普通止步发上一个已完成年级的证书，无已完成年级发不标年级的鼓励奖状；考试失败发当前考试年级证书。四学段底板加鼓励奖状共五套视觉。学段毕业是否也播本动画待确认。' } },
+  { id: 'PAGE-29', title: '第 25 题前 · 决胜规则提示', type: '对局中流程提示', modes: '合伙竞答', status: '缺失', preview: 'decisive', path: '第 24 题结束且比赛继续 → 提示新规则 → 第 25 题', note: '说明正常未撞掉的正确方块会掉落。一次性提示单列，持续阶段标识仍挂对局；全屏、覆盖层或页内条幅待定。', source: `${UI_SOURCES.teams} §7.2、§11–12` },
+  { id: 'PAGE-30', title: '合伙竞答结算 · 队伍战报', type: '结果页', modes: '合伙竞答', status: '缺失', preview: 'teamResult', path: '胜负表演 → 淡入队伍／个人战报 → 重走起始年级配置或返回', note: '两队同题全灭显示平局、两队同为胜利方；区分进攻触发／抵消／命中、救援与三类伤害，另列个人作答、剩余生命和复活。', source: `${UI_SOURCES.end} §2、§3、§5.3` },
+  { id: 'PAGE-31', title: '冲顶大战胜负表演', type: '结算前过场', modes: '答题冲顶', status: '缺失', preview: 'summitFinale', path: '同题全员落稳并判胜 → 胜负表演 → 淡入级数榜', note: '冠军（可并列）庆祝，其余玩家做不情愿的庆祝；时长和具体编排待表现设计。', source: `${UI_SOURCES.end} §3、§5.2` },
+  { id: 'PAGE-32', title: '合伙竞答胜负表演', type: '结算前过场', modes: '合伙竞答', status: '缺失', preview: 'teamFinale', path: '同题伤害结算并判胜／平局 → 胜负表演 → 淡入队伍战报', note: '胜队两人庆祝，败队做不情愿的庆祝；同题双方全灭时，两队共同庆祝。时长和具体编排待表现设计。', source: `${UI_SOURCES.end} §3、§5.3；${UI_SOURCES.teams} §10.1` }
 ];
 
 const ITEMS = [
@@ -165,9 +168,13 @@ const REQUIREMENT_TREE = [
     ['未撞盲盒处理', '待确认', '本地 v1.17 新效果尚未纳入线上版本'],
     ['成绩展示、下一题与关卡过场', '已实现'], ['各模式结束后进入对应结果流程', '部分实现', '当前只有竞技结果流程']
   ] },
-  { title: '5. 竞技模式', items: [
-    ['竞技人数、题数及题库配置', '已实现'], ['正确机会分配', '已实现'],
-    ['得分、扣分与倍率', '已实现'], ['对局结束、成绩与排名', '已实现']
+  { title: '5. 知识抢答（竞技模式）', items: [
+    ['原型人数、题数及筛题配置', '已实现', 'v1.16 有合并菜单；新版独立配置与体感选科见第 2 组，不等同已完成'],
+    ['正确机会分配与单人陷阱轮', '已实现', '多人先定轮型配额并全局洗牌，再优先分给累计正确位最少者；完整合法局末机会相等，局中差最多 1。单人随机 3～6 个陷阱轮'],
+    ['得分、连对及决胜倍率', '已实现', '答对 +10、答错 −5、不跳 0 且不清连对；连对第 3／5／8 次起 ×1.2／1.5／2；个人最后 3 次正确机会额外 ×2，不等于最后 3 题'],
+    ['开场、换关与揭晓节奏', '已实现', 'v1.16 开场约 1.2 秒、每跨 12 题换关约 2.6 秒、单题结果约 1.5 秒；真实局长待实测'],
+    ['冠军表演、小红花与同分排名', '部分实现', 'v1.16 冠军表演（最长约 4.2 秒）会合并列出同分冠军，小红花榜仍逐行编号；新版榜单同分并列尚未实现'],
+    ['盲盒、延长揭晓及全错轮调整', '待确认', 'v1.1 复盘稿不要求改竞技规则；反馈升级、揭晓时长和全错轮首跳问题需单独确认，不拿本地 v1.17 当已上线证据']
   ] },
   { title: '6. 2V2 协作对战模式', items: [
     ['四人固定分队与局前准备', '未实现', '1P、2P 红组；3P、4P 蓝组，四人识别准备后开局'],
@@ -175,34 +182,37 @@ const REQUIREMENT_TREE = [
     ['个人生命与多来源伤害', '未实现', '每人初始 3 命；撞错、团队进攻与正确方块掉落伤害可叠加'],
     ['团队进攻与同题抵消', '未实现', '答对为对方头顶拳头充能；初版门槛 5 点待验证，同题双方进攻抵消'],
     ['队友待救援与递增复活', '未实现', '归零后下一题起累计答对，首救需 2 次，此后每次成功门槛 +1；达标后下一题以 1 命回归'],
-    ['第 25 题起正确方块掉落', '未实现', '倒计时结束时未撞掉的正确方块砸伤对应玩家'],
+    ['第 25 题起正确方块掉落', '未实现', '正常未撞掉的正确方块可砸伤对应玩家；识别断流按共用稿不撞不受伤'],
     ['动态人数答案部署与机会平衡', '未实现', '支持 2v2、2v1、1v1；权重、概率与公平阈值待设计验证'],
-    ['同题伤害、胜负与结算', '未实现', '基于题初状态统一结算；双方同时全灭及僵局处理待确认'],
-    ['团队进攻、救援与胜负表现', '未实现', '角色动作需求 10 类、UI 组件 13 类；复用及拳头表现待设计，不等同新增素材数']
+    ['同题伤害、胜负与结算', '未实现', '基于题初状态统一结算；同题双方全灭判平局、两队同为胜利方，长局僵局处理仍待确认'],
+    ['团队进攻、救援与胜负表现', '未实现', '正常结束先播胜负表演再展示队伍／个人战报；胜队庆祝、败队不情愿庆祝，平局两队共同庆祝']
   ] },
   { title: '7. 冲顶大战模式', items: [
     ['目标级数、起始年级与人数配置', '未实现', '2～4 人；目标 6、12、23 级为初版建议，需验证局长'],
     ['答对升一级、答错降一级、不撞不变', '未实现', '玩家始终参赛；低处台阶及底部表现待设计'],
     ['飞行撞击与同题统一结算', '未实现', '有效跳跃即时记录并撞击揭晓，飞行最长 3 秒；全员落稳后判断胜负'],
-    ['目标达成、排名与结算', '未实现', '同题多人达标建议并列第一，唯一冠军规则待确认'],
+    ['目标达成、排名与结算', '未实现', '同题多人达标并列第一，不按跳跃先后或识别速度定胜负；其余按级数排名，同级并列'],
     ['全员同屏镜头与固定尺寸题目答案', '未实现', '角色台阶随镜头缩放，答案保持同一视觉高度和大小；极端高度差辨识待设计'],
     ['公平随机机会与多人题库', '未实现', '沿用竞技公平随机思路；终局机会差及题源充足性待验证'],
-    ['飞升动作、台阶与冲顶表现', '未实现', '动作需求 9 类、UI 组件 12 类；复用情况及冲顶表现待设计'],
+    ['飞升动作与胜负表演', '未实现', '对局内保留冲顶提示；正常结束先播胜负表演再淡入级数榜，未获胜玩家做不情愿的庆祝'],
     ['追赶体验与长局结束条件', '待确认', '高度差扩大可能形成垃圾时间；追赶机制及长时间僵局处理尚未确定']
   ] },
   { title: '8. 个人升学模式', items: [
-    ['单人起始年级、题源与体感准备', '未实现', '起始年级为小学 1～6 年级，默认 3 年级；默认全部科目，题源不足处理待确认'],
+    ['单人起始年级、题源与体感准备', '未实现', '小学 1～6 年级可选，默认 3 年级、全部科目；7 年级及以上仅通过升学到达，暂用小学 6 年级题库'],
     ['2～4 选项与左右移动选答', '未实现', '初始未选，先移动再跳跃；移动落点、边界及同时输入待确认'],
     ['答案判定与完整揭示', '未实现', '每题最多一次有效提交；保留题干及选项，揭示正确答案后流转'],
-    ['普通年级进度与止步颁证', '未实现', '初始 3 格，答对 +1、答错 −1；1 降至 0 后继续，0 格答错才颁证'],
-    ['年级目标、升学与毕业节点', '未实现', '年级目标、升级重置及毕业节点待确认；达标后先揭示'],
-    ['毕业考试生命与正确目标', '未实现', '3 命，累计错 3 次颁发上一年级证书并结束；正确目标 XX 待定，不回退续关'],
-    ['证书、结算与重开', '未实现', '区分最高到达、已完成和证书年级；具体证书映射及跨局记录待确认'],
-    ['超时、未作答与中断规则', '待确认', '是否计错、扣资源，以及暂停恢复策略尚未确定']
+    ['普通年级进度与止步判定', '未实现', '1 年级上限 10 格，每级 +1，16 年级为 25 格；新年级从 0 开始。答对 +1、答错 −1；1→0 继续，0 格再答错才止步'],
+    ['升学、毕业考试与毕业表演', '未实现', '普通年级达标后播升学表演；6／9／12／16 年级达标进入毕业考试。通过后在对局内播毕业表演，低学段之后续升还是结算待确认'],
+    ['毕业考试题数与错题额度', '未实现', '24 题、限错 3 题，不使用生命值。答错是否计入已答数，以及错满 3 与答完 24 题且错 ≤3 的先后判定待确认'],
+    ['证书、成长记录与结算内动画', '未实现', '普通止步发上一已完成年级证书，无已完成年级发鼓励奖状；考试失败发当前考试年级证书。前两类结束路径在结算内先播颁证再展开成绩；学段毕业是否另播颁证待确认'],
+    ['超时未提交', '未实现', '普通答题不计错、不扣进度；考试不扣错题额度、不计已答数，均进入下一题']
   ] },
   { title: '9. 结算后与对局中断', items: [
-    ['再来一局、返回选择界面', '已实现'], ['各模式重开与配置保留规则', '部分实现', '竞技可重开，新模式待开发'],
-    ['暂停、继续与主动退出', '待确认'], ['体感断流与恢复', '待确认']
+    ['再来一局、返回主界面与焦点', '部分实现', 'v1.16 只有竞技旧入口。新规则默认焦点在「再来一局」；清空旧局状态，按当前模式走完整开局，不沿用配置。返回恢复该模式焦点'],
+    ['正常结算的成绩及操作', '部分实现', 'v1.16 有知识抢答结果。新版四套成绩不另设局前配置回顾；冲顶目标／完成题数及升学起始年级仍是专属成绩字段'],
+    ['暂停与继续原题', '未实现', '冻结题目、计时及动画，不泄露答案；继续从原位置恢复。平台按键映射待确认'],
+    ['中途退出及全员断流作废', '未实现', '不播正常表演、不展示排名或成绩。主动退出返回主界面恢复模式焦点；全员断流恢复后回主界面，等待上限待确认；平台退出按平台规范'],
+    ['单人断流及恢复', '未实现', '不暂停，本题按断流未作答处理，不补算；位置显示断流及恢复，从下一题恢复参与。长期离场处理待确认']
   ] },
   { title: '10. 游戏资源与表现', items: [
     ['角色造型与配件', '部分实现', '现为程序绘制'],
@@ -220,7 +230,7 @@ const REQUIREMENT_TREE = [
     ['多人独立识别与玩家位置映射', '待确认', '目标支持 1～4 人；设备接入和映射待验证'],
     ['跳跃识别、输入映射与作答判定', '部分实现', '网页已有键盘和触屏模拟，真实体感接入待验证'],
     ['多人同时动作与重复输入处理', '待确认', '需验证设备输入及每题有效次数'],
-    ['识别丢失、重新进入与恢复', '待确认', '断流处理及恢复规则待确认'],
+    ['识别丢失、重新进入与恢复', '未实现', '规则见第 9 组；识别阈值、恢复判断和真机接入待验证'],
     ['真机识别准确性、响应与反馈', '待确认', '真实设备未验收']
   ] },
   { title: '13. 数据埋点', items: [
@@ -292,6 +302,8 @@ document.addEventListener('DOMContentLoaded', () => {
       decisive: () => rectangle(27, 30, 138, 46, '#ffefcf') + label(96, 50, '第 25 题前') + label(96, 66, '正确方块会掉落'),
       summit: () => [0, 1, 2, 3].map((i) => rectangle(24 + 36 * i, 74 - 11 * i, 33, 8, '#83afd8') + `<circle cx="${40 + 36 * i}" cy="${66 - 11 * i}" r="6" fill="#dcad5c"/>`).join(''),
       summitResult: () => [33, 51, 69].map((y, i) => rectangle(36, y, 110 - i * 19, 11, i ? '#a9c9eb' : '#e8c76e') + label(25, y + 9, i + 1)).join(''),
+      summitFinale: () => rectangle(26, 23, 140, 59, '#d9e8fa') + label(96, 40, '冲顶冠军 · 可并列') + star(76, 58) + star(116, 58) + rectangle(58, 72, 76, 7, '#e6c87f'),
+      teamFinale: () => rectangle(18, 27, 75, 49, '#efc3c3') + rectangle(99, 27, 75, 49, '#c6daf3') + label(55, 45, '红队') + label(136, 45, '蓝队') + [39, 70, 121, 152].map((x) => `<circle cx="${x}" cy="61" r="7" fill="${x < 90 ? '#af6068' : '#507eb3'}"/>`).join('') + label(96, 92, '平局两队同庆'),
       schoolResult: () => rectangle(19, 28, 61, 52, '#f7e7b9') + star(50, 57) + [32, 48, 64].map((y) => rectangle(89, y, 80, 9, '#b4cfed')).join(''),
       teamResult: () => rectangle(18, 29, 75, 20, '#efb8b8') + rectangle(99, 29, 75, 20, '#b2ccef') + [18, 99].map((x) => rectangle(x, 57, 75, 8, '#becde1') + rectangle(x, 70, 75, 8, '#d4e1ef')).join(''),
       modes: () => [20, 59, 98, 137].map((x) => rectangle(x, 38, 33, 37, '#8bb3ed')).join(''),
@@ -318,7 +330,8 @@ document.addEventListener('DOMContentLoaded', () => {
   /* 复用节点可从各模式局前路径直接跳到原卡片，避免统计与说明重复。 */
   const renderUiPage = (page) => {
     const stateClass = { '已存在': 'present', '部分存在': 'partial', '缺失': 'missing', '待确认': 'unknown' }[page.status] || 'unknown';
-    return `<article id="ui-${page.id}" class="ui-page-card ${stateClass}"><div>${uiPreview(page)}</div><details><summary><span class="ui-page-name"><strong>${page.title}</strong><span class="ui-page-state">${page.status}</span></span><p class="ui-page-brief">${page.modes} · ${page.type}</p><p class="ui-page-brief">查看触发、去向和依据 ›</p></summary><div class="ui-page-more"><div><strong>路径：</strong>${page.path}</div><div><strong>说明：</strong>${page.note}</div><div><strong>依据：</strong>${page.source}</div>${page.previewImage ? '<div>图片是本地 v1.17 旧菜单参考，不用于 v1.16 实现状态判断。</div>' : ''}</div></details></article>`;
+    const extra = page.extra ? `<div class="ui-page-extra"><strong>${page.extra.title}</strong>${uiPreview(page.extra)}<div>${page.extra.note}</div></div>` : '';
+    return `<article id="ui-${page.id}" class="ui-page-card ${stateClass}"><div>${uiPreview(page)}</div><details><summary><span class="ui-page-name"><strong>${page.title}</strong><span class="ui-page-state">${page.status}</span></span><p class="ui-page-brief">${page.modes} · ${page.type}</p><p class="ui-page-brief">查看触发、去向和依据 ›</p></summary><div class="ui-page-more"><div><strong>路径：</strong>${page.path}</div><div><strong>说明：</strong>${page.note}</div><div><strong>依据：</strong>${page.source}</div>${extra}${page.previewImage ? '<div>图片是本地 v1.17 旧菜单参考，不用于 v1.16 实现状态判断。</div>' : ''}</div></details></article>`;
   };
   const renderUiGroup = (group) => {
     const count = group.stages.reduce((total, stage) => total + stage.pages.length, 0);
@@ -330,8 +343,9 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="ui-page-heading"><div><span class="section-kicker">UI PAGE MAP</span><h2 id="uiPageOverviewTitle">UI 页面总览</h2><p>${UI_PAGE_OVERVIEW.length} 个 UI 节点 · 以已提交游戏 v1.16 对照</p></div>
     <div class="ui-page-counts" aria-label="界面实现状态统计">${uiCounts.map(({ status, count }) => `<span class="ui-page-count ${status === '已存在' ? 'present' : status === '部分存在' ? 'partial' : status === '缺失' ? 'missing' : 'unknown'}"><b>${count}</b>${status}</span>`).join('')}</div></div>
     <div class="ui-page-tree">${UI_PAGE_GROUPS.map(renderUiGroup).join('')}</div>
-    <details class="ui-page-scope"><summary>规则待确认（不影响界面盘点）</summary><ul><li><strong>升学考试：</strong>专项稿 §7.1 写错题不计已答数，§7.2 表格却有答错已答数 +1；「错满 3 立即结束」与「24 题且错 ≤3 可毕业」的交界也待定。</li><li><strong>毕业后去向：</strong>流程图存在「考试通过 → 升学动画 → 继续」与独立毕业、结束表演；专项稿另写学段毕业表演后结算，并将 16 年级列为最高终点。较低学段毕业后是结算还是续升，暂不定案。</li><li><strong>异常结算：</strong>专项稿和共用结算字段保留「异常中断」，但共用中断规则明确中途退出和全员断流不结算；这两个已定义分支按作废走，其他异常是否另有结果页未定。</li><li><strong>平台与提示形式：</strong>暂停按键、全员断流等待上限、长时间单人断流的处理、合伙决胜前提示的展示形式待定。</li></ul></details>
-    <details class="ui-page-scope"><summary>统计口径与资料范围</summary><ul><li>页面、互动场景、独立过场、覆盖层和单次流程提示都列为节点；共享界面只计一次。题干、计时、答案块、角色动作、救援、单人断流等随所属场景显示。</li><li>对照本地 1099 流程图导出、主界面、开局准备、四份模式和本地最新中断结算稿；多模式讨论稿、v1.19 题库说明与创意说明仅用于核对历史口径。独立分队、角色选择、设置或帮助页当前没有需求。</li><li>实现状态以 ${UI_SOURCES.base} 源码为证据，不代表真机验收；缩略图为结构示意，旧菜单参考图单独标注。</li></ul></details>`;
+    <details class="ui-page-scope"><summary>共用结算操作</summary><p>默认聚焦「再来一局」，确认后清空旧局状态，按当前模式重走完整开局；「返回主界面」恢复该模式焦点。四套成绩区不单列局前配置回顾；冲顶的目标级数、完成题数及升学的起始年级仍按成绩字段展示。</p></details>
+    <details class="ui-page-scope"><summary>规则待确认（不影响界面盘点）</summary><ul><li><strong>升学考试：</strong>专项稿 §7.1 写错题不计已答数，§7.2 表格有答错已答数 +1；「错满 3 立即结束」与「24 题且错 ≤3 可毕业」的交界也待定。</li><li><strong>毕业后去向：</strong>流程图有「考试通过 → 升学动画 → 继续」的连线，专项稿写学段毕业表演后结算。6／9／12 年级毕业后是结算还是续升待确认。</li><li><strong>毕业是否也播颁证：</strong>共用稿 §5.4 明列止步、考试失败在结算页内颁证，§6 表格另列「学段毕业共用流程」。毕业表演可确认在对局内，毕业后是否还播结算页内颁证未定。</li><li><strong>异常结算：</strong>升学成绩字段保留「异常中断」，但中途退出、全员断流明确作废，不结算；其他异常是否进结果页未定。</li><li><strong>平台与提示形式：</strong>暂停按键、全员断流等待上限、长时间单人断流的处理、合伙决胜前提示的展示形式待定。</li></ul></details>
+    <details class="ui-page-scope"><summary>统计口径与资料范围</summary><ul><li>页面、互动场景、独立过场、覆盖层和单次流程提示都列为节点；共享界面只计一次。结算页内颁证、题干、计时、答案块、角色动作、救援和单人断流标识跟随所属界面，不另计。</li><li>局前顺序以《开局配置与准备需求》为准；结算后操作、表演、成绩字段和中断以《对局中断与结算需求 v1.0》为准。模式内玩法参考四份 v1.1 稿；本地 1099 流程图与历史讨论稿用于对照。当前不增设分队、角色选择、设置或帮助页。</li><li>实现状态以 ${UI_SOURCES.base} 源码为证据，不代表真机验收；缩略图为结构示意，旧菜单参考图单独标注。</li></ul></details>`;
   uiPanel.addEventListener('click', (event) => {
     const jump = event.target.closest('[data-ui-jump]');
     if (!jump) return;
@@ -351,7 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
   heading.id = 'requirementTreeTitle';
   heading.textContent = '全局需求树';
   const caption = document.createElement('p');
-  caption.textContent = '规则依据三份模式设计稿及既有需求；实现状态基于已提交游戏 v1.16 的静态盘点，不代表验收通过。';
+  caption.textContent = '局前以开局配置稿为准，结算和中断以共用稿 v1.0 为准；四份模式稿 v1.1 补充各自玩法。实现状态对照已提交游戏 v1.16（2b55ec4），不代表真机验收。';
   section.append(heading, caption);
   const statuses = ['已实现', '部分实现', '未实现', '待确认'];
   const stateClasses = { '已实现': 'req-done', '部分实现': 'req-partial', '未实现': 'req-unimplemented', '待确认': 'req-unknown' };
