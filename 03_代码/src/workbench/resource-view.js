@@ -9,14 +9,18 @@
   let inventoryRecords = new Map();
   let changedIds = new Set();
   const allowedStatuses = ['已接入','有素材未接入','程序表现待抽离','缺失','待确认'];
-  const statusOf = (item) => allowedStatuses.includes(inventoryRecords.get(item.id)?.status) ? inventoryRecords.get(item.id).status : '待确认';
+  const declaredStatusOf = (item) => allowedStatuses.includes(item.status) ? item.status : '待确认';
+  const statusOf = (item) => {
+    const record = inventoryRecords.get(item.id);
+    return allowedStatuses.includes(record?.status) ? record.status : '待确认';
+  };
   const groupStats = (items) => {
     const labels = [['缺失', '缺失'], ['有素材未接入', '未接入'], ['程序表现待抽离', '待抽离'], ['待确认', '待确认']];
     const counts = labels.map(([status, label]) => [label, items.filter((item) => statusOf(item) === status).length]).filter(([, count]) => count > 0);
     return `<span class="tree-count">${items.length} 项</span>${counts.length ? `<span class="tree-stats">${counts.map(([label, count]) => `${label} ${count}`).join(' · ')}</span>` : ''}`;
   };
   const roleOf = (item) => { const role = item.roleName || item.role || item.character || (item.id.startsWith('CHAR-BIRD-') ? item.id.slice(10).toLowerCase() : item.category === 'character' ? item.name : '通用资源'); return ({yellow:'黄色小鸟',teal:'青绿色小鸟',blue:'蓝色小鸟',purple:'紫色小鸟'})[role] || role; };
-  const groupOf = (item) => item.id === 'ANIM-QUESTION-REVEAL' ? '题目呈现动效' : item.id.startsWith('ANIM-BOX-') ? '对象反馈' : item.group || ({character:'角色造型',animation:'身体动作',expression:'表情',accessory:'配件'}[item.category] || (RESOURCE_CATEGORIES.find((category) => category.id === item.category) || {}).name || '其他');
+  const groupOf = (item) => item.group || (item.id === 'ANIM-QUESTION-REVEAL' ? '页内动效' : item.id.startsWith('ANIM-BOX-') ? '对象与场景动效' : /^ICON-\d{3}$/.test(item.id) ? '看图题图标' : ({character:'角色造型',animation:'角色动作',expression:'表情',accessory:'配件'}[item.category] || RESOURCE_CATEGORIES.find((category) => category.id === item.category)?.name || '其他'));
   const openGroups = new Set();
   // 表情按状态横向对比；配件按佩戴位置分组，不暗示四个角色复用同一配件。
   const expressionGroups = [
@@ -62,13 +66,17 @@
   };
   const cardMarkup = (item) => {
     const [snapshot, snapshotKind] = programPreview(item);
-    const note = item.status === '缺失' ? item.note || '' : ['character','scene','expression'].includes(item.category) && item.preview ? '程序绘制快照 · 非独立正式素材' : item.category === 'icon' ? '程序图标导出副本 · 非独立正式素材' : ['ui','animation','expression','accessory'].includes(item.category) || item.type === '程序绘制' || item.type === '程序动画' || item.format === 'Web Audio 合成' ? '程序表现 · 非独立正式素材' : item.note || '';
+    const status = statusOf(item);
+    const declared = declaredStatusOf(item);
+    const note = status === '程序表现待抽离' ? '程序表现 · 非独立正式素材' : status === '缺失' ? '基线未发现对应实现或正式素材' : '';
     const preview = previewMarkup(item, snapshot, snapshotKind);
     const itemNote = /^FACE-(YELLOW|TEAL|BLUE|PURPLE)-SAD$/.test(item.id) ? '答错表情及头顶鼓包由代码绘制；当前无单独表情文件。基于 v1.16，后续变化需复核。' : item.note;
-    const status = statusOf(item);
+    const hasInventoryRecord = inventoryRecords.has(item.id);
+    const statusNote = item.planningGap ? `策划缺口（${RESOURCE_GAME_BASE}人工声明）：${declared}。`
+      : hasInventoryRecord && status !== declared ? `${RESOURCE_GAME_BASE}人工声明：${declared}。` : '';
     const statusClass = allowedStatuses.indexOf(status);
     const previewNote = snapshotKind ? `程序${snapshotKind} · 非正式素材` : preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
-    return `<article class="resource-card ${preview ? 'has-preview' : 'compact-resource'}"><div class="resource-card-heading"><h3>${escapeHtml(item.name)}</h3><span class="resource-status status-${statusClass}">${escapeHtml(status)}</span>${changedIds.has(item.id) ? '<span class="resource-changed">本次有变化</span>' : ''}</div>${preview}${previewNote ? `<p class="preview-source-note">${escapeHtml(previewNote)}</p>` : ''}<details class="resource-details"><summary>查看详情</summary><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${item.source ? `<p class="resource-source"><b>来源：</b>${escapeHtml(item.source)}</p>` : ''}${note ? `<p class="resource-note">${escapeHtml(note)}</p>` : ''}${itemNote && itemNote !== note ? `<p class="resource-note">${escapeHtml(itemNote)}</p>` : ''}${paramsMarkup(item)}</details></article>`;
+    return `<article class="resource-card ${preview ? 'has-preview' : 'compact-resource'}"><div class="resource-card-heading"><h3>${escapeHtml(item.name)}</h3><span class="resource-status status-${statusClass}">${escapeHtml(status)}</span>${changedIds.has(item.id) ? '<span class="resource-changed">本次有变化</span>' : ''}</div>${preview}${previewNote ? `<p class="preview-source-note">${escapeHtml(previewNote)}</p>` : ''}<details class="resource-details"><summary>查看详情</summary><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${item.source ? `<p class="resource-source"><b>来源：</b>${escapeHtml(item.source)}</p>` : ''}${note ? `<p class="resource-note">${escapeHtml(note)}</p>` : ''}${statusNote ? `<p class="resource-note">${escapeHtml(statusNote)}</p>` : ''}${itemNote ? `<p class="resource-note">${escapeHtml(itemNote)}</p>` : ''}${paramsMarkup(item)}</details></article>`;
   };
   const candidateName = (value) => {
     const path = String(value || '').split(/[\\/]/).pop() || '未命名候选';
@@ -152,13 +160,16 @@
     ];
     const isShared = (key) => key.startsWith('BOX-') || key === 'QUESTION-REVEAL';
     const matching = (item, key) => isShared(key) ? item.id === `ANIM-${key}` : new RegExp(`^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-${key}$`).test(item.id);
-    const branches = groupedCards(items, '动画', types.map(([key, label, context]) => [key, label, items.filter((item) => matching(item, key)), context, !isShared(key)]), opened);
-    return `<div class="action-overview"><p><b>角色表现：2 种连续基础动作（待机、跳跃）；1 种静态姿势（答错）；1 种冠军组合表现。</b>题干与答案块的错落展示是独立的题目呈现程序动效，不计为角色动作；本次题库需求没有新增角色动画。</p><p>跳跃包含腿部变化和拍翅；冠军登场组合悬浮、拍翅与开心表情，复用拍翅表现，未单列资源坑位。答对表情和 2 种盲盒对象反馈另算，不混入角色动作数；正常、开心、难过表情独立统计。题干预录音频及播放失败跳过属于音频功能，不算动画。</p><p>依据 v1.16 游戏代码梳理，主文件或盘点基准变化及本地修改均需重新核查。四角色共用逻辑，均为程序表现，数量不代表正式独立素材数。</p></div>${branches}`;
+    const branches = groupedCards(items, '动画', [
+      ...types.map(([key, label, context]) => [key, label, items.filter((item) => matching(item, key)), context, !isShared(key)]),
+      ...['角色动作','对象与场景动效','过场','页内动效'].map((group) => [group, group, items.filter((item) => item.group === group), '', false])
+    ], opened);
+    return `<div class="action-overview"><p><b>${RESOURCE_GAME_BASE}的角色表现：</b>2 种连续基础动作（待机、跳跃），1 种静态答错姿势，以及冠军表演里的悬浮、拍翅和开心表情组合。答对表情、盲盒对象反馈、题目错落展示和音效不计入角色动作。</p><p>策划新增项按角色动作、对象与场景动效、过场和页内动效分组。可复用的动作不按模式或配色重复计数；缺口数量不等于要制作的正式素材数量。</p></div>${branches}`;
   };
   const render = () => {
     const query = $('#resourceSearch').value.trim().toLowerCase();
     const status = $('#resourceStatus').value;
-    const rows = RESOURCES.filter((item) => (activeCategory === 'all' || item.category === activeCategory) && (status === 'all' || statusOf(item) === status) && (!query || [item.id,item.name,item.format,item.role,item.roleName,item.source,item.note,statusOf(item),item.type].join(' ').toLowerCase().includes(query)));
+    const rows = RESOURCES.filter((item) => (activeCategory === 'all' || item.category === activeCategory) && (status === 'all' || statusOf(item) === status) && (!query || [item.id,item.name,item.format,item.role,item.roleName,groupOf(item),item.source,item.note,statusOf(item),item.type].join(' ').toLowerCase().includes(query)));
     $('#resourceCount').textContent = rows.length;
     $('#resourceEmpty').hidden = rows.length > 0;
     const groups = new Map();
@@ -178,7 +189,9 @@
         const category = parentItems[0]?.category;
         const content = category === 'animation' ? animationMarkup(parentItems, opened)
           : ['expression', 'accessory'].includes(category) ? appearanceMarkup(parentItems, category, opened)
-          : `<div class="resource-tree-items">${parentItems.map(cardMarkup).join('')}</div>`;
+          : ['audio', 'icon', 'ui'].includes(category) && (children.size > 1 || !children.has(parent))
+            ? groupedCards(parentItems, parent, [...children].map(([name, items]) => [name, name, items, '', false]), opened)
+            : `<div class="resource-tree-items">${parentItems.map(cardMarkup).join('')}</div>`;
         return `<details class="resource-tree-group" data-tree-key="${escapeHtml(parentKey)}"${opened(parentKey)}><summary>${escapeHtml(parent)} ${groupStats(parentItems)}</summary>${content}</details>`;
       }
       return `<details class="resource-tree-group" data-tree-key="${escapeHtml(parentKey)}"${opened(parentKey)}><summary>${escapeHtml(parent)} ${groupStats(parentItems)}</summary>${[...children].map(([child, items]) => {
@@ -214,22 +227,25 @@
       $('#gameVersion').textContent = `v${match[1]}`;
     }).catch(() => { $('#gameVersion').textContent = '待确认'; });
   }
+  const inventorySummary = $('#inventorySummary');
+  const declaredSummary = `资源需求与程序表现以${RESOURCE_GAME_BASE}为人工盘点基线；不采用本地未提交游戏。`;
+  inventorySummary.textContent = `${declaredSummary} 发布盘点未加载时，发布状态为待确认；新增策划缺口的人工声明单列。`;
   if (location.protocol !== 'file:') {
     fetch('./auto-inventory.json', {cache:'no-store'}).then((response) => {
       if (!response.ok) throw new Error('盘点数据不可用');
       return response.json();
     }).then((data) => {
       if (!Array.isArray(data.records) || !Array.isArray(data.changes) || !data.summary || typeof data.summary.text !== 'string') throw new Error('盘点数据格式不正确');
-      inventoryRecords = new Map(data.records.filter((record) => typeof record.id === 'string').map((record) => [record.id, record]));
+      inventoryRecords = new Map(data.records.filter((record) => typeof record?.id === 'string' && allowedStatuses.includes(record.status)).map((record) => [record.id, record]));
       changedIds = new Set(data.changes.map((change) => change.id));
       renderCandidates(data);
       renderHistory(data);
-      const baseline = typeof data.gitHead === 'string' && /^[a-f0-9]{7,64}$/i.test(data.gitHead) ? `基准提交 ${data.gitHead.slice(0, 12)}。` : '基准提交不可确认。';
-      $('#inventorySummary').textContent = `盘点基于已提交文件，${baseline} 本地修改及后续变化需重新核实。`;
+      const baseline = typeof data.gitHead === 'string' && /^[a-f0-9]{7,64}$/i.test(data.gitHead) ? `提交 ${data.gitHead.slice(0, 12)}` : '提交不可确认';
+      inventorySummary.textContent = `${declaredSummary} 发布自动盘点（${baseline}）无对应记录时为待确认；新增策划缺口的人工声明单列。`;
       render();
-    }).catch(() => { inventoryRecords.clear(); changedIds.clear(); $('#inventorySummary').textContent = '自动盘点加载失败，所有资源的状态均为待确认。'; $('#inventoryHistory').innerHTML = '<p>历史记录加载失败。</p>'; $('#candidateCount').textContent = '—'; $('#inventoryCandidates').innerHTML = '<p>候选清单加载失败。</p>'; render(); });
+    }).catch(() => { inventoryRecords.clear(); changedIds.clear(); inventorySummary.textContent = `${declaredSummary} 自动盘点加载失败，发布状态均为待确认；新增策划缺口的人工声明单列。`; $('#inventoryHistory').innerHTML = '<p>历史记录加载失败。</p>'; $('#candidateCount').textContent = '—'; $('#inventoryCandidates').innerHTML = '<p>候选清单加载失败。</p>'; render(); });
   } else {
-    $('#inventorySummary').textContent = '本地文件无法加载发布盘点数据，所有资源状态均为待确认。';
+    inventorySummary.textContent = `${declaredSummary} 本地文件无法加载发布盘点，发布状态均为待确认；新增策划缺口的人工声明单列。`;
     $('#inventoryHistory').innerHTML = '<p>本地无法加载历史记录。</p>';
     $('#candidateCount').textContent = '—';
     $('#inventoryCandidates').innerHTML = '<p>本地无法加载候选清单。</p>';
