@@ -72,7 +72,7 @@ const RESOURCES = [
     ['AUD-QUESTION-VOICE','题干自动朗读与失败降级','audio','缺失','题目展示后自动朗读题干一次，计入倒计时；不朗读答案、不重播。播放失败跳过，不阻塞作答；计时 MP3 与答题音效不是该资源。'],
     ['UI-PROMPT-IMAGE','题干配图展示与图片失败占位','ui','缺失','题干区展示题干外置图片；加载失败保留文字并显示占位，不阻塞作答。此为 PAGE-07 页内呈现及降级，不单列 UI 页面。'],
     ['UI-ANSWER-IMAGE','答案辅助图片展示与失败占位','ui','缺失','对应答案方块中显示外置辅助图片；图片加载失败保留答案文字并显示占位，不阻塞作答。此为 PAGE-07 页内呈现，不单列 UI 页面。'],
-    ['UI-QUESTION-POOL-GUARD','题目范围与题量不足提示','ui','有素材未接入','v1.16 已有题库可用量提示及轮数限制；需适配单一年级、科目范围和配音筛题后的题量，不足一局时提示调整范围或关闭配音。'],
+    ['UI-QUESTION-POOL-GUARD','题目范围与题量不足提示','ui','程序表现待抽离','v1.16 已有题库可用量提示及轮数限制；需适配单一年级、科目范围和配音筛题后的题量，不足一局时提示调整范围或关闭配音。'],
     ['ANIM-QUESTION-REVEAL','题干与答案块错落展示','animation','程序表现待抽离','v1.16 已实现题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效；属于题目呈现动效，不是角色动画。本次题库需求未新增角色动画。']
   ].map(([id,name,category,status,note])=>({id,name,category,status,note,source:'《题库与题目呈现需求 v1.0》及已提交 v1.16',format:category==='animation'?'程序动画':'需求功能/资源',path:'../index.html',previewKind:category==='animation'?'v1.16 程序表现':'无独立预览'})),
   ...[
@@ -98,12 +98,15 @@ RESOURCES.push(...Object.entries(ICON_RESOURCE_NAMES).map(([key,name],index)=>({
   id:`ICON-${String(index+1).padStart(3,'0')}`, name, category:'icon', source:`ICONS.${key}（游戏内联 SVG）`, format:'SVG 预览副本', status:'待确认', previewKind:'内联图标 SVG 副本', note:'游戏实际使用主文件内联 SVG；此文件为可浏览副本，交付规格待确认。', path:`../assets/icons/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`, archivePath:`../../../05_资产管理/美术/图标/图标库/${({apple:'fruit',banana:'fruit',watermelon:'fruit',carrot:'fruit',sun:'nature',moon:'nature',star:'nature',cloud:'nature',tree:'nature',flower:'nature',cat:'animal',dog:'animal',bird:'animal',fish:'animal',rabbit:'animal',panda:'animal',duck:'animal',frog:'animal',butterfly:'animal',bee:'animal',car:'object',boat:'object',plane:'object',train:'object',house:'object',book:'object',pencil:'object',umbrella:'object',ball:'object',balloon:'object'})[key]}/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`, preview:`../assets/icons/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`
 })));
 
+/* 对照已发布的上一版盘点，复核题干配音与外置图片需求的资源状态。 */
+const QUESTION_STATUS_REVIEW_BASE = 'fc40dc54408adb8582603f599263df8ac07fb773';
+const QUESTION_REVIEW_IDS = new Set(['Q-VOICE','UI-QUESTION-AUDIO','UI-PROMPT-IMAGE','UI-ANSWER-IMAGE']);
 for (const resource of RESOURCES) {
+  if (resource.category === 'icon' || (resource.category === 'audio' && resource.id.startsWith('AUD-SFX-'))) resource.status = '程序表现待抽离';
+  if (['character', 'scene', 'accessory', 'animation', 'expression', 'ui'].includes(resource.category) && !resource.id.endsWith('PREVIEW') && (!resource.status || resource.status === '待确认')) resource.status = '程序表现待抽离';
   if (!resource.status) resource.status = '待确认';
+  if (QUESTION_REVIEW_IDS.has(resource.id)) resource.reviewBase = QUESTION_STATUS_REVIEW_BASE;
   if (resource.id === 'AUD-TIMER-LOOP') { resource.status = '已接入'; resource.actualParams = '游戏运行时循环播放；播放音量设置为 1.0。'; resource.note = '已提交 v1.16 通过 audio 元素引用 timer-loop.mp3。'; }
-  if (resource.category === 'icon') resource.status = '程序表现待抽离';
-  if (resource.category === 'audio' && resource.id.startsWith('AUD-SFX-')) resource.status = '程序表现待抽离';
-  if (['character', 'scene', 'accessory', 'animation', 'expression', 'ui'].includes(resource.category) && !resource.id.endsWith('PREVIEW')) resource.status = '程序表现待抽离';
   if (!resource.note) resource.note = '游戏运行入口预览，不是独立素材；盘点以已提交 v1.16 为准。';
   if (['character','animation','expression'].includes(resource.category)) resource.suggestedParams = '建议方案待确认：身体与表情独立制作序列帧，尺寸、帧率及时长待确认。';
 }

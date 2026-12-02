@@ -16,7 +16,7 @@
     return `<span class="tree-count">${items.length} 项</span>${counts.length ? `<span class="tree-stats">${counts.map(([label, count]) => `${label} ${count}`).join(' · ')}</span>` : ''}`;
   };
   const roleOf = (item) => { const role = item.roleName || item.role || item.character || (item.id.startsWith('CHAR-BIRD-') ? item.id.slice(10).toLowerCase() : item.category === 'character' ? item.name : '通用资源'); return ({yellow:'黄色小鸟',teal:'青绿色小鸟',blue:'蓝色小鸟',purple:'紫色小鸟'})[role] || role; };
-  const groupOf = (item) => item.id.startsWith('ANIM-BOX-') ? '对象反馈' : item.group || ({character:'角色造型',animation:'身体动作',expression:'表情',accessory:'配件'}[item.category] || (RESOURCE_CATEGORIES.find((category) => category.id === item.category) || {}).name || '其他');
+  const groupOf = (item) => item.id === 'ANIM-QUESTION-REVEAL' ? '题目呈现动效' : item.id.startsWith('ANIM-BOX-') ? '对象反馈' : item.group || ({character:'角色造型',animation:'身体动作',expression:'表情',accessory:'配件'}[item.category] || (RESOURCE_CATEGORIES.find((category) => category.id === item.category) || {}).name || '其他');
   const openGroups = new Set();
   // 表情按状态横向对比；配件按佩戴位置分组，不暗示四个角色复用同一配件。
   const expressionGroups = [
@@ -62,7 +62,7 @@
   };
   const cardMarkup = (item) => {
     const [snapshot, snapshotKind] = programPreview(item);
-    const note = ['character','scene','expression'].includes(item.category) && item.preview ? '程序绘制快照 · 非独立正式素材' : item.category === 'icon' ? '程序图标导出副本 · 非独立正式素材' : ['ui','animation','expression','accessory'].includes(item.category) || item.type === '程序绘制' || item.type === '程序动画' || item.format === 'Web Audio 合成' ? '程序表现 · 非独立正式素材' : item.note || '';
+    const note = item.status === '缺失' ? item.note || '' : ['character','scene','expression'].includes(item.category) && item.preview ? '程序绘制快照 · 非独立正式素材' : item.category === 'icon' ? '程序图标导出副本 · 非独立正式素材' : ['ui','animation','expression','accessory'].includes(item.category) || item.type === '程序绘制' || item.type === '程序动画' || item.format === 'Web Audio 合成' ? '程序表现 · 非独立正式素材' : item.note || '';
     const preview = previewMarkup(item, snapshot, snapshotKind);
     const itemNote = /^FACE-(YELLOW|TEAL|BLUE|PURPLE)-SAD$/.test(item.id) ? '答错表情及头顶鼓包由代码绘制；当前无单独表情文件。基于 v1.16，后续变化需复核。' : item.note;
     const status = statusOf(item);
@@ -147,10 +147,12 @@
       ['WRONG', '答错姿势（静态下沉，不是动画）', '答错反馈时呈现下沉姿势，并配合答错表情。'],
       ['CORRECT', '答对反馈（表情）', '答对时以开心表情与星星反馈，不另算独立身体动作。'],
       ['BOX-HIT', '正确盲盒反馈 · 对象', '正确答案盲盒的对象反馈，不计入角色动作。'],
-      ['BOX-MISS', '错误盲盒反馈 · 对象', '错误答案盲盒的对象反馈，不计入角色动作。']
+      ['BOX-MISS', '错误盲盒反馈 · 对象', '错误答案盲盒的对象反馈，不计入角色动作。'],
+      ['QUESTION-REVEAL', '题目呈现动效', '题干与答案块的页内程序动效，不计入角色动作。']
     ];
-    const matching = (item, key) => key.startsWith('BOX-') ? item.id === `ANIM-${key}` : new RegExp(`^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-${key}$`).test(item.id);
-    const branches = groupedCards(items, '动画', types.map(([key, label, context]) => [key, label, items.filter((item) => matching(item, key)), context, !key.startsWith('BOX-')]), opened);
+    const isShared = (key) => key.startsWith('BOX-') || key === 'QUESTION-REVEAL';
+    const matching = (item, key) => isShared(key) ? item.id === `ANIM-${key}` : new RegExp(`^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-${key}$`).test(item.id);
+    const branches = groupedCards(items, '动画', types.map(([key, label, context]) => [key, label, items.filter((item) => matching(item, key)), context, !isShared(key)]), opened);
     return `<div class="action-overview"><p><b>角色表现：2 种连续基础动作（待机、跳跃）；1 种静态姿势（答错）；1 种冠军组合表现。</b>题干与答案块的错落展示是独立的题目呈现程序动效，不计为角色动作；本次题库需求没有新增角色动画。</p><p>跳跃包含腿部变化和拍翅；冠军登场组合悬浮、拍翅与开心表情，复用拍翅表现，未单列资源坑位。答对表情和 2 种盲盒对象反馈另算，不混入角色动作数；正常、开心、难过表情独立统计。题干预录音频及播放失败跳过属于音频功能，不算动画。</p><p>依据 v1.16 游戏代码梳理，主文件或盘点基准变化及本地修改均需重新核查。四角色共用逻辑，均为程序表现，数量不代表正式独立素材数。</p></div>${branches}`;
   };
   const render = () => {
