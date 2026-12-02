@@ -151,7 +151,7 @@
     ];
     const matching = (item, key) => key.startsWith('BOX-') ? item.id === `ANIM-${key}` : new RegExp(`^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-${key}$`).test(item.id);
     const branches = groupedCards(items, '动画', types.map(([key, label, context]) => [key, label, items.filter((item) => matching(item, key)), context, !key.startsWith('BOX-')]), opened);
-    return `<div class="action-overview"><p><b>角色表现：2 种连续基础动作（待机、跳跃）；1 种静态姿势（答错）；1 种冠军组合表现。</b>这是本次梳理的分类口径，不代表穷尽所有游戏动效。</p><p>跳跃包含腿部变化和拍翅；冠军登场组合悬浮、拍翅与开心表情，复用拍翅表现，未单列资源坑位。答对表情和 2 种盲盒对象反馈另算，不混入角色动作数；正常、开心、难过表情独立统计。</p><p>依据 v1.16 游戏代码梳理，主文件或盘点基准变化及本地修改均需重新核查。四角色共用逻辑，均为程序表现，数量不代表正式独立素材数。</p></div>${branches}`;
+    return `<div class="action-overview"><p><b>角色表现：2 种连续基础动作（待机、跳跃）；1 种静态姿势（答错）；1 种冠军组合表现。</b>题干与答案块的错落展示是独立的题目呈现程序动效，不计为角色动作；本次题库需求没有新增角色动画。</p><p>跳跃包含腿部变化和拍翅；冠军登场组合悬浮、拍翅与开心表情，复用拍翅表现，未单列资源坑位。答对表情和 2 种盲盒对象反馈另算，不混入角色动作数；正常、开心、难过表情独立统计。题干预录音频及播放失败跳过属于音频功能，不算动画。</p><p>依据 v1.16 游戏代码梳理，主文件或盘点基准变化及本地修改均需重新核查。四角色共用逻辑，均为程序表现，数量不代表正式独立素材数。</p></div>${branches}`;
   };
   const render = () => {
     const query = $('#resourceSearch').value.trim().toLowerCase();

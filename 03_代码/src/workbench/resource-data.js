@@ -64,11 +64,17 @@ const RESOURCES = [
     ['BANK-QUESTION-POOL','全学科题目池','Q_POOL'],['BANK-LOW-GRADE','低年级题库','LOW_BANK'],['BANK-KNOWLEDGE-POINTS','学科知识点','KP_TAB']
   ].map(([id,name,source])=>({id,name,category:'question',source:`游戏代码：${source}`,format:'内嵌 JavaScript 数据',path:'../index.html',status:'已接入',note:'已提交 v1.16 将题库数据内嵌于游戏主文件。'})),
   ...[
-    ['Q-TEXT','文字题题干及答案','question','程序表现待抽离','已提交 v1.16 使用内嵌题库数据展示文字题干和答案；非独立题库文件。'],
-    ['Q-IMAGE','图片题图形与题目关联','question','程序表现待抽离','已提交 v1.16 使用内联 SVG 看图题；外部图片题支持待核实。'],
-    ['Q-VOICE','语音题题目音频','question','缺失','需求树明确语音题；盘点已提交 v1.16 游戏主文件与随包资产，未发现语音题音频及播放实现。'],
-    ['AUD-LOW-VOICE','低年级题目配音','audio','缺失','需求树明确低年级配音；盘点已提交 v1.16 游戏主文件与随包资产，未发现题目配音及播放实现，适用年级规则待确认。']
-  ].map(([id,name,category,status,note])=>({id,name,category,status,note,source:'需求树与已提交 v1.16',format:'待确认',path:'../index.html',previewKind:'无独立预览'})),
+    ['Q-IMAGE-INLINE','v1.16 内联题目图形','question','已接入','v1.16 有 54 道题干内联 SVG 配图；100 道 type=image 题在答案块展示内联 SVG。此项记录现状，不代表已满足外置 PNG/JPG 与辅助理解图片需求。'],
+    ['Q-IMAGE-EXTERNAL','题干外置 PNG/JPG 图片及旧图迁移','question','缺失','题库只存图片引用；需求要求外置图片文件，现有 30 个 SVG 图标转为 PNG 并统一管理。v1.16 运行时仍使用主文件内联 SVG。'],
+    ['Q-ANSWER-IMAGE','答案辅助理解图片','question','缺失','文字答案可附外置图片并显示于对应答案方块；有合适图片时始终显示，不受配音开关影响，无合适图片时保留文字。'],
+    ['Q-VOICE','全题库题干预录音频','audio','缺失','需求要求全量题干音频按题目 ID 管理，新题同步录制；开启配音时缺音频题不入池。v1.16 无逐题题干音频。'],
+    ['UI-QUESTION-AUDIO','局前题目配音开关','ui','缺失','四模式全年级可选；1～2 年级默认开、3 年级及以上默认关。依据本局起始年级设置默认值，局中不切换。'],
+    ['AUD-QUESTION-VOICE','题干自动朗读与失败降级','audio','缺失','题目展示后自动朗读题干一次，计入倒计时；不朗读答案、不重播。播放失败跳过，不阻塞作答；计时 MP3 与答题音效不是该资源。'],
+    ['UI-PROMPT-IMAGE','题干配图展示与图片失败占位','ui','缺失','题干区展示题干外置图片；加载失败保留文字并显示占位，不阻塞作答。此为 PAGE-07 页内呈现及降级，不单列 UI 页面。'],
+    ['UI-ANSWER-IMAGE','答案辅助图片展示与失败占位','ui','缺失','对应答案方块中显示外置辅助图片；图片加载失败保留答案文字并显示占位，不阻塞作答。此为 PAGE-07 页内呈现，不单列 UI 页面。'],
+    ['UI-QUESTION-POOL-GUARD','题目范围与题量不足提示','ui','有素材未接入','v1.16 已有题库可用量提示及轮数限制；需适配单一年级、科目范围和配音筛题后的题量，不足一局时提示调整范围或关闭配音。'],
+    ['ANIM-QUESTION-REVEAL','题干与答案块错落展示','animation','程序表现待抽离','v1.16 已实现题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效；属于题目呈现动效，不是角色动画。本次题库需求未新增角色动画。']
+  ].map(([id,name,category,status,note])=>({id,name,category,status,note,source:'《题库与题目呈现需求 v1.0》及已提交 v1.16',format:category==='animation'?'程序动画':'需求功能/资源',path:'../index.html',previewKind:category==='animation'?'v1.16 程序表现':'无独立预览'})),
   ...[
     ['MODE-SELECT','模式选择界面','四种模式选择尚未实现，界面及素材待确认。'],
     ['MODE-2V2','2V2 分队、生命及复活表现','分队、生命与复活未实现；具体素材、规则待确认。'],
