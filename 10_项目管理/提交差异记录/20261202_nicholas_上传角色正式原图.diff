@@ -1,0 +1,68 @@
+commit 4912e5ff0eb12bac5b573b5bbed9ea252a2787e6
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Wed Dec 2 19:31:18 2026 +0800
+
+    上传四色小鸟正式三视图原图
+---
+ .../characters/official-turnarounds/角色1_侧面.png     | Bin 0 -> 143372 bytes
+ .../characters/official-turnarounds/角色1_正面.png     | Bin 0 -> 144742 bytes
+ .../characters/official-turnarounds/角色1_背面.png     | Bin 0 -> 136790 bytes
+ .../characters/official-turnarounds/角色2_侧面.png     | Bin 0 -> 143338 bytes
+ .../characters/official-turnarounds/角色2_正面.png     | Bin 0 -> 140416 bytes
+ .../characters/official-turnarounds/角色2_背面.png     | Bin 0 -> 146885 bytes
+ .../characters/official-turnarounds/角色3_侧面.png     | Bin 0 -> 139522 bytes
+ .../characters/official-turnarounds/角色3_正面.png     | Bin 0 -> 151363 bytes
+ .../characters/official-turnarounds/角色3_背面.png     | Bin 0 -> 141336 bytes
+ .../characters/official-turnarounds/角色4_侧面.png     | Bin 0 -> 267259 bytes
+ .../characters/official-turnarounds/角色4_正面.png     | Bin 0 -> 148996 bytes
+ .../characters/official-turnarounds/角色4_背面.png     | Bin 0 -> 146404 bytes
+ 12 files changed, 0 insertions(+), 0 deletions(-)
+
+diff --git a/03_代码/src/assets/characters/official-turnarounds/角色1_侧面.png b/03_代码/src/assets/characters/official-turnarounds/角色1_侧面.png
+new file mode 100644
+index 0000000..ff17ad9
+Binary files /dev/null and b/03_代码/src/assets/characters/official-turnarounds/角色1_侧面.png differ
+diff --git a/03_代码/src/assets/characters/official-turnarounds/角色1_正面.png b/03_代码/src/assets/characters/official-turnarounds/角色1_正面.png
+new file mode 100644
+index 0000000..2e8c4f9
+Binary files /dev/null and b/03_代码/src/assets/characters/official-turnarounds/角色1_正面.png differ
+diff --git a/03_代码/src/assets/characters/official-turnarounds/角色1_背面.png b/03_代码/src/assets/characters/official-turnarounds/角色1_背面.png
+new file mode 100644
+index 0000000..c70ae90
+Binary files /dev/null and b/03_代码/src/assets/characters/official-turnarounds/角色1_背面.png differ
+diff --git a/03_代码/src/assets/characters/official-turnarounds/角色2_侧面.png b/03_代码/src/assets/characters/official-turnarounds/角色2_侧面.png
+new file mode 100644
+index 0000000..fc6a432
+Binary files /dev/null and b/03_代码/src/assets/characters/official-turnarounds/角色2_侧面.png differ
+diff --git a/03_代码/src/assets/characters/official-turnarounds/角色2_正面.png b/03_代码/src/assets/characters/official-turnarounds/角色2_正面.png
+new file mode 100644
+index 0000000..7c4a955
+Binary files /dev/null and b/03_代码/src/assets/characters/official-turnarounds/角色2_正面.png differ
+diff --git a/03_代码/src/assets/characters/official-turnarounds/角色2_背面.png b/03_代码/src/assets/characters/official-turnarounds/角色2_背面.png
+new file mode 100644
+index 0000000..6f702a0
+Binary files /dev/null and b/03_代码/src/assets/characters/official-turnarounds/角色2_背面.png differ
+diff --git a/03_代码/src/assets/characters/official-turnarounds/角色3_侧面.png b/03_代码/src/assets/characters/official-turnarounds/角色3_侧面.png
+new file mode 100644
+index 0000000..c8cc083
+Binary files /dev/null and b/03_代码/src/assets/characters/official-turnarounds/角色3_侧面.png differ
+diff --git a/03_代码/src/assets/characters/official-turnarounds/角色3_正面.png b/03_代码/src/assets/characters/official-turnarounds/角色3_正面.png
+new file mode 100644
+index 0000000..add6706
+Binary files /dev/null and b/03_代码/src/assets/characters/official-turnarounds/角色3_正面.png differ
+diff --git a/03_代码/src/assets/characters/official-turnarounds/角色3_背面.png b/03_代码/src/assets/characters/official-turnarounds/角色3_背面.png
+new file mode 100644
+index 0000000..e2ffb1c
+Binary files /dev/null and b/03_代码/src/assets/characters/official-turnarounds/角色3_背面.png differ
+diff --git a/03_代码/src/assets/characters/official-turnarounds/角色4_侧面.png b/03_代码/src/assets/characters/official-turnarounds/角色4_侧面.png
+new file mode 100644
+index 0000000..b84821e
+Binary files /dev/null and b/03_代码/src/assets/characters/official-turnarounds/角色4_侧面.png differ
+diff --git a/03_代码/src/assets/characters/official-turnarounds/角色4_正面.png b/03_代码/src/assets/characters/official-turnarounds/角色4_正面.png
+new file mode 100644
+index 0000000..78e786c
+Binary files /dev/null and b/03_代码/src/assets/characters/official-turnarounds/角色4_正面.png differ
+diff --git a/03_代码/src/assets/characters/official-turnarounds/角色4_背面.png b/03_代码/src/assets/characters/official-turnarounds/角色4_背面.png
+new file mode 100644
+index 0000000..805f15f
+Binary files /dev/null and b/03_代码/src/assets/characters/official-turnarounds/角色4_背面.png differ
