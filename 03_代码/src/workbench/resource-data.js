@@ -21,6 +21,26 @@ const PLANNING_SOURCE = {
 const PLANNED_RESOURCE_FORMATS = {
   animation:'动效需求', audio:'音频需求', icon:'科目图标', scene:'场景表现', ui:'界面组件／状态', mode:'模式需求'
 };
+const CHARACTER_ANIMATION_COLORS = ['yellow','teal','blue','purple'];
+const CHARACTER_ANIMATION_SOURCE = '《动画需求清单 v1.0》';
+// 一个编号对应一套动作设计；已有四色程序参考保留原 ID，其余使用共用制作卡。
+const CHARACTER_ANIMATIONS = [
+  { code:'G0', name:'开场打招呼', scope:'四模式', trigger:'每局配置完成进入场景时播放；重开与单人也播，不跳过，播完转 G1。', id:'ANIM-ROUND-GREETING', note:'v1.16 的 roundCard 卡片不是打招呼动作。' },
+  { code:'G1', name:'待机', scope:'四模式＋主界面', trigger:'开场后、等待出题或判定时循环。', legacy:'IDLE', note:'v1.16 程序参考：呼吸与轻晃。' },
+  { code:'G2', name:'上跳·轻跳', scope:'四模式', trigger:'短距离上跳作答；知识抢答顶选科目也复用。只做上跳，触块由特效表现。', legacy:'JUMP', note:'v1.16 有起跳程序表现。' },
+  { code:'G3', name:'上跳·飞升', scope:'仅答题冲顶', trigger:'低处玩家扑腾飞向答案，最长 3 秒。', id:'ANIM-HEIGHT-FLY-HIT', note:'与 G2 分开制作；循环与收尾结构待定，撞击由特效表现。' },
+  { code:'G4', name:'答对表演', scope:'四模式', trigger:'答对揭晓时播，配合穿盒与彩纸。', legacy:'CORRECT', note:'v1.16 的表情、星星等程序反馈只作节奏参考，不是正式身体动画。' },
+  { code:'G5', name:'答错·受击表演', scope:'四模式', trigger:'撞错盲盒；合伙竞答 T1（拳头或掉落方块命中）也复用。', legacy:'WRONG', note:'v1.16 有静态受击姿势及表情，不是正式身体动画。T1 仅用特效区分伤害来源。' },
+  { code:'G6', name:'下落·答对', scope:'四模式', trigger:'答对表演后欢快下落，按模式规则落位；冲顶落稳上一级。', id:'ANIM-HEIGHT-RISE-LAND', note:'与 G7 分开制作；不改变各模式的得分与进度规则。' },
+  { code:'G7', name:'下落·答错', scope:'四模式', trigger:'受击后以不同姿态下落；冲顶降一级或按规则原位落稳。', id:'ANIM-HEIGHT-FALL-LAND', note:'未撞者保持原位，不另立动作。' },
+  { code:'M1', name:'入口选中', scope:'主界面', trigger:'选中模式入口时播放；四入口复用，与待机区分。', id:'ANIM-MENU-SELECT', note:'底框抬高归 UI-MODE-FOCUS。' },
+  { code:'T1', name:'被击受击', scope:'合伙竞答', trigger:'拳头或掉落方块命中，仅靠特效区分来源。', reuse:'G5' },
+  { code:'T3', name:'待救援循环', scope:'合伙竞答', trigger:'生命归零后原地疲惫等待，循环至回归或对局结束。', id:'ANIM-TEAM-RESCUE-IDLE', note:'救援进度及玩家标识归 UI-TEAM-RESCUE-STATE。' },
+  { code:'T4', name:'复活回归', scope:'合伙竞答', trigger:'救援达标且比赛继续时，下一题以 1 命回归。', id:'ANIM-TEAM-REVIVE', note:'与 T3 待救援循环分开。' },
+  { code:'E1', name:'胜利庆祝', scope:'四模式共用', trigger:'胜者或胜队结算前表演；知识抢答冠军演出复用。', id:'ANIM-RESULT-WIN-CELEBRATE', note:'v1.16 冠军悬浮、拍翅及表情是程序参考；正式四色动作缺失，时长上限待定。' },
+  { code:'E2', name:'不情愿的庆祝', scope:'四模式共用', trigger:'未获胜方轻松地配合庆祝；合伙平局双方播 E1，不播 E2。', id:'ANIM-RESULT-RELUCTANT-CELEBRATE', note:'正式时长上限待定，不新增结算页。' },
+  { code:'E3', name:'毕业表演', scope:'升学挑战', trigger:'毕业考试通过后，在对局内毕业过场播放。', id:'ANIM-SCHOOL-GRADUATION-ACTION', note:'不等于毕业过场整体或结算页颁证；颁证时角色复用 G1 或 G4。' }
+];
 const plannedResources = (category, group, source, entries) => entries.map(([id,name,note, format]) => ({
   id, name, category, group, source, note, format:format || PLANNED_RESOURCE_FORMATS[category], status:'缺失', planningGap:true, previewKind:'无独立预览'
 }));
@@ -35,13 +55,16 @@ const RESOURCES = [
     ['ANIM-BOX-HIT','正确盲盒反馈','游戏代码：答案块正确反馈'],
     ['ANIM-BOX-MISS','错误盲盒反馈','游戏代码：答案块错误反馈']
   ].map(([id,name,source])=>({id,name,category:'animation',source,format:'程序动画',path:'../index.html',status:'待确认',previewKind:'程序预览',note:'由游戏运行时绘制/驱动，不是独立动画素材。'})),
-  ...['yellow','teal','blue','purple'].flatMap((role,index)=>[
-    ...[
-      ['JUMP','跳跃动作','birdDraw() / 玩家跳跃绘制逻辑'],
-      ['CORRECT','答对动作','birdDraw() / 答对状态'],
-      ['WRONG','答错动作','birdDraw() / 答错状态'],
-      ['IDLE','待机动作','birdDraw() / 待机呼吸与轻摆']
-    ].map(([action,title,source])=>({id:`ANIM-${role.toUpperCase()}-${action}`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·${title}`,category:'animation',role,source:`游戏代码：${source}；角色 ci=${index}`,format:'程序动画',path:'../index.html',status:'待确认',previewKind:'程序预览',note:'动作由游戏主文件运行时绘制/驱动，不是独立动画素材。'})),
+  ...CHARACTER_ANIMATIONS.filter(({ reuse }) => !reuse).flatMap((action) => {
+    const { code, name, legacy, id, trigger, note } = action;
+    if (!legacy) return plannedResources('animation','角色动作',CHARACTER_ANIMATION_SOURCE,[[id,`${code} · ${name}`,`${trigger} ${note}`,'角色动作制作位（四色）']]).map((item) => ({ ...item, actionCode:code }));
+    return CHARACTER_ANIMATION_COLORS.map((role) => {
+      const color = {yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'}[role];
+      const sample = code === 'G2' && role === 'blue';
+      return { id:`ANIM-${role.toUpperCase()}-${legacy}`, name:`${code} · ${color}小鸟 · ${name}`, category:'animation', group:'角色动作', role, actionCode:code, source:`${CHARACTER_ANIMATION_SOURCE}及${RESOURCE_GAME_BASE}`, format:'程序参考／正式动作待制作', path:'../index.html', status:'程序表现待抽离', previewKind:'程序代表帧', note:`${note} 正式动作未交付。${sample ? ' 蓝鸟已有 12 帧试样，姿态幅度待验收；历史试样含触块表现，只供参考。' : ''}`, ...(sample ? { preview:'./previews/blue-light-jump-sample.png' } : {}) };
+    });
+  }),
+  ...CHARACTER_ANIMATION_COLORS.flatMap((role)=>[
     {id:`FACE-${role.toUpperCase()}-NORMAL`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·正常表情`,category:'expression',role,source:`游戏代码：B9.${role} 图层 / b9Head()`,format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'表情随角色由程序绘制，不是独立素材。'},
     {id:`FACE-${role.toUpperCase()}-HAPPY`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·答对表情`,category:'expression',role,source:'游戏代码：b9Head(mood="happy") / b9MoodIcon()',format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'答对闭眼笑脸及头顶星星；当前无单独表情文件。'},
     {id:`FACE-${role.toUpperCase()}-SAD`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·答错表情`,category:'expression',role,source:'游戏代码：b9Head(mood="sad") / b9MoodIcon()',format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'答错表情及头顶乌云由代码绘制；当前无单独表情文件。'}
@@ -104,9 +127,6 @@ const RESOURCES = [
   ...plannedResources('ui','主界面状态',PLANNING_SOURCE.home,[
     ['UI-MODE-FOCUS','四个模式入口的聚焦与选中状态','四个主题入口共用状态规则：选中底框抬高，旧入口底框和小鸟恢复，新入口同步切换；首次默认知识抢答，从首个配置环节返回时恢复原焦点。不是四张独立页面。']
   ]),
-  ...plannedResources('animation','角色动作',PLANNING_SOURCE.home,[
-    ['ANIM-MENU-SELECT','主界面小鸟选中动作','仅当前选中入口播放，四组主题角色表现是否复用、具体动作与时长待设计；底框抬高归 UI-MODE-FOCUS，不计入角色动作。']
-  ]),
   ...plannedResources('ui','局前配置',PLANNING_SOURCE.setup,[
     ['UI-SETUP-OPTIONS','局前配置选项及焦点状态','题数、目标级数、起始年级和人数依模式分步呈现，覆盖未选中、聚焦和已确认。v1.16 的同页人数、轮次和年级按钮可作组件参考，不等同于新流程。'],
     ['UI-SETUP-GRADE-CARDS','起始年级页卡','六个年级页卡，按题库实际覆盖显示科目缩略图；复用七科目图标，不为每个年级另制图标。v1.16 为文字多选，不是页卡。'],
@@ -114,30 +134,19 @@ const RESOURCES = [
     ['UI-SETUP-SUBJECT-BRICK','科目砖滚动区与站位','仅知识抢答在体感准备后使用；科目砖复用答案方块视觉，使用七科图标，最多四块落位。v1.16 仅有文字科目选择，不含体感选科。']
   ]),
   ...plannedResources('animation','对象与场景动效',PLANNING_SOURCE.setup,[
-    ['ANIM-SETUP-SUBJECT-BRICK','科目砖循环滚动、选中上移与固定','科目砖从左向右循环，经玩家头顶，被撞选后上移固定并离开滚动队列。使用同一套科目砖，不将各科、各玩家的相同表现重复登记。']
-  ]),
-  ...plannedResources('animation','角色动作',PLANNING_SOURCE.setup,[
-    ['ANIM-SETUP-SUBJECT-LAND','体感选科角色上砖落位','顶科目砖的起跳可评估复用现有跳跃；新缺口为角色落到并站在自己的科目砖上，等待其他人。不是科目砖本身的上移动效。']
+    ['ANIM-SETUP-SUBJECT-BRICK','科目砖循环滚动、选中上移与固定','科目砖从左向右循环，经玩家头顶，被撞选后上移固定并离开滚动队列。使用同一套科目砖，不将各科、各玩家的相同表现重复登记。'],
+    ['ANIM-SETUP-SUBJECT-LAND','体感选科·上砖落位衔接','保留角色上砖并等待其他人的场内落位；起跳复用 G2，不另立角色帧动画。此项只登记场景中的落点与站位衔接。']
   ]),
   ...plannedResources('icon','科目图标',PLANNING_SOURCE.setup,[
     ['ICON-SUBJECT-CHINESE','科目图标·语文'], ['ICON-SUBJECT-MATH','科目图标·数学'], ['ICON-SUBJECT-SCIENCE','科目图标·科学'],
     ['ICON-SUBJECT-MORALS','科目图标·品德'], ['ICON-SUBJECT-ENGLISH','科目图标·英语'],
     ['ICON-SUBJECT-COMPUTER','科目图标·计算机'], ['ICON-SUBJECT-EXTRA','科目图标·课外']
   ].map(([id,name])=>[id,name,'起始年级页卡缩略图与体感选科科目砖共用；v1.16 科目入口是文字，不得把现有看图题 SVG 当作这套图标。'])),
-  ...plannedResources('animation','角色动作',PLANNING_SOURCE.height,[
-    ['ANIM-HEIGHT-FLY-HIT','冲顶大战·飞行撞击','高处轻跳可评估复用现有跳跃；新增的是低处角色随高度差奋力飞向自己的方块并撞击，最长 3 秒。开盒和彩纸、撞错震动参见已有正确／错误盲盒反馈，不按飞行时长切分动作。'],
-    ['ANIM-HEIGHT-RISE-LAND','冲顶大战·答对下落并落稳上一级','全部已触发的撞击表演完成并统一揭晓后，答对者从答案方块处下落并落稳在上一级。'],
-    ['ANIM-HEIGHT-FALL-LAND','冲顶大战·答错下落并落稳下一级','全部已触发的撞击表演完成并统一揭晓后，答错者下落到下一级；须区别于答对下落。等待下落是流程状态，未撞保持原位，不新增动作。']
-  ]),
   ...plannedResources('scene','冲顶大战场景',PLANNING_SOURCE.height,[
     ['SCENE-HEIGHT-STEPS','冲顶大战·飞升台阶与高度环境','台阶、远近景和低处到高空的背景作为同一飞升场景系统；现有场景可评估复用，不按台阶级数重复列图。']
   ]),
   ...plannedResources('animation','对象与场景动效',PLANNING_SOURCE.height,[
     ['ANIM-HEIGHT-CAMERA','冲顶大战·镜头平滑跟随与拉远','各角色落稳后才平滑调整统一镜头，让全员同屏；题干、时钟与答案仍保持可读。属于镜头／场景动效，不是角色缩放动作。']
-  ]),
-  ...plannedResources('animation','角色动作',PLANNING_SOURCE.team,[
-    ['ANIM-TEAM-TAKE-HIT','合伙竞答·受击反馈','同一项登记拳头命中与方块砸中两种来源的角色受击，变体及复用待视觉设计；主动撞错可参考 v1.16 的答错姿势及表情，不重复列对象动作。'],
-    ['ANIM-TEAM-REVIVE','合伙竞答·复活回归','救援达标且比赛继续时，角色在下一题以 1 点生命回归。待救援姿态和救援进度属于页内状态，不与复活动作混算。']
   ]),
   ...plannedResources('ui','对局状态',PLANNING_SOURCE.team,[
     ['UI-TEAM-RESCUE-STATE','合伙竞答·待救援与待复活状态','在原位保留队伍标识，清楚区分在场、待救援、下一题待回归；待救援者不生成可作答方块，显示救援进度及门槛。不列为独立动画或页面。'],
@@ -153,10 +162,6 @@ const RESOURCES = [
     ['AUD-TEAM-CANCEL','合伙竞答·进攻抵消音效','区分进攻抵消与单方命中，音色和音效数量待设计。'],
     ['AUD-TEAM-BOX-DROP','合伙竞答·方块掉落音效','用于正确方块在决胜阶段的下落及命中；实际音效拆分待定。'],
     ['AUD-TEAM-RESCUE','合伙竞答·救援与复活音效','区分救援反馈和攻击／掉落，实际音效拆分待定。']
-  ]),
-  ...plannedResources('animation','角色动作',`${PLANNING_SOURCE.height}、${PLANNING_SOURCE.team}及${PLANNING_SOURCE.result}`,[
-    ['ANIM-RESULT-WIN-CELEBRATE','冲顶大战／合伙竞答·胜利庆祝','优先评估复用知识抢答已有冠军悬浮、拍翅与开心表情；v1.16 不具备冲顶并列、胜队或平局两队庆祝的整合，四配色不重复建项。'],
-    ['ANIM-RESULT-RELUCTANT-CELEBRATE','冲顶大战／合伙竞答·不情愿的庆祝','未获胜玩家或队伍略带不情愿地参与庆祝，保持轻松；两模式共用坑位。平局两队共同庆祝，不播放此动作。']
   ]),
   ...plannedResources('animation','过场',PLANNING_SOURCE.result,[
     ['ANIM-FINALE-HEIGHT','冲顶大战·胜负表演过场','单人或并列冠军庆祝，其他玩家不情愿庆祝；串联共用庆祝动作后进入成绩区。'],

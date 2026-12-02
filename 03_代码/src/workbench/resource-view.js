@@ -22,7 +22,8 @@
   const roleOf = (item) => { const role = item.roleName || item.role || item.character || (item.id.startsWith('CHAR-BIRD-') ? item.id.slice(10).toLowerCase() : item.category === 'character' ? item.name : '通用资源'); return ({yellow:'黄色小鸟',teal:'青绿色小鸟',blue:'蓝色小鸟',purple:'紫色小鸟'})[role] || role; };
   const groupOf = (item) => item.group || (item.id === 'ANIM-QUESTION-REVEAL' ? '页内动效' : item.id.startsWith('ANIM-BOX-') ? '对象与场景动效' : /^ICON-\d{3}$/.test(item.id) ? '看图题图标' : ({character:'角色造型',animation:'角色动作',expression:'表情',accessory:'配件'}[item.category] || RESOURCE_CATEGORIES.find((category) => category.id === item.category)?.name || '其他'));
   const openGroups = new Set();
-  const closedUiGroups = new Set();
+  const closedDefaultGroups = new Set();
+  const opensByDefault = (category, key) => category === 'ui' || (category === 'animation' && key === '["type","动画"]');
   // 表情按状态横向对比；配件按佩戴位置分组，不暗示四个角色复用同一配件。
   const expressionGroups = [
     ['NORMAL', '正常表情', '未触发答题结果时。'],
@@ -145,9 +146,10 @@
   };
   const previewMarkup = (item, snapshot, snapshotKind) => {
     if (item.category === 'ui' && !(item.preview && (item.previewIsComponent || item.previewKind === '独立组件') && /\.(svg|png|jpe?g|webp)$/i.test(item.preview))) return uiSketchMarkup(item);
-    const image = snapshot || (['icon','character','scene','ui'].includes(item.category) ? item.preview : '');
+    const sample = item.actionCode === 'G2' && item.role === 'blue' && item.preview;
+    const image = sample || snapshot || (['icon','character','scene','ui'].includes(item.category) ? item.preview : '');
     if (image && /\.(svg|png|jpe?g|webp)$/i.test(image)) {
-      const title = `${item.name}${snapshotKind ? ` · v1.16 ${snapshotKind}` : ''}`;
+      const title = `${item.name}${sample ? ' · 12 帧试样，非正式素材' : snapshotKind ? ` · v1.16 ${snapshotKind}` : ''}`;
       return `<button type="button" class="resource-preview image-preview ${item.category}-preview" data-preview="${escapeHtml(image)}" data-title="${escapeHtml(title)}" aria-label="放大查看${escapeHtml(title)}"><img src="${escapeHtml(image)}" alt="${escapeHtml(title)}" loading="lazy"><span class="preview-hint">点击放大</span></button>`;
     }
     if (item.preview && item.category === 'audio') return `<div class="resource-preview audio-preview"><span>♫</span><audio controls preload="none" src="${escapeHtml(item.preview)}"></audio></div>`;
@@ -164,7 +166,7 @@
     const statusNote = item.planningGap ? `策划缺口（${RESOURCE_GAME_BASE}人工声明）：${declared}。`
       : hasInventoryRecord && status !== declared ? `${RESOURCE_GAME_BASE}人工声明：${declared}。` : '';
     const statusClass = allowedStatuses.indexOf(status);
-    const previewNote = snapshotKind ? `程序${snapshotKind} · 非正式素材` : preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
+    const previewNote = item.actionCode === 'G2' && item.role === 'blue' && item.preview ? '蓝鸟 12 帧试样 · 点击放大 · 非正式素材' : snapshotKind ? `程序${snapshotKind} · 非正式素材` : preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
     const uiCard = item.category === 'ui' && preview;
     const heading = `<div class="resource-card-heading"><h3>${escapeHtml(item.name)}</h3><span class="resource-status status-${statusClass}">${escapeHtml(status)}</span>${changedIds.has(item.id) ? '<span class="resource-changed">本次有变化</span>' : ''}</div>`;
     return `<article class="resource-card ${preview ? 'has-preview' : 'compact-resource'}${uiCard ? ' ui-resource-card' : ''}"${uiCard ? ` data-resource-id="${escapeHtml(item.id)}"` : ''}>${uiCard ? preview + heading : heading + preview}${previewNote ? `<p class="preview-source-note">${escapeHtml(previewNote)}</p>` : ''}<details class="resource-details"><summary>查看详情</summary><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${item.source ? `<p class="resource-source"><b>来源：</b>${escapeHtml(item.source)}</p>` : ''}${note ? `<p class="resource-note">${escapeHtml(note)}</p>` : ''}${statusNote ? `<p class="resource-note">${escapeHtml(statusNote)}</p>` : ''}${itemNote ? `<p class="resource-note">${escapeHtml(itemNote)}</p>` : ''}${paramsMarkup(item)}</details></article>`;
@@ -240,27 +242,21 @@
     return groupedCards(items, '配件', groups, opened);
   };
   const animationMarkup = (items, opened) => {
-    const types = [
-      ['IDLE', '待机呼吸与轻晃', '角色未跳跃时的待机表现。'],
-      ['JUMP', '跳跃', '起跳作答时，伴随收腿、伸腿和拍翅。'],
-      ['WRONG', '答错姿势（静态下沉，不是动画）', '答错反馈时呈现下沉姿势，并配合答错表情。'],
-      ['CORRECT', '答对反馈（表情）', '答对时以开心表情与星星反馈，不另算独立身体动作。'],
-      ['BOX-HIT', '正确盲盒反馈 · 对象', '正确答案盲盒的对象反馈，不计入角色动作。'],
-      ['BOX-MISS', '错误盲盒反馈 · 对象', '错误答案盲盒的对象反馈，不计入角色动作。'],
-      ['QUESTION-REVEAL', '题目呈现动效', '题干与答案块的页内程序动效，不计入角色动作。']
-    ];
-    const isShared = (key) => key.startsWith('BOX-') || key === 'QUESTION-REVEAL';
-    const matching = (item, key) => isShared(key) ? item.id === `ANIM-${key}` : new RegExp(`^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-${key}$`).test(item.id);
+    const actions = CHARACTER_ANIMATIONS.filter((action) => !action.reuse);
+    const sourceCount = CHARACTER_ANIMATIONS.length * CHARACTER_ANIMATION_COLORS.length;
+    const slotCount = actions.length * CHARACTER_ANIMATION_COLORS.length;
     const branches = groupedCards(items, '动画', [
-      ...types.map(([key, label, context]) => [key, label, items.filter((item) => matching(item, key)), context, !isShared(key)]),
-      ...['角色动作','对象与场景动效','过场','页内动效'].map((group) => [group, group, items.filter((item) => item.group === group), '', false])
+      ...actions.map(({ code, name, scope, trigger }) => [code, `${code} · ${name}`, items.filter((item) => item.actionCode === code), `${scope}｜${trigger}`, true]),
+      ...['对象与场景动效','过场','页内动效'].map((group) => [group, group, items.filter((item) => groupOf(item) === group), '', false])
     ], opened);
-    return `<div class="action-overview"><p><b>${RESOURCE_GAME_BASE}的角色表现：</b>2 种连续基础动作（待机、跳跃），1 种静态答错姿势，以及冠军表演里的悬浮、拍翅和开心表情组合。答对表情、盲盒对象反馈、题目错落展示和音效不计入角色动作。</p><p>策划新增项按角色动作、对象与场景动效、过场和页内动效分组。可复用的动作不按模式或配色重复计数；缺口数量不等于要制作的正式素材数量。</p></div>${branches}`;
+    return `<div class="action-overview"><p><b>角色动作 · 动画需求清单 v1.0：</b>${CHARACTER_ANIMATIONS.length} 个使用情境。原稿按四色合计 ${sourceCount}；T1（拳头／掉落方块砸中）复用 G5，不独立制作。按复用规则暂列 ${actions.length} 套动作设计、${slotCount} 个配色制作位，最终规模待确认。</p><p>四色共用动作设计，仅配色与配件不同；卡片数不是制作量。程序代表帧及蓝鸟试样不算正式素材。对象、场景、过场和页内动效另计。</p></div>${branches}`;
   };
+  // 资源搜索包含动作编号与策划适用模式，也能用复用编号找到原动作。
+  const animationTerms = new Map(CHARACTER_ANIMATIONS.filter((action) => !action.reuse).map((action) => [action.code, [action.scope, action.trigger, ...CHARACTER_ANIMATIONS.filter(({ reuse }) => reuse === action.code).flatMap(({ code, name, scope, trigger }) => [code, name, scope, trigger])].join(' ')]));
   const render = () => {
     const query = $('#resourceSearch').value.trim().toLowerCase();
     const status = $('#resourceStatus').value;
-    const rows = RESOURCES.filter((item) => (activeCategory === 'all' || item.category === activeCategory) && (status === 'all' || statusOf(item) === status) && (!query || [item.id,item.name,item.format,item.role,item.roleName,groupOf(item),item.source,item.note,statusOf(item),item.type].join(' ').toLowerCase().includes(query)));
+    const rows = RESOURCES.filter((item) => (activeCategory === 'all' || item.category === activeCategory) && (status === 'all' || statusOf(item) === status) && (!query || [item.id,item.name,item.format,item.role,item.roleName,groupOf(item),item.source,item.note,statusOf(item),item.type,animationTerms.get(item.actionCode)].join(' ').toLowerCase().includes(query)));
     $('#resourceCount').textContent = rows.length;
     $('#resourceEmpty').hidden = rows.length > 0;
     const groups = new Map();
@@ -273,7 +269,7 @@
       groups.get(parent).get(child).push(item);
     });
     // UI 标签默认展开分组便于直接扫图；仍记住用户手动收起的分组。
-    const opened = (key) => query || (activeCategory === 'ui' ? !closedUiGroups.has(key) : openGroups.has(key)) ? ' open' : '';
+    const opened = (key) => query || (opensByDefault(activeCategory, key) ? !closedDefaultGroups.has(key) : openGroups.has(key)) ? ' open' : '';
     const grid = $('#resourceGrid');
     grid.classList.toggle('is-ui-gallery', activeCategory === 'ui');
     grid.innerHTML = [...groups].map(([parent, children]) => {
@@ -302,8 +298,8 @@
   $('#resourceGrid').addEventListener('toggle', (event) => {
     const key = event.target.dataset.treeKey;
     if (!key || $('#resourceSearch').value.trim()) return;
-    if (activeCategory === 'ui') {
-      if (event.target.open) closedUiGroups.delete(key); else closedUiGroups.add(key);
+    if (opensByDefault(activeCategory, key)) {
+      if (event.target.open) closedDefaultGroups.delete(key); else closedDefaultGroups.add(key);
     } else if (event.target.open) openGroups.add(key); else openGroups.delete(key);
   }, true);
   $('#resourceSearch').addEventListener('input', render);
