@@ -109,7 +109,7 @@ const RESOURCES = [
     ['MODE-2V2','合伙竞答（2v2）分队与对局状态','v1.16 无固定红蓝组、个人生命、队伍能量或救援进度；角色动作、拳头与方块特效分开登记。',PLANNING_SOURCE.team],
     ['MODE-HEIGHT','冲顶大战高度与排名表现','v1.16 无目标级数、台阶升降、全员同屏镜头或按最终级数排名；含目标提示、玩家身份与级数等页内状态。主界面入口名称为「答题冲顶」。',PLANNING_SOURCE.height],
     ['MODE-PROMOTION','升学挑战年级与考试状态','v1.16 无年级进度、升年级与毕业考试；普通进度和考试错题额度分别呈现，过场另列。',PLANNING_SOURCE.school],
-    ['MODE-GRADUATE','升学挑战毕业、止步与颁证流程','v1.16 无毕业、止步颁证与成长记录；毕业表演在对局内，颁证在结算页，证书底板另列。',PLANNING_SOURCE.school]
+    ['MODE-GRADUATE','升学挑战毕业、止步与颁证流程','v1.16 无毕业、止步颁证与成长记录；毕业表演在对局内，颁证在结算页。界面布局见 UI 页面总览「升学挑战结算 · 成长记录」。',PLANNING_SOURCE.school]
   ].map(([id,name,note,source])=>({id,name,category:'mode',status:'缺失',note,source,format:'模式需求',previewKind:'无预览'})),
   ...plannedResources('animation','对象与场景动效',PLANNING_SOURCE.setup,[
     ['ANIM-SETUP-SUBJECT-BRICK','科目砖循环滚动、选中上移与固定','科目砖从左向右循环，经玩家头顶，被撞选后上移固定并离开滚动队列。使用同一套科目砖，不将各科、各玩家的相同表现重复登记。'],
