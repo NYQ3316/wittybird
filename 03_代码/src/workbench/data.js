@@ -1,5 +1,5 @@
 /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
-const WORKBENCH_VERSION = '0.2.10';
+const WORKBENCH_VERSION = '0.2.11';
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: '1.17',
@@ -81,6 +81,15 @@ const UI_ANIMATION_CUES = {
   'PAGE-28': '颁证属页内动效，角色复用 G1 或 G4',
   'PAGE-31': '胜者 E1，未获胜者 E2',
   'PAGE-32': '胜队 E1，败队 E2；平局两队 E1'
+};
+
+// 组件细节随所属页面维护，不另设资产条目或统计口径。
+const UI_PAGE_COMPONENT_NOTES = {
+  'PAGE-01': '选中入口底框抬高，切换时旧入口复位；从首个配置环节返回时恢复原焦点。',
+  'PAGE-02': '局前选项区分未选中、聚焦、已确认三种状态，其他配置页复用。',
+  'PAGE-07': '题目栏、计时条、答案盲盒、玩家计分卡、底部操作提示和答题飘字均随对局页维护。',
+  'PAGE-09': '在原位置显示队伍标识、救援进度与门槛，区分在场、待救援和下一题待回归。待救援者不生成可作答方块；决胜阶段保留标识，并区分掉落与进攻伤害。',
+  'PAGE-10': '共享选答状态：初始无选择、移动后高亮、跳跃锁定并揭示；毕业考试同样复用。'
 };
 
 const UI_PAGE_OVERVIEW = [
@@ -421,8 +430,9 @@ document.addEventListener('DOMContentLoaded', () => {
       UI_QUESTION_PAGES.has(page.id) && page.id !== 'PAGE-07' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-07" data-ui-state="question-image">查看图片题面状态</button>' : '',
       UI_MULTIPLAYER_PAGES.has(page.id) && page.id !== 'PAGE-07' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-07" data-ui-state="player-dropout">查看多人断流状态</button>' : ''
     ].filter(Boolean);
+    const components = UI_PAGE_COMPONENT_NOTES[page.id] ? `<div><strong>页内组件与状态：</strong>${UI_PAGE_COMPONENT_NOTES[page.id]}</div>` : '';
     const cue = UI_ANIMATION_CUES[page.id] ? `<p class="ui-page-type ui-animation-cue"><strong>角色动作：</strong>${UI_ANIMATION_CUES[page.id]}</p>` : '';
-    return `<article id="ui-${page.id}" tabindex="-1" class="ui-page-card ${stateClass}${states ? ' has-states' : ''}"><div class="ui-page-figure">${states ? `<span class="ui-thumb-label">工作台布局示意 · 非成品设计</span>${states}` : uiPreview(page)}</div><div class="ui-page-headline"><h4>${page.title}</h4><span class="ui-page-state">${page.status}</span></div><p class="ui-page-type">${page.modes} · ${page.type}</p>${cue}${links.join('')}<details class="ui-page-details"><summary>页面说明与实现依据</summary><div class="ui-page-more"><div><strong>路径：</strong>${page.path}</div><div><strong>说明：</strong>${page.note}</div><div><strong>依据：</strong>${page.source}</div>${extra}${page.previewImage ? '<div>图片是本地 v1.17 旧菜单参考，不用于 v1.16 实现状态判断。</div>' : ''}</div></details></article>`;
+    return `<article id="ui-${page.id}" tabindex="-1" class="ui-page-card ${stateClass}${states ? ' has-states' : ''}"><div class="ui-page-figure">${states ? `<span class="ui-thumb-label">工作台布局示意 · 非成品设计</span>${states}` : uiPreview(page)}</div><div class="ui-page-headline"><h4>${page.title}</h4><span class="ui-page-state">${page.status}</span></div><p class="ui-page-type">${page.modes} · ${page.type}</p>${cue}${links.join('')}<details class="ui-page-details"><summary>页面说明与实现依据</summary><div class="ui-page-more"><div><strong>路径：</strong>${page.path}</div><div><strong>说明：</strong>${page.note}</div>${components}<div><strong>依据：</strong>${page.source}</div>${extra}${page.previewImage ? '<div>图片是本地 v1.17 旧菜单参考，不用于 v1.16 实现状态判断。</div>' : ''}</div></details></article>`;
   };
   const renderUiGroup = (group) => {
     const count = group.stages.reduce((total, stage) => total + stage.pages.length, 0);

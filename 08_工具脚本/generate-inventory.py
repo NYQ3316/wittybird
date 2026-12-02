@@ -13,6 +13,8 @@ SOURCE = '03_代码/src/workbench/resource-data.js'
 ALLOWED_STATUSES = {'已接入', '有素材未接入', '程序表现待抽离', '缺失', '待确认'}
 ALLOWED_CATEGORIES = {'icon', 'character', 'scene', 'audio', 'animation', 'expression', 'accessory', 'ui', 'question', 'recommendation', 'mode'}
 ASSET_ROOTS = ('05_资产管理/', '03_代码/src/assets/')
+# UI 参考图由页面总览维护，保留文件但不再作为未映射资产候选。
+UI_REFERENCE_ROOTS = ('05_资产管理/美术/UI/', '03_代码/src/assets/ui/')
 CODE_BACKED_CATEGORIES = {'icon', 'character', 'animation', 'expression', 'accessory', 'scene', 'ui', 'audio', 'question'}
 
 
@@ -74,7 +76,7 @@ def dependency_changes(paths, directories, changed_paths):
 
 def asset_files_at(commit):
     files = git('ls-tree', '-r', '-z', '--name-only', commit).decode('utf-8').split('\0')
-    return {path for path in files if path.startswith(ASSET_ROOTS)
+    return {path for path in files if path.startswith(ASSET_ROOTS) and not path.startswith(UI_REFERENCE_ROOTS)
             and posixpath.splitext(path)[1].lower() in {'.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif',
                                                         '.mp3', '.wav', '.ogg', '.m4a', '.mp4', '.webm',
                                                         '.woff', '.woff2', '.ttf', '.otf', '.psd', '.aseprite'}}
