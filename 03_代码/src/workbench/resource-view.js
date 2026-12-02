@@ -66,9 +66,8 @@
   };
   const uiMeter = (x, y, w, ratio, tone = 'blue') => uiBox(x,y,w,6,'#e2eaf2','#e2eaf2',3) + uiBox(x,y,w*ratio,6,uiInk[tone][1],uiInk[tone][1],3);
   const uiBoard = (title, content) => uiBox(16,15,288,128,'#f9fcff') + uiBox(16,15,288,26,'#e8f0f9','#c1d1e1') + uiText(29,33,title) + content;
-  const uiPicture = (x, y, failed = false) => uiBox(x,y,68,48,failed ? '#f1f4f8' : '#deedf9') + (failed
-    ? uiLine(`M${x+29} ${y+10}l10 10m-10 0l10-10`) + uiText(x+34,y+36,'图片不可用',10,'#465a70','middle')
-    : `<circle cx="${x+48}" cy="${y+13}" r="4" fill="#416d9b"/>` + uiLine(`M${x+9} ${y+35}l14-15 11 11 8-7 16 11Z`));
+  // 题干使用接近整栏的独立图框；答案辅助图只占各自答案块。
+  const uiPicture = (x, y, w, h) => uiBox(x,y,w,h,'#deedf9') + `<circle cx="${x+w*.73}" cy="${y+h*.28}" r="${h*.09}" fill="#416d9b"/>` + uiLine(`M${x+w*.12} ${y+h*.78}l${w*.22} ${-h*.44} ${w*.17} ${h*.25} ${w*.14} ${-h*.12} ${w*.19} ${h*.31}Z`);
   const uiPerson = (x, y, tone) => `<circle cx="${x}" cy="${y}" r="7.5" fill="${uiInk[tone][0]}" stroke="${uiInk[tone][1]}" stroke-width="1.5"/>` + uiLine(`M${x-12} ${y+19}c0-14 24-14 24 0`,uiInk[tone][1]);
   const uiOptions = (labels, selected, y = 82) => labels.map((label,i) => uiPill(30+i*66,y,62,label,i === selected ? 'blue' : 'gray')).join('');
   const uiPlayers = (labels, title, foot) => uiBoard(title, labels.map(([label, tone], i) => {
@@ -90,12 +89,11 @@
   const uiQuestion = (title, label, answer = false) => uiBoard(title,
     uiBox(28,50,264,answer ? 23 : 36) + uiText(39,answer ? 66 : 72,label,answer ? 12 : 14)
     + (answer ? uiOptions(['A','B','C','D'],1,86) : uiMeter(35,104,238,.62,'green') + uiText(35,128,'剩余时间',11) + uiText(273,128,'00:08',12,'#234f83','end')));
-  const uiPicturePair = (title, answer = false) => uiBoard(title, [false,true].map((failed,i) => {
-    const x = 28+i*137;
-    const panel = uiBox(x,49,127,83,failed ? '#f5f8fc' : '#fff');
-    return panel + (answer
-      ? uiPill(x+7,57,24,'A','blue') + uiPicture(x+36,55,failed) + uiText(x+63,122,'答案 A · 苹果',11,'#243e58','middle')
-      : uiText(x+63,67,'这是什么水果？',11,'#243e58','middle') + uiPicture(x+30,75,failed));
+  const uiPromptPicture = () => uiBoard('答题中 · 题干大图', uiText(30,57,'观察下图，回答问题',11)
+    + uiPicture(29,65,262,56) + uiLine('M29 131H291','#a4b8cf'));
+  const uiAnswerPictures = () => uiBoard('答题区 · 文字与辅助图', ['答案 A','答案 B','答案 C'].map((label,i) => {
+    const x = 29+i*89;
+    return uiBox(x,49,84,82) + uiPicture(x+8,55,68,48) + uiText(x+42,122,label,11,'#243e58','middle');
   }).join(''));
   const uiSketches = {
     'UI-QUESTION': ['question', () => uiQuestion('题目栏 · 第 04 题','哪一项是正确答案？')],
@@ -109,8 +107,8 @@
       return uiBox(29,y,262,23,uiInk[tone][0],uiInk[tone][0]) + uiText(43,y+16,rank,11) + uiText(78,y+16,name) + uiText(273,y+16,`小红花 ${count}`,11,uiInk[tone][1],'end');
     }).join(''))],
     'UI-QUESTION-AUDIO': ['toggle', () => uiBoard('局前设置 · 题目配音', uiText(31,70,'开启题干配音',14)+uiBox(236,53,49,24,'#225b47','#225b47',12)+`<circle cx="273" cy="65" r="8" fill="#fff"/>`+uiText(245,69,'开',10,'#fff')+uiPill(30,99,124,'1～2 年级 · 默认开','green')+uiPill(163,99,128,'3 年级以上 · 默认关'))],
-    'UI-PROMPT-IMAGE': ['prompt-picture', () => uiPicturePair('题干外置配图 · 正常 / 失败')],
-    'UI-ANSWER-IMAGE': ['answer-picture', () => uiPicturePair('答案方块插图 · 正常 / 失败',true)],
+    'UI-PROMPT-IMAGE': ['prompt-picture', uiPromptPicture],
+    'UI-ANSWER-IMAGE': ['answer-picture', uiAnswerPictures],
     'UI-QUESTION-POOL-GUARD': ['scarcity', () => uiBoard('当前范围 · 可用题量', uiBox(29,50,262,41,'#faedcf','#ead9ad')+uiText(41,67,'题量不足，无法开始',13,'#775017')+uiText(41,82,'可用 8 题 / 本局需 12 题（示例）',11,'#775017')+uiPill(29,103,126,'调整题目范围','blue')+uiPill(164,103,127,'关闭配音试试'))],
     'UI-MODE-FOCUS': ['focus', () => uiBoard('主界面 · 选择模式', ['答题冲顶','知识抢答','升学挑战','合伙竞答'].map((label,i) => {
       const x = 27+i*68, y = i === 1 ? 50 : 62, tone = ['green','blue','amber','purple'][i];

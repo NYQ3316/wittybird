@@ -1,5 +1,5 @@
 /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
-const WORKBENCH_VERSION = '0.2.8';
+const WORKBENCH_VERSION = '0.2.9';
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: '1.17',
@@ -73,7 +73,7 @@ const UI_PAGE_OVERVIEW = [
   { id: 'PAGE-04', title: '人数选择', type: '配置页', modes: '冲顶、知识抢答', status: '部分存在', preview: 'players', path: '确认起始年级 → 确认人数 → 体感准备', note: '原型合并菜单已有 1～4 人选择，默认 2 人；新流程两模式默认 4 人，冲顶不允许 1 人。', source: `${UI_SOURCES.setup} §3.5；${UI_SOURCES.base} #menu` },
   { id: 'PAGE-05', title: '体感准备', type: '独立页面', modes: '四模式共用', status: '缺失', preview: 'ready', path: '最后一个配置页 → 全部所需玩家识别并确认 → 对应模式下一节点', note: '含站位、识别、准备、人数门槛和角色展示；合伙固定四人在这里标出红蓝队，升学固定一人。不设分队页或角色选择页。返回上一步；知识抢答从选科返回时清空选科结果。', source: `${UI_SOURCES.setup} §4–7` },
   { id: 'PAGE-06', title: '体感选科', type: '互动场景', modes: '知识抢答', status: '缺失', preview: 'subjects', path: '准备完成 → 跳跃顶选滚动科目 → 开场过场', note: '含滚动、上移固定、落到科目砖等场内状态；无人选时随机一科。重复与未选满口径待定，不另算页面。', source: `${UI_SOURCES.setup} §3.4、§7` },
-  { id: 'PAGE-07', title: '知识抢答对局', type: '游戏场景', modes: '知识抢答', status: '已存在', preview: 'game', path: '开局或换关 → 题干自动朗读并出题／作答／揭晓 → 下一题、换关或冠军表演', note: '题干栏可显示文字与配图；答案方块显示文字及可选辅助图片。题目出现后自动播一次预录题干音频，朗读计入计时，不提供重播；v1.16 有题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效，也有答题结果反馈。无题干配音及外置题图、答案辅助图；图片失败占位和音频失败跳过为待实现的页内降级，不新增独立页面或角色动画。倒计时及答题音效不等同题干配音。', source: `${UI_SOURCES.quiz} §2、§6–7；${UI_SOURCES.questions} §3–4、§6–7；${UI_SOURCES.base} DROP/SETTLE` },
+  { id: 'PAGE-07', title: '知识抢答对局', type: '游戏场景', modes: '知识抢答', status: '已存在', preview: 'game', path: '开局或换关 → 题干自动朗读并出题／作答／揭晓 → 下一题、换关或冠军表演', note: '题干栏可显示文字；配图题在题干下方预留独立大图区，按比例完整显示，不挤占计时和答案区。答案方块显示文字及可选辅助图片。题目出现后自动播一次预录题干音频，朗读计入计时，不提供重播；v1.16 有题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效，也有答题结果反馈。无题干配音及外置题图、答案辅助图。倒计时及答题音效不等同题干配音。', source: `${UI_SOURCES.quiz} §2、§6–7；${UI_SOURCES.questions} §3–4、§6–7；${UI_SOURCES.base} DROP/SETTLE` },
   { id: 'PAGE-08', title: '冲顶大战对局', type: '游戏场景', modes: '答题冲顶', status: '缺失', preview: 'summit', path: '台阶答题 → 同题全员落稳后判胜 → 下一题或胜负表演', note: '含台阶、全员同屏镜头、级数、起步引导及距目标 2／1 级提示。同题多人达标并列第一，不按跳跃先后或识别速度分胜负。', source: `${UI_SOURCES.summit} §4–5、§7–9；${UI_SOURCES.end} §5.2` },
   { id: 'PAGE-09', title: '合伙竞答对局', type: '游戏场景', modes: '合伙竞答', status: '缺失', preview: 'teams', path: '四人准备完成 → 同题统一结算 → 下一题、决胜提示或胜负表演', note: '生命、拳头、抵消、救援复活、掉落和持续决胜标识是页内状态。第 25 题起正常未撞掉的正确方块可掉落伤人；识别断流按共用稿不撞不受伤。', source: `${UI_SOURCES.teams} §5–7、§9–12；${UI_SOURCES.end} 第四节「体感断流」` },
   { id: 'PAGE-10', title: '普通年级挑战', type: '游戏场景', modes: '升学挑战', status: '缺失', preview: 'progress', path: '年级准备 → 答题揭晓 → 下一题／升年级／考试／止步结算', note: '进度上限按年级从 10 增至 25 格，新年级进度归 0。答对 +1、答错 −1，未提交不扣；1→0 仍继续，0 格再答错才止步。', source: `${UI_SOURCES.school} §4–6、§8` },
@@ -159,12 +159,11 @@ const REQUIREMENT_TREE = [
     ['题库规模、识字门禁与题面质量', '部分实现', 'v1.16 运行态 9,129 题；262 是科目×知识点去重数，不是年级×知识点数。原型有低年级识字门禁及抽题去重，但同年级全库仍测得 64 对重复题干；不得等同于全库无重复。语义质量及多正确项完整判定仍需按版本验收。'],
     ['四模式筛题及升学阶段题源', '部分实现', '需求按各模式起始年级与科目范围筛选；升学按当前年级、全科，7 年级及以上沿用 6 年级题库。v1.16 仅能证明竞技模式年级／科目筛选，其他模式未实现。'],
     ['文字题题干与选项', '已实现', 'v1.16 已有文字题展示；题干先出现，约 0.5 秒后答案块按 45ms 错落弹出。电视远距离阅读字号和行宽仍待表现设计。'],
-    ['题干外置配图与旧图迁移', '未实现', 'v1.16 有 54 道题干配图及 30 个图标，均为主文件内联 SVG；需求要求题图库外置 PNG/JPG，存量 30 图标转 PNG，尚未迁移。'],
+    ['题干外置配图与旧图迁移', '未实现', '题干文字下方留独立大图区，完整展示图片，不遮挡计时和答案。v1.16 有 54 道内联 SVG 配图；外置 PNG/JPG 与 30 个旧图标转 PNG 尚未实现。'],
     ['答案辅助图片', '未实现', 'v1.16 的 100 道 type=image 题在答案块直接渲染内联 SVG，不等于文字答案的可选辅助图片；目标为对应答案方块引用外置图片。'],
     ['局前题目配音开关', '未实现', '全年级可手动开关；按起始年级默认：1～2 年级开，3 年级及以上关；局中不切换。v1.16 无此开关。'],
     ['题干预录音频与自动播放', '未实现', '全量题目按 ID 预录，仅自动朗读题干一次，不重播且计入倒计时。v1.16 无题干朗读；已有计时 MP3 与 Web Audio 答题音效不属于题目配音。'],
-    ['无题、题量不足与配音筛题', '部分实现', 'v1.16 有无题／题量提示及轮数限制，但使用年级多选筛题；需求要求对当前范围与配音筛选后的可玩题量明确提示，禁止静默开局。'],
-    ['图片与音频失败降级', '未实现', '图片失败保留文字并显示占位；题干音频失败跳过播放。均不阻塞作答。v1.16 未实现以上新资源异常降级。']
+    ['无题、题量不足与配音筛题', '部分实现', 'v1.16 有无题／题量提示及轮数限制，但使用年级多选筛题；需求要求对当前范围与配音筛选后的可玩题量明确提示，禁止静默开局。']
   ] },
   { title: '4. 通用对局流程', items: [
     ['初始化玩家、进入首题', '已实现'], ['抽题、答案分配及作答计时', '已实现'],
@@ -290,14 +289,16 @@ document.addEventListener('DOMContentLoaded', () => {
     .requirement-tree li{display:flex;flex-wrap:wrap;gap:6px 12px;padding:8px 0;line-height:1.5}.requirement-tree .req-name{flex:1 1 190px;min-width:0;overflow-wrap:anywhere}
     .requirement-tree .req-state{font-weight:700;white-space:nowrap}.requirement-tree .req-done{color:#087154}.requirement-tree .req-partial{color:#895100}.requirement-tree .req-unimplemented{color:#af3434}.requirement-tree .req-unknown{color:#5841a0}.requirement-tree .req-porting{color:#4a6fa5}.requirement-tree .req-note{flex-basis:100%;color:#586b82;font-size:13px}
     .module-stat.porting{background:#e3edf9;color:#315a85}.module-segment.porting{background:#638dbb}
-    .ui-page-card [hidden]{display:none}.ui-variants{grid-column:1/-1;min-width:0;border-top:1px solid #e1e7ef}.ui-variants>summary{padding:9px 2px 3px;color:#244e80;font-size:12px;font-weight:800}.ui-variants>summary::before{content:'› ';color:#4774ad}.ui-variants[open]>summary::before{content:'⌄ '}.ui-variant-choices{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.ui-variant-choices button,.ui-variant-link{border:1px solid #c5d5e7;border-radius:7px;background:#f5f9fd;color:#244e80;padding:6px 8px;min-height:36px;font:700 12px/1.3 system-ui,sans-serif;cursor:pointer}.ui-variant-choices button[aria-pressed=true]{background:#254e7d;color:#fff;border-color:#254e7d}.ui-variant-choices button:focus-visible,.ui-variant-link:focus-visible{outline:2px solid #2d72e8;outline-offset:2px}.ui-variant-link{margin:6px 6px 0 0}
-    .ui-demo{min-width:0;margin:8px 0 0;border:1px solid #ccdef1;border-radius:10px;background:#eaf2fb;color:#17395c;padding:10px;font:700 12px/1.45 system-ui,sans-serif}.ui-demo figcaption{margin-top:7px;color:#456280;font-size:11px;font-weight:500}.ui-demo-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;margin-bottom:8px}.ui-demo-clock{display:inline-flex;align-items:center;gap:5px;background:#d2e3f6;padding:2px 6px;border-radius:6px;white-space:nowrap}.ui-demo-clock i{width:23px;height:4px;border-radius:3px;background:linear-gradient(90deg,#326dac 68%,#adc7e4 68%)}.ui-demo-voice{border-radius:6px;padding:2px 6px;background:#d9f1e9;color:#11614c}.ui-demo-stem,.ui-demo-voice-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:8px;background:#fff;padding:8px}.ui-demo-options,.ui-demo-grades,.ui-demo-players{display:grid;gap:5px;margin-top:7px}.ui-demo-options,.ui-demo-players{grid-template-columns:repeat(3,minmax(0,1fr))}.ui-demo-options>span,.ui-demo-players>span,.ui-demo-grades>span{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;border-radius:7px;background:#d0e2f8;padding:5px 2px;text-align:center}.ui-demo-options em,.ui-demo-players em{font-style:normal}.ui-demo-img{display:grid;place-items:center;min-width:26px;min-height:24px;border-radius:5px;background:#d6eee7;padding:2px 4px;color:#225f51;font-size:10px}.ui-demo-img svg{width:22px;height:22px;display:block}.ui-demo-img.failed{border:1px dashed #798ba0;background:#eff2f5;color:#46596e;text-align:center}.ui-demo-grades{grid-template-columns:repeat(6,minmax(0,1fr));margin:0 0 8px}.ui-demo-grades>span{display:block;line-height:1.4}.ui-demo-grades small{display:block;font-size:10px;color:#31577b}.ui-demo-grades .selected{outline:2px solid #306caa;background:#fff}.ui-demo-switch{border-radius:20px;padding:3px 8px;background:#e1e8f0;color:#364d64;white-space:nowrap}.ui-demo-switch.on{background:#cbeee2;color:#0c5a45}.ui-demo-alert{margin-top:7px;border:1px solid #e8c487;border-radius:7px;background:#fff0d5;color:#734915;padding:6px}.ui-demo-players .is-paused{background:#ffefcf;color:#754614}.ui-demo-players .is-recovering{background:#d8efe6;color:#155e48}
+    .ui-variant-link{border:1px solid #c5d5e7;border-radius:7px;background:#f5f9fd;color:#244e80;padding:6px 8px;min-height:36px;font:700 12px/1.3 system-ui,sans-serif;cursor:pointer;margin:6px 6px 0 0}.ui-variant-link:focus-visible{outline:2px solid #2d72e8;outline-offset:2px}
+    .ui-demo{min-width:0;margin:8px 0 0;border:1px solid #ccdef1;border-radius:10px;background:#eaf2fb;color:#17395c;padding:10px;font:700 12px/1.45 system-ui,sans-serif}.ui-demo figcaption{margin-top:7px;color:#456280;font-size:11px;font-weight:500}.ui-demo-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;margin-bottom:8px}.ui-demo-clock{display:inline-flex;align-items:center;gap:5px;background:#d2e3f6;padding:2px 6px;border-radius:6px;white-space:nowrap}.ui-demo-clock i{width:23px;height:4px;border-radius:3px;background:linear-gradient(90deg,#326dac 68%,#adc7e4 68%)}.ui-demo-voice{border-radius:6px;padding:2px 6px;background:#d9f1e9;color:#11614c}.ui-demo-stem,.ui-demo-voice-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:8px;background:#fff;padding:8px}.ui-demo-options,.ui-demo-grades,.ui-demo-players{display:grid;gap:5px;margin-top:7px}.ui-demo-options,.ui-demo-players{grid-template-columns:repeat(3,minmax(0,1fr))}.ui-demo-options>span,.ui-demo-players>span,.ui-demo-grades>span{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;border-radius:7px;background:#d0e2f8;padding:5px 2px;text-align:center}.ui-demo-options em,.ui-demo-players em{font-style:normal}.ui-demo-grades{grid-template-columns:repeat(6,minmax(0,1fr));margin:0 0 8px}.ui-demo-grades>span{display:block;line-height:1.4}.ui-demo-grades small{display:block;font-size:10px;color:#31577b}.ui-demo-grades .selected{outline:2px solid #306caa;background:#fff}.ui-demo-switch{border-radius:20px;padding:3px 8px;background:#e1e8f0;color:#364d64;white-space:nowrap}.ui-demo-switch.on{background:#cbeee2;color:#0c5a45}.ui-demo-alert{margin-top:7px;border:1px solid #e8c487;border-radius:7px;background:#fff0d5;color:#734915;padding:6px}.ui-demo-players .is-paused{background:#ffefcf;color:#754614}.ui-demo-players .is-recovering{background:#d8efe6;color:#155e48}
     @media(max-width:600px){.requirement-tree{padding:16px;margin:16px 0}.requirement-tree summary{min-height:44px;box-sizing:border-box}.requirement-tree li{gap:4px 8px}}
     /* 卡片首屏只露画面、名称与状态；不需要展开详情才能看见示意。 */
     .ui-group-pages{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));align-items:start}
-    .ui-page-card{display:block;padding:9px;min-width:0;overflow-wrap:anywhere}.ui-page-figure{margin:0}.ui-page-figure .ui-page-thumb{width:100%;height:auto;aspect-ratio:16/9;max-height:280px;object-fit:contain}.ui-page-headline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin:8px 0 3px}.ui-page-headline h4{margin:0;font-size:14px}.ui-page-details>summary{color:#426aa2;font-size:12px;line-height:1.5;padding:4px 0}.ui-page-details>summary::before{content:'› ';color:#4774ad}.ui-page-details[open]>summary::before{content:'⌄ '}.ui-page-type{font-size:11px;color:#586b82}.ui-page-card .ui-variant-link{display:block;width:max-content;max-width:100%;text-align:left}.ui-variants-primary{min-width:0}.ui-variants-primary .ui-demo{margin:0;min-height:112px}.ui-variants-primary .ui-variant-choices{margin:7px 0 0}.ui-variants-primary .ui-demo figcaption{display:none}.ui-variants-primary .ui-thumb-label{margin-top:6px}.ui-variants-primary .ui-variant-choices button{min-height:30px;padding:4px 6px;font-size:11px}.ui-page-extra{margin-top:7px}.ui-page-extra .ui-page-thumb{width:min(100%,200px);height:auto}.ui-page-card [hidden]{display:none}
+    .ui-page-card{display:block;padding:9px;min-width:0;overflow-wrap:anywhere}.ui-page-figure{margin:0}.ui-page-figure .ui-page-thumb{width:100%;height:auto;aspect-ratio:16/9;max-height:280px;object-fit:contain}.ui-page-headline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin:8px 0 3px}.ui-page-headline h4{margin:0;font-size:14px}.ui-page-details>summary{color:#426aa2;font-size:12px;line-height:1.5;padding:4px 0}.ui-page-details>summary::before{content:'› ';color:#4774ad}.ui-page-details[open]>summary::before{content:'⌄ '}.ui-page-type{font-size:11px;color:#586b82}.ui-page-card .ui-variant-link{display:block;width:max-content;max-width:100%;text-align:left}.ui-page-extra{margin-top:7px}.ui-page-extra .ui-page-thumb{width:min(100%,200px);height:auto}.ui-page-card [hidden]{display:none}
     @media(max-width:760px){.ui-group-pages{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}.ui-page-figure .ui-page-thumb{max-height:230px}}
-    @media(max-width:380px){.ui-demo-grades{grid-template-columns:repeat(3,minmax(0,1fr))}.ui-demo-options .ui-demo-img{min-width:16px}}
+    .ui-state-section + .ui-state-section{margin-top:14px}.ui-state-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:6px 0;color:#365677;font-size:13px}.ui-state-heading span{font-size:11px;color:#586b82}.ui-state-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ui-page-card.has-states{grid-column:1/-1;display:flex;flex-direction:column;align-items:stretch;gap:0}.ui-page-card.has-states .ui-page-headline{order:-2;margin-top:0}.ui-page-card.has-states .ui-page-type{order:-1;margin:0 0 4px}.ui-state-card{min-width:0;margin:0;padding:8px;border:1px solid #dce7f2;border-radius:9px;background:#f8fbff;scroll-margin-block:16px}.ui-state-card:focus,.ui-page-card:focus{outline:2px solid #2d72e8;outline-offset:2px}.ui-state-card>figcaption{color:#244e80;font-size:13px;font-weight:800}.ui-state-card .ui-demo{margin:5px 0 0}.ui-state-card p{margin:5px 0 0;color:#456280;font-size:11px;line-height:1.45}.ui-demo-stem.has-picture{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:7px}.ui-demo-stem-picture{display:block;width:100%;height:auto;aspect-ratio:400/188}.ui-demo-answer-cue{display:inline-block;color:#255974;font-size:9px;white-space:nowrap}
+    @media(max-width:700px){.ui-state-grid{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:380px){.ui-demo-grades{grid-template-columns:repeat(3,minmax(0,1fr))}}
   `;
   document.head.appendChild(style);
   const uiPanel = document.createElement('section');
@@ -352,64 +353,49 @@ document.addEventListener('DOMContentLoaded', () => {
     if (page.previewImage) return `<img class="ui-page-thumb" src="${page.previewImage}" alt="本地 v1.17 合并菜单参考，非独立配置页" loading="lazy"><span class="ui-thumb-label">参考图 · v1.17 旧菜单</span>`;
     return `<svg class="ui-page-thumb" viewBox="0 0 192 108" role="img" aria-label="${page.title}结构示意，非游戏截图"><rect width="192" height="108" rx="8" fill="#eaf1fb"/>${rectangle(14, 10, 164, 7, '#cadcf1')}${graphic}</svg><span class="ui-thumb-label">页面结构示意</span>`;
   };
-  /* 预览仅供工作台切换状态，不触发真实配音或修改游戏配置。 */
-  const renderVariants = (title, variants, initial) => `<div class="ui-variants-primary" role="group" aria-label="${title}">${variants.map(([, body, caption], i) => `<figure class="ui-demo" data-ui-demo="${i}"${i !== initial ? ' hidden' : ''}>${body}<figcaption>${caption}</figcaption></figure>`).join('')}<div class="ui-variant-choices" aria-label="切换示意状态">${variants.map(([name], i) => `<button type="button" data-ui-variant="${i}" aria-pressed="${i === initial}">${name}</button>`).join('')}</div></div>`;
+  /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
+  const renderStates = (title, states) => `<section class="ui-state-section" aria-label="${title}"><div class="ui-state-heading"><strong>${title}</strong><span>${states.length} 个状态</span></div><div class="ui-state-grid">${states.map(([id, name, body, caption]) => `<figure class="ui-state-card" id="ui-state-${id}" tabindex="-1"><figcaption>${name}</figcaption><div class="ui-demo">${body}</div><p>${caption}</p></figure>`).join('')}</div></section>`;
   const setupExample = (grade, voice, issue = '') => {
     const subjects = ['语 数 科 德', '语 数 科 德', '语 数 科 德 英', '语 数 科 德 英 计 外', '语 数 科 德 英 计 外', '语 数 科 德 英 计 外'];
     return `<div class="ui-demo-head"><span>起始年级</span><span>四模式共用</span></div><div class="ui-demo-grades">${subjects.map((entry, i) => `<span${grade === i + 1 ? ' class="selected"' : ''}>${i + 1} 年级<small>${entry}</small></span>`).join('')}</div><div class="ui-demo-voice-row"><span>题目配音</span><span class="ui-demo-switch${voice ? ' on' : ''}">${voice ? '开启' : '关闭'}</span></div>${issue ? `<div class="ui-demo-alert">${issue}</div>` : ''}`;
   };
   const setupVariants = [
-    ['1–2 年级默认开', setupExample(2, true), '任何年级均可手动修改，仅在局前切换。'],
-    ['3 年级起默认关', setupExample(3, false), '配音设定只对本局生效。'],
-    ['无题／题量不足', setupExample(3, false, '当前范围题量不足，无法开局。请调整范围或题数。'), '开局前提示，不静默进入对局。'],
-    ['配音题不足', setupExample(2, true, '可配音题目不足，无法开局。请关闭配音或调整范围。'), '开启配音时，仅从有音频的题里抽取。']
+    ['voice-on', '1–2 年级默认开', setupExample(2, true), '任何年级均可手动修改，仅在局前切换。'],
+    ['voice-off', '3 年级起默认关', setupExample(3, false), '配音设定只对本局生效。'],
+    ['pool-short', '无题／题量不足', setupExample(3, false, '当前范围题量不足，无法开局。请调整范围或题数。'), '开局前提示，不静默进入对局。'],
+    ['voice-pool-short', '配音题不足', setupExample(2, true, '可配音题目不足，无法开局。请关闭配音或调整范围。'), '开启配音时，仅从有音频的题里抽取。']
   ];
-  /* 同一组题面规则供四模式复用；配图和朗读可叠加，也可独立出现。 */
-  const pictureExample = (name, failed = false) => {
-    if (failed) return '<span class="ui-demo-img failed">图未加载</span>';
-    const icons = {
-      苹果: '<path d="M12 8c-2-3-8-3-8 3 0 5 4 11 8 8 4 3 8-3 8-8 0-6-6-6-8-3" fill="#b84b55"/><path d="M12 8q0-5 5-6" fill="none" stroke="#407c55" stroke-width="2"/>',
-      香蕉: '<path d="M4 5q2 14 14 8l2 2Q6 25 2 7Z" fill="#d29b27"/><path d="m18 13 3-2 1 2-2 2" fill="#725a34"/>',
-      梨: '<path d="M12 5c-3 0-3 4-6 7-4 5-1 9 6 9s10-4 6-9c-3-3-3-7-6-7" fill="#81943a"/><path d="M12 6q0-3 4-4" fill="none" stroke="#5e6929" stroke-width="2"/>'
-    };
-    return `<span class="ui-demo-img"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg></span>`;
-  };
-  const questionExample = ({ image = false, voice = false, broken = false, playerState = '' } = {}) => {
-    const stem = '下面哪种水果叫苹果？';
-    const options = ['香蕉', '苹果', '梨'];
-    return `<div class="ui-demo-head"><span>答题中</span><span class="ui-demo-clock"><i aria-hidden="true"></i>剩余 08 秒</span>${voice ? '<span class="ui-demo-voice">正在朗读题干</span>' : ''}</div><div class="ui-demo-stem"><span>${stem}</span>${image ? pictureExample('苹果', broken) : ''}</div><div class="ui-demo-options">${options.map((name) => `<span><em>${name}</em>${image ? pictureExample(name, broken) : ''}</span>`).join('')}</div>${playerState ? `<div class="ui-demo-players"><span>1P 作答中</span><span class="${playerState === '断流' ? 'is-paused' : 'is-recovering'}">2P ${playerState}</span><span>3P 作答中</span></div>` : ''}`;
+  /* 题干大图承载作答信息；画面与选项分区。 */
+  const stemPictureExample = () => `<svg class="ui-demo-stem-picture" viewBox="0 0 400 188" role="img" aria-label="示意图：三只并排的小鸟"><rect width="400" height="188" rx="12" fill="#e3f3f7"/><path d="M0 140Q110 112 200 145T400 138V188H0Z" fill="#c5e7c5"/>${[76, 190, 304].map((x, i) => `<g transform="translate(${x} 96)"><ellipse rx="36" ry="29" fill="${['#efb655','#79c5b0','#83aee4'][i]}"/><path d="M-11 21v13m18-13v13" stroke="#956238" stroke-width="5" stroke-linecap="round"/><circle cx="12" cy="-13" r="20" fill="${['#efb655','#79c5b0','#83aee4'][i]}"/><circle cx="20" cy="-16" r="3.5" fill="#243e58"/><path d="m30-14 14 7-14 6Z" fill="#e0893f"/><path d="M-23 3Q-5-8 7 4Q-4 19-23 3Z" fill="#fff" fill-opacity=".36"/></g>`).join('')}</svg>`;
+  const questionExample = ({ image = false, voice = false, playerState = '' } = {}) => {
+    const stem = image ? '图里有几只小鸟？' : '下面哪种水果叫苹果？';
+    const options = image ? ['2 只', '3 只', '4 只'] : ['香蕉', '苹果', '梨'];
+    const cue = (number) => `<span class="ui-demo-answer-cue" aria-hidden="true">${'●'.repeat(number)}</span>`;
+    return `<div class="ui-demo-head"><span>答题中</span><span class="ui-demo-clock"><i aria-hidden="true"></i>剩余 08 秒</span>${voice ? '<span class="ui-demo-voice">正在朗读题干</span>' : ''}</div><div class="ui-demo-stem${image ? ' has-picture' : ''}"><span>${stem}</span>${image ? stemPictureExample() : ''}</div><div class="ui-demo-options">${options.map((name, i) => `<span><em>${name}</em>${image ? cue(i + 2) : ''}</span>`).join('')}</div>${playerState ? `<div class="ui-demo-players"><span>1P 作答中</span><span class="${playerState === '断流' ? 'is-paused' : 'is-recovering'}">2P ${playerState}</span><span>3P 作答中</span></div>` : ''}`;
   };
   const questionVariants = [
-    ['文字题', questionExample(), '题干与答案均以文字展示。'],
-    ['题干朗读', questionExample({ voice: true }), '仅自动朗读题干一次；倒计时继续，无重播操作。'],
-    ['题干／答案配图', questionExample({ image: true }), '答案文字与辅助图始终同显，关闭配音也不隐藏。'],
-    ['配音＋配图', questionExample({ image: true, voice: true }), '配图与配音互不影响。'],
-    ['图片加载失败', questionExample({ image: true, broken: true }), '保留题干与答案文字，图片位置显示占位，不打断作答。'],
-    ['音频播放失败', questionExample({ image: true }), '直接跳过朗读；题面与配图照常显示。']
+    ['question-text', '文字题', questionExample(), '题干与答案均以文字展示。'],
+    ['question-voice', '题干朗读', questionExample({ voice: true }), '仅读题干一次；倒计时继续。'],
+    ['question-image', '配图题', questionExample({ image: true }), '题干独立大图，答案辅助图与文字同显。'],
+    ['question-voice-image', '配音＋配图', questionExample({ image: true, voice: true }), '朗读不挤占图片区，答案区独立。']
   ];
   const interruptionVariants = [
-    ['单人断流', questionExample({ playerState: '断流' }), '对局不停，本题该玩家按未作答处理。'],
-    ['识别恢复', questionExample({ playerState: '已恢复 · 下题加入' }), '本题不补算，下一题恢复参与。']
+    ['player-dropout', '单人断流', questionExample({ playerState: '断流' }), '对局不停，本题该玩家按未作答处理。'],
+    ['player-recovered', '识别恢复', questionExample({ playerState: '已恢复 · 下题加入' }), '本题不补算，下一题恢复参与。']
   ];
   const uiPageById = new Map(UI_PAGE_OVERVIEW.map((page) => [page.id, page]));
   /* 复用节点可从各模式局前路径直接跳到原卡片，避免统计与说明重复。 */
   const renderUiPage = (page) => {
     const stateClass = { '已存在': 'present', '部分存在': 'partial', '缺失': 'missing', '待确认': 'unknown' }[page.status] || 'unknown';
     const extra = page.extra ? `<div class="ui-page-extra"><strong>${page.extra.title}</strong>${uiPreview(page.extra)}<div>${page.extra.note}</div></div>` : '';
-    const variants = [
-      page.id === 'PAGE-03' ? renderVariants('局前配置预览', setupVariants, 0) : '',
-      page.id === 'PAGE-07' ? renderVariants('共用题面预览', questionVariants, 3) : '',
-      page.id === 'PAGE-07' ? renderVariants('多人断流预览', interruptionVariants, 0) : ''
-    ].filter(Boolean);
-    const primaryPreview = variants[0] || uiPreview(page);
-    const alternatePreviews = variants.slice(1).map((preview, index) => `<details class="ui-page-alternate"><summary>${index === 0 && page.id === 'PAGE-07' ? '多人断流状态' : '更多页面状态'}</summary>${preview}</details>`).join('');
+    const states = page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
+      : page.id === 'PAGE-07' ? renderStates('共用题面', questionVariants) + renderStates('多人识别', interruptionVariants) : '';
     const links = [
-      page.id === 'PAGE-02' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-03" data-ui-open="0" data-ui-select="2">查看题量不足状态</button>' : '',
-      UI_QUESTION_PAGES.has(page.id) && page.id !== 'PAGE-07' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-07" data-ui-open="0" data-ui-select="2">查看图片题面状态</button>' : '',
-      UI_MULTIPLAYER_PAGES.has(page.id) && page.id !== 'PAGE-07' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-07" data-ui-open="1">查看多人断流状态</button>' : ''
+      page.id === 'PAGE-02' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-03" data-ui-state="pool-short">查看题量不足状态</button>' : '',
+      UI_QUESTION_PAGES.has(page.id) && page.id !== 'PAGE-07' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-07" data-ui-state="question-image">查看图片题面状态</button>' : '',
+      UI_MULTIPLAYER_PAGES.has(page.id) && page.id !== 'PAGE-07' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-07" data-ui-state="player-dropout">查看多人断流状态</button>' : ''
     ].filter(Boolean);
-    const previewLead = variants.length ? '<span class="ui-thumb-label">工作台交互示意 · 非成品设计</span>' : '';
-    return `<article id="ui-${page.id}" class="ui-page-card ${stateClass}"><div class="ui-page-figure">${primaryPreview}${previewLead}</div><div class="ui-page-headline"><h4>${page.title}</h4><span class="ui-page-state">${page.status}</span></div><p class="ui-page-type">${page.modes} · ${page.type}</p>${links.join('')}${alternatePreviews}<details class="ui-page-details"><summary>页面说明与实现依据</summary><div class="ui-page-more"><div><strong>路径：</strong>${page.path}</div><div><strong>说明：</strong>${page.note}</div><div><strong>依据：</strong>${page.source}</div>${extra}${page.previewImage ? '<div>图片是本地 v1.17 旧菜单参考，不用于 v1.16 实现状态判断。</div>' : ''}</div></details></article>`;
+    return `<article id="ui-${page.id}" tabindex="-1" class="ui-page-card ${stateClass}${states ? ' has-states' : ''}"><div class="ui-page-figure">${states ? `<span class="ui-thumb-label">工作台布局示意 · 非成品设计</span>${states}` : uiPreview(page)}</div><div class="ui-page-headline"><h4>${page.title}</h4><span class="ui-page-state">${page.status}</span></div><p class="ui-page-type">${page.modes} · ${page.type}</p>${links.join('')}<details class="ui-page-details"><summary>页面说明与实现依据</summary><div class="ui-page-more"><div><strong>路径：</strong>${page.path}</div><div><strong>说明：</strong>${page.note}</div><div><strong>依据：</strong>${page.source}</div>${extra}${page.previewImage ? '<div>图片是本地 v1.17 旧菜单参考，不用于 v1.16 实现状态判断。</div>' : ''}</div></details></article>`;
   };
   const renderUiGroup = (group) => {
     const count = group.stages.reduce((total, stage) => total + stage.pages.length, 0);
@@ -418,38 +404,21 @@ document.addEventListener('DOMContentLoaded', () => {
     return `<details class="ui-page-group" data-ui-group="${group.id}" open><summary><span class="ui-group-title">${group.title}</span><span class="ui-group-count">${count} 项</span></summary>${setup}${stages}</details>`;
   };
   uiPanel.innerHTML = `
-    <div class="ui-page-heading"><div><span class="section-kicker">UI PAGE MAP</span><h2 id="uiPageOverviewTitle">UI 页面总览</h2><p>${UI_PAGE_OVERVIEW.length} 个 UI 节点 · 以已提交游戏 v1.16 对照</p></div>
+    <div class="ui-page-heading"><div><span class="section-kicker">UI PAGE MAP</span><h2 id="uiPageOverviewTitle">UI 页面总览</h2><p>${UI_PAGE_OVERVIEW.length} 个 UI 节点 · ${setupVariants.length + questionVariants.length + interruptionVariants.length} 个单列状态预览（不计入节点）· 以已提交游戏 v1.16 对照</p></div>
     <div class="ui-page-counts" aria-label="界面实现状态统计">${uiCounts.map(({ status, count }) => `<span class="ui-page-count ${status === '已存在' ? 'present' : status === '部分存在' ? 'partial' : status === '缺失' ? 'missing' : 'unknown'}"><b>${count}</b>${status}</span>`).join('')}</div></div>
     <div class="ui-page-tree">${UI_PAGE_GROUPS.map(renderUiGroup).join('')}</div>
-    <details class="ui-page-scope"><summary>共用题目 UI · 局前配置与对局内</summary><p>四模式共用题干、答案与配音规则。局前配音开关和题量不足提示随配置流程展示；题干图、答案辅助图和图片失败占位跟随各模式答题场景，不另设页面。原型已有文字、内联图形和出题动效；外置图片、辅助图、配音及失败降级待实现。依据：${UI_SOURCES.questions} §3–7。</p></details>
+    <details class="ui-page-scope"><summary>共用题目 UI · 局前配置与对局内</summary><p>四模式共用题干、答案与配音规则。局前配音开关和题量不足提示随配置流程展示；题干独立大图和答案辅助图跟随各模式答题场景，不另设页面。原型已有文字、内联图形和出题动效；外置题图、辅助图和题干配音待实现。依据：${UI_SOURCES.questions} §3–7。</p></details>
     <details class="ui-page-scope"><summary>共用结算操作</summary><p>默认聚焦「再来一局」，确认后清空旧局状态，按当前模式重走完整开局；「返回主界面」恢复该模式焦点。四套成绩区不单列局前配置回顾；冲顶的目标级数、完成题数及升学的起始年级仍按成绩字段展示。</p></details>
     <details class="ui-page-scope"><summary>规则待确认（不影响界面盘点）</summary><ul><li><strong>升学考试：</strong>专项稿 §7.1 写错题不计已答数，§7.2 表格有答错已答数 +1；「错满 3 立即结束」与「24 题且错 ≤3 可毕业」的交界也待定。</li><li><strong>毕业后去向：</strong>流程图有「考试通过 → 升学动画 → 继续」的连线，专项稿写学段毕业表演后结算。6／9／12 年级毕业后是结算还是续升待确认。</li><li><strong>毕业是否也播颁证：</strong>共用稿 §5.4 明列止步、考试失败在结算页内颁证，§6 表格另列「学段毕业共用流程」。毕业表演可确认在对局内，毕业后是否还播结算页内颁证未定。</li><li><strong>异常结算：</strong>升学成绩字段保留「异常中断」，但中途退出、全员断流明确作废，不结算；其他异常是否进结果页未定。</li><li><strong>平台与提示形式：</strong>暂停按键、全员断流等待上限、长时间单人断流的处理、合伙决胜前提示的展示形式待定。</li></ul></details>
     <details class="ui-page-scope"><summary>统计口径与资料范围</summary><ul><li>页面、互动场景、独立过场、覆盖层和单次流程提示都列为节点；共享界面只计一次。结算页内颁证、题干、计时、答案块、角色动作、救援和单人断流标识跟随所属界面，不另计。中断作废仅记流程规则，原型的横屏提示也不纳入页面盘点。</li><li>局前顺序以《开局配置与准备需求》为准；结算后操作、表演、成绩字段和中断以《对局中断与结算需求 v1.0》为准。模式内玩法参考四份 v1.1 稿；本地 1099 流程图与历史讨论稿用于对照。当前不增设分队、角色选择、设置或帮助页。</li><li>实现状态以 ${UI_SOURCES.base} 源码为证据，不代表真机验收；缩略图为结构示意，旧菜单参考图单独标注。</li></ul></details>`;
   uiPanel.addEventListener('click', (event) => {
-    const variant = event.target.closest('[data-ui-variant]');
-    if (variant) {
-      const group = variant.closest('.ui-variants-primary');
-      if (!group) return;
-      const selected = variant.dataset.uiVariant;
-      group.querySelectorAll('[data-ui-variant]').forEach((button) => button.setAttribute('aria-pressed', String(button === variant)));
-      group.querySelectorAll('[data-ui-demo]').forEach((demo) => { demo.hidden = demo.dataset.uiDemo !== selected; });
-      return;
-    }
     const jump = event.target.closest('[data-ui-jump]');
     if (!jump) return;
     const target = uiPanel.querySelector(`#ui-${jump.dataset.uiJump}`);
     if (!target) return;
     target.closest('.ui-page-group').open = true;
-    const preview = jump.dataset.uiOpen === '1'
-      ? target.querySelector('.ui-page-alternate')
-      : jump.dataset.uiOpen === '0' ? target.querySelector('.ui-variants-primary') : null;
-    if (preview) {
-      preview.open = true;
-      if (jump.dataset.uiSelect) preview.querySelector(`[data-ui-variant="${jump.dataset.uiSelect}"]`)?.click();
-    }
-    const destination = preview || target;
-    const focusTarget = destination.querySelector('summary, [data-ui-variant]');
-    if (focusTarget) focusTarget.focus({ preventScroll: true });
+    const destination = jump.dataset.uiState ? target.querySelector(`#ui-state-${jump.dataset.uiState}`) || target : target;
+    destination.focus({ preventScroll: true });
     destination.scrollIntoView({ block: 'nearest' });
   });
   resource.before(uiPanel);
