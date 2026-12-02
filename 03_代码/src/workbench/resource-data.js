@@ -219,6 +219,8 @@ for (const resource of RESOURCES) {
   if (RESOURCE_REVIEW_IDS.has(resource.id)) resource.reviewBase = RESOURCE_STATUS_REVIEW_BASE;
   // 定义变更已独立提交，后续提交只复核状态，不改节点与关联游戏文件。
   if (RESOURCE_DEFINITION_REVIEW_IDS.has(resource.id)) resource.reviewBase = RESOURCE_DEFINITION_REVIEW_BASE;
+  // 题图和朗读条目的新定义已提交；复核后仍缺独立素材与实现。
+  if (['AUD-QUESTION-VOICE','UI-PROMPT-IMAGE','UI-ANSWER-IMAGE'].includes(resource.id)) resource.reviewBase = '04b395a9c782f6f80d3ab2c876c154901b856b37';
   if (resource.id === 'AUD-TIMER-LOOP') { resource.status = '已接入'; resource.actualParams = '游戏运行时循环播放；播放音量设置为 1.0。'; resource.note = '已提交 v1.16 通过 audio 元素引用 timer-loop.mp3。'; }
   if (!resource.note) resource.note = '游戏运行入口预览，不是独立素材；盘点以已提交 v1.16 为准。';
   if (['character','expression'].includes(resource.category) || /^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-/.test(resource.id) || resource.id.startsWith('ANIM-BOX-') || resource.id === 'ANIM-QUESTION-REVEAL') resource.suggestedParams = '建议方案待确认：身体与表情独立制作序列帧，尺寸、帧率及时长待确认。';
