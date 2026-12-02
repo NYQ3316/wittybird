@@ -204,18 +204,43 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 .btn{background:#fff;color:#0c447c;border:none;border-radius:14px;padding:16px 30px;font-size:24px;font-weight:700;cursor:pointer;box-shadow:0 6px 0 #185fa5}
 .btn:hover{background:#e6f1fb}
 .btn.small{font-size:18px;padding:12px 22px}
-/* 人数按钮选中态：绿色填充 + 白字 + 下沉阴影，与过滤器 chip 选中态同色系 */
-.btn.on{background:#1d9e75;color:#fff;box-shadow:0 3px 0 #147a56;transform:translateY(3px)}
-.tip{margin-top:24px;font-size:15px;color:#9fe1cb;line-height:1.9;text-align:center;max-width:760px}
-/* 过滤器：年级/科目多选按钮行 */
-.filterGroup{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;justify-content:center}
-.filterLabel{font-size:15px;color:#b5d4f4;min-width:64px;text-align:right}
-.chip{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.35);border-radius:20px;padding:6px 16px;font-size:15px;cursor:pointer;user-select:none;transition:all .12s}
-.chip:hover{background:rgba(255,255,255,.25)}
-.chip.on{background:#1d9e75;border-color:#9fe1cb;color:#fff;font-weight:700}
-.chip.off{opacity:.35;cursor:not-allowed}
-.filterBox{margin-top:14px;padding:12px 22px;background:rgba(6,20,40,.5);border-radius:14px;border:1px solid rgba(255,255,255,.15)}
-#startBtn{margin-top:18px}
+/* 局前界面用原型绘制；与答题画面共用同一 1280×720 舞台。 */
+#menu{background:linear-gradient(160deg,#112944ee,#184459f5 64%,#175555f5)}
+#lobbyScreen{width:1120px;min-height:500px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#lobbyScreen:focus{outline:none}
+.lobby-kicker{color:#a6d9e8;font-size:16px;font-weight:700;letter-spacing:3px;margin-bottom:12px}
+#lobbyScreen h1{margin:0 0 10px}
+.lobby-options{display:flex;justify-content:center;gap:18px;width:100%;margin:32px 0 18px}
+.lobby-card{font:inherit;border:2px solid #6cacc5;border-radius:20px;background:#163b53;color:#fff;padding:18px 12px;min-width:142px;box-shadow:0 9px 0 #0e263a;cursor:pointer}
+.lobby-card strong{display:block;font-size:27px}
+.lobby-card small{color:#c2e3ed;display:block;margin-top:9px;font-size:16px}
+.lobby-card.selected{background:#235c72;border-color:#ffe192;box-shadow:0 9px 0 #8e642b;transform:translateY(-7px)}
+.lobby-card:focus-visible,.lobby-action:focus-visible,.subject-player:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.lobby-mode{width:252px;height:235px;transition:transform .18s,background .18s}
+.lobby-mode canvas,.ready-card canvas{display:block;margin:0 auto 6px;pointer-events:none}
+.lobby-mode.selected canvas{animation:lobby-select .36s ease-out}
+@keyframes lobby-select{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.lobby-mode.selected canvas{animation:none}.lobby-mode{transition:none}}
+.lobby-grade{width:166px;min-height:145px}
+.lobby-icons{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:12px}
+.lobby-icon{background:#203045;color:#eaf8ff;border-radius:6px;padding:3px 5px;font-size:14px;font-weight:700}
+.lobby-actions{display:flex;gap:16px;align-items:center;justify-content:center;margin-top:20px}
+.lobby-action{font:inherit;font-weight:800;font-size:21px;border:1px solid #9dd1df;border-radius:12px;background:#164055;color:#fff;padding:11px 24px;cursor:pointer}
+.lobby-action.primary{background:#ffe192;color:#36280c;border-color:#ffe192}
+.lobby-voice{margin-top:15px;color:#d0dce4;font-size:17px}
+.lobby-voice button{font:inherit;border:1px solid #89aabc;border-radius:9px;background:#193749;color:#d0dce4;padding:6px 12px;margin-left:10px}
+.ready-card{width:216px;cursor:pointer}
+.ready-card.ready,.subject-player.picked{border-color:#91e9bd;background:#215447}
+.ready-team{font-weight:800;padding:2px 8px;border-radius:8px}.ready-team.red{background:#873643}.ready-team.blue{background:#14578b}
+#subjectField{width:100%;height:325px;margin-top:14px;position:relative;overflow:hidden;border:1px solid #6cacc5;border-radius:22px;background:#0d263c;contain:layout paint}
+#subjectTrack{position:absolute;inset:0;pointer-events:none}
+.subject-brick{position:absolute;left:0;top:135px;width:140px;height:50px;line-height:44px;border:3px solid #ffe192;border-radius:11px;box-sizing:border-box;color:#2d240e;background:#ffdf86;box-shadow:0 6px 0 #a96a24;font-size:21px;font-weight:800;white-space:nowrap}
+.subject-player{position:absolute;top:197px;transform:translateX(-50%);width:166px;height:112px;border:1px dashed #82b4c9;border-radius:12px;background:#14384e;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.subject-player canvas{display:block;margin:0 auto;position:relative;pointer-events:none}
+.subject-player strong{display:block;font-size:15px;color:#ffe192}
+.subject-player.picked{border-style:solid}
+.subject-fixed{position:absolute;top:0;left:50%;translate:-50% -75%;background:#a7edbd;color:#14372c;border:2px solid #e0ffe8;padding:7px 13px;border-radius:8px;white-space:nowrap}
+#lobbyStatus{min-height:26px;margin-top:12px;font-weight:700}
 #rankList{margin-top:18px;font-size:24px;line-height:2}
 .rankRow{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 26px;margin:6px 0;min-width:470px;display:flex;align-items:center;justify-content:flex-start;gap:18px}
 /* 名字列固定宽度：冠军名加粗会变宽，固定列宽才能让各行小红花的起点 X 严格对齐 */
@@ -280,26 +305,8 @@ body.touch.portrait #rotateHint{display:flex}
   </div>
 
   <div id="menu" class="overlay">
-    <div id="verTag">v1.3</div>
-    <h1>跳跃答题</h1>
-    <p>小学生课本知识 · 体感跳跃抢答</p>
-    <div class="filterBox">
-      <div class="filterGroup"><span class="filterLabel">人数</span><span id="playerBtns" class="btnRow" style="margin-top:0"></span></div>
-      <div class="filterGroup"><span class="filterLabel">轮次</span><span id="roundChips"></span></div>
-      <div class="filterGroup"><span class="filterLabel">年级</span><span id="gradeChips"></span></div>
-      <div class="filterGroup"><span class="filterLabel">科目</span><span id="subjectChips"></span></div>
-      <div class="filterGroup" style="font-size:13px;color:#8ec5a8">
-        <span>题库：<b id="poolSize">0</b> 题可选</span>
-        <span id="filterWarn" style="color:#fac775"></span>
-      </div>
-    </div>
-    <div class="btnRow"><button class="btn" id="startBtn">开始游戏</button></div>
-    <div class="tip">
-      玩法：看自己头顶悬停的答案块，<b>觉得对就跳、觉得错就站着别动</b>。<br>
-      跳了且头顶是对的答案 → 加分；跳了但头顶是错的答案 → 扣分；不跳 → 不加不扣。<br>
-      跳的早晚都不影响结果，每人每局的正确机会完全相等。<br>
-      键盘模拟跳跃：<b>Q / R / U / P</b> 四个按键，分别对应玩家 1 / 2 / 3 / 4。
-    </div>
+    <div id="verTag"></div>
+    <section id="lobbyScreen" tabindex="-1" aria-labelledby="lobbyTitle"></section>
   </div>
 
   <div id="result" class="overlay" style="display:none">
@@ -307,7 +314,7 @@ body.touch.portrait #rotateHint{display:flex}
     <div id="rankList"></div>
     <div class="btnRow">
       <button class="btn" id="againBtn">再来一局</button>
-      <button class="btn small" id="backBtn">返回选人</button>
+      <button class="btn small" id="backBtn">返回主界面</button>
     </div>
   </div>
 
@@ -1589,7 +1596,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.16',         // 1.0 = 轮次档位版；1.1 = 连对/决胜/分关；1.2 = 冠军独享表演；1.3 = 一二年级低龄题库
+  VERSION: '1.18',         // 1.0 = 轮次档位版；1.1 = 连对/决胜/分关；1.2 = 冠军独享表演；1.3 = 一二年级低龄题库
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
@@ -13669,6 +13676,335 @@ const Fair = {
   }
 };
 
+/* 局前路径：配置按模式独立保存，准备和首次选科状态不带入下一次准备。 */
+const LOBBY_MODES = [
+  { name: '答题冲顶', steps: ['target','grade','players','ready'], minPlayers: 2, theme: 'height' },
+  { name: '知识抢答', steps: ['rounds','grade','players','ready'], minPlayers: 1, theme: 'quiz' },
+  { name: '升学挑战', steps: ['grade','ready'], fixedPlayers: 1, theme: 'school' },
+  { name: '合伙竞答', steps: ['grade','ready'], fixedPlayers: 4, theme: 'team' }
+];
+const QUIZ_MODE = 1;
+const LOBBY_GRADES = [1,2,3,4,5,6];
+const SUBJECT_ICONS = {chinese:'文', math:'数', science:'科', morals:'德', english:'A', computer:'码', extra:'阅'};
+const HEIGHT_TARGETS = [[6,'展翅高飞'],[12,'扶摇直上'],[23,'飞上云霄']]; // 暂定档位，仅配置，不接冲顶对局。
+// 原型节奏：一块砖经过玩家站位约一秒，连续滚动以便错过后还能再选；待实测微调。
+const SUBJECT_MOTION = { speed: 135, gap: 210, width: 140, jumpMs: 420, hitMs: 185 };
+const Lobby = {
+  mode: QUIZ_MODE,
+  page: 'home',
+  step: 0,
+  configs: LOBBY_MODES.map(m => ({ grade: 3, rounds: 24, target: 12, players: m.fixedPlayers ?? 4 })),
+  lastGame: null,
+  replay: false,
+  recognized: new Set(),
+  ready: new Set(),
+  selection: null,
+
+  // 从运行态题库取实际覆盖，不把只有配置标签而没有题的科目显示在年级卡或滚动区。
+  available(grade) {
+    if (!this.subjectCoverage) {
+      this.subjectCoverage = new Map(LOBBY_GRADES.map(g => [g, new Set()]));
+      for (const q of BANK) this.subjectCoverage.get(q.grade)?.add(q.subject);
+    }
+    return Object.keys(SUBJECTS).filter(id => this.subjectCoverage.get(grade)?.has(id));
+  },
+  config() { return this.replay ? this.lastGame : this.configs[this.mode]; },
+  current() { return LOBBY_MODES[this.mode].steps[this.step]; },
+  bodyKey(i) { return CFG.BODY_KEYS[i].toUpperCase(); },
+
+  // 只绑定一次；重绘不积累点击事件，所有输入走同一份局前状态。
+  init(game) {
+    this.game = game;
+    this.screen = $('lobbyScreen');
+    this.screen.addEventListener('click', event => {
+      const button = event.target.closest('button[data-action]');
+      if (!button) return;
+      const index = Number(button.dataset.index);
+      switch (button.dataset.action) {
+        case 'mode': this.mode = index; this.enter(); break;
+        case 'option': this.choose(index); this.confirm(); break;
+        case 'confirm': this.confirm(); break;
+        case 'back': this.back(); break;
+        case 'ready': this.prepare(index); break;
+        case 'jump': this.jump(index); break;
+        case 'finish': this.finishSubjects(); break;
+      }
+    });
+    this.render();
+  },
+
+  // SVG/素材未交付前复用当前游戏小鸟，画在局前自己的画布，不改对局绘制。
+  paintBird(canvas, ci, happy = false) {
+    const c = canvas.getContext('2d');
+    c.clearRect(0,0,canvas.width,canvas.height);
+    birdDraw(c, {x:canvas.width / 2, y:canvas.height - 11, s:canvas.height / 177, ci,
+      flap: happy ? .55 : 0, face:{mood:happy ? 'happy' : 'normal'}, noIdle:true});
+  },
+
+  // 每一步仅显示当前决策；配置后退不清除已确认值。
+  options() {
+    const m = LOBBY_MODES[this.mode];
+    switch (this.current()) {
+      case 'target': return HEIGHT_TARGETS.map(([n,label]) => [n,label,`${n} 级`]);
+      case 'rounds': return CFG.ROUND_CHOICES.map(n => [n,`${n} 题`,'']);
+      case 'grade': return LOBBY_GRADES.map(g => [g,`${g} 年级`,'']);
+      case 'players': return Array.from({length:5-m.minPlayers},(_,i) => {
+        const n = m.minPlayers+i; return [n,`${n} 人`,''];
+      });
+      default: return [];
+    }
+  },
+
+  render() {
+    const m = LOBBY_MODES[this.mode];
+    const c = this.config();
+    const phase = this.page === 'setup' ? this.current() : this.page;
+    this.screen.dataset.phase = phase;
+    const head = (title, sub = '', kicker = m.name) => `<div class="lobby-kicker">${kicker}</div><h1 id="lobbyTitle">${title}</h1>${sub ? `<p>${sub}</p>` : ''}`;
+    const back = '<button class="lobby-action" type="button" data-action="back">返回（ESC）</button>';
+    const status = '<p id="lobbyStatus" role="status"></p>';
+    if (phase === 'home') {
+      this.screen.innerHTML = head('跳跃答题','','选择玩法') + `<div class="lobby-options">${LOBBY_MODES.map((mode,i) =>
+        `<button type="button" class="lobby-card lobby-mode ${mode.theme}${i===this.mode?' selected':''}" data-action="mode" data-index="${i}" aria-pressed="${i===this.mode}"><canvas width="190" height="134" aria-hidden="true"></canvas><strong>${mode.name}</strong></button>`).join('')}</div>`;
+    } else if (phase === 'ready') {
+      const instructions = this.replay ? '沿用上一局配置。按玩家键识别，再按一次确认准备。' : '按玩家卡对应的键完成模拟识别，再按一次确认准备。';
+      this.screen.innerHTML = head('体感准备',instructions) + `<div class="lobby-options">${Array.from({length:c.players},(_,i) => {
+        const team = m.theme === 'team' ? `<span class="ready-team ${i<2?'red':'blue'}">${i<2?'红组':'蓝组'}</span>` : '';
+        return `<button type="button" class="lobby-card ready-card" data-action="ready" data-index="${i}"><canvas width="134" height="110" aria-hidden="true"></canvas><strong>${i+1}P · ${this.bodyKey(i)} ${team}</strong><small data-ready-state>等待识别</small></button>`;
+      }).join('')}</div>${status}<div class="lobby-actions">${back}</div>`;
+      this.updateReady();
+    } else if (phase === 'subjects') {
+      this.screen.innerHTML = head('跳跃选科','等科目砖滚到头顶再跳。每人最多选一科；也可按空格结束选科。') +
+        `<div id="subjectField"><div id="subjectTrack" aria-hidden="true"></div>${Array.from({length:c.players},(_,i) =>
+          `<button type="button" class="subject-player" data-action="jump" data-index="${i}" style="left:${(i+.5)*100/c.players}%"><canvas width="150" height="78" aria-hidden="true"></canvas><strong>${i+1}P · ${this.bodyKey(i)} 跳跃</strong></button>`).join('')}</div>` +
+        `${status}<div class="lobby-actions">${back}<button class="lobby-action primary" type="button" data-action="finish">结束选科（空格）</button></div>`;
+      const s = this.selection;
+      s.field = $('subjectField');
+      s.players = [...s.field.querySelectorAll('.subject-player')];
+      s.bricks = new Map(s.ids.map(id => {
+        const el = document.createElement('div');
+        el.className = 'subject-brick'; el.dataset.subject = id; el.textContent = SUBJECTS[id].label;
+        $('subjectTrack').appendChild(el);
+        return [id,el];
+      }));
+      $('lobbyStatus').textContent = `已选 0／${c.players}`;
+    } else {
+      const labels = { target:'选择胜利数量', rounds:'选择题目数量', grade:'选择起始年级', players:'选择人数' };
+      this.screen.innerHTML = head(labels[phase], `第 ${this.step+1} 步／共 ${m.steps.length} 步`) + `<div class="lobby-options">${this.options().map(([value,label,sub],i) => {
+        const icons = phase === 'grade' ? `<span class="lobby-icons">${this.available(value).map(id => `<span class="lobby-icon" title="${SUBJECTS[id].label}">${SUBJECT_ICONS[id] || SUBJECTS[id].label[0]}</span>`).join('')}</span>` : '';
+        return `<button type="button" class="lobby-card${phase==='grade'?' lobby-grade':''}${value===c[phase]?' selected':''}" data-action="option" data-index="${i}" aria-pressed="${value===c[phase]}"><strong>${label}</strong>${sub?`<small>${sub}</small>`:''}${icons}</button>`;
+      }).join('')}</div>` + (phase === 'grade' ? '<div class="lobby-voice">题目配音<button type="button" disabled>暂未开放</button></div>' : '') +
+        `<div class="lobby-actions">${back}<button class="lobby-action primary" type="button" data-action="confirm">确认（空格）</button></div>`;
+    }
+    this.screen.querySelectorAll('canvas').forEach(canvas => {
+      const card = canvas.parentElement;
+      this.paintBird(canvas,Number(card.dataset.index),card.classList.contains('selected'));
+    });
+    (this.screen.querySelector('.selected') || this.screen).focus({preventScroll:true});
+  },
+
+  // 用当前高亮更新焦点，不重建卡片，切换时只播放新选中入口的原型动效。
+  highlight() {
+    this.screen.querySelectorAll('button[data-action="mode"],button[data-action="option"]').forEach(button => {
+      const i = Number(button.dataset.index);
+      const selected = this.page === 'home' ? i === this.mode : this.options()[i][0] === this.config()[this.current()];
+      const changed = selected !== button.classList.contains('selected');
+      button.classList.toggle('selected',selected);
+      button.setAttribute('aria-pressed',String(selected));
+      if (changed && this.page === 'home') this.paintBird(button.querySelector('canvas'),i,selected);
+      if (selected) button.focus({preventScroll:true});
+    });
+  },
+  choose(i) {
+    const option = this.options()[i];
+    if (option) this.config()[this.current()] = option[0];
+  },
+  move(delta) {
+    const clamp = (i,n) => Math.max(0,Math.min(n-1,i));
+    if (this.page === 'home') this.mode = clamp(this.mode+delta,LOBBY_MODES.length);
+    else {
+      const options = this.options();
+      if (!options.length) return;
+      this.choose(clamp(options.findIndex(([v]) => v === this.config()[this.current()])+delta,options.length));
+    }
+    this.highlight();
+  },
+  enter() {
+    this.replay = false;
+    this.page = 'setup';
+    this.step = 0;
+    this.render();
+  },
+  confirm() {
+    if (this.page === 'home') { this.enter(); return; }
+    if (this.page !== 'setup' || this.current() === 'ready') return;
+    this.step++;
+    if (this.current() === 'ready') this.resetReady();
+    this.render();
+  },
+  resetReady() { this.recognized.clear(); this.ready.clear(); },
+
+  // 再来一局仍可返回；返回结算，不经由配置或选科。
+  back() {
+    if (this.page === 'home') return;
+    if (this.replay) {
+      this.replay = false;
+      this.resetReady();
+      this.game.state = 'RESULT';
+      $('menu').style.display = 'none';
+      $('result').style.display = 'flex';
+      $('againBtn').focus({preventScroll:true});
+      return;
+    }
+    if (this.page === 'subjects') {
+      this.selection = null;
+      this.page = 'setup';
+      this.resetReady();
+    } else if (this.step > 0) this.step--;
+    else this.page = 'home';
+    this.render();
+  },
+  home() {
+    this.mode = QUIZ_MODE;
+    this.page = 'home';
+    this.replay = false;
+    this.selection = null;
+    this.render();
+  },
+  replayGame() {
+    if (!this.lastGame) return;
+    this.game.toMenu();
+    this.replay = true;
+    this.page = 'setup';
+    this.step = LOBBY_MODES[this.mode].steps.indexOf('ready');
+    this.resetReady();
+    this.render();
+  },
+
+  // PC 模拟用同一玩家键分两次完成：先识别，后确认；按住不自动连过两步。
+  updateReady() {
+    const total = this.config().players;
+    this.screen.querySelectorAll('[data-action="ready"]').forEach(button => {
+      const i = Number(button.dataset.index);
+      const ready = this.ready.has(i);
+      button.querySelector('[data-ready-state]').textContent = ready ? '已准备' : this.recognized.has(i) ? '已识别 · 等待确认' : '等待识别';
+      button.classList.toggle('ready',ready);
+      if (ready) this.paintBird(button.querySelector('canvas'),i,true);
+    });
+    $('lobbyStatus').textContent = this.ready.size === total && this.mode !== QUIZ_MODE
+      ? '所有玩家已准备 · 对局暂未开放' : `已识别 ${this.recognized.size}／${total} · 已准备 ${this.ready.size}／${total}`;
+  },
+  prepare(i) {
+    if (i < 0 || i >= this.config().players || this.ready.has(i)) return;
+    if (!this.recognized.has(i)) this.recognized.add(i); else this.ready.add(i);
+    this.updateReady();
+    if (this.ready.size !== this.config().players || this.mode !== QUIZ_MODE) return;
+    if (this.replay) this.startQuiz(this.lastGame);
+    else this.beginSubjects();
+  },
+
+  // 科目砖与鸟的位置用未缩放的舞台坐标；移动、绘制、碰撞共用同一组坐标。
+  beginSubjects() {
+    this.page = 'subjects';
+    const ids = this.available(this.config().grade);
+    this.selection = { ids, positions:new Map(ids.map((id,i)=>[id,-SUBJECT_MOTION.width-i*SUBJECT_MOTION.gap])),
+      picked:new Map(), jumps:new Map(), last:performance.now(), completeAt:null };
+    this.render();
+  },
+  jump(i) {
+    const s = this.selection;
+    if (!s || i<0 || i>=this.config().players || s.picked.has(i) || s.jumps.has(i) || s.completeAt !== null) return;
+    s.jumps.set(i,{at:performance.now(),checked:false});
+  },
+  pick(i,id) {
+    const s = this.selection;
+    if (!s.positions.delete(id)) return;
+    s.bricks.get(id).remove();
+    s.picked.set(i,id);
+    const player = s.players[i];
+    const tile = document.createElement('span');
+    tile.className = 'subject-fixed'; tile.textContent = SUBJECTS[id].label;
+    player.appendChild(tile);
+    player.classList.add('picked');
+    player.querySelector('strong').textContent = `${i+1}P 已选`;
+    $('lobbyStatus').textContent = `已选 ${s.picked.size}／${this.config().players}`;
+  },
+  tick(now) {
+    const s = this.selection;
+    if (!s || this.page !== 'subjects') return;
+    const {speed,gap,width,jumpMs,hitMs} = SUBJECT_MOTION;
+    const dt = Math.min(50,Math.max(0,now-s.last));
+    s.last = now;
+    const fieldWidth = s.field.clientWidth;
+    for (const [id,x] of s.positions) s.positions.set(id,x + dt * speed / 1000);
+    for (const [id,x] of s.positions) {
+      if (x > fieldWidth) s.positions.set(id, Math.min(0,...s.positions.values()) - gap);
+      const brick = s.bricks.get(id);
+      brick.style.transform = `translateX(${s.positions.get(id)}px)`;
+    }
+    for (const [i,jump] of s.jumps) {
+      const age = now-jump.at;
+      const bird = s.players[i].querySelector('canvas');
+      if (!jump.checked && age >= hitMs) {
+        jump.checked = true;
+        const head = (i+.5)*fieldWidth / this.config().players;
+        const touched = [...s.positions].find(([,x]) => head >= x && head <= x+width);
+        if (touched) this.pick(i,touched[0]);
+      }
+      if (s.picked.has(i)) {
+        bird.style.transform = 'translateY(-115px)';
+        s.jumps.delete(i);
+      } else if (age >= jumpMs) {
+        bird.style.transform = '';
+        s.jumps.delete(i);
+      } else bird.style.transform = `translateY(${-118*Math.sin(Math.PI*age/jumpMs)}px)`;
+    }
+    if (s.picked.size === this.config().players) {
+      // 短暂停留让最后一位看清落位，完成后不要求额外确认。
+      if (s.completeAt === null) s.completeAt = now + jumpMs;
+      if (now >= s.completeAt) this.finishSubjects();
+    }
+  },
+  finishSubjects() {
+    const s = this.selection;
+    if (this.page !== 'subjects' || !s) return;
+    const subjects = [...s.picked.values()];
+    if (!subjects.length) subjects.push(s.ids[Math.floor(Math.random()*s.ids.length)]);
+    this.lastGame = {...this.config(), subjects};
+    this.startQuiz(this.lastGame);
+  },
+  startQuiz(config) {
+    this.selection = null;
+    this.page = 'playing';
+    this.replay = false;
+    Filter.grades = new Set([config.grade]);
+    Filter.subjects = new Set(config.subjects);
+    this.game.selRounds = config.rounds;
+    Sfx.init();
+    lockLandscape();
+    this.game.start(config.players);
+  },
+
+  // 局前按键在菜单态消费，避免最后一个准备键或结束选科的空格落入答题阶段。
+  key(event) {
+    const key = event.key;
+    const player = CFG.BODY_KEYS.indexOf(key.toLowerCase());
+    if (player >= 0 && (this.page === 'subjects' || (this.page === 'setup' && this.current() === 'ready'))) {
+      event.preventDefault();
+      if (!event.repeat) this.page === 'subjects' ? this.jump(player) : this.prepare(player);
+      return;
+    }
+    if (!['ArrowLeft','ArrowRight','Escape',' '].includes(key)) return;
+    event.preventDefault();
+    if (key === 'ArrowLeft' || key === 'ArrowRight') this.move(key === 'ArrowLeft' ? -1 : 1);
+    else if (!event.repeat) {
+      if (key === 'Escape') this.back();
+      else if (this.page === 'subjects') this.finishSubjects();
+      else this.confirm();
+    }
+  }
+};
+
 /* ============================================================
    游戏主对象：状态机 + 输入 + 渲染 + 计分
    ============================================================ */
@@ -13702,91 +14038,31 @@ const Game = {
   usedQ: new Set(),       // 已用题干文本（不是 id！参数化生成会让不同 id 的题干相同，按 id 去重挡不住重复）
   raf: 0,
 
-  /* ---------- 初始化菜单：人数单选 + 年级/科目多选过滤器 ---------- */
+  /* ---------- 初始化主界面与局前状态机 ---------- */
   init() {
-    // 菜单态清空题目栏，避免默认占位文字透出到菜单背景
     $('qRound').textContent = ''; $('qStem').textContent = ''; $('qSubject').textContent = '';
     $('timeTrack').classList.add('hidden');
-    // 1.1 版本徽章：从 CFG.VERSION 渲染，版本号只维护一处（菜单角标 + 浏览器标题同步）
     $('verTag').textContent = 'v' + CFG.VERSION;
     document.title = '跳跃答题 v' + CFG.VERSION;
-    this.selPlayers = 2;   // 默认 2 人
-    // 人数按钮：单选，点击切换选中态，不再直接开局
-    const wrap = $('playerBtns');
-    wrap.innerHTML = '';
-    for (let n = 1; n <= 4; n++) {
-      const b = document.createElement('button');
-      b.className = 'btn small' + (n === this.selPlayers ? ' on' : '');
-      b.textContent = n + ' 人';
-      b.onclick = () => {
-        this.selPlayers = n;
-        [...wrap.children].forEach((el, i) => el.classList.toggle('on', i + 1 === n));
-        this.refreshFilterUI();   // 人数变了，错误位要求跟着变（4 人局要 3 个错误项的题），可用题量要重算
-      };
-      wrap.appendChild(b);
-    }
-    // 轮次 chips：单选。轮数决定一局时长（12 轮约 2 分钟，60 轮约 9 分钟），
-    // 但每人每局的"正确机会"始终严格相等，所以只影响时长、不影响互相比拼的公平性。
-    if (!this.selRounds || !CFG.ROUND_CHOICES.includes(this.selRounds)) this.selRounds = CFG.ROUNDS;
-    const rc = $('roundChips');
-    rc.innerHTML = '';
-    CFG.ROUND_CHOICES.forEach(R => {
-      const c = document.createElement('span');
-      c.className = 'chip' + (R === this.selRounds ? ' on' : '');
-      c.dataset.rounds = R;
-      c.textContent = R + ' 轮';
-      c.onclick = () => {
-        if (c.classList.contains('off')) return;   // 题量不够的档位置灰后不给点（原因写在 title 里）
-        this.selRounds = R;
-        [...rc.children].forEach(el => el.classList.toggle('on', Number(el.dataset.rounds) === R));
-        this.refreshFilterUI();   // 换档位要重算"题池够不够这么多轮"的提示
-      };
-      rc.appendChild(c);
-    });
-    // 年级 chips：多选，全部默认选中
-    const gc = $('gradeChips');
-    gc.innerHTML = '';
-    for (let g = 1; g <= 6; g++) {
-      const c = document.createElement('span');
-      c.className = 'chip on'; c.dataset.grade = g; c.textContent = g + ' 年级';
-      c.onclick = () => {
-        if (Filter.grades.has(g)) Filter.grades.delete(g); else Filter.grades.add(g);
-        c.classList.toggle('on', Filter.grades.has(g));
-        this.refreshFilterUI();
-      };
-      gc.appendChild(c);
-    }
-    // 科目 chips：多选，全部默认选中；低年级不可选的科目置灰
-    const sc = $('subjectChips');
-    sc.innerHTML = '';
-    for (const [sid, def] of Object.entries(SUBJECTS)) {
-      const c = document.createElement('span');
-      c.className = 'chip on'; c.dataset.subject = sid; c.textContent = def.label;
-      c.onclick = () => {
-        if (!Filter.subjectAvailable(sid)) return;   // 该科目在所选年级下未开设，不可选
-        if (Filter.subjects.has(sid)) Filter.subjects.delete(sid); else Filter.subjects.add(sid);
-        c.classList.toggle('on', Filter.subjects.has(sid));
-        this.refreshFilterUI();
-      };
-      sc.appendChild(c);
-    }
-    this.refreshFilterUI();
-    // 开始游戏：按当前过滤器开局
-    $('startBtn').onclick = () => {
-      Sfx.init();
-      lockLandscape();   // 手机端：借这次点击手势请求全屏+横屏，玩起来更爽
-      const c1 = Filter.poolForC(1).length, c2 = Filter.poolForC(2).length;
-      if (c1 < 1 || c2 < 1) { $('filterWarn').textContent = '当前筛选下题量不足，请增加年级或科目'; return; }
-      this.start(this.selPlayers);
-    };
-    $('againBtn').onclick = () => { Sfx.init(); this.start(this.P); };
+    Lobby.init(this);
+    $('againBtn').onclick = () => Lobby.replayGame();
     $('backBtn').onclick = () => this.toMenu();
     // 1.2 冠军表演：点任意处提前跳过（不点也会在 4.2s 后自动落幕）
     $('finale').onclick = () => this.skipFinale();
     // 键盘输入监听：四角按键对应四个玩家（桌面端仍可用）
     window.addEventListener('keydown', e => {
+      if (this.state === 'MENU') { Lobby.key(e); return; }
       // 1.2 冠军表演期间任意键都能提前结束（体感盒子上"跳跃"同样映射成按键）
-      if (this.finale && !e.repeat) { this.skipFinale(); return; }
+      if (this.finale) {
+        if (!e.repeat) this.skipFinale();
+        e.preventDefault();
+        return;
+      }
+      if (this.state === 'RESULT' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+        e.preventDefault();
+        $(e.key === 'ArrowLeft' ? 'againBtn' : 'backBtn').focus({preventScroll:true});
+        return;
+      }
       const k = e.key.toLowerCase();
       const idx = CFG.BODY_KEYS.indexOf(k);
       if (idx >= 0 && idx < this.P && this.state === 'DROP') {
@@ -13816,14 +14092,6 @@ const Game = {
         }
       }, { passive: false });
       window.addEventListener('mousedown', onPointerDown);
-    }
-    // 手机端把玩法提示换成"点自己那一列"，避免让人去找键盘
-    if (IS_MOBILE) {
-      $('menu').querySelector('.tip').innerHTML =
-        '玩法：看自己头顶悬停的答案块，<b>觉得对就跳、觉得错就站着别动</b>。<br>' +
-        '跳跃 = <b>点自己那一列的任意位置</b>（不用精确点中小鸟，上下随便点都行；几个人可以同时点）。<br>' +
-        '跳了且头顶是对的答案 → 加分；跳了但头顶是错的答案 → 扣分；不跳 → 不加不扣。<br>' +
-        '每人每局的正确机会完全相等，跳的早晚都不影响结果。';
     }
     // 竖屏提示里的"全屏横屏"：借点击手势请求全屏并锁定横屏
     $('rotateBtn').onclick = lockLandscape;
@@ -13870,54 +14138,6 @@ const Game = {
     if (hit < 0) return false;
     this.onJump(hit, now);
     return true;
-  },
-
-  /* ---------- 刷新过滤器 UI：题量统计 + 未开设科目置灰 ---------- */
-  refreshFilterUI() {
-    const total = Filter.pool().length;
-    $('poolSize').textContent = total;
-    // 英语仅在 3 年级及以上开设：所选年级全低于 3 时置灰且强制移出选中集
-    for (const [sid, def] of Object.entries(SUBJECTS)) {
-      const avail = Filter.subjectAvailable(sid);
-      const chip = document.querySelector(`#subjectChips [data-subject="${sid}"]`);
-      if (chip) {
-        chip.classList.toggle('off', !avail);
-        chip.classList.toggle('on', avail && Filter.subjects.has(sid));
-      }
-      if (!avail) Filter.subjects.delete(sid);   // 无可选年级时移除该科目，避免抽空池
-    }
-    // 若年级全取消，给提示（开始按钮会拦截）
-    const fatal = Filter.grades.size === 0 ? '请至少选择一个年级' :
-      (Filter.subjects.size === 0 ? '请至少选择一个科目' : '');
-    /* ---------- 轮次档位可用性（P0） ----------
-       c=1 的每一轮都要一道"有足够不同错误项"的新题（4 人局 3 个错误位、3 人局 2 个）。
-       3~4 人局里 f=d=2，分给 c=1 的轮次是 R-4；题池够不上这个数时，该档位必然重复出题
-       （实测 2 年级课外 4 人局 60 轮：c=1 可出题的题干只有 34 道，要发 56 轮）。
-       重复不是 bug 而是题量硬约束，与其让玩家打到第 40 轮发现"这道刚做过"，
-       不如把这个档位置灰并说明原因。最短档（12 轮）永远保留，避免出现"一个档都选不了"。 */
-    const P = this.selPlayers || 2;
-    const usable = Filter.usableStems(P);
-    const c1Need = R => Math.max(1, R - (P >= 3 ? 4 : 0));   // 该档位需要多少道 c=1 题
-    const minRounds = CFG.ROUND_CHOICES[0];
-    const fits = CFG.ROUND_CHOICES.filter(R => R === minRounds || usable >= c1Need(R));
-    const rc = $('roundChips');
-    [...rc.children].forEach(el => {
-      const R = Number(el.dataset.rounds);
-      const fit = fits.includes(R);
-      el.classList.toggle('off', !fit);
-      el.title = fit ? `${R} 轮` : `当前筛选只有 ${usable} 道可用的题，${R} 轮会重复出题`;
-    });
-    // 当前选中的档位如果已不可用，自动落到还可用的最长档（并同步高亮）
-    if (!fits.includes(this.selRounds)) {
-      this.selRounds = fits[fits.length - 1];
-      [...rc.children].forEach(el => el.classList.toggle('on', Number(el.dataset.rounds) === this.selRounds));
-    }
-    // 长局题量提示：最长档被题量卡住时说明一句，让玩家知道"不是手机卡了，是题不够"
-    const maxR = CFG.ROUND_CHOICES[CFG.ROUND_CHOICES.length - 1];
-    const repeatMsg = (fits[fits.length - 1] < maxR && usable > 0)
-      ? `当前筛选题量最多支持 ${fits[fits.length - 1]} 轮（${maxR} 轮会重复出题）`
-      : '';
-    $('filterWarn').textContent = fatal || repeatMsg;
   },
 
   /* ---------- 开始新的一局 ---------- */
@@ -14703,6 +14923,7 @@ const Game = {
     void fn.offsetWidth;             // 强制重排：连续两局结算也能把入场动画重播一遍
     fn.classList.add('on');
     res.classList.add('dimmed');     // 榜单让位（透明但占位）
+    res.inert = true;                // 表演期间不让键盘焦点落到隐藏的结算按钮
     // 底部黑条是"游戏画面"的一部分（盖住小鸟半身），舞台上不该有那条分隔线
     $('bottomBar').style.visibility = 'hidden';
     this.spawnConfetti();
@@ -14729,6 +14950,8 @@ const Game = {
     this.confetti = [];
     $('finale').classList.remove('on', 'out');
     $('result').classList.remove('dimmed');
+    $('result').inert = false;
+    $('againBtn').focus({preventScroll:true});
     Sfx.win();
   },
 
@@ -14751,6 +14974,7 @@ const Game = {
     $('bottomBar').style.visibility = '';
     $('finale').classList.remove('on', 'out');
     $('result').classList.remove('dimmed');
+    $('result').inert = false;
   },
 
   /* ---------- 1.2 表演画面：暗场 + 聚光 + 放大版冠军鸟 + 王冠 + 彩带 ---------- */
@@ -14924,13 +15148,14 @@ const Game = {
     // 1.1：回菜单时清掉关卡卡/暗场与题目栏金色，避免下一局开局带着上一局的收尾状态
     this.clearIntro();
     $('questionBar').classList.remove('sprint');
-    this.refreshFilterUI();   // 返回菜单时同步过滤器状态
+    Lobby.home();
   },
 
   /* ---------- 主渲染循环（rAF） ---------- */
   drawLoop() {
     requestAnimationFrame(() => this.drawLoop());
     const now = performance.now();
+    if (this.state === 'MENU') Lobby.tick(now);
     this.update(now);
     this.renderScene(now);
     this.renderParticles();
