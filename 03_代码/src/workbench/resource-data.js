@@ -1,7 +1,7 @@
 /* 资源目录：稳定 ID 与路径用于后续查找、预览和替换。 */
 const RESOURCE_CATEGORIES = [
   { id: 'character', name: '角色', description: '游戏内绘制的小鸟角色及配色；预览副本，当前渲染仍由游戏代码执行。' },
-  { id: 'animation', name: '动画', description: '按角色动作、对象与场景、过场、页内动效登记；区分 v1.16 程序表现与策划缺口。' },
+  { id: 'animation', name: '动画', description: '按角色动作、对象与场景、过场、页内动效登记；区分线上 PC 程序表现、试样与正式资产缺口。' },
   { id: 'expression', name: '表情', description: '角色的正常、答对及答错表情，当前由程序绘制。' },
   { id: 'accessory', name: '配件', description: '角色造型中由程序绘制的配件图层，并非独立素材。' },
   { id: 'scene', name: '场景', description: '游戏 Canvas 绘制场景；当前由代码绘制，后续可在此增加场景快照和替换版本。' },
@@ -11,7 +11,7 @@ const RESOURCE_CATEGORIES = [
   { id: 'recommendation', name: '建议待确认', description: '盘点中提出的建议，并非已确认需求；交付规格待确认。' },
   { id: 'mode', name: '模式缺口', description: '新模式相关资源坑位；表现形式及资源明细待确认。' }
 ];
-const RESOURCE_GAME_BASE = '已提交 v1.16（2b55ec4）';
+const RESOURCE_GAME_BASE = '线上 PC v1.18（024600a）；既有程序表现沿用 v1.16';
 const PLANNING_SOURCE = {
   setup:'《开局配置与准备需求 v1.0》', result:'《对局中断与结算需求 v1.0》',
   height:'《模式设计：冲顶大战 v1.1》', team:'《模式设计：2v2 协作对战 v1.1》',
@@ -26,13 +26,13 @@ const CHARACTER_ANIMATION_SOURCE = '《动画需求清单 v1.0》';
 const CHARACTER_ANIMATIONS = [
   { code:'G0', name:'开场打招呼', scope:'四模式', trigger:'每局配置完成进入场景时播放；重开与单人也播，不跳过，播完转 G1。', id:'ANIM-ROUND-GREETING', note:'v1.16 的 roundCard 卡片不是打招呼动作。' },
   { code:'G1', name:'待机', scope:'四模式＋主界面', trigger:'开场后、等待出题或判定时循环。', legacy:'IDLE', note:'v1.16 程序参考：呼吸与轻晃。' },
-  { code:'G2', name:'上跳·轻跳', scope:'四模式', trigger:'短距离上跳作答；知识抢答顶选科目也复用。只做上跳，触块由特效表现。', legacy:'JUMP', note:'v1.16 有起跳程序表现。' },
+  { code:'G2', name:'上跳·轻跳', scope:'四模式', trigger:'短距离上跳作答；知识抢答顶选科目也复用。只做上跳，触块由特效表现。', legacy:'JUMP', note:'线上 PC v1.18 已有答题跳跃和程序跳选科目；正式 G2 未接入。' },
   { code:'G3', name:'上跳·飞升', scope:'仅答题冲顶', trigger:'低处玩家扑腾飞向答案，最长 3 秒。', id:'ANIM-HEIGHT-FLY-HIT', note:'与 G2 分开制作；循环与收尾结构待定，撞击由特效表现。' },
   { code:'G4', name:'答对表演', scope:'四模式', trigger:'答对揭晓时播，配合穿盒与彩纸。', legacy:'CORRECT', note:'v1.16 的表情、星星等程序反馈只作节奏参考，不是正式身体动画。' },
   { code:'G5', name:'答错·受击表演', scope:'四模式', trigger:'撞错盲盒；合伙竞答 T1（拳头或掉落方块命中）也复用。', legacy:'WRONG', note:'v1.16 有静态受击姿势及表情，不是正式身体动画。T1 仅用特效区分伤害来源。' },
   { code:'G6', name:'下落·答对', scope:'四模式', trigger:'答对表演后欢快下落，按模式规则落位；冲顶落稳上一级。', id:'ANIM-HEIGHT-RISE-LAND', note:'与 G7 分开制作；不改变各模式的得分与进度规则。' },
   { code:'G7', name:'下落·答错', scope:'四模式', trigger:'受击后以不同姿态下落；冲顶降一级或按规则原位落稳。', id:'ANIM-HEIGHT-FALL-LAND', note:'未撞者保持原位，不另立动作。' },
-  { code:'M1', name:'入口选中', scope:'主界面', trigger:'选中模式入口时播放；四入口复用，与待机区分。', id:'ANIM-MENU-SELECT', note:'底框抬高见 UI 页面总览「主界面／模式选择」。' },
+  { code:'M1', name:'入口选中', scope:'主界面', trigger:'选中模式入口时播放；四入口复用，与待机区分。', id:'ANIM-MENU-SELECT', note:'PC v1.18 有底框抬高与程序小鸟选中反馈；正式 M1 动作仍缺失，底框归 UI 页面总览。' },
   { code:'T1', name:'被击受击', scope:'合伙竞答', trigger:'拳头或掉落方块命中，仅靠特效区分来源。', reuse:'G5' },
   { code:'T3', name:'待救援循环', scope:'合伙竞答', trigger:'生命归零后原地疲惫等待，循环至回归或对局结束。', id:'ANIM-TEAM-RESCUE-IDLE', note:'救援进度及玩家标识见 UI 页面总览「合伙竞答对局」。' },
   { code:'T4', name:'复活回归', scope:'合伙竞答', trigger:'救援达标且比赛继续时，下一题以 1 命回归。', id:'ANIM-TEAM-REVIVE', note:'与 T3 待救援循环分开。' },
@@ -106,15 +106,15 @@ const RESOURCES = [
     ['ANIM-QUESTION-REVEAL','题干与答案块错落展示','animation','程序表现待抽离','v1.16 已实现题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效；属于题目呈现动效，不是角色动画。本次题库需求未新增角色动画。']
   ].map(([id,name,category,status,note])=>({id,name,category,status,note,source:'《题库与题目呈现需求 v1.0》及已提交 v1.16',format:category==='animation'?'程序动画':'需求功能/资源',path:'../index.html',previewKind:category==='animation'?'v1.16 程序表现':'无独立预览'})),
   ...[
-    ['MODE-2V2','合伙竞答（2v2）分队与对局状态','v1.16 无固定红蓝组、个人生命、队伍能量或救援进度；角色动作、拳头与方块特效分开登记。',PLANNING_SOURCE.team],
-    ['MODE-HEIGHT','冲顶大战高度与排名表现','v1.16 无目标级数、台阶升降、全员同屏镜头或按最终级数排名；含目标提示、玩家身份与级数等页内状态。主界面入口名称为「答题冲顶」。',PLANNING_SOURCE.height],
+    ['MODE-2V2','合伙竞答（2v2）分队与对局状态','PC v1.18 准备页已有固定红蓝组；对局、生命、队伍能量及救援未接入。此条保留模式内资产缺口。',PLANNING_SOURCE.team],
+    ['MODE-HEIGHT','冲顶大战高度与排名表现','PC v1.18 已能选目标级数；对局中的台阶升降、全员同屏镜头和级数排名仍缺失。主界面入口为「答题冲顶」。',PLANNING_SOURCE.height],
     ['MODE-PROMOTION','升学挑战年级与考试状态','v1.16 无年级进度、升年级与毕业考试；普通进度和考试错题额度分别呈现，过场另列。',PLANNING_SOURCE.school],
     ['MODE-GRADUATE','升学挑战毕业、止步与颁证流程','v1.16 无毕业、止步颁证与成长记录；毕业表演在对局内，颁证在结算页。界面布局见 UI 页面总览「升学挑战结算 · 成长记录」。',PLANNING_SOURCE.school]
   ].map(([id,name,note,source])=>({id,name,category:'mode',status:'缺失',note,source,format:'模式需求',previewKind:'无预览'})),
   ...plannedResources('animation','对象与场景动效',PLANNING_SOURCE.setup,[
-    ['ANIM-SETUP-SUBJECT-BRICK','科目砖循环滚动、选中上移与固定','科目砖从左向右循环，经玩家头顶，被撞选后上移固定并离开滚动队列。使用同一套科目砖，不将各科、各玩家的相同表现重复登记。'],
-    ['ANIM-SETUP-SUBJECT-LAND','体感选科·上砖落位衔接','保留角色上砖并等待其他人的场内落位；起跳复用 G2，不另立角色帧动画。此项只登记场景中的落点与站位衔接。']
-  ]),
+    ['ANIM-SETUP-SUBJECT-BRICK','科目砖循环滚动、选中上移与固定','PC v1.18 已有从左向右循环、命中后移出队列并固定显示；正式上移过渡和科目砖素材待做。','程序动画／正式表现待制作'],
+    ['ANIM-SETUP-SUBJECT-LAND','体感选科·上砖落位衔接','PC v1.18 用程序定位停在选中位置；正式落位动作待做。起跳复用 G2，不另立角色帧动画。','程序动画／正式表现待制作']
+  ]).map((item) => ({ ...item, path:'../index.html', status:'程序表现待抽离' })),
   ...plannedResources('icon','科目图标',PLANNING_SOURCE.setup,[
     ['ICON-SUBJECT-CHINESE','科目图标·语文'], ['ICON-SUBJECT-MATH','科目图标·数学'], ['ICON-SUBJECT-SCIENCE','科目图标·科学'],
     ['ICON-SUBJECT-MORALS','科目图标·品德'], ['ICON-SUBJECT-ENGLISH','科目图标·英语'],
