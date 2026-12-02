@@ -1,5 +1,5 @@
 /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
-const WORKBENCH_VERSION = '0.2.7';
+const WORKBENCH_VERSION = '0.2.8';
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: '1.17',
@@ -293,6 +293,10 @@ document.addEventListener('DOMContentLoaded', () => {
     .ui-page-card [hidden]{display:none}.ui-variants{grid-column:1/-1;min-width:0;border-top:1px solid #e1e7ef}.ui-variants>summary{padding:9px 2px 3px;color:#244e80;font-size:12px;font-weight:800}.ui-variants>summary::before{content:'› ';color:#4774ad}.ui-variants[open]>summary::before{content:'⌄ '}.ui-variant-choices{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.ui-variant-choices button,.ui-variant-link{border:1px solid #c5d5e7;border-radius:7px;background:#f5f9fd;color:#244e80;padding:6px 8px;min-height:36px;font:700 12px/1.3 system-ui,sans-serif;cursor:pointer}.ui-variant-choices button[aria-pressed=true]{background:#254e7d;color:#fff;border-color:#254e7d}.ui-variant-choices button:focus-visible,.ui-variant-link:focus-visible{outline:2px solid #2d72e8;outline-offset:2px}.ui-variant-link{margin:6px 6px 0 0}
     .ui-demo{min-width:0;margin:8px 0 0;border:1px solid #ccdef1;border-radius:10px;background:#eaf2fb;color:#17395c;padding:10px;font:700 12px/1.45 system-ui,sans-serif}.ui-demo figcaption{margin-top:7px;color:#456280;font-size:11px;font-weight:500}.ui-demo-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;margin-bottom:8px}.ui-demo-clock{display:inline-flex;align-items:center;gap:5px;background:#d2e3f6;padding:2px 6px;border-radius:6px;white-space:nowrap}.ui-demo-clock i{width:23px;height:4px;border-radius:3px;background:linear-gradient(90deg,#326dac 68%,#adc7e4 68%)}.ui-demo-voice{border-radius:6px;padding:2px 6px;background:#d9f1e9;color:#11614c}.ui-demo-stem,.ui-demo-voice-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:8px;background:#fff;padding:8px}.ui-demo-options,.ui-demo-grades,.ui-demo-players{display:grid;gap:5px;margin-top:7px}.ui-demo-options,.ui-demo-players{grid-template-columns:repeat(3,minmax(0,1fr))}.ui-demo-options>span,.ui-demo-players>span,.ui-demo-grades>span{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;border-radius:7px;background:#d0e2f8;padding:5px 2px;text-align:center}.ui-demo-options em,.ui-demo-players em{font-style:normal}.ui-demo-img{display:grid;place-items:center;min-width:26px;min-height:24px;border-radius:5px;background:#d6eee7;padding:2px 4px;color:#225f51;font-size:10px}.ui-demo-img svg{width:22px;height:22px;display:block}.ui-demo-img.failed{border:1px dashed #798ba0;background:#eff2f5;color:#46596e;text-align:center}.ui-demo-grades{grid-template-columns:repeat(6,minmax(0,1fr));margin:0 0 8px}.ui-demo-grades>span{display:block;line-height:1.4}.ui-demo-grades small{display:block;font-size:10px;color:#31577b}.ui-demo-grades .selected{outline:2px solid #306caa;background:#fff}.ui-demo-switch{border-radius:20px;padding:3px 8px;background:#e1e8f0;color:#364d64;white-space:nowrap}.ui-demo-switch.on{background:#cbeee2;color:#0c5a45}.ui-demo-alert{margin-top:7px;border:1px solid #e8c487;border-radius:7px;background:#fff0d5;color:#734915;padding:6px}.ui-demo-players .is-paused{background:#ffefcf;color:#754614}.ui-demo-players .is-recovering{background:#d8efe6;color:#155e48}
     @media(max-width:600px){.requirement-tree{padding:16px;margin:16px 0}.requirement-tree summary{min-height:44px;box-sizing:border-box}.requirement-tree li{gap:4px 8px}}
+    /* 卡片首屏只露画面、名称与状态；不需要展开详情才能看见示意。 */
+    .ui-group-pages{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));align-items:start}
+    .ui-page-card{display:block;padding:9px;min-width:0;overflow-wrap:anywhere}.ui-page-figure{margin:0}.ui-page-figure .ui-page-thumb{width:100%;height:auto;aspect-ratio:16/9;max-height:280px;object-fit:contain}.ui-page-headline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin:8px 0 3px}.ui-page-headline h4{margin:0;font-size:14px}.ui-page-details>summary{color:#426aa2;font-size:12px;line-height:1.5;padding:4px 0}.ui-page-details>summary::before{content:'› ';color:#4774ad}.ui-page-details[open]>summary::before{content:'⌄ '}.ui-page-type{font-size:11px;color:#586b82}.ui-page-card .ui-variant-link{display:block;width:max-content;max-width:100%;text-align:left}.ui-variants-primary{min-width:0}.ui-variants-primary .ui-demo{margin:0;min-height:112px}.ui-variants-primary .ui-variant-choices{margin:7px 0 0}.ui-variants-primary .ui-demo figcaption{display:none}.ui-variants-primary .ui-thumb-label{margin-top:6px}.ui-variants-primary .ui-variant-choices button{min-height:30px;padding:4px 6px;font-size:11px}.ui-page-extra{margin-top:7px}.ui-page-extra .ui-page-thumb{width:min(100%,200px);height:auto}.ui-page-card [hidden]{display:none}
+    @media(max-width:760px){.ui-group-pages{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}.ui-page-figure .ui-page-thumb{max-height:230px}}
     @media(max-width:380px){.ui-demo-grades{grid-template-columns:repeat(3,minmax(0,1fr))}.ui-demo-options .ui-demo-img{min-width:16px}}
   `;
   document.head.appendChild(style);
@@ -326,7 +330,10 @@ document.addEventListener('DOMContentLoaded', () => {
       teamFinale: () => rectangle(18, 27, 75, 49, '#efc3c3') + rectangle(99, 27, 75, 49, '#c6daf3') + label(55, 45, '红队') + label(136, 45, '蓝队') + [39, 70, 121, 152].map((x) => `<circle cx="${x}" cy="61" r="7" fill="${x < 90 ? '#af6068' : '#507eb3'}"/>`).join('') + label(96, 92, '平局两队同庆'),
       schoolResult: () => rectangle(19, 28, 61, 52, '#f7e7b9') + star(50, 57) + [32, 48, 64].map((y) => rectangle(89, y, 80, 9, '#b4cfed')).join(''),
       teamResult: () => rectangle(18, 29, 75, 20, '#efb8b8') + rectangle(99, 29, 75, 20, '#b2ccef') + [18, 99].map((x) => rectangle(x, 57, 75, 8, '#becde1') + rectangle(x, 70, 75, 8, '#d4e1ef')).join(''),
-      modes: () => [20, 59, 98, 137].map((x) => rectangle(x, 38, 33, 37, '#8bb3ed')).join(''),
+      modes: () => ['答题冲顶','知识抢答','升学挑战','合伙竞答'].map((name, i) => {
+        const x = 8 + i * 44;
+        return rectangle(x, i === 1 ? 29 : 35, 42, 45, i === 1 ? '#fad880' : '#cfdef2') + ['<path d="M15 59v-3h6v-5h6v-5h7v13Z" fill="#31547d"/>', '<path d="M17 46h12v4h-4v11h-4V50h-4Z" fill="#31547d"/>', '<path d="M12 50l12-6 12 6-12 6Zm5 4 7 3 7-3v5H17Z" fill="#31547d"/>', '<circle cx="19" cy="52" r="6" fill="#ad595e"/><circle cx="29" cy="52" r="6" fill="#4476a1"/>'][i].replace(/^(.*)$/, `<g transform="translate(${x} ${i === 1 ? -6 : 0})">$1</g>`) + label(x + 21, i === 1 ? 67 : 73, name);
+      }).join(''),
       options: () => [31, 72, 113, 154].map((x) => rectangle(x, 43, 31, 28, '#9ebde8')).join(''),
       grades: () => [16, 44, 72, 100, 128, 156].map((x) => rectangle(x, 38, 24, 35, '#9ebde8')).join(''),
       players: () => [29, 72, 115, 158].map((x) => `<circle cx="${x}" cy="50" r="11" fill="#90b5e8"/>${rectangle(x - 12, 65, 24, 8, '#c5d8f3')}`).join(''),
@@ -346,7 +353,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return `<svg class="ui-page-thumb" viewBox="0 0 192 108" role="img" aria-label="${page.title}结构示意，非游戏截图"><rect width="192" height="108" rx="8" fill="#eaf1fb"/>${rectangle(14, 10, 164, 7, '#cadcf1')}${graphic}</svg><span class="ui-thumb-label">页面结构示意</span>`;
   };
   /* 预览仅供工作台切换状态，不触发真实配音或修改游戏配置。 */
-  const renderVariants = (title, variants) => `<details class="ui-variants"><summary>${title} · ${variants.length} 种状态</summary><div class="ui-variant-choices" role="group" aria-label="${title}">${variants.map(([name], i) => `<button type="button" data-ui-variant="${i}" aria-pressed="${i === 0}">${name}</button>`).join('')}</div>${variants.map(([, body, caption], i) => `<figure class="ui-demo" data-ui-demo="${i}"${i ? ' hidden' : ''}>${body}<figcaption>需求示意 · ${caption}</figcaption></figure>`).join('')}</details>`;
+  const renderVariants = (title, variants, initial) => `<div class="ui-variants-primary" role="group" aria-label="${title}">${variants.map(([, body, caption], i) => `<figure class="ui-demo" data-ui-demo="${i}"${i !== initial ? ' hidden' : ''}>${body}<figcaption>${caption}</figcaption></figure>`).join('')}<div class="ui-variant-choices" aria-label="切换示意状态">${variants.map(([name], i) => `<button type="button" data-ui-variant="${i}" aria-pressed="${i === initial}">${name}</button>`).join('')}</div></div>`;
   const setupExample = (grade, voice, issue = '') => {
     const subjects = ['语 数 科 德', '语 数 科 德', '语 数 科 德 英', '语 数 科 德 英 计 外', '语 数 科 德 英 计 外', '语 数 科 德 英 计 外'];
     return `<div class="ui-demo-head"><span>起始年级</span><span>四模式共用</span></div><div class="ui-demo-grades">${subjects.map((entry, i) => `<span${grade === i + 1 ? ' class="selected"' : ''}>${i + 1} 年级<small>${entry}</small></span>`).join('')}</div><div class="ui-demo-voice-row"><span>题目配音</span><span class="ui-demo-switch${voice ? ' on' : ''}">${voice ? '开启' : '关闭'}</span></div>${issue ? `<div class="ui-demo-alert">${issue}</div>` : ''}`;
@@ -390,22 +397,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const stateClass = { '已存在': 'present', '部分存在': 'partial', '缺失': 'missing', '待确认': 'unknown' }[page.status] || 'unknown';
     const extra = page.extra ? `<div class="ui-page-extra"><strong>${page.extra.title}</strong>${uiPreview(page.extra)}<div>${page.extra.note}</div></div>` : '';
     const variants = [
-      page.id === 'PAGE-03' ? renderVariants('局前配置预览', setupVariants) : '',
-      page.id === 'PAGE-07' ? renderVariants('共用题面预览', questionVariants) : '',
-      page.id === 'PAGE-07' ? renderVariants('多人断流预览', interruptionVariants) : ''
-    ].join('');
+      page.id === 'PAGE-03' ? renderVariants('局前配置预览', setupVariants, 0) : '',
+      page.id === 'PAGE-07' ? renderVariants('共用题面预览', questionVariants, 3) : '',
+      page.id === 'PAGE-07' ? renderVariants('多人断流预览', interruptionVariants, 0) : ''
+    ].filter(Boolean);
+    const primaryPreview = variants[0] || uiPreview(page);
+    const alternatePreviews = variants.slice(1).map((preview, index) => `<details class="ui-page-alternate"><summary>${index === 0 && page.id === 'PAGE-07' ? '多人断流状态' : '更多页面状态'}</summary>${preview}</details>`).join('');
     const links = [
-      page.id === 'PAGE-02' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-03" data-ui-open="0" data-ui-select="2">查看题量不足示意</button>' : '',
-      UI_QUESTION_PAGES.has(page.id) && page.id !== 'PAGE-07' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-07" data-ui-open="0">查看共用题面预览</button>' : '',
-      UI_MULTIPLAYER_PAGES.has(page.id) && page.id !== 'PAGE-07' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-07" data-ui-open="1">查看断流预览</button>' : ''
-    ].join('');
-    return `<article id="ui-${page.id}" class="ui-page-card ${stateClass}"><div>${uiPreview(page)}</div><div><details><summary><span class="ui-page-name"><strong>${page.title}</strong><span class="ui-page-state">${page.status}</span></span><p class="ui-page-brief">${page.modes} · ${page.type}</p><p class="ui-page-brief">查看触发、去向和依据 ›</p></summary><div class="ui-page-more"><div><strong>路径：</strong>${page.path}</div><div><strong>说明：</strong>${page.note}</div><div><strong>依据：</strong>${page.source}</div>${extra}${page.previewImage ? '<div>图片是本地 v1.17 旧菜单参考，不用于 v1.16 实现状态判断。</div>' : ''}</div></details>${links}</div>${variants}</article>`;
+      page.id === 'PAGE-02' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-03" data-ui-open="0" data-ui-select="2">查看题量不足状态</button>' : '',
+      UI_QUESTION_PAGES.has(page.id) && page.id !== 'PAGE-07' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-07" data-ui-open="0" data-ui-select="2">查看图片题面状态</button>' : '',
+      UI_MULTIPLAYER_PAGES.has(page.id) && page.id !== 'PAGE-07' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-07" data-ui-open="1">查看多人断流状态</button>' : ''
+    ].filter(Boolean);
+    const previewLead = variants.length ? '<span class="ui-thumb-label">工作台交互示意 · 非成品设计</span>' : '';
+    return `<article id="ui-${page.id}" class="ui-page-card ${stateClass}"><div class="ui-page-figure">${primaryPreview}${previewLead}</div><div class="ui-page-headline"><h4>${page.title}</h4><span class="ui-page-state">${page.status}</span></div><p class="ui-page-type">${page.modes} · ${page.type}</p>${links.join('')}${alternatePreviews}<details class="ui-page-details"><summary>页面说明与实现依据</summary><div class="ui-page-more"><div><strong>路径：</strong>${page.path}</div><div><strong>说明：</strong>${page.note}</div><div><strong>依据：</strong>${page.source}</div>${extra}${page.previewImage ? '<div>图片是本地 v1.17 旧菜单参考，不用于 v1.16 实现状态判断。</div>' : ''}</div></details></article>`;
   };
   const renderUiGroup = (group) => {
     const count = group.stages.reduce((total, stage) => total + stage.pages.length, 0);
     const setup = group.setup ? `<div class="ui-mode-path"><strong>局前顺序</strong>${group.setup.map((id) => `<button type="button" data-ui-jump="${id}">${uiPageById.get(id).title}</button>`).join('<span aria-hidden="true">›</span>')}</div>` : '';
     const stages = group.stages.map((stage) => `<section class="ui-stage"><h3>${stage.title}</h3><div class="ui-group-pages">${stage.pages.map((id) => renderUiPage(uiPageById.get(id))).join('')}</div></section>`).join('');
-    return `<details class="ui-page-group" data-ui-group="${group.id}" ${group.id === 'entry' ? 'open' : ''}><summary><span class="ui-group-title">${group.title}</span><span class="ui-group-count">${count} 项</span></summary>${setup}${stages}</details>`;
+    return `<details class="ui-page-group" data-ui-group="${group.id}" open><summary><span class="ui-group-title">${group.title}</span><span class="ui-group-count">${count} 项</span></summary>${setup}${stages}</details>`;
   };
   uiPanel.innerHTML = `
     <div class="ui-page-heading"><div><span class="section-kicker">UI PAGE MAP</span><h2 id="uiPageOverviewTitle">UI 页面总览</h2><p>${UI_PAGE_OVERVIEW.length} 个 UI 节点 · 以已提交游戏 v1.16 对照</p></div>
@@ -418,7 +428,8 @@ document.addEventListener('DOMContentLoaded', () => {
   uiPanel.addEventListener('click', (event) => {
     const variant = event.target.closest('[data-ui-variant]');
     if (variant) {
-      const group = variant.closest('.ui-variants');
+      const group = variant.closest('.ui-variants-primary');
+      if (!group) return;
       const selected = variant.dataset.uiVariant;
       group.querySelectorAll('[data-ui-variant]').forEach((button) => button.setAttribute('aria-pressed', String(button === variant)));
       group.querySelectorAll('[data-ui-demo]').forEach((demo) => { demo.hidden = demo.dataset.uiDemo !== selected; });
@@ -429,13 +440,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const target = uiPanel.querySelector(`#ui-${jump.dataset.uiJump}`);
     if (!target) return;
     target.closest('.ui-page-group').open = true;
-    const preview = jump.dataset.uiOpen === undefined ? null : target.querySelectorAll('.ui-variants')[Number(jump.dataset.uiOpen)];
+    const preview = jump.dataset.uiOpen === '1'
+      ? target.querySelector('.ui-page-alternate')
+      : jump.dataset.uiOpen === '0' ? target.querySelector('.ui-variants-primary') : null;
     if (preview) {
       preview.open = true;
       if (jump.dataset.uiSelect) preview.querySelector(`[data-ui-variant="${jump.dataset.uiSelect}"]`)?.click();
     }
     const destination = preview || target;
-    destination.querySelector('summary').focus({ preventScroll: true });
+    const focusTarget = destination.querySelector('summary, [data-ui-variant]');
+    if (focusTarget) focusTarget.focus({ preventScroll: true });
     destination.scrollIntoView({ block: 'nearest' });
   });
   resource.before(uiPanel);
