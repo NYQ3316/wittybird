@@ -1,0 +1,623 @@
+commit c1a463b98712e1ad09c7e303a3ed0a2ec8377e2a
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Wed Dec 2 12:23:01 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Wed Dec 2 12:23:01 2026 +0800
+
+    补齐工作台状态、题面预览与资产盘点
+---
+ 03_代码/src/workbench/data.js          | 184 +++++++++++++++++++++++----------
+ 03_代码/src/workbench/resource-data.js | 143 +++++++++++++++++++++----
+ 03_代码/src/workbench/resource-view.js |  44 +++++---
+ 3 files changed, 284 insertions(+), 87 deletions(-)
+
+diff --git a/03_代码/src/workbench/data.js b/03_代码/src/workbench/data.js
+index ec9e8c0..3a5810c 100644
+--- a/03_代码/src/workbench/data.js
++++ b/03_代码/src/workbench/data.js
+@@ -1,5 +1,5 @@
+ /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
+-const WORKBENCH_VERSION = '0.2.6';
++const WORKBENCH_VERSION = '0.2.7';
+ const PROJECT_META = {
+   name: '跳跃答题体感游戏',
+   gameVersion: '1.17',
+@@ -63,6 +63,9 @@ const UI_SOURCES = {
+   base: '已提交 v1.16（2b55ec4）'
+ };
+ 
++const UI_QUESTION_PAGES = new Set(['PAGE-07', 'PAGE-08', 'PAGE-09', 'PAGE-10', 'PAGE-24']);
++const UI_MULTIPLAYER_PAGES = new Set(['PAGE-07', 'PAGE-08', 'PAGE-09']);
++
+ const UI_PAGE_OVERVIEW = [
+   { id: 'PAGE-01', title: '主界面／模式选择', type: '独立页面', modes: '四模式共用', status: '缺失', preview: 'modes', path: '启动游戏 → 选择模式 → 对应首个配置页', note: '四入口横排，默认聚焦知识抢答；原型直接进入旧合并配置菜单，无四模式选择。', source: UI_SOURCES.entry },
+   { id: 'PAGE-02', title: '题目数量选择', type: '配置页', modes: '知识抢答', status: '部分存在', preview: 'options', previewImage: '../assets/ui/game-menu.png', path: '确认知识抢答 → 选择题数 → 起始年级', note: '原型有 12／24／36／60 轮选项，但仍在旧合并菜单内，默认 12 轮；新页默认 24 题。原型的可用题数、档位置灰及不足提示属于配置内反馈；新流程须在开局前提示无题或题量不足，具体落点和文案待设计。', source: `${UI_SOURCES.setup} §3.1；${UI_SOURCES.base} #menu` },
+@@ -205,15 +208,15 @@ const REQUIREMENT_TREE = [
+     ['2～4 选项与左右移动选答', '未实现', '初始未选，先移动再跳跃；移动落点、边界及同时输入待确认'],
+     ['答案判定与完整揭示', '未实现', '每题最多一次有效提交；保留题干及选项，揭示正确答案后流转'],
+     ['普通年级进度与止步判定', '未实现', '1 年级上限 10 格，每级 +1，16 年级为 25 格；新年级从 0 开始。答对 +1、答错 −1；1→0 继续，0 格再答错才止步'],
+-    ['升学、毕业考试与毕业表演', '未实现', '普通年级达标后播升学表演；6／9／12／16 年级达标进入毕业考试，24 题限错 3：答完 24 题且错 ≤3 毕业，错满 3 立即结束发当前考试年级证书。通过后在对局内播毕业表演；低学段通过后继续升入下一年级，直至 16 年级大学毕业'],
+-    ['毕业考试题数与错题额度', '未实现', '24 题、限错 3 题，不使用生命值；错题额度独立于普通进度。未提交不计错、不耗题'],
++    ['升学、毕业考试与毕业表演', '未实现', '普通年级达标后播升学表演；6／9／12／16 年级达标进入毕业考试，通过后在对局内播毕业表演；16 年级为最高终点，低学段毕业后结算或续升待确认'],
++    ['毕业考试题数与错题额度', '未实现', '24 题、限错 3 题，不使用生命值；未提交不计已答数、不耗额度。答错是否计入已答数、第三次答错与第 24 题同题时的判定待确认'],
+     ['证书、成长记录与结算内动画', '未实现', '普通止步发上一已完成年级证书，无已完成年级发鼓励奖状；考试失败发当前考试年级证书。止步与考试失败在结算页先播颁证再展开成绩；学段毕业的毕业表演在对局内播放'],
+     ['超时未提交', '未实现', '普通答题不计错、不扣进度；考试不扣错题额度、不计已答数，均进入下一题']
+   ] },
+   { title: '9. 结算后与对局中断', items: [
+     ['再来一局、返回主界面与焦点', '部分实现', 'v1.16 只有竞技旧入口。新规则默认焦点在「再来一局」；清空旧局状态，按当前模式走完整开局，不沿用配置。返回恢复该模式焦点'],
+     ['正常结算的成绩及操作', '部分实现', 'v1.16 有知识抢答结果。新版四套成绩不另设局前配置回顾；冲顶目标／完成题数及升学起始年级仍是专属成绩字段'],
+-    ['结算前胜负表演', '未实现', '四模式统一：进结算页前先播胜负表演。知识抢答冠军独享；冲顶冠军（可并列）庆祝、未获胜者不情愿庆祝；合伙胜队庆祝败队不情愿、平局共同庆祝；升学毕业表演在对局内'],
++    ['结算表演与成绩淡入', '部分实现', 'v1.16 已有知识抢答冠军表演；新规则为先表演、再淡入成绩区。冲顶与合伙有各自胜负表演；升学毕业在对局内，止步／考试失败在结算页内颁证'],
+     ['暂停与继续原题', '未实现', '冻结题目、计时及动画，不泄露答案；继续从原位置恢复。平台按键映射待确认'],
+     ['中途退出及全员断流作废', '未实现', '不另设作废提示，不播正常表演、不结算。主动退出直接返回主界面并恢复模式焦点；全员断流在识别恢复后回主界面，等待上限待确认；平台退出按平台规范'],
+     ['单人断流及恢复', '未实现', '不暂停，本题按断流未作答处理，不补算；位置显示断流及恢复，从下一题恢复参与。长期离场处理待确认']
+@@ -224,41 +227,50 @@ const REQUIREMENT_TREE = [
+     ['游戏场景与 UI', '部分实现', '已有程序表现'], ['题目图形与语音素材', '部分实现', '已有图形，题目语音待制作'],
+     ['音效与倒计时音频', '已实现']
+   ] },
+-  { title: '11. 遥控器界面操作', items: [
+-    ['方向键切换焦点与清晰焦点反馈', '未实现', '网页原型菜单未实现方向键焦点导航；真机适配待验证'],
+-    ['确认键选择及配置操作', '未实现', '网页原型菜单使用指针操作；平台按键映射待确认'],
+-    ['返回键、暂停及退出操作', '未实现', '网页原型未实现遥控器返回键操作；平台按键规则待确认'],
+-    ['各页面遥控器操作与边界校验', '待确认', '需覆盖菜单、配置、结算及异常场景']
++  { title: '11. 遥控器界面操作（移植阶段处理）', items: [
++    ['方向键切换焦点与清晰焦点反馈', '待移植', '网页原型菜单未实现方向键焦点导航；PC 键位已定义，平台遥控器键位与焦点反馈在移植阶段接入'],
++    ['确认键选择及配置操作', '待移植', '网页原型菜单使用指针操作；平台确认键映射在移植阶段接入'],
++    ['返回键、暂停及退出操作', '待移植', '网页原型未实现遥控器返回键操作；平台按键规则在移植阶段按平台交互规范接入'],
++    ['各页面遥控器操作与边界校验', '待移植', '覆盖菜单、配置、结算及异常场景；随整体遥控器接入在移植阶段统一校验']
+   ] },
+-  { title: '12. 游戏中体感操作', items: [
+-    ['多人独立识别与玩家位置映射', '待确认', '目标支持 1～4 人；设备接入和映射待验证'],
+-    ['跳跃识别、输入映射与作答判定', '部分实现', '网页已有键盘和触屏模拟，真实体感接入待验证'],
+-    ['多人同时动作与重复输入处理', '待确认', '需验证设备输入及每题有效次数'],
+-    ['识别丢失、重新进入与恢复', '未实现', '规则见第 9 组；识别阈值、恢复判断和真机接入待验证'],
+-    ['真机识别准确性、响应与反馈', '待确认', '真实设备未验收']
++  { title: '12. 游戏中体感操作（移植阶段处理）', items: [
++    ['多人独立识别与玩家位置映射', '待移植', '目标支持 1～4 人；设备接入和映射在移植阶段完成'],
++    ['真机跳跃识别与输入映射', '待移植', '真实体感接入在移植阶段完成；网页键盘与触屏模拟见「通用对局流程」'],
++    ['多人同时动作与重复输入处理', '待移植', '设备输入及每题有效次数随真机接入在移植阶段验证'],
++    ['识别丢失、重新进入与恢复', '待移植', '处理规则已在共用稿定义（不暂停、按未作答处理）；识别阈值与恢复判断随真机接入在移植阶段验证'],
++    ['真机识别准确性、响应与反馈', '待移植', '真实设备验收在移植阶段完成']
+   ] },
+-  { title: '13. 数据埋点', items: [
+-    ['游戏进入、退出与基础信息上报', '未实现', '已提交网页原型未发现正式埋点上报；平台接口待确认'],
+-    ['模式、人数和开局信息上报', '未实现', '已提交网页原型未发现正式埋点上报；字段口径待确认'],
+-    ['对局、答题与结算数据上报', '未实现', '已提交网页原型未发现正式埋点上报；事件与触发时机待确认'],
+-    ['暂停、继续及异常退出数据上报', '未实现', '已提交网页原型未发现正式埋点上报；异常边界待确认'],
+-    ['埋点校验与平台联调', '待确认', '需核对项目埋点规范及接入方式']
++  { title: '13. 数据埋点（移植阶段处理）', items: [
++    ['游戏进入、退出与基础信息上报', '待移植', '已提交网页原型未发现正式埋点；平台接口与接入方式在移植阶段按平台规范接入'],
++    ['模式、人数和开局信息上报', '待移植', '上报字段口径随平台接入在移植阶段确认'],
++    ['对局、答题与结算数据上报', '待移植', '事件与触发时机随平台接入在移植阶段确认'],
++    ['暂停、继续及异常退出数据上报', '待移植', '异常边界随平台接入在移植阶段确认'],
++    ['埋点校验与平台联调', '待移植', '按项目埋点规范在移植阶段联调']
+   ] },
+-  { title: '14. 卡路里上报', items: [
+-    ['卡路里数据获取与玩家关联', '待确认', '数据来源和玩家标识口径待确认'],
+-    ['卡路里计算口径与上报时机', '待确认', '计算责任、单位及上报周期待确认'],
+-    ['卡路里数据上报与异常处理', '待确认', '平台接口及中断补报规则待确认'],
+-    ['卡路里上报联调与验收', '待确认', '真机数据和平台接收结果待验证']
++  { title: '14. 卡路里上报（移植阶段处理）', items: [
++    ['卡路里数据获取与玩家关联', '待移植', '数据来源和玩家标识口径随平台接入在移植阶段确认'],
++    ['卡路里计算口径与上报时机', '待移植', '计算责任、单位及上报周期随平台接入在移植阶段确认'],
++    ['卡路里数据上报与异常处理', '待移植', '平台接口及中断补报规则随平台接入在移植阶段确认'],
++    ['卡路里上报联调与验收', '待移植', '真机数据和平台接收结果在移植阶段验证']
+   ] },
+   { title: '15. 移植团结引擎（主机相关需求统一归入移植阶段）', items: [
+-    ['引擎工程与目标平台构建', '待确认', '仓库网页原型不代表目标引擎工程完成'],
+-    ['游戏流程、玩法与题库迁移', '待确认', '讨论稿提及现有团结代码，实际工程和迁移进度待核实'],
+-    ['遥控器、体感与平台能力接入', '待确认', '设备 SDK 和平台接口待确认'],
+-    ['素材、动画及音频适配', '待确认', '资源替换与引擎导入规范待核实'],
+-    ['目标设备性能、构建与真机验收', '待确认', '性能指标及设备测试结果待确认']
++    ['引擎工程与目标平台构建', '待移植', '仓库网页原型不代表目标引擎工程完成'],
++    ['游戏流程、玩法与题库迁移', '待移植', '讨论稿提及现有团结代码，实际工程和迁移进度在移植阶段核实'],
++    ['遥控器、体感与平台能力接入', '待移植', '设备 SDK 和平台接口在移植阶段接入'],
++    ['素材、动画及音频适配', '待移植', '资源替换与引擎导入规范在移植阶段核实'],
++    ['目标设备性能、构建与真机验收', '待移植', '性能指标及设备测试在移植阶段完成']
+   ] }
+ ];
+ 
++/* 筛选、组摘要和首页共用同一状态定义，移植阶段不计入网页需关注。 */
++const REQUIREMENT_STATES = [
++  { label: '已实现', css: 'req-done', color: 'done' },
++  { label: '部分实现', css: 'req-partial', color: 'partial', attention: true },
++  { label: '未实现', css: 'req-unimplemented', color: 'missing', attention: true },
++  { label: '待确认', css: 'req-unknown', color: 'unknown', attention: true },
++  { label: '待移植', css: 'req-porting', color: 'porting' }
++];
++
+ /* 使用原生 details 提供键盘可操作的展开收起，不影响原事项清单。 */
+ document.addEventListener('DOMContentLoaded', () => {
+   const resource = document.getElementById('resourceLibrary');
+@@ -273,11 +285,15 @@ document.addEventListener('DOMContentLoaded', () => {
+     .ui-page-overview[hidden]{display:none}.ui-page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:18px}.ui-page-heading h2{margin:5px 0 7px;font-size:22px}.ui-page-heading p{margin:0;color:#586b82;font-size:13px;line-height:1.5}.ui-page-counts{display:flex;flex-wrap:wrap;gap:7px}.ui-page-count{display:flex;align-items:center;gap:5px;padding:6px 9px;border-radius:8px;background:#f1edfa;color:#5841a0;font-size:12px;font-weight:700}.ui-page-count b{font-size:18px}.ui-page-count.present{background:#e4f5ed;color:#087154}.ui-page-count.partial{background:#fff1d7;color:#895100}.ui-page-count.missing{background:#fde8e8;color:#af3434}.ui-thumb-label{display:block;margin-top:3px;color:#718096;font-size:10px}.ui-page-thumb{object-fit:cover}.ui-page-scope{border-top:1px solid #dce4ee;color:#586b82}.ui-page-scope summary{padding:10px 2px;cursor:pointer;font-weight:700;color:#426aa2}.ui-page-scope p{line-height:1.5}@media(max-width:760px){.ui-page-overview{padding:16px}.ui-page-heading{display:block}.ui-page-counts{margin-top:12px}}
+     .requirement-tree h2{margin:0 0 8px;font-size:22px}.requirement-tree p{margin:0 0 16px;color:#586b82;line-height:1.6}
+     .requirement-tree .req-filter{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 8px;font-weight:700}.requirement-tree select{min-height:44px;max-width:100%;padding:8px 36px 8px 12px;border:1px solid #9aaec4;border-radius:8px;background:#fff;color:#14253d;font:inherit}.requirement-tree select:focus-visible,.requirement-tree summary:focus-visible{outline:3px solid #2d72e8;outline-offset:2px}
+-    .requirement-tree .req-filter-info{font-size:13px}.requirement-tree details{border-top:1px solid #dce4ee}.requirement-tree summary{padding:14px 4px;cursor:pointer;font-weight:700;line-height:1.7}.requirement-tree .req-group-title{margin-right:10px}.requirement-tree .req-counts{display:inline-flex;flex-wrap:wrap;gap:5px;vertical-align:middle;font-size:12px;font-weight:600}.requirement-tree .req-count{padding:2px 7px;border-radius:6px;white-space:nowrap}.requirement-tree .req-count.req-done{background:#e4f5ed}.requirement-tree .req-count.req-partial{background:#fff1d7}.requirement-tree .req-count.req-unimplemented{background:#fde8e8}.requirement-tree .req-count.req-unknown{background:#eee8fb}
++    .requirement-tree .req-filter-info{font-size:13px}.requirement-tree details{border-top:1px solid #dce4ee}.requirement-tree summary{padding:14px 4px;cursor:pointer;font-weight:700;line-height:1.7}.requirement-tree .req-group-title{margin-right:10px}.requirement-tree .req-counts{display:inline-flex;flex-wrap:wrap;gap:5px;vertical-align:middle;font-size:12px;font-weight:600}.requirement-tree .req-count{padding:2px 7px;border-radius:6px;white-space:nowrap}.requirement-tree .req-count.req-done{background:#e4f5ed}.requirement-tree .req-count.req-partial{background:#fff1d7}.requirement-tree .req-count.req-unimplemented{background:#fde8e8}.requirement-tree .req-count.req-unknown{background:#eee8fb}.requirement-tree .req-count.req-porting{background:#e3edf9}
+     .requirement-tree ul{list-style:none;padding:0 4px 12px;margin:0}.requirement-tree [hidden]{display:none}
+     .requirement-tree li{display:flex;flex-wrap:wrap;gap:6px 12px;padding:8px 0;line-height:1.5}.requirement-tree .req-name{flex:1 1 190px;min-width:0;overflow-wrap:anywhere}
+-    .requirement-tree .req-state{font-weight:700;white-space:nowrap}.requirement-tree .req-done{color:#087154}.requirement-tree .req-partial{color:#895100}.requirement-tree .req-unimplemented{color:#af3434}.requirement-tree .req-unknown{color:#5841a0}.requirement-tree .req-note{flex-basis:100%;color:#586b82;font-size:13px}
++    .requirement-tree .req-state{font-weight:700;white-space:nowrap}.requirement-tree .req-done{color:#087154}.requirement-tree .req-partial{color:#895100}.requirement-tree .req-unimplemented{color:#af3434}.requirement-tree .req-unknown{color:#5841a0}.requirement-tree .req-porting{color:#4a6fa5}.requirement-tree .req-note{flex-basis:100%;color:#586b82;font-size:13px}
++    .module-stat.porting{background:#e3edf9;color:#315a85}.module-segment.porting{background:#638dbb}
++    .ui-page-card [hidden]{display:none}.ui-variants{grid-column:1/-1;min-width:0;border-top:1px solid #e1e7ef}.ui-variants>summary{padding:9px 2px 3px;color:#244e80;font-size:12px;font-weight:800}.ui-variants>summary::before{content:'› ';color:#4774ad}.ui-variants[open]>summary::before{content:'⌄ '}.ui-variant-choices{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.ui-variant-choices button,.ui-variant-link{border:1px solid #c5d5e7;border-radius:7px;background:#f5f9fd;color:#244e80;padding:6px 8px;min-height:36px;font:700 12px/1.3 system-ui,sans-serif;cursor:pointer}.ui-variant-choices button[aria-pressed=true]{background:#254e7d;color:#fff;border-color:#254e7d}.ui-variant-choices button:focus-visible,.ui-variant-link:focus-visible{outline:2px solid #2d72e8;outline-offset:2px}.ui-variant-link{margin:6px 6px 0 0}
++    .ui-demo{min-width:0;margin:8px 0 0;border:1px solid #ccdef1;border-radius:10px;background:#eaf2fb;color:#17395c;padding:10px;font:700 12px/1.45 system-ui,sans-serif}.ui-demo figcaption{margin-top:7px;color:#456280;font-size:11px;font-weight:500}.ui-demo-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;margin-bottom:8px}.ui-demo-clock{display:inline-flex;align-items:center;gap:5px;background:#d2e3f6;padding:2px 6px;border-radius:6px;white-space:nowrap}.ui-demo-clock i{width:23px;height:4px;border-radius:3px;background:linear-gradient(90deg,#326dac 68%,#adc7e4 68%)}.ui-demo-voice{border-radius:6px;padding:2px 6px;background:#d9f1e9;color:#11614c}.ui-demo-stem,.ui-demo-voice-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:8px;background:#fff;padding:8px}.ui-demo-options,.ui-demo-grades,.ui-demo-players{display:grid;gap:5px;margin-top:7px}.ui-demo-options,.ui-demo-players{grid-template-columns:repeat(3,minmax(0,1fr))}.ui-demo-options>span,.ui-demo-players>span,.ui-demo-grades>span{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;border-radius:7px;background:#d0e2f8;padding:5px 2px;text-align:center}.ui-demo-options em,.ui-demo-players em{font-style:normal}.ui-demo-img{display:grid;place-items:center;min-width:26px;min-height:24px;border-radius:5px;background:#d6eee7;padding:2px 4px;color:#225f51;font-size:10px}.ui-demo-img svg{width:22px;height:22px;display:block}.ui-demo-img.failed{border:1px dashed #798ba0;background:#eff2f5;color:#46596e;text-align:center}.ui-demo-grades{grid-template-columns:repeat(6,minmax(0,1fr));margin:0 0 8px}.ui-demo-grades>span{display:block;line-height:1.4}.ui-demo-grades small{display:block;font-size:10px;color:#31577b}.ui-demo-grades .selected{outline:2px solid #306caa;background:#fff}.ui-demo-switch{border-radius:20px;padding:3px 8px;background:#e1e8f0;color:#364d64;white-space:nowrap}.ui-demo-switch.on{background:#cbeee2;color:#0c5a45}.ui-demo-alert{margin-top:7px;border:1px solid #e8c487;border-radius:7px;background:#fff0d5;color:#734915;padding:6px}.ui-demo-players .is-paused{background:#ffefcf;color:#754614}.ui-demo-players .is-recovering{background:#d8efe6;color:#155e48}
+     @media(max-width:600px){.requirement-tree{padding:16px;margin:16px 0}.requirement-tree summary{min-height:44px;box-sizing:border-box}.requirement-tree li{gap:4px 8px}}
++    @media(max-width:380px){.ui-demo-grades{grid-template-columns:repeat(3,minmax(0,1fr))}.ui-demo-options .ui-demo-img{min-width:16px}}
+   `;
+   document.head.appendChild(style);
+   const uiPanel = document.createElement('section');
+@@ -329,12 +345,61 @@ document.addEventListener('DOMContentLoaded', () => {
+     if (page.previewImage) return `<img class="ui-page-thumb" src="${page.previewImage}" alt="本地 v1.17 合并菜单参考，非独立配置页" loading="lazy"><span class="ui-thumb-label">参考图 · v1.17 旧菜单</span>`;
+     return `<svg class="ui-page-thumb" viewBox="0 0 192 108" role="img" aria-label="${page.title}结构示意，非游戏截图"><rect width="192" height="108" rx="8" fill="#eaf1fb"/>${rectangle(14, 10, 164, 7, '#cadcf1')}${graphic}</svg><span class="ui-thumb-label">页面结构示意</span>`;
+   };
++  /* 预览仅供工作台切换状态，不触发真实配音或修改游戏配置。 */
++  const renderVariants = (title, variants) => `<details class="ui-variants"><summary>${title} · ${variants.length} 种状态</summary><div class="ui-variant-choices" role="group" aria-label="${title}">${variants.map(([name], i) => `<button type="button" data-ui-variant="${i}" aria-pressed="${i === 0}">${name}</button>`).join('')}</div>${variants.map(([, body, caption], i) => `<figure class="ui-demo" data-ui-demo="${i}"${i ? ' hidden' : ''}>${body}<figcaption>需求示意 · ${caption}</figcaption></figure>`).join('')}</details>`;
++  const setupExample = (grade, voice, issue = '') => {
++    const subjects = ['语 数 科 德', '语 数 科 德', '语 数 科 德 英', '语 数 科 德 英 计 外', '语 数 科 德 英 计 外', '语 数 科 德 英 计 外'];
++    return `<div class="ui-demo-head"><span>起始年级</span><span>四模式共用</span></div><div class="ui-demo-grades">${subjects.map((entry, i) => `<span${grade === i + 1 ? ' class="selected"' : ''}>${i + 1} 年级<small>${entry}</small></span>`).join('')}</div><div class="ui-demo-voice-row"><span>题目配音</span><span class="ui-demo-switch${voice ? ' on' : ''}">${voice ? '开启' : '关闭'}</span></div>${issue ? `<div class="ui-demo-alert">${issue}</div>` : ''}`;
++  };
++  const setupVariants = [
++    ['1–2 年级默认开', setupExample(2, true), '任何年级均可手动修改，仅在局前切换。'],
++    ['3 年级起默认关', setupExample(3, false), '配音设定只对本局生效。'],
++    ['无题／题量不足', setupExample(3, false, '当前范围题量不足，无法开局。请调整范围或题数。'), '开局前提示，不静默进入对局。'],
++    ['配音题不足', setupExample(2, true, '可配音题目不足，无法开局。请关闭配音或调整范围。'), '开启配音时，仅从有音频的题里抽取。']
++  ];
++  /* 同一组题面规则供四模式复用；配图和朗读可叠加，也可独立出现。 */
++  const pictureExample = (name, failed = false) => {
++    if (failed) return '<span class="ui-demo-img failed">图未加载</span>';
++    const icons = {
++      苹果: '<path d="M12 8c-2-3-8-3-8 3 0 5 4 11 8 8 4 3 8-3 8-8 0-6-6-6-8-3" fill="#b84b55"/><path d="M12 8q0-5 5-6" fill="none" stroke="#407c55" stroke-width="2"/>',
++      香蕉: '<path d="M4 5q2 14 14 8l2 2Q6 25 2 7Z" fill="#d29b27"/><path d="m18 13 3-2 1 2-2 2" fill="#725a34"/>',
++      梨: '<path d="M12 5c-3 0-3 4-6 7-4 5-1 9 6 9s10-4 6-9c-3-3-3-7-6-7" fill="#81943a"/><path d="M12 6q0-3 4-4" fill="none" stroke="#5e6929" stroke-width="2"/>'
++    };
++    return `<span class="ui-demo-img"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg></span>`;
++  };
++  const questionExample = ({ image = false, voice = false, broken = false, playerState = '' } = {}) => {
++    const stem = '下面哪种水果叫苹果？';
++    const options = ['香蕉', '苹果', '梨'];
++    return `<div class="ui-demo-head"><span>答题中</span><span class="ui-demo-clock"><i aria-hidden="true"></i>剩余 08 秒</span>${voice ? '<span class="ui-demo-voice">正在朗读题干</span>' : ''}</div><div class="ui-demo-stem"><span>${stem}</span>${image ? pictureExample('苹果', broken) : ''}</div><div class="ui-demo-options">${options.map((name) => `<span><em>${name}</em>${image ? pictureExample(name, broken) : ''}</span>`).join('')}</div>${playerState ? `<div class="ui-demo-players"><span>1P 作答中</span><span class="${playerState === '断流' ? 'is-paused' : 'is-recovering'}">2P ${playerState}</span><span>3P 作答中</span></div>` : ''}`;
++  };
++  const questionVariants = [
++    ['文字题', questionExample(), '题干与答案均以文字展示。'],
++    ['题干朗读', questionExample({ voice: true }), '仅自动朗读题干一次；倒计时继续，无重播操作。'],
++    ['题干／答案配图', questionExample({ image: true }), '答案文字与辅助图始终同显，关闭配音也不隐藏。'],
++    ['配音＋配图', questionExample({ image: true, voice: true }), '配图与配音互不影响。'],
++    ['图片加载失败', questionExample({ image: true, broken: true }), '保留题干与答案文字，图片位置显示占位，不打断作答。'],
++    ['音频播放失败', questionExample({ image: true }), '直接跳过朗读；题面与配图照常显示。']
++  ];
++  const interruptionVariants = [
++    ['单人断流', questionExample({ playerState: '断流' }), '对局不停，本题该玩家按未作答处理。'],
++    ['识别恢复', questionExample({ playerState: '已恢复 · 下题加入' }), '本题不补算，下一题恢复参与。']
++  ];
+   const uiPageById = new Map(UI_PAGE_OVERVIEW.map((page) => [page.id, page]));
+   /* 复用节点可从各模式局前路径直接跳到原卡片，避免统计与说明重复。 */
+   const renderUiPage = (page) => {
+     const stateClass = { '已存在': 'present', '部分存在': 'partial', '缺失': 'missing', '待确认': 'unknown' }[page.status] || 'unknown';
+     const extra = page.extra ? `<div class="ui-page-extra"><strong>${page.extra.title}</strong>${uiPreview(page.extra)}<div>${page.extra.note}</div></div>` : '';
+-    return `<article id="ui-${page.id}" class="ui-page-card ${stateClass}"><div>${uiPreview(page)}</div><details><summary><span class="ui-page-name"><strong>${page.title}</strong><span class="ui-page-state">${page.status}</span></span><p class="ui-page-brief">${page.modes} · ${page.type}</p><p class="ui-page-brief">查看触发、去向和依据 ›</p></summary><div class="ui-page-more"><div><strong>路径：</strong>${page.path}</div><div><strong>说明：</strong>${page.note}</div><div><strong>依据：</strong>${page.source}</div>${extra}${page.previewImage ? '<div>图片是本地 v1.17 旧菜单参考，不用于 v1.16 实现状态判断。</div>' : ''}</div></details></article>`;
++    const variants = [
++      page.id === 'PAGE-03' ? renderVariants('局前配置预览', setupVariants) : '',
++      page.id === 'PAGE-07' ? renderVariants('共用题面预览', questionVariants) : '',
++      page.id === 'PAGE-07' ? renderVariants('多人断流预览', interruptionVariants) : ''
++    ].join('');
++    const links = [
++      page.id === 'PAGE-02' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-03" data-ui-open="0" data-ui-select="2">查看题量不足示意</button>' : '',
++      UI_QUESTION_PAGES.has(page.id) && page.id !== 'PAGE-07' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-07" data-ui-open="0">查看共用题面预览</button>' : '',
++      UI_MULTIPLAYER_PAGES.has(page.id) && page.id !== 'PAGE-07' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-07" data-ui-open="1">查看断流预览</button>' : ''
++    ].join('');
++    return `<article id="ui-${page.id}" class="ui-page-card ${stateClass}"><div>${uiPreview(page)}</div><div><details><summary><span class="ui-page-name"><strong>${page.title}</strong><span class="ui-page-state">${page.status}</span></span><p class="ui-page-brief">${page.modes} · ${page.type}</p><p class="ui-page-brief">查看触发、去向和依据 ›</p></summary><div class="ui-page-more"><div><strong>路径：</strong>${page.path}</div><div><strong>说明：</strong>${page.note}</div><div><strong>依据：</strong>${page.source}</div>${extra}${page.previewImage ? '<div>图片是本地 v1.17 旧菜单参考，不用于 v1.16 实现状态判断。</div>' : ''}</div></details>${links}</div>${variants}</article>`;
+   };
+   const renderUiGroup = (group) => {
+     const count = group.stages.reduce((total, stage) => total + stage.pages.length, 0);
+@@ -351,13 +416,27 @@ document.addEventListener('DOMContentLoaded', () => {
+     <details class="ui-page-scope"><summary>规则待确认（不影响界面盘点）</summary><ul><li><strong>升学考试：</strong>专项稿 §7.1 写错题不计已答数，§7.2 表格有答错已答数 +1；「错满 3 立即结束」与「24 题且错 ≤3 可毕业」的交界也待定。</li><li><strong>毕业后去向：</strong>流程图有「考试通过 → 升学动画 → 继续」的连线，专项稿写学段毕业表演后结算。6／9／12 年级毕业后是结算还是续升待确认。</li><li><strong>毕业是否也播颁证：</strong>共用稿 §5.4 明列止步、考试失败在结算页内颁证，§6 表格另列「学段毕业共用流程」。毕业表演可确认在对局内，毕业后是否还播结算页内颁证未定。</li><li><strong>异常结算：</strong>升学成绩字段保留「异常中断」，但中途退出、全员断流明确作废，不结算；其他异常是否进结果页未定。</li><li><strong>平台与提示形式：</strong>暂停按键、全员断流等待上限、长时间单人断流的处理、合伙决胜前提示的展示形式待定。</li></ul></details>
+     <details class="ui-page-scope"><summary>统计口径与资料范围</summary><ul><li>页面、互动场景、独立过场、覆盖层和单次流程提示都列为节点；共享界面只计一次。结算页内颁证、题干、计时、答案块、角色动作、救援和单人断流标识跟随所属界面，不另计。中断作废仅记流程规则，原型的横屏提示也不纳入页面盘点。</li><li>局前顺序以《开局配置与准备需求》为准；结算后操作、表演、成绩字段和中断以《对局中断与结算需求 v1.0》为准。模式内玩法参考四份 v1.1 稿；本地 1099 流程图与历史讨论稿用于对照。当前不增设分队、角色选择、设置或帮助页。</li><li>实现状态以 ${UI_SOURCES.base} 源码为证据，不代表真机验收；缩略图为结构示意，旧菜单参考图单独标注。</li></ul></details>`;
+   uiPanel.addEventListener('click', (event) => {
++    const variant = event.target.closest('[data-ui-variant]');
++    if (variant) {
++      const group = variant.closest('.ui-variants');
++      const selected = variant.dataset.uiVariant;
++      group.querySelectorAll('[data-ui-variant]').forEach((button) => button.setAttribute('aria-pressed', String(button === variant)));
++      group.querySelectorAll('[data-ui-demo]').forEach((demo) => { demo.hidden = demo.dataset.uiDemo !== selected; });
++      return;
++    }
+     const jump = event.target.closest('[data-ui-jump]');
+     if (!jump) return;
+     const target = uiPanel.querySelector(`#ui-${jump.dataset.uiJump}`);
+     if (!target) return;
+     target.closest('.ui-page-group').open = true;
+-    target.querySelector('summary').focus({ preventScroll: true });
+-    target.scrollIntoView({ block: 'nearest' });
++    const preview = jump.dataset.uiOpen === undefined ? null : target.querySelectorAll('.ui-variants')[Number(jump.dataset.uiOpen)];
++    if (preview) {
++      preview.open = true;
++      if (jump.dataset.uiSelect) preview.querySelector(`[data-ui-variant="${jump.dataset.uiSelect}"]`)?.click();
++    }
++    const destination = preview || target;
++    destination.querySelector('summary').focus({ preventScroll: true });
++    destination.scrollIntoView({ block: 'nearest' });
+   });
+   resource.before(uiPanel);
+ 
+@@ -369,15 +448,15 @@ document.addEventListener('DOMContentLoaded', () => {
+   heading.id = 'requirementTreeTitle';
+   heading.textContent = '全局需求树';
+   const caption = document.createElement('p');
+-  caption.textContent = '局前以开局配置稿为准，结算和中断以共用稿 v1.0 为准；四份模式稿 v1.1 补充各自玩法。实现状态对照已提交游戏 v1.16（2b55ec4），不代表真机验收。';
++  caption.textContent = '局前以开局配置稿为准，结算和中断以共用稿 v1.0 为准；四份模式稿 v1.1 补充各自玩法。实现状态对照已提交游戏 v1.16（2b55ec4）；「待移植」为主机相关需求，统一在移植阶段处理，不计入网页阶段的待确认。';
+   section.append(heading, caption);
+-  const statuses = ['已实现', '部分实现', '未实现', '待确认'];
+-  const stateClasses = { '已实现': 'req-done', '部分实现': 'req-partial', '未实现': 'req-unimplemented', '待确认': 'req-unknown' };
++  const stateClasses = Object.fromEntries(REQUIREMENT_STATES.map(({ label, css }) => [label, css]));
++  const attentionStates = new Set(REQUIREMENT_STATES.filter(({ attention }) => attention).map(({ label }) => label));
+   const filterLabel = document.createElement('label');
+   filterLabel.className = 'req-filter';
+   filterLabel.append('状态筛选');
+   const filter = document.createElement('select');
+-  [['all', '全部'], ['attention', '需关注（未实现、部分实现、待确认）'], ...statuses.map((status) => [status, status])].forEach(([value, text]) => {
++  [['all', '全部'], ['attention', `需关注（${[...attentionStates].join('、')}）`], ...REQUIREMENT_STATES.map(({ label }) => [label, label])].forEach(([value, text]) => {
+     const option = document.createElement('option');
+     option.value = value;
+     option.textContent = text;
+@@ -401,20 +480,14 @@ document.addEventListener('DOMContentLoaded', () => {
+     title.textContent = group.title;
+     const counts = document.createElement('span');
+     counts.className = 'req-counts';
+-    ['未实现', '部分实现', '待确认'].forEach((status) => {
++    REQUIREMENT_STATES.forEach(({ label: status, css }) => {
+       const count = group.items.filter((item) => item[1] === status).length;
+       if (!count) return;
+       const badge = document.createElement('span');
+-      badge.className = `req-count ${stateClasses[status]}`;
++      badge.className = `req-count ${css}`;
+       badge.textContent = `${status} ${count}`;
+       counts.appendChild(badge);
+     });
+-    if (!counts.childElementCount) {
+-      const badge = document.createElement('span');
+-      badge.className = 'req-count req-done';
+-      badge.textContent = '已实现';
+-      counts.appendChild(badge);
+-    }
+     summary.append(title, counts);
+     const list = document.createElement('ul');
+     const entries = [];
+@@ -445,7 +518,8 @@ document.addEventListener('DOMContentLoaded', () => {
+     groups.forEach(({ details, entries }) => {
+       let matches = 0;
+       entries.forEach(({ item, status }) => {
+-        const visible = filter.value === 'all' || (filter.value === 'attention' ? status !== '已实现' : status === filter.value);
++        const visible = filter.value === 'all'
++          || (filter.value === 'attention' ? attentionStates.has(status) : status === filter.value);
+         item.hidden = !visible;
+         if (visible) matches += 1;
+       });
+@@ -475,9 +549,9 @@ document.addEventListener('DOMContentLoaded', () => {
+   dashboard.setAttribute('aria-label', '工作台模块');
+   const requirementItems = REQUIREMENT_TREE.flatMap((group) => group.items);
+   const requirementCount = requirementItems.length;
+-  const requirementDistribution = [
+-    ['已实现', 'done'], ['部分实现', 'partial'], ['未实现', 'missing'], ['待确认', 'unknown']
+-  ].map(([label, color]) => ({ label, color, count: requirementItems.filter((item) => item[1] === label).length }));
++  const requirementDistribution = REQUIREMENT_STATES.map(({ label, color }) => ({
++    label, color, count: requirementItems.filter((item) => item[1] === label).length
++  }));
+   const trackerDistribution = [
+     [STATUS.VERIFIED, 'done'], [STATUS.DONE, 'complete'], [STATUS.ACTIVE, 'partial'],
+     [STATUS.TODO, 'missing'], [STATUS.LATER, 'unknown']
+@@ -519,7 +593,7 @@ document.addEventListener('DOMContentLoaded', () => {
+   back.className = 'module-back';
+   back.textContent = '← 返回工作台首页';
+   back.hidden = true;
+-  dashboard.before(back);
++  uiPanel.before(back);
+   const panels = [section, resource, tracker, uiPanel];
+   let lastCard = null;
+   const showPanel = (panel) => {
+@@ -527,8 +601,8 @@ document.addEventListener('DOMContentLoaded', () => {
+     project.hidden = Boolean(panel);
+     back.hidden = !panel;
+     panels.forEach((item) => { item.hidden = item !== panel; });
+-    if (panel) back.focus();
+-    else if (lastCard) lastCard.focus();
++    if (panel) back.focus({ preventScroll: true });
++    else if (lastCard) lastCard.focus({ preventScroll: true });
+   };
+   const panelFromState = (state) => state && state.workbenchPanel
+     ? panels.find((panel) => panel.id === state.workbenchPanel) || null
+diff --git a/03_代码/src/workbench/resource-data.js b/03_代码/src/workbench/resource-data.js
+index 494128c..9a3dbf6 100644
+--- a/03_代码/src/workbench/resource-data.js
++++ b/03_代码/src/workbench/resource-data.js
+@@ -1,17 +1,29 @@
+ /* 资源目录：稳定 ID 与路径用于后续查找、预览和替换。 */
+ const RESOURCE_CATEGORIES = [
+   { id: 'character', name: '角色', description: '游戏内绘制的小鸟角色及配色；预览副本，当前渲染仍由游戏代码执行。' },
+-  { id: 'animation', name: '动画', description: '答题跳跃、庆祝、撞击等动作；当前由游戏代码驱动，资源入口先登记原实现位置。' },
++  { id: 'animation', name: '动画', description: '按角色动作、对象与场景、过场、页内动效登记；区分 v1.16 程序表现与策划缺口。' },
+   { id: 'expression', name: '表情', description: '角色的正常、答对及答错表情，当前由程序绘制。' },
+   { id: 'accessory', name: '配件', description: '角色造型中由程序绘制的配件图层，并非独立素材。' },
+   { id: 'scene', name: '场景', description: '游戏 Canvas 绘制场景；当前由代码绘制，后续可在此增加场景快照和替换版本。' },
+-  { id: 'icon', name: '题目图标', description: '30 个看图题 SVG 图标；从游戏内联图标源生成可浏览的标准 SVG 副本，不改变游戏引用。' },
++  { id: 'icon', name: '图标', description: '30 个看图题 SVG 预览副本与 7 个待制作的局前科目图标，分组登记。' },
+   { id: 'ui', name: 'UI', description: '游戏题目栏、答案块、计分卡等界面；现有实现为 HTML/CSS，可从此查看游戏页面。' },
+   { id: 'audio', name: '音频', description: '倒计时音频文件与 Web Audio 程序合成音效。' },
+   { id: 'question', name: '题库', description: '题目目前以内嵌数据存在游戏主文件；此入口指向实际运行源，未复制或改写题库。' },
+   { id: 'recommendation', name: '建议待确认', description: '盘点中提出的建议，并非已确认需求；交付规格待确认。' },
+   { id: 'mode', name: '模式缺口', description: '新模式相关资源坑位；表现形式及资源明细待确认。' }
+ ];
++const RESOURCE_GAME_BASE = '已提交 v1.16（2b55ec4）';
++const PLANNING_SOURCE = {
++  home:'《游戏主界面需求 v1.0》', setup:'《开局配置与准备需求 v1.0》', result:'《对局中断与结算需求 v1.0》',
++  height:'《模式设计：冲顶大战 v1.1》', team:'《模式设计：2v2 协作对战 v1.1》',
++  school:'《模式设计：升学模式 v1.1》', quiz:'《竞技模式设计说明 v1.1》'
++};
++const PLANNED_RESOURCE_FORMATS = {
++  animation:'动效需求', audio:'音频需求', icon:'科目图标', scene:'场景表现', ui:'界面组件／状态', mode:'模式需求'
++};
++const plannedResources = (category, group, source, entries) => entries.map(([id,name,note, format]) => ({
++  id, name, category, group, source, note, format:format || PLANNED_RESOURCE_FORMATS[category], status:'缺失', planningGap:true, previewKind:'无独立预览'
++}));
+ const RESOURCES = [
+   ...[
+     ['CHAR-BIRD-YELLOW', '小鸟角色·黄色', 'character', '游戏代码：B9.yellow / birdDraw()', '程序绘制', '../index.html'],
+@@ -48,9 +60,15 @@ const RESOURCES = [
+     ['SCENE-01','清晨的草地','morning'],['SCENE-02','正午的湖畔','noon'],['SCENE-03','黄昏的山谷','dusk'],['SCENE-04','傍晚的海边','evening'],['SCENE-05','雪后的原野','snow']
+   ].map(([id,name,key])=>({id,name,category:'scene',source:'游戏代码：SCENES[] / Canvas 场景快照',format:'PNG 场景预览',path:'../index.html',status:'待确认',preview:`../assets/scenes/${key}.png`,previewKind:'程序绘制快照',archivePath:`../../../05_资产管理/美术/场景/预览/${key}.png`,note:'预览 PNG 为程序绘制快照，不是游戏运行依赖的场景素材。'})),
+   ...[
+-    ['UI-QUESTION','题目栏与计时条','game-question-live.png'],['UI-ANSWER','答案盲盒','game-question-live.png'],['UI-SCORE','玩家计分卡','game-question-live.png'],['UI-MENU','游戏菜单与设置','game-menu-live.png'],
+-    ['UI-ROUND','关卡过场卡片',''],['UI-RESULT','结算界面',''],['UI-FINALE','冠军登场界面',''],['UI-BOTTOM','底部信息栏',''],['UI-ROTATE','竖屏提示',''],['UI-FLOAT','答题飘字反馈','']
+-  ].map(([id,name,image])=>({id,name,category:'ui',source:'游戏界面由 index.html 内联 HTML/CSS 实现',format:'网页界面',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'独立 UI 源素材及交付规格待确认。'})),
++    ['UI-QUESTION','题目栏与计时条'],['UI-ANSWER','答案盲盒'],['UI-SCORE','玩家计分卡'],['UI-MENU','游戏菜单与设置'],
++    ['UI-BOTTOM','底部信息栏'],['UI-FLOAT','答题飘字反馈']
++  ].map(([id,name])=>({id,name,category:'ui',source:'游戏界面由 index.html 内联 HTML/CSS 实现',format:'网页界面',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'独立 UI 源素材及交付规格待确认。'})),
++  ...[
++    ['UI-ROUND','知识抢答·开场与关卡过场','roundCard／rcMask','v1.16 开局与每跨 12 轮使用同一套暗场和关卡卡片；不是四模式的局前配置动效或升年级过场。'],
++    ['UI-FINALE','知识抢答·冠军登场表演','startFinale()／drawFinale()','v1.16 放大冠军鸟悬浮拍翅，搭配王冠和彩带，最长约 4.2 秒；同分冠军合并展示。使用已有角色组合表现，不新增独立庆祝素材。'],
++    ['ANIM-RESULT-REVEAL','结算成绩区淡入／展开','startFinale()／skipFinale()／#result.dimmed','v1.16 知识抢答实现冠军表演淡出与小红花榜淡入；其他模式及颁证后展开成绩的接入尚未实现。']
++  ].map(([id,name,method,note])=>({id,name,category:'animation',group:id==='ANIM-RESULT-REVEAL'?'页内动效':'过场',source:`${RESOURCE_GAME_BASE}：${method}`,format:'程序动画',path:'../index.html',status:'程序表现待抽离',previewKind:'无独立预览',note})),
++  {id:'UI-RESULT',name:'知识抢答·小红花结算界面',category:'ui',group:'结算与中断状态',source:`${RESOURCE_GAME_BASE}：finish()／#rankList`,format:'网页界面',path:'../index.html',status:'程序表现待抽离',previewKind:'无独立预览',note:'v1.16 已有小红花榜，第一行金色高亮；同分冠军会在表演中合并，但榜单仍逐行顺序编号。四模式通用焦点和返回流程另见 UI-RESULT-OPERATIONS。'},
+   ...[
+     ['UI-SOURCE-RECOMMEND','UI 独立源文件归档建议','待确认是否需要独立 UI 设计稿/切图；现有游戏界面由 HTML/CSS 实现。'],
+     ['ICON-SPEC-RECOMMEND','题目图标规格确认建议','待确认 SVG 图标的交付规范与导出要求；当前目录不据此假定尺寸、色彩或命名参数。'],
+@@ -76,13 +94,97 @@ const RESOURCES = [
+     ['ANIM-QUESTION-REVEAL','题干与答案块错落展示','animation','程序表现待抽离','v1.16 已实现题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效；属于题目呈现动效，不是角色动画。本次题库需求未新增角色动画。']
+   ].map(([id,name,category,status,note])=>({id,name,category,status,note,source:'《题库与题目呈现需求 v1.0》及已提交 v1.16',format:category==='animation'?'程序动画':'需求功能/资源',path:'../index.html',previewKind:category==='animation'?'v1.16 程序表现':'无独立预览'})),
+   ...[
+-    ['MODE-SELECT','模式选择界面','四种模式选择尚未实现，界面及素材待确认。'],
+-    ['MODE-2V2','2V2 分队、生命及复活表现','分队、生命与复活未实现；具体素材、规则待确认。'],
+-    ['MODE-HEIGHT','一站到底高度及排名表现','高度与排名未实现；具体素材与模式名称待确认。'],
+-    ['MODE-PROMOTION','升学阶段与晋升表现','阶段晋升、题库切换和升学动画未实现；具体素材待确认。'],
+-    ['MODE-GRADUATE','升学毕业与止步表现','毕业、止步与结束表演未实现；具体素材待确认。'],
+-    ['MODE-RESULT','新模式结算界面','目前仅有竞技结果流程；新模式结算表现待确认。']
+-  ].map(([id,name,note])=>({id,name,category:'mode',status:'待确认',note,source:'REQUIREMENT_TREE：新模式待开发',format:'待确认',path:'../index.html',previewKind:'无预览'})),
++    ['MODE-SELECT','四模式选择入口','v1.16 只有单一竞技配置菜单。四入口主题与焦点见 UI-MODE-FOCUS；选中角色动效见 ANIM-MENU-SELECT。',PLANNING_SOURCE.home],
++    ['MODE-2V2','合伙竞答（2v2）分队与对局状态','v1.16 无固定红蓝组、个人生命、队伍能量或救援进度；角色动作、拳头与方块特效分开登记。',PLANNING_SOURCE.team],
++    ['MODE-HEIGHT','冲顶大战高度与排名表现','v1.16 无目标级数、台阶升降、全员同屏镜头或按最终级数排名；含目标提示、玩家身份与级数等页内状态。主界面入口名称为「答题冲顶」。',PLANNING_SOURCE.height],
++    ['MODE-PROMOTION','升学挑战年级与考试状态','v1.16 无年级进度、升年级与毕业考试；普通进度和考试错题额度分别呈现，过场另列。',PLANNING_SOURCE.school],
++    ['MODE-GRADUATE','升学挑战毕业、止步与颁证流程','v1.16 无毕业、止步颁证与成长记录；毕业表演在对局内，颁证在结算页，证书底板另列。',PLANNING_SOURCE.school],
++    ['MODE-RESULT','新模式的结算成绩区','v1.16 只有知识抢答小红花榜；冲顶级数榜、合伙队伍／个人结果（含平局）、升学成长记录与证书呈现尚缺。此处登记成绩区，不重复建结算页或动画。',PLANNING_SOURCE.result]
++  ].map(([id,name,note,source])=>({id,name,category:'mode',status:'缺失',note,source,format:'模式需求',previewKind:'无预览'})),
++  ...plannedResources('ui','主界面状态',PLANNING_SOURCE.home,[
++    ['UI-MODE-FOCUS','四个模式入口的聚焦与选中状态','四个主题入口共用状态规则：选中底框抬高，旧入口底框和小鸟恢复，新入口同步切换；首次默认知识抢答，从首个配置环节返回时恢复原焦点。不是四张独立页面。']
++  ]),
++  ...plannedResources('animation','角色动作',PLANNING_SOURCE.home,[
++    ['ANIM-MENU-SELECT','主界面小鸟选中动作','仅当前选中入口播放，四组主题角色表现是否复用、具体动作与时长待设计；底框抬高归 UI-MODE-FOCUS，不计入角色动作。']
++  ]),
++  ...plannedResources('ui','局前配置',PLANNING_SOURCE.setup,[
++    ['UI-SETUP-OPTIONS','局前配置选项及焦点状态','题数、目标级数、起始年级和人数依模式分步呈现，覆盖未选中、聚焦和已确认。v1.16 的同页人数、轮次和年级按钮可作组件参考，不等同于新流程。'],
++    ['UI-SETUP-GRADE-CARDS','起始年级页卡','六个年级页卡，按题库实际覆盖显示科目缩略图；复用七科目图标，不为每个年级另制图标。v1.16 为文字多选，不是页卡。'],
++    ['UI-SETUP-MOTION-READY','体感准备区及角色展示状态','涵盖等待识别、已识别、已准备及自动分配角色的展示；合伙竞答附固定分队标识，不设自由分队或独立选角页。'],
++    ['UI-SETUP-SUBJECT-BRICK','科目砖滚动区与站位','仅知识抢答在体感准备后使用；科目砖复用答案方块视觉，使用七科图标，最多四块落位。v1.16 仅有文字科目选择，不含体感选科。']
++  ]),
++  ...plannedResources('animation','对象与场景动效',PLANNING_SOURCE.setup,[
++    ['ANIM-SETUP-SUBJECT-BRICK','科目砖循环滚动、选中上移与固定','科目砖从左向右循环，经玩家头顶，被撞选后上移固定并离开滚动队列。使用同一套科目砖，不将各科、各玩家的相同表现重复登记。']
++  ]),
++  ...plannedResources('animation','角色动作',PLANNING_SOURCE.setup,[
++    ['ANIM-SETUP-SUBJECT-LAND','体感选科角色上砖落位','顶科目砖的起跳可评估复用现有跳跃；新缺口为角色落到并站在自己的科目砖上，等待其他人。不是科目砖本身的上移动效。']
++  ]),
++  ...plannedResources('icon','科目图标',PLANNING_SOURCE.setup,[
++    ['ICON-SUBJECT-CHINESE','科目图标·语文'], ['ICON-SUBJECT-MATH','科目图标·数学'], ['ICON-SUBJECT-SCIENCE','科目图标·科学'],
++    ['ICON-SUBJECT-MORALS','科目图标·品德'], ['ICON-SUBJECT-ENGLISH','科目图标·英语'],
++    ['ICON-SUBJECT-COMPUTER','科目图标·计算机'], ['ICON-SUBJECT-EXTRA','科目图标·课外']
++  ].map(([id,name])=>[id,name,'起始年级页卡缩略图与体感选科科目砖共用；v1.16 科目入口是文字，不得把现有看图题 SVG 当作这套图标。'])),
++  ...plannedResources('animation','角色动作',PLANNING_SOURCE.height,[
++    ['ANIM-HEIGHT-FLY-HIT','冲顶大战·飞行撞击','高处轻跳可评估复用现有跳跃；新增的是低处角色随高度差奋力飞向自己的方块并撞击，最长 3 秒。开盒和彩纸、撞错震动参见已有正确／错误盲盒反馈，不按飞行时长切分动作。'],
++    ['ANIM-HEIGHT-RISE-LAND','冲顶大战·答对下落并落稳上一级','全部已触发的撞击表演完成并统一揭晓后，答对者从答案方块处下落并落稳在上一级。'],
++    ['ANIM-HEIGHT-FALL-LAND','冲顶大战·答错下落并落稳下一级','全部已触发的撞击表演完成并统一揭晓后，答错者下落到下一级；须区别于答对下落。等待下落是流程状态，未撞保持原位，不新增动作。']
++  ]),
++  ...plannedResources('scene','冲顶大战场景',PLANNING_SOURCE.height,[
++    ['SCENE-HEIGHT-STEPS','冲顶大战·飞升台阶与高度环境','台阶、远近景和低处到高空的背景作为同一飞升场景系统；现有场景可评估复用，不按台阶级数重复列图。']
++  ]),
++  ...plannedResources('animation','对象与场景动效',PLANNING_SOURCE.height,[
++    ['ANIM-HEIGHT-CAMERA','冲顶大战·镜头平滑跟随与拉远','各角色落稳后才平滑调整统一镜头，让全员同屏；题干、时钟与答案仍保持可读。属于镜头／场景动效，不是角色缩放动作。']
++  ]),
++  ...plannedResources('animation','角色动作',PLANNING_SOURCE.team,[
++    ['ANIM-TEAM-TAKE-HIT','合伙竞答·受击反馈','同一项登记拳头命中与方块砸中两种来源的角色受击，变体及复用待视觉设计；主动撞错可参考 v1.16 的答错姿势及表情，不重复列对象动作。'],
++    ['ANIM-TEAM-REVIVE','合伙竞答·复活回归','救援达标且比赛继续时，角色在下一题以 1 点生命回归。待救援姿态和救援进度属于页内状态，不与复活动作混算。']
++  ]),
++  ...plannedResources('ui','对局状态',PLANNING_SOURCE.team,[
++    ['UI-TEAM-RESCUE-STATE','合伙竞答·待救援与待复活状态','在原位保留队伍标识，清楚区分在场、待救援、下一题待回归；待救援者不生成可作答方块，显示救援进度及门槛。不列为独立动画或页面。'],
++    ['UI-TEAM-SUDDEN-DROP','合伙竞答·第 25 题阶段提示','第 25 题前提示正确方块不撞就会下落；之后保留阶段标识，并区分不同伤害来源。不是独立页面。']
++  ]),
++  ...plannedResources('animation','对象与场景动效',PLANNING_SOURCE.team,[
++    ['ANIM-TEAM-FIST','合伙竞答·伸缩拳头充能与出拳','两队共用同类装置：答对为对手上方拳头充能，单方蓄满后向目标出拳；充能位置、形态及遮挡处理待设计。不是小鸟的出拳动作。'],
++    ['ANIM-TEAM-CANCEL','合伙竞答·同题进攻抵消','双方同题充满时两个进攻抵消，显示提示，不播放任何玩家的进攻受击。具体表现待设计，不预设拳头实体互撞。'],
++    ['ANIM-TEAM-BOX-DROP','合伙竞答·未撞正确方块掉落','第 25 题起，仅倒计时结束时未撞掉的正确答案方块落下；复用既有答案方块，不新加一个对象。方块下落与小鸟受击是不同表现。']
++  ]),
++  ...plannedResources('audio','合伙竞答反馈音效',PLANNING_SOURCE.team,[
++    ['AUD-TEAM-ATTACK','合伙竞答·拳头进攻音效','区分充能、出拳与命中反馈；现有程序答题音效不能证明团队进攻音效已实现，拆分规格待定。'],
++    ['AUD-TEAM-CANCEL','合伙竞答·进攻抵消音效','区分进攻抵消与单方命中，音色和音效数量待设计。'],
++    ['AUD-TEAM-BOX-DROP','合伙竞答·方块掉落音效','用于正确方块在决胜阶段的下落及命中；实际音效拆分待定。'],
++    ['AUD-TEAM-RESCUE','合伙竞答·救援与复活音效','区分救援反馈和攻击／掉落，实际音效拆分待定。']
++  ]),
++  ...plannedResources('animation','角色动作',`${PLANNING_SOURCE.height}、${PLANNING_SOURCE.team}及${PLANNING_SOURCE.result}`,[
++    ['ANIM-RESULT-WIN-CELEBRATE','冲顶大战／合伙竞答·胜利庆祝','优先评估复用知识抢答已有冠军悬浮、拍翅与开心表情；v1.16 不具备冲顶并列、胜队或平局两队庆祝的整合，四配色不重复建项。'],
++    ['ANIM-RESULT-RELUCTANT-CELEBRATE','冲顶大战／合伙竞答·不情愿的庆祝','未获胜玩家或队伍略带不情愿地参与庆祝，保持轻松；两模式共用坑位。平局两队共同庆祝，不播放此动作。']
++  ]),
++  ...plannedResources('animation','过场',PLANNING_SOURCE.result,[
++    ['ANIM-FINALE-HEIGHT','冲顶大战·胜负表演过场','单人或并列冠军庆祝，其他玩家不情愿庆祝；串联共用庆祝动作后进入成绩区。'],
++    ['ANIM-FINALE-TEAM','合伙竞答·胜负／平局表演过场','胜队两人庆祝、败队不情愿庆祝；平局两队共同庆祝。串联共用动作，不按队色重复建资产。']
++  ]),
++  ...plannedResources('animation','过场',PLANNING_SOURCE.school,[
++    ['ANIM-SCHOOL-PROMOTION','升学挑战·升年级过场','普通年级达标、揭晓后，轻量成绩单提示升入下一年级，随后年级进度归零。不是 v1.16 竞技分关卡片，可评估复用过场结构。'],
++    ['ANIM-SCHOOL-GRADUATE','升学挑战·学段毕业表演','毕业考试通过后，在对局内播放毕业表演；16 年级大学毕业是本局终点，较低学段表演后进入结算或继续升学待确认。四学段复用程度待设计，不与结算页颁证动效混计。']
++  ]),
++  ...plannedResources('ui','对局状态',PLANNING_SOURCE.school,[
++    ['UI-SCHOOL-ENTRY','升学挑战·入学／年级／考试开始提示','提示年级、目标和操作；考试准备说明考试资源，不把入学标题视为另一个结算页。'],
++    ['UI-SCHOOL-ANSWER-SELECTION','升学挑战·答案选择与揭示状态','单人先左右移动选择再跳跃提交；初始无选项、选中及锁定揭示均为答题页内状态。复用答案盲盒视觉。']
++  ]),
++  ...plannedResources('animation','页内动效',`${PLANNING_SOURCE.school}及${PLANNING_SOURCE.result}`,[
++    ['ANIM-SCHOOL-CERTIFICATE','升学挑战·结算页颁证动效','普通年级止步或毕业考试失败在成绩区展开前播放；通用颁证表现复用，不按学段拆成四段。毕业表演仍在对局内另列。']
++  ]),
++  ...plannedResources('ui','升学证书底板',`${PLANNING_SOURCE.school}及${PLANNING_SOURCE.result}`,[
++    ['UI-CERTIFICATE-PRIMARY','小学证书底板','同学段各年级共用，明确标注小学及对应年级。','证书底板'],
++    ['UI-CERTIFICATE-MIDDLE','初中证书底板','同学段各年级共用，明确标注初中及对应年级。','证书底板'],
++    ['UI-CERTIFICATE-HIGH','高中证书底板','同学段各年级共用，明确标注高中及对应年级。','证书底板'],
++    ['UI-CERTIFICATE-UNIVERSITY','大学证书底板','同学段各年级共用，明确标注大学及对应年级。','证书底板'],
++    ['UI-CERTIFICATE-ENCOURAGEMENT','鼓励奖状','从起始年级挑战但尚未完成任何年级时使用，不标注年级。','奖状底板']
++  ]),
++  ...plannedResources('ui','结算与中断状态',PLANNING_SOURCE.result,[
++    ['UI-RESULT-OPERATIONS','通用结算操作及焦点状态','再来一局为默认焦点并重走完整配置；返回主界面恢复本模式焦点。v1.16 已有两个按钮，但再来一局直接开新局，返回旧配置菜单，不是此状态与流程。'],
++    ['UI-PAUSE','对局暂停界面','继续或结束本局返回主界面，暂停冻结题目、倒计时和动画；退出作废不结算，不另建中断提示页。'],
++    ['UI-MOTION-DROPOUT','体感断流与恢复状态','在玩家位置显示识别丢失和恢复，不作为独立页面；全员断流按中止处理，不展示结算。']
++  ]),
+   ...[
+     ['UI-PREVIEW','游戏界面预览','游戏运行入口','HTML/CSS + Canvas'],
+     ['SCENE-PREVIEW','游戏场景预览','SCENES[] / Canvas 渲染','程序绘制'],
+@@ -98,15 +200,20 @@ RESOURCES.push(...Object.entries(ICON_RESOURCE_NAMES).map(([key,name],index)=>({
+   id:`ICON-${String(index+1).padStart(3,'0')}`, name, category:'icon', source:`ICONS.${key}（游戏内联 SVG）`, format:'SVG 预览副本', status:'待确认', previewKind:'内联图标 SVG 副本', note:'游戏实际使用主文件内联 SVG；此文件为可浏览副本，交付规格待确认。', path:`../assets/icons/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`, archivePath:`../../../05_资产管理/美术/图标/图标库/${({apple:'fruit',banana:'fruit',watermelon:'fruit',carrot:'fruit',sun:'nature',moon:'nature',star:'nature',cloud:'nature',tree:'nature',flower:'nature',cat:'animal',dog:'animal',bird:'animal',fish:'animal',rabbit:'animal',panda:'animal',duck:'animal',frog:'animal',butterfly:'animal',bee:'animal',car:'object',boat:'object',plane:'object',train:'object',house:'object',book:'object',pencil:'object',umbrella:'object',ball:'object',balloon:'object'})[key]}/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`, preview:`../assets/icons/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`
+ })));
+ 
+-/* 对照已发布的上一版盘点，复核题干配音与外置图片需求的资源状态。 */
+-const QUESTION_STATUS_REVIEW_BASE = 'fc40dc54408adb8582603f599263df8ac07fb773';
+-const QUESTION_REVIEW_IDS = new Set(['Q-VOICE','UI-QUESTION-AUDIO','UI-PROMPT-IMAGE','UI-ANSWER-IMAGE']);
++/* 仅复核定义与关联文件均未改变的旧节点；本次新增节点直接声明状态。 */
++const RESOURCE_STATUS_REVIEW_BASE = 'f3fc58c9d4a25f7806f079f06a4b8a4be597477e';
++const RESOURCE_REVIEW_IDS = new Set([
++  'Q-IMAGE-INLINE','Q-IMAGE-EXTERNAL','Q-ANSWER-IMAGE','Q-VOICE','UI-QUESTION-AUDIO','AUD-QUESTION-VOICE',
++  'UI-PROMPT-IMAGE','UI-ANSWER-IMAGE','UI-QUESTION-POOL-GUARD','ANIM-QUESTION-REVEAL',
++  'ANIM-BOX-HIT','ANIM-BOX-MISS','UI-ANSWER','UI-MENU','AUD-TIMER-LOOP',
++  'AUD-SFX-CORRECT','AUD-SFX-WRONG','AUD-SFX-WIN','AUD-SFX-LEVEL','AUD-SFX-FINALE'
++]);
+ for (const resource of RESOURCES) {
+-  if (resource.category === 'icon' || (resource.category === 'audio' && resource.id.startsWith('AUD-SFX-'))) resource.status = '程序表现待抽离';
++  if (/^ICON-\d{3}$/.test(resource.id) || (resource.category === 'audio' && resource.id.startsWith('AUD-SFX-'))) resource.status = '程序表现待抽离';
+   if (['character', 'scene', 'accessory', 'animation', 'expression', 'ui'].includes(resource.category) && !resource.id.endsWith('PREVIEW') && (!resource.status || resource.status === '待确认')) resource.status = '程序表现待抽离';
+   if (!resource.status) resource.status = '待确认';
+-  if (QUESTION_REVIEW_IDS.has(resource.id)) resource.reviewBase = QUESTION_STATUS_REVIEW_BASE;
++  if (RESOURCE_REVIEW_IDS.has(resource.id)) resource.reviewBase = RESOURCE_STATUS_REVIEW_BASE;
+   if (resource.id === 'AUD-TIMER-LOOP') { resource.status = '已接入'; resource.actualParams = '游戏运行时循环播放；播放音量设置为 1.0。'; resource.note = '已提交 v1.16 通过 audio 元素引用 timer-loop.mp3。'; }
+   if (!resource.note) resource.note = '游戏运行入口预览，不是独立素材；盘点以已提交 v1.16 为准。';
+-  if (['character','animation','expression'].includes(resource.category)) resource.suggestedParams = '建议方案待确认：身体与表情独立制作序列帧，尺寸、帧率及时长待确认。';
++  if (['character','expression'].includes(resource.category) || /^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-/.test(resource.id) || resource.id.startsWith('ANIM-BOX-') || resource.id === 'ANIM-QUESTION-REVEAL') resource.suggestedParams = '建议方案待确认：身体与表情独立制作序列帧，尺寸、帧率及时长待确认。';
+ }
+diff --git a/03_代码/src/workbench/resource-view.js b/03_代码/src/workbench/resource-view.js
+index 908a272..d6062f9 100644
+--- a/03_代码/src/workbench/resource-view.js
++++ b/03_代码/src/workbench/resource-view.js
+@@ -9,14 +9,18 @@
+   let inventoryRecords = new Map();
+   let changedIds = new Set();
+   const allowedStatuses = ['已接入','有素材未接入','程序表现待抽离','缺失','待确认'];
+-  const statusOf = (item) => allowedStatuses.includes(inventoryRecords.get(item.id)?.status) ? inventoryRecords.get(item.id).status : '待确认';
++  const declaredStatusOf = (item) => allowedStatuses.includes(item.status) ? item.status : '待确认';
++  const statusOf = (item) => {
++    const record = inventoryRecords.get(item.id);
++    return allowedStatuses.includes(record?.status) ? record.status : '待确认';
++  };
+   const groupStats = (items) => {
+     const labels = [['缺失', '缺失'], ['有素材未接入', '未接入'], ['程序表现待抽离', '待抽离'], ['待确认', '待确认']];
+     const counts = labels.map(([status, label]) => [label, items.filter((item) => statusOf(item) === status).length]).filter(([, count]) => count > 0);
+     return `<span class="tree-count">${items.length} 项</span>${counts.length ? `<span class="tree-stats">${counts.map(([label, count]) => `${label} ${count}`).join(' · ')}</span>` : ''}`;
+   };
+   const roleOf = (item) => { const role = item.roleName || item.role || item.character || (item.id.startsWith('CHAR-BIRD-') ? item.id.slice(10).toLowerCase() : item.category === 'character' ? item.name : '通用资源'); return ({yellow:'黄色小鸟',teal:'青绿色小鸟',blue:'蓝色小鸟',purple:'紫色小鸟'})[role] || role; };
+-  const groupOf = (item) => item.id === 'ANIM-QUESTION-REVEAL' ? '题目呈现动效' : item.id.startsWith('ANIM-BOX-') ? '对象反馈' : item.group || ({character:'角色造型',animation:'身体动作',expression:'表情',accessory:'配件'}[item.category] || (RESOURCE_CATEGORIES.find((category) => category.id === item.category) || {}).name || '其他');
++  const groupOf = (item) => item.group || (item.id === 'ANIM-QUESTION-REVEAL' ? '页内动效' : item.id.startsWith('ANIM-BOX-') ? '对象与场景动效' : /^ICON-\d{3}$/.test(item.id) ? '看图题图标' : ({character:'角色造型',animation:'角色动作',expression:'表情',accessory:'配件'}[item.category] || RESOURCE_CATEGORIES.find((category) => category.id === item.category)?.name || '其他'));
+   const openGroups = new Set();
+   // 表情按状态横向对比；配件按佩戴位置分组，不暗示四个角色复用同一配件。
+   const expressionGroups = [
+@@ -62,13 +66,17 @@
+   };
+   const cardMarkup = (item) => {
+     const [snapshot, snapshotKind] = programPreview(item);
+-    const note = item.status === '缺失' ? item.note || '' : ['character','scene','expression'].includes(item.category) && item.preview ? '程序绘制快照 · 非独立正式素材' : item.category === 'icon' ? '程序图标导出副本 · 非独立正式素材' : ['ui','animation','expression','accessory'].includes(item.category) || item.type === '程序绘制' || item.type === '程序动画' || item.format === 'Web Audio 合成' ? '程序表现 · 非独立正式素材' : item.note || '';
++    const status = statusOf(item);
++    const declared = declaredStatusOf(item);
++    const note = status === '程序表现待抽离' ? '程序表现 · 非独立正式素材' : status === '缺失' ? '基线未发现对应实现或正式素材' : '';
+     const preview = previewMarkup(item, snapshot, snapshotKind);
+     const itemNote = /^FACE-(YELLOW|TEAL|BLUE|PURPLE)-SAD$/.test(item.id) ? '答错表情及头顶鼓包由代码绘制；当前无单独表情文件。基于 v1.16，后续变化需复核。' : item.note;
+-    const status = statusOf(item);
++    const hasInventoryRecord = inventoryRecords.has(item.id);
++    const statusNote = item.planningGap ? `策划缺口（${RESOURCE_GAME_BASE}人工声明）：${declared}。`
++      : hasInventoryRecord && status !== declared ? `${RESOURCE_GAME_BASE}人工声明：${declared}。` : '';
+     const statusClass = allowedStatuses.indexOf(status);
+     const previewNote = snapshotKind ? `程序${snapshotKind} · 非正式素材` : preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
+-    return `<article class="resource-card ${preview ? 'has-preview' : 'compact-resource'}"><div class="resource-card-heading"><h3>${escapeHtml(item.name)}</h3><span class="resource-status status-${statusClass}">${escapeHtml(status)}</span>${changedIds.has(item.id) ? '<span class="resource-changed">本次有变化</span>' : ''}</div>${preview}${previewNote ? `<p class="preview-source-note">${escapeHtml(previewNote)}</p>` : ''}<details class="resource-details"><summary>查看详情</summary><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${item.source ? `<p class="resource-source"><b>来源：</b>${escapeHtml(item.source)}</p>` : ''}${note ? `<p class="resource-note">${escapeHtml(note)}</p>` : ''}${itemNote && itemNote !== note ? `<p class="resource-note">${escapeHtml(itemNote)}</p>` : ''}${paramsMarkup(item)}</details></article>`;
++    return `<article class="resource-card ${preview ? 'has-preview' : 'compact-resource'}"><div class="resource-card-heading"><h3>${escapeHtml(item.name)}</h3><span class="resource-status status-${statusClass}">${escapeHtml(status)}</span>${changedIds.has(item.id) ? '<span class="resource-changed">本次有变化</span>' : ''}</div>${preview}${previewNote ? `<p class="preview-source-note">${escapeHtml(previewNote)}</p>` : ''}<details class="resource-details"><summary>查看详情</summary><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${item.source ? `<p class="resource-source"><b>来源：</b>${escapeHtml(item.source)}</p>` : ''}${note ? `<p class="resource-note">${escapeHtml(note)}</p>` : ''}${statusNote ? `<p class="resource-note">${escapeHtml(statusNote)}</p>` : ''}${itemNote ? `<p class="resource-note">${escapeHtml(itemNote)}</p>` : ''}${paramsMarkup(item)}</details></article>`;
+   };
+   const candidateName = (value) => {
+     const path = String(value || '').split(/[\\/]/).pop() || '未命名候选';
+@@ -152,13 +160,16 @@
+     ];
+     const isShared = (key) => key.startsWith('BOX-') || key === 'QUESTION-REVEAL';
+     const matching = (item, key) => isShared(key) ? item.id === `ANIM-${key}` : new RegExp(`^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-${key}$`).test(item.id);
+-    const branches = groupedCards(items, '动画', types.map(([key, label, context]) => [key, label, items.filter((item) => matching(item, key)), context, !isShared(key)]), opened);
+-    return `<div class="action-overview"><p><b>角色表现：2 种连续基础动作（待机、跳跃）；1 种静态姿势（答错）；1 种冠军组合表现。</b>题干与答案块的错落展示是独立的题目呈现程序动效，不计为角色动作；本次题库需求没有新增角色动画。</p><p>跳跃包含腿部变化和拍翅；冠军登场组合悬浮、拍翅与开心表情，复用拍翅表现，未单列资源坑位。答对表情和 2 种盲盒对象反馈另算，不混入角色动作数；正常、开心、难过表情独立统计。题干预录音频及播放失败跳过属于音频功能，不算动画。</p><p>依据 v1.16 游戏代码梳理，主文件或盘点基准变化及本地修改均需重新核查。四角色共用逻辑，均为程序表现，数量不代表正式独立素材数。</p></div>${branches}`;
++    const branches = groupedCards(items, '动画', [
++      ...types.map(([key, label, context]) => [key, label, items.filter((item) => matching(item, key)), context, !isShared(key)]),
++      ...['角色动作','对象与场景动效','过场','页内动效'].map((group) => [group, group, items.filter((item) => item.group === group), '', false])
++    ], opened);
++    return `<div class="action-overview"><p><b>${RESOURCE_GAME_BASE}的角色表现：</b>2 种连续基础动作（待机、跳跃），1 种静态答错姿势，以及冠军表演里的悬浮、拍翅和开心表情组合。答对表情、盲盒对象反馈、题目错落展示和音效不计入角色动作。</p><p>策划新增项按角色动作、对象与场景动效、过场和页内动效分组。可复用的动作不按模式或配色重复计数；缺口数量不等于要制作的正式素材数量。</p></div>${branches}`;
+   };
+   const render = () => {
+     const query = $('#resourceSearch').value.trim().toLowerCase();
+     const status = $('#resourceStatus').value;
+-    const rows = RESOURCES.filter((item) => (activeCategory === 'all' || item.category === activeCategory) && (status === 'all' || statusOf(item) === status) && (!query || [item.id,item.name,item.format,item.role,item.roleName,item.source,item.note,statusOf(item),item.type].join(' ').toLowerCase().includes(query)));
++    const rows = RESOURCES.filter((item) => (activeCategory === 'all' || item.category === activeCategory) && (status === 'all' || statusOf(item) === status) && (!query || [item.id,item.name,item.format,item.role,item.roleName,groupOf(item),item.source,item.note,statusOf(item),item.type].join(' ').toLowerCase().includes(query)));
+     $('#resourceCount').textContent = rows.length;
+     $('#resourceEmpty').hidden = rows.length > 0;
+     const groups = new Map();
+@@ -178,7 +189,9 @@
+         const category = parentItems[0]?.category;
+         const content = category === 'animation' ? animationMarkup(parentItems, opened)
+           : ['expression', 'accessory'].includes(category) ? appearanceMarkup(parentItems, category, opened)
+-          : `<div class="resource-tree-items">${parentItems.map(cardMarkup).join('')}</div>`;
++          : ['audio', 'icon', 'ui'].includes(category) && (children.size > 1 || !children.has(parent))
++            ? groupedCards(parentItems, parent, [...children].map(([name, items]) => [name, name, items, '', false]), opened)
++            : `<div class="resource-tree-items">${parentItems.map(cardMarkup).join('')}</div>`;
+         return `<details class="resource-tree-group" data-tree-key="${escapeHtml(parentKey)}"${opened(parentKey)}><summary>${escapeHtml(parent)} ${groupStats(parentItems)}</summary>${content}</details>`;
+       }
+       return `<details class="resource-tree-group" data-tree-key="${escapeHtml(parentKey)}"${opened(parentKey)}><summary>${escapeHtml(parent)} ${groupStats(parentItems)}</summary>${[...children].map(([child, items]) => {
+@@ -214,22 +227,25 @@
+       $('#gameVersion').textContent = `v${match[1]}`;
+     }).catch(() => { $('#gameVersion').textContent = '待确认'; });
+   }
++  const inventorySummary = $('#inventorySummary');
++  const declaredSummary = `资源需求与程序表现以${RESOURCE_GAME_BASE}为人工盘点基线；不采用本地未提交游戏。`;
++  inventorySummary.textContent = `${declaredSummary} 发布盘点未加载时，发布状态为待确认；新增策划缺口的人工声明单列。`;
+   if (location.protocol !== 'file:') {
+     fetch('./auto-inventory.json', {cache:'no-store'}).then((response) => {
+       if (!response.ok) throw new Error('盘点数据不可用');
+       return response.json();
+     }).then((data) => {
+       if (!Array.isArray(data.records) || !Array.isArray(data.changes) || !data.summary || typeof data.summary.text !== 'string') throw new Error('盘点数据格式不正确');
+-      inventoryRecords = new Map(data.records.filter((record) => typeof record.id === 'string').map((record) => [record.id, record]));
++      inventoryRecords = new Map(data.records.filter((record) => typeof record?.id === 'string' && allowedStatuses.includes(record.status)).map((record) => [record.id, record]));
+       changedIds = new Set(data.changes.map((change) => change.id));
+       renderCandidates(data);
+       renderHistory(data);
+-      const baseline = typeof data.gitHead === 'string' && /^[a-f0-9]{7,64}$/i.test(data.gitHead) ? `基准提交 ${data.gitHead.slice(0, 12)}。` : '基准提交不可确认。';
+-      $('#inventorySummary').textContent = `盘点基于已提交文件，${baseline} 本地修改及后续变化需重新核实。`;
++      const baseline = typeof data.gitHead === 'string' && /^[a-f0-9]{7,64}$/i.test(data.gitHead) ? `提交 ${data.gitHead.slice(0, 12)}` : '提交不可确认';
++      inventorySummary.textContent = `${declaredSummary} 发布自动盘点（${baseline}）无对应记录时为待确认；新增策划缺口的人工声明单列。`;
+       render();
+-    }).catch(() => { inventoryRecords.clear(); changedIds.clear(); $('#inventorySummary').textContent = '自动盘点加载失败，所有资源的状态均为待确认。'; $('#inventoryHistory').innerHTML = '<p>历史记录加载失败。</p>'; $('#candidateCount').textContent = '—'; $('#inventoryCandidates').innerHTML = '<p>候选清单加载失败。</p>'; render(); });
++    }).catch(() => { inventoryRecords.clear(); changedIds.clear(); inventorySummary.textContent = `${declaredSummary} 自动盘点加载失败，发布状态均为待确认；新增策划缺口的人工声明单列。`; $('#inventoryHistory').innerHTML = '<p>历史记录加载失败。</p>'; $('#candidateCount').textContent = '—'; $('#inventoryCandidates').innerHTML = '<p>候选清单加载失败。</p>'; render(); });
+   } else {
+-    $('#inventorySummary').textContent = '本地文件无法加载发布盘点数据，所有资源状态均为待确认。';
++    inventorySummary.textContent = `${declaredSummary} 本地文件无法加载发布盘点，发布状态均为待确认；新增策划缺口的人工声明单列。`;
+     $('#inventoryHistory').innerHTML = '<p>本地无法加载历史记录。</p>';
+     $('#candidateCount').textContent = '—';
+     $('#inventoryCandidates').innerHTML = '<p>本地无法加载候选清单。</p>';
