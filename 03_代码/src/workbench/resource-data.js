@@ -197,3 +197,9 @@ for (const resource of RESOURCES) {
   // 四组正式三视图已逐张核对；仅复核储备状态，不改资源定义和文件。
   if (resource.type === '正式角色三视图' && ['CHAR-BIRD-YELLOW','CHAR-BIRD-TEAL','CHAR-BIRD-BLUE','CHAR-BIRD-PURPLE'].includes(resource.id)) resource.reviewBase = '3ac1a7c0075ccdd0b7f56804f108b57e46b4642f';
 }
+
+// 仅复核本次调整定义的旧节点；状态和关联文件不变。
+for (const resource of RESOURCES) {
+  const revisedActionSlot = resource.category === 'animation' && resource.role === 'yellow' && !!resource.actionCode && !['G1','G2','G4','G5'].includes(resource.actionCode);
+  if (revisedActionSlot || ['effect','motion'].includes(resource.category)) resource.reviewBase = '698d1bc5570532b97d03b225e3c8fd567129be61';
+}
