@@ -1,0 +1,21 @@
+commit 2adfc01d4d856d497c77017edcf72a861fa82569
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Thu Dec 3 12:56:37 2026 +0800
+
+    复核四色高清角色为储备
+---
+ 03_代码/src/workbench/resource-data.js | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/03_代码/src/workbench/resource-data.js b/03_代码/src/workbench/resource-data.js
+index 2ad587d..fc2fe99 100644
+--- a/03_代码/src/workbench/resource-data.js
++++ b/03_代码/src/workbench/resource-data.js
+@@ -66,6 +66,7 @@ const RESOURCES = [
+     return { id, name:`${profile.name} · ${profile.color}`, category:'character', role,
+       source:'正式角色三视图原图', format:'PNG 三视图 · 1024 × 1024',
+       type:'正式角色三视图', path:previews[0].path, previews, status:'储备',
++      reviewBase:'0d21ad8471398b8c5dd4c362367fcc5482cb6f69',
+       note:'正式原图已入库，尚未被游戏调用。' };
+   }),
+   ...[
