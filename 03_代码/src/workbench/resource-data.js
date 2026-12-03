@@ -66,6 +66,7 @@ const RESOURCES = [
     return { id, name:`${profile.name} · ${profile.color}`, category:'character', role,
       source:'正式角色三视图原图', format:'PNG 三视图 · 1024 × 1024',
       type:'正式角色三视图', path:previews[0].path, previews, status:'储备',
+      reviewBase:'0d21ad8471398b8c5dd4c362367fcc5482cb6f69',
       note:'正式原图已入库，尚未被游戏调用。' };
   }),
   ...[
