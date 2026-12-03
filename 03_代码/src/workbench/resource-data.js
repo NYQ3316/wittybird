@@ -22,6 +22,14 @@ const PLANNED_RESOURCE_FORMATS = {
   animation:'动效需求', effect:'特效需求', motion:'动效需求', audio:'音频需求', icon:'科目图标', scene:'场景表现', mode:'模式需求'
 };
 const CHARACTER_ANIMATION_COLORS = ['yellow','teal','blue','purple'];
+const CHARACTER_PROFILE_SOURCE = '《角色性格与命名 v1.2》';
+// 性格只指导演出，不改变角色机制或已有动作编号。
+const CHARACTER_PROFILES = {
+  yellow: { name:'闹闹', color:'黄色小鸟', traits:'运动、勇敢', personality:'精力旺盛，敢抢先，动作最快、幅度最大。', performances:['小踏步，尾羽急抖','连跳展翅欢叫','炸毛后抖羽昂头','弹跳扑翅长鸣','垂尾背坐，敷衍扑翅'] },
+  teal: { name:'皮皮', color:'青绿色小鸟', traits:'好胜、调皮', personality:'爱显摆、输了嘴硬，总比别人多一个小动作。', performances:['转头侦察，单脚换重心','挺胸眨眼，得意甩尾','缩成球再梳羽，装没事','昂首踱步，长叫收尾','慢半拍扑翅，尾羽急抖'] },
+  blue: { name:'聪聪', color:'蓝色小鸟', traits:'好奇、知识渊博', personality:'沉稳、爱琢磨，答对不张扬，答错会反思。', performances:['平稳呼吸，歪头思考','点头半展翅','收羽低头，再抬头恢复','半展翅缓挥，点头致意','跟节拍认真扑翅'] },
+  purple: { name:'乐乐', color:'紫色小鸟', traits:'音乐、自信', personality:'自带节拍，待机也有律动，把起跳和庆祝当表演。', performances:['摇摆点头，尾羽跟拍','半转身鸣唱，展翅定格','仰头张喙，再抖羽微笑','踏拍展翅，昂头长鸣','摊翅跟拍，演成一场秀'] }
+};
 const CHARACTER_ANIMATION_SOURCE = '《动画需求清单 v1.0》';
 // 一个编号对应一套动作设计；各角色版本分别登记，保留既有节点 ID。
 const CHARACTER_ANIMATIONS = [
@@ -46,15 +54,17 @@ const plannedResources = (category, group, source, entries) => entries.map(([id,
 }));
 const RESOURCES = [
   ...[
-    ['CHAR-BIRD-YELLOW', '黄色小鸟', 'yellow'],
-    ['CHAR-BIRD-TEAL', '青绿色小鸟', 'teal'],
-    ['CHAR-BIRD-BLUE', '蓝色小鸟', 'blue'],
-    ['CHAR-BIRD-PURPLE', '紫色小鸟', 'purple']
-  ].map(([id, name, role], index) => {
+    ['CHAR-BIRD-YELLOW', 'yellow'],
+    ['CHAR-BIRD-TEAL', 'teal'],
+    ['CHAR-BIRD-BLUE', 'blue'],
+    ['CHAR-BIRD-PURPLE', 'purple']
+  ].map(([id, role], index) => {
+    const profile = CHARACTER_PROFILES[role];
     const previews = ['正面', '侧面', '背面'].map(label => ({
       label, path: `../assets/characters/official-turnarounds/角色${index + 1}_${label}.png`
     }));
-    return { id, name, category:'character', role, source:'正式角色三视图原图', format:'PNG 三视图',
+    return { id, name:`${profile.name} · ${profile.color}`, category:'character', role,
+      source:'正式角色三视图原图', format:'PNG 三视图 · 1024 × 1024',
       type:'正式角色三视图', path:previews[0].path, previews, status:'储备',
       note:'正式原图已入库，尚未被游戏调用。' };
   }),

@@ -19,11 +19,16 @@
     const counts = labels.map(([status, label]) => [label, items.filter((item) => statusOf(item) === status).length]).filter(([, count]) => count > 0);
     return `<span class="tree-count">${items.length} ${unit}</span>${counts.length ? `<span class="tree-stats">${counts.map(([label, count]) => `${label} ${count}`).join(' · ')}</span>` : ''}`;
   };
-  const roleOf = (item) => { const role = item.roleName || item.role || item.character || (item.id.startsWith('CHAR-BIRD-') ? item.id.slice(10).toLowerCase() : item.category === 'character' ? item.name : '通用资源'); return ({yellow:'黄色小鸟',teal:'青绿色小鸟',blue:'蓝色小鸟',purple:'紫色小鸟'})[role] || role; };
+  // 同一个角色的资源仍按原有角色键归组；统一用名字和颜色帮助识别。
+  const roleOf = (item) => {
+    const role = item.roleName || item.role || item.character || (item.id.startsWith('CHAR-BIRD-') ? item.id.slice(10).toLowerCase() : item.category === 'character' ? item.name : '通用资源');
+    const profile = CHARACTER_PROFILES[role];
+    return profile ? `${profile.name} · ${profile.color}` : role;
+  };
   const groupOf = (item) => item.group || (/^ICON-\d{3}$/.test(item.id) ? '看图题图标' : ({character:'角色造型',animation:'角色动作',expression:'表情'}[item.category] || RESOURCE_CATEGORIES.find((category) => category.id === item.category)?.name || '其他'));
   const openGroups = new Set();
   const closedDefaultGroups = new Set();
-  const opensByDefault = (category, key) => ['animation','effect'].includes(category) && key === JSON.stringify(['type', RESOURCE_CATEGORIES.find((entry) => entry.id === category)?.name]);
+  const opensByDefault = (category, key) => ['character','animation','effect'].includes(category) && key === JSON.stringify(['type', RESOURCE_CATEGORIES.find((entry) => entry.id === category)?.name]);
   // 表情按状态横向对比。
   const expressionGroups = [
     ['NORMAL', '正常表情', '未触发答题结果时。'],
@@ -80,7 +85,15 @@
     const statusClass = allowedStatuses.indexOf(status);
     const previewNote = item.type === '正式角色三视图' ? '' : item.actionCode === 'G2' && item.role === 'blue' && item.preview ? '蓝鸟 12 帧试样 · 点击放大 · 非正式素材' : snapshotKind ? `程序${snapshotKind} · 非正式素材` : preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
     const heading = `<div class="resource-card-heading"><h3>${escapeHtml(item.name)}</h3><span class="resource-status status-${statusClass}">${escapeHtml(status)}</span>${changedIds.has(item.id) ? '<span class="resource-changed">本次有变化</span>' : ''}</div>`;
-    return `<article class="resource-card ${preview ? 'has-preview' : 'compact-resource'}">${heading}${preview}${previewNote ? `<p class="preview-source-note">${escapeHtml(previewNote)}</p>` : ''}<details class="resource-details"><summary>查看详情</summary><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${item.source ? `<p class="resource-source"><b>来源：</b>${escapeHtml(item.source)}</p>` : ''}${note ? `<p class="resource-note">${escapeHtml(note)}</p>` : ''}${statusNote ? `<p class="resource-note">${escapeHtml(statusNote)}</p>` : ''}${itemNote ? `<p class="resource-note">${escapeHtml(itemNote)}</p>` : ''}${paramsMarkup(item)}</details></article>`;
+    const profile = CHARACTER_PROFILES[item.role];
+    const isCharacterCard = item.category === 'character' && profile;
+    const profileSummary = isCharacterCard ? `<p class="character-profile-summary"><b>${escapeHtml(profile.traits)}</b> · ${escapeHtml(profile.personality)}</p>` : '';
+    const performanceLabels = ['待机','答对','答错','胜利','失败庆祝'];
+    const profileDetails = isCharacterCard ? `<dl class="character-performance">${performanceLabels.map((label, index) => `<div><dt>${label}</dt><dd>${escapeHtml(profile.performances[index])}</dd></div>`).join('')}</dl><p class="resource-note">用鸟类体态、颈部、眼睑、喙和羽毛表达情绪；平视可辨，身体和面部表演分层。</p><p class="resource-source"><b>性格依据：</b>${escapeHtml(CHARACTER_PROFILE_SOURCE)}</p>` : '';
+    // 沿用本版动作编号，只在现有制作位的详情内补充该角色的表演方向。
+    const performanceIndex = ['G1','G4','G5','E1','E2'].indexOf(item.actionCode);
+    const direction = item.category === 'animation' && profile && performanceIndex >= 0 ? `<p class="resource-note"><b>${escapeHtml(profile.name)}的演出：</b>${escapeHtml(profile.performances[performanceIndex])}（${escapeHtml(CHARACTER_PROFILE_SOURCE)}）</p>` : '';
+    return `<article class="resource-card ${preview ? 'has-preview' : 'compact-resource'}">${heading}${profileSummary}${preview}${previewNote ? `<p class="preview-source-note">${escapeHtml(previewNote)}</p>` : ''}<details class="resource-details"><summary>查看详情</summary><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${item.source ? `<p class="resource-source"><b>来源：</b>${escapeHtml(item.source)}</p>` : ''}${note ? `<p class="resource-note">${escapeHtml(note)}</p>` : ''}${statusNote ? `<p class="resource-note">${escapeHtml(statusNote)}</p>` : ''}${itemNote ? `<p class="resource-note">${escapeHtml(itemNote)}</p>` : ''}${profileDetails}${direction}${paramsMarkup(item)}</details></article>`;
   };
   const candidateName = (value) => {
     const path = String(value || '').split(/[\\/]/).pop() || '未命名候选';
@@ -173,7 +186,8 @@
     if (!query) return true;
     // 精确查找动作编号；说明里提到的其他动作不算匹配，复用编号指向原动作。
     if (item.category === 'animation' && actionSearchCodes.has(query)) return item.actionCode === actionSearchCodes.get(query);
-    return [item.id,item.name,item.format,item.role,item.roleName,groupOf(item),item.source,item.note,statusOf(item),item.type,animationTerms.get(item.actionCode)].join(' ').toLowerCase().includes(query);
+    const profile = CHARACTER_PROFILES[item.role];
+    return [item.id,item.name,item.format,item.role,item.roleName,profile?.name,profile?.color,profile?.traits,groupOf(item),item.source,item.note,statusOf(item),item.type,animationTerms.get(item.actionCode)].join(' ').toLowerCase().includes(query);
   };
   const render = () => {
     const query = $('#resourceSearch').value.trim().toLowerCase();

@@ -23,6 +23,10 @@
 .compact-resource .resource-card-heading{flex-basis:min(240px,100%)}
 .resource-status.status-5{background:#d8f4f3;color:#155e63}
 .resource-turnarounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 10px 0}
+.resource-card .character-profile-summary{min-height:0;margin:6px 13px 0;line-height:1.55}
+.character-performance{display:grid;gap:4px;margin:8px 0 0;font-size:12px;line-height:1.55}
+.character-performance>div{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px}
+.character-performance dt{font-weight:700}.character-performance dd{margin:0;overflow-wrap:anywhere}
 .resource-turnarounds .resource-preview{display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;min-width:0;width:100%;height:auto;margin:0;background:#f3f7fc;color:#314963}
 .resource-turnarounds .resource-preview img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
 .resource-turnarounds .resource-preview span{padding:4px 0;font-size:11px;text-align:center}
