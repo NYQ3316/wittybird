@@ -1,0 +1,20 @@
+commit 08731f9b09296e0dcfab8293f5c0cdec0f0db0f9
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Thu Dec 3 10:39:46 2026 +0800
+
+    复核正式角色三视图储备状态
+---
+ 03_代码/src/workbench/resource-data.js | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/03_代码/src/workbench/resource-data.js b/03_代码/src/workbench/resource-data.js
+index 35d198e..7c1b54d 100644
+--- a/03_代码/src/workbench/resource-data.js
++++ b/03_代码/src/workbench/resource-data.js
+@@ -197,4 +197,6 @@ for (const resource of RESOURCES) {
+   if (resource.category === 'expression' || /^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-/.test(resource.id) || resource.id.startsWith('ANIM-BOX-') || resource.id === 'ANIM-QUESTION-REVEAL') resource.suggestedParams = '建议方案待确认：身体与表情独立制作序列帧，尺寸、帧率及时长待确认。';
+   // 复核 v1.18 变动后的状态；未确认的资源及未受影响的升学模式缺口不重置基线。
+   if (resource.status !== '待确认' && !['MODE-PROMOTION','MODE-GRADUATE'].includes(resource.id)) resource.reviewBase = 'b6f3b6b448e1fa531ca787c7b55f13b828ead9a8';
++  // 四组正式三视图已逐张核对；仅复核储备状态，不改资源定义和文件。
++  if (resource.type === '正式角色三视图' && ['CHAR-BIRD-YELLOW','CHAR-BIRD-TEAL','CHAR-BIRD-BLUE','CHAR-BIRD-PURPLE'].includes(resource.id)) resource.reviewBase = '3ac1a7c0075ccdd0b7f56804f108b57e46b4642f';
+ }

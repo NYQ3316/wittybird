@@ -1,0 +1,205 @@
+commit 3ac1a7c0075ccdd0b7f56804f108b57e46b4642f
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Thu Dec 3 10:38:29 2026 +0800
+
+    在工作台登记正式角色三视图
+---
+ 03_代码/src/workbench/data.js          |  4 ++--
+ 03_代码/src/workbench/resource-data.js | 26 +++++++++++++++-----------
+ 03_代码/src/workbench/resource-view.js | 15 ++++++++++++---
+ 03_代码/src/workbench/resource.css     |  6 ++++++
+ 08_工具脚本/generate-inventory.py      | 19 +++++++++++++++----
+ 5 files changed, 50 insertions(+), 20 deletions(-)
+
+diff --git a/03_代码/src/workbench/data.js b/03_代码/src/workbench/data.js
+index 5c7bf5b..5aa3ed9 100644
+--- a/03_代码/src/workbench/data.js
++++ b/03_代码/src/workbench/data.js
+@@ -1,5 +1,5 @@
+ /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
+-const WORKBENCH_VERSION = '0.2.13';
++const WORKBENCH_VERSION = '0.2.14';
+ const LIVE_GAME = { version: '1.18', label: '线上 PC v1.18', commit: '024600a', run: 'https://github.com/NYQ3316/wittybird/actions/runs/46856558840' };
+ const PROJECT_META = {
+   name: '跳跃答题体感游戏',
+@@ -616,7 +616,7 @@ document.addEventListener('DOMContentLoaded', () => {
+       return response.json();
+     }).then((data) => {
+       if (!Array.isArray(data.records) || !Array.isArray(data.changes) || !Array.isArray(data.history) || !data.summary || typeof data.summary.text !== 'string') throw new Error('盘点数据格式不正确');
+-      const statuses = ['已接入', '有素材未接入', '程序表现待抽离', '缺失', '待确认'];
++      const statuses = ['已接入', '有素材未接入', '程序表现待抽离', '缺失', '待确认', '储备'];
+       const records = new Map(data.records.filter((record) => typeof record.id === 'string').map((record) => [record.id, record]));
+       const counts = new Map(statuses.map((status) => [status, 0]));
+       RESOURCES.forEach((item) => {
+diff --git a/03_代码/src/workbench/resource-data.js b/03_代码/src/workbench/resource-data.js
+index 732a251..35d198e 100644
+--- a/03_代码/src/workbench/resource-data.js
++++ b/03_代码/src/workbench/resource-data.js
+@@ -1,6 +1,6 @@
+ /* 资源目录：稳定 ID 与路径用于后续查找、预览和替换。 */
+ const RESOURCE_CATEGORIES = [
+-  { id: 'character', name: '角色', description: '游戏内绘制的小鸟角色及配色；预览副本，当前渲染仍由游戏代码执行。' },
++  { id: 'character', name: '角色', description: '正式小鸟角色三视图；尚未被游戏调用的原图标为储备。' },
+   { id: 'animation', name: '动画', description: '按角色动作、对象与场景、过场、页内动效登记；区分线上 PC 程序表现、试样与正式资产缺口。' },
+   { id: 'expression', name: '表情', description: '角色的正常、答对及答错表情，当前由程序绘制。' },
+   { id: 'accessory', name: '配件', description: '角色造型中由程序绘制的配件图层，并非独立素材。' },
+@@ -45,11 +45,18 @@ const plannedResources = (category, group, source, entries) => entries.map(([id,
+ }));
+ const RESOURCES = [
+   ...[
+-    ['CHAR-BIRD-YELLOW', '小鸟角色·黄色', 'character', '游戏代码：B9.yellow / birdDraw()', '程序绘制', '../index.html'],
+-    ['CHAR-BIRD-TEAL', '小鸟角色·青绿色', 'character', '游戏代码：B9.teal / birdDraw()', '程序绘制', '../index.html'],
+-    ['CHAR-BIRD-BLUE', '小鸟角色·蓝色', 'character', '游戏代码：B9.blue / birdDraw()', '程序绘制', '../index.html'],
+-    ['CHAR-BIRD-PURPLE', '小鸟角色·紫色', 'character', '游戏代码：B9.purple / birdDraw()', '程序绘制', '../index.html']
+-  ].map(([id,name,category,source,format,path])=>({id,name,category,source,format,path,type:'程序绘制',role:id.replace('CHAR-BIRD-','').toLowerCase(),status:'待确认',previewKind:'程序绘制快照',note:'PNG 为程序绘制快照，不是游戏运行所需的独立角色素材。',preview:`../assets/characters/bird-${id.replace('CHAR-BIRD-','').toLowerCase()}.png`,archivePath:`../../../05_资产管理/美术/角色/预览/bird-${id.replace('CHAR-BIRD-','').toLowerCase()}.png`})),
++    ['CHAR-BIRD-YELLOW', '黄色小鸟', 'yellow'],
++    ['CHAR-BIRD-TEAL', '青绿色小鸟', 'teal'],
++    ['CHAR-BIRD-BLUE', '蓝色小鸟', 'blue'],
++    ['CHAR-BIRD-PURPLE', '紫色小鸟', 'purple']
++  ].map(([id, name, role], index) => {
++    const previews = ['正面', '侧面', '背面'].map(label => ({
++      label, path: `../assets/characters/official-turnarounds/角色${index + 1}_${label}.png`
++    }));
++    return { id, name, category:'character', role, source:'正式角色三视图原图', format:'PNG 三视图',
++      type:'正式角色三视图', path:previews[0].path, previews, status:'储备',
++      note:'正式原图已入库，尚未被游戏调用。' };
++  }),
+   ...[
+     ['ANIM-BOX-HIT','正确盲盒反馈','游戏代码：答案块正确反馈'],
+     ['ANIM-BOX-MISS','错误盲盒反馈','游戏代码：答案块错误反馈']
+@@ -148,10 +155,7 @@ const RESOURCES = [
+   ...plannedResources('animation','页内动效',`${PLANNING_SOURCE.school}及${PLANNING_SOURCE.result}`,[
+     ['ANIM-SCHOOL-CERTIFICATE','升学挑战·结算页颁证动效','普通年级止步或毕业考试失败在成绩区展开前播放；通用颁证表现复用，不按学段拆成四段。毕业表演仍在对局内另列。']
+   ]),
+-  ...[
+-    ['SCENE-PREVIEW','游戏场景预览','SCENES[] / Canvas 渲染','scene'],
+-    ['CHAR-PREVIEW','角色预览（四配色）','B9ORDER / birdDraw()','character']
+-  ].map(([id,name,source,category])=>({id,name,category,source,format:'程序绘制',path:'../index.html',preview:null}))
++  {id:'SCENE-PREVIEW',name:'游戏场景预览',category:'scene',source:'SCENES[] / Canvas 渲染',format:'程序绘制',path:'../index.html',preview:null}
+ ];
+ const ICON_RESOURCE_NAMES = {
+   apple:'苹果', banana:'香蕉', watermelon:'西瓜', sun:'太阳', moon:'月亮', star:'星星', cloud:'云朵', tree:'树', flower:'花', carrot:'胡萝卜',
+@@ -190,7 +194,7 @@ for (const resource of RESOURCES) {
+   if (resource.id === 'MODE-GRADUATE') resource.reviewBase = '9b24bbc31a9cfd4787b47f9bc3a0bd80a18fba6e';
+   if (resource.id === 'AUD-TIMER-LOOP') { resource.status = '已接入'; resource.actualParams = '游戏运行时循环播放；播放音量设置为 1.0。'; resource.note = '已提交 v1.16 通过 audio 元素引用 timer-loop.mp3。'; }
+   if (!resource.note) resource.note = '游戏运行入口预览，不是独立素材；盘点以已提交 v1.16 为准。';
+-  if (['character','expression'].includes(resource.category) || /^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-/.test(resource.id) || resource.id.startsWith('ANIM-BOX-') || resource.id === 'ANIM-QUESTION-REVEAL') resource.suggestedParams = '建议方案待确认：身体与表情独立制作序列帧，尺寸、帧率及时长待确认。';
++  if (resource.category === 'expression' || /^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-/.test(resource.id) || resource.id.startsWith('ANIM-BOX-') || resource.id === 'ANIM-QUESTION-REVEAL') resource.suggestedParams = '建议方案待确认：身体与表情独立制作序列帧，尺寸、帧率及时长待确认。';
+   // 复核 v1.18 变动后的状态；未确认的资源及未受影响的升学模式缺口不重置基线。
+   if (resource.status !== '待确认' && !['MODE-PROMOTION','MODE-GRADUATE'].includes(resource.id)) resource.reviewBase = 'b6f3b6b448e1fa531ca787c7b55f13b828ead9a8';
+ }
+diff --git a/03_代码/src/workbench/resource-view.js b/03_代码/src/workbench/resource-view.js
+index 6fb74ed..79c7d5f 100644
+--- a/03_代码/src/workbench/resource-view.js
++++ b/03_代码/src/workbench/resource-view.js
+@@ -8,14 +8,14 @@
+   const escapeHtml = (value) => String(value ?? '').replace(/[&<>\'\"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
+   let inventoryRecords = new Map();
+   let changedIds = new Set();
+-  const allowedStatuses = ['已接入','有素材未接入','程序表现待抽离','缺失','待确认'];
++  const allowedStatuses = ['已接入','有素材未接入','程序表现待抽离','缺失','待确认','储备'];
+   const declaredStatusOf = (item) => allowedStatuses.includes(item.status) ? item.status : '待确认';
+   const statusOf = (item) => {
+     const record = inventoryRecords.get(item.id);
+     return allowedStatuses.includes(record?.status) ? record.status : '待确认';
+   };
+   const groupStats = (items) => {
+-    const labels = [['缺失', '缺失'], ['有素材未接入', '未接入'], ['程序表现待抽离', '待抽离'], ['待确认', '待确认']];
++    const labels = [['储备', '储备'], ['缺失', '缺失'], ['有素材未接入', '未接入'], ['程序表现待抽离', '待抽离'], ['待确认', '待确认']];
+     const counts = labels.map(([status, label]) => [label, items.filter((item) => statusOf(item) === status).length]).filter(([, count]) => count > 0);
+     return `<span class="tree-count">${items.length} 项</span>${counts.length ? `<span class="tree-stats">${counts.map(([label, count]) => `${label} ${count}`).join(' · ')}</span>` : ''}`;
+   };
+@@ -57,6 +57,15 @@
+     return [];
+   };
+   const previewMarkup = (item, snapshot, snapshotKind) => {
++    // 正式三视图共用已有的逐图放大交互，不落入程序快照分支。
++    if (item.type === '正式角色三视图' && Array.isArray(item.previews)) {
++      const buttons = item.previews.map(({ label, path }) => {
++        const title = escapeHtml(`${item.name} · ${label}`);
++        const image = escapeHtml(path);
++        return `<button type="button" class="resource-preview image-preview character-preview" data-preview="${image}" data-title="${title}" aria-label="放大查看${title}"><img src="${image}" alt="${title}" loading="lazy"><span>${escapeHtml(label)}</span></button>`;
++      });
++      return `<div class="resource-turnarounds">${buttons.join('')}</div>`;
++    }
+     const sample = item.actionCode === 'G2' && item.role === 'blue' && item.preview;
+     const image = sample || snapshot || (['icon','character','scene'].includes(item.category) ? item.preview : '');
+     if (image && /\.(svg|png|jpe?g|webp)$/i.test(image)) {
+@@ -77,7 +86,7 @@
+     const statusNote = item.planningGap ? `策划缺口（${RESOURCE_GAME_BASE}人工声明）：${declared}。`
+       : hasInventoryRecord && status !== declared ? `${RESOURCE_GAME_BASE}人工声明：${declared}。` : '';
+     const statusClass = allowedStatuses.indexOf(status);
+-    const previewNote = item.actionCode === 'G2' && item.role === 'blue' && item.preview ? '蓝鸟 12 帧试样 · 点击放大 · 非正式素材' : snapshotKind ? `程序${snapshotKind} · 非正式素材` : preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
++    const previewNote = item.type === '正式角色三视图' ? '' : item.actionCode === 'G2' && item.role === 'blue' && item.preview ? '蓝鸟 12 帧试样 · 点击放大 · 非正式素材' : snapshotKind ? `程序${snapshotKind} · 非正式素材` : preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
+     const heading = `<div class="resource-card-heading"><h3>${escapeHtml(item.name)}</h3><span class="resource-status status-${statusClass}">${escapeHtml(status)}</span>${changedIds.has(item.id) ? '<span class="resource-changed">本次有变化</span>' : ''}</div>`;
+     return `<article class="resource-card ${preview ? 'has-preview' : 'compact-resource'}">${heading}${preview}${previewNote ? `<p class="preview-source-note">${escapeHtml(previewNote)}</p>` : ''}<details class="resource-details"><summary>查看详情</summary><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${item.source ? `<p class="resource-source"><b>来源：</b>${escapeHtml(item.source)}</p>` : ''}${note ? `<p class="resource-note">${escapeHtml(note)}</p>` : ''}${statusNote ? `<p class="resource-note">${escapeHtml(statusNote)}</p>` : ''}${itemNote ? `<p class="resource-note">${escapeHtml(itemNote)}</p>` : ''}${paramsMarkup(item)}</details></article>`;
+   };
+diff --git a/03_代码/src/workbench/resource.css b/03_代码/src/workbench/resource.css
+index f8e50c5..67764a2 100644
+--- a/03_代码/src/workbench/resource.css
++++ b/03_代码/src/workbench/resource.css
+@@ -20,5 +20,11 @@
+ .comparison-card-grid .image-preview{height:clamp(92px,10vw,128px);background:#e6f2fa}
+ @media(max-width:720px){.resource-tree-items.comparison-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.comparison-card-grid .resource-card-heading{padding:9px 8px 0}.comparison-card-grid .resource-status{max-width:100%;white-space:normal}.comparison-card-grid .resource-card .preview-source-note{margin-inline:8px}.comparison-card-grid .resource-details{padding-inline:8px}}
+ .compact-resource .resource-card-heading{flex-basis:min(240px,100%)}
++.resource-status.status-5{background:#d8f4f3;color:#155e63}
++.resource-turnarounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 10px 0}
++.resource-turnarounds .resource-preview{display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;min-width:0;width:100%;height:auto;margin:0;background:#f3f7fc;color:#314963}
++.resource-turnarounds .resource-preview img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
++.resource-turnarounds .resource-preview span{padding:4px 0;font-size:11px;text-align:center}
++.resource-turnarounds .resource-preview:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+ @media(max-width:720px){.resource-controls,.resource-filters,.resource-tabs,.resource-view-modes{min-width:0;max-width:100%}.resource-tabs{width:100%}}
+ @media(max-width:720px){.resource-section{padding:16px;margin:24px 0}.resource-heading{align-items:flex-start}.resource-heading h2{font-size:21px}.resource-toolbar{align-items:stretch;flex-direction:column}.resource-controls,.resource-filters{align-items:stretch;flex-direction:column}.resource-filters input,.resource-filters select{width:100%;min-width:0}.resource-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.resource-tab{white-space:nowrap}.resource-grid,.resource-tree-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.resource-preview{height:104px;margin:8px 8px 0;width:calc(100% - 16px)}.resource-card h3{font-size:13px;margin:8px 9px 4px}.resource-card p{font-size:10px;margin:0 9px 8px}.resource-card-foot{align-items:flex-start;flex-direction:column;padding:8px 9px 10px}.resource-lightbox{width:96vw;height:85vh}.lightbox-toolbar{padding:0 8px}.lightbox-toolbar button{padding:6px}}
+diff --git a/08_工具脚本/generate-inventory.py b/08_工具脚本/generate-inventory.py
+index 950c30f..c2c723e 100644
+--- a/08_工具脚本/generate-inventory.py
++++ b/08_工具脚本/generate-inventory.py
+@@ -10,11 +10,17 @@ import sys
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+ SOURCE = '03_代码/src/workbench/resource-data.js'
+-ALLOWED_STATUSES = {'已接入', '有素材未接入', '程序表现待抽离', '缺失', '待确认'}
++ALLOWED_STATUSES = {'已接入', '有素材未接入', '程序表现待抽离', '缺失', '待确认', '储备'}
+ ALLOWED_CATEGORIES = {'icon', 'character', 'scene', 'audio', 'animation', 'expression', 'accessory', 'ui', 'question', 'recommendation', 'mode'}
+ ASSET_ROOTS = ('05_资产管理/', '03_代码/src/assets/')
+ # UI 参考图由页面总览维护，保留文件但不再作为未映射资产候选。
+ UI_REFERENCE_ROOTS = ('05_资产管理/美术/UI/', '03_代码/src/assets/ui/')
++# 这八个文件是历史程序快照，不作为正式角色资源或待登记候选。
++LEGACY_CHARACTER_SNAPSHOTS = {
++    f'{root}/bird-{role}.png'
++    for root in ('03_代码/src/assets/characters', '05_资产管理/美术/角色/预览')
++    for role in ('yellow', 'teal', 'blue', 'purple')
++}
+ CODE_BACKED_CATEGORIES = {'icon', 'character', 'animation', 'expression', 'accessory', 'scene', 'ui', 'audio', 'question'}
+ 
+ 
+@@ -46,14 +52,18 @@ def nodes_at(commit):
+ 
+ def dependencies(item):
+     paths = set()
+-    for field in ('path', 'preview', 'archivePath'):
+-        value = item.get(field)
++    values = [item.get(field) for field in ('path', 'preview', 'archivePath')]
++    # 三视图按文件追踪；任意一张缺失都不能认定为已确认的正式储备。
++    values.extend(preview['path'] for preview in item.get('previews', []))
++    for value in values:
+         if isinstance(value, str) and value:
+             path = posixpath.normpath(posixpath.join('03_代码/src/workbench', value.split('#', 1)[0]))
+             if path.startswith(('03_代码/', '05_资产管理/')):
+                 paths.add(path)
+     category = normalize_category(item.get('category', ''))
+-    if category in CODE_BACKED_CATEGORIES:
++    if category in CODE_BACKED_CATEGORIES and not (
++        item.get('type') == '正式角色三视图' and item.get('status') != '已接入'
++    ):
+         paths.add('03_代码/src/index.html')
+     return paths
+ 
+@@ -77,6 +87,7 @@ def dependency_changes(paths, directories, changed_paths):
+ def asset_files_at(commit):
+     files = git('ls-tree', '-r', '-z', '--name-only', commit).decode('utf-8').split('\0')
+     return {path for path in files if path.startswith(ASSET_ROOTS) and not path.startswith(UI_REFERENCE_ROOTS)
++            and path not in LEGACY_CHARACTER_SNAPSHOTS
+             and posixpath.splitext(path)[1].lower() in {'.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif',
+                                                         '.mp3', '.wav', '.ogg', '.m4a', '.mp4', '.webm',
+                                                         '.woff', '.woff2', '.ttf', '.otf', '.psd', '.aseprite'}}
