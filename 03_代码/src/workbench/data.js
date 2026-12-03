@@ -1,5 +1,5 @@
 /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
-const WORKBENCH_VERSION = '0.2.14';
+const WORKBENCH_VERSION = '0.2.15';
 const LIVE_GAME = { version: '1.18', label: '线上 PC v1.18', commit: '024600a', run: 'https://github.com/NYQ3316/wittybird/actions/runs/46856558840' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
@@ -260,7 +260,7 @@ const REQUIREMENT_TREE = [
     ['单人断流及恢复', '未实现', '不暂停，本题按断流未作答处理，不补算；位置显示断流及恢复，从下一题恢复参与。长期离场处理待确认']
   ] },
   { title: '10. 游戏资源与表现', items: [
-    ['角色造型与配件', '部分实现', '现为程序绘制'],
+    ['角色造型', '部分实现', '游戏仍用程序绘制，正式三视图已入库储备；不单独登记配件'],
     ['身体动作与面部表情', '部分实现', '后续拟用序列帧，身体与面部动画独立'],
     ['游戏场景与 UI', '部分实现', '已有程序表现'], ['题目图形与语音素材', '部分实现', '已有图形，题目语音待制作'],
     ['音效与倒计时音频', '已实现']
@@ -601,7 +601,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <span class="module-legend">${items.map(({ label, count, color }) => `<span class="module-stat ${color}">${label} <b>${count}</b></span>`).join('')}</span>
     <span class="module-note">共 ${total} 项 · 按当前记录状态统计</span>`;
   const resourceSummary = typeof RESOURCES !== 'undefined' && Array.isArray(RESOURCES)
-    ? `已登记 <b>${RESOURCES.length}</b> 个坑位/条目`
+    ? `<b>${countCharacterActions(RESOURCES)}</b> 个动作 · <b>${RESOURCES.filter(({ category }) => category === 'effect').length}</b> 项特效 · 共 ${RESOURCES.length} 个资源坑位/条目`
     : '坑位/条目数量待确认';
   dashboard.innerHTML = `
     <button type="button" class="module-card" data-panel="requirementTree"><span class="module-kicker">REQUIREMENTS</span><strong>全局需求树</strong><span class="module-intro">${REQUIREMENT_TREE.length} 个模块 · ${requirementCount} 项需求</span>${distribution(requirementDistribution, requirementCount)}<span class="module-note">对照 ${LIVE_GAME.label} · 主机移植另计</span><small>查看需求与实现状态 →</small></button>

@@ -14,27 +14,22 @@
     const record = inventoryRecords.get(item.id);
     return allowedStatuses.includes(record?.status) ? record.status : '待确认';
   };
-  const groupStats = (items) => {
+  const groupStats = (items, unit = '项') => {
     const labels = [['储备', '储备'], ['缺失', '缺失'], ['有素材未接入', '未接入'], ['程序表现待抽离', '待抽离'], ['待确认', '待确认']];
     const counts = labels.map(([status, label]) => [label, items.filter((item) => statusOf(item) === status).length]).filter(([, count]) => count > 0);
-    return `<span class="tree-count">${items.length} 项</span>${counts.length ? `<span class="tree-stats">${counts.map(([label, count]) => `${label} ${count}`).join(' · ')}</span>` : ''}`;
+    return `<span class="tree-count">${items.length} ${unit}</span>${counts.length ? `<span class="tree-stats">${counts.map(([label, count]) => `${label} ${count}`).join(' · ')}</span>` : ''}`;
   };
   const roleOf = (item) => { const role = item.roleName || item.role || item.character || (item.id.startsWith('CHAR-BIRD-') ? item.id.slice(10).toLowerCase() : item.category === 'character' ? item.name : '通用资源'); return ({yellow:'黄色小鸟',teal:'青绿色小鸟',blue:'蓝色小鸟',purple:'紫色小鸟'})[role] || role; };
-  const groupOf = (item) => item.group || (item.id === 'ANIM-QUESTION-REVEAL' ? '页内动效' : item.id.startsWith('ANIM-BOX-') ? '对象与场景动效' : /^ICON-\d{3}$/.test(item.id) ? '看图题图标' : ({character:'角色造型',animation:'角色动作',expression:'表情',accessory:'配件'}[item.category] || RESOURCE_CATEGORIES.find((category) => category.id === item.category)?.name || '其他'));
+  const groupOf = (item) => item.group || (/^ICON-\d{3}$/.test(item.id) ? '看图题图标' : ({character:'角色造型',animation:'角色动作',expression:'表情'}[item.category] || RESOURCE_CATEGORIES.find((category) => category.id === item.category)?.name || '其他'));
   const openGroups = new Set();
   const closedDefaultGroups = new Set();
-  const opensByDefault = (category, key) => category === 'animation' && key === '["type","动画"]';
-  // 表情按状态横向对比；配件按佩戴位置分组，不暗示四个角色复用同一配件。
+  const opensByDefault = (category, key) => ['animation','effect'].includes(category) && key === JSON.stringify(['type', RESOURCE_CATEGORIES.find((entry) => entry.id === category)?.name]);
+  // 表情按状态横向对比。
   const expressionGroups = [
     ['NORMAL', '正常表情', '未触发答题结果时。'],
     ['HAPPY', '答对表情', '答对时切换开心表情。'],
     ['SAD', '答错表情', '答错时切换难过表情。']
   ];
-  const accessoryGroups = [
-    ['head', '头部配件', ['ACC-YELLOW-HEADBAND','ACC-TEAL-HAT','ACC-BLUE-GOGGLE','ACC-PURPLE-HEADPHONES']],
-    ['body', '身上装饰', ['ACC-YELLOW-SCARF','ACC-TEAL-BELT','ACC-BLUE-BOW','ACC-PURPLE-MINT']]
-  ];
-  const accessoryIds = new Set(accessoryGroups.flatMap(([, , ids]) => ids));
   const paramsMarkup = (item) => {
     const actual = item.actualParams || item.params;
     const suggested = item.suggestedParams || item.recommendedParams;
@@ -50,9 +45,6 @@
     }
     if (item.category === 'expression' && /^FACE-(YELLOW|TEAL|BLUE|PURPLE)-(NORMAL|HAPPY|SAD)$/.test(item.id)) {
       return [`./previews/appearance-v116/${item.id.toLowerCase()}.png`, '表情局部'];
-    }
-    if (item.category === 'accessory' && accessoryIds.has(item.id)) {
-      return [`./previews/appearance-v116/${item.id.toLowerCase()}.png`, '图层快照'];
     }
     return [];
   };
@@ -138,77 +130,97 @@
     container.innerHTML = `<p>${range}</p><div class="inventory-history-list">${entries}</div>`;
   };
   // 三类卡片沿用同一分组骨架，并保留搜索或筛选后尚未归组的新条目。
-  const groupedCards = (items, category, groups, opened) => {
+  const groupedCards = (items, category, groups, opened, unit) => {
     const included = new Set();
     const branches = groups.map(([key, label, matched, context, useGrid = true]) => {
       if (!matched.length) return '';
       matched.forEach((item) => included.add(item.id));
       const treeKey = JSON.stringify(['type', category, key]);
       const layout = useGrid ? 'resource-tree-items comparison-card-grid' : 'resource-tree-items';
-      return `<details class="resource-tree-branch" data-tree-key="${escapeHtml(treeKey)}"${opened(treeKey)}><summary>${escapeHtml(label)} ${groupStats(matched)}${context ? `<span class="action-context">${escapeHtml(context)}</span>` : ''}</summary><div class="${layout}">${matched.map(cardMarkup).join('')}</div></details>`;
+      return `<details class="resource-tree-branch" data-tree-key="${escapeHtml(treeKey)}"${opened(treeKey)}><summary>${escapeHtml(label)} ${groupStats(matched, unit)}${context ? `<span class="action-context">${escapeHtml(context)}</span>` : ''}</summary><div class="${layout}">${matched.map(cardMarkup).join('')}</div></details>`;
     }).join('');
     const remaining = items.filter((item) => !included.has(item.id));
     return branches + (remaining.length ? `<div class="resource-tree-items">${remaining.map(cardMarkup).join('')}</div>` : '');
   };
-  // 同一种表情放在同一行；配件按位置展示，并按黄、青绿、蓝、紫排序。
-  const appearanceMarkup = (items, category, opened) => {
-    if (category === 'expression') {
-      const groups = expressionGroups.map(([key, label, context]) => [key, label, items.filter((item) => item.id.endsWith(`-${key}`) && /^FACE-(YELLOW|TEAL|BLUE|PURPLE)-/.test(item.id)), context]);
-      return groupedCards(items, '表情', groups, opened);
-    }
-    const byId = new Map(items.map((item) => [item.id, item]));
-    const groups = accessoryGroups.map(([key, label, ids]) => [key, label, ids.map((id) => byId.get(id)).filter(Boolean)]);
-    return groupedCards(items, '配件', groups, opened);
+  const appearanceMarkup = (items, opened) => {
+    const groups = expressionGroups.map(([key, label, context]) => [key, label, items.filter((item) => item.id.endsWith(`-${key}`) && /^FACE-(YELLOW|TEAL|BLUE|PURPLE)-/.test(item.id)), context]);
+    return groupedCards(items, '表情', groups, opened);
   };
   const animationMarkup = (items, opened) => {
-    const actions = CHARACTER_ANIMATIONS.filter((action) => !action.reuse);
-    const sourceCount = CHARACTER_ANIMATIONS.length * CHARACTER_ANIMATION_COLORS.length;
-    const slotCount = actions.length * CHARACTER_ANIMATION_COLORS.length;
-    const branches = groupedCards(items, '动画', [
-      ...actions.map(({ code, name, scope, trigger }) => [code, `${code} · ${name}`, items.filter((item) => item.actionCode === code), `${scope}｜${trigger}`, true]),
-      ...['对象与场景动效','过场','页内动效'].map((group) => [group, group, items.filter((item) => groupOf(item) === group), '', false])
-    ], opened);
-    return `<div class="action-overview"><p><b>角色动作 · 动画需求清单 v1.0：</b>${CHARACTER_ANIMATIONS.length} 个使用情境。原稿按四色合计 ${sourceCount}；T1（拳头／掉落方块砸中）复用 G5，不独立制作。按复用规则暂列 ${actions.length} 套动作设计、${slotCount} 个配色制作位，最终规模待确认。</p><p>四色共用动作设计，仅配色与配件不同；卡片数不是制作量。程序代表帧及蓝鸟试样不算正式素材。对象、场景、过场和页内动效另计。</p></div>${branches}`;
+    const actions = CHARACTER_ANIMATIONS.filter(({ reuse }) => !reuse);
+    const byAction = new Map();
+    for (const item of items) {
+      if (!byAction.has(item.actionCode)) byAction.set(item.actionCode, []);
+      byAction.get(item.actionCode).push(item);
+    }
+    // 按适用范围归组，按匹配的独立动作数量降序，而不是按四色子项数量排序。
+    const byScope = new Map();
+    for (const action of actions) {
+      const matched = byAction.get(action.code);
+      if (!matched?.length) continue;
+      const scope = action.scope.startsWith('四模式') ? '四模式共用' : action.scope.replace(/^仅/, '');
+      if (!byScope.has(scope)) byScope.set(scope, []);
+      byScope.get(scope).push([action.code, `${action.code} · ${action.name}`, matched, action.trigger]);
+    }
+    const scopes = [...byScope].sort(([, a], [, b]) => b.length - a.length);
+    const branches = scopes.map(([scope, groups]) => `<section class="action-scope"><p class="action-scope-title"><b>${escapeHtml(scope)}</b> <span class="tree-count">${groups.length} 个动作</span></p>${groupedCards(groups.flatMap(([, , matched]) => matched), '动画', groups, opened, '个角色版本')}</section>`).join('');
+    return `<div class="action-overview"><p><b>${actions.length} 个独立动作</b> · ${actions.length * CHARACTER_ANIMATION_COLORS.length} 个角色版本制作位。T1 复用 G5，不另计。</p></div>${branches}`;
   };
   // 资源搜索包含动作编号与策划适用模式，也能用复用编号找到原动作。
   const animationTerms = new Map(CHARACTER_ANIMATIONS.filter((action) => !action.reuse).map((action) => [action.code, [action.scope, action.trigger, ...CHARACTER_ANIMATIONS.filter(({ reuse }) => reuse === action.code).flatMap(({ code, name, scope, trigger }) => [code, name, scope, trigger])].join(' ')]));
+  const actionSearchCodes = new Map(CHARACTER_ANIMATIONS.map(({ code, reuse }) => [code.toLowerCase(), reuse || code]));
+  const matchesSearch = (item, query) => {
+    if (!query) return true;
+    // 精确查找动作编号；说明里提到的其他动作不算匹配，复用编号指向原动作。
+    if (item.category === 'animation' && actionSearchCodes.has(query)) return item.actionCode === actionSearchCodes.get(query);
+    return [item.id,item.name,item.format,item.role,item.roleName,groupOf(item),item.source,item.note,statusOf(item),item.type,animationTerms.get(item.actionCode)].join(' ').toLowerCase().includes(query);
+  };
   const render = () => {
     const query = $('#resourceSearch').value.trim().toLowerCase();
     const status = $('#resourceStatus').value;
-    const rows = RESOURCES.filter((item) => (activeCategory === 'all' || item.category === activeCategory) && (status === 'all' || statusOf(item) === status) && (!query || [item.id,item.name,item.format,item.role,item.roleName,groupOf(item),item.source,item.note,statusOf(item),item.type,animationTerms.get(item.actionCode)].join(' ').toLowerCase().includes(query)));
-    $('#resourceCount').textContent = rows.length;
+    const rows = RESOURCES.filter((item) => (activeCategory === 'all' || item.category === activeCategory) && (status === 'all' || statusOf(item) === status) && matchesSearch(item, query));
+    const visibleCount = activeCategory === 'animation' ? countCharacterActions(rows) : rows.length;
+    $('#resourceCount').textContent = visibleCount;
+    $('#resourceCountLabel').textContent = activeCategory === 'animation' ? '匹配动作' : '匹配资源';
     $('#resourceEmpty').hidden = rows.length > 0;
     const groups = new Map();
     rows.forEach((item) => {
       const categoryName = (RESOURCE_CATEGORIES.find((category) => category.id === item.category) || {}).name || '其他';
-      const parent = activeView === 'type' ? categoryName : roleOf(item);
+      // 动画和特效始终按各自栏目展示，角色版本不提升为动画父节点。
+      const view = ['animation','effect'].includes(item.category) ? 'type' : activeView;
+      const parent = view === 'type' ? categoryName : roleOf(item);
+      const parentKey = JSON.stringify([view, parent]);
       const child = groupOf(item);
-      if (!groups.has(parent)) groups.set(parent, new Map());
-      if (!groups.get(parent).has(child)) groups.get(parent).set(child, []);
-      groups.get(parent).get(child).push(item);
+      if (!groups.has(parentKey)) groups.set(parentKey, { view, parent, children: new Map() });
+      const { children } = groups.get(parentKey);
+      if (!children.has(child)) children.set(child, []);
+      children.get(child).push(item);
     });
     const opened = (key) => query || (opensByDefault(activeCategory, key) ? !closedDefaultGroups.has(key) : openGroups.has(key)) ? ' open' : '';
     const grid = $('#resourceGrid');
-    grid.innerHTML = [...groups].map(([parent, children]) => {
-      const parentKey = JSON.stringify([activeView, parent]);
+    grid.innerHTML = [...groups].map(([parentKey, { view, parent, children }]) => {
       const parentItems = [...children.values()].flat();
-      if (activeView === 'type') {
+      if (view === 'type') {
         const category = parentItems[0]?.category;
         const content = category === 'animation' ? animationMarkup(parentItems, opened)
-          : ['expression', 'accessory'].includes(category) ? appearanceMarkup(parentItems, category, opened)
-          : ['audio', 'icon'].includes(category) && (children.size > 1 || !children.has(parent))
+          : category === 'expression' ? appearanceMarkup(parentItems, opened)
+          : ['audio', 'icon', 'effect', 'motion'].includes(category) && (children.size > 1 || !children.has(parent))
             ? groupedCards(parentItems, parent, [...children].map(([name, items]) => [name, name, items, '', false]), opened)
             : `<div class="resource-tree-items">${parentItems.map(cardMarkup).join('')}</div>`;
-        return `<details class="resource-tree-group" data-tree-key="${escapeHtml(parentKey)}"${opened(parentKey)}><summary>${escapeHtml(parent)} ${groupStats(parentItems)}</summary>${content}</details>`;
+        const summary = category === 'animation' ? `<span class="tree-count">${countCharacterActions(parentItems)} 个动作</span>` : groupStats(parentItems);
+        return `<details class="resource-tree-group" data-tree-key="${escapeHtml(parentKey)}"${opened(parentKey)}><summary>${escapeHtml(parent)} ${summary}</summary>${content}</details>`;
       }
       return `<details class="resource-tree-group" data-tree-key="${escapeHtml(parentKey)}"${opened(parentKey)}><summary>${escapeHtml(parent)} ${groupStats(parentItems)}</summary>${[...children].map(([child, items]) => {
-        const childKey = JSON.stringify([activeView, parent, child]);
+        const childKey = JSON.stringify([view, parent, child]);
         return `<details class="resource-tree-branch" data-tree-key="${escapeHtml(childKey)}"${opened(childKey)}><summary>${escapeHtml(child)} ${groupStats(items)}</summary><div class="resource-tree-items">${items.map(cardMarkup).join('')}</div></details>`;
       }).join('')}</details>`;
     }).join('');
   };
   const categories = [{id:'all',name:'全部资源'},...RESOURCE_CATEGORIES.map(({id,name})=>({id,name}))];
-  $('#resourceTabs').innerHTML = categories.map((item) => `<button type="button" class="resource-tab ${item.id === activeCategory ? 'selected' : ''}" data-category="${escapeHtml(item.id)}">${escapeHtml(item.name)} <b>${item.id === 'all' ? RESOURCES.length : RESOURCES.filter((resource)=>resource.category===item.id).length}</b></button>`).join('');
+  $('#resourceTabs').innerHTML = categories.map((item) => {
+    const count = item.id === 'all' ? RESOURCES.length : item.id === 'animation' ? countCharacterActions(RESOURCES) : RESOURCES.filter((resource) => resource.category === item.id).length;
+    return `<button type="button" class="resource-tab ${item.id === activeCategory ? 'selected' : ''}" data-category="${escapeHtml(item.id)}">${escapeHtml(item.name)} <b>${count}</b></button>`;
+  }).join('');
   $('#resourceStatus').insertAdjacentHTML('beforeend', allowedStatuses.map((status) => `<option value="${escapeHtml(status)}">${escapeHtml(status)}</option>`).join(''));
   $('#resourceTabs').addEventListener('click', (event) => { const button = event.target.closest('[data-category]'); if (!button) return; activeCategory = button.dataset.category; $('#resourceTabs').querySelectorAll('.resource-tab').forEach((tab) => tab.classList.toggle('selected', tab === button)); render(); });
   $('#resourceViewModes').addEventListener('click', (event) => { const button = event.target.closest('[data-view]'); if (!button) return; activeView = button.dataset.view; $('#resourceViewModes').querySelectorAll('.resource-mode').forEach((mode) => mode.classList.toggle('selected', mode === button)); render(); });

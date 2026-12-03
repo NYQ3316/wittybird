@@ -11,7 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = '03_代码/src/workbench/resource-data.js'
 ALLOWED_STATUSES = {'已接入', '有素材未接入', '程序表现待抽离', '缺失', '待确认', '储备'}
-ALLOWED_CATEGORIES = {'icon', 'character', 'scene', 'audio', 'animation', 'expression', 'accessory', 'ui', 'question', 'recommendation', 'mode'}
+ALLOWED_CATEGORIES = {'icon', 'character', 'scene', 'audio', 'animation', 'effect', 'motion', 'expression', 'accessory', 'ui', 'question', 'recommendation', 'mode'}
 ASSET_ROOTS = ('05_资产管理/', '03_代码/src/assets/')
 # UI 参考图由页面总览维护，保留文件但不再作为未映射资产候选。
 UI_REFERENCE_ROOTS = ('05_资产管理/美术/UI/', '03_代码/src/assets/ui/')
@@ -21,7 +21,7 @@ LEGACY_CHARACTER_SNAPSHOTS = {
     for root in ('03_代码/src/assets/characters', '05_资产管理/美术/角色/预览')
     for role in ('yellow', 'teal', 'blue', 'purple')
 }
-CODE_BACKED_CATEGORIES = {'icon', 'character', 'animation', 'expression', 'accessory', 'scene', 'ui', 'audio', 'question'}
+CODE_BACKED_CATEGORIES = {'icon', 'character', 'animation', 'effect', 'motion', 'expression', 'accessory', 'scene', 'ui', 'audio', 'question'}
 
 
 def git(*args):

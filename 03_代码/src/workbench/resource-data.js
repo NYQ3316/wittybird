@@ -1,9 +1,10 @@
 /* 资源目录：稳定 ID 与路径用于后续查找、预览和替换。 */
 const RESOURCE_CATEGORIES = [
   { id: 'character', name: '角色', description: '正式小鸟角色三视图；尚未被游戏调用的原图标为储备。' },
-  { id: 'animation', name: '动画', description: '按角色动作、对象与场景、过场、页内动效登记；区分线上 PC 程序表现、试样与正式资产缺口。' },
+  { id: 'animation', name: '动画', description: '只统计独立角色动作；每个动作下登记四色版本。' },
+  { id: 'effect', name: '特效', description: '盲盒、命中与场景特效，不计入角色动作。' },
+  { id: 'motion', name: '其他动效', description: '过场、镜头、对象衔接和页内动效，不计入角色动作。' },
   { id: 'expression', name: '表情', description: '角色的正常、答对及答错表情，当前由程序绘制。' },
-  { id: 'accessory', name: '配件', description: '角色造型中由程序绘制的配件图层，并非独立素材。' },
   { id: 'scene', name: '场景', description: '游戏 Canvas 绘制场景；当前由代码绘制，后续可在此增加场景快照和替换版本。' },
   { id: 'icon', name: '图标', description: '30 个看图题 SVG 预览副本与 7 个待制作的局前科目图标，分组登记。' },
   { id: 'audio', name: '音频', description: '倒计时音频文件与 Web Audio 程序合成音效。' },
@@ -18,11 +19,11 @@ const PLANNING_SOURCE = {
   school:'《模式设计：升学模式 v1.1》'
 };
 const PLANNED_RESOURCE_FORMATS = {
-  animation:'动效需求', audio:'音频需求', icon:'科目图标', scene:'场景表现', mode:'模式需求'
+  animation:'动效需求', effect:'特效需求', motion:'动效需求', audio:'音频需求', icon:'科目图标', scene:'场景表现', mode:'模式需求'
 };
 const CHARACTER_ANIMATION_COLORS = ['yellow','teal','blue','purple'];
 const CHARACTER_ANIMATION_SOURCE = '《动画需求清单 v1.0》';
-// 一个编号对应一套动作设计；已有四色程序参考保留原 ID，其余使用共用制作卡。
+// 一个编号对应一套动作设计；各角色版本分别登记，保留既有节点 ID。
 const CHARACTER_ANIMATIONS = [
   { code:'G0', name:'开场打招呼', scope:'四模式', trigger:'每局配置完成进入场景时播放；重开与单人也播，不跳过，播完转 G1。', id:'ANIM-ROUND-GREETING', note:'v1.16 的 roundCard 卡片不是打招呼动作。' },
   { code:'G1', name:'待机', scope:'四模式＋主界面', trigger:'开场后、等待出题或判定时循环。', legacy:'IDLE', note:'v1.16 程序参考：呼吸与轻晃。' },
@@ -60,14 +61,19 @@ const RESOURCES = [
   ...[
     ['ANIM-BOX-HIT','正确盲盒反馈','游戏代码：答案块正确反馈'],
     ['ANIM-BOX-MISS','错误盲盒反馈','游戏代码：答案块错误反馈']
-  ].map(([id,name,source])=>({id,name,category:'animation',source,format:'程序动画',path:'../index.html',status:'待确认',previewKind:'程序预览',note:'由游戏运行时绘制/驱动，不是独立动画素材。'})),
+  ].map(([id,name,source])=>({id,name,category:'effect',group:'盲盒反馈',source,format:'程序动画',path:'../index.html',status:'程序表现待抽离',previewKind:'程序预览',note:'由游戏运行时绘制/驱动，不是独立特效素材。'})),
   ...CHARACTER_ANIMATIONS.filter(({ reuse }) => !reuse).flatMap((action) => {
     const { code, name, legacy, id, trigger, note } = action;
-    if (!legacy) return plannedResources('animation','角色动作',CHARACTER_ANIMATION_SOURCE,[[id,`${code} · ${name}`,`${trigger} ${note}`,'角色动作制作位（四色）']]).map((item) => ({ ...item, actionCode:code }));
-    return CHARACTER_ANIMATION_COLORS.map((role) => {
+    return CHARACTER_ANIMATION_COLORS.map((role, index) => {
       const color = {yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'}[role];
       const sample = code === 'G2' && role === 'blue';
-      return { id:`ANIM-${role.toUpperCase()}-${legacy}`, name:`${code} · ${color}小鸟 · ${name}`, category:'animation', group:'角色动作', role, actionCode:code, source:`${CHARACTER_ANIMATION_SOURCE}及${RESOURCE_GAME_BASE}`, format:'程序参考／正式动作待制作', path:'../index.html', status:'程序表现待抽离', previewKind:'程序代表帧', note:`${note} 正式动作未交付。${sample ? ' 蓝鸟已有 12 帧试样，姿态幅度待验收；历史试样含触块表现，只供参考。' : ''}`, ...(sample ? { preview:'./previews/blue-light-jump-sample.png' } : {}) };
+      const title = `${code} · ${color}小鸟 · ${name}`;
+      // 原共用制作位沿用原 ID，其余三色独立登记；都不是已制作素材。
+      if (!legacy) {
+        const slotId = index === 0 ? id : `${id}-${role.toUpperCase()}`;
+        return { ...plannedResources('animation','角色动作',CHARACTER_ANIMATION_SOURCE,[[slotId,title,`${trigger} ${note}`,'角色动作制作位']])[0], role, actionCode:code };
+      }
+      return { id:`ANIM-${role.toUpperCase()}-${legacy}`, name:title, category:'animation', group:'角色动作', role, actionCode:code, source:`${CHARACTER_ANIMATION_SOURCE}及${RESOURCE_GAME_BASE}`, format:'程序参考／正式动作待制作', path:'../index.html', status:'程序表现待抽离', previewKind:'程序代表帧', note:`${note} 正式动作未交付。${sample ? ' 蓝鸟已有 12 帧试样，姿态幅度待验收；历史试样含触块表现，只供参考。' : ''}`, ...(sample ? { preview:'./previews/blue-light-jump-sample.png' } : {}) };
     });
   }),
   ...CHARACTER_ANIMATION_COLORS.flatMap((role)=>[
@@ -76,23 +82,13 @@ const RESOURCES = [
     {id:`FACE-${role.toUpperCase()}-SAD`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·答错表情`,category:'expression',role,source:'游戏代码：b9Head(mood="sad") / b9MoodIcon()',format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'答错表情及头顶乌云由代码绘制；当前无单独表情文件。'}
   ]),
   ...[
-    ['ACC-YELLOW-HEADBAND','黄色角色·头带','band','B9.yellow.L'],
-    ['ACC-TEAL-HAT','青绿色角色·帽子与帽檐线','hat / hatLine','B9.teal.L'],
-    ['ACC-TEAL-BELT','青绿色角色·腰带','belt','B9.teal.L'],
-    ['ACC-BLUE-GOGGLE','蓝色角色·护目镜与镜片','goggle / lens','B9.blue.L'],
-    ['ACC-BLUE-BOW','蓝色角色·蝴蝶结','bow','B9.blue.L'],
-    ['ACC-YELLOW-SCARF','黄色角色·围巾','scarf / scarfDn','B9.yellow.L'],
-    ['ACC-PURPLE-MINT','紫色角色·薄荷色装饰层','mint','B9.purple.L'],
-    ['ACC-PURPLE-HEADPHONES','紫色角色·耳机及左右耳罩','phone / earcupL / earcupR','B9.purple.L']
-  ].map(([id,name,part,source])=>({id,name,category:'accessory',role:id.includes('YELLOW')?'yellow':id.includes('TEAL')?'teal':id.includes('BLUE')?'blue':'purple',source:`游戏代码：${source}（图层 ${part}）`,format:'程序绘制图层',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'配件直接嵌在角色代码图层中，并非独立文件；准确设计命名待确认。'})),
-  ...[
     ['SCENE-01','清晨的草地','morning'],['SCENE-02','正午的湖畔','noon'],['SCENE-03','黄昏的山谷','dusk'],['SCENE-04','傍晚的海边','evening'],['SCENE-05','雪后的原野','snow']
   ].map(([id,name,key])=>({id,name,category:'scene',source:'游戏代码：SCENES[] / Canvas 场景快照',format:'PNG 场景预览',path:'../index.html',status:'待确认',preview:`../assets/scenes/${key}.png`,previewKind:'程序绘制快照',archivePath:`../../../05_资产管理/美术/场景/预览/${key}.png`,note:'预览 PNG 为程序绘制快照，不是游戏运行依赖的场景素材。'})),
   ...[
     ['UI-ROUND','知识抢答·开场与关卡过场','roundCard／rcMask','v1.16 开局与每跨 12 轮使用同一套暗场和关卡卡片；不是四模式的局前配置动效或升年级过场。'],
     ['UI-FINALE','知识抢答·冠军登场表演','startFinale()／drawFinale()','v1.16 放大冠军鸟悬浮拍翅，搭配王冠和彩带，最长约 4.2 秒；同分冠军合并展示。使用已有角色组合表现，不新增独立庆祝素材。'],
     ['ANIM-RESULT-REVEAL','结算成绩区淡入／展开','startFinale()／skipFinale()／#result.dimmed','v1.16 知识抢答实现冠军表演淡出与小红花榜淡入；其他模式及颁证后展开成绩的接入尚未实现。']
-  ].map(([id,name,method,note])=>({id,name,category:'animation',group:id==='ANIM-RESULT-REVEAL'?'页内动效':'过场',source:`${RESOURCE_GAME_BASE}：${method}`,format:'程序动画',path:'../index.html',status:'程序表现待抽离',previewKind:'无独立预览',note})),
+  ].map(([id,name,method,note])=>({id,name,category:'motion',group:id==='ANIM-RESULT-REVEAL'?'页内动效':'过场',source:`${RESOURCE_GAME_BASE}：${method}`,format:'程序动画',path:'../index.html',status:'程序表现待抽离',previewKind:'无独立预览',note})),
   ...[
     ['ICON-SPEC-RECOMMEND','题目图标规格确认建议','待确认 SVG 图标的交付规范与导出要求；当前目录不据此假定尺寸、色彩或命名参数。'],
     ['AUDIO-SPEC-RECOMMEND','音效源文件归档建议','答题音效为 Web Audio 合成；是否需要外部音频文件与音频交付规格待确认。']
@@ -110,15 +106,15 @@ const RESOURCES = [
     ['Q-ANSWER-IMAGE','答案辅助理解图片','question','缺失','文字答案可附外置图片并显示于对应答案方块；有合适图片时始终显示，不受配音开关影响，无合适图片时保留文字。'],
     ['Q-VOICE','全题库题干预录音频','audio','缺失','需求要求全量题干音频按题目 ID 管理，新题同步录制；开启配音时缺音频题不入池。v1.16 无逐题题干音频。'],
     ['AUD-QUESTION-VOICE','题干自动朗读','audio','缺失','题目展示后自动朗读题干一次，计入倒计时；不朗读答案、不重播。计时 MP3 与答题音效不是该资源。'],
-    ['ANIM-QUESTION-REVEAL','题干与答案块错落展示','animation','程序表现待抽离','v1.16 已实现题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效；属于题目呈现动效，不是角色动画。本次题库需求未新增角色动画。']
-  ].map(([id,name,category,status,note])=>({id,name,category,status,note,source:'《题库与题目呈现需求 v1.0》及已提交 v1.16',format:category==='animation'?'程序动画':'需求功能/资源',path:'../index.html',previewKind:category==='animation'?'v1.16 程序表现':'无独立预览'})),
+    ['ANIM-QUESTION-REVEAL','题干与答案块错落展示','motion','程序表现待抽离','v1.16 已实现题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效；不计入角色动作。']
+  ].map(([id,name,category,status,note])=>({id,name,category,status,note,source:'《题库与题目呈现需求 v1.0》及已提交 v1.16',...(category==='motion'?{group:'页内动效'}:{}),format:category==='motion'?'程序动画':'需求功能/资源',path:'../index.html',previewKind:category==='motion'?'v1.16 程序表现':'无独立预览'})),
   ...[
     ['MODE-2V2','合伙竞答（2v2）分队与对局状态','PC v1.18 准备页已有固定红蓝组；对局、生命、队伍能量及救援未接入。此条保留模式内资产缺口。',PLANNING_SOURCE.team],
     ['MODE-HEIGHT','冲顶大战高度与排名表现','PC v1.18 已能选目标级数；对局中的台阶升降、全员同屏镜头和级数排名仍缺失。主界面入口为「答题冲顶」。',PLANNING_SOURCE.height],
     ['MODE-PROMOTION','升学挑战年级与考试状态','v1.16 无年级进度、升年级与毕业考试；普通进度和考试错题额度分别呈现，过场另列。',PLANNING_SOURCE.school],
     ['MODE-GRADUATE','升学挑战毕业、止步与颁证流程','v1.16 无毕业、止步颁证与成长记录；毕业表演在对局内，颁证在结算页。界面布局见 UI 页面总览「升学挑战结算 · 成长记录」。',PLANNING_SOURCE.school]
   ].map(([id,name,note,source])=>({id,name,category:'mode',status:'缺失',note,source,format:'模式需求',previewKind:'无预览'})),
-  ...plannedResources('animation','对象与场景动效',PLANNING_SOURCE.setup,[
+  ...plannedResources('motion','对象与场景动效',PLANNING_SOURCE.setup,[
     ['ANIM-SETUP-SUBJECT-BRICK','科目砖循环滚动、选中上移与固定','PC v1.18 已有从左向右循环、命中后移出队列并固定显示；正式上移过渡和科目砖素材待做。','程序动画／正式表现待制作'],
     ['ANIM-SETUP-SUBJECT-LAND','体感选科·上砖落位衔接','PC v1.18 用程序定位停在选中位置；正式落位动作待做。起跳复用 G2，不另立角色帧动画。','程序动画／正式表现待制作']
   ]).map((item) => ({ ...item, path:'../index.html', status:'程序表现待抽离' })),
@@ -130,10 +126,10 @@ const RESOURCES = [
   ...plannedResources('scene','冲顶大战场景',PLANNING_SOURCE.height,[
     ['SCENE-HEIGHT-STEPS','冲顶大战·飞升台阶与高度环境','台阶、远近景和低处到高空的背景作为同一飞升场景系统；现有场景可评估复用，不按台阶级数重复列图。']
   ]),
-  ...plannedResources('animation','对象与场景动效',PLANNING_SOURCE.height,[
+  ...plannedResources('motion','对象与场景动效',PLANNING_SOURCE.height,[
     ['ANIM-HEIGHT-CAMERA','冲顶大战·镜头平滑跟随与拉远','各角色落稳后才平滑调整统一镜头，让全员同屏；题干、时钟与答案仍保持可读。属于镜头／场景动效，不是角色缩放动作。']
   ]),
-  ...plannedResources('animation','对象与场景动效',PLANNING_SOURCE.team,[
+  ...plannedResources('effect','合伙竞答特效',PLANNING_SOURCE.team,[
     ['ANIM-TEAM-FIST','合伙竞答·伸缩拳头充能与出拳','两队共用同类装置：答对为对手上方拳头充能，单方蓄满后向目标出拳；充能位置、形态及遮挡处理待设计。不是小鸟的出拳动作。'],
     ['ANIM-TEAM-CANCEL','合伙竞答·同题进攻抵消','双方同题充满时两个进攻抵消，显示提示，不播放任何玩家的进攻受击。具体表现待设计，不预设拳头实体互撞。'],
     ['ANIM-TEAM-BOX-DROP','合伙竞答·未撞正确方块掉落','第 25 题起，仅倒计时结束时未撞掉的正确答案方块落下；复用既有答案方块，不新加一个对象。方块下落与小鸟受击是不同表现。']
@@ -144,19 +140,20 @@ const RESOURCES = [
     ['AUD-TEAM-BOX-DROP','合伙竞答·方块掉落音效','用于正确方块在决胜阶段的下落及命中；实际音效拆分待定。'],
     ['AUD-TEAM-RESCUE','合伙竞答·救援与复活音效','区分救援反馈和攻击／掉落，实际音效拆分待定。']
   ]),
-  ...plannedResources('animation','过场',PLANNING_SOURCE.result,[
+  ...plannedResources('motion','过场',PLANNING_SOURCE.result,[
     ['ANIM-FINALE-HEIGHT','冲顶大战·胜负表演过场','单人或并列冠军庆祝，其他玩家不情愿庆祝；串联共用庆祝动作后进入成绩区。'],
     ['ANIM-FINALE-TEAM','合伙竞答·胜负／平局表演过场','胜队两人庆祝、败队不情愿庆祝；平局两队共同庆祝。串联共用动作，不按队色重复建资产。']
   ]),
-  ...plannedResources('animation','过场',PLANNING_SOURCE.school,[
+  ...plannedResources('motion','过场',PLANNING_SOURCE.school,[
     ['ANIM-SCHOOL-PROMOTION','升学挑战·升年级过场','普通年级达标、揭晓后，轻量成绩单提示升入下一年级，随后年级进度归零。不是 v1.16 竞技分关卡片，可评估复用过场结构。'],
     ['ANIM-SCHOOL-GRADUATE','升学挑战·学段毕业表演','毕业考试通过后，在对局内播放毕业表演；16 年级大学毕业是本局终点，较低学段表演后进入结算或继续升学待确认。四学段复用程度待设计，不与结算页颁证动效混计。']
   ]),
-  ...plannedResources('animation','页内动效',`${PLANNING_SOURCE.school}及${PLANNING_SOURCE.result}`,[
+  ...plannedResources('motion','页内动效',`${PLANNING_SOURCE.school}及${PLANNING_SOURCE.result}`,[
     ['ANIM-SCHOOL-CERTIFICATE','升学挑战·结算页颁证动效','普通年级止步或毕业考试失败在成绩区展开前播放；通用颁证表现复用，不按学段拆成四段。毕业表演仍在对局内另列。']
   ]),
   {id:'SCENE-PREVIEW',name:'游戏场景预览',category:'scene',source:'SCENES[] / Canvas 渲染',format:'程序绘制',path:'../index.html',preview:null}
 ];
+const countCharacterActions = (items) => new Set(items.filter(({ category, actionCode }) => category === 'animation' && actionCode).map(({ actionCode }) => actionCode)).size;
 const ICON_RESOURCE_NAMES = {
   apple:'苹果', banana:'香蕉', watermelon:'西瓜', sun:'太阳', moon:'月亮', star:'星星', cloud:'云朵', tree:'树', flower:'花', carrot:'胡萝卜',
   cat:'猫', dog:'狗', bird:'小鸟', fish:'鱼', rabbit:'兔子', panda:'熊猫', duck:'鸭子', frog:'青蛙', butterfly:'蝴蝶', bee:'蜜蜂',
