@@ -1,6 +1,6 @@
 /* 资源目录：稳定 ID 与路径用于后续查找、预览和替换。 */
 const RESOURCE_CATEGORIES = [
-  { id: 'character', name: '角色', description: '游戏内绘制的小鸟角色及配色；预览副本，当前渲染仍由游戏代码执行。' },
+  { id: 'character', name: '角色', description: '正式小鸟角色三视图；尚未被游戏调用的原图标为储备。' },
   { id: 'animation', name: '动画', description: '按角色动作、对象与场景、过场、页内动效登记；区分线上 PC 程序表现、试样与正式资产缺口。' },
   { id: 'expression', name: '表情', description: '角色的正常、答对及答错表情，当前由程序绘制。' },
   { id: 'accessory', name: '配件', description: '角色造型中由程序绘制的配件图层，并非独立素材。' },
@@ -45,11 +45,18 @@ const plannedResources = (category, group, source, entries) => entries.map(([id,
 }));
 const RESOURCES = [
   ...[
-    ['CHAR-BIRD-YELLOW', '小鸟角色·黄色', 'character', '游戏代码：B9.yellow / birdDraw()', '程序绘制', '../index.html'],
-    ['CHAR-BIRD-TEAL', '小鸟角色·青绿色', 'character', '游戏代码：B9.teal / birdDraw()', '程序绘制', '../index.html'],
-    ['CHAR-BIRD-BLUE', '小鸟角色·蓝色', 'character', '游戏代码：B9.blue / birdDraw()', '程序绘制', '../index.html'],
-    ['CHAR-BIRD-PURPLE', '小鸟角色·紫色', 'character', '游戏代码：B9.purple / birdDraw()', '程序绘制', '../index.html']
-  ].map(([id,name,category,source,format,path])=>({id,name,category,source,format,path,type:'程序绘制',role:id.replace('CHAR-BIRD-','').toLowerCase(),status:'待确认',previewKind:'程序绘制快照',note:'PNG 为程序绘制快照，不是游戏运行所需的独立角色素材。',preview:`../assets/characters/bird-${id.replace('CHAR-BIRD-','').toLowerCase()}.png`,archivePath:`../../../05_资产管理/美术/角色/预览/bird-${id.replace('CHAR-BIRD-','').toLowerCase()}.png`})),
+    ['CHAR-BIRD-YELLOW', '黄色小鸟', 'yellow'],
+    ['CHAR-BIRD-TEAL', '青绿色小鸟', 'teal'],
+    ['CHAR-BIRD-BLUE', '蓝色小鸟', 'blue'],
+    ['CHAR-BIRD-PURPLE', '紫色小鸟', 'purple']
+  ].map(([id, name, role], index) => {
+    const previews = ['正面', '侧面', '背面'].map(label => ({
+      label, path: `../assets/characters/official-turnarounds/角色${index + 1}_${label}.png`
+    }));
+    return { id, name, category:'character', role, source:'正式角色三视图原图', format:'PNG 三视图',
+      type:'正式角色三视图', path:previews[0].path, previews, status:'储备',
+      note:'正式原图已入库，尚未被游戏调用。' };
+  }),
   ...[
     ['ANIM-BOX-HIT','正确盲盒反馈','游戏代码：答案块正确反馈'],
     ['ANIM-BOX-MISS','错误盲盒反馈','游戏代码：答案块错误反馈']
@@ -148,10 +155,7 @@ const RESOURCES = [
   ...plannedResources('animation','页内动效',`${PLANNING_SOURCE.school}及${PLANNING_SOURCE.result}`,[
     ['ANIM-SCHOOL-CERTIFICATE','升学挑战·结算页颁证动效','普通年级止步或毕业考试失败在成绩区展开前播放；通用颁证表现复用，不按学段拆成四段。毕业表演仍在对局内另列。']
   ]),
-  ...[
-    ['SCENE-PREVIEW','游戏场景预览','SCENES[] / Canvas 渲染','scene'],
-    ['CHAR-PREVIEW','角色预览（四配色）','B9ORDER / birdDraw()','character']
-  ].map(([id,name,source,category])=>({id,name,category,source,format:'程序绘制',path:'../index.html',preview:null}))
+  {id:'SCENE-PREVIEW',name:'游戏场景预览',category:'scene',source:'SCENES[] / Canvas 渲染',format:'程序绘制',path:'../index.html',preview:null}
 ];
 const ICON_RESOURCE_NAMES = {
   apple:'苹果', banana:'香蕉', watermelon:'西瓜', sun:'太阳', moon:'月亮', star:'星星', cloud:'云朵', tree:'树', flower:'花', carrot:'胡萝卜',
@@ -190,7 +194,7 @@ for (const resource of RESOURCES) {
   if (resource.id === 'MODE-GRADUATE') resource.reviewBase = '9b24bbc31a9cfd4787b47f9bc3a0bd80a18fba6e';
   if (resource.id === 'AUD-TIMER-LOOP') { resource.status = '已接入'; resource.actualParams = '游戏运行时循环播放；播放音量设置为 1.0。'; resource.note = '已提交 v1.16 通过 audio 元素引用 timer-loop.mp3。'; }
   if (!resource.note) resource.note = '游戏运行入口预览，不是独立素材；盘点以已提交 v1.16 为准。';
-  if (['character','expression'].includes(resource.category) || /^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-/.test(resource.id) || resource.id.startsWith('ANIM-BOX-') || resource.id === 'ANIM-QUESTION-REVEAL') resource.suggestedParams = '建议方案待确认：身体与表情独立制作序列帧，尺寸、帧率及时长待确认。';
+  if (resource.category === 'expression' || /^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-/.test(resource.id) || resource.id.startsWith('ANIM-BOX-') || resource.id === 'ANIM-QUESTION-REVEAL') resource.suggestedParams = '建议方案待确认：身体与表情独立制作序列帧，尺寸、帧率及时长待确认。';
   // 复核 v1.18 变动后的状态；未确认的资源及未受影响的升学模式缺口不重置基线。
   if (resource.status !== '待确认' && !['MODE-PROMOTION','MODE-GRADUATE'].includes(resource.id)) resource.reviewBase = 'b6f3b6b448e1fa531ca787c7b55f13b828ead9a8';
 }

@@ -1,5 +1,5 @@
 /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
-const WORKBENCH_VERSION = '0.2.13';
+const WORKBENCH_VERSION = '0.2.14';
 const LIVE_GAME = { version: '1.18', label: '线上 PC v1.18', commit: '024600a', run: 'https://github.com/NYQ3316/wittybird/actions/runs/46856558840' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
@@ -616,7 +616,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return response.json();
     }).then((data) => {
       if (!Array.isArray(data.records) || !Array.isArray(data.changes) || !Array.isArray(data.history) || !data.summary || typeof data.summary.text !== 'string') throw new Error('盘点数据格式不正确');
-      const statuses = ['已接入', '有素材未接入', '程序表现待抽离', '缺失', '待确认'];
+      const statuses = ['已接入', '有素材未接入', '程序表现待抽离', '缺失', '待确认', '储备'];
       const records = new Map(data.records.filter((record) => typeof record.id === 'string').map((record) => [record.id, record]));
       const counts = new Map(statuses.map((status) => [status, 0]));
       RESOURCES.forEach((item) => {

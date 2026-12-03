@@ -10,11 +10,17 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = '03_代码/src/workbench/resource-data.js'
-ALLOWED_STATUSES = {'已接入', '有素材未接入', '程序表现待抽离', '缺失', '待确认'}
+ALLOWED_STATUSES = {'已接入', '有素材未接入', '程序表现待抽离', '缺失', '待确认', '储备'}
 ALLOWED_CATEGORIES = {'icon', 'character', 'scene', 'audio', 'animation', 'expression', 'accessory', 'ui', 'question', 'recommendation', 'mode'}
 ASSET_ROOTS = ('05_资产管理/', '03_代码/src/assets/')
 # UI 参考图由页面总览维护，保留文件但不再作为未映射资产候选。
 UI_REFERENCE_ROOTS = ('05_资产管理/美术/UI/', '03_代码/src/assets/ui/')
+# 这八个文件是历史程序快照，不作为正式角色资源或待登记候选。
+LEGACY_CHARACTER_SNAPSHOTS = {
+    f'{root}/bird-{role}.png'
+    for root in ('03_代码/src/assets/characters', '05_资产管理/美术/角色/预览')
+    for role in ('yellow', 'teal', 'blue', 'purple')
+}
 CODE_BACKED_CATEGORIES = {'icon', 'character', 'animation', 'expression', 'accessory', 'scene', 'ui', 'audio', 'question'}
 
 
@@ -46,14 +52,18 @@ def nodes_at(commit):
 
 def dependencies(item):
     paths = set()
-    for field in ('path', 'preview', 'archivePath'):
-        value = item.get(field)
+    values = [item.get(field) for field in ('path', 'preview', 'archivePath')]
+    # 三视图按文件追踪；任意一张缺失都不能认定为已确认的正式储备。
+    values.extend(preview['path'] for preview in item.get('previews', []))
+    for value in values:
         if isinstance(value, str) and value:
             path = posixpath.normpath(posixpath.join('03_代码/src/workbench', value.split('#', 1)[0]))
             if path.startswith(('03_代码/', '05_资产管理/')):
                 paths.add(path)
     category = normalize_category(item.get('category', ''))
-    if category in CODE_BACKED_CATEGORIES:
+    if category in CODE_BACKED_CATEGORIES and not (
+        item.get('type') == '正式角色三视图' and item.get('status') != '已接入'
+    ):
         paths.add('03_代码/src/index.html')
     return paths
 
@@ -77,6 +87,7 @@ def dependency_changes(paths, directories, changed_paths):
 def asset_files_at(commit):
     files = git('ls-tree', '-r', '-z', '--name-only', commit).decode('utf-8').split('\0')
     return {path for path in files if path.startswith(ASSET_ROOTS) and not path.startswith(UI_REFERENCE_ROOTS)
+            and path not in LEGACY_CHARACTER_SNAPSHOTS
             and posixpath.splitext(path)[1].lower() in {'.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif',
                                                         '.mp3', '.wav', '.ogg', '.m4a', '.mp4', '.webm',
                                                         '.woff', '.woff2', '.ttf', '.otf', '.psd', '.aseprite'}}

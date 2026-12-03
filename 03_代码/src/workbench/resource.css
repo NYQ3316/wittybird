@@ -20,5 +20,11 @@
 .comparison-card-grid .image-preview{height:clamp(92px,10vw,128px);background:#e6f2fa}
 @media(max-width:720px){.resource-tree-items.comparison-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.comparison-card-grid .resource-card-heading{padding:9px 8px 0}.comparison-card-grid .resource-status{max-width:100%;white-space:normal}.comparison-card-grid .resource-card .preview-source-note{margin-inline:8px}.comparison-card-grid .resource-details{padding-inline:8px}}
 .compact-resource .resource-card-heading{flex-basis:min(240px,100%)}
+.resource-status.status-5{background:#d8f4f3;color:#155e63}
+.resource-turnarounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 10px 0}
+.resource-turnarounds .resource-preview{display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;min-width:0;width:100%;height:auto;margin:0;background:#f3f7fc;color:#314963}
+.resource-turnarounds .resource-preview img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.resource-turnarounds .resource-preview span{padding:4px 0;font-size:11px;text-align:center}
+.resource-turnarounds .resource-preview:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 @media(max-width:720px){.resource-controls,.resource-filters,.resource-tabs,.resource-view-modes{min-width:0;max-width:100%}.resource-tabs{width:100%}}
 @media(max-width:720px){.resource-section{padding:16px;margin:24px 0}.resource-heading{align-items:flex-start}.resource-heading h2{font-size:21px}.resource-toolbar{align-items:stretch;flex-direction:column}.resource-controls,.resource-filters{align-items:stretch;flex-direction:column}.resource-filters input,.resource-filters select{width:100%;min-width:0}.resource-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.resource-tab{white-space:nowrap}.resource-grid,.resource-tree-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.resource-preview{height:104px;margin:8px 8px 0;width:calc(100% - 16px)}.resource-card h3{font-size:13px;margin:8px 9px 4px}.resource-card p{font-size:10px;margin:0 9px 8px}.resource-card-foot{align-items:flex-start;flex-direction:column;padding:8px 9px 10px}.resource-lightbox{width:96vw;height:85vh}.lightbox-toolbar{padding:0 8px}.lightbox-toolbar button{padding:6px}}

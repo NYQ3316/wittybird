@@ -8,14 +8,14 @@
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>\'\"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
   let inventoryRecords = new Map();
   let changedIds = new Set();
-  const allowedStatuses = ['已接入','有素材未接入','程序表现待抽离','缺失','待确认'];
+  const allowedStatuses = ['已接入','有素材未接入','程序表现待抽离','缺失','待确认','储备'];
   const declaredStatusOf = (item) => allowedStatuses.includes(item.status) ? item.status : '待确认';
   const statusOf = (item) => {
     const record = inventoryRecords.get(item.id);
     return allowedStatuses.includes(record?.status) ? record.status : '待确认';
   };
   const groupStats = (items) => {
-    const labels = [['缺失', '缺失'], ['有素材未接入', '未接入'], ['程序表现待抽离', '待抽离'], ['待确认', '待确认']];
+    const labels = [['储备', '储备'], ['缺失', '缺失'], ['有素材未接入', '未接入'], ['程序表现待抽离', '待抽离'], ['待确认', '待确认']];
     const counts = labels.map(([status, label]) => [label, items.filter((item) => statusOf(item) === status).length]).filter(([, count]) => count > 0);
     return `<span class="tree-count">${items.length} 项</span>${counts.length ? `<span class="tree-stats">${counts.map(([label, count]) => `${label} ${count}`).join(' · ')}</span>` : ''}`;
   };
@@ -57,6 +57,15 @@
     return [];
   };
   const previewMarkup = (item, snapshot, snapshotKind) => {
+    // 正式三视图共用已有的逐图放大交互，不落入程序快照分支。
+    if (item.type === '正式角色三视图' && Array.isArray(item.previews)) {
+      const buttons = item.previews.map(({ label, path }) => {
+        const title = escapeHtml(`${item.name} · ${label}`);
+        const image = escapeHtml(path);
+        return `<button type="button" class="resource-preview image-preview character-preview" data-preview="${image}" data-title="${title}" aria-label="放大查看${title}"><img src="${image}" alt="${title}" loading="lazy"><span>${escapeHtml(label)}</span></button>`;
+      });
+      return `<div class="resource-turnarounds">${buttons.join('')}</div>`;
+    }
     const sample = item.actionCode === 'G2' && item.role === 'blue' && item.preview;
     const image = sample || snapshot || (['icon','character','scene'].includes(item.category) ? item.preview : '');
     if (image && /\.(svg|png|jpe?g|webp)$/i.test(image)) {
@@ -77,7 +86,7 @@
     const statusNote = item.planningGap ? `策划缺口（${RESOURCE_GAME_BASE}人工声明）：${declared}。`
       : hasInventoryRecord && status !== declared ? `${RESOURCE_GAME_BASE}人工声明：${declared}。` : '';
     const statusClass = allowedStatuses.indexOf(status);
-    const previewNote = item.actionCode === 'G2' && item.role === 'blue' && item.preview ? '蓝鸟 12 帧试样 · 点击放大 · 非正式素材' : snapshotKind ? `程序${snapshotKind} · 非正式素材` : preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
+    const previewNote = item.type === '正式角色三视图' ? '' : item.actionCode === 'G2' && item.role === 'blue' && item.preview ? '蓝鸟 12 帧试样 · 点击放大 · 非正式素材' : snapshotKind ? `程序${snapshotKind} · 非正式素材` : preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
     const heading = `<div class="resource-card-heading"><h3>${escapeHtml(item.name)}</h3><span class="resource-status status-${statusClass}">${escapeHtml(status)}</span>${changedIds.has(item.id) ? '<span class="resource-changed">本次有变化</span>' : ''}</div>`;
     return `<article class="resource-card ${preview ? 'has-preview' : 'compact-resource'}">${heading}${preview}${previewNote ? `<p class="preview-source-note">${escapeHtml(previewNote)}</p>` : ''}<details class="resource-details"><summary>查看详情</summary><div class="resource-card-top"><code>${escapeHtml(item.id)}</code><span>${escapeHtml(item.format || '')}</span></div>${item.source ? `<p class="resource-source"><b>来源：</b>${escapeHtml(item.source)}</p>` : ''}${note ? `<p class="resource-note">${escapeHtml(note)}</p>` : ''}${statusNote ? `<p class="resource-note">${escapeHtml(statusNote)}</p>` : ''}${itemNote ? `<p class="resource-note">${escapeHtml(itemNote)}</p>` : ''}${paramsMarkup(item)}</details></article>`;
   };
