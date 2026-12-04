@@ -639,7 +639,8 @@ document.addEventListener('DOMContentLoaded', () => {
   back.className = 'module-back';
   back.textContent = '← 返回工作台首页';
   back.hidden = true;
-  uiPanel.before(back);
+  // 顶部返回共用，必须插在所有可打开面板之前。
+  dashboard.after(back);
   const panels = [section, resource, tracker, uiPanel, document.getElementById('questionBankPanel')];
   let lastCard = null;
   const showPanel = (panel) => {
