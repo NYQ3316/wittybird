@@ -1,0 +1,17 @@
+commit 8526f055910a9db0ab06420c3e5d86467ad412b2 (HEAD -> wittybird-git-bank-release-261204)
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: 2026-12-04T17:54:48+08:00
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: 2026-12-04T17:54:48+08:00
+
+    上线独立题库管理与同源发布核验
+
+M	01_需求/策划案/题库与题目呈现需求_v1.0.md
+A	03_代码/src/workbench/bank-manager.mjs
+M	03_代码/src/workbench/bank-publish-status.mjs
+M	03_代码/src/workbench/data.js
+M	03_代码/src/workbench/index.html
+M	03_代码/src/workbench/resource-data.js
+M	03_代码/src/workbench/resource-view.js
+M	03_代码/src/workbench/resource.css
+M	06_测试/验收脚本/bank-publish-status.test.mjs
