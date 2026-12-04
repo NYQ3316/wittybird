@@ -1,0 +1,1451 @@
+commit 0693064142a0cf3141ed9622bbaaa8b0cd668e66
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Fri Dec 4 12:48:55 2026 +0800
+
+    同步题库规范与储备题图到工作台
+---
+ .github/workflows/deploy-pages.yml                 |   3 +
+ 03_代码/src/workbench/data.js                      |  11 +-
+ 03_代码/src/workbench/index.html                   |  12 +-
+ 03_代码/src/workbench/resource-data.js             |  28 +-
+ 03_代码/src/workbench/resource-view.js             |   8 +-
+ 03_代码/src/workbench/resource.css                 |   5 +-
+ 04_配置/游戏配置/question-bank.schema.json         | 120 ++++
+ 05_资产管理/美术/题图/legacy-icon-migration.json   | 744 +++++++++++++++++++++
+ 05_资产管理/美术/题图/option/option-bee.png        | Bin 0 -> 32133 bytes
+ 05_资产管理/美术/题图/option/option-boat.png       | Bin 0 -> 18235 bytes
+ 05_资产管理/美术/题图/option/option-book.png       | Bin 0 -> 13934 bytes
+ 05_资产管理/美术/题图/option/option-butterfly.png  | Bin 0 -> 26136 bytes
+ 05_资产管理/美术/题图/option/option-car.png        | Bin 0 -> 23187 bytes
+ 05_资产管理/美术/题图/option/option-duck.png       | Bin 0 -> 30070 bytes
+ 05_资产管理/美术/题图/option/option-frog.png       | Bin 0 -> 32580 bytes
+ 05_资产管理/美术/题图/option/option-house.png      | Bin 0 -> 18106 bytes
+ 05_资产管理/美术/题图/option/option-moon.png       | Bin 0 -> 28020 bytes
+ 05_资产管理/美术/题图/option/option-pencil.png     | Bin 0 -> 12634 bytes
+ 05_资产管理/美术/题图/option/option-plane.png      | Bin 0 -> 27031 bytes
+ 05_资产管理/美术/题图/option/option-sun.png        | Bin 0 -> 25567 bytes
+ 05_资产管理/美术/题图/option/option-train.png      | Bin 0 -> 22682 bytes
+ 05_资产管理/美术/题图/option/option-watermelon.png | Bin 0 -> 25553 bytes
+ 05_资产管理/美术/题图/shared/shared-apple.png      | Bin 0 -> 29880 bytes
+ 05_资产管理/美术/题图/shared/shared-ball.png       | Bin 0 -> 33290 bytes
+ 05_资产管理/美术/题图/shared/shared-balloon.png    | Bin 0 -> 23113 bytes
+ 05_资产管理/美术/题图/shared/shared-banana.png     | Bin 0 -> 26338 bytes
+ 05_资产管理/美术/题图/shared/shared-bird.png       | Bin 0 -> 31324 bytes
+ 05_资产管理/美术/题图/shared/shared-carrot.png     | Bin 0 -> 24900 bytes
+ 05_资产管理/美术/题图/shared/shared-cat.png        | Bin 0 -> 31576 bytes
+ 05_资产管理/美术/题图/shared/shared-cloud.png      | Bin 0 -> 23483 bytes
+ 05_资产管理/美术/题图/shared/shared-dog.png        | Bin 0 -> 35845 bytes
+ 05_资产管理/美术/题图/shared/shared-fish.png       | Bin 0 -> 28986 bytes
+ 05_资产管理/美术/题图/shared/shared-flower.png     | Bin 0 -> 34891 bytes
+ 05_资产管理/美术/题图/shared/shared-panda.png      | Bin 0 -> 32530 bytes
+ 05_资产管理/美术/题图/shared/shared-rabbit.png     | Bin 0 -> 36245 bytes
+ 05_资产管理/美术/题图/shared/shared-star.png       | Bin 0 -> 25629 bytes
+ 05_资产管理/美术/题图/shared/shared-tree.png       | Bin 0 -> 23832 bytes
+ 05_资产管理/美术/题图/shared/shared-umbrella.png   | Bin 0 -> 26764 bytes
+ 07_技术文档/开发指南/题库与题图技术规范_v1.0.docx  | Bin 0 -> 11980 bytes
+ 08_工具脚本/generate-inventory.py                  |   6 +-
+ 08_工具脚本/stage-question-materials.py            |  91 +++
+ 41 files changed, 1010 insertions(+), 18 deletions(-)
+
+diff --git a/.github/workflows/deploy-pages.yml b/.github/workflows/deploy-pages.yml
+index 0d1b1f1..447cc11 100644
+--- a/.github/workflows/deploy-pages.yml
++++ b/.github/workflows/deploy-pages.yml
+@@ -28,6 +28,9 @@ jobs:
+       - name: 生成已提交资源盘点与 Git 历史摘要
+         run: python3 08_工具脚本/generate-inventory.py 03_代码/src/workbench/auto-inventory.json
+ 
++      - name: 校验题库资料与全部题图并纳入站点
++        run: python3 08_工具脚本/stage-question-materials.py 03_代码/src
++
+       - name: 设置本次产物名称
+         id: artifact
+         # 重跑整个工作流时换名称；仅重跑部署时沿用构建任务的输出。
+diff --git a/03_代码/src/workbench/data.js b/03_代码/src/workbench/data.js
+index c1e9a47..bedd963 100644
+--- a/03_代码/src/workbench/data.js
++++ b/03_代码/src/workbench/data.js
+@@ -1,5 +1,5 @@
+ /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
+-const WORKBENCH_VERSION = '0.2.16';
++const WORKBENCH_VERSION = '0.2.17';
+ const LIVE_GAME = { version: '1.18', label: '线上 PC v1.18', commit: '024600a', run: 'https://github.com/NYQ3316/wittybird/actions/runs/46856558840' };
+ const PROJECT_META = {
+   name: '跳跃答题体感游戏',
+@@ -9,7 +9,7 @@ const PROJECT_META = {
+   gameEntry: '../index.html',
+   liveEntry: 'https://nyq3316.github.io/wittybird/',
+   workbenchEntry: './',
+-  updatedAt: '2026-12-02'
++  updatedAt: '2026-12-04'
+ };
+ 
+ /* 状态颜色和排序统一由工作台渲染，数据文件只描述事实。 */
+@@ -198,7 +198,10 @@ const REQUIREMENT_TREE = [
+     ['题库规模、识字门禁与题面质量', '部分实现', 'v1.16 运行态 9,129 题；262 是科目×知识点去重数，不是年级×知识点数。原型有低年级识字门禁及抽题去重，但同年级全库仍测得 64 对重复题干；不得等同于全库无重复。语义质量及多正确项完整判定仍需按版本验收。'],
+     ['四模式筛题及升学阶段题源', '部分实现', '需求按各模式起始年级与科目范围筛选；升学按当前年级、全科，7 年级及以上沿用 6 年级题库。v1.16 仅能证明竞技模式年级／科目筛选，其他模式未实现。'],
+     ['文字题题干与选项', '已实现', 'v1.16 已有文字题展示；题干先出现，约 0.5 秒后答案块按 45ms 错落弹出。电视远距离阅读字号和行宽仍待表现设计。'],
+-    ['题干外置配图与旧图迁移', '未实现', '题干文字下方留独立大图区，完整展示图片，不遮挡计时和答案。v1.16 有 54 道内联 SVG 配图；外置 PNG/JPG 与 30 个旧图标转 PNG 尚未实现。'],
++    ['题库 JSON 与题图规范 v1.0', '已实现', '已定义 7 题型、难度、图片命名与引用。Schema 和技术说明可在资源库「题库」下载。'],
++    ['存量题图整理', '已实现', '30 张透明 PNG：题干与选项共用 16 张、选项专用 14 张、题干专用 0 张。512 × 512，与旧 SVG 逐像素一致；未被游戏调用。'],
++    ['独立题库与发布时打包', '未实现', '目标是只维护一份 question-bank.json，题库随版本发布；游戏打开或开局不额外请求题库。工作台不展开题目。当前仍内嵌。'],
++    ['题干外置配图接入', '未实现', '题干文字下方留独立大图区，不遮挡计时和答案。游戏仍用内联 SVG，新 PNG 尚未接入。'],
+     ['答案辅助图片', '未实现', 'v1.16 的 100 道 type=image 题在答案块直接渲染内联 SVG，不等于文字答案的可选辅助图片；目标为对应答案方块引用外置图片。'],
+     ['局前题目配音开关', '部分实现', 'PC 年级页有禁用占位；正式开关、年级默认值和声音未接入。正式规则：1～2 年级默认开，3 年级起默认关。'],
+     ['题干预录音频与自动播放', '未实现', '全量题目按 ID 预录，仅自动朗读题干一次，不重播且计入倒计时。v1.16 无题干朗读；已有计时 MP3 与 Web Audio 答题音效不属于题目配音。'],
+@@ -460,7 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
+     <div class="ui-page-heading"><div><span class="section-kicker">UI PAGE MAP</span><h2 id="uiPageOverviewTitle">UI 页面总览</h2><p>${UI_PAGE_OVERVIEW.length} 个 UI 节点 · ${setupVariants.length + questionVariants.length + interruptionVariants.length} 个单列状态预览（不计入节点）· 对照 ${LIVE_GAME.label}（${LIVE_GAME.commit}）</p></div>
+     <div class="ui-page-counts" aria-label="界面实现状态统计">${uiCounts.map(({ status, count }) => `<span class="ui-page-count ${status === '已存在' ? 'present' : status === '部分存在' ? 'partial' : status === '缺失' ? 'missing' : 'unknown'}"><b>${count}</b>${status}</span>`).join('')}</div></div>
+     <div class="ui-page-tree">${UI_PAGE_GROUPS.map(renderUiGroup).join('')}</div>
+-    <details class="ui-page-scope"><summary>共用题目 UI · 局前配置与对局内</summary><p>线上 PC v1.18 的配音按钮仅展示，不能操作。外置题图、答案辅助图和题干配音待实现；图片和配音状态仍随所属页面，不另计节点。依据：${UI_SOURCES.questions} §3–7。</p></details>
++    <details class="ui-page-scope"><summary>共用题目 UI · 局前配置与对局内</summary><p>30 张规范题图已归档为储备。线上 PC v1.18 仍用内联图形，未接入外置题图、答案辅助图或题干配音；配音按钮仅展示。状态仍随所属页面，不另计节点。依据：${UI_SOURCES.questions} §3–7。</p></details>
+     <details class="ui-page-scope"><summary>共用结算操作</summary><p>知识抢答已上线：默认聚焦「再来一局」，沿用配置只重做准备；「返回主界面」恢复模式焦点。其他三模式尚未接入对局与结算。</p></details>
+     <details class="ui-page-scope"><summary>规则待确认（不影响界面盘点）</summary><ul><li><strong>升学考试：</strong>专项稿 §7.1 写错题不计已答数，§7.2 表格有答错已答数 +1；「错满 3 立即结束」与「24 题且错 ≤3 可毕业」的交界也待定。</li><li><strong>毕业后去向：</strong>流程图有「考试通过 → 升学动画 → 继续」的连线，专项稿写学段毕业表演后结算。6／9／12 年级毕业后是结算还是续升待确认。</li><li><strong>毕业是否也播颁证：</strong>共用稿 §5.4 明列止步、考试失败在结算页内颁证，§6 表格另列「学段毕业共用流程」。毕业表演可确认在对局内，毕业后是否还播结算页内颁证未定。</li><li><strong>异常结算：</strong>升学成绩字段保留「异常中断」，但中途退出、全员断流明确作废，不结算；其他异常是否进结果页未定。</li><li><strong>平台与提示形式：</strong>暂停按键、全员断流等待上限、长时间单人断流的处理、合伙决胜前提示的展示形式待定。</li></ul></details>
+     <details class="ui-page-scope"><summary>统计口径与资料范围</summary><ul><li>页面、互动场景、独立过场、覆盖层和单次流程提示都列为节点；共享界面只计一次。页内颁证、题干、计时、答案块、角色动作、救援和单人断流不另计。中断作废、横屏提示不纳入页面盘点。</li><li>局前和结算以各自需求稿为准，四份模式稿补充玩法。当前不增设分队、角色选择、设置或帮助页。</li><li>实现状态对照 ${LIVE_GAME.label}（${LIVE_GAME.commit}），不代表真机验收；缩略图为结构示意。</li></ul></details>`;
+diff --git a/03_代码/src/workbench/index.html b/03_代码/src/workbench/index.html
+index 66b676e..d3233df 100644
+--- a/03_代码/src/workbench/index.html
++++ b/03_代码/src/workbench/index.html
+@@ -44,8 +44,18 @@
+       <p class="inventory-summary" id="inventorySummary" aria-live="polite">自动盘点仅在发布时生成；本地暂无发布盘点数据，所有资源状态待确认。</p>
+       <details class="inventory-history"><summary>近期资产变化</summary><div id="inventoryHistory"><p>等待发布盘点数据。</p></div></details>
+       <details class="inventory-candidates"><summary>未登记候选 <span id="candidateCount">—</span></summary><p class="candidate-caption">以下仅为未映射的已提交文件候选，不计入正式资产；名称仅供核对。</p><div id="inventoryCandidates"><p>等待发布盘点数据。</p></div></details>
+-      <details class="inventory-guide"><summary>状态与参数说明</summary><p>已接入：素材已被游戏引用；有素材未接入：已发现素材但未确认接入；程序表现待抽离：当前由程序实现，非独立素材；缺失：未发现对应素材；待确认：证据不足或盘点不可用。状态仅反映盘点基准，不代表最终验收结论。</p><p>状态由人工盘点声明，系统只检测已提交关联文件的变化，不能自动验证素材内容。游戏主文件变化可能导致多项状态变为待确认。人工复核时，须将节点的 reviewBase 新设为该复核提交的第一父提交完整 SHA，且该次提交不得修改关联文件或该节点除 status、reviewBase 外的定义；仅修改 status 不构成有效复核。</p><p>实际参数以已核实的运行信息为准；建议值仅供评估，具体规格需确认。盘点基于发布时的已提交文件，不含本地未提交内容；之后文件变化可能使状态失效，请重新盘点核对。</p></details>
++      <details class="inventory-guide"><summary>状态与参数说明</summary><p>储备：正式素材已入库，游戏尚未调用；已接入：素材已被游戏引用；有素材未接入：已发现素材但未确认接入；程序表现待抽离：当前由程序实现，非独立素材；缺失：未发现对应素材；待确认：证据不足或盘点不可用。状态仅反映盘点基准，不代表最终验收结论。</p><p>状态由人工盘点声明，系统只检测已提交关联文件的变化，不能自动验证素材内容。游戏主文件变化可能导致多项状态变为待确认。人工复核时，须将节点的 reviewBase 新设为该复核提交的第一父提交完整 SHA，且该次提交不得修改关联文件或该节点除 status、reviewBase 外的定义；仅修改 status 不构成有效复核。</p><p>实际参数以已核实的运行信息为准；建议值仅供评估，具体规格需确认。盘点基于发布时的已提交文件，不含本地未提交内容；之后文件变化可能使状态失效，请重新盘点核对。</p></details>
+       <div class="resource-toolbar"><div class="resource-controls"><div class="resource-view-modes" id="resourceViewModes" aria-label="资产树视图"><button type="button" class="resource-mode selected" data-view="type">按类型</button><button type="button" class="resource-mode" data-view="role">按角色</button></div><div class="resource-tabs" id="resourceTabs" aria-label="资源分类"></div></div><div class="resource-filters"><select id="resourceStatus" aria-label="资源状态"><option value="all">全部状态</option></select><input id="resourceSearch" type="search" placeholder="搜索资源名称、编号或来源" autocomplete="off"></div></div>
++      <section class="bank-delivery" id="bankDelivery" aria-labelledby="bankDeliveryTitle" hidden>
++        <h3 id="bankDeliveryTitle">题库与题图规范 v1.0 <span>已完成</span></h3>
++        <p>30 张储备题图：16 张共用、14 张选项专用、0 张题干专用。尺寸 512 × 512。</p>
++        <p>游戏仍使用内联题库和 SVG；独立题库、发布时打包及 PNG 接入未实现。</p>
++        <div class="bank-links">
++          <a href="./question-bank/question-bank.schema.json" download>下载 JSON Schema</a>
++          <a href="./question-bank/question-bank-spec-v1.0.docx" download>下载技术规范（Word）</a>
++          <a href="./question-bank/manifest.json" download>下载题图清单与 QA 依据</a>
++        </div>
++      </section>
+       <div class="resource-grid" id="resourceGrid"></div>
+       <div class="empty-state" id="resourceEmpty" hidden><strong>没有匹配资源</strong><span>更换分类或搜索词。</span></div>
+       <dialog class="resource-lightbox" id="resourceLightbox" aria-label="资源预览"><div class="lightbox-toolbar"><strong id="lightboxTitle">资源预览</strong><div><button type="button" id="zoomOut" aria-label="缩小">−</button><button type="button" id="zoomReset">重置</button><button type="button" id="zoomIn" aria-label="放大">+</button><button type="button" id="lightboxClose" aria-label="关闭">关闭</button></div></div><div class="lightbox-canvas" id="lightboxCanvas"></div></dialog>
+diff --git a/03_代码/src/workbench/resource-data.js b/03_代码/src/workbench/resource-data.js
+index ec61094..a993168 100644
+--- a/03_代码/src/workbench/resource-data.js
++++ b/03_代码/src/workbench/resource-data.js
+@@ -6,9 +6,9 @@ const RESOURCE_CATEGORIES = [
+   { id: 'motion', name: '其他动效', description: '过场、镜头、对象衔接和页内动效，不计入角色动作。' },
+   { id: 'expression', name: '表情', description: '角色的正常、答对及答错表情，当前由程序绘制。' },
+   { id: 'scene', name: '场景', description: '游戏 Canvas 绘制场景；当前由代码绘制，后续可在此增加场景快照和替换版本。' },
+-  { id: 'icon', name: '图标', description: '30 个看图题 SVG 预览副本与 7 个待制作的局前科目图标，分组登记。' },
++  { id: 'icon', name: '图标', description: '局前科目图标；规范版题图统一登记在题库。' },
+   { id: 'audio', name: '音频', description: '倒计时音频文件与 Web Audio 程序合成音效。' },
+-  { id: 'question', name: '题库', description: '题目目前以内嵌数据存在游戏主文件；此入口指向实际运行源，未复制或改写题库。' },
++  { id: 'question', name: '题库', description: '题库规范、储备题图及游戏接入状态；不展开题目。' },
+   { id: 'recommendation', name: '建议待确认', description: '盘点中提出的建议，并非已确认需求；交付规格待确认。' },
+   { id: 'mode', name: '模式缺口', description: '新模式相关资源坑位；表现形式及资源明细待确认。' }
+ ];
+@@ -100,7 +100,6 @@ const RESOURCES = [
+     ['ANIM-RESULT-REVEAL','结算成绩区淡入／展开','startFinale()／skipFinale()／#result.dimmed','v1.16 知识抢答实现冠军表演淡出与小红花榜淡入；其他模式及颁证后展开成绩的接入尚未实现。']
+   ].map(([id,name,method,note])=>({id,name,category:'motion',group:id==='ANIM-RESULT-REVEAL'?'页内动效':'过场',source:`${RESOURCE_GAME_BASE}：${method}`,format:'程序动画',path:'../index.html',status:'程序表现待抽离',previewKind:'无独立预览',note})),
+   ...[
+-    ['ICON-SPEC-RECOMMEND','题目图标规格确认建议','待确认 SVG 图标的交付规范与导出要求；当前目录不据此假定尺寸、色彩或命名参数。'],
+     ['AUDIO-SPEC-RECOMMEND','音效源文件归档建议','答题音效为 Web Audio 合成；是否需要外部音频文件与音频交付规格待确认。']
+   ].map(([id,name,note])=>({id,name,category:'recommendation',source:'资产盘点建议',format:'建议项',path:'../index.html',status:'待确认',note,previewKind:'无预览'})),
+   {id:'AUD-TIMER-LOOP',name:'倒计时循环音效',category:'audio',source:'03_代码/src/timer-loop.mp3（游戏实际引用）',format:'MP3 音频',path:'../timer-loop.mp3',archivePath:'../../../05_资产管理/音频/音效/timer-loop.mp3',preview:'../timer-loop.mp3'},
+@@ -112,7 +111,7 @@ const RESOURCES = [
+   ].map(([id,name,source])=>({id,name,category:'question',source:`游戏代码：${source}`,format:'内嵌 JavaScript 数据',path:'../index.html',status:'已接入',note:'已提交 v1.16 将题库数据内嵌于游戏主文件。'})),
+   ...[
+     ['Q-IMAGE-INLINE','v1.16 内联题目图形','question','已接入','v1.16 有 54 道题干内联 SVG 配图；100 道 type=image 题在答案块展示内联 SVG。此项记录现状，不代表已满足外置 PNG/JPG 与辅助理解图片需求。'],
+-    ['Q-IMAGE-EXTERNAL','题干外置 PNG/JPG 图片及旧图迁移','question','缺失','题库只存图片引用；需求要求外置图片文件，现有 30 个 SVG 图标转为 PNG 并统一管理。v1.16 运行时仍使用主文件内联 SVG。'],
++    ['Q-STEM-PNG-RUNTIME','题干外置图片接入','question','缺失','游戏仍使用内联 SVG；规范 PNG 已入库为储备。待接入题干独立大图区，支持 PNG/JPG。'],
+     ['Q-ANSWER-IMAGE','答案辅助理解图片','question','缺失','文字答案可附外置图片并显示于对应答案方块；有合适图片时始终显示，不受配音开关影响，无合适图片时保留文字。'],
+     ['Q-VOICE','全题库题干预录音频','audio','缺失','需求要求全量题干音频按题目 ID 管理，新题同步录制；开启配音时缺音频题不入池。v1.16 无逐题题干音频。'],
+     ['AUD-QUESTION-VOICE','题干自动朗读','audio','缺失','题目展示后自动朗读题干一次，计入倒计时；不朗读答案、不重播。计时 MP3 与答题音效不是该资源。'],
+@@ -169,9 +168,24 @@ const ICON_RESOURCE_NAMES = {
+   cat:'猫', dog:'狗', bird:'小鸟', fish:'鱼', rabbit:'兔子', panda:'熊猫', duck:'鸭子', frog:'青蛙', butterfly:'蝴蝶', bee:'蜜蜂',
+   car:'汽车', boat:'帆船', plane:'飞机', train:'火车', house:'房子', book:'书本', pencil:'铅笔', umbrella:'雨伞', ball:'球', balloon:'气球'
+ };
+-RESOURCES.push(...Object.entries(ICON_RESOURCE_NAMES).map(([key,name],index)=>({
+-  id:`ICON-${String(index+1).padStart(3,'0')}`, name, category:'icon', source:`ICONS.${key}（游戏内联 SVG）`, format:'SVG 预览副本', status:'待确认', previewKind:'内联图标 SVG 副本', note:'游戏实际使用主文件内联 SVG；此文件为可浏览副本，交付规格待确认。', path:`../assets/icons/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`, archivePath:`../../../05_资产管理/美术/图标/图标库/${({apple:'fruit',banana:'fruit',watermelon:'fruit',carrot:'fruit',sun:'nature',moon:'nature',star:'nature',cloud:'nature',tree:'nature',flower:'nature',cat:'animal',dog:'animal',bird:'animal',fish:'animal',rabbit:'animal',panda:'animal',duck:'animal',frog:'animal',butterfly:'animal',bee:'animal',car:'object',boat:'object',plane:'object',train:'object',house:'object',book:'object',pencil:'object',umbrella:'object',ball:'object',balloon:'object'})[key]}/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`, preview:`../assets/icons/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`
+-})));
++// 规范 PNG 取代旧 SVG 预览在资源库的登记；游戏继续使用原来的内联图形。
++const OPTION_ONLY_QUESTION_IMAGES = new Set(['watermelon','sun','moon','duck','frog','butterfly','bee','car','boat','plane','train','house','book','pencil']);
++const LEGACY_QUESTION_ICON_DIRS = [
++  ['fruit', 'apple banana watermelon carrot'], ['nature', 'sun moon star cloud tree flower'],
++  ['animal', 'cat dog bird fish rabbit panda duck frog butterfly bee'], ['object', 'car boat plane train house book pencil umbrella ball balloon']
++];
++RESOURCES.push(...Object.entries(ICON_RESOURCE_NAMES).map(([key, name], index) => {
++  const kind = OPTION_ONLY_QUESTION_IMAGES.has(key) ? 'option' : 'shared';
++  const file = `${kind}/${kind}-${key}.png`;
++  const oldFile = `ICON-${String(index + 1).padStart(3, '0')}_${key}.svg`;
++  const oldDir = LEGACY_QUESTION_ICON_DIRS.find(([, keys]) => keys.split(' ').includes(key))[0];
++  return { id:`Q-PNG-${key.toUpperCase()}`, name, category:'question', type:'规范题图',
++    group:kind === 'shared' ? '题干与选项共用' : '选项专用', source:`存量图形 ICONS.${key}`,
++    format:'透明 PNG · 512 × 512', status:'储备',
++    archivePath:`../../../05_资产管理/美术/题图/${file}`, publishedPreview:`./question-bank/${file}`,
++    legacyPaths:[`03_代码/src/assets/icons/${oldFile}`, `05_资产管理/美术/图标/图标库/${oldDir}/${oldFile}`],
++    note:'已转为规范 PNG，像素与原 SVG 一致。游戏尚未调用。' };
++}));
+ 
+ /* 仅复核定义与关联文件均未改变的旧节点；本次新增节点直接声明状态。 */
+ const RESOURCE_STATUS_REVIEW_BASE = 'f3fc58c9d4a25f7806f079f06a4b8a4be597477e';
+diff --git a/03_代码/src/workbench/resource-view.js b/03_代码/src/workbench/resource-view.js
+index 5a9e8a8..d740b51 100644
+--- a/03_代码/src/workbench/resource-view.js
++++ b/03_代码/src/workbench/resource-view.js
+@@ -28,7 +28,7 @@
+   const groupOf = (item) => item.group || (/^ICON-\d{3}$/.test(item.id) ? '看图题图标' : ({character:'角色造型',animation:'角色动作',expression:'表情'}[item.category] || RESOURCE_CATEGORIES.find((category) => category.id === item.category)?.name || '其他'));
+   const openGroups = new Set();
+   const closedDefaultGroups = new Set();
+-  const opensByDefault = (category, key) => ['character','animation','effect'].includes(category) && key === JSON.stringify(['type', RESOURCE_CATEGORIES.find((entry) => entry.id === category)?.name]);
++  const opensByDefault = (category, key) => ['character','animation','effect','question'].includes(category) && key === JSON.stringify(['type', RESOURCE_CATEGORIES.find((entry) => entry.id === category)?.name]);
+   // 表情按状态横向对比。
+   const expressionGroups = [
+     ['NORMAL', '正常表情', '未触发答题结果时。'],
+@@ -64,7 +64,7 @@
+       return `<div class="resource-turnarounds">${buttons.join('')}</div>`;
+     }
+     const sample = item.actionCode === 'G2' && item.role === 'blue' && item.preview;
+-    const image = sample || snapshot || (['icon','character','scene'].includes(item.category) ? item.preview : '');
++    const image = item.publishedPreview || sample || snapshot || (['icon','character','scene'].includes(item.category) ? item.preview : '');
+     if (image && /\.(svg|png|jpe?g|webp)$/i.test(image)) {
+       const title = `${item.name}${sample ? ' · 12 帧试样，非正式素材' : snapshotKind ? ` · v1.16 ${snapshotKind}` : ''}`;
+       return `<button type="button" class="resource-preview image-preview ${item.category}-preview" data-preview="${escapeHtml(image)}" data-title="${escapeHtml(title)}" aria-label="放大查看${escapeHtml(title)}"><img src="${escapeHtml(image)}" alt="${escapeHtml(title)}" loading="lazy"><span class="preview-hint">点击放大</span></button>`;
+@@ -196,12 +196,13 @@
+     const visibleCount = activeCategory === 'animation' ? countCharacterActions(rows) : rows.length;
+     $('#resourceCount').textContent = visibleCount;
+     $('#resourceCountLabel').textContent = activeCategory === 'animation' ? '匹配动作' : '匹配资源';
++    $('#bankDelivery').hidden = activeCategory !== 'question';
+     $('#resourceEmpty').hidden = rows.length > 0;
+     const groups = new Map();
+     rows.forEach((item) => {
+       const categoryName = (RESOURCE_CATEGORIES.find((category) => category.id === item.category) || {}).name || '其他';
+       // 动画和特效始终按各自栏目展示，角色版本不提升为动画父节点。
+-      const view = ['animation','effect'].includes(item.category) ? 'type' : activeView;
++      const view = ['animation','effect','question'].includes(item.category) ? 'type' : activeView;
+       const parent = view === 'type' ? categoryName : roleOf(item);
+       const parentKey = JSON.stringify([view, parent]);
+       const child = groupOf(item);
+@@ -218,6 +219,7 @@
+         const category = parentItems[0]?.category;
+         const content = category === 'animation' ? animationMarkup(parentItems, opened)
+           : category === 'expression' ? appearanceMarkup(parentItems, opened)
++          : category === 'question' ? groupedCards(parentItems, parent, ['题干与选项共用','选项专用',parent].map((name) => [name, name === parent ? '当前运行与接入缺口' : name, children.get(name) || [], '', name !== parent]), opened, '项')
+           : ['audio', 'icon', 'effect', 'motion'].includes(category) && (children.size > 1 || !children.has(parent))
+             ? groupedCards(parentItems, parent, [...children].map(([name, items]) => [name, name, items, '', false]), opened)
+             : `<div class="resource-tree-items">${parentItems.map(cardMarkup).join('')}</div>`;
+diff --git a/03_代码/src/workbench/resource.css b/03_代码/src/workbench/resource.css
+index c0e8c26..f952b21 100644
+--- a/03_代码/src/workbench/resource.css
++++ b/03_代码/src/workbench/resource.css
+@@ -30,6 +30,9 @@
+ .resource-turnarounds .resource-preview{display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;min-width:0;width:100%;height:auto;margin:0;background:#f3f7fc;color:#314963}
+ .resource-turnarounds .resource-preview img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+ .resource-turnarounds .resource-preview span{padding:4px 0;font-size:11px;text-align:center}
+-.resource-turnarounds .resource-preview:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
++.resource-turnarounds .resource-preview:focus-visible,.question-preview:focus-visible,.bank-links a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
++.bank-delivery{margin:0 0 14px;padding:14px;border:1px solid #cbdcf1;border-radius:10px;background:#f5f9ff;color:var(--navy)}
++.bank-delivery h3{margin:0;font-size:15px}.bank-delivery h3 span{margin-left:5px;padding:2px 7px;border-radius:999px;background:#dcf6e7;color:#17663b;font-size:12px}
++.bank-delivery p{margin:5px 0;color:#53657c;font-size:12px;line-height:1.55}.bank-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.bank-links a{padding:6px 9px;border:1px solid #bcd2f5;border-radius:8px;background:#fff;color:#225db3;font-size:12px;font-weight:700}
+ @media(max-width:720px){.resource-controls,.resource-filters,.resource-tabs,.resource-view-modes{min-width:0;max-width:100%}.resource-tabs{width:100%}}
+ @media(max-width:720px){.resource-section{padding:16px;margin:24px 0}.resource-heading{align-items:flex-start}.resource-heading h2{font-size:21px}.resource-toolbar{align-items:stretch;flex-direction:column}.resource-controls,.resource-filters{align-items:stretch;flex-direction:column}.resource-filters input,.resource-filters select{width:100%;min-width:0}.resource-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.resource-tab{white-space:nowrap}.resource-grid,.resource-tree-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.resource-preview{height:104px;margin:8px 8px 0;width:calc(100% - 16px)}.resource-card h3{font-size:13px;margin:8px 9px 4px}.resource-card p{font-size:10px;margin:0 9px 8px}.resource-card-foot{align-items:flex-start;flex-direction:column;padding:8px 9px 10px}.resource-lightbox{width:96vw;height:85vh}.lightbox-toolbar{padding:0 8px}.lightbox-toolbar button{padding:6px}}
+diff --git a/04_配置/游戏配置/question-bank.schema.json b/04_配置/游戏配置/question-bank.schema.json
+new file mode 100644
+index 0000000..d96c319
+--- /dev/null
++++ b/04_配置/游戏配置/question-bank.schema.json
+@@ -0,0 +1,120 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "title": "跳跃答题 · 题库数据契约 v1",
++  "description": "本文件定义结构，不是题库数据。唯一 ID、跨数组互斥、图片解析与抽题覆盖另做发布语义校验。",
++  "type": "object",
++  "additionalProperties": false,
++  "required": ["schemaVersion", "bankVersion", "questions"],
++  "properties": {
++    "schemaVersion": { "const": 1 },
++    "bankVersion": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}\\.[1-9][0-9]*$" },
++    "questions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/question" } }
++  },
++  "$defs": {
++    "nonBlank": { "type": "string", "pattern": "\\S" },
++    "stemAssetId": { "type": "string", "pattern": "^(stem|shared)-[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 64 },
++    "optionAssetId": { "type": "string", "pattern": "^(option|shared)-[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 64 },
++    "answers": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/nonBlank" } },
++    "picGroup": {
++      "type": "object",
++      "required": ["assetId", "n"],
++      "properties": {
++        "assetId": { "$ref": "#/$defs/stemAssetId" },
++        "n": { "type": "integer", "minimum": 1, "maximum": 9 }
++      }
++    },
++    "pic": {
++      "$ref": "#/$defs/picGroup",
++      "type": "object",
++      "unevaluatedProperties": false,
++      "properties": {
++        "b": { "type": "object", "$ref": "#/$defs/picGroup", "unevaluatedProperties": false }
++      }
++    },
++    "optionIndex": {
++      "type": "object",
++      "minProperties": 1,
++      "propertyNames": { "pattern": "^(0|[1-9][0-9]*)$" },
++      "additionalProperties": { "$ref": "#/$defs/optionAssetId" }
++    },
++    "optionImages": {
++      "type": "object",
++      "minProperties": 1,
++      "additionalProperties": false,
++      "properties": {
++        "correct": { "$ref": "#/$defs/optionIndex" },
++        "wrong": { "$ref": "#/$defs/optionIndex" }
++      }
++    },
++    "legacy": {
++      "type": "object",
++      "additionalProperties": false,
++      "properties": {
++        "batch": { "$ref": "#/$defs/nonBlank" },
++        "subTag": { "type": ["string", "null"] },
++        "poolKey": { "type": ["string", "null"] },
++        "poolWords": { "type": ["array", "null"], "items": { "$ref": "#/$defs/nonBlank" } },
++        "lowPure": { "type": "boolean" },
++        "rev": { "type": "boolean" }
++      }
++    },
++    "question": {
++      "type": "object",
++      "additionalProperties": false,
++      "required": ["id", "grade", "subject", "knowledge", "type", "stem", "correct", "wrong", "difficulty"],
++      "properties": {
++        "id": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
++        "grade": { "type": "integer", "minimum": 1, "maximum": 6 },
++        "subject": { "enum": ["chinese", "math", "science", "morals", "english", "computer", "extra"] },
++        "knowledge": { "$ref": "#/$defs/nonBlank" },
++        "type": { "enum": ["single", "fill", "pinyin", "judge", "image", "multi", "feature"] },
++        "stem": { "$ref": "#/$defs/nonBlank" },
++        "correct": { "$ref": "#/$defs/answers" },
++        "wrong": { "$ref": "#/$defs/answers" },
++        "difficulty": { "enum": [null, "easy", "medium", "hard"] },
++        "stemImage": { "$ref": "#/$defs/stemAssetId" },
++        "pic": { "$ref": "#/$defs/pic" },
++        "optionImages": { "$ref": "#/$defs/optionImages" },
++        "legacy": { "$ref": "#/$defs/legacy" }
++      },
++      "not": {
++        "type": "object",
++        "properties": { "stemImage": true, "pic": true },
++        "required": ["stemImage", "pic"]
++      },
++      "allOf": [
++        {
++          "if": { "properties": { "type": { "const": "multi" } } },
++          "then": { "properties": { "correct": { "type": "array", "minItems": 1, "maxItems": 2 } } },
++          "else": {
++            "if": { "properties": { "type": { "const": "feature" } } },
++            "then": { "properties": { "correct": { "type": "array", "minItems": 4, "maxItems": 8 } } },
++            "else": { "properties": { "correct": { "type": "array", "minItems": 1, "maxItems": 1 } } }
++          }
++        },
++        {
++          "if": { "properties": { "type": { "const": "judge" } } },
++          "then": { "properties": { "wrong": { "type": "array", "minItems": 1, "maxItems": 1 } } }
++        },
++        {
++          "if": { "properties": { "type": { "const": "image" } } },
++          "then": {
++            "properties": {
++              "correct": { "type": "array", "items": { "$ref": "#/$defs/optionAssetId" } },
++              "wrong": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "$ref": "#/$defs/optionAssetId" } },
++              "optionImages": false
++            }
++          }
++        },
++        {
++          "if": { "properties": { "subject": { "const": "english" } } },
++          "then": { "properties": { "grade": { "type": "integer", "minimum": 3 } } }
++        },
++        {
++          "if": { "properties": { "subject": { "const": "computer" } } },
++          "then": { "properties": { "grade": { "type": "integer", "minimum": 4 } } }
++        }
++      ]
++    }
++  }
++}
+diff --git a/05_资产管理/美术/题图/legacy-icon-migration.json b/05_资产管理/美术/题图/legacy-icon-migration.json
+new file mode 100644
+index 0000000..617faa8
+--- /dev/null
++++ b/05_资产管理/美术/题图/legacy-icon-migration.json
+@@ -0,0 +1,744 @@
++{
++    "baseline":  {
++                     "commit":  "0ea50b4261db131e5216d3afa6081530bbcc6082",
++                     "gameVersion":  "1.18",
++                     "html":  "03_代码/src/index.html",
++                     "htmlSha256":  "b6467f67aa476d08616e1092459d482cca8ab6f57a34ab6eafc2ea0fbf954420",
++                     "questions":  9129
++                 },
++    "counts":  {
++                   "stem":  0,
++                   "option":  14,
++                   "shared":  16
++               },
++    "qa":  {
++               "width":  512,
++               "height":  512,
++               "format":  "PNG",
++               "transparent":  true,
++               "pixelComparison":  "30/30 match the baseline inline SVG rendered at 512x512",
++               "renderer":  "Chrome/156.0.8078.81"
++           },
++    "assets":  [
++                   {
++                       "legacyKey":  "apple",
++                       "id":  "shared-apple",
++                       "file":  "shared/shared-apple.png",
++                       "uses":  {
++                                    "stem":  8,
++                                    "optionCorrect":  3,
++                                    "optionWrong":  15
++                                },
++                       "sourceSvgSha256":  "0468c300d3876374eb84dee32a522f5523d744d7d23e00c4651e7c341dbf6f61",
++                       "sha256":  "b21e8be149b6d6a87d204c7d519c4c13813dd0c7cac7d7998c5754aee8936887",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-001_apple.svg",
++                                           "sha256":  "475ec83f1046df53f35ce64b0ad2f1e867aa45c07740058e7e5b907343b016ba",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/fruit/ICON-001_apple.svg",
++                                           "sha256":  "475ec83f1046df53f35ce64b0ad2f1e867aa45c07740058e7e5b907343b016ba",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "banana",
++                       "id":  "shared-banana",
++                       "file":  "shared/shared-banana.png",
++                       "uses":  {
++                                    "stem":  1,
++                                    "optionCorrect":  1,
++                                    "optionWrong":  0
++                                },
++                       "sourceSvgSha256":  "3c26f23098254d5e2b226821094e60bda17c6224a83d60d02ff9b1016de18325",
++                       "sha256":  "a196d19abe150846397b3dcc6f58f362a93656645cb9473aac673f2fb0440dc4",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-002_banana.svg",
++                                           "sha256":  "69354888e0b321e37d61cfc6d8d93eae9bc040b26f32764bfcb8318eb2be2810",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/fruit/ICON-002_banana.svg",
++                                           "sha256":  "69354888e0b321e37d61cfc6d8d93eae9bc040b26f32764bfcb8318eb2be2810",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "watermelon",
++                       "id":  "option-watermelon",
++                       "file":  "option/option-watermelon.png",
++                       "uses":  {
++                                    "stem":  0,
++                                    "optionCorrect":  3,
++                                    "optionWrong":  11
++                                },
++                       "sourceSvgSha256":  "dfd4fa381b8d7e1d34c2b306eba6ba20e5b52a9d4713df88f27b071642c4c7eb",
++                       "sha256":  "67aa8cc6a0937c20fd3743c6cba4731e3d96406e4ed1c2bbfbd3ea85215f3f30",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-003_watermelon.svg",
++                                           "sha256":  "03fc97077ade6146f2a99b6de994ca381886a8996f1dc4806de070d0b4dbdccb",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/fruit/ICON-003_watermelon.svg",
++                                           "sha256":  "03fc97077ade6146f2a99b6de994ca381886a8996f1dc4806de070d0b4dbdccb",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "sun",
++                       "id":  "option-sun",
++                       "file":  "option/option-sun.png",
++                       "uses":  {
++                                    "stem":  0,
++                                    "optionCorrect":  5,
++                                    "optionWrong":  19
++                                },
++                       "sourceSvgSha256":  "b44a2556ddcfe38254c11c4524c8dcabfb8f2649822c4e8c170fce74d5e4aae1",
++                       "sha256":  "264787f0db998329eba13884ce5960e62df3d9bfff16669b571bbf7819b9fb56",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-004_sun.svg",
++                                           "sha256":  "7d0726727baa5d5a8c8874b154983b7e0d8f4111e4baca4fe55b692bbd90f05b",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/nature/ICON-004_sun.svg",
++                                           "sha256":  "7d0726727baa5d5a8c8874b154983b7e0d8f4111e4baca4fe55b692bbd90f05b",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "moon",
++                       "id":  "option-moon",
++                       "file":  "option/option-moon.png",
++                       "uses":  {
++                                    "stem":  0,
++                                    "optionCorrect":  4,
++                                    "optionWrong":  10
++                                },
++                       "sourceSvgSha256":  "5193d238cf9d9e844b32d5b44e46630df1649003073a36eeffeda9440859e65c",
++                       "sha256":  "534cb4be67876cc0e33214224f53bb154253814b9fe89bc24ce23c984edbcb67",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-005_moon.svg",
++                                           "sha256":  "0dcd85253ad2e9792fc8f72a8f93fe13cc59b7e9bb5710f2416cbfd4938512bd",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/nature/ICON-005_moon.svg",
++                                           "sha256":  "0dcd85253ad2e9792fc8f72a8f93fe13cc59b7e9bb5710f2416cbfd4938512bd",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "star",
++                       "id":  "shared-star",
++                       "file":  "shared/shared-star.png",
++                       "uses":  {
++                                    "stem":  8,
++                                    "optionCorrect":  4,
++                                    "optionWrong":  8
++                                },
++                       "sourceSvgSha256":  "5700faae211986b5e438c9d3832ad40299a26172ed0f2533f18a2bc1edd38b7e",
++                       "sha256":  "b60069b5decc56f766f9b20a7b9ce090639c72aa2ac06f8741f479cfd0936067",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-006_star.svg",
++                                           "sha256":  "da72ccb8636c37e1e6eb15d6308967ebfd093032236ca2e015522aba2fc9e8b1",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/nature/ICON-006_star.svg",
++                                           "sha256":  "da72ccb8636c37e1e6eb15d6308967ebfd093032236ca2e015522aba2fc9e8b1",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "cloud",
++                       "id":  "shared-cloud",
++                       "file":  "shared/shared-cloud.png",
++                       "uses":  {
++                                    "stem":  2,
++                                    "optionCorrect":  4,
++                                    "optionWrong":  12
++                                },
++                       "sourceSvgSha256":  "b13c464b5d58b4e87b0ad3a0f6543e86eceec06c00a924058ad24846ed2e4c6b",
++                       "sha256":  "e892bde23037a2c51b21be5b33155401dd033e2d18c55f7d5b012886e300c2ec",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-007_cloud.svg",
++                                           "sha256":  "5be1df6a3fae51c002d17bfaeff77c0a389eb2dc0a0f2a533069c71fb1a89ff8",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/nature/ICON-007_cloud.svg",
++                                           "sha256":  "5be1df6a3fae51c002d17bfaeff77c0a389eb2dc0a0f2a533069c71fb1a89ff8",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "tree",
++                       "id":  "shared-tree",
++                       "file":  "shared/shared-tree.png",
++                       "uses":  {
++                                    "stem":  2,
++                                    "optionCorrect":  6,
++                                    "optionWrong":  23
++                                },
++                       "sourceSvgSha256":  "5e7072f358cc1d26747b93201847e86df169a85150c353de6adeb71b55ae294f",
++                       "sha256":  "6e9914f41ea76806dc3d63407b824a9dd6a7ed68e9bdb712c4cbca13bfcf50cf",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-008_tree.svg",
++                                           "sha256":  "c8807bbef283687e56c1aa766c72b97b087e2eb9bc51d5481370ade2f83ced6f",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/nature/ICON-008_tree.svg",
++                                           "sha256":  "c8807bbef283687e56c1aa766c72b97b087e2eb9bc51d5481370ade2f83ced6f",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "flower",
++                       "id":  "shared-flower",
++                       "file":  "shared/shared-flower.png",
++                       "uses":  {
++                                    "stem":  6,
++                                    "optionCorrect":  3,
++                                    "optionWrong":  8
++                                },
++                       "sourceSvgSha256":  "663fcd378b9b0b4c17b01ae324c430f96699a3066bfe72925e64825ad883ab0c",
++                       "sha256":  "a3b6334103a09cef85016b7cb14f8a6eb0a1dff424b4f689ffbfb0e97b0fdf76",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-009_flower.svg",
++                                           "sha256":  "c3bc41c7f87f4f66a88044fc0a9e6d0e5d915c65ee3bf46d5394f1ca2451672e",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/nature/ICON-009_flower.svg",
++                                           "sha256":  "c3bc41c7f87f4f66a88044fc0a9e6d0e5d915c65ee3bf46d5394f1ca2451672e",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "carrot",
++                       "id":  "shared-carrot",
++                       "file":  "shared/shared-carrot.png",
++                       "uses":  {
++                                    "stem":  1,
++                                    "optionCorrect":  3,
++                                    "optionWrong":  10
++                                },
++                       "sourceSvgSha256":  "6c1309e15f3bef1a74968a4faee1de3b41650234e84cb7f519d17b3ec6cd12bd",
++                       "sha256":  "7510f52c38d7cbfd9b2d8c11bbbfe45aeedf897ce9cf74835d28afb7b2030449",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-010_carrot.svg",
++                                           "sha256":  "d0565b081642db644bcc5b6ac6b7ce9a824a9f50b924c46a2b2fa0a7181ab785",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/fruit/ICON-010_carrot.svg",
++                                           "sha256":  "d0565b081642db644bcc5b6ac6b7ce9a824a9f50b924c46a2b2fa0a7181ab785",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "cat",
++                       "id":  "shared-cat",
++                       "file":  "shared/shared-cat.png",
++                       "uses":  {
++                                    "stem":  2,
++                                    "optionCorrect":  3,
++                                    "optionWrong":  40
++                                },
++                       "sourceSvgSha256":  "3a5b521eb7810c79b804259d2e7dadc84ac6cd5c577a2c900f19e5c48613b6ae",
++                       "sha256":  "7745ec2c6ab7347812dece488d274a9c7697620f08b4fd8fbc41c50cf7099c6a",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-011_cat.svg",
++                                           "sha256":  "f06d0dde95cf1d98c1d86eda416f7966b25e75daeb6e5cefc9064281da24b3d4",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-011_cat.svg",
++                                           "sha256":  "f06d0dde95cf1d98c1d86eda416f7966b25e75daeb6e5cefc9064281da24b3d4",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "dog",
++                       "id":  "shared-dog",
++                       "file":  "shared/shared-dog.png",
++                       "uses":  {
++                                    "stem":  5,
++                                    "optionCorrect":  3,
++                                    "optionWrong":  34
++                                },
++                       "sourceSvgSha256":  "57b03000167f46924346d717d9354556b910740a190e886bd77591ec6aa7a504",
++                       "sha256":  "f004f757c4da787cdaffab634ee51ca8e602b5e4132079e5617aceda724a882e",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-012_dog.svg",
++                                           "sha256":  "268a5cb403c3dad8b612f385497e26a953b0da6c42a90648a1e07aaa6876438a",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-012_dog.svg",
++                                           "sha256":  "268a5cb403c3dad8b612f385497e26a953b0da6c42a90648a1e07aaa6876438a",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "bird",
++                       "id":  "shared-bird",
++                       "file":  "shared/shared-bird.png",
++                       "uses":  {
++                                    "stem":  6,
++                                    "optionCorrect":  4,
++                                    "optionWrong":  26
++                                },
++                       "sourceSvgSha256":  "238c4aca55b6558e67b5ca9eccde16252c66d6c801c190d962f2f29898fbe912",
++                       "sha256":  "36fae12997ad2e3e7e4fe9b3a84f79480cc9524039265e2ecad014dfd78c6eaf",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-013_bird.svg",
++                                           "sha256":  "808e025309b08a9a3228e75274b19ef84baacdc62c3506bd64b9eb99a54b6579",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-013_bird.svg",
++                                           "sha256":  "808e025309b08a9a3228e75274b19ef84baacdc62c3506bd64b9eb99a54b6579",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "fish",
++                       "id":  "shared-fish",
++                       "file":  "shared/shared-fish.png",
++                       "uses":  {
++                                    "stem":  8,
++                                    "optionCorrect":  4,
++                                    "optionWrong":  26
++                                },
++                       "sourceSvgSha256":  "45685ec62cd6afe55d576d40ae82e5dbd345922a2c29bdfa6598d8384888804d",
++                       "sha256":  "ba8bbfda72a0665bfccde89b183c2d2be805f5572d44615c05153a502432eb7d",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-014_fish.svg",
++                                           "sha256":  "cb3c0bbcf8cfc82d5a90bfa1d52c6151f1963023a53c7ea941d747a9c109b805",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-014_fish.svg",
++                                           "sha256":  "cb3c0bbcf8cfc82d5a90bfa1d52c6151f1963023a53c7ea941d747a9c109b805",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "rabbit",
++                       "id":  "shared-rabbit",
++                       "file":  "shared/shared-rabbit.png",
++                       "uses":  {
++                                    "stem":  3,
++                                    "optionCorrect":  4,
++                                    "optionWrong":  11
++                                },
++                       "sourceSvgSha256":  "43b8945db6545fd62a2edded853f7a29996fd5487150c9eeb47b0c235cf54687",
++                       "sha256":  "2d3921521f953be893d5928e17fd17d65edfa28e6f4c47098ba68c8c434fc73b",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-015_rabbit.svg",
++                                           "sha256":  "3123c34e251c261cdd3d9a0fcaec42713a01adc8809ee7c3e186173d445e70d0",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-015_rabbit.svg",
++                                           "sha256":  "3123c34e251c261cdd3d9a0fcaec42713a01adc8809ee7c3e186173d445e70d0",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "panda",
++                       "id":  "shared-panda",
++                       "file":  "shared/shared-panda.png",
++                       "uses":  {
++                                    "stem":  3,
++                                    "optionCorrect":  4,
++                                    "optionWrong":  8
++                                },
++                       "sourceSvgSha256":  "53a3e57ae03950b898d890efd5bb00a194f732e0387ba4a621bd1c7e422852eb",
++                       "sha256":  "e7306d3a50ae6bc4be688842df716d842c536d284ca12510cb1f41bb226bab23",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-016_panda.svg",
++                                           "sha256":  "22bd3129508d26082c6ab00580772dd65944890ae67f8a449d70664cc8f8fa75",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-016_panda.svg",
++                                           "sha256":  "22bd3129508d26082c6ab00580772dd65944890ae67f8a449d70664cc8f8fa75",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "duck",
++                       "id":  "option-duck",
++                       "file":  "option/option-duck.png",
++                       "uses":  {
++                                    "stem":  0,
++                                    "optionCorrect":  4,
++                                    "optionWrong":  8
++                                },
++                       "sourceSvgSha256":  "030b1225babb8824d0e4e3ee015cedcf6421e31f74b3f2a7e840decb8302f7ff",
++                       "sha256":  "d84304d1b1ec5d599ef8ad7640065b90d8f703ed8c131d503c76fe949f4bc95c",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-017_duck.svg",
++                                           "sha256":  "c425a3396bca1c24a73639e7cef19ab6406efcd39c497a393b38a6ad2de5f4e1",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-017_duck.svg",
++                                           "sha256":  "c425a3396bca1c24a73639e7cef19ab6406efcd39c497a393b38a6ad2de5f4e1",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "frog",
++                       "id":  "option-frog",
++                       "file":  "option/option-frog.png",
++                       "uses":  {
++                                    "stem":  0,
++                                    "optionCorrect":  4,
++                                    "optionWrong":  8
++                                },
++                       "sourceSvgSha256":  "8514da1afaa35637fa23ff6c764e7c105a7820f492b6db34480e0ba2da2f52c7",
++                       "sha256":  "5e2fef80e364f9b3869b784847dab9daf18d81eac28f90bda18b57efd43f6689",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-018_frog.svg",
++                                           "sha256":  "cee436400e92ecc09b6e3270e14c353e7d744c43b0fc306b077a8563cf44f081",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-018_frog.svg",
++                                           "sha256":  "cee436400e92ecc09b6e3270e14c353e7d744c43b0fc306b077a8563cf44f081",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "butterfly",
++                       "id":  "option-butterfly",
++                       "file":  "option/option-butterfly.png",
++                       "uses":  {
++                                    "stem":  0,
++                                    "optionCorrect":  3,
++                                    "optionWrong":  5
++                                },
++                       "sourceSvgSha256":  "c837e5b831254ed8f30bd55a088fbcc012a7e7fae3aab307d0fedd26db275455",
++                       "sha256":  "cb74c672564f2f4182787cc1c35d23c931692c1182f3af3ba35fbe6f394d22e6",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-019_butterfly.svg",
++                                           "sha256":  "d71040c539b5c50f7b697f9cb77525c7906a6616f5313aa3f5048c10e2bca22b",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-019_butterfly.svg",
++                                           "sha256":  "d71040c539b5c50f7b697f9cb77525c7906a6616f5313aa3f5048c10e2bca22b",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "bee",
++                       "id":  "option-bee",
++                       "file":  "option/option-bee.png",
++                       "uses":  {
++                                    "stem":  0,
++                                    "optionCorrect":  2,
++                                    "optionWrong":  6
++                                },
++                       "sourceSvgSha256":  "a05d68d7546f6283542d64bc412952bf45568a3b888e2fb1eb72128e01c4ff71",
++                       "sha256":  "4afafc0cb40d0da8ec3a33cf47ad755f33039740b99d2cfc5acd7b1b5564b196",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-020_bee.svg",
++                                           "sha256":  "cb4ca112590ea6ac9eb5f586929a7b97d848173095b3e0624569222621253342",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-020_bee.svg",
++                                           "sha256":  "cb4ca112590ea6ac9eb5f586929a7b97d848173095b3e0624569222621253342",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "car",
++                       "id":  "option-car",
++                       "file":  "option/option-car.png",
++                       "uses":  {
++                                    "stem":  0,
++                                    "optionCorrect":  2,
++                                    "optionWrong":  4
++                                },
++                       "sourceSvgSha256":  "ccb714dca72fc4d35fc9371a9e8368ba85d6b4b2fa3843ef4326b23961017202",
++                       "sha256":  "b05dadccfe9c97584598ebc75d5cfd00987ead978a4740e3cf87edbe57683236",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-021_car.svg",
++                                           "sha256":  "5c57a5283f0bb5e6de4cd3aecacea4d9a8cbc614880e8be5c084da3a63d2c74e",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-021_car.svg",
++                                           "sha256":  "5c57a5283f0bb5e6de4cd3aecacea4d9a8cbc614880e8be5c084da3a63d2c74e",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "boat",
++                       "id":  "option-boat",
++                       "file":  "option/option-boat.png",
++                       "uses":  {
++                                    "stem":  0,
++                                    "optionCorrect":  3,
++                                    "optionWrong":  10
++                                },
++                       "sourceSvgSha256":  "4e0b7f51bfe493689224f906aa2bd193d1512e6d8dbdeb700eacc02391245fc9",
++                       "sha256":  "40d584c9a98f53f8f3474709b371dc213655ca24fa8fa0d567f13506bb8e1dbc",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-022_boat.svg",
++                                           "sha256":  "fc6a401db882380daa788503fce1c55c402413c9496dcca2fa230faf86f37ad5",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-022_boat.svg",
++                                           "sha256":  "fc6a401db882380daa788503fce1c55c402413c9496dcca2fa230faf86f37ad5",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "plane",
++                       "id":  "option-plane",
++                       "file":  "option/option-plane.png",
++                       "uses":  {
++                                    "stem":  0,
++                                    "optionCorrect":  3,
++                                    "optionWrong":  9
++                                },
++                       "sourceSvgSha256":  "581a0e21a9b975153e0795ca264a1b2fd57e1d561be9840bc0429afa2c7d9ea1",
++                       "sha256":  "27ff826c883be86a24379c941e35e6da0dd349ca425329163e80aa6b30114ca5",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-023_plane.svg",
++                                           "sha256":  "9620d34ab36cbe6bd4462aab7e7576413d9d17546314db512f6b31fdcc772e3f",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-023_plane.svg",
++                                           "sha256":  "9620d34ab36cbe6bd4462aab7e7576413d9d17546314db512f6b31fdcc772e3f",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "train",
++                       "id":  "option-train",
++                       "file":  "option/option-train.png",
++                       "uses":  {
++                                    "stem":  0,
++                                    "optionCorrect":  1,
++                                    "optionWrong":  6
++                                },
++                       "sourceSvgSha256":  "697792f204e9af16fbfbc1e580f11c3395b0efa5741aca3c357d3c506be61898",
++                       "sha256":  "bce0f170b9ec6138045ea48466f8c5a4cc43a0cf0d16313886249e361daac7cc",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-024_train.svg",
++                                           "sha256":  "27e7063dfefcf5a20b78ae3a22303b6e9e45871d7279b54ab6c8c717d43c0f90",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-024_train.svg",
++                                           "sha256":  "27e7063dfefcf5a20b78ae3a22303b6e9e45871d7279b54ab6c8c717d43c0f90",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "house",
++                       "id":  "option-house",
++                       "file":  "option/option-house.png",
++                       "uses":  {
++                                    "stem":  0,
++                                    "optionCorrect":  4,
++                                    "optionWrong":  14
++                                },
++                       "sourceSvgSha256":  "92438a37e2f4e57b4fa936d7409233e937808904e4facea7311a05ad9ad39041",
++                       "sha256":  "8fb3c68e4d4dde045e9a3ae94169c89514c59530217ff7332ae9a7c73c491d2f",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-025_house.svg",
++                                           "sha256":  "1f5ac75a7bc424331cdefd369ddf757e43ba5dab28e5fce70f7dc8971ca4955c",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-025_house.svg",
++                                           "sha256":  "1f5ac75a7bc424331cdefd369ddf757e43ba5dab28e5fce70f7dc8971ca4955c",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "book",
++                       "id":  "option-book",
++                       "file":  "option/option-book.png",
++                       "uses":  {
++                                    "stem":  0,
++                                    "optionCorrect":  3,
++                                    "optionWrong":  17
++                                },
++                       "sourceSvgSha256":  "8706d75c69d930887f51ce8a6da3ff413f5c2e35cad57bfbeff9d73f81288d60",
++                       "sha256":  "4f5fc54a62625906598036a0740d35abbf966d71069ffe26dd8e6cfb3970cba9",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-026_book.svg",
++                                           "sha256":  "a9a4b6a9fab1e057a7a130c3bb5901f2984d3b334b5b346c8febd167b074e1e6",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-026_book.svg",
++                                           "sha256":  "a9a4b6a9fab1e057a7a130c3bb5901f2984d3b334b5b346c8febd167b074e1e6",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "pencil",
++                       "id":  "option-pencil",
++                       "file":  "option/option-pencil.png",
++                       "uses":  {
++                                    "stem":  0,
++                                    "optionCorrect":  3,
++                                    "optionWrong":  12
++                                },
++                       "sourceSvgSha256":  "99b2d3243b34022073923edf23d747c183a44f743767539eef8ed9407b79721c",
++                       "sha256":  "4195cd1f5ee6f0cb343b4c1575e7990d2304428cba913229e16bf8425f428c1f",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-027_pencil.svg",
++                                           "sha256":  "072add11ca25ea2c5b87f057d30f2a2651ed12f536d588aab1e4728d2f9ea782",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-027_pencil.svg",
++                                           "sha256":  "072add11ca25ea2c5b87f057d30f2a2651ed12f536d588aab1e4728d2f9ea782",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "umbrella",
++                       "id":  "shared-umbrella",
++                       "file":  "shared/shared-umbrella.png",
++                       "uses":  {
++                                    "stem":  1,
++                                    "optionCorrect":  4,
++                                    "optionWrong":  11
++                                },
++                       "sourceSvgSha256":  "13854205612530d02450c7b7daadf51f5b006809faae6597159a69e61c65a049",
++                       "sha256":  "e122f3e7e470115205ce05b531e9846377737435ac01f1822b0893f949371da8",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-028_umbrella.svg",
++                                           "sha256":  "e1d13886050d48ccd220db6753aa78c33a8cf2c43e5501f92c2a0e4beb22418b",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-028_umbrella.svg",
++                                           "sha256":  "e1d13886050d48ccd220db6753aa78c33a8cf2c43e5501f92c2a0e4beb22418b",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "ball",
++                       "id":  "shared-ball",
++                       "file":  "shared/shared-ball.png",
++                       "uses":  {
++                                    "stem":  4,
++                                    "optionCorrect":  3,
++                                    "optionWrong":  21
++                                },
++                       "sourceSvgSha256":  "b904d133f0a0f9ef56934cf7d058797bc7a7eeabcc07c56e68cfd35a23648219",
++                       "sha256":  "50dd1f414e38b165f165d2cd21a495d4281eac3c9c83aeb0fbf00d5846ac6fec",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-029_ball.svg",
++                                           "sha256":  "17c432f8c8b61524863603b294ea2b414329b90f0cc86c1051ec45ecd94e3805",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-029_ball.svg",
++                                           "sha256":  "17c432f8c8b61524863603b294ea2b414329b90f0cc86c1051ec45ecd94e3805",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   },
++                   {
++                       "legacyKey":  "balloon",
++                       "id":  "shared-balloon",
++                       "file":  "shared/shared-balloon.png",
++                       "uses":  {
++                                    "stem":  6,
++                                    "optionCorrect":  3,
++                                    "optionWrong":  8
++                                },
++                       "sourceSvgSha256":  "2c2c75647ca8c0472f61153fa14cacabd8cd69f31d787be1e5842705750d69e5",
++                       "sha256":  "7af5f3f5b0bb37adeb9687e62792f01021ea6faf7727393d1fc0493943635278",
++                       "history":  [
++                                       {
++                                           "path":  "03_代码/src/assets/icons/ICON-030_balloon.svg",
++                                           "sha256":  "3f3652f8b6c5d13ad9649eee3e571edf305ac8e66bc66ef260d046e8c4bdc387",
++                                           "matchesInlineDrawing":  true
++                                       },
++                                       {
++                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-030_balloon.svg",
++                                           "sha256":  "3f3652f8b6c5d13ad9649eee3e571edf305ac8e66bc66ef260d046e8c4bdc387",
++                                           "matchesInlineDrawing":  true
++                                       }
++                                   ]
++                   }
++               ]
++}
+diff --git a/05_资产管理/美术/题图/option/option-bee.png b/05_资产管理/美术/题图/option/option-bee.png
+new file mode 100644
+index 0000000..e5dd061
+Binary files /dev/null and b/05_资产管理/美术/题图/option/option-bee.png differ
+diff --git a/05_资产管理/美术/题图/option/option-boat.png b/05_资产管理/美术/题图/option/option-boat.png
+new file mode 100644
+index 0000000..16a1a71
+Binary files /dev/null and b/05_资产管理/美术/题图/option/option-boat.png differ
+diff --git a/05_资产管理/美术/题图/option/option-book.png b/05_资产管理/美术/题图/option/option-book.png
+new file mode 100644
+index 0000000..c4fa5a0
+Binary files /dev/null and b/05_资产管理/美术/题图/option/option-book.png differ
+diff --git a/05_资产管理/美术/题图/option/option-butterfly.png b/05_资产管理/美术/题图/option/option-butterfly.png
+new file mode 100644
+index 0000000..b4314e5
+Binary files /dev/null and b/05_资产管理/美术/题图/option/option-butterfly.png differ
+diff --git a/05_资产管理/美术/题图/option/option-car.png b/05_资产管理/美术/题图/option/option-car.png
+new file mode 100644
+index 0000000..5b8a724
+Binary files /dev/null and b/05_资产管理/美术/题图/option/option-car.png differ
+diff --git a/05_资产管理/美术/题图/option/option-duck.png b/05_资产管理/美术/题图/option/option-duck.png
+new file mode 100644
+index 0000000..fc2f1c5
+Binary files /dev/null and b/05_资产管理/美术/题图/option/option-duck.png differ
+diff --git a/05_资产管理/美术/题图/option/option-frog.png b/05_资产管理/美术/题图/option/option-frog.png
+new file mode 100644
+index 0000000..0a8b310
+Binary files /dev/null and b/05_资产管理/美术/题图/option/option-frog.png differ
+diff --git a/05_资产管理/美术/题图/option/option-house.png b/05_资产管理/美术/题图/option/option-house.png
+new file mode 100644
+index 0000000..06a17cf
+Binary files /dev/null and b/05_资产管理/美术/题图/option/option-house.png differ
+diff --git a/05_资产管理/美术/题图/option/option-moon.png b/05_资产管理/美术/题图/option/option-moon.png
+new file mode 100644
+index 0000000..e80bd60
+Binary files /dev/null and b/05_资产管理/美术/题图/option/option-moon.png differ
+diff --git a/05_资产管理/美术/题图/option/option-pencil.png b/05_资产管理/美术/题图/option/option-pencil.png
+new file mode 100644
+index 0000000..1db48cb
+Binary files /dev/null and b/05_资产管理/美术/题图/option/option-pencil.png differ
+diff --git a/05_资产管理/美术/题图/option/option-plane.png b/05_资产管理/美术/题图/option/option-plane.png
+new file mode 100644
+index 0000000..be28fca
+Binary files /dev/null and b/05_资产管理/美术/题图/option/option-plane.png differ
+diff --git a/05_资产管理/美术/题图/option/option-sun.png b/05_资产管理/美术/题图/option/option-sun.png
+new file mode 100644
+index 0000000..7b819f6
+Binary files /dev/null and b/05_资产管理/美术/题图/option/option-sun.png differ
+diff --git a/05_资产管理/美术/题图/option/option-train.png b/05_资产管理/美术/题图/option/option-train.png
+new file mode 100644
+index 0000000..9964a8e
+Binary files /dev/null and b/05_资产管理/美术/题图/option/option-train.png differ
+diff --git a/05_资产管理/美术/题图/option/option-watermelon.png b/05_资产管理/美术/题图/option/option-watermelon.png
+new file mode 100644
+index 0000000..fbe237d
+Binary files /dev/null and b/05_资产管理/美术/题图/option/option-watermelon.png differ
+diff --git a/05_资产管理/美术/题图/shared/shared-apple.png b/05_资产管理/美术/题图/shared/shared-apple.png
+new file mode 100644
+index 0000000..8e84de7
+Binary files /dev/null and b/05_资产管理/美术/题图/shared/shared-apple.png differ
+diff --git a/05_资产管理/美术/题图/shared/shared-ball.png b/05_资产管理/美术/题图/shared/shared-ball.png
+new file mode 100644
+index 0000000..0f410ae
+Binary files /dev/null and b/05_资产管理/美术/题图/shared/shared-ball.png differ
+diff --git a/05_资产管理/美术/题图/shared/shared-balloon.png b/05_资产管理/美术/题图/shared/shared-balloon.png
+new file mode 100644
+index 0000000..644ae2d
+Binary files /dev/null and b/05_资产管理/美术/题图/shared/shared-balloon.png differ
+diff --git a/05_资产管理/美术/题图/shared/shared-banana.png b/05_资产管理/美术/题图/shared/shared-banana.png
+new file mode 100644
+index 0000000..a199a12
+Binary files /dev/null and b/05_资产管理/美术/题图/shared/shared-banana.png differ
+diff --git a/05_资产管理/美术/题图/shared/shared-bird.png b/05_资产管理/美术/题图/shared/shared-bird.png
+new file mode 100644
+index 0000000..9ef1d18
+Binary files /dev/null and b/05_资产管理/美术/题图/shared/shared-bird.png differ
+diff --git a/05_资产管理/美术/题图/shared/shared-carrot.png b/05_资产管理/美术/题图/shared/shared-carrot.png
+new file mode 100644
+index 0000000..8d05138
+Binary files /dev/null and b/05_资产管理/美术/题图/shared/shared-carrot.png differ
+diff --git a/05_资产管理/美术/题图/shared/shared-cat.png b/05_资产管理/美术/题图/shared/shared-cat.png
+new file mode 100644
+index 0000000..2ea91d6
+Binary files /dev/null and b/05_资产管理/美术/题图/shared/shared-cat.png differ
+diff --git a/05_资产管理/美术/题图/shared/shared-cloud.png b/05_资产管理/美术/题图/shared/shared-cloud.png
+new file mode 100644
+index 0000000..8a233cb
+Binary files /dev/null and b/05_资产管理/美术/题图/shared/shared-cloud.png differ
+diff --git a/05_资产管理/美术/题图/shared/shared-dog.png b/05_资产管理/美术/题图/shared/shared-dog.png
+new file mode 100644
+index 0000000..33bd81d
+Binary files /dev/null and b/05_资产管理/美术/题图/shared/shared-dog.png differ
+diff --git a/05_资产管理/美术/题图/shared/shared-fish.png b/05_资产管理/美术/题图/shared/shared-fish.png
+new file mode 100644
+index 0000000..e21c2f9
+Binary files /dev/null and b/05_资产管理/美术/题图/shared/shared-fish.png differ
+diff --git a/05_资产管理/美术/题图/shared/shared-flower.png b/05_资产管理/美术/题图/shared/shared-flower.png
+new file mode 100644
+index 0000000..21aaf49
+Binary files /dev/null and b/05_资产管理/美术/题图/shared/shared-flower.png differ
+diff --git a/05_资产管理/美术/题图/shared/shared-panda.png b/05_资产管理/美术/题图/shared/shared-panda.png
+new file mode 100644
+index 0000000..44556a0
+Binary files /dev/null and b/05_资产管理/美术/题图/shared/shared-panda.png differ
+diff --git a/05_资产管理/美术/题图/shared/shared-rabbit.png b/05_资产管理/美术/题图/shared/shared-rabbit.png
+new file mode 100644
+index 0000000..ac820f0
+Binary files /dev/null and b/05_资产管理/美术/题图/shared/shared-rabbit.png differ
+diff --git a/05_资产管理/美术/题图/shared/shared-star.png b/05_资产管理/美术/题图/shared/shared-star.png
+new file mode 100644
+index 0000000..43d67f2
+Binary files /dev/null and b/05_资产管理/美术/题图/shared/shared-star.png differ
+diff --git a/05_资产管理/美术/题图/shared/shared-tree.png b/05_资产管理/美术/题图/shared/shared-tree.png
+new file mode 100644
+index 0000000..f6f486c
+Binary files /dev/null and b/05_资产管理/美术/题图/shared/shared-tree.png differ
+diff --git a/05_资产管理/美术/题图/shared/shared-umbrella.png b/05_资产管理/美术/题图/shared/shared-umbrella.png
+new file mode 100644
+index 0000000..d0b274b
+Binary files /dev/null and b/05_资产管理/美术/题图/shared/shared-umbrella.png differ
+diff --git a/07_技术文档/开发指南/题库与题图技术规范_v1.0.docx b/07_技术文档/开发指南/题库与题图技术规范_v1.0.docx
+new file mode 100644
+index 0000000..7f74273
+--- /dev/null
++++ b/07_技术文档/开发指南/题库与题图技术规范_v1.0.docx
+@@ -0,0 +1,72 @@
++跳跃答题｜题库与题图技术规范 v1.0
++维护对象：一份题库 JSON、一套题图。本文定义数据、命名、维护与验收规则。当前已完成结构校验和存量图整理；游戏仍使用内嵌题库与图形，发布接入尚未实施。
++01｜目录与数据入口
++项目
++仓库路径／用途
++唯一题库源（接入时建立）
++04_配置/游戏配置/question-bank.json。UTF-8，标准 JSON，不带注释。只改题目时只换此文件；增换图时同时提交对应题图。
++结构定义（已交付）
++同目录 question-bank.schema.json。JSON Schema Draft 2020-12，是校验规则，不是题目数据。
++题图源（已整理）
++05_资产管理/美术/题图/，按 stem/、option/、shared/ 分类；没有专用题干图前不建空目录。legacy-icon-migration.json 用来追溯迁移，不是日常维护清单或运行依赖。
++02｜JSON 字段
++根对象固定为 schemaVersion、bankVersion、questions。schemaVersion 目前为整数 1；bankVersion 格式为 YYYY-MM-DD.N，N 从 1 起，同日递增，发布检查真实日期与版本是否已用；questions 是非空题目数组。
++字段
++定义
++id、grade、subject
++id 为全局唯一的正安全整数；修改题目保留 ID，删题不复用 ID。grade 为 1 - 6。subject：chinese 语文、math 数学、science 科学、morals 品德、english 英语、computer 计算机、extra 课外。英语从三年级起，计算机从四年级起，其余覆盖 1 - 6；subjectLabel 由游戏按科目生成，不手填。
++knowledge、stem、type
++非空知识点、非空题干及题型枚举。保持现有知识点口径，不把难度写进知识点。
++correct、wrong
++非空字符串数组，分别列正确项和干扰项。各自不重复、彼此不重叠。image 题的元素是图 ID，其余是答案文本。保留存量顺序；显示随机化不在数据中处理。
++difficulty
++必填。easy：直接认读、记忆或单步；medium：结合信息、两步推理或常见易混点；hard：较复杂的综合判断。按目标年级标注；存量或未审定题填 null，不等同于 easy，不参与抽题、权重或计时。
++stemImage、pic
++可选且互斥。stemImage 放一张题干大图的 ID。pic 用于数图，含 assetId 与整数 n（1 - 9）；两组数图可再带 b，b 只含 assetId、n。
++optionImages
++仅文字选项可用。按 correct / wrong 分组，键为各自数组从 0 开始的索引、值为图 ID。改选项顺序时同步改绑定；显示时跟随选项而非玩家位置，不受配音开关影响。image 题直接用 correct/wrong 中的图 ID，不再填此字段。
++legacy
++可选，迁移保留原 batch、subTag、poolKey、poolWords、lowPure、rev；未定义字段省略，新题不用填。不得把原清洗流程再跑一遍修改迁入的答案。
++03｜题型与答案数量
++题型
++正确项
++干扰项及显示
++single／fill／pinyin
++各 1 项
++至少 1 项；分别为单一正确项、填空、拼音。
++judge
++1 项
++恰好 1 项；判断。
++image
++1 项
++恰好 4 项；两组数组都使用图片 ID。
++multi
++1 - 2 项
++至少 1 项；保留旧库只有 1 项的情况。不要求选齐。
++feature
++4 - 8 项
++至少 1 项；供需要多个不同正确项的轮次。
++数组是候选答案，不等于每轮上屏方块数。四人全错轮要有足量 single 干扰项，三正确轮和四人全对轮要保住 feature 池。发布须按现有抽题条件检查，不能只看整库总题量。
++04｜题图目录、命名与引用
++角色
++文件名示例
++在 JSON 中使用
++题干专用
++stem/stem-q9130-forest.jpg
++stemImage 或 pic 的 assetId。
++选项专用
++option/option-pencil.png
++image 的正确项或干扰项；或文字选项的辅助图。
++题干、选项共用
++shared/shared-balloon.png
++同一文件可在上述两端引用，不复制成两份。
++图 ID 就是无扩展名的文件名，最长 64 字符，采用小写英文、数字和单连字符。不写文件路径、远程地址或 Base64；同 ID 只允许有一个文件。跨题复用使用语义名，单题专用可带 q+题号；文件名不含「正确／错误」、答案位置或年级。插图用 PNG/JPG，透明图用 PNG；已迁 30 张为 512x512 透明 PNG。新增题干大图按原比例完整显示，QA 在目标视距确认细节可读。
++引用示例：数图 pic = {"assetId":"shared-balloon","n":3,"b":{"assetId":"shared-balloon","n":5}}；答案辅助图 optionImages = {"correct":{"0":"shared-apple"},"wrong":{"0":"option-pencil"}}。图的目录决定可引用位置，正确与否只由所属选项数组决定。
++05｜编辑、发布与回滚（接入要求）
++改题并递增 bankVersion --> 校验 JSON 和语义 --> 校验题图可解码、显示尺寸与引用 --> 生成静态游戏产物 --> 发布到原 GitHub Pages --> 用新打开的页面验收。工作台不展示题目，不设编辑器；游戏打开、开局、重开均不请求单独题库，也不检查版本。已经打开的会话不热切换，下次重新打开或刷新时使用该次发布的版本。
++语义门禁：校验全库 ID、题型答案互斥、选项辅助图索引范围、图片 ID 唯一解析、低年级识字门禁、37 个年级x科目组合及多人特殊抽题池。已知存量重复题干首迁原样保留并记录，新增重复按策划规则拦截；不能用去重掩盖题目丢失。媒体异常由 QA 拦截，不增加玩家可见失败态。题干配音另行接入。
++建议发布产物把题库嵌入游戏页面，把图放进按题库版本隔离的静态路径。每次部署携带仍受支持的旧图目录，不能仅靠浏览器缓存；回滚重发已验收页面与配套题图，并保留仍有旧页面引用的目录。独立图片可能按需请求；这不等于更新题库，亦不承诺整包离线。以上发布能力本轮未接入。
++06｜本轮整理及验收
++基线：正式游戏 v1.18，提交 0ea50b4。按清洗后题库的实际用途，将 30 个图标整理为 16 张 shared、14 张 option、0 张 stem 专用。30 张均从内联运行图形导出，逐张重新解码，并和原 SVG 同尺寸渲染做像素比对。60 份版本内外置 SVG、74 份本地同名或编号别名核对图形内容一致，保留原文件和旧引用；同编号不用于认定素材。完整旧键、路径、用途次数和 SHA-256 见迁移清单。
++把 9,129 道存量题仅在内存按新契约转换，全部通过严格结构校验，覆盖 7 题型和 37 个年级x科目组合；另通过 4 个合法样例、拦截 24 个无效样例。未写正式题库源、修改游戏或工作台、提交或部署。
++
+diff --git a/08_工具脚本/generate-inventory.py b/08_工具脚本/generate-inventory.py
+index 84c344c..0fa008e 100644
+--- a/08_工具脚本/generate-inventory.py
++++ b/08_工具脚本/generate-inventory.py
+@@ -61,7 +61,7 @@ def dependencies(item):
+             if path.startswith(('03_代码/', '05_资产管理/')):
+                 paths.add(path)
+     category = normalize_category(item.get('category', ''))
+-    if category in CODE_BACKED_CATEGORIES and not (
++    if category in CODE_BACKED_CATEGORIES and item.get('type') != '规范题图' and not (
+         item.get('type') == '正式角色三视图' and item.get('status') != '已接入'
+     ):
+         paths.add('03_代码/src/index.html')
+@@ -95,6 +95,8 @@ def asset_files_at(commit):
+ 
+ def asset_candidates(commit, nodes):
+     mapped = set().union(*(dependencies(item) for item in nodes.values())) if nodes else set()
++    # 被规范 PNG 替换的 SVG 仅留作历史参考；不再计入登记或候选。
++    mapped.update(path for item in nodes.values() for path in item.get('legacyPaths', []))
+     directories = set().union(*(directory_dependencies(item) for item in nodes.values())) if nodes else set()
+     return {path for path in asset_files_at(commit)
+             if path not in mapped and not any(path.startswith(directory + '/') for directory in directories)}
+@@ -229,7 +231,7 @@ def main():
+         if missing:
+             status = '待确认'
+             reason = '资源状态或关联变更无法可靠核实，需人工确认。 关联路径在当前提交中不可验证：' + '、'.join(missing)
+-        records.append({'id': item_id, 'path': item.get('path') or '', 'category': category,
++        records.append({'id': item_id, 'path': item.get('publishedPreview') or item.get('path') or '', 'category': category,
+                         'role': item.get('role'), 'status': status, 'reason': reason})
+ 
+     candidates = [{'path': path, 'status': '待确认',
+diff --git a/08_工具脚本/stage-question-materials.py b/08_工具脚本/stage-question-materials.py
+new file mode 100644
+index 0000000..f51a580
+--- /dev/null
++++ b/08_工具脚本/stage-question-materials.py
+@@ -0,0 +1,91 @@
++#!/usr/bin/env python3
++"""发布题库规范与储备题图；不生成正式题库，也不改游戏入口。"""
++import hashlib
++import json
++import re
++import struct
++import sys
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from zipfile import ZipFile
++
++ROOT = Path(__file__).resolve().parent.parent
++SOURCE = ROOT / '05_资产管理/美术/题图'
++SCHEMA = ROOT / '04_配置/游戏配置/question-bank.schema.json'
++SPEC = ROOT / '07_技术文档/开发指南/题库与题图技术规范_v1.0.docx'
++COUNTS = {'stem': 0, 'option': 14, 'shared': 16}
++USE_KEYS = ('stem', 'optionCorrect', 'optionWrong')
++PUBLIC_QA = ('width', 'height', 'format', 'transparent', 'pixelComparison', 'renderer')
++
++
++def require(condition, message):
++    if not condition:
++        raise ValueError(message)
++
++
++def stage(site):
++    # 发布只从三个固定来源读取，禁止用目录拷贝带入本地别名或旁系资产。
++    schema = SCHEMA.read_bytes()
++    require(json.loads(schema)['properties']['schemaVersion']['const'] == 1, '题库 Schema 版本错配')
++    spec = SPEC.read_bytes()
++    with ZipFile(SPEC) as doc:
++        require(doc.testzip() is None and 'word/document.xml' in doc.namelist(), '技术规范 Word 包不完整')
++    migration = json.loads((SOURCE / 'legacy-icon-migration.json').read_bytes())
++    qa = {key: migration['qa'][key] for key in PUBLIC_QA}
++    require((qa['width'], qa['height'], qa['format'], qa['transparent']) == (512, 512, 'PNG', True), '题图 QA 规格错配')
++    baseline = {key: migration['baseline'][key] for key in ('commit', 'gameVersion', 'htmlSha256', 'questions')}
++    counts = dict.fromkeys(COUNTS, 0)
++    assets, images, legacy_keys, hashes = [], {}, set(), set()
++    for item in migration['assets']:
++        key, asset_id = item['legacyKey'], item['id']
++        require(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', key) and key not in legacy_keys, f'旧图键非法或重复：{key}')
++        legacy_keys.add(key)
++        uses = item['uses']
++        require(set(uses) == set(USE_KEYS) and all(type(n) is int and n >= 0 for n in uses.values()), f'使用计数非法：{key}')
++        group = 'shared' if uses['stem'] else 'option'
++        # 此清单仅迁移旧图；旧口径出现过题干引用即归 shared。
++        file = f'{group}/{group}-{key}.png'
++        require(len(asset_id) <= 64 and asset_id == f'{group}-{key}' and item['file'] == file, f'题图命名或路径错配：{key}')
++        path = SOURCE / file
++        require(path.resolve() == SOURCE.resolve() / file, f'题图必须是源目录内的原件：{file}')
++        png = path.read_bytes()
++        digest = hashlib.sha256(png).hexdigest()
++        require(digest == item['sha256'] and digest not in hashes, f'题图 SHA-256 错配或内容重复：{file}')
++        hashes.add(digest)
++        require(png.startswith(b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR') and len(png) > 33
++                and struct.unpack('>IIBBBBB', png[16:29]) == (512, 512, 8, 6, 0, 0, 0), f'题图并非 512×512 RGBA PNG：{file}')
++        counts[group] += 1
++        assets.append(dict(legacyKey=key, id=asset_id, file=file, uses=uses, sha256=digest))
++        images[file] = png
++    require(counts == COUNTS == migration['counts'], f'题图数量错配：{counts}')
++    actual = {path.relative_to(SOURCE).as_posix() for path in SOURCE.rglob('*') if path.is_file() and path.suffix.lower() == '.png'}
++    require(actual == set(images), f'题图未登记或缺失：{sorted(actual ^ set(images))}')
++
++    # 对照发布盘点，确保所有题图都在工作台登记，且指向本次即将上传的文件。
++    workbench = site / 'workbench'
++    inventory = json.loads((workbench / 'auto-inventory.json').read_bytes())
++    records = {row['id']: (row['path'], row['category'], row['status']) for row in inventory['records'] if row['id'].startswith('Q-PNG-')}
++    expected = {f"Q-PNG-{item['legacyKey'].upper()}": (f"./question-bank/{item['file']}", 'question', '储备') for item in assets}
++    require(records == expected, '工作台题图登记与发布清单不一致')
++    payload = {'question-bank.schema.json': schema, 'question-bank-spec-v1.0.docx': spec,
++               'manifest.json': (json.dumps(dict(baseline=baseline, counts=counts, qa=qa, assets=assets), ensure_ascii=False, indent=2) + '\n').encode('utf-8'),
++               **images}
++    destination = workbench / 'question-bank'
++    require(not destination.exists(), '发布目标必须是干净的构建目录；不覆盖旧题库资料')
++    with TemporaryDirectory(prefix='stage-question-', dir=workbench) as temp:
++        bundle = Path(temp) / 'question-bank'
++        for relative, data in payload.items():
++            target = bundle / relative
++            target.parent.mkdir(parents=True, exist_ok=True)
++            target.write_bytes(data)
++        bundle.rename(destination)
++    print(f'题库资料 3 份、题图 {len(images)} 张已校验并纳入 Pages 产物（不含题目）')
++
++
++if __name__ == '__main__':
++    try:
++        if len(sys.argv) != 2:
++            raise ValueError('用法：stage-question-materials.py <站点目录>')
++        stage(Path(sys.argv[1]))
++    except (OSError, ValueError, KeyError, TypeError) as exc:
++        sys.exit(f'题库资料未纳入发布：{exc}')
