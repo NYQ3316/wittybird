@@ -1,0 +1,25 @@
+commit 50718bd834dac80c62656dfa6987b9cf47332d7a
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: 2026-12-04T18:01:29+08:00
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: 2026-12-04T18:01:29+08:00
+
+    将共用返回按钮置于全部面板上方
+---
+ 03_代码/src/workbench/data.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/03_代码/src/workbench/data.js b/03_代码/src/workbench/data.js
+index 82642be..cfa948d 100644
+--- a/03_代码/src/workbench/data.js
++++ b/03_代码/src/workbench/data.js
+@@ -639,7 +639,8 @@ document.addEventListener('DOMContentLoaded', () => {
+   back.className = 'module-back';
+   back.textContent = '← 返回工作台首页';
+   back.hidden = true;
+-  uiPanel.before(back);
++  // 顶部返回共用，必须插在所有可打开面板之前。
++  dashboard.after(back);
+   const panels = [section, resource, tracker, uiPanel, document.getElementById('questionBankPanel')];
+   let lastCard = null;
+   const showPanel = (panel) => {
