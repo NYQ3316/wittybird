@@ -1,17 +1,601 @@
-commit 8526f055910a9db0ab06420c3e5d86467ad412b2 (HEAD -> wittybird-git-bank-release-261204)
+commit 8526f055910a9db0ab06420c3e5d86467ad412b2
 Author:     NYQ3316 <yonghengqiu8@gmail.com>
 AuthorDate: 2026-12-04T17:54:48+08:00
 Commit:     NYQ3316 <yonghengqiu8@gmail.com>
 CommitDate: 2026-12-04T17:54:48+08:00
 
     上线独立题库管理与同源发布核验
+---
+ 01_需求/策划案/题库与题目呈现需求_v1.0.md     |  30 +++---
+ 03_代码/src/workbench/bank-manager.mjs        | 147 ++++++++++++++++++++++++++
+ 03_代码/src/workbench/bank-publish-status.mjs |  13 +--
+ 03_代码/src/workbench/data.js                 |  21 ++--
+ 03_代码/src/workbench/index.html              |  33 +++++-
+ 03_代码/src/workbench/resource-data.js        |  17 ++-
+ 03_代码/src/workbench/resource-view.js        |  11 --
+ 03_代码/src/workbench/resource.css            |  16 +++
+ 06_测试/验收脚本/bank-publish-status.test.mjs |  65 ++++++++----
+ 9 files changed, 279 insertions(+), 74 deletions(-)
 
-M	01_需求/策划案/题库与题目呈现需求_v1.0.md
-A	03_代码/src/workbench/bank-manager.mjs
-M	03_代码/src/workbench/bank-publish-status.mjs
-M	03_代码/src/workbench/data.js
-M	03_代码/src/workbench/index.html
-M	03_代码/src/workbench/resource-data.js
-M	03_代码/src/workbench/resource-view.js
-M	03_代码/src/workbench/resource.css
-M	06_测试/验收脚本/bank-publish-status.test.mjs
+diff --git a/01_需求/策划案/题库与题目呈现需求_v1.0.md b/01_需求/策划案/题库与题目呈现需求_v1.0.md
+index de5d4f4..42b9946 100644
+--- a/01_需求/策划案/题库与题目呈现需求_v1.0.md
++++ b/01_需求/策划案/题库与题目呈现需求_v1.0.md
+@@ -2,7 +2,7 @@
+ 
+ ## 一、模块定位
+ 
+-本文定义题目资源的组织方式、筛选规则与呈现要求，覆盖四种模式的共同题库行为；各模式的抽题特殊规则（如公平分配、陷阱题）见各模式设计稿。实现状态均基于已提交网页 v1.16 的盘点，不代表已开发或验收。
++本文定义题目资源的组织方式、筛选规则与呈现要求，覆盖四种模式的共同题库行为；各模式的抽题特殊规则（如公平分配、陷阱题）见各模式设计稿。网页 v1.19 已实现正式题库打包、存量 PNG 迁移和引用；其他玩法和题干配音不在本次交付。
+ 
+ ## 二、题库组织与筛选
+ 
+@@ -15,6 +15,13 @@
+ | 低年级题库 | 1～2 年级为独立重建题库：题干与选项受识字表门禁约束（一年级 748 字、二年级累计 1417 字），超纲字整题下线 |
+ | 题面质量 | 同年级题干不重复；干扰项与正确答案语义不冲突、不重复；多正确答案题所有正确项均判对，「选出全部正确答案」类题不入池 |
+ 
++### 2.1 文件维护与发布
++
++- Git 仓库 `NYQ3316/wittybird` 的 `04_配置/游戏配置/` 只有一份正式题库 `question-bank.json`；题图位于 `question-images/`，由 `question-image-index.json` 管理。改题不改字段、题型或玩法代码。
++- 待发布文件保留在本地，不随普通代码提交推送。提交新版 JSON 或变更的图片并明确发出「更新题库」指令，才发布。发布前校验 JSON 结构、抽题覆盖、图片实际格式、完整解码和引用关系；题库、索引和题图同一提交，使用现有 GitHub Pages 流程一次构建发布。
++- 工作台首页独立题库模块只显示版本、题数、正式图库和发布状态，不展开单题。原站游戏修订号与摘要一致才显示「已发布」；不一致显示「未发布」，证据缺失显示「待核实」。工作台不读取本地待发布文件，不设登录、草稿后台和发布按钮。
++- 题库及题图内嵌到生成的游戏 HTML；游戏打开、开局和本页再来一局都不会单独加载或检查题库。已经打开的页面沿用原版，刷新或重新打开才切换。
++
+ ## 三、题目类型与展示
+ 
+ ### 3.1 文字题
+@@ -28,7 +35,7 @@
+ | 题干配图 | 题干可携带配图，展示于题干区 |
+ | 图片存储 | 题图为**外置图片文件**（PNG/JPG），题库数据只存图片引用；不再新增内联 SVG 题图 |
+ | 存量迁移 | 现有 30 个内联 SVG 图标转换为 PNG 外置文件，与新增图片题统一管理 |
+-| 展示要求 | 图片清晰、主体突出，适配题干区尺寸；加载失败按第 6 节资源异常处理 |
++| 展示要求 | 图片清晰、主体突出；题干配图独占大图区，不挤占计时条和答案区。 |
+ 
+ ### 3.3 答案辅助图片
+ 
+@@ -71,30 +78,26 @@
+ | 模式 | 题源要求 |
+ |---|---|
+ | 知识抢答 | 按所选年级 + 选科结果抽题；题目数量按局前配置（12/24/36/60） |
+-| 答题冲顶 | 按所选年级抽题（全部科目）；多人答案部署对干扰项数量有额外要求，见模式稿 |
++| 冲顶大战 | 按所选年级抽题（全部科目）；多人答案部署对干扰项数量有额外要求，见模式稿 |
+ | 合伙竞答 | 按所选年级抽题（全部科目）；4 人答案部署与防泄题要求见模式稿 |
+ | 升学挑战 | 按当前挑战年级抽题（全部科目）；7 年级及以上沿用 6 年级题库 |
+ 
+ 各模式共用同一题库与筛选逻辑；模式的公平部署、重复控制等特殊抽题规则在各模式稿中定义，与本文不冲突。
+ 
+-## 六、资源异常处理
++## 六、发布前质量检查
+ 
+-| 异常 | 处理 |
+-|---|---|
+-| 所选范围无题或题目不足 | 不能悄悄进入对局；配置页提示当前范围可玩性（如无题年级不可选、题量过少提示），具体文案在表现设计阶段确定 |
+-| 开启配音但所选范围有题无音频 | 该部分题目不入抽题池；若剩余题目不足一局，提示玩家关闭配音或调整范围 |
+-| 图片加载失败 | 题目文字信息正常展示，图片区域显示占位表现；不阻塞作答流程 |
+-| 音频播放失败 | 跳过播放，题目文字正常展示；不阻塞作答流程 |
++- 题库或图片未通过结构、题源覆盖、引用和解码检查时，不得发布。
++- 正式配音接入后，发布前验证题目音频可播放；配音开启时只从含音频的题库抽取。
++- 不设计游戏内图片／音频失败状态或题量不足提示。
+ 
+ ## 七、界面与表现需求
+ 
+ | 需求项 | 数量／状态 | 说明 |
+ |---|---|---|
+-| 题干区 | 1 类 | 展示题干文字与题干配图；四种模式共用 |
++| 题干区 | 文字／配图 | 配图占独立大图区；四种模式共用。 |
+ | 答案选项展示 | 每题 2～4 项 | 文字 + 可选辅助图片；随各模式答案方块形式呈现 |
+ | 配音开关 | 1 项 | 局前配置环节；展示当前开/关状态与默认值（1～2 年级默认开） |
+ | 题干音频播放 | 1 类 | 题目展示后自动播放一遍；无重播控件 |
+-| 资源占位 | 2 类 | 图片加载失败、音频播放失败的占位或跳过表现 |
+ 
+ 以上是界面功能需求数量，不等同于新增美术或音频资产数量；音频资产按题库全量录制，规模见 4.3。
+ 
+@@ -102,5 +105,4 @@
+ 
+ - 题库规模、识字表门禁、低年级专项数据依据《题库与规则说明_v1.19.md》。
+ - 局前配置中的年级、科目选择规则见《开局配置与准备需求_v1.0》；各模式抽题特殊规则见各模式设计稿。
+-- 音频录制、图片外置化属内容生产与工程实现工作，本文定义需求与规则，不代表已完成。
+-- 题库图片外置化迁移（30 个 SVG → PNG）与全量题干音频录制为待执行事项。
++- 现有 30 个 SVG 已迁移为正式 PNG；全量题干音频的生产和接入仍待执行。
+diff --git a/03_代码/src/workbench/bank-manager.mjs b/03_代码/src/workbench/bank-manager.mjs
+new file mode 100644
+index 0000000..0cd4e95
+--- /dev/null
++++ b/03_代码/src/workbench/bank-manager.mjs
+@@ -0,0 +1,147 @@
++/* 读取同次构建的摘要和原站游戏标记，不请求题库正文，也不写入数据。 */
++import { bankPublishStatus, bankRevisionFromHtml, isBankRevision } from './bank-publish-status.mjs';
++
++const HEAD_LIMIT = 64 * 1024;
++const SUMMARY_LIMIT = 2 * 1024 * 1024;
++const GROUPS = { stem: 'Stem', option: 'Option', shared: 'Shared' };
++const ASSET_ID = /^(stem|option|shared)-[a-z0-9]+(?:-[a-z0-9]+)*$/;
++const positive = value => Number.isSafeInteger(value) && value > 0;
++const count = value => Number.isSafeInteger(value) && value >= 0;
++
++export function validateSummary(summary) {
++  if (summary?.schemaVersion !== 1 || typeof summary.bankVersion !== 'string' ||
++      !/^\d{4}-\d{2}-\d{2}\.[1-9]\d*$/.test(summary.bankVersion) ||
++      !isBankRevision(summary.revision) || !positive(summary.questionCount) ||
++      !Array.isArray(summary.images) || summary.images.length !== summary.imageCount) {
++    throw new Error('正式题库摘要格式不符');
++  }
++  const seen = new Set();
++  const grouped = { stem: [], option: [], shared: [] };
++  for (const image of summary.images) {
++    const group = typeof image?.id === 'string' && ASSET_ID.exec(image.id)?.[1];
++    const uses = image?.uses;
++    // 用途由索引 ID 决定；目前没被引用的正式素材仍属于其登记的用途组。
++    if (!group || seen.has(image.id) || !isBankRevision(image.sha256) ||
++        !['png', 'jpg', 'jpeg'].some(ext => image.path === `./question-bank/runtime/${group}/${image.id}.${ext}`) ||
++        !count(uses?.stem) || !count(uses.optionCorrect) || !count(uses.optionWrong) ||
++        (group === 'option' && uses.stem > 0) || (group === 'stem' && (uses.optionCorrect > 0 || uses.optionWrong > 0))) {
++      throw new Error('正式题图摘要格式不符');
++    }
++    seen.add(image.id);
++    grouped[group].push(image);
++  }
++  if (!Object.keys(GROUPS).every(group => grouped[group].length === summary.imageCounts?.[group])) {
++    throw new Error('正式题图数量不符');
++  }
++  return grouped;
++}
++
++// 逐块扫描固定模板的实际 head，不把 script、style 或注释里的 </head> 当成终止。
++async function readPrefix(response, limit, stop) {
++  if (!response.ok || !response.body) throw new Error('发布数据不可用');
++  const reader = response.body.getReader();
++  const decoder = new TextDecoder('utf-8', { fatal: true });
++  let length = 0;
++  let text = '';
++  try {
++    while (length < limit) {
++      const { done, value } = await reader.read();
++      if (done) return stop ? null : text + decoder.decode();
++      const part = value.subarray(0, limit - length);
++      length += part.byteLength;
++      text += decoder.decode(part, { stream: true });
++      if (stop) {
++        const end = stop(text);
++        if (end !== -1) return text.slice(0, end);
++      }
++    }
++    throw new Error('发布数据超过核验上限');
++  } finally {
++    // 取消下载余下游戏 HTML；即使服务端已发完，也不解析内嵌正文。
++    void reader.cancel().catch(() => {});
++  }
++}
++
++export async function readHeadRevision(response) {
++  const endOfHead = text => {
++    const tokens = /<!--[\s\S]*?-->|<(script|style|title|template|noscript)(?=[\s>])[^>]*>[\s\S]*?<\/\1\s*>|<\/head\s*>|<!--[\s\S]*$|<(?:script|style|title|template|noscript)(?=[\s>])[\s\S]*$/gi;
++    for (const token of text.matchAll(tokens)) {
++      if (/^<\/head\s*>$/i.test(token[0])) return token.index + token[0].length;
++    }
++    return -1;
++  };
++  const head = await readPrefix(response, HEAD_LIMIT, endOfHead);
++  return bankRevisionFromHtml(head);
++}
++
++async function fetchWithTimeout(url, consume) {
++  const response = await fetch(url, { signal: AbortSignal.timeout(10000), cache: 'no-store', redirect: 'error', credentials: 'same-origin' });
++  return consume(response);
++}
++
++const el = id => document.getElementById(id);
++const setText = (id, value) => { el(id).textContent = value; };
++const format = new Intl.NumberFormat('zh-CN');
++let reading = false;
++
++function renderGallery(grouped) {
++  el('bankGallery').hidden = !grouped;
++  for (const [group, suffix] of Object.entries(GROUPS)) {
++    const images = grouped?.[group] ?? [];
++    setText(`bank${suffix}Count`, `${images.length} 张`);
++    el(`bank${suffix}Empty`).hidden = images.length > 0;
++    el(`bank${suffix}Images`).replaceChildren(...images.map(image => {
++      const li = document.createElement('li');
++      const link = document.createElement('a');
++      const img = document.createElement('img');
++      link.href = new URL(image.path, location.href).href;
++      link.target = '_blank';
++      link.rel = 'noopener noreferrer';
++      img.src = link.href;
++      img.alt = '';
++      img.loading = 'lazy';
++      link.append(img, image.id);
++      li.append(link);
++      return li;
++    }));
++  }
++}
++
++async function refresh() {
++  if (reading) return;
++  reading = true;
++  el('bankRefresh').disabled = true;
++  setText('bankHomeStatus', '核验中');
++  setText('bankPanelStatus', '核验中');
++  setText('bankManagerMessage', '正在核对发布摘要与原站游戏。');
++  try {
++    const [candidate, live] = await Promise.allSettled([
++      fetchWithTimeout('./bank-summary.json', async response => {
++        const summary = JSON.parse(await readPrefix(response, SUMMARY_LIMIT));
++        return { summary, grouped: validateSummary(summary) };
++      }),
++      fetchWithTimeout('../index.html', readHeadRevision),
++    ]);
++    const { summary, grouped } = candidate.status === 'fulfilled' ? candidate.value : {};
++    const status = bankPublishStatus({ summary: summary?.revision, live: live.status === 'fulfilled' ? live.value : null });
++    const version = summary?.bankVersion ?? '—';
++    const questions = summary ? `${format.format(summary.questionCount)} 题` : '—';
++    for (const [id, value] of Object.entries({ bankHomeStatus: status, bankPanelStatus: status,
++      bankHomeVersion: version, bankLiveVersion: version, bankHomeCount: questions, bankQuestionCount: questions,
++      gameVersion: status === '已发布' ? `v${PROJECT_META.gameVersion}` : '待确认' })) {
++      setText(id, value);
++    }
++    renderGallery(grouped);
++    setText('bankManagerMessage', status === '已发布' ? '题库摘要与原站游戏的修订一致。' : status === '未发布' ?
++      '此摘要与原站游戏修订不同；确认生效前不标记已发布。' : '暂不能确认原站游戏与摘要一致，可以重新核验。');
++  } finally {
++    reading = false;
++    el('bankRefresh').disabled = false;
++  }
++}
++
++// 首页卡片由工作台的 DOMContentLoaded 回调生成，完成后再绑定。
++if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', () => {
++  el('bankRefresh').addEventListener('click', refresh);
++  void refresh();
++});
+diff --git a/03_代码/src/workbench/bank-publish-status.mjs b/03_代码/src/workbench/bank-publish-status.mjs
+index c54a392..5f38232 100644
+--- a/03_代码/src/workbench/bank-publish-status.mjs
++++ b/03_代码/src/workbench/bank-publish-status.mjs
+@@ -5,20 +5,17 @@ export function isBankRevision(value) {
+   return typeof value === 'string' && REVISION.test(value);
+ }
+ 
+-export function bankPublishStatus({ draft, live, dirty = false, writing = false, conflict = false }) {
+-  // 有上传、删除或替换动作后立刻显示未发布，不等待网络写入完成。
+-  if (dirty || writing || conflict) return '未发布';
+-  if (!isBankRevision(draft) || !isBankRevision(live)) return '待核实';
+-  return draft === live ? '已发布' : '未发布';
++export function bankPublishStatus({ summary, live }) {
++  if (!isBankRevision(summary) || !isBankRevision(live)) return '待核实';
++  return summary === live ? '已发布' : '未发布';
+ }
+ 
+ export function bankRevisionFromHtml(html) {
+   // 只核对游戏 head 内固定格式的发布标记，不解析或加载题面资源。
+   if (typeof html !== 'string') return null;
+-  const prefix = html.slice(0, 65536).replace(/<!--[\s\S]*?(?:-->|$)/g, '');
++  const prefix = html.slice(0, 65536).replace(/<!--[\s\S]*?(?:-->|$)|<(script|style|template|title|noscript)(?=[\s>])[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+   const head = /<head(?:\s[^>]*)?>([\s\S]*?)<\/head\s*>/i.exec(prefix)?.[1];
+   if (head === undefined) return null;
+-  const active = head.replace(/<(script|style|template|title|noscript)(?:\s[^>]*)?>[\s\S]*?<\/\1\s*>/gi, '');
+-  const found = [...active.matchAll(/<meta name="wittybird-bank-revision" content="([a-f0-9]{64})"\s*\/?\s*>/g)];
++  const found = [...head.matchAll(/<meta name="wittybird-bank-revision" content="([a-f0-9]{64})"\s*\/?\s*>/g)];
+   return found.length === 1 ? found[0][1] : null;
+ }
+diff --git a/03_代码/src/workbench/data.js b/03_代码/src/workbench/data.js
+index bedd963..82642be 100644
+--- a/03_代码/src/workbench/data.js
++++ b/03_代码/src/workbench/data.js
+@@ -1,6 +1,6 @@
+ /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
+-const WORKBENCH_VERSION = '0.2.17';
+-const LIVE_GAME = { version: '1.18', label: '线上 PC v1.18', commit: '024600a', run: 'https://github.com/NYQ3316/wittybird/actions/runs/46856558840' };
++const WORKBENCH_VERSION = '0.2.18';
++const LIVE_GAME = { version: '1.19', label: '网页 PC v1.19', commit: '同版发布', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+ const PROJECT_META = {
+   name: '跳跃答题体感游戏',
+   gameVersion: LIVE_GAME.version,
+@@ -101,6 +101,7 @@ const LIVE_LOBBY_UI = {
+   'PAGE-04': '知识抢答 1～4 人、冲顶 2～4 人，均默认 4 人。',
+   'PAGE-05': 'Q／R／U／P 逐人识别、再按确认；升学单人、合伙四人分组。三种新模式停在准备完成。',
+   'PAGE-06': '按键跳选滚动科目砖，选中砖移出队列；可提前结束。真机、正式 G0／G2 与落位动作未接入。',
++  'PAGE-07': '正式题图随网页打包，配图题使用独立大图区；配音与正式角色帧动作未接入。',
+   'PAGE-11': '知识抢答重开保留题数、年级、人数及科目，只重做准备；返回恢复模式焦点。',
+   'PAGE-17': '独立选择 6／12／23 级，默认 12 级；未接冲顶对局。'
+ };
+@@ -112,7 +113,7 @@ const UI_PAGE_OVERVIEW = [
+   { id: 'PAGE-04', title: '人数选择', type: '配置页', modes: '冲顶、知识抢答', status: '已存在', preview: 'players', path: '确认起始年级 → 确认人数 → 体感准备', note: '升学固定一人，合伙固定四人，均不经过人数选择页。', source: `${UI_SOURCES.setup} §3.5` },
+   { id: 'PAGE-05', title: '体感准备', type: '独立页面', modes: '四模式共用', status: '已存在', preview: 'ready', path: '最后一个配置页 → 全部所需玩家识别并确认 → 知识抢答首次选科／重开进局；其他模式停留', note: 'PC 准备页已上线；真机体感待移植。不设分队或角色选择页。从选科返回时清除选科结果并重做准备。', source: `${UI_SOURCES.setup} §4–7` },
+   { id: 'PAGE-06', title: '体感选科', type: '互动场景', modes: '知识抢答', status: '部分存在', preview: 'subjects', path: 'PC 首次准备完成 → 跳跃顶选科目 → 开场卡片 → 首题', note: '每人最多一科；无人选时随机一科，提前完成只保留已选，均为 PC 原型口径。正式路径为 G0 → G1 → G2 跳选；重复与未选满的正式规则待定。', source: `${UI_SOURCES.setup} §3.4、§7；${UI_SOURCES.animation} §2、§4` },
+-  { id: 'PAGE-07', title: '知识抢答对局', type: '游戏场景', modes: '知识抢答', status: '已存在', preview: 'game', path: '开局或换关 → 题干自动朗读并出题／作答／揭晓 → 下一题、换关或冠军表演', note: '题干栏可显示文字；配图题在题干下方预留独立大图区，按比例完整显示，不挤占计时和答案区。答案方块显示文字及可选辅助图片。题目出现后自动播一次预录题干音频，朗读计入计时，不提供重播；v1.16 有题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效，也有答题结果反馈。无题干配音及外置题图、答案辅助图。倒计时及答题音效不等同题干配音。', source: `${UI_SOURCES.quiz} §2、§6–7；${UI_SOURCES.questions} §3–4、§6–7；${UI_SOURCES.base} DROP/SETTLE` },
++  { id: 'PAGE-07', title: '知识抢答对局', type: '游戏场景', modes: '知识抢答', status: '已存在', preview: 'game', path: '开局或换关 → 题干自动朗读并出题／作答／揭晓 → 下一题、换关或冠军表演', note: '题干栏可显示文字；配图题在题干下方预留独立大图区，按比例完整显示，不挤占计时和答案区。答案方块显示文字及可选辅助图片。题目出现后自动播一次预录题干音频，朗读计入计时，不提供重播；v1.16 有题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效，也有答题结果反馈。v1.19 已接入独立大图区、计数图、纯图选项及文字附图能力；题干朗读尚未接入。倒计时及答题音效不等同题干配音。', source: `${UI_SOURCES.quiz} §2、§6–7；${UI_SOURCES.questions} §3–4、§6–7；${UI_SOURCES.base} DROP/SETTLE` },
+   { id: 'PAGE-08', title: '冲顶大战对局', type: '游戏场景', modes: '答题冲顶', status: '缺失', preview: 'summit', path: '台阶答题 → 同题全员落稳后判胜 → 下一题或胜负表演', note: '含台阶、全员同屏镜头、级数、起步引导及距目标 2／1 级提示。同题多人达标并列第一，不按跳跃先后或识别速度分胜负。', source: `${UI_SOURCES.summit} §4–5、§7–9；${UI_SOURCES.end} §5.2` },
+   { id: 'PAGE-09', title: '合伙竞答对局', type: '游戏场景', modes: '合伙竞答', status: '缺失', preview: 'teams', path: '四人准备完成 → 同题统一结算 → 下一题、决胜提示或胜负表演', note: '生命、拳头、抵消、救援复活、掉落和持续决胜标识是页内状态。第 25 题起正常未撞掉的正确方块可掉落伤人；识别断流按共用稿不撞不受伤。', source: `${UI_SOURCES.teams} §5–7、§9–12；${UI_SOURCES.end} 第四节「体感断流」` },
+   { id: 'PAGE-10', title: '普通年级挑战', type: '游戏场景', modes: '升学挑战', status: '缺失', preview: 'progress', path: '年级准备 → 答题揭晓 → 下一题／升年级／考试／止步结算', note: '进度上限按年级从 10 增至 25 格，新年级进度归 0。答对 +1、答错 −1，未提交不扣；1→0 仍继续，0 格再答错才止步。', source: `${UI_SOURCES.school} §4–6、§8` },
+@@ -199,10 +200,11 @@ const REQUIREMENT_TREE = [
+     ['四模式筛题及升学阶段题源', '部分实现', '需求按各模式起始年级与科目范围筛选；升学按当前年级、全科，7 年级及以上沿用 6 年级题库。v1.16 仅能证明竞技模式年级／科目筛选，其他模式未实现。'],
+     ['文字题题干与选项', '已实现', 'v1.16 已有文字题展示；题干先出现，约 0.5 秒后答案块按 45ms 错落弹出。电视远距离阅读字号和行宽仍待表现设计。'],
+     ['题库 JSON 与题图规范 v1.0', '已实现', '已定义 7 题型、难度、图片命名与引用。Schema 和技术说明可在资源库「题库」下载。'],
+-    ['存量题图整理', '已实现', '30 张透明 PNG：题干与选项共用 16 张、选项专用 14 张、题干专用 0 张。512 × 512，与旧 SVG 逐像素一致；未被游戏调用。'],
+-    ['独立题库与发布时打包', '未实现', '目标是只维护一份 question-bank.json，题库随版本发布；游戏打开或开局不额外请求题库。工作台不展开题目。当前仍内嵌。'],
+-    ['题干外置配图接入', '未实现', '题干文字下方留独立大图区，不遮挡计时和答案。游戏仍用内联 SVG，新 PNG 尚未接入。'],
+-    ['答案辅助图片', '未实现', 'v1.16 的 100 道 type=image 题在答案块直接渲染内联 SVG，不等于文字答案的可选辅助图片；目标为对应答案方块引用外置图片。'],
++    ['存量题图整理与接入', '已实现', '正式图库初始为 30 张透明 PNG：16 张共用、14 张选项专用。已随游戏打包；原始迁移图单独归档。'],
++    ['独立题库与发布时打包', '已实现', '唯一 JSON、索引和题图随同一 Git 版本校验构建。游戏开局和重开不另请求题库，刷新才切换。'],
++    ['题库管理与手动更新', '已实现', '首页独立入口展示版本、题数、正式图库和原站核验状态；发「更新题库」指令发布，不展示或编辑单题。'],
++    ['题干外置配图接入', '已实现', '计时条下方有独立大图区，兼容通用配图以及单组、双组计数图。'],
++    ['答案辅助图片', '已实现', '支持图片选项和文字答案附图，洗牌时图文同移。存量纯图题已换正式 PNG，未批量补绘文字附图。'],
+     ['局前题目配音开关', '部分实现', 'PC 年级页有禁用占位；正式开关、年级默认值和声音未接入。正式规则：1～2 年级默认开，3 年级起默认关。'],
+     ['题干预录音频与自动播放', '未实现', '全量题目按 ID 预录，仅自动朗读题干一次，不重播且计入倒计时。v1.16 无题干朗读；已有计时 MP3 与 Web Audio 答题音效不属于题目配音。'],
+     ['配音筛题与题源 QA', '未实现', '正式配音开启后只抽有题干音频的题，发布前做题源和媒体检查；不设计玩家可见的异常流程。'],
+@@ -463,7 +465,7 @@ document.addEventListener('DOMContentLoaded', () => {
+     <div class="ui-page-heading"><div><span class="section-kicker">UI PAGE MAP</span><h2 id="uiPageOverviewTitle">UI 页面总览</h2><p>${UI_PAGE_OVERVIEW.length} 个 UI 节点 · ${setupVariants.length + questionVariants.length + interruptionVariants.length} 个单列状态预览（不计入节点）· 对照 ${LIVE_GAME.label}（${LIVE_GAME.commit}）</p></div>
+     <div class="ui-page-counts" aria-label="界面实现状态统计">${uiCounts.map(({ status, count }) => `<span class="ui-page-count ${status === '已存在' ? 'present' : status === '部分存在' ? 'partial' : status === '缺失' ? 'missing' : 'unknown'}"><b>${count}</b>${status}</span>`).join('')}</div></div>
+     <div class="ui-page-tree">${UI_PAGE_GROUPS.map(renderUiGroup).join('')}</div>
+-    <details class="ui-page-scope"><summary>共用题目 UI · 局前配置与对局内</summary><p>30 张规范题图已归档为储备。线上 PC v1.18 仍用内联图形，未接入外置题图、答案辅助图或题干配音；配音按钮仅展示。状态仍随所属页面，不另计节点。依据：${UI_SOURCES.questions} §3–7。</p></details>
++    <details class="ui-page-scope"><summary>共用题目 UI · 局前配置与对局内</summary><p>30 张正式 PNG 已随 v1.19 打包；题干配图有独立大图区，支持图片选项及文字答案附图。配音尚未接入，按钮仅展示。状态仍随所属页面，不另计节点。依据：${UI_SOURCES.questions} §3–7。</p></details>
+     <details class="ui-page-scope"><summary>共用结算操作</summary><p>知识抢答已上线：默认聚焦「再来一局」，沿用配置只重做准备；「返回主界面」恢复模式焦点。其他三模式尚未接入对局与结算。</p></details>
+     <details class="ui-page-scope"><summary>规则待确认（不影响界面盘点）</summary><ul><li><strong>升学考试：</strong>专项稿 §7.1 写错题不计已答数，§7.2 表格有答错已答数 +1；「错满 3 立即结束」与「24 题且错 ≤3 可毕业」的交界也待定。</li><li><strong>毕业后去向：</strong>流程图有「考试通过 → 升学动画 → 继续」的连线，专项稿写学段毕业表演后结算。6／9／12 年级毕业后是结算还是续升待确认。</li><li><strong>毕业是否也播颁证：</strong>共用稿 §5.4 明列止步、考试失败在结算页内颁证，§6 表格另列「学段毕业共用流程」。毕业表演可确认在对局内，毕业后是否还播结算页内颁证未定。</li><li><strong>异常结算：</strong>升学成绩字段保留「异常中断」，但中途退出、全员断流明确作废，不结算；其他异常是否进结果页未定。</li><li><strong>平台与提示形式：</strong>暂停按键、全员断流等待上限、长时间单人断流的处理、合伙决胜前提示的展示形式待定。</li></ul></details>
+     <details class="ui-page-scope"><summary>统计口径与资料范围</summary><ul><li>页面、互动场景、独立过场、覆盖层和单次流程提示都列为节点；共享界面只计一次。页内颁证、题干、计时、答案块、角色动作、救援和单人断流不另计。中断作废、横屏提示不纳入页面盘点。</li><li>局前和结算以各自需求稿为准，四份模式稿补充玩法。当前不增设分队、角色选择、设置或帮助页。</li><li>实现状态对照 ${LIVE_GAME.label}（${LIVE_GAME.commit}），不代表真机验收；缩略图为结构示意。</li></ul></details>`;
+@@ -610,6 +612,7 @@ document.addEventListener('DOMContentLoaded', () => {
+     <button type="button" class="module-card" data-panel="requirementTree"><span class="module-kicker">REQUIREMENTS</span><strong>全局需求树</strong><span class="module-intro">${REQUIREMENT_TREE.length} 个模块 · ${requirementCount} 项需求</span>${distribution(requirementDistribution, requirementCount)}<span class="module-note">对照 ${LIVE_GAME.label} · 主机移植另计</span><small>查看需求与实现状态 →</small></button>
+     <button type="button" class="module-card" data-panel="uiPageOverview"><span class="module-kicker">UI PAGE MAP</span><strong>UI 页面总览</strong><span class="module-intro">${UI_PAGE_OVERVIEW.length} 个页面、场景、过场与流程提示</span>${distribution(uiCounts.map(({ status, count }) => ({ label: status, count, color: status === '已存在' ? 'done' : status === '部分存在' ? 'partial' : status === '缺失' ? 'missing' : 'unknown' })), UI_PAGE_OVERVIEW.length)}<span class="module-note">按四种玩法分支查看 · 对照 ${LIVE_GAME.label}</span><small>查看页面缺口与依据 →</small></button>
+     <button type="button" class="module-card" data-panel="resourceLibrary"><span class="module-kicker">ASSET LIBRARY</span><strong>资源库</strong><span class="module-intro">资源需求坑位概览</span><span class="module-resource-count">${resourceSummary}</span><span class="module-resource-status" data-resource-status>状态待确认</span><span class="module-note">基于发布时已提交文件盘点；后续变化需重新核对</span><small>查看资源分类与详情 →</small></button>
++    <button type="button" class="module-card" data-panel="questionBankPanel"><span class="module-kicker">QUESTION BANK</span><strong>题库管理</strong><span class="module-resource-count"><span id="bankHomeVersion">—</span> · <span id="bankHomeCount">—</span></span><span class="module-resource-status" id="bankHomeStatus" aria-live="polite">待核实</span><span class="module-note">题库文件、正式图库与发布状态</span><small>查看题库与更新方式 →</small></button>
+     <button type="button" class="module-card" data-panel="trackerPanel"><span class="module-kicker">TRACKER</span><strong>事项追踪</strong><span class="module-intro">${ITEMS.length} 项工作事项</span>${distribution(trackerDistribution, ITEMS.length)}<span class="module-note">已验证与已完成分别展示；与需求树独立统计</span><small>查看事项与进展 →</small></button>`;
+   section.before(dashboard);
+   const resourceStatus = dashboard.querySelector('[data-resource-status]');
+@@ -637,7 +640,7 @@ document.addEventListener('DOMContentLoaded', () => {
+   back.textContent = '← 返回工作台首页';
+   back.hidden = true;
+   uiPanel.before(back);
+-  const panels = [section, resource, tracker, uiPanel];
++  const panels = [section, resource, tracker, uiPanel, document.getElementById('questionBankPanel')];
+   let lastCard = null;
+   const showPanel = (panel) => {
+     dashboard.hidden = Boolean(panel);
+diff --git a/03_代码/src/workbench/index.html b/03_代码/src/workbench/index.html
+index d3233df..6e94e5f 100644
+--- a/03_代码/src/workbench/index.html
++++ b/03_代码/src/workbench/index.html
+@@ -36,7 +36,32 @@
+       <div><span class="label">当前工作台同源游戏版本</span><strong id="gameVersion">待确认</strong></div>
+       <div><span class="label">代码入口</span><code id="gameEntry">—</code></div>
+       <div><span class="label">数据更新时间</span><strong id="updatedAt">—</strong></div>
+-      <div><span class="label">数据口径</span><strong class="warning">反馈已在本地验证，未上线</strong></div>
++      <div><span class="label">数据口径</span><strong>题库随游戏构建发布</strong></div>
++    </section>
++
++    <section class="resource-section bank-panel" id="questionBankPanel" aria-labelledby="bankPanelTitle" hidden>
++      <div class="resource-heading"><div><span class="section-kicker">QUESTION BANK</span><h2 id="bankPanelTitle">题库管理</h2><p>查看版本、发布状态和正式题图；不展开单道题。</p></div><button id="bankRefresh" type="button">重新核验</button></div>
++      <dl class="bank-facts">
++        <div><dt>发布状态</dt><dd id="bankPanelStatus" aria-live="polite">待核实</dd></div>
++        <div><dt>题库版本</dt><dd id="bankLiveVersion">—</dd></div>
++        <div><dt>题数</dt><dd id="bankQuestionCount">—</dd></div>
++      </dl>
++      <p id="bankManagerMessage" aria-live="polite">等待核对原站游戏。</p>
++      <div class="bank-delivery">
++        <h3>更新题库</h3>
++        <p>把新版 <code>question-bank.json</code> 和有变动的题图发给助手，并说「更新题库」。题库和图库一并校验，通过后才发布。</p>
++        <p>正式目录：<code>04_配置/游戏配置/</code>；题图放 <code>question-images/</code>，由 <code>question-image-index.json</code> 登记。</p>
++        <p>当前打开的游戏（含本页重开）不切换题库；刷新或重新打开游戏才生效。</p>
++        <div class="bank-links">
++          <a href="https://github.com/NYQ3316/wittybird/tree/main/04_%E9%85%8D%E7%BD%AE/%E6%B8%B8%E6%88%8F%E9%85%8D%E7%BD%AE">打开 Git 正式目录</a>
++          <a href="./question-bank/question-bank.schema.json" download>下载 JSON Schema</a>
++        </div>
++      </div>
++      <div id="bankGallery" class="bank-gallery" hidden>
++        <section><h3>题干专用 <span id="bankStemCount"></span></h3><p id="bankStemEmpty" hidden>暂无题干专用图；计数题可使用共用图。</p><ul id="bankStemImages"></ul></section>
++        <section><h3>选项专用 <span id="bankOptionCount"></span></h3><p id="bankOptionEmpty" hidden>暂无选项专用图。</p><ul id="bankOptionImages"></ul></section>
++        <section><h3>题干与选项共用 <span id="bankSharedCount"></span></h3><p id="bankSharedEmpty" hidden>暂无共用图。</p><ul id="bankSharedImages"></ul></section>
++      </div>
+     </section>
+ 
+     <section class="resource-section" id="resourceLibrary">
+@@ -47,9 +72,8 @@
+       <details class="inventory-guide"><summary>状态与参数说明</summary><p>储备：正式素材已入库，游戏尚未调用；已接入：素材已被游戏引用；有素材未接入：已发现素材但未确认接入；程序表现待抽离：当前由程序实现，非独立素材；缺失：未发现对应素材；待确认：证据不足或盘点不可用。状态仅反映盘点基准，不代表最终验收结论。</p><p>状态由人工盘点声明，系统只检测已提交关联文件的变化，不能自动验证素材内容。游戏主文件变化可能导致多项状态变为待确认。人工复核时，须将节点的 reviewBase 新设为该复核提交的第一父提交完整 SHA，且该次提交不得修改关联文件或该节点除 status、reviewBase 外的定义；仅修改 status 不构成有效复核。</p><p>实际参数以已核实的运行信息为准；建议值仅供评估，具体规格需确认。盘点基于发布时的已提交文件，不含本地未提交内容；之后文件变化可能使状态失效，请重新盘点核对。</p></details>
+       <div class="resource-toolbar"><div class="resource-controls"><div class="resource-view-modes" id="resourceViewModes" aria-label="资产树视图"><button type="button" class="resource-mode selected" data-view="type">按类型</button><button type="button" class="resource-mode" data-view="role">按角色</button></div><div class="resource-tabs" id="resourceTabs" aria-label="资源分类"></div></div><div class="resource-filters"><select id="resourceStatus" aria-label="资源状态"><option value="all">全部状态</option></select><input id="resourceSearch" type="search" placeholder="搜索资源名称、编号或来源" autocomplete="off"></div></div>
+       <section class="bank-delivery" id="bankDelivery" aria-labelledby="bankDeliveryTitle" hidden>
+-        <h3 id="bankDeliveryTitle">题库与题图规范 v1.0 <span>已完成</span></h3>
+-        <p>30 张储备题图：16 张共用、14 张选项专用、0 张题干专用。尺寸 512 × 512。</p>
+-        <p>游戏仍使用内联题库和 SVG；独立题库、发布时打包及 PNG 接入未实现。</p>
++        <h3 id="bankDeliveryTitle">题库规范与迁移参考 <span>归档</span></h3>
++        <p>这里保留 30 张历史迁移参考图及技术说明；实际题库版本和当前正式图库请看首页「题库管理」。</p>
+         <div class="bank-links">
+           <a href="./question-bank/question-bank.schema.json" download>下载 JSON Schema</a>
+           <a href="./question-bank/question-bank-spec-v1.0.docx" download>下载技术规范（Word）</a>
+@@ -80,6 +104,7 @@
+   <script src="./data.js"></script>
+   <script src="./resource-data.js"></script>
+   <script src="./resource-view.js"></script>
++  <script type="module" src="./bank-manager.mjs"></script>
+   <script>
+     (() => {
+       'use strict';
+diff --git a/03_代码/src/workbench/resource-data.js b/03_代码/src/workbench/resource-data.js
+index a993168..4504e6d 100644
+--- a/03_代码/src/workbench/resource-data.js
++++ b/03_代码/src/workbench/resource-data.js
+@@ -8,7 +8,7 @@ const RESOURCE_CATEGORIES = [
+   { id: 'scene', name: '场景', description: '游戏 Canvas 绘制场景；当前由代码绘制，后续可在此增加场景快照和替换版本。' },
+   { id: 'icon', name: '图标', description: '局前科目图标；规范版题图统一登记在题库。' },
+   { id: 'audio', name: '音频', description: '倒计时音频文件与 Web Audio 程序合成音效。' },
+-  { id: 'question', name: '题库', description: '题库规范、储备题图及游戏接入状态；不展开题目。' },
++  { id: 'question', name: '题库', description: '历史迁移参考与技术规范；当前正式题库和图库见首页题库管理。' },
+   { id: 'recommendation', name: '建议待确认', description: '盘点中提出的建议，并非已确认需求；交付规格待确认。' },
+   { id: 'mode', name: '模式缺口', description: '新模式相关资源坑位；表现形式及资源明细待确认。' }
+ ];
+@@ -106,13 +106,10 @@ const RESOURCES = [
+   ...[
+     ['AUD-SFX-CORRECT','答对音效','Sfx.right()'],['AUD-SFX-WRONG','答错音效','Sfx.wrong()'],['AUD-SFX-JUMP','跳跃音效','Sfx.jump()'],['AUD-SFX-COMBO','连击音效','Sfx.combo()'],['AUD-SFX-WIN','胜利音效','Sfx.win()'],['AUD-SFX-LEVEL','分关门铃','Sfx.level()'],['AUD-SFX-FINALE','冠军登场音效','Sfx.finale()']
+   ].map(([id,name,method])=>({id,name,category:'audio',source:`游戏代码：${method}`,format:'Web Audio 合成音效',path:'../index.html',status:'待确认',previewKind:'无独立音频文件',note:'实时合成，不是随包音频素材；音频交付规格待确认。'})),
++  {id:'BANK-FORMAL-SOURCE',name:'正式题库 JSON 与运行图库',category:'question',source:'04_配置/游戏配置/；工作台首页「题库管理」',format:'独立 JSON、索引与 PNG；发布时内嵌',status:'已接入',note:'正式图库只在题库管理展示并按当前修订核验，资源库保留历史迁移参考。'},
+   ...[
+-    ['BANK-QUESTION-POOL','全学科题目池','Q_POOL'],['BANK-LOW-GRADE','低年级题库','LOW_BANK'],['BANK-KNOWLEDGE-POINTS','学科知识点','KP_TAB']
+-  ].map(([id,name,source])=>({id,name,category:'question',source:`游戏代码：${source}`,format:'内嵌 JavaScript 数据',path:'../index.html',status:'已接入',note:'已提交 v1.16 将题库数据内嵌于游戏主文件。'})),
+-  ...[
+-    ['Q-IMAGE-INLINE','v1.16 内联题目图形','question','已接入','v1.16 有 54 道题干内联 SVG 配图；100 道 type=image 题在答案块展示内联 SVG。此项记录现状，不代表已满足外置 PNG/JPG 与辅助理解图片需求。'],
+-    ['Q-STEM-PNG-RUNTIME','题干外置图片接入','question','缺失','游戏仍使用内联 SVG；规范 PNG 已入库为储备。待接入题干独立大图区，支持 PNG/JPG。'],
+-    ['Q-ANSWER-IMAGE','答案辅助理解图片','question','缺失','文字答案可附外置图片并显示于对应答案方块；有合适图片时始终显示，不受配音开关影响，无合适图片时保留文字。'],
++    ['Q-STEM-PNG-RUNTIME-V119','题干正式图片接入','question','已接入','PC v1.19 将规范 PNG 打包进游戏，支持题干独立大图区及双组计数。'],
++    ['Q-ANSWER-IMAGE-V119','答案图片接入','question','已接入','PC v1.19 的纯图选项已使用正式 PNG，亦支持可选文字附图；未批量补绘。'],
+     ['Q-VOICE','全题库题干预录音频','audio','缺失','需求要求全量题干音频按题目 ID 管理，新题同步录制；开启配音时缺音频题不入池。v1.16 无逐题题干音频。'],
+     ['AUD-QUESTION-VOICE','题干自动朗读','audio','缺失','题目展示后自动朗读题干一次，计入倒计时；不朗读答案、不重播。计时 MP3 与答题音效不是该资源。'],
+     ['ANIM-QUESTION-REVEAL','题干与答案块错落展示','motion','程序表现待抽离','v1.16 已实现题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效；不计入角色动作。']
+@@ -168,7 +165,7 @@ const ICON_RESOURCE_NAMES = {
+   cat:'猫', dog:'狗', bird:'小鸟', fish:'鱼', rabbit:'兔子', panda:'熊猫', duck:'鸭子', frog:'青蛙', butterfly:'蝴蝶', bee:'蜜蜂',
+   car:'汽车', boat:'帆船', plane:'飞机', train:'火车', house:'房子', book:'书本', pencil:'铅笔', umbrella:'雨伞', ball:'球', balloon:'气球'
+ };
+-// 规范 PNG 取代旧 SVG 预览在资源库的登记；游戏继续使用原来的内联图形。
++// 此处为固定历史迁移参考，实际运行图片及接入状态在独立题库模块核对。
+ const OPTION_ONLY_QUESTION_IMAGES = new Set(['watermelon','sun','moon','duck','frog','butterfly','bee','car','boat','plane','train','house','book','pencil']);
+ const LEGACY_QUESTION_ICON_DIRS = [
+   ['fruit', 'apple banana watermelon carrot'], ['nature', 'sun moon star cloud tree flower'],
+@@ -184,7 +181,7 @@ RESOURCES.push(...Object.entries(ICON_RESOURCE_NAMES).map(([key, name], index) =
+     format:'透明 PNG · 512 × 512', status:'储备',
+     archivePath:`../../../05_资产管理/美术/题图/${file}`, publishedPreview:`./question-bank/${file}`,
+     legacyPaths:[`03_代码/src/assets/icons/${oldFile}`, `05_资产管理/美术/图标/图标库/${oldDir}/${oldFile}`],
+-    note:'已转为规范 PNG，像素与原 SVG 一致。游戏尚未调用。' };
++    note:'历史迁移参考，与原 SVG 像素一致；运行版以正式题库目录为准。' };
+ }));
+ 
+ /* 仅复核定义与关联文件均未改变的旧节点；本次新增节点直接声明状态。 */
+@@ -217,7 +214,7 @@ for (const resource of RESOURCES) {
+   if (!resource.note) resource.note = '游戏运行入口预览，不是独立素材；盘点以已提交 v1.16 为准。';
+   if (resource.category === 'expression' || /^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-/.test(resource.id) || resource.id.startsWith('ANIM-BOX-') || resource.id === 'ANIM-QUESTION-REVEAL') resource.suggestedParams = '建议方案待确认：身体与表情独立制作序列帧，尺寸、帧率及时长待确认。';
+   // 复核 v1.18 变动后的状态；未确认的资源及未受影响的升学模式缺口不重置基线。
+-  if (resource.status !== '待确认' && !['MODE-PROMOTION','MODE-GRADUATE'].includes(resource.id)) resource.reviewBase = 'b6f3b6b448e1fa531ca787c7b55f13b828ead9a8';
++  if (resource.status !== '待确认' && !['MODE-PROMOTION','MODE-GRADUATE','BANK-FORMAL-SOURCE','Q-STEM-PNG-RUNTIME-V119','Q-ANSWER-IMAGE-V119'].includes(resource.id)) resource.reviewBase = 'b6f3b6b448e1fa531ca787c7b55f13b828ead9a8';
+   // 高清三视图已逐张核对；储备只表示正式素材已入库，未被游戏调用。
+   if (resource.type === '正式角色三视图' && ['CHAR-BIRD-YELLOW','CHAR-BIRD-TEAL','CHAR-BIRD-BLUE','CHAR-BIRD-PURPLE'].includes(resource.id)) resource.reviewBase = 'ed640e531c968d8d19dcdc51d2116298507cddf7';
+ }
+diff --git a/03_代码/src/workbench/resource-view.js b/03_代码/src/workbench/resource-view.js
+index d740b51..713b315 100644
+--- a/03_代码/src/workbench/resource-view.js
++++ b/03_代码/src/workbench/resource-view.js
+@@ -257,17 +257,6 @@
+   $('#zoomReset').addEventListener('click', () => { zoom = 1; applyZoom(); });
+   $('#lightboxClose').addEventListener('click', () => dialog.close());
+   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+-  if (location.protocol !== 'file:') {
+-    fetch('../index.html', {cache:'no-store'}).then((response) => {
+-      if (!response.ok) throw new Error('游戏版本不可用');
+-      return response.text();
+-    }).then((html) => {
+-      const versionPattern = new RegExp('\\bVERSION\\s*:\\s*[\u0027\u0022]([0-9]+(?:\\.[0-9]+)+)[\u0027\u0022]');
+-      const match = html.match(versionPattern);
+-      if (!match) throw new Error('未找到游戏版本');
+-      $('#gameVersion').textContent = `v${match[1]}`;
+-    }).catch(() => { $('#gameVersion').textContent = '待确认'; });
+-  }
+   const inventorySummary = $('#inventorySummary');
+   const declaredSummary = `资源需求与程序表现以${RESOURCE_GAME_BASE}为人工盘点基线；不采用本地未提交游戏。`;
+   inventorySummary.textContent = `${declaredSummary} 发布盘点未加载时，发布状态为待确认；新增策划缺口的人工声明单列。`;
+diff --git a/03_代码/src/workbench/resource.css b/03_代码/src/workbench/resource.css
+index f952b21..5ec3350 100644
+--- a/03_代码/src/workbench/resource.css
++++ b/03_代码/src/workbench/resource.css
+@@ -34,5 +34,21 @@
+ .bank-delivery{margin:0 0 14px;padding:14px;border:1px solid #cbdcf1;border-radius:10px;background:#f5f9ff;color:var(--navy)}
+ .bank-delivery h3{margin:0;font-size:15px}.bank-delivery h3 span{margin-left:5px;padding:2px 7px;border-radius:999px;background:#dcf6e7;color:#17663b;font-size:12px}
+ .bank-delivery p{margin:5px 0;color:#53657c;font-size:12px;line-height:1.55}.bank-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.bank-links a{padding:6px 9px;border:1px solid #bcd2f5;border-radius:8px;background:#fff;color:#225db3;font-size:12px;font-weight:700}
++.bank-panel .resource-heading{align-items:start;gap:12px;flex-wrap:wrap}
++#bankRefresh{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);font:inherit;cursor:pointer}
++#bankRefresh:disabled{opacity:.6;cursor:wait}
++.bank-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
++.bank-facts div{padding:10px;background:#f5f9ff;border:1px solid var(--line);border-radius:8px;min-width:0}
++.bank-facts dt,.bank-gallery p,#bankManagerMessage{color:var(--muted);font-size:13px}
++.bank-facts dd{margin:4px 0 0;font-weight:800;overflow-wrap:anywhere}
++.bank-panel code{overflow-wrap:anywhere}
++.bank-gallery section{padding:12px 0;border-top:1px solid var(--line)}
++.bank-gallery h3{margin:0 0 8px;font-size:15px}
++.bank-gallery h3 span{color:var(--muted);font-weight:500;font-size:12px}
++.bank-gallery ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;list-style:none;margin:0;padding:0}
++.bank-gallery ul:empty{display:none}
++.bank-gallery a{display:grid;gap:6px;min-width:0;padding:8px;border:1px solid var(--line);border-radius:8px;background:#f5f9ff;text-align:center;color:var(--ink);font-size:12px;overflow-wrap:anywhere}
++.bank-gallery img{width:100%;aspect-ratio:1;object-fit:contain}
++.bank-gallery a:focus-visible,#bankRefresh:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+ @media(max-width:720px){.resource-controls,.resource-filters,.resource-tabs,.resource-view-modes{min-width:0;max-width:100%}.resource-tabs{width:100%}}
+ @media(max-width:720px){.resource-section{padding:16px;margin:24px 0}.resource-heading{align-items:flex-start}.resource-heading h2{font-size:21px}.resource-toolbar{align-items:stretch;flex-direction:column}.resource-controls,.resource-filters{align-items:stretch;flex-direction:column}.resource-filters input,.resource-filters select{width:100%;min-width:0}.resource-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.resource-tab{white-space:nowrap}.resource-grid,.resource-tree-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.resource-preview{height:104px;margin:8px 8px 0;width:calc(100% - 16px)}.resource-card h3{font-size:13px;margin:8px 9px 4px}.resource-card p{font-size:10px;margin:0 9px 8px}.resource-card-foot{align-items:flex-start;flex-direction:column;padding:8px 9px 10px}.resource-lightbox{width:96vw;height:85vh}.lightbox-toolbar{padding:0 8px}.lightbox-toolbar button{padding:6px}}
+diff --git a/06_测试/验收脚本/bank-publish-status.test.mjs b/06_测试/验收脚本/bank-publish-status.test.mjs
+index 026a511..b9b4f73 100644
+--- a/06_测试/验收脚本/bank-publish-status.test.mjs
++++ b/06_测试/验收脚本/bank-publish-status.test.mjs
+@@ -1,3 +1,4 @@
++import { readHeadRevision, validateSummary } from '../../03_代码/src/workbench/bank-manager.mjs';
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import { bankPublishStatus, bankRevisionFromHtml, isBankRevision } from '../../03_代码/src/workbench/bank-publish-status.mjs';
+@@ -12,24 +13,12 @@ test('仅接受 64 位小写十六进制修订号', () => {
+   for (const invalid of [null, '', 'a'.repeat(63), 'a'.repeat(65), 'A'.repeat(64), 'g'.repeat(64)]) assert.equal(isBankRevision(invalid), false);
+ });
+ 
+-test('只有已保存草稿与经核实的原站版本一致才显示已发布', () => {
+-  assert.equal(bankPublishStatus({ draft: a, live: a }), '已发布');
+-  assert.equal(bankPublishStatus({ draft: a, live: b }), '未发布');
+-  assert.equal(bankPublishStatus({ draft: a, live: null }), '待核实');
+-  assert.equal(bankPublishStatus({ draft: null, live: a }), '待核实');
+-});
+-
+-test('变更、保存中或冲突优先显示未发布', () => {
+-  for (const flag of ['dirty', 'writing', 'conflict']) {
+-    assert.equal(bankPublishStatus({ draft: a, live: a, [flag]: true }), '未发布');
+-    assert.equal(bankPublishStatus({ draft: a, live: null, [flag]: true }), '未发布');
+-  }
+-});
+-
+-test('较早草稿上线并不会覆盖其他成员后来保存的版本状态', () => {
+-  assert.equal(bankPublishStatus({ draft: b, live: a }), '未发布');
+-  assert.equal(bankPublishStatus({ draft: c, live: b }), '未发布');
+-  assert.equal(bankPublishStatus({ draft: c, live: c }), '已发布');
++test('只有构建摘要与原站游戏一致才显示已发布', () => {
++  assert.equal(bankPublishStatus({ summary: a, live: a }), '已发布');
++  assert.equal(bankPublishStatus({ summary: a, live: b }), '未发布');
++  assert.equal(bankPublishStatus({ summary: a, live: null }), '待核实');
++  assert.equal(bankPublishStatus({ summary: null, live: a }), '待核实');
++  assert.equal(bankPublishStatus({ summary: c, live: b }), '未发布');
+ });
+ 
+ test('只读取真实 head 中唯一的游戏修订标记', () => {
+@@ -41,3 +30,43 @@ test('只读取真实 head 中唯一的游戏修订标记', () => {
+   assert.equal(bankRevisionFromHtml(page(`<script type="application/json">${marker(a)}</script>`)), null);
+   assert.equal(bankRevisionFromHtml(`<body>${marker(a)}</body>`), null);
+ });
++
++const image = (id, group) => ({ id, path: `./question-bank/runtime/${group}/${id}.png`, sha256: b,
++  uses: { stem: 0, optionCorrect: 0, optionWrong: 0 } });
++const fixture = images => ({ schemaVersion: 1, bankVersion: '2026-12-04.1', revision: a, questionCount: 9,
++  imageCount: images.length, imageCounts: { stem: 0, option: 1, shared: 1 }, images });
++
++test('正式图按登记用途分组，未引用图片不丢失', () => {
++  const shared = image('shared-apple', 'shared');
++  shared.uses.stem = 18;
++  const option = image('option-book', 'option');
++  assert.deepEqual(validateSummary(fixture([shared, option])), { stem: [], option: [option], shared: [shared] });
++});
++
++test('摘要拒绝不同组、别名、外链及重复图片', () => {
++  const shared = image('shared-apple', 'shared');
++  const option = image('option-book', 'option');
++  for (const path of ['./question-bank/runtime/stem/shared-apple.png', './question-bank/runtime/shared/shared-book.png',
++    './question-bank/runtime/shared/../shared/shared-apple.png', 'https://example.org/shared-apple.png']) {
++    assert.throws(() => validateSummary(fixture([{ ...shared, path }, option])), /题图/);
++  }
++  assert.throws(() => validateSummary(fixture([shared, shared])), /题图/);
++  assert.throws(() => validateSummary({ ...fixture([shared, option]), imageCounts: {} }), /题图/);
++});
++
++test('跨响应块读到实际 head 后立即取消，不依赖游戏正文', async () => {
++  const enc = new TextEncoder();
++  let cancelled = false;
++  let pulls = 0;
++  const parts = [`<!doctype html><head><!-- 假 </head> --><style>/* 假 </head> */</style>${marker(a)}</he`,
++    'ad><body>' + 'x'.repeat(70000)];
++  const body = new ReadableStream({ pull(controller) {
++    if (pulls >= parts.length) throw new Error('不应再读取正文');
++    controller.enqueue(enc.encode(parts[pulls++]));
++  }, cancel() { cancelled = true; } }, { highWaterMark: 0 });
++  assert.equal(await readHeadRevision(new Response(body)), a);
++  assert.equal(cancelled, true);
++  assert.equal(pulls, 2);
++  assert.equal(await readHeadRevision(new Response('<head>未闭合')), null);
++  await assert.rejects(readHeadRevision(new Response('<head>' + 'x'.repeat(70000))), /核验上限/);
++});
