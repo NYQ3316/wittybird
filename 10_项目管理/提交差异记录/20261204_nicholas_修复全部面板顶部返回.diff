@@ -1,0 +1,38 @@
+commit 4399874f3cd3539762dc8cbae747ce2965563fa0
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Fri Dec 4 18:11:41 2026 +0800
+
+    将工作台返回锚定在所有面板之前
+---
+ "03_\344\273\243\347\240\201/src/workbench/data.js"    | 4 ++--
+ "03_\344\273\243\347\240\201/src/workbench/index.html" | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/data.js" "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+index cfa948d..dd355c9 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+@@ -639,8 +639,8 @@ document.addEventListener('DOMContentLoaded', () => {
+   back.className = 'module-back';
+   back.textContent = '← 返回工作台首页';
+   back.hidden = true;
+-  // 顶部返回共用，必须插在所有可打开面板之前。
+-  dashboard.after(back);
++  // 项目状态栏先于所有面板；不能以运行时插入的首页卡片为锚点。
++  project.after(back);
+   const panels = [section, resource, tracker, uiPanel, document.getElementById('questionBankPanel')];
+   let lastCard = null;
+   const showPanel = (panel) => {
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/index.html" "b/03_\344\273\243\347\240\201/src/workbench/index.html"
+index 6e94e5f..840de36 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/index.html"
++++ "b/03_\344\273\243\347\240\201/src/workbench/index.html"
+@@ -101,7 +101,7 @@
+ 
+     <footer class="footer"><span>数据来源：03_代码/src/workbench/data.js</span><span>状态变更请修改数据文件并提交 Git</span></footer>
+   </main>
+-  <script src="./data.js"></script>
++  <script src="./data.js?v=0.2.18-nav1"></script>
+   <script src="./resource-data.js"></script>
+   <script src="./resource-view.js"></script>
+   <script type="module" src="./bank-manager.mjs"></script>
