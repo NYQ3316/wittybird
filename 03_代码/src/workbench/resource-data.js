@@ -215,6 +215,8 @@ for (const resource of RESOURCES) {
   if (resource.category === 'expression' || /^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-/.test(resource.id) || resource.id.startsWith('ANIM-BOX-') || resource.id === 'ANIM-QUESTION-REVEAL') resource.suggestedParams = '建议方案待确认：身体与表情独立制作序列帧，尺寸、帧率及时长待确认。';
   // 复核 v1.18 变动后的状态；未确认的资源及未受影响的升学模式缺口不重置基线。
   if (resource.status !== '待确认' && !['MODE-PROMOTION','MODE-GRADUATE','BANK-FORMAL-SOURCE','Q-STEM-PNG-RUNTIME-V119','Q-ANSWER-IMAGE-V119'].includes(resource.id)) resource.reviewBase = 'b6f3b6b448e1fa531ca787c7b55f13b828ead9a8';
+  // 历史迁移参考图原件和登记路径未变；仅在前一提交释明其与正式图库的区别。
+  if (resource.id.startsWith('Q-PNG-')) resource.reviewBase = '61359196716836f80dd93247b436fbb9caa6aaf6';
   // 高清三视图已逐张核对；储备只表示正式素材已入库，未被游戏调用。
   if (resource.type === '正式角色三视图' && ['CHAR-BIRD-YELLOW','CHAR-BIRD-TEAL','CHAR-BIRD-BLUE','CHAR-BIRD-PURPLE'].includes(resource.id)) resource.reviewBase = 'ed640e531c968d8d19dcdc51d2116298507cddf7';
 }
