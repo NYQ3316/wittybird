@@ -44,8 +44,18 @@
       <p class="inventory-summary" id="inventorySummary" aria-live="polite">自动盘点仅在发布时生成；本地暂无发布盘点数据，所有资源状态待确认。</p>
       <details class="inventory-history"><summary>近期资产变化</summary><div id="inventoryHistory"><p>等待发布盘点数据。</p></div></details>
       <details class="inventory-candidates"><summary>未登记候选 <span id="candidateCount">—</span></summary><p class="candidate-caption">以下仅为未映射的已提交文件候选，不计入正式资产；名称仅供核对。</p><div id="inventoryCandidates"><p>等待发布盘点数据。</p></div></details>
-      <details class="inventory-guide"><summary>状态与参数说明</summary><p>已接入：素材已被游戏引用；有素材未接入：已发现素材但未确认接入；程序表现待抽离：当前由程序实现，非独立素材；缺失：未发现对应素材；待确认：证据不足或盘点不可用。状态仅反映盘点基准，不代表最终验收结论。</p><p>状态由人工盘点声明，系统只检测已提交关联文件的变化，不能自动验证素材内容。游戏主文件变化可能导致多项状态变为待确认。人工复核时，须将节点的 reviewBase 新设为该复核提交的第一父提交完整 SHA，且该次提交不得修改关联文件或该节点除 status、reviewBase 外的定义；仅修改 status 不构成有效复核。</p><p>实际参数以已核实的运行信息为准；建议值仅供评估，具体规格需确认。盘点基于发布时的已提交文件，不含本地未提交内容；之后文件变化可能使状态失效，请重新盘点核对。</p></details>
+      <details class="inventory-guide"><summary>状态与参数说明</summary><p>储备：正式素材已入库，游戏尚未调用；已接入：素材已被游戏引用；有素材未接入：已发现素材但未确认接入；程序表现待抽离：当前由程序实现，非独立素材；缺失：未发现对应素材；待确认：证据不足或盘点不可用。状态仅反映盘点基准，不代表最终验收结论。</p><p>状态由人工盘点声明，系统只检测已提交关联文件的变化，不能自动验证素材内容。游戏主文件变化可能导致多项状态变为待确认。人工复核时，须将节点的 reviewBase 新设为该复核提交的第一父提交完整 SHA，且该次提交不得修改关联文件或该节点除 status、reviewBase 外的定义；仅修改 status 不构成有效复核。</p><p>实际参数以已核实的运行信息为准；建议值仅供评估，具体规格需确认。盘点基于发布时的已提交文件，不含本地未提交内容；之后文件变化可能使状态失效，请重新盘点核对。</p></details>
       <div class="resource-toolbar"><div class="resource-controls"><div class="resource-view-modes" id="resourceViewModes" aria-label="资产树视图"><button type="button" class="resource-mode selected" data-view="type">按类型</button><button type="button" class="resource-mode" data-view="role">按角色</button></div><div class="resource-tabs" id="resourceTabs" aria-label="资源分类"></div></div><div class="resource-filters"><select id="resourceStatus" aria-label="资源状态"><option value="all">全部状态</option></select><input id="resourceSearch" type="search" placeholder="搜索资源名称、编号或来源" autocomplete="off"></div></div>
+      <section class="bank-delivery" id="bankDelivery" aria-labelledby="bankDeliveryTitle" hidden>
+        <h3 id="bankDeliveryTitle">题库与题图规范 v1.0 <span>已完成</span></h3>
+        <p>30 张储备题图：16 张共用、14 张选项专用、0 张题干专用。尺寸 512 × 512。</p>
+        <p>游戏仍使用内联题库和 SVG；独立题库、发布时打包及 PNG 接入未实现。</p>
+        <div class="bank-links">
+          <a href="./question-bank/question-bank.schema.json" download>下载 JSON Schema</a>
+          <a href="./question-bank/question-bank-spec-v1.0.docx" download>下载技术规范（Word）</a>
+          <a href="./question-bank/manifest.json" download>下载题图清单与 QA 依据</a>
+        </div>
+      </section>
       <div class="resource-grid" id="resourceGrid"></div>
       <div class="empty-state" id="resourceEmpty" hidden><strong>没有匹配资源</strong><span>更换分类或搜索词。</span></div>
       <dialog class="resource-lightbox" id="resourceLightbox" aria-label="资源预览"><div class="lightbox-toolbar"><strong id="lightboxTitle">资源预览</strong><div><button type="button" id="zoomOut" aria-label="缩小">−</button><button type="button" id="zoomReset">重置</button><button type="button" id="zoomIn" aria-label="放大">+</button><button type="button" id="lightboxClose" aria-label="关闭">关闭</button></div></div><div class="lightbox-canvas" id="lightboxCanvas"></div></dialog>

@@ -1,0 +1,744 @@
+{
+    "baseline":  {
+                     "commit":  "0ea50b4261db131e5216d3afa6081530bbcc6082",
+                     "gameVersion":  "1.18",
+                     "html":  "03_代码/src/index.html",
+                     "htmlSha256":  "b6467f67aa476d08616e1092459d482cca8ab6f57a34ab6eafc2ea0fbf954420",
+                     "questions":  9129
+                 },
+    "counts":  {
+                   "stem":  0,
+                   "option":  14,
+                   "shared":  16
+               },
+    "qa":  {
+               "width":  512,
+               "height":  512,
+               "format":  "PNG",
+               "transparent":  true,
+               "pixelComparison":  "30/30 match the baseline inline SVG rendered at 512x512",
+               "renderer":  "Chrome/156.0.8078.81"
+           },
+    "assets":  [
+                   {
+                       "legacyKey":  "apple",
+                       "id":  "shared-apple",
+                       "file":  "shared/shared-apple.png",
+                       "uses":  {
+                                    "stem":  8,
+                                    "optionCorrect":  3,
+                                    "optionWrong":  15
+                                },
+                       "sourceSvgSha256":  "0468c300d3876374eb84dee32a522f5523d744d7d23e00c4651e7c341dbf6f61",
+                       "sha256":  "b21e8be149b6d6a87d204c7d519c4c13813dd0c7cac7d7998c5754aee8936887",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-001_apple.svg",
+                                           "sha256":  "475ec83f1046df53f35ce64b0ad2f1e867aa45c07740058e7e5b907343b016ba",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/fruit/ICON-001_apple.svg",
+                                           "sha256":  "475ec83f1046df53f35ce64b0ad2f1e867aa45c07740058e7e5b907343b016ba",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "banana",
+                       "id":  "shared-banana",
+                       "file":  "shared/shared-banana.png",
+                       "uses":  {
+                                    "stem":  1,
+                                    "optionCorrect":  1,
+                                    "optionWrong":  0
+                                },
+                       "sourceSvgSha256":  "3c26f23098254d5e2b226821094e60bda17c6224a83d60d02ff9b1016de18325",
+                       "sha256":  "a196d19abe150846397b3dcc6f58f362a93656645cb9473aac673f2fb0440dc4",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-002_banana.svg",
+                                           "sha256":  "69354888e0b321e37d61cfc6d8d93eae9bc040b26f32764bfcb8318eb2be2810",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/fruit/ICON-002_banana.svg",
+                                           "sha256":  "69354888e0b321e37d61cfc6d8d93eae9bc040b26f32764bfcb8318eb2be2810",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "watermelon",
+                       "id":  "option-watermelon",
+                       "file":  "option/option-watermelon.png",
+                       "uses":  {
+                                    "stem":  0,
+                                    "optionCorrect":  3,
+                                    "optionWrong":  11
+                                },
+                       "sourceSvgSha256":  "dfd4fa381b8d7e1d34c2b306eba6ba20e5b52a9d4713df88f27b071642c4c7eb",
+                       "sha256":  "67aa8cc6a0937c20fd3743c6cba4731e3d96406e4ed1c2bbfbd3ea85215f3f30",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-003_watermelon.svg",
+                                           "sha256":  "03fc97077ade6146f2a99b6de994ca381886a8996f1dc4806de070d0b4dbdccb",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/fruit/ICON-003_watermelon.svg",
+                                           "sha256":  "03fc97077ade6146f2a99b6de994ca381886a8996f1dc4806de070d0b4dbdccb",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "sun",
+                       "id":  "option-sun",
+                       "file":  "option/option-sun.png",
+                       "uses":  {
+                                    "stem":  0,
+                                    "optionCorrect":  5,
+                                    "optionWrong":  19
+                                },
+                       "sourceSvgSha256":  "b44a2556ddcfe38254c11c4524c8dcabfb8f2649822c4e8c170fce74d5e4aae1",
+                       "sha256":  "264787f0db998329eba13884ce5960e62df3d9bfff16669b571bbf7819b9fb56",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-004_sun.svg",
+                                           "sha256":  "7d0726727baa5d5a8c8874b154983b7e0d8f4111e4baca4fe55b692bbd90f05b",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/nature/ICON-004_sun.svg",
+                                           "sha256":  "7d0726727baa5d5a8c8874b154983b7e0d8f4111e4baca4fe55b692bbd90f05b",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "moon",
+                       "id":  "option-moon",
+                       "file":  "option/option-moon.png",
+                       "uses":  {
+                                    "stem":  0,
+                                    "optionCorrect":  4,
+                                    "optionWrong":  10
+                                },
+                       "sourceSvgSha256":  "5193d238cf9d9e844b32d5b44e46630df1649003073a36eeffeda9440859e65c",
+                       "sha256":  "534cb4be67876cc0e33214224f53bb154253814b9fe89bc24ce23c984edbcb67",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-005_moon.svg",
+                                           "sha256":  "0dcd85253ad2e9792fc8f72a8f93fe13cc59b7e9bb5710f2416cbfd4938512bd",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/nature/ICON-005_moon.svg",
+                                           "sha256":  "0dcd85253ad2e9792fc8f72a8f93fe13cc59b7e9bb5710f2416cbfd4938512bd",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "star",
+                       "id":  "shared-star",
+                       "file":  "shared/shared-star.png",
+                       "uses":  {
+                                    "stem":  8,
+                                    "optionCorrect":  4,
+                                    "optionWrong":  8
+                                },
+                       "sourceSvgSha256":  "5700faae211986b5e438c9d3832ad40299a26172ed0f2533f18a2bc1edd38b7e",
+                       "sha256":  "b60069b5decc56f766f9b20a7b9ce090639c72aa2ac06f8741f479cfd0936067",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-006_star.svg",
+                                           "sha256":  "da72ccb8636c37e1e6eb15d6308967ebfd093032236ca2e015522aba2fc9e8b1",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/nature/ICON-006_star.svg",
+                                           "sha256":  "da72ccb8636c37e1e6eb15d6308967ebfd093032236ca2e015522aba2fc9e8b1",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "cloud",
+                       "id":  "shared-cloud",
+                       "file":  "shared/shared-cloud.png",
+                       "uses":  {
+                                    "stem":  2,
+                                    "optionCorrect":  4,
+                                    "optionWrong":  12
+                                },
+                       "sourceSvgSha256":  "b13c464b5d58b4e87b0ad3a0f6543e86eceec06c00a924058ad24846ed2e4c6b",
+                       "sha256":  "e892bde23037a2c51b21be5b33155401dd033e2d18c55f7d5b012886e300c2ec",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-007_cloud.svg",
+                                           "sha256":  "5be1df6a3fae51c002d17bfaeff77c0a389eb2dc0a0f2a533069c71fb1a89ff8",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/nature/ICON-007_cloud.svg",
+                                           "sha256":  "5be1df6a3fae51c002d17bfaeff77c0a389eb2dc0a0f2a533069c71fb1a89ff8",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "tree",
+                       "id":  "shared-tree",
+                       "file":  "shared/shared-tree.png",
+                       "uses":  {
+                                    "stem":  2,
+                                    "optionCorrect":  6,
+                                    "optionWrong":  23
+                                },
+                       "sourceSvgSha256":  "5e7072f358cc1d26747b93201847e86df169a85150c353de6adeb71b55ae294f",
+                       "sha256":  "6e9914f41ea76806dc3d63407b824a9dd6a7ed68e9bdb712c4cbca13bfcf50cf",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-008_tree.svg",
+                                           "sha256":  "c8807bbef283687e56c1aa766c72b97b087e2eb9bc51d5481370ade2f83ced6f",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/nature/ICON-008_tree.svg",
+                                           "sha256":  "c8807bbef283687e56c1aa766c72b97b087e2eb9bc51d5481370ade2f83ced6f",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "flower",
+                       "id":  "shared-flower",
+                       "file":  "shared/shared-flower.png",
+                       "uses":  {
+                                    "stem":  6,
+                                    "optionCorrect":  3,
+                                    "optionWrong":  8
+                                },
+                       "sourceSvgSha256":  "663fcd378b9b0b4c17b01ae324c430f96699a3066bfe72925e64825ad883ab0c",
+                       "sha256":  "a3b6334103a09cef85016b7cb14f8a6eb0a1dff424b4f689ffbfb0e97b0fdf76",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-009_flower.svg",
+                                           "sha256":  "c3bc41c7f87f4f66a88044fc0a9e6d0e5d915c65ee3bf46d5394f1ca2451672e",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/nature/ICON-009_flower.svg",
+                                           "sha256":  "c3bc41c7f87f4f66a88044fc0a9e6d0e5d915c65ee3bf46d5394f1ca2451672e",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "carrot",
+                       "id":  "shared-carrot",
+                       "file":  "shared/shared-carrot.png",
+                       "uses":  {
+                                    "stem":  1,
+                                    "optionCorrect":  3,
+                                    "optionWrong":  10
+                                },
+                       "sourceSvgSha256":  "6c1309e15f3bef1a74968a4faee1de3b41650234e84cb7f519d17b3ec6cd12bd",
+                       "sha256":  "7510f52c38d7cbfd9b2d8c11bbbfe45aeedf897ce9cf74835d28afb7b2030449",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-010_carrot.svg",
+                                           "sha256":  "d0565b081642db644bcc5b6ac6b7ce9a824a9f50b924c46a2b2fa0a7181ab785",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/fruit/ICON-010_carrot.svg",
+                                           "sha256":  "d0565b081642db644bcc5b6ac6b7ce9a824a9f50b924c46a2b2fa0a7181ab785",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "cat",
+                       "id":  "shared-cat",
+                       "file":  "shared/shared-cat.png",
+                       "uses":  {
+                                    "stem":  2,
+                                    "optionCorrect":  3,
+                                    "optionWrong":  40
+                                },
+                       "sourceSvgSha256":  "3a5b521eb7810c79b804259d2e7dadc84ac6cd5c577a2c900f19e5c48613b6ae",
+                       "sha256":  "7745ec2c6ab7347812dece488d274a9c7697620f08b4fd8fbc41c50cf7099c6a",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-011_cat.svg",
+                                           "sha256":  "f06d0dde95cf1d98c1d86eda416f7966b25e75daeb6e5cefc9064281da24b3d4",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-011_cat.svg",
+                                           "sha256":  "f06d0dde95cf1d98c1d86eda416f7966b25e75daeb6e5cefc9064281da24b3d4",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "dog",
+                       "id":  "shared-dog",
+                       "file":  "shared/shared-dog.png",
+                       "uses":  {
+                                    "stem":  5,
+                                    "optionCorrect":  3,
+                                    "optionWrong":  34
+                                },
+                       "sourceSvgSha256":  "57b03000167f46924346d717d9354556b910740a190e886bd77591ec6aa7a504",
+                       "sha256":  "f004f757c4da787cdaffab634ee51ca8e602b5e4132079e5617aceda724a882e",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-012_dog.svg",
+                                           "sha256":  "268a5cb403c3dad8b612f385497e26a953b0da6c42a90648a1e07aaa6876438a",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-012_dog.svg",
+                                           "sha256":  "268a5cb403c3dad8b612f385497e26a953b0da6c42a90648a1e07aaa6876438a",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "bird",
+                       "id":  "shared-bird",
+                       "file":  "shared/shared-bird.png",
+                       "uses":  {
+                                    "stem":  6,
+                                    "optionCorrect":  4,
+                                    "optionWrong":  26
+                                },
+                       "sourceSvgSha256":  "238c4aca55b6558e67b5ca9eccde16252c66d6c801c190d962f2f29898fbe912",
+                       "sha256":  "36fae12997ad2e3e7e4fe9b3a84f79480cc9524039265e2ecad014dfd78c6eaf",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-013_bird.svg",
+                                           "sha256":  "808e025309b08a9a3228e75274b19ef84baacdc62c3506bd64b9eb99a54b6579",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-013_bird.svg",
+                                           "sha256":  "808e025309b08a9a3228e75274b19ef84baacdc62c3506bd64b9eb99a54b6579",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "fish",
+                       "id":  "shared-fish",
+                       "file":  "shared/shared-fish.png",
+                       "uses":  {
+                                    "stem":  8,
+                                    "optionCorrect":  4,
+                                    "optionWrong":  26
+                                },
+                       "sourceSvgSha256":  "45685ec62cd6afe55d576d40ae82e5dbd345922a2c29bdfa6598d8384888804d",
+                       "sha256":  "ba8bbfda72a0665bfccde89b183c2d2be805f5572d44615c05153a502432eb7d",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-014_fish.svg",
+                                           "sha256":  "cb3c0bbcf8cfc82d5a90bfa1d52c6151f1963023a53c7ea941d747a9c109b805",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-014_fish.svg",
+                                           "sha256":  "cb3c0bbcf8cfc82d5a90bfa1d52c6151f1963023a53c7ea941d747a9c109b805",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "rabbit",
+                       "id":  "shared-rabbit",
+                       "file":  "shared/shared-rabbit.png",
+                       "uses":  {
+                                    "stem":  3,
+                                    "optionCorrect":  4,
+                                    "optionWrong":  11
+                                },
+                       "sourceSvgSha256":  "43b8945db6545fd62a2edded853f7a29996fd5487150c9eeb47b0c235cf54687",
+                       "sha256":  "2d3921521f953be893d5928e17fd17d65edfa28e6f4c47098ba68c8c434fc73b",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-015_rabbit.svg",
+                                           "sha256":  "3123c34e251c261cdd3d9a0fcaec42713a01adc8809ee7c3e186173d445e70d0",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-015_rabbit.svg",
+                                           "sha256":  "3123c34e251c261cdd3d9a0fcaec42713a01adc8809ee7c3e186173d445e70d0",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "panda",
+                       "id":  "shared-panda",
+                       "file":  "shared/shared-panda.png",
+                       "uses":  {
+                                    "stem":  3,
+                                    "optionCorrect":  4,
+                                    "optionWrong":  8
+                                },
+                       "sourceSvgSha256":  "53a3e57ae03950b898d890efd5bb00a194f732e0387ba4a621bd1c7e422852eb",
+                       "sha256":  "e7306d3a50ae6bc4be688842df716d842c536d284ca12510cb1f41bb226bab23",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-016_panda.svg",
+                                           "sha256":  "22bd3129508d26082c6ab00580772dd65944890ae67f8a449d70664cc8f8fa75",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-016_panda.svg",
+                                           "sha256":  "22bd3129508d26082c6ab00580772dd65944890ae67f8a449d70664cc8f8fa75",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "duck",
+                       "id":  "option-duck",
+                       "file":  "option/option-duck.png",
+                       "uses":  {
+                                    "stem":  0,
+                                    "optionCorrect":  4,
+                                    "optionWrong":  8
+                                },
+                       "sourceSvgSha256":  "030b1225babb8824d0e4e3ee015cedcf6421e31f74b3f2a7e840decb8302f7ff",
+                       "sha256":  "d84304d1b1ec5d599ef8ad7640065b90d8f703ed8c131d503c76fe949f4bc95c",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-017_duck.svg",
+                                           "sha256":  "c425a3396bca1c24a73639e7cef19ab6406efcd39c497a393b38a6ad2de5f4e1",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-017_duck.svg",
+                                           "sha256":  "c425a3396bca1c24a73639e7cef19ab6406efcd39c497a393b38a6ad2de5f4e1",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "frog",
+                       "id":  "option-frog",
+                       "file":  "option/option-frog.png",
+                       "uses":  {
+                                    "stem":  0,
+                                    "optionCorrect":  4,
+                                    "optionWrong":  8
+                                },
+                       "sourceSvgSha256":  "8514da1afaa35637fa23ff6c764e7c105a7820f492b6db34480e0ba2da2f52c7",
+                       "sha256":  "5e2fef80e364f9b3869b784847dab9daf18d81eac28f90bda18b57efd43f6689",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-018_frog.svg",
+                                           "sha256":  "cee436400e92ecc09b6e3270e14c353e7d744c43b0fc306b077a8563cf44f081",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-018_frog.svg",
+                                           "sha256":  "cee436400e92ecc09b6e3270e14c353e7d744c43b0fc306b077a8563cf44f081",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "butterfly",
+                       "id":  "option-butterfly",
+                       "file":  "option/option-butterfly.png",
+                       "uses":  {
+                                    "stem":  0,
+                                    "optionCorrect":  3,
+                                    "optionWrong":  5
+                                },
+                       "sourceSvgSha256":  "c837e5b831254ed8f30bd55a088fbcc012a7e7fae3aab307d0fedd26db275455",
+                       "sha256":  "cb74c672564f2f4182787cc1c35d23c931692c1182f3af3ba35fbe6f394d22e6",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-019_butterfly.svg",
+                                           "sha256":  "d71040c539b5c50f7b697f9cb77525c7906a6616f5313aa3f5048c10e2bca22b",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-019_butterfly.svg",
+                                           "sha256":  "d71040c539b5c50f7b697f9cb77525c7906a6616f5313aa3f5048c10e2bca22b",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "bee",
+                       "id":  "option-bee",
+                       "file":  "option/option-bee.png",
+                       "uses":  {
+                                    "stem":  0,
+                                    "optionCorrect":  2,
+                                    "optionWrong":  6
+                                },
+                       "sourceSvgSha256":  "a05d68d7546f6283542d64bc412952bf45568a3b888e2fb1eb72128e01c4ff71",
+                       "sha256":  "4afafc0cb40d0da8ec3a33cf47ad755f33039740b99d2cfc5acd7b1b5564b196",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-020_bee.svg",
+                                           "sha256":  "cb4ca112590ea6ac9eb5f586929a7b97d848173095b3e0624569222621253342",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/animal/ICON-020_bee.svg",
+                                           "sha256":  "cb4ca112590ea6ac9eb5f586929a7b97d848173095b3e0624569222621253342",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "car",
+                       "id":  "option-car",
+                       "file":  "option/option-car.png",
+                       "uses":  {
+                                    "stem":  0,
+                                    "optionCorrect":  2,
+                                    "optionWrong":  4
+                                },
+                       "sourceSvgSha256":  "ccb714dca72fc4d35fc9371a9e8368ba85d6b4b2fa3843ef4326b23961017202",
+                       "sha256":  "b05dadccfe9c97584598ebc75d5cfd00987ead978a4740e3cf87edbe57683236",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-021_car.svg",
+                                           "sha256":  "5c57a5283f0bb5e6de4cd3aecacea4d9a8cbc614880e8be5c084da3a63d2c74e",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-021_car.svg",
+                                           "sha256":  "5c57a5283f0bb5e6de4cd3aecacea4d9a8cbc614880e8be5c084da3a63d2c74e",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "boat",
+                       "id":  "option-boat",
+                       "file":  "option/option-boat.png",
+                       "uses":  {
+                                    "stem":  0,
+                                    "optionCorrect":  3,
+                                    "optionWrong":  10
+                                },
+                       "sourceSvgSha256":  "4e0b7f51bfe493689224f906aa2bd193d1512e6d8dbdeb700eacc02391245fc9",
+                       "sha256":  "40d584c9a98f53f8f3474709b371dc213655ca24fa8fa0d567f13506bb8e1dbc",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-022_boat.svg",
+                                           "sha256":  "fc6a401db882380daa788503fce1c55c402413c9496dcca2fa230faf86f37ad5",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-022_boat.svg",
+                                           "sha256":  "fc6a401db882380daa788503fce1c55c402413c9496dcca2fa230faf86f37ad5",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "plane",
+                       "id":  "option-plane",
+                       "file":  "option/option-plane.png",
+                       "uses":  {
+                                    "stem":  0,
+                                    "optionCorrect":  3,
+                                    "optionWrong":  9
+                                },
+                       "sourceSvgSha256":  "581a0e21a9b975153e0795ca264a1b2fd57e1d561be9840bc0429afa2c7d9ea1",
+                       "sha256":  "27ff826c883be86a24379c941e35e6da0dd349ca425329163e80aa6b30114ca5",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-023_plane.svg",
+                                           "sha256":  "9620d34ab36cbe6bd4462aab7e7576413d9d17546314db512f6b31fdcc772e3f",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-023_plane.svg",
+                                           "sha256":  "9620d34ab36cbe6bd4462aab7e7576413d9d17546314db512f6b31fdcc772e3f",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "train",
+                       "id":  "option-train",
+                       "file":  "option/option-train.png",
+                       "uses":  {
+                                    "stem":  0,
+                                    "optionCorrect":  1,
+                                    "optionWrong":  6
+                                },
+                       "sourceSvgSha256":  "697792f204e9af16fbfbc1e580f11c3395b0efa5741aca3c357d3c506be61898",
+                       "sha256":  "bce0f170b9ec6138045ea48466f8c5a4cc43a0cf0d16313886249e361daac7cc",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-024_train.svg",
+                                           "sha256":  "27e7063dfefcf5a20b78ae3a22303b6e9e45871d7279b54ab6c8c717d43c0f90",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-024_train.svg",
+                                           "sha256":  "27e7063dfefcf5a20b78ae3a22303b6e9e45871d7279b54ab6c8c717d43c0f90",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "house",
+                       "id":  "option-house",
+                       "file":  "option/option-house.png",
+                       "uses":  {
+                                    "stem":  0,
+                                    "optionCorrect":  4,
+                                    "optionWrong":  14
+                                },
+                       "sourceSvgSha256":  "92438a37e2f4e57b4fa936d7409233e937808904e4facea7311a05ad9ad39041",
+                       "sha256":  "8fb3c68e4d4dde045e9a3ae94169c89514c59530217ff7332ae9a7c73c491d2f",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-025_house.svg",
+                                           "sha256":  "1f5ac75a7bc424331cdefd369ddf757e43ba5dab28e5fce70f7dc8971ca4955c",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-025_house.svg",
+                                           "sha256":  "1f5ac75a7bc424331cdefd369ddf757e43ba5dab28e5fce70f7dc8971ca4955c",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "book",
+                       "id":  "option-book",
+                       "file":  "option/option-book.png",
+                       "uses":  {
+                                    "stem":  0,
+                                    "optionCorrect":  3,
+                                    "optionWrong":  17
+                                },
+                       "sourceSvgSha256":  "8706d75c69d930887f51ce8a6da3ff413f5c2e35cad57bfbeff9d73f81288d60",
+                       "sha256":  "4f5fc54a62625906598036a0740d35abbf966d71069ffe26dd8e6cfb3970cba9",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-026_book.svg",
+                                           "sha256":  "a9a4b6a9fab1e057a7a130c3bb5901f2984d3b334b5b346c8febd167b074e1e6",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-026_book.svg",
+                                           "sha256":  "a9a4b6a9fab1e057a7a130c3bb5901f2984d3b334b5b346c8febd167b074e1e6",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "pencil",
+                       "id":  "option-pencil",
+                       "file":  "option/option-pencil.png",
+                       "uses":  {
+                                    "stem":  0,
+                                    "optionCorrect":  3,
+                                    "optionWrong":  12
+                                },
+                       "sourceSvgSha256":  "99b2d3243b34022073923edf23d747c183a44f743767539eef8ed9407b79721c",
+                       "sha256":  "4195cd1f5ee6f0cb343b4c1575e7990d2304428cba913229e16bf8425f428c1f",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-027_pencil.svg",
+                                           "sha256":  "072add11ca25ea2c5b87f057d30f2a2651ed12f536d588aab1e4728d2f9ea782",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-027_pencil.svg",
+                                           "sha256":  "072add11ca25ea2c5b87f057d30f2a2651ed12f536d588aab1e4728d2f9ea782",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "umbrella",
+                       "id":  "shared-umbrella",
+                       "file":  "shared/shared-umbrella.png",
+                       "uses":  {
+                                    "stem":  1,
+                                    "optionCorrect":  4,
+                                    "optionWrong":  11
+                                },
+                       "sourceSvgSha256":  "13854205612530d02450c7b7daadf51f5b006809faae6597159a69e61c65a049",
+                       "sha256":  "e122f3e7e470115205ce05b531e9846377737435ac01f1822b0893f949371da8",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-028_umbrella.svg",
+                                           "sha256":  "e1d13886050d48ccd220db6753aa78c33a8cf2c43e5501f92c2a0e4beb22418b",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-028_umbrella.svg",
+                                           "sha256":  "e1d13886050d48ccd220db6753aa78c33a8cf2c43e5501f92c2a0e4beb22418b",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "ball",
+                       "id":  "shared-ball",
+                       "file":  "shared/shared-ball.png",
+                       "uses":  {
+                                    "stem":  4,
+                                    "optionCorrect":  3,
+                                    "optionWrong":  21
+                                },
+                       "sourceSvgSha256":  "b904d133f0a0f9ef56934cf7d058797bc7a7eeabcc07c56e68cfd35a23648219",
+                       "sha256":  "50dd1f414e38b165f165d2cd21a495d4281eac3c9c83aeb0fbf00d5846ac6fec",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-029_ball.svg",
+                                           "sha256":  "17c432f8c8b61524863603b294ea2b414329b90f0cc86c1051ec45ecd94e3805",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-029_ball.svg",
+                                           "sha256":  "17c432f8c8b61524863603b294ea2b414329b90f0cc86c1051ec45ecd94e3805",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   },
+                   {
+                       "legacyKey":  "balloon",
+                       "id":  "shared-balloon",
+                       "file":  "shared/shared-balloon.png",
+                       "uses":  {
+                                    "stem":  6,
+                                    "optionCorrect":  3,
+                                    "optionWrong":  8
+                                },
+                       "sourceSvgSha256":  "2c2c75647ca8c0472f61153fa14cacabd8cd69f31d787be1e5842705750d69e5",
+                       "sha256":  "7af5f3f5b0bb37adeb9687e62792f01021ea6faf7727393d1fc0493943635278",
+                       "history":  [
+                                       {
+                                           "path":  "03_代码/src/assets/icons/ICON-030_balloon.svg",
+                                           "sha256":  "3f3652f8b6c5d13ad9649eee3e571edf305ac8e66bc66ef260d046e8c4bdc387",
+                                           "matchesInlineDrawing":  true
+                                       },
+                                       {
+                                           "path":  "05_资产管理/美术/图标/图标库/object/ICON-030_balloon.svg",
+                                           "sha256":  "3f3652f8b6c5d13ad9649eee3e571edf305ac8e66bc66ef260d046e8c4bdc387",
+                                           "matchesInlineDrawing":  true
+                                       }
+                                   ]
+                   }
+               ]
+}

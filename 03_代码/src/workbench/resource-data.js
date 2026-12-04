@@ -6,9 +6,9 @@ const RESOURCE_CATEGORIES = [
   { id: 'motion', name: '其他动效', description: '过场、镜头、对象衔接和页内动效，不计入角色动作。' },
   { id: 'expression', name: '表情', description: '角色的正常、答对及答错表情，当前由程序绘制。' },
   { id: 'scene', name: '场景', description: '游戏 Canvas 绘制场景；当前由代码绘制，后续可在此增加场景快照和替换版本。' },
-  { id: 'icon', name: '图标', description: '30 个看图题 SVG 预览副本与 7 个待制作的局前科目图标，分组登记。' },
+  { id: 'icon', name: '图标', description: '局前科目图标；规范版题图统一登记在题库。' },
   { id: 'audio', name: '音频', description: '倒计时音频文件与 Web Audio 程序合成音效。' },
-  { id: 'question', name: '题库', description: '题目目前以内嵌数据存在游戏主文件；此入口指向实际运行源，未复制或改写题库。' },
+  { id: 'question', name: '题库', description: '题库规范、储备题图及游戏接入状态；不展开题目。' },
   { id: 'recommendation', name: '建议待确认', description: '盘点中提出的建议，并非已确认需求；交付规格待确认。' },
   { id: 'mode', name: '模式缺口', description: '新模式相关资源坑位；表现形式及资源明细待确认。' }
 ];
@@ -100,7 +100,6 @@ const RESOURCES = [
     ['ANIM-RESULT-REVEAL','结算成绩区淡入／展开','startFinale()／skipFinale()／#result.dimmed','v1.16 知识抢答实现冠军表演淡出与小红花榜淡入；其他模式及颁证后展开成绩的接入尚未实现。']
   ].map(([id,name,method,note])=>({id,name,category:'motion',group:id==='ANIM-RESULT-REVEAL'?'页内动效':'过场',source:`${RESOURCE_GAME_BASE}：${method}`,format:'程序动画',path:'../index.html',status:'程序表现待抽离',previewKind:'无独立预览',note})),
   ...[
-    ['ICON-SPEC-RECOMMEND','题目图标规格确认建议','待确认 SVG 图标的交付规范与导出要求；当前目录不据此假定尺寸、色彩或命名参数。'],
     ['AUDIO-SPEC-RECOMMEND','音效源文件归档建议','答题音效为 Web Audio 合成；是否需要外部音频文件与音频交付规格待确认。']
   ].map(([id,name,note])=>({id,name,category:'recommendation',source:'资产盘点建议',format:'建议项',path:'../index.html',status:'待确认',note,previewKind:'无预览'})),
   {id:'AUD-TIMER-LOOP',name:'倒计时循环音效',category:'audio',source:'03_代码/src/timer-loop.mp3（游戏实际引用）',format:'MP3 音频',path:'../timer-loop.mp3',archivePath:'../../../05_资产管理/音频/音效/timer-loop.mp3',preview:'../timer-loop.mp3'},
@@ -112,7 +111,7 @@ const RESOURCES = [
   ].map(([id,name,source])=>({id,name,category:'question',source:`游戏代码：${source}`,format:'内嵌 JavaScript 数据',path:'../index.html',status:'已接入',note:'已提交 v1.16 将题库数据内嵌于游戏主文件。'})),
   ...[
     ['Q-IMAGE-INLINE','v1.16 内联题目图形','question','已接入','v1.16 有 54 道题干内联 SVG 配图；100 道 type=image 题在答案块展示内联 SVG。此项记录现状，不代表已满足外置 PNG/JPG 与辅助理解图片需求。'],
-    ['Q-IMAGE-EXTERNAL','题干外置 PNG/JPG 图片及旧图迁移','question','缺失','题库只存图片引用；需求要求外置图片文件，现有 30 个 SVG 图标转为 PNG 并统一管理。v1.16 运行时仍使用主文件内联 SVG。'],
+    ['Q-STEM-PNG-RUNTIME','题干外置图片接入','question','缺失','游戏仍使用内联 SVG；规范 PNG 已入库为储备。待接入题干独立大图区，支持 PNG/JPG。'],
     ['Q-ANSWER-IMAGE','答案辅助理解图片','question','缺失','文字答案可附外置图片并显示于对应答案方块；有合适图片时始终显示，不受配音开关影响，无合适图片时保留文字。'],
     ['Q-VOICE','全题库题干预录音频','audio','缺失','需求要求全量题干音频按题目 ID 管理，新题同步录制；开启配音时缺音频题不入池。v1.16 无逐题题干音频。'],
     ['AUD-QUESTION-VOICE','题干自动朗读','audio','缺失','题目展示后自动朗读题干一次，计入倒计时；不朗读答案、不重播。计时 MP3 与答题音效不是该资源。'],
@@ -169,9 +168,24 @@ const ICON_RESOURCE_NAMES = {
   cat:'猫', dog:'狗', bird:'小鸟', fish:'鱼', rabbit:'兔子', panda:'熊猫', duck:'鸭子', frog:'青蛙', butterfly:'蝴蝶', bee:'蜜蜂',
   car:'汽车', boat:'帆船', plane:'飞机', train:'火车', house:'房子', book:'书本', pencil:'铅笔', umbrella:'雨伞', ball:'球', balloon:'气球'
 };
-RESOURCES.push(...Object.entries(ICON_RESOURCE_NAMES).map(([key,name],index)=>({
-  id:`ICON-${String(index+1).padStart(3,'0')}`, name, category:'icon', source:`ICONS.${key}（游戏内联 SVG）`, format:'SVG 预览副本', status:'待确认', previewKind:'内联图标 SVG 副本', note:'游戏实际使用主文件内联 SVG；此文件为可浏览副本，交付规格待确认。', path:`../assets/icons/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`, archivePath:`../../../05_资产管理/美术/图标/图标库/${({apple:'fruit',banana:'fruit',watermelon:'fruit',carrot:'fruit',sun:'nature',moon:'nature',star:'nature',cloud:'nature',tree:'nature',flower:'nature',cat:'animal',dog:'animal',bird:'animal',fish:'animal',rabbit:'animal',panda:'animal',duck:'animal',frog:'animal',butterfly:'animal',bee:'animal',car:'object',boat:'object',plane:'object',train:'object',house:'object',book:'object',pencil:'object',umbrella:'object',ball:'object',balloon:'object'})[key]}/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`, preview:`../assets/icons/ICON-${String(index+1).padStart(3,'0')}_${key}.svg`
-})));
+// 规范 PNG 取代旧 SVG 预览在资源库的登记；游戏继续使用原来的内联图形。
+const OPTION_ONLY_QUESTION_IMAGES = new Set(['watermelon','sun','moon','duck','frog','butterfly','bee','car','boat','plane','train','house','book','pencil']);
+const LEGACY_QUESTION_ICON_DIRS = [
+  ['fruit', 'apple banana watermelon carrot'], ['nature', 'sun moon star cloud tree flower'],
+  ['animal', 'cat dog bird fish rabbit panda duck frog butterfly bee'], ['object', 'car boat plane train house book pencil umbrella ball balloon']
+];
+RESOURCES.push(...Object.entries(ICON_RESOURCE_NAMES).map(([key, name], index) => {
+  const kind = OPTION_ONLY_QUESTION_IMAGES.has(key) ? 'option' : 'shared';
+  const file = `${kind}/${kind}-${key}.png`;
+  const oldFile = `ICON-${String(index + 1).padStart(3, '0')}_${key}.svg`;
+  const oldDir = LEGACY_QUESTION_ICON_DIRS.find(([, keys]) => keys.split(' ').includes(key))[0];
+  return { id:`Q-PNG-${key.toUpperCase()}`, name, category:'question', type:'规范题图',
+    group:kind === 'shared' ? '题干与选项共用' : '选项专用', source:`存量图形 ICONS.${key}`,
+    format:'透明 PNG · 512 × 512', status:'储备',
+    archivePath:`../../../05_资产管理/美术/题图/${file}`, publishedPreview:`./question-bank/${file}`,
+    legacyPaths:[`03_代码/src/assets/icons/${oldFile}`, `05_资产管理/美术/图标/图标库/${oldDir}/${oldFile}`],
+    note:'已转为规范 PNG，像素与原 SVG 一致。游戏尚未调用。' };
+}));
 
 /* 仅复核定义与关联文件均未改变的旧节点；本次新增节点直接声明状态。 */
 const RESOURCE_STATUS_REVIEW_BASE = 'f3fc58c9d4a25f7806f079f06a4b8a4be597477e';

@@ -28,7 +28,7 @@
   const groupOf = (item) => item.group || (/^ICON-\d{3}$/.test(item.id) ? '看图题图标' : ({character:'角色造型',animation:'角色动作',expression:'表情'}[item.category] || RESOURCE_CATEGORIES.find((category) => category.id === item.category)?.name || '其他'));
   const openGroups = new Set();
   const closedDefaultGroups = new Set();
-  const opensByDefault = (category, key) => ['character','animation','effect'].includes(category) && key === JSON.stringify(['type', RESOURCE_CATEGORIES.find((entry) => entry.id === category)?.name]);
+  const opensByDefault = (category, key) => ['character','animation','effect','question'].includes(category) && key === JSON.stringify(['type', RESOURCE_CATEGORIES.find((entry) => entry.id === category)?.name]);
   // 表情按状态横向对比。
   const expressionGroups = [
     ['NORMAL', '正常表情', '未触发答题结果时。'],
@@ -64,7 +64,7 @@
       return `<div class="resource-turnarounds">${buttons.join('')}</div>`;
     }
     const sample = item.actionCode === 'G2' && item.role === 'blue' && item.preview;
-    const image = sample || snapshot || (['icon','character','scene'].includes(item.category) ? item.preview : '');
+    const image = item.publishedPreview || sample || snapshot || (['icon','character','scene'].includes(item.category) ? item.preview : '');
     if (image && /\.(svg|png|jpe?g|webp)$/i.test(image)) {
       const title = `${item.name}${sample ? ' · 12 帧试样，非正式素材' : snapshotKind ? ` · v1.16 ${snapshotKind}` : ''}`;
       return `<button type="button" class="resource-preview image-preview ${item.category}-preview" data-preview="${escapeHtml(image)}" data-title="${escapeHtml(title)}" aria-label="放大查看${escapeHtml(title)}"><img src="${escapeHtml(image)}" alt="${escapeHtml(title)}" loading="lazy"><span class="preview-hint">点击放大</span></button>`;
@@ -196,12 +196,13 @@
     const visibleCount = activeCategory === 'animation' ? countCharacterActions(rows) : rows.length;
     $('#resourceCount').textContent = visibleCount;
     $('#resourceCountLabel').textContent = activeCategory === 'animation' ? '匹配动作' : '匹配资源';
+    $('#bankDelivery').hidden = activeCategory !== 'question';
     $('#resourceEmpty').hidden = rows.length > 0;
     const groups = new Map();
     rows.forEach((item) => {
       const categoryName = (RESOURCE_CATEGORIES.find((category) => category.id === item.category) || {}).name || '其他';
       // 动画和特效始终按各自栏目展示，角色版本不提升为动画父节点。
-      const view = ['animation','effect'].includes(item.category) ? 'type' : activeView;
+      const view = ['animation','effect','question'].includes(item.category) ? 'type' : activeView;
       const parent = view === 'type' ? categoryName : roleOf(item);
       const parentKey = JSON.stringify([view, parent]);
       const child = groupOf(item);
@@ -218,6 +219,7 @@
         const category = parentItems[0]?.category;
         const content = category === 'animation' ? animationMarkup(parentItems, opened)
           : category === 'expression' ? appearanceMarkup(parentItems, opened)
+          : category === 'question' ? groupedCards(parentItems, parent, ['题干与选项共用','选项专用',parent].map((name) => [name, name === parent ? '当前运行与接入缺口' : name, children.get(name) || [], '', name !== parent]), opened, '项')
           : ['audio', 'icon', 'effect', 'motion'].includes(category) && (children.size > 1 || !children.has(parent))
             ? groupedCards(parentItems, parent, [...children].map(([name, items]) => [name, name, items, '', false]), opened)
             : `<div class="resource-tree-items">${parentItems.map(cardMarkup).join('')}</div>`;

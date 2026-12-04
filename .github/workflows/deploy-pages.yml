@@ -28,6 +28,9 @@ jobs:
       - name: 生成已提交资源盘点与 Git 历史摘要
         run: python3 08_工具脚本/generate-inventory.py 03_代码/src/workbench/auto-inventory.json
 
+      - name: 校验题库资料与全部题图并纳入站点
+        run: python3 08_工具脚本/stage-question-materials.py 03_代码/src
+
       - name: 设置本次产物名称
         id: artifact
         # 重跑整个工作流时换名称；仅重跑部署时沿用构建任务的输出。

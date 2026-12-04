@@ -1,5 +1,5 @@
 /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
-const WORKBENCH_VERSION = '0.2.16';
+const WORKBENCH_VERSION = '0.2.17';
 const LIVE_GAME = { version: '1.18', label: '线上 PC v1.18', commit: '024600a', run: 'https://github.com/NYQ3316/wittybird/actions/runs/46856558840' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
@@ -9,7 +9,7 @@ const PROJECT_META = {
   gameEntry: '../index.html',
   liveEntry: 'https://nyq3316.github.io/wittybird/',
   workbenchEntry: './',
-  updatedAt: '2026-12-02'
+  updatedAt: '2026-12-04'
 };
 
 /* 状态颜色和排序统一由工作台渲染，数据文件只描述事实。 */
@@ -198,7 +198,10 @@ const REQUIREMENT_TREE = [
     ['题库规模、识字门禁与题面质量', '部分实现', 'v1.16 运行态 9,129 题；262 是科目×知识点去重数，不是年级×知识点数。原型有低年级识字门禁及抽题去重，但同年级全库仍测得 64 对重复题干；不得等同于全库无重复。语义质量及多正确项完整判定仍需按版本验收。'],
     ['四模式筛题及升学阶段题源', '部分实现', '需求按各模式起始年级与科目范围筛选；升学按当前年级、全科，7 年级及以上沿用 6 年级题库。v1.16 仅能证明竞技模式年级／科目筛选，其他模式未实现。'],
     ['文字题题干与选项', '已实现', 'v1.16 已有文字题展示；题干先出现，约 0.5 秒后答案块按 45ms 错落弹出。电视远距离阅读字号和行宽仍待表现设计。'],
-    ['题干外置配图与旧图迁移', '未实现', '题干文字下方留独立大图区，完整展示图片，不遮挡计时和答案。v1.16 有 54 道内联 SVG 配图；外置 PNG/JPG 与 30 个旧图标转 PNG 尚未实现。'],
+    ['题库 JSON 与题图规范 v1.0', '已实现', '已定义 7 题型、难度、图片命名与引用。Schema 和技术说明可在资源库「题库」下载。'],
+    ['存量题图整理', '已实现', '30 张透明 PNG：题干与选项共用 16 张、选项专用 14 张、题干专用 0 张。512 × 512，与旧 SVG 逐像素一致；未被游戏调用。'],
+    ['独立题库与发布时打包', '未实现', '目标是只维护一份 question-bank.json，题库随版本发布；游戏打开或开局不额外请求题库。工作台不展开题目。当前仍内嵌。'],
+    ['题干外置配图接入', '未实现', '题干文字下方留独立大图区，不遮挡计时和答案。游戏仍用内联 SVG，新 PNG 尚未接入。'],
     ['答案辅助图片', '未实现', 'v1.16 的 100 道 type=image 题在答案块直接渲染内联 SVG，不等于文字答案的可选辅助图片；目标为对应答案方块引用外置图片。'],
     ['局前题目配音开关', '部分实现', 'PC 年级页有禁用占位；正式开关、年级默认值和声音未接入。正式规则：1～2 年级默认开，3 年级起默认关。'],
     ['题干预录音频与自动播放', '未实现', '全量题目按 ID 预录，仅自动朗读题干一次，不重播且计入倒计时。v1.16 无题干朗读；已有计时 MP3 与 Web Audio 答题音效不属于题目配音。'],
@@ -460,7 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="ui-page-heading"><div><span class="section-kicker">UI PAGE MAP</span><h2 id="uiPageOverviewTitle">UI 页面总览</h2><p>${UI_PAGE_OVERVIEW.length} 个 UI 节点 · ${setupVariants.length + questionVariants.length + interruptionVariants.length} 个单列状态预览（不计入节点）· 对照 ${LIVE_GAME.label}（${LIVE_GAME.commit}）</p></div>
     <div class="ui-page-counts" aria-label="界面实现状态统计">${uiCounts.map(({ status, count }) => `<span class="ui-page-count ${status === '已存在' ? 'present' : status === '部分存在' ? 'partial' : status === '缺失' ? 'missing' : 'unknown'}"><b>${count}</b>${status}</span>`).join('')}</div></div>
     <div class="ui-page-tree">${UI_PAGE_GROUPS.map(renderUiGroup).join('')}</div>
-    <details class="ui-page-scope"><summary>共用题目 UI · 局前配置与对局内</summary><p>线上 PC v1.18 的配音按钮仅展示，不能操作。外置题图、答案辅助图和题干配音待实现；图片和配音状态仍随所属页面，不另计节点。依据：${UI_SOURCES.questions} §3–7。</p></details>
+    <details class="ui-page-scope"><summary>共用题目 UI · 局前配置与对局内</summary><p>30 张规范题图已归档为储备。线上 PC v1.18 仍用内联图形，未接入外置题图、答案辅助图或题干配音；配音按钮仅展示。状态仍随所属页面，不另计节点。依据：${UI_SOURCES.questions} §3–7。</p></details>
     <details class="ui-page-scope"><summary>共用结算操作</summary><p>知识抢答已上线：默认聚焦「再来一局」，沿用配置只重做准备；「返回主界面」恢复模式焦点。其他三模式尚未接入对局与结算。</p></details>
     <details class="ui-page-scope"><summary>规则待确认（不影响界面盘点）</summary><ul><li><strong>升学考试：</strong>专项稿 §7.1 写错题不计已答数，§7.2 表格有答错已答数 +1；「错满 3 立即结束」与「24 题且错 ≤3 可毕业」的交界也待定。</li><li><strong>毕业后去向：</strong>流程图有「考试通过 → 升学动画 → 继续」的连线，专项稿写学段毕业表演后结算。6／9／12 年级毕业后是结算还是续升待确认。</li><li><strong>毕业是否也播颁证：</strong>共用稿 §5.4 明列止步、考试失败在结算页内颁证，§6 表格另列「学段毕业共用流程」。毕业表演可确认在对局内，毕业后是否还播结算页内颁证未定。</li><li><strong>异常结算：</strong>升学成绩字段保留「异常中断」，但中途退出、全员断流明确作废，不结算；其他异常是否进结果页未定。</li><li><strong>平台与提示形式：</strong>暂停按键、全员断流等待上限、长时间单人断流的处理、合伙决胜前提示的展示形式待定。</li></ul></details>
     <details class="ui-page-scope"><summary>统计口径与资料范围</summary><ul><li>页面、互动场景、独立过场、覆盖层和单次流程提示都列为节点；共享界面只计一次。页内颁证、题干、计时、答案块、角色动作、救援和单人断流不另计。中断作废、横屏提示不纳入页面盘点。</li><li>局前和结算以各自需求稿为准，四份模式稿补充玩法。当前不增设分队、角色选择、设置或帮助页。</li><li>实现状态对照 ${LIVE_GAME.label}（${LIVE_GAME.commit}），不代表真机验收；缩略图为结构示意。</li></ul></details>`;

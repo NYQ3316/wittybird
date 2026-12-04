@@ -61,7 +61,7 @@ def dependencies(item):
             if path.startswith(('03_代码/', '05_资产管理/')):
                 paths.add(path)
     category = normalize_category(item.get('category', ''))
-    if category in CODE_BACKED_CATEGORIES and not (
+    if category in CODE_BACKED_CATEGORIES and item.get('type') != '规范题图' and not (
         item.get('type') == '正式角色三视图' and item.get('status') != '已接入'
     ):
         paths.add('03_代码/src/index.html')
@@ -95,6 +95,8 @@ def asset_files_at(commit):
 
 def asset_candidates(commit, nodes):
     mapped = set().union(*(dependencies(item) for item in nodes.values())) if nodes else set()
+    # 被规范 PNG 替换的 SVG 仅留作历史参考；不再计入登记或候选。
+    mapped.update(path for item in nodes.values() for path in item.get('legacyPaths', []))
     directories = set().union(*(directory_dependencies(item) for item in nodes.values())) if nodes else set()
     return {path for path in asset_files_at(commit)
             if path not in mapped and not any(path.startswith(directory + '/') for directory in directories)}
@@ -229,7 +231,7 @@ def main():
         if missing:
             status = '待确认'
             reason = '资源状态或关联变更无法可靠核实，需人工确认。 关联路径在当前提交中不可验证：' + '、'.join(missing)
-        records.append({'id': item_id, 'path': item.get('path') or '', 'category': category,
+        records.append({'id': item_id, 'path': item.get('publishedPreview') or item.get('path') or '', 'category': category,
                         'role': item.get('role'), 'status': status, 'reason': reason})
 
     candidates = [{'path': path, 'status': '待确认',

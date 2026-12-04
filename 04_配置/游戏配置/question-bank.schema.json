@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "跳跃答题 · 题库数据契约 v1",
+  "description": "本文件定义结构，不是题库数据。唯一 ID、跨数组互斥、图片解析与抽题覆盖另做发布语义校验。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "bankVersion", "questions"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "bankVersion": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}\\.[1-9][0-9]*$" },
+    "questions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/question" } }
+  },
+  "$defs": {
+    "nonBlank": { "type": "string", "pattern": "\\S" },
+    "stemAssetId": { "type": "string", "pattern": "^(stem|shared)-[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 64 },
+    "optionAssetId": { "type": "string", "pattern": "^(option|shared)-[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 64 },
+    "answers": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/nonBlank" } },
+    "picGroup": {
+      "type": "object",
+      "required": ["assetId", "n"],
+      "properties": {
+        "assetId": { "$ref": "#/$defs/stemAssetId" },
+        "n": { "type": "integer", "minimum": 1, "maximum": 9 }
+      }
+    },
+    "pic": {
+      "$ref": "#/$defs/picGroup",
+      "type": "object",
+      "unevaluatedProperties": false,
+      "properties": {
+        "b": { "type": "object", "$ref": "#/$defs/picGroup", "unevaluatedProperties": false }
+      }
+    },
+    "optionIndex": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^(0|[1-9][0-9]*)$" },
+      "additionalProperties": { "$ref": "#/$defs/optionAssetId" }
+    },
+    "optionImages": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "correct": { "$ref": "#/$defs/optionIndex" },
+        "wrong": { "$ref": "#/$defs/optionIndex" }
+      }
+    },
+    "legacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "batch": { "$ref": "#/$defs/nonBlank" },
+        "subTag": { "type": ["string", "null"] },
+        "poolKey": { "type": ["string", "null"] },
+        "poolWords": { "type": ["array", "null"], "items": { "$ref": "#/$defs/nonBlank" } },
+        "lowPure": { "type": "boolean" },
+        "rev": { "type": "boolean" }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "grade", "subject", "knowledge", "type", "stem", "correct", "wrong", "difficulty"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "grade": { "type": "integer", "minimum": 1, "maximum": 6 },
+        "subject": { "enum": ["chinese", "math", "science", "morals", "english", "computer", "extra"] },
+        "knowledge": { "$ref": "#/$defs/nonBlank" },
+        "type": { "enum": ["single", "fill", "pinyin", "judge", "image", "multi", "feature"] },
+        "stem": { "$ref": "#/$defs/nonBlank" },
+        "correct": { "$ref": "#/$defs/answers" },
+        "wrong": { "$ref": "#/$defs/answers" },
+        "difficulty": { "enum": [null, "easy", "medium", "hard"] },
+        "stemImage": { "$ref": "#/$defs/stemAssetId" },
+        "pic": { "$ref": "#/$defs/pic" },
+        "optionImages": { "$ref": "#/$defs/optionImages" },
+        "legacy": { "$ref": "#/$defs/legacy" }
+      },
+      "not": {
+        "type": "object",
+        "properties": { "stemImage": true, "pic": true },
+        "required": ["stemImage", "pic"]
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "multi" } } },
+          "then": { "properties": { "correct": { "type": "array", "minItems": 1, "maxItems": 2 } } },
+          "else": {
+            "if": { "properties": { "type": { "const": "feature" } } },
+            "then": { "properties": { "correct": { "type": "array", "minItems": 4, "maxItems": 8 } } },
+            "else": { "properties": { "correct": { "type": "array", "minItems": 1, "maxItems": 1 } } }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "judge" } } },
+          "then": { "properties": { "wrong": { "type": "array", "minItems": 1, "maxItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "image" } } },
+          "then": {
+            "properties": {
+              "correct": { "type": "array", "items": { "$ref": "#/$defs/optionAssetId" } },
+              "wrong": { "type": "array", "minItems": 4, "maxItems": 4, "items": { "$ref": "#/$defs/optionAssetId" } },
+              "optionImages": false
+            }
+          }
+        },
+        {
+          "if": { "properties": { "subject": { "const": "english" } } },
+          "then": { "properties": { "grade": { "type": "integer", "minimum": 3 } } }
+        },
+        {
+          "if": { "properties": { "subject": { "const": "computer" } } },
+          "then": { "properties": { "grade": { "type": "integer", "minimum": 4 } } }
+        }
+      ]
+    }
+  }
+}
