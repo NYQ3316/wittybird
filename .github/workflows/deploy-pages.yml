@@ -1,6 +1,6 @@
 name: 发布游戏到 GitHub Pages
 
-# 每次 push 到 main 自动把 03_代码/src 发布到 Pages
+# 每次 push 到 main 校验正式题库后，将生成的单 HTML 和工作台发布到 Pages
 on:
   push:
     branches: [main]
@@ -15,6 +15,8 @@ concurrency:
 
 jobs:
   build:
+    # 开发分支只用于代码同步；即使手动运行，也不允许覆盖原站。
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     outputs:
       artifact-name: ${{ steps.artifact.outputs.name }}
@@ -25,11 +27,28 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: 生成已提交资源盘点与 Git 历史摘要
-        run: python3 08_工具脚本/generate-inventory.py 03_代码/src/workbench/auto-inventory.json
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
 
-      - name: 校验题库资料与全部题图并纳入站点
-        run: python3 08_工具脚本/stage-question-materials.py 03_代码/src
+      - name: 安装锁定的题库门禁依赖
+        run: npm ci --no-audit --no-fund
+
+      - name: 运行题库门禁测试
+        run: npm run bank:test
+
+      - name: 创建独立的 Pages 构建目录
+        run: cp -a '03_代码/src' .pages-site
+
+      - name: 生成已提交资源盘点与 Git 历史摘要
+        run: python3 08_工具脚本/generate-inventory.py .pages-site/workbench/auto-inventory.json
+
+      - name: 校验并保留历史题库资料与储备题图
+        run: python3 08_工具脚本/stage-question-materials.py .pages-site
+
+      - name: 校验正式题库并构建单 HTML
+        run: npm run bank:build -- --output .pages-site/index.html --summary .pages-site/workbench/bank-summary.json --publish-images
 
       - name: 设置本次产物名称
         id: artifact
@@ -41,7 +60,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           name: ${{ steps.artifact.outputs.name }}
-          path: 03_代码/src
+          path: .pages-site
 
   deploy:
     needs: build
