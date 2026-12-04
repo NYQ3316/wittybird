@@ -36,7 +36,32 @@
       <div><span class="label">当前工作台同源游戏版本</span><strong id="gameVersion">待确认</strong></div>
       <div><span class="label">代码入口</span><code id="gameEntry">—</code></div>
       <div><span class="label">数据更新时间</span><strong id="updatedAt">—</strong></div>
-      <div><span class="label">数据口径</span><strong class="warning">反馈已在本地验证，未上线</strong></div>
+      <div><span class="label">数据口径</span><strong>题库随游戏构建发布</strong></div>
+    </section>
+
+    <section class="resource-section bank-panel" id="questionBankPanel" aria-labelledby="bankPanelTitle" hidden>
+      <div class="resource-heading"><div><span class="section-kicker">QUESTION BANK</span><h2 id="bankPanelTitle">题库管理</h2><p>查看版本、发布状态和正式题图；不展开单道题。</p></div><button id="bankRefresh" type="button">重新核验</button></div>
+      <dl class="bank-facts">
+        <div><dt>发布状态</dt><dd id="bankPanelStatus" aria-live="polite">待核实</dd></div>
+        <div><dt>题库版本</dt><dd id="bankLiveVersion">—</dd></div>
+        <div><dt>题数</dt><dd id="bankQuestionCount">—</dd></div>
+      </dl>
+      <p id="bankManagerMessage" aria-live="polite">等待核对原站游戏。</p>
+      <div class="bank-delivery">
+        <h3>更新题库</h3>
+        <p>把新版 <code>question-bank.json</code> 和有变动的题图发给助手，并说「更新题库」。题库和图库一并校验，通过后才发布。</p>
+        <p>正式目录：<code>04_配置/游戏配置/</code>；题图放 <code>question-images/</code>，由 <code>question-image-index.json</code> 登记。</p>
+        <p>当前打开的游戏（含本页重开）不切换题库；刷新或重新打开游戏才生效。</p>
+        <div class="bank-links">
+          <a href="https://github.com/NYQ3316/wittybird/tree/main/04_%E9%85%8D%E7%BD%AE/%E6%B8%B8%E6%88%8F%E9%85%8D%E7%BD%AE">打开 Git 正式目录</a>
+          <a href="./question-bank/question-bank.schema.json" download>下载 JSON Schema</a>
+        </div>
+      </div>
+      <div id="bankGallery" class="bank-gallery" hidden>
+        <section><h3>题干专用 <span id="bankStemCount"></span></h3><p id="bankStemEmpty" hidden>暂无题干专用图；计数题可使用共用图。</p><ul id="bankStemImages"></ul></section>
+        <section><h3>选项专用 <span id="bankOptionCount"></span></h3><p id="bankOptionEmpty" hidden>暂无选项专用图。</p><ul id="bankOptionImages"></ul></section>
+        <section><h3>题干与选项共用 <span id="bankSharedCount"></span></h3><p id="bankSharedEmpty" hidden>暂无共用图。</p><ul id="bankSharedImages"></ul></section>
+      </div>
     </section>
 
     <section class="resource-section" id="resourceLibrary">
@@ -47,9 +72,8 @@
       <details class="inventory-guide"><summary>状态与参数说明</summary><p>储备：正式素材已入库，游戏尚未调用；已接入：素材已被游戏引用；有素材未接入：已发现素材但未确认接入；程序表现待抽离：当前由程序实现，非独立素材；缺失：未发现对应素材；待确认：证据不足或盘点不可用。状态仅反映盘点基准，不代表最终验收结论。</p><p>状态由人工盘点声明，系统只检测已提交关联文件的变化，不能自动验证素材内容。游戏主文件变化可能导致多项状态变为待确认。人工复核时，须将节点的 reviewBase 新设为该复核提交的第一父提交完整 SHA，且该次提交不得修改关联文件或该节点除 status、reviewBase 外的定义；仅修改 status 不构成有效复核。</p><p>实际参数以已核实的运行信息为准；建议值仅供评估，具体规格需确认。盘点基于发布时的已提交文件，不含本地未提交内容；之后文件变化可能使状态失效，请重新盘点核对。</p></details>
       <div class="resource-toolbar"><div class="resource-controls"><div class="resource-view-modes" id="resourceViewModes" aria-label="资产树视图"><button type="button" class="resource-mode selected" data-view="type">按类型</button><button type="button" class="resource-mode" data-view="role">按角色</button></div><div class="resource-tabs" id="resourceTabs" aria-label="资源分类"></div></div><div class="resource-filters"><select id="resourceStatus" aria-label="资源状态"><option value="all">全部状态</option></select><input id="resourceSearch" type="search" placeholder="搜索资源名称、编号或来源" autocomplete="off"></div></div>
       <section class="bank-delivery" id="bankDelivery" aria-labelledby="bankDeliveryTitle" hidden>
-        <h3 id="bankDeliveryTitle">题库与题图规范 v1.0 <span>已完成</span></h3>
-        <p>30 张储备题图：16 张共用、14 张选项专用、0 张题干专用。尺寸 512 × 512。</p>
-        <p>游戏仍使用内联题库和 SVG；独立题库、发布时打包及 PNG 接入未实现。</p>
+        <h3 id="bankDeliveryTitle">题库规范与迁移参考 <span>归档</span></h3>
+        <p>这里保留 30 张历史迁移参考图及技术说明；实际题库版本和当前正式图库请看首页「题库管理」。</p>
         <div class="bank-links">
           <a href="./question-bank/question-bank.schema.json" download>下载 JSON Schema</a>
           <a href="./question-bank/question-bank-spec-v1.0.docx" download>下载技术规范（Word）</a>
@@ -80,6 +104,7 @@
   <script src="./data.js"></script>
   <script src="./resource-data.js"></script>
   <script src="./resource-view.js"></script>
+  <script type="module" src="./bank-manager.mjs"></script>
   <script>
     (() => {
       'use strict';

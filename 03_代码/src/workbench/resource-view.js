@@ -257,17 +257,6 @@
   $('#zoomReset').addEventListener('click', () => { zoom = 1; applyZoom(); });
   $('#lightboxClose').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
-  if (location.protocol !== 'file:') {
-    fetch('../index.html', {cache:'no-store'}).then((response) => {
-      if (!response.ok) throw new Error('游戏版本不可用');
-      return response.text();
-    }).then((html) => {
-      const versionPattern = new RegExp('\\bVERSION\\s*:\\s*[\u0027\u0022]([0-9]+(?:\\.[0-9]+)+)[\u0027\u0022]');
-      const match = html.match(versionPattern);
-      if (!match) throw new Error('未找到游戏版本');
-      $('#gameVersion').textContent = `v${match[1]}`;
-    }).catch(() => { $('#gameVersion').textContent = '待确认'; });
-  }
   const inventorySummary = $('#inventorySummary');
   const declaredSummary = `资源需求与程序表现以${RESOURCE_GAME_BASE}为人工盘点基线；不采用本地未提交游戏。`;
   inventorySummary.textContent = `${declaredSummary} 发布盘点未加载时，发布状态为待确认；新增策划缺口的人工声明单列。`;

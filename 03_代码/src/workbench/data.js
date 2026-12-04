@@ -1,6 +1,6 @@
 /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
-const WORKBENCH_VERSION = '0.2.17';
-const LIVE_GAME = { version: '1.18', label: '线上 PC v1.18', commit: '024600a', run: 'https://github.com/NYQ3316/wittybird/actions/runs/46856558840' };
+const WORKBENCH_VERSION = '0.2.18';
+const LIVE_GAME = { version: '1.19', label: '网页 PC v1.19', commit: '同版发布', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: LIVE_GAME.version,
@@ -101,6 +101,7 @@ const LIVE_LOBBY_UI = {
   'PAGE-04': '知识抢答 1～4 人、冲顶 2～4 人，均默认 4 人。',
   'PAGE-05': 'Q／R／U／P 逐人识别、再按确认；升学单人、合伙四人分组。三种新模式停在准备完成。',
   'PAGE-06': '按键跳选滚动科目砖，选中砖移出队列；可提前结束。真机、正式 G0／G2 与落位动作未接入。',
+  'PAGE-07': '正式题图随网页打包，配图题使用独立大图区；配音与正式角色帧动作未接入。',
   'PAGE-11': '知识抢答重开保留题数、年级、人数及科目，只重做准备；返回恢复模式焦点。',
   'PAGE-17': '独立选择 6／12／23 级，默认 12 级；未接冲顶对局。'
 };
@@ -112,7 +113,7 @@ const UI_PAGE_OVERVIEW = [
   { id: 'PAGE-04', title: '人数选择', type: '配置页', modes: '冲顶、知识抢答', status: '已存在', preview: 'players', path: '确认起始年级 → 确认人数 → 体感准备', note: '升学固定一人，合伙固定四人，均不经过人数选择页。', source: `${UI_SOURCES.setup} §3.5` },
   { id: 'PAGE-05', title: '体感准备', type: '独立页面', modes: '四模式共用', status: '已存在', preview: 'ready', path: '最后一个配置页 → 全部所需玩家识别并确认 → 知识抢答首次选科／重开进局；其他模式停留', note: 'PC 准备页已上线；真机体感待移植。不设分队或角色选择页。从选科返回时清除选科结果并重做准备。', source: `${UI_SOURCES.setup} §4–7` },
   { id: 'PAGE-06', title: '体感选科', type: '互动场景', modes: '知识抢答', status: '部分存在', preview: 'subjects', path: 'PC 首次准备完成 → 跳跃顶选科目 → 开场卡片 → 首题', note: '每人最多一科；无人选时随机一科，提前完成只保留已选，均为 PC 原型口径。正式路径为 G0 → G1 → G2 跳选；重复与未选满的正式规则待定。', source: `${UI_SOURCES.setup} §3.4、§7；${UI_SOURCES.animation} §2、§4` },
-  { id: 'PAGE-07', title: '知识抢答对局', type: '游戏场景', modes: '知识抢答', status: '已存在', preview: 'game', path: '开局或换关 → 题干自动朗读并出题／作答／揭晓 → 下一题、换关或冠军表演', note: '题干栏可显示文字；配图题在题干下方预留独立大图区，按比例完整显示，不挤占计时和答案区。答案方块显示文字及可选辅助图片。题目出现后自动播一次预录题干音频，朗读计入计时，不提供重播；v1.16 有题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效，也有答题结果反馈。无题干配音及外置题图、答案辅助图。倒计时及答题音效不等同题干配音。', source: `${UI_SOURCES.quiz} §2、§6–7；${UI_SOURCES.questions} §3–4、§6–7；${UI_SOURCES.base} DROP/SETTLE` },
+  { id: 'PAGE-07', title: '知识抢答对局', type: '游戏场景', modes: '知识抢答', status: '已存在', preview: 'game', path: '开局或换关 → 题干自动朗读并出题／作答／揭晓 → 下一题、换关或冠军表演', note: '题干栏可显示文字；配图题在题干下方预留独立大图区，按比例完整显示，不挤占计时和答案区。答案方块显示文字及可选辅助图片。题目出现后自动播一次预录题干音频，朗读计入计时，不提供重播；v1.16 有题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效，也有答题结果反馈。v1.19 已接入独立大图区、计数图、纯图选项及文字附图能力；题干朗读尚未接入。倒计时及答题音效不等同题干配音。', source: `${UI_SOURCES.quiz} §2、§6–7；${UI_SOURCES.questions} §3–4、§6–7；${UI_SOURCES.base} DROP/SETTLE` },
   { id: 'PAGE-08', title: '冲顶大战对局', type: '游戏场景', modes: '答题冲顶', status: '缺失', preview: 'summit', path: '台阶答题 → 同题全员落稳后判胜 → 下一题或胜负表演', note: '含台阶、全员同屏镜头、级数、起步引导及距目标 2／1 级提示。同题多人达标并列第一，不按跳跃先后或识别速度分胜负。', source: `${UI_SOURCES.summit} §4–5、§7–9；${UI_SOURCES.end} §5.2` },
   { id: 'PAGE-09', title: '合伙竞答对局', type: '游戏场景', modes: '合伙竞答', status: '缺失', preview: 'teams', path: '四人准备完成 → 同题统一结算 → 下一题、决胜提示或胜负表演', note: '生命、拳头、抵消、救援复活、掉落和持续决胜标识是页内状态。第 25 题起正常未撞掉的正确方块可掉落伤人；识别断流按共用稿不撞不受伤。', source: `${UI_SOURCES.teams} §5–7、§9–12；${UI_SOURCES.end} 第四节「体感断流」` },
   { id: 'PAGE-10', title: '普通年级挑战', type: '游戏场景', modes: '升学挑战', status: '缺失', preview: 'progress', path: '年级准备 → 答题揭晓 → 下一题／升年级／考试／止步结算', note: '进度上限按年级从 10 增至 25 格，新年级进度归 0。答对 +1、答错 −1，未提交不扣；1→0 仍继续，0 格再答错才止步。', source: `${UI_SOURCES.school} §4–6、§8` },
@@ -199,10 +200,11 @@ const REQUIREMENT_TREE = [
     ['四模式筛题及升学阶段题源', '部分实现', '需求按各模式起始年级与科目范围筛选；升学按当前年级、全科，7 年级及以上沿用 6 年级题库。v1.16 仅能证明竞技模式年级／科目筛选，其他模式未实现。'],
     ['文字题题干与选项', '已实现', 'v1.16 已有文字题展示；题干先出现，约 0.5 秒后答案块按 45ms 错落弹出。电视远距离阅读字号和行宽仍待表现设计。'],
     ['题库 JSON 与题图规范 v1.0', '已实现', '已定义 7 题型、难度、图片命名与引用。Schema 和技术说明可在资源库「题库」下载。'],
-    ['存量题图整理', '已实现', '30 张透明 PNG：题干与选项共用 16 张、选项专用 14 张、题干专用 0 张。512 × 512，与旧 SVG 逐像素一致；未被游戏调用。'],
-    ['独立题库与发布时打包', '未实现', '目标是只维护一份 question-bank.json，题库随版本发布；游戏打开或开局不额外请求题库。工作台不展开题目。当前仍内嵌。'],
-    ['题干外置配图接入', '未实现', '题干文字下方留独立大图区，不遮挡计时和答案。游戏仍用内联 SVG，新 PNG 尚未接入。'],
-    ['答案辅助图片', '未实现', 'v1.16 的 100 道 type=image 题在答案块直接渲染内联 SVG，不等于文字答案的可选辅助图片；目标为对应答案方块引用外置图片。'],
+    ['存量题图整理与接入', '已实现', '正式图库初始为 30 张透明 PNG：16 张共用、14 张选项专用。已随游戏打包；原始迁移图单独归档。'],
+    ['独立题库与发布时打包', '已实现', '唯一 JSON、索引和题图随同一 Git 版本校验构建。游戏开局和重开不另请求题库，刷新才切换。'],
+    ['题库管理与手动更新', '已实现', '首页独立入口展示版本、题数、正式图库和原站核验状态；发「更新题库」指令发布，不展示或编辑单题。'],
+    ['题干外置配图接入', '已实现', '计时条下方有独立大图区，兼容通用配图以及单组、双组计数图。'],
+    ['答案辅助图片', '已实现', '支持图片选项和文字答案附图，洗牌时图文同移。存量纯图题已换正式 PNG，未批量补绘文字附图。'],
     ['局前题目配音开关', '部分实现', 'PC 年级页有禁用占位；正式开关、年级默认值和声音未接入。正式规则：1～2 年级默认开，3 年级起默认关。'],
     ['题干预录音频与自动播放', '未实现', '全量题目按 ID 预录，仅自动朗读题干一次，不重播且计入倒计时。v1.16 无题干朗读；已有计时 MP3 与 Web Audio 答题音效不属于题目配音。'],
     ['配音筛题与题源 QA', '未实现', '正式配音开启后只抽有题干音频的题，发布前做题源和媒体检查；不设计玩家可见的异常流程。'],
@@ -463,7 +465,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="ui-page-heading"><div><span class="section-kicker">UI PAGE MAP</span><h2 id="uiPageOverviewTitle">UI 页面总览</h2><p>${UI_PAGE_OVERVIEW.length} 个 UI 节点 · ${setupVariants.length + questionVariants.length + interruptionVariants.length} 个单列状态预览（不计入节点）· 对照 ${LIVE_GAME.label}（${LIVE_GAME.commit}）</p></div>
     <div class="ui-page-counts" aria-label="界面实现状态统计">${uiCounts.map(({ status, count }) => `<span class="ui-page-count ${status === '已存在' ? 'present' : status === '部分存在' ? 'partial' : status === '缺失' ? 'missing' : 'unknown'}"><b>${count}</b>${status}</span>`).join('')}</div></div>
     <div class="ui-page-tree">${UI_PAGE_GROUPS.map(renderUiGroup).join('')}</div>
-    <details class="ui-page-scope"><summary>共用题目 UI · 局前配置与对局内</summary><p>30 张规范题图已归档为储备。线上 PC v1.18 仍用内联图形，未接入外置题图、答案辅助图或题干配音；配音按钮仅展示。状态仍随所属页面，不另计节点。依据：${UI_SOURCES.questions} §3–7。</p></details>
+    <details class="ui-page-scope"><summary>共用题目 UI · 局前配置与对局内</summary><p>30 张正式 PNG 已随 v1.19 打包；题干配图有独立大图区，支持图片选项及文字答案附图。配音尚未接入，按钮仅展示。状态仍随所属页面，不另计节点。依据：${UI_SOURCES.questions} §3–7。</p></details>
     <details class="ui-page-scope"><summary>共用结算操作</summary><p>知识抢答已上线：默认聚焦「再来一局」，沿用配置只重做准备；「返回主界面」恢复模式焦点。其他三模式尚未接入对局与结算。</p></details>
     <details class="ui-page-scope"><summary>规则待确认（不影响界面盘点）</summary><ul><li><strong>升学考试：</strong>专项稿 §7.1 写错题不计已答数，§7.2 表格有答错已答数 +1；「错满 3 立即结束」与「24 题且错 ≤3 可毕业」的交界也待定。</li><li><strong>毕业后去向：</strong>流程图有「考试通过 → 升学动画 → 继续」的连线，专项稿写学段毕业表演后结算。6／9／12 年级毕业后是结算还是续升待确认。</li><li><strong>毕业是否也播颁证：</strong>共用稿 §5.4 明列止步、考试失败在结算页内颁证，§6 表格另列「学段毕业共用流程」。毕业表演可确认在对局内，毕业后是否还播结算页内颁证未定。</li><li><strong>异常结算：</strong>升学成绩字段保留「异常中断」，但中途退出、全员断流明确作废，不结算；其他异常是否进结果页未定。</li><li><strong>平台与提示形式：</strong>暂停按键、全员断流等待上限、长时间单人断流的处理、合伙决胜前提示的展示形式待定。</li></ul></details>
     <details class="ui-page-scope"><summary>统计口径与资料范围</summary><ul><li>页面、互动场景、独立过场、覆盖层和单次流程提示都列为节点；共享界面只计一次。页内颁证、题干、计时、答案块、角色动作、救援和单人断流不另计。中断作废、横屏提示不纳入页面盘点。</li><li>局前和结算以各自需求稿为准，四份模式稿补充玩法。当前不增设分队、角色选择、设置或帮助页。</li><li>实现状态对照 ${LIVE_GAME.label}（${LIVE_GAME.commit}），不代表真机验收；缩略图为结构示意。</li></ul></details>`;
@@ -610,6 +612,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <button type="button" class="module-card" data-panel="requirementTree"><span class="module-kicker">REQUIREMENTS</span><strong>全局需求树</strong><span class="module-intro">${REQUIREMENT_TREE.length} 个模块 · ${requirementCount} 项需求</span>${distribution(requirementDistribution, requirementCount)}<span class="module-note">对照 ${LIVE_GAME.label} · 主机移植另计</span><small>查看需求与实现状态 →</small></button>
     <button type="button" class="module-card" data-panel="uiPageOverview"><span class="module-kicker">UI PAGE MAP</span><strong>UI 页面总览</strong><span class="module-intro">${UI_PAGE_OVERVIEW.length} 个页面、场景、过场与流程提示</span>${distribution(uiCounts.map(({ status, count }) => ({ label: status, count, color: status === '已存在' ? 'done' : status === '部分存在' ? 'partial' : status === '缺失' ? 'missing' : 'unknown' })), UI_PAGE_OVERVIEW.length)}<span class="module-note">按四种玩法分支查看 · 对照 ${LIVE_GAME.label}</span><small>查看页面缺口与依据 →</small></button>
     <button type="button" class="module-card" data-panel="resourceLibrary"><span class="module-kicker">ASSET LIBRARY</span><strong>资源库</strong><span class="module-intro">资源需求坑位概览</span><span class="module-resource-count">${resourceSummary}</span><span class="module-resource-status" data-resource-status>状态待确认</span><span class="module-note">基于发布时已提交文件盘点；后续变化需重新核对</span><small>查看资源分类与详情 →</small></button>
+    <button type="button" class="module-card" data-panel="questionBankPanel"><span class="module-kicker">QUESTION BANK</span><strong>题库管理</strong><span class="module-resource-count"><span id="bankHomeVersion">—</span> · <span id="bankHomeCount">—</span></span><span class="module-resource-status" id="bankHomeStatus" aria-live="polite">待核实</span><span class="module-note">题库文件、正式图库与发布状态</span><small>查看题库与更新方式 →</small></button>
     <button type="button" class="module-card" data-panel="trackerPanel"><span class="module-kicker">TRACKER</span><strong>事项追踪</strong><span class="module-intro">${ITEMS.length} 项工作事项</span>${distribution(trackerDistribution, ITEMS.length)}<span class="module-note">已验证与已完成分别展示；与需求树独立统计</span><small>查看事项与进展 →</small></button>`;
   section.before(dashboard);
   const resourceStatus = dashboard.querySelector('[data-resource-status]');
@@ -637,7 +640,7 @@ document.addEventListener('DOMContentLoaded', () => {
   back.textContent = '← 返回工作台首页';
   back.hidden = true;
   uiPanel.before(back);
-  const panels = [section, resource, tracker, uiPanel];
+  const panels = [section, resource, tracker, uiPanel, document.getElementById('questionBankPanel')];
   let lastCard = null;
   const showPanel = (panel) => {
     dashboard.hidden = Boolean(panel);

@@ -8,7 +8,7 @@ const RESOURCE_CATEGORIES = [
   { id: 'scene', name: '场景', description: '游戏 Canvas 绘制场景；当前由代码绘制，后续可在此增加场景快照和替换版本。' },
   { id: 'icon', name: '图标', description: '局前科目图标；规范版题图统一登记在题库。' },
   { id: 'audio', name: '音频', description: '倒计时音频文件与 Web Audio 程序合成音效。' },
-  { id: 'question', name: '题库', description: '题库规范、储备题图及游戏接入状态；不展开题目。' },
+  { id: 'question', name: '题库', description: '历史迁移参考与技术规范；当前正式题库和图库见首页题库管理。' },
   { id: 'recommendation', name: '建议待确认', description: '盘点中提出的建议，并非已确认需求；交付规格待确认。' },
   { id: 'mode', name: '模式缺口', description: '新模式相关资源坑位；表现形式及资源明细待确认。' }
 ];
@@ -106,13 +106,10 @@ const RESOURCES = [
   ...[
     ['AUD-SFX-CORRECT','答对音效','Sfx.right()'],['AUD-SFX-WRONG','答错音效','Sfx.wrong()'],['AUD-SFX-JUMP','跳跃音效','Sfx.jump()'],['AUD-SFX-COMBO','连击音效','Sfx.combo()'],['AUD-SFX-WIN','胜利音效','Sfx.win()'],['AUD-SFX-LEVEL','分关门铃','Sfx.level()'],['AUD-SFX-FINALE','冠军登场音效','Sfx.finale()']
   ].map(([id,name,method])=>({id,name,category:'audio',source:`游戏代码：${method}`,format:'Web Audio 合成音效',path:'../index.html',status:'待确认',previewKind:'无独立音频文件',note:'实时合成，不是随包音频素材；音频交付规格待确认。'})),
+  {id:'BANK-FORMAL-SOURCE',name:'正式题库 JSON 与运行图库',category:'question',source:'04_配置/游戏配置/；工作台首页「题库管理」',format:'独立 JSON、索引与 PNG；发布时内嵌',status:'已接入',note:'正式图库只在题库管理展示并按当前修订核验，资源库保留历史迁移参考。'},
   ...[
-    ['BANK-QUESTION-POOL','全学科题目池','Q_POOL'],['BANK-LOW-GRADE','低年级题库','LOW_BANK'],['BANK-KNOWLEDGE-POINTS','学科知识点','KP_TAB']
-  ].map(([id,name,source])=>({id,name,category:'question',source:`游戏代码：${source}`,format:'内嵌 JavaScript 数据',path:'../index.html',status:'已接入',note:'已提交 v1.16 将题库数据内嵌于游戏主文件。'})),
-  ...[
-    ['Q-IMAGE-INLINE','v1.16 内联题目图形','question','已接入','v1.16 有 54 道题干内联 SVG 配图；100 道 type=image 题在答案块展示内联 SVG。此项记录现状，不代表已满足外置 PNG/JPG 与辅助理解图片需求。'],
-    ['Q-STEM-PNG-RUNTIME','题干外置图片接入','question','缺失','游戏仍使用内联 SVG；规范 PNG 已入库为储备。待接入题干独立大图区，支持 PNG/JPG。'],
-    ['Q-ANSWER-IMAGE','答案辅助理解图片','question','缺失','文字答案可附外置图片并显示于对应答案方块；有合适图片时始终显示，不受配音开关影响，无合适图片时保留文字。'],
+    ['Q-STEM-PNG-RUNTIME-V119','题干正式图片接入','question','已接入','PC v1.19 将规范 PNG 打包进游戏，支持题干独立大图区及双组计数。'],
+    ['Q-ANSWER-IMAGE-V119','答案图片接入','question','已接入','PC v1.19 的纯图选项已使用正式 PNG，亦支持可选文字附图；未批量补绘。'],
     ['Q-VOICE','全题库题干预录音频','audio','缺失','需求要求全量题干音频按题目 ID 管理，新题同步录制；开启配音时缺音频题不入池。v1.16 无逐题题干音频。'],
     ['AUD-QUESTION-VOICE','题干自动朗读','audio','缺失','题目展示后自动朗读题干一次，计入倒计时；不朗读答案、不重播。计时 MP3 与答题音效不是该资源。'],
     ['ANIM-QUESTION-REVEAL','题干与答案块错落展示','motion','程序表现待抽离','v1.16 已实现题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效；不计入角色动作。']
@@ -168,7 +165,7 @@ const ICON_RESOURCE_NAMES = {
   cat:'猫', dog:'狗', bird:'小鸟', fish:'鱼', rabbit:'兔子', panda:'熊猫', duck:'鸭子', frog:'青蛙', butterfly:'蝴蝶', bee:'蜜蜂',
   car:'汽车', boat:'帆船', plane:'飞机', train:'火车', house:'房子', book:'书本', pencil:'铅笔', umbrella:'雨伞', ball:'球', balloon:'气球'
 };
-// 规范 PNG 取代旧 SVG 预览在资源库的登记；游戏继续使用原来的内联图形。
+// 此处为固定历史迁移参考，实际运行图片及接入状态在独立题库模块核对。
 const OPTION_ONLY_QUESTION_IMAGES = new Set(['watermelon','sun','moon','duck','frog','butterfly','bee','car','boat','plane','train','house','book','pencil']);
 const LEGACY_QUESTION_ICON_DIRS = [
   ['fruit', 'apple banana watermelon carrot'], ['nature', 'sun moon star cloud tree flower'],
@@ -184,7 +181,7 @@ RESOURCES.push(...Object.entries(ICON_RESOURCE_NAMES).map(([key, name], index) =
     format:'透明 PNG · 512 × 512', status:'储备',
     archivePath:`../../../05_资产管理/美术/题图/${file}`, publishedPreview:`./question-bank/${file}`,
     legacyPaths:[`03_代码/src/assets/icons/${oldFile}`, `05_资产管理/美术/图标/图标库/${oldDir}/${oldFile}`],
-    note:'已转为规范 PNG，像素与原 SVG 一致。游戏尚未调用。' };
+    note:'历史迁移参考，与原 SVG 像素一致；运行版以正式题库目录为准。' };
 }));
 
 /* 仅复核定义与关联文件均未改变的旧节点；本次新增节点直接声明状态。 */
@@ -217,7 +214,7 @@ for (const resource of RESOURCES) {
   if (!resource.note) resource.note = '游戏运行入口预览，不是独立素材；盘点以已提交 v1.16 为准。';
   if (resource.category === 'expression' || /^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-/.test(resource.id) || resource.id.startsWith('ANIM-BOX-') || resource.id === 'ANIM-QUESTION-REVEAL') resource.suggestedParams = '建议方案待确认：身体与表情独立制作序列帧，尺寸、帧率及时长待确认。';
   // 复核 v1.18 变动后的状态；未确认的资源及未受影响的升学模式缺口不重置基线。
-  if (resource.status !== '待确认' && !['MODE-PROMOTION','MODE-GRADUATE'].includes(resource.id)) resource.reviewBase = 'b6f3b6b448e1fa531ca787c7b55f13b828ead9a8';
+  if (resource.status !== '待确认' && !['MODE-PROMOTION','MODE-GRADUATE','BANK-FORMAL-SOURCE','Q-STEM-PNG-RUNTIME-V119','Q-ANSWER-IMAGE-V119'].includes(resource.id)) resource.reviewBase = 'b6f3b6b448e1fa531ca787c7b55f13b828ead9a8';
   // 高清三视图已逐张核对；储备只表示正式素材已入库，未被游戏调用。
   if (resource.type === '正式角色三视图' && ['CHAR-BIRD-YELLOW','CHAR-BIRD-TEAL','CHAR-BIRD-BLUE','CHAR-BIRD-PURPLE'].includes(resource.id)) resource.reviewBase = 'ed640e531c968d8d19dcdc51d2116298507cddf7';
 }
