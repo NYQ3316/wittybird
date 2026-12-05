@@ -65,8 +65,8 @@ const RESOURCES = [
     }));
     return { id, name:`${profile.name} · ${profile.color}`, category:'character', role,
       source:'正式角色三视图原图', format:'PNG 三视图 · 1024 × 1024',
-      type:'正式角色三视图', path:previews[0].path, previews, status:'储备',
-      note:'正式原图已入库，尚未被游戏调用。' };
+      type:'正式角色三视图', path:previews[0].path, previews, status:'待确认',
+      note:'v1.20 游戏代码已引用正面图用于局前界面，线上接入验收待核实；侧面和背面仍为储备。' };
   }),
   ...[
     ['ANIM-BOX-HIT','正确盲盒反馈','游戏代码：答案块正确反馈'],
@@ -91,9 +91,13 @@ const RESOURCES = [
     {id:`FACE-${role.toUpperCase()}-HAPPY`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·答对表情`,category:'expression',role,source:'游戏代码：b9Head(mood="happy") / b9MoodIcon()',format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'答对闭眼笑脸及头顶星星；当前无单独表情文件。'},
     {id:`FACE-${role.toUpperCase()}-SAD`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·答错表情`,category:'expression',role,source:'游戏代码：b9Head(mood="sad") / b9MoodIcon()',format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'答错表情及头顶乌云由代码绘制；当前无单独表情文件。'}
   ]),
+  {id:'SCENE-LOBBY-LAKE',name:'局前湖畔背景',category:'scene',source:'v1.20 湖畔局前界面',format:'JPEG · 1920 × 1080',path:'../assets/ui/lake.jpg',preview:'../assets/ui/lake.jpg',status:'待确认',previewKind:'正式素材',note:'游戏代码已引用；线上接入验收待核实。'},
+  {id:'SCENE-TITLE-COVER',name:'游戏开场封面',category:'scene',source:'v1.20 开场封面',format:'WebP · 1672 × 941',path:'../assets/ui/title-cover.webp',preview:'../assets/ui/title-cover.webp',status:'待确认',previewKind:'正式素材',note:'游戏代码已引用；线上接入验收待核实。页面只在 UI 页面总览登记。'},
   ...[
     ['SCENE-01','清晨的草地','morning'],['SCENE-02','正午的湖畔','noon'],['SCENE-03','黄昏的山谷','dusk'],['SCENE-04','傍晚的海边','evening'],['SCENE-05','雪后的原野','snow']
   ].map(([id,name,key])=>({id,name,category:'scene',source:'游戏代码：SCENES[] / Canvas 场景快照',format:'PNG 场景预览',path:'../index.html',status:'待确认',preview:`../assets/scenes/${key}.png`,previewKind:'程序绘制快照',archivePath:`../../../05_资产管理/美术/场景/预览/${key}.png`,note:'预览 PNG 为程序绘制快照，不是游戏运行依赖的场景素材。'})),
+  {id:'MOTION-LAKE-SETUP',name:'局前卡片焦点与年级滑窗',category:'motion',group:'页内动效',source:'v1.20 lake-lobby.js / lake-lobby.css',format:'程序动效',path:'../ui/lake-lobby.js',status:'程序表现待抽离',previewKind:'无独立预览',note:'数字卡焦点回弹、年级窗口切换为程序表现；不计角色动作，线上验收待核实。'},
+  {id:'MOTION-LAKE-COVER',name:'开场封面淡出',category:'motion',group:'页内动效',source:'v1.20 lake-lobby.js / lake-lobby.css',format:'程序动效',path:'../ui/lake-lobby.js',status:'程序表现待抽离',previewKind:'无独立预览',note:'封面退出为程序表现；不计角色动作，线上验收待核实。'},
   ...[
     ['UI-ROUND','知识抢答·开场与关卡过场','roundCard／rcMask','v1.16 开局与每跨 12 轮使用同一套暗场和关卡卡片；不是四模式的局前配置动效或升年级过场。'],
     ['UI-FINALE','知识抢答·冠军登场表演','startFinale()／drawFinale()','v1.16 放大冠军鸟悬浮拍翅，搭配王冠和彩带，最长约 4.2 秒；同分冠军合并展示。使用已有角色组合表现，不新增独立庆祝素材。'],

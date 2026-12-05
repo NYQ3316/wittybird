@@ -1,5 +1,5 @@
 /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
-const WORKBENCH_VERSION = '0.2.18';
+const WORKBENCH_VERSION = '0.2.19';
 const LIVE_GAME = { version: '1.19', label: '网页 PC v1.19', commit: '同版发布', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
@@ -95,9 +95,9 @@ const UI_PAGE_COMPONENT_NOTES = {
 
 // PC 上线证据与正式制作口径分开：页面标记不代表真机或正式动画验收。
 const LIVE_LOBBY_UI = {
-  'PAGE-01': '四入口横排；默认知识抢答，左右不循环，返回恢复原焦点。正式 M1 动作未接入。',
+  'PAGE-01': 'v1.20 提交含电视开场封面与湖畔四席；默认知识抢答，左右不循环，返回恢复焦点。正式 M1 动作未接入，线上验收待核实。',
   'PAGE-02': '12／24／36／60 题独立选择，默认 24。',
-  'PAGE-03': '1～6 年级单选，默认 3；按题库展示科目。配音仅显示禁用占位。',
+  'PAGE-03': 'v1.20 提交采用最多四张完整卡片、焦点卡侧挂实际题库学科；本页不显示配音占位，正式配音未接入。',
   'PAGE-04': '知识抢答 1～4 人、冲顶 2～4 人，均默认 4 人。',
   'PAGE-05': 'Q／R／U／P 逐人识别、再按确认；升学单人、合伙四人分组。三种新模式停在准备完成。',
   'PAGE-06': '按键跳选滚动科目砖，选中砖移出队列；可提前结束。真机、正式 G0／G2 与落位动作未接入。',
@@ -186,7 +186,7 @@ const REQUIREMENT_TREE = [
   { title: '2. 开局配置与准备', items: [
     ['各模式配置顺序与默认值', '已实现', '四模式分步配置；抢答默认 24 题，默认 3 年级；冲顶目标 6／12／23 级为待试玩初版。'],
     ['按模式选择人数与固定人数', '已实现', '冲顶 2～4 人、抢答 1～4 人、升学固定 1 人、合伙固定 4 人。'],
-    ['年级页卡与包含科目展示', '已实现', '按实际题库显示各年级覆盖科目；正式图标素材另列。'],
+    ['年级页卡与包含科目展示', '已实现', 'v1.20 代码为四卡同底沿，焦点卡侧挂题库实际覆盖的科目图标，首次覆盖有金色标记；线上验收待核实。'],
     ['知识抢答体感选科', '部分实现', 'PC 已接键盘滚动跳选；每人最多一科、已选移出、无人选随机一科。正式流程、动作和真机未接入。'],
     ['其他模式默认全部科目', '未实现', '三模式不单独选科，但对局及全科筛题尚未接入。'],
     ['合伙竞答固定分队', '已实现', 'PC 准备页固定 1P／2P 红组、3P／4P 蓝组；对局未开放。'],
@@ -205,7 +205,7 @@ const REQUIREMENT_TREE = [
     ['题库管理与手动更新', '已实现', '首页独立入口展示版本、题数、正式图库和原站核验状态；发「更新题库」指令发布，不展示或编辑单题。'],
     ['题干外置配图接入', '已实现', '计时条下方有独立大图区，兼容通用配图以及单组、双组计数图。'],
     ['答案辅助图片', '已实现', '支持图片选项和文字答案附图，洗牌时图文同移。存量纯图题已换正式 PNG，未批量补绘文字附图。'],
-    ['局前题目配音开关', '部分实现', 'PC 年级页有禁用占位；正式开关、年级默认值和声音未接入。正式规则：1～2 年级默认开，3 年级起默认关。'],
+    ['局前题目配音开关', '未实现', 'v1.20 年级页不显示配音占位；正式开关、年级默认值和声音未接入。正式规则：1～2 年级默认开，3 年级起默认关。'],
     ['题干预录音频与自动播放', '未实现', '全量题目按 ID 预录，仅自动朗读题干一次，不重播且计入倒计时。v1.16 无题干朗读；已有计时 MP3 与 Web Audio 答题音效不属于题目配音。'],
     ['配音筛题与题源 QA', '未实现', '正式配音开启后只抽有题干音频的题，发布前做题源和媒体检查；不设计玩家可见的异常流程。'],
   ] },
@@ -367,7 +367,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const star = (x, y) => `<path d="M0-11 3-4 11-4 5 1 7 9 0 5-7 9-5 1-11-4-3-4Z" transform="translate(${x} ${y})" fill="#ad7925"/>`;
     const paper = () => rectangle(48, 27, 96, 58, '#fff8e6') + rectangle(57, 35, 78, 43, '#f1dca3') + star(127, 72);
     const shapes = {
-      options3: () => [34, 80, 126].map((x) => rectangle(x, 39, 33, 33, '#91b7eb')).join(''),
+      options3: () => [6,12,23].map((n,i) => { const x=28+i*48; return rectangle(x,31,40,46,i===1?'#3478bd':'#d8cba9',6)+rectangle(x+2,33,36,42,'#fff8e6',5)+label(x+20,59,n); }).join(''),
       opening: () => page.id === 'PAGE-19'
         ? rectangle(25, 22, 142, 62, '#d8e7fb') + '<circle cx="61" cy="53" r="12" fill="#e5b555"/><path d="M64 54q12-20 19-14-3 13-16 20" fill="#ab732a"/>' + label(121, 48, 'G0 打招呼') + label(121, 66, 'G1 待机')
         : rectangle(30, 31, 132, 42, '#d8e7fb') + label(96, 56, '入学与规则'),
@@ -384,12 +384,10 @@ document.addEventListener('DOMContentLoaded', () => {
       teamFinale: () => rectangle(18, 27, 75, 49, '#efc3c3') + rectangle(99, 27, 75, 49, '#c6daf3') + label(55, 45, '红队') + label(136, 45, '蓝队') + [39, 70, 121, 152].map((x) => `<circle cx="${x}" cy="61" r="7" fill="${x < 90 ? '#af6068' : '#507eb3'}"/>`).join('') + label(96, 92, '平局两队同庆'),
       schoolResult: () => rectangle(19, 28, 61, 52, '#f7e7b9') + star(50, 57) + [32, 48, 64].map((y) => rectangle(89, y, 80, 9, '#b4cfed')).join(''),
       teamResult: () => rectangle(18, 29, 75, 20, '#efb8b8') + rectangle(99, 29, 75, 20, '#b2ccef') + [18, 99].map((x) => rectangle(x, 57, 75, 8, '#becde1') + rectangle(x, 70, 75, 8, '#d4e1ef')).join(''),
-      modes: () => ['答题冲顶','知识抢答','升学挑战','合伙竞答'].map((name, i) => {
-        const x = 8 + i * 44;
-        return rectangle(x, i === 1 ? 29 : 35, 42, 45, i === 1 ? '#fad880' : '#cfdef2') + ['<path d="M15 59v-3h6v-5h6v-5h7v13Z" fill="#31547d"/>', '<path d="M17 46h12v4h-4v11h-4V50h-4Z" fill="#31547d"/>', '<path d="M12 50l12-6 12 6-12 6Zm5 4 7 3 7-3v5H17Z" fill="#31547d"/>', '<circle cx="19" cy="52" r="6" fill="#ad595e"/><circle cx="29" cy="52" r="6" fill="#4476a1"/>'][i].replace(/^(.*)$/, `<g transform="translate(${x} ${i === 1 ? -6 : 0})">$1</g>`) + label(x + 21, i === 1 ? 67 : 73, name);
-      }).join(''),
-      options: () => [31, 72, 113, 154].map((x) => rectangle(x, 43, 31, 28, '#9ebde8')).join(''),
-      grades: () => [16, 44, 72, 100, 128, 156].map((x) => rectangle(x, 38, 24, 35, '#9ebde8')).join(''),
+      // 四席及大卡为结构示意，不代表游戏截图。
+      modes: () => ['答题冲顶','知识抢答','升学挑战','合伙竞答'].map((name,i) => { const x=7+i*45; return rectangle(x,28,42,55,i===1?'#397ebc':'#d8cba9',9)+rectangle(x+2,30,38,51,'#fff9e7',7)+`<circle cx="${x+21}" cy="48" r="10" fill="${['#e7bf59','#8bb8df','#85bba8','#b8a0d4'][i]}"/>`+`<text x="${x+21}" y="73" text-anchor="middle" font-size="7" fill="#31547d">${name}</text>`; }).join(''),
+      options: () => [12,24,36,60].map((n,i) => { const x=10+i*45; return rectangle(x,31,40,46,i===1?'#3478bd':'#d8cba9',6)+rectangle(x+2,33,36,42,'#fff8e6',5)+label(x+20,59,n); }).join(''),
+      grades: () => [1,2,3,4].map((n,i) => { const x=[10,44,78,148][i], focused=i===2; return rectangle(x,focused?28:36,30,focused?51:43,focused?'#3478bd':'#d8cba9',6)+rectangle(x+2,focused?30:38,26,focused?47:39,'#fff8e6',5)+label(x+15,62,n)+(focused?rectangle(108,38,35,32,'#e2f0f6',4)+'<circle cx="116" cy="49" r="3" fill="#508ab4"/><circle cx="125" cy="49" r="3" fill="#508ab4"/><circle cx="134" cy="49" r="3" fill="#daa532"/>':''); }).join(''),
       players: () => [29, 72, 115, 158].map((x) => `<circle cx="${x}" cy="50" r="11" fill="#90b5e8"/>${rectangle(x - 12, 65, 24, 8, '#c5d8f3')}`).join(''),
       ready: () => [29, 72, 115, 158].map((x) => `<circle cx="${x}" cy="47" r="11" fill="#90b5e8"/>${rectangle(x - 13, 63, 26, 10, '#b8dcce')}`).join(''),
       subjects: () => [38, 78, 118, 158].map((x) => `${rectangle(x - 13, 31, 26, 20, '#81a8df')}<circle cx="${x}" cy="70" r="8" fill="#f3c574"/>`).join(''),
@@ -409,14 +407,15 @@ document.addEventListener('DOMContentLoaded', () => {
   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
   const renderStates = (title, states) => `<section class="ui-state-section" aria-label="${title}"><div class="ui-state-heading"><strong>${title}</strong><span>${states.length} 个状态</span></div><div class="ui-state-grid">${states.map(([id, name, body, caption]) => `<figure class="ui-state-card" id="ui-state-${id}" tabindex="-1"><figcaption>${name}</figcaption><div class="ui-demo">${body}</div><p>${caption}</p></figure>`).join('')}</div></section>`;
   const setupExample = (grade, voice) => {
-    const subjects = ['语 数 科 德 外', '语 数 科 德 外', '语 数 科 德 英 外', '语 数 科 德 英 计 外', '语 数 科 德 英 计 外', '语 数 科 德 英 计 外'];
-    const toggle = voice === null ? '暂未开放' : voice ? '开启' : '关闭';
-    return `<div class="ui-demo-head"><span>起始年级</span><span>四模式共用</span></div><div class="ui-demo-grades">${subjects.map((entry, i) => `<span${grade === i + 1 ? ' class="selected"' : ''}>${i + 1} 年级<small>${entry}</small></span>`).join('')}</div><div class="ui-demo-voice-row"><span>题目配音</span><span class="ui-demo-switch${voice ? ' on' : ''}">${toggle}</span></div>`;
+    // PC 当前只有焦点年级右挂学科；示意不代表实际题库覆盖。
+    const cards = [1, 2, 3, 4].map((n) => `<span${grade === n ? ' class="selected"' : ''}>${n}${grade === n ? '<small>● ◇ ✦</small>' : ''}</span>`).join('');
+    const planned = voice === null ? '' : `<div class="ui-demo-voice-row"><span>题目配音（需求示意，未接入）</span><span class="ui-demo-switch${voice ? ' on' : ''}">${voice ? '开启' : '关闭'}</span></div>`;
+    return `<div class="ui-demo-head"><span>起始年级</span><span>四模式共用</span></div><div class="ui-demo-grades" style="grid-template-columns:repeat(4,minmax(0,1fr))">${cards}</div>${planned}`;
   };
   const setupVariants = [
     ['voice-on', '1–2 年级默认开', setupExample(2, true), '正式需求：任何年级均可手动修改，仅在局前切换。'],
     ['voice-off', '3 年级起默认关', setupExample(3, false), '正式需求：配音设置只对本局生效。'],
-    ['voice-placeholder', 'PC 原型配音占位', setupExample(3, null), '线上 v1.18 只展示入口，不播放题干，也不允许切换。']
+    ['voice-placeholder', 'PC 当前年级页', setupExample(3, null), 'v1.20 代码无配音开关；焦点卡右侧展示实际题库学科，图例仅作结构示意。']
   ];
   /* 题干大图承载作答信息；画面与选项分区。 */
   const stemPictureExample = () => `<svg class="ui-demo-stem-picture" viewBox="0 0 400 188" role="img" aria-label="示意图：三只并排的小鸟"><rect width="400" height="188" rx="12" fill="#e3f3f7"/><path d="M0 140Q110 112 200 145T400 138V188H0Z" fill="#c5e7c5"/>${[76, 190, 304].map((x, i) => `<g transform="translate(${x} 96)"><ellipse rx="36" ry="29" fill="${['#efb655','#79c5b0','#83aee4'][i]}"/><path d="M-11 21v13m18-13v13" stroke="#956238" stroke-width="5" stroke-linecap="round"/><circle cx="12" cy="-13" r="20" fill="${['#efb655','#79c5b0','#83aee4'][i]}"/><circle cx="20" cy="-16" r="3.5" fill="#243e58"/><path d="m30-14 14 7-14 6Z" fill="#e0893f"/><path d="M-23 3Q-5-8 7 4Q-4 19-23 3Z" fill="#fff" fill-opacity=".36"/></g>`).join('')}</svg>`;
@@ -441,16 +440,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const renderUiPage = (page) => {
     const stateClass = { '已存在': 'present', '部分存在': 'partial', '缺失': 'missing', '待确认': 'unknown' }[page.status] || 'unknown';
     const extra = page.extra ? `<div class="ui-page-extra"><strong>${page.extra.title}</strong>${uiPreview(page.extra)}<div>${page.extra.note}</div></div>` : '';
-    const states = page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
+    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面','<img src="../assets/ui/title-cover.webp" alt="游戏开场封面" style="display:block;width:100%;height:auto">','v1.20 代码引用的封面素材；确认后进入四席主界面，线上验收待核实。']])
+      : page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
       : page.id === 'PAGE-07' ? renderStates('共用题面', questionVariants) + renderStates('多人识别', interruptionVariants) : '';
     const links = [
-      page.id === 'PAGE-02' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-03" data-ui-state="voice-placeholder">查看配音占位</button>' : '',
+      page.id === 'PAGE-02' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-03" data-ui-state="voice-placeholder">查看当前年级页</button>' : '',
       UI_QUESTION_PAGES.has(page.id) && page.id !== 'PAGE-07' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-07" data-ui-state="question-image">查看图片题面状态</button>' : '',
       UI_MULTIPLAYER_PAGES.has(page.id) && page.id !== 'PAGE-07' ? '<button type="button" class="ui-variant-link" data-ui-jump="PAGE-07" data-ui-state="player-dropout">查看多人断流状态</button>' : ''
     ].filter(Boolean);
     const components = UI_PAGE_COMPONENT_NOTES[page.id] ? `<div><strong>页内组件与状态：</strong>${UI_PAGE_COMPONENT_NOTES[page.id]}</div>` : '';
     const cue = UI_ANIMATION_CUES[page.id] ? `<p class="ui-page-type ui-animation-cue"><strong>角色动作：</strong>${UI_ANIMATION_CUES[page.id]}</p>` : '';
-    const live = LIVE_LOBBY_UI[page.id] ? `<p class="ui-page-type"><strong>${LIVE_GAME.label}：</strong>${LIVE_LOBBY_UI[page.id]} <a href="${LIVE_GAME.run}">部署记录</a></p>` : '';
+    const live = LIVE_LOBBY_UI[page.id] ? `<p class="ui-page-type"><strong>${['PAGE-01','PAGE-03'].includes(page.id) ? '代码变更' : LIVE_GAME.label}：</strong>${LIVE_LOBBY_UI[page.id]} <a href="${LIVE_GAME.run}">部署记录</a></p>` : '';
     return `<article id="ui-${page.id}" tabindex="-1" class="ui-page-card ${stateClass}${states ? ' has-states' : ''}"><div class="ui-page-figure">${states ? `<span class="ui-thumb-label">工作台布局示意 · 非成品设计</span>${states}` : uiPreview(page)}</div><div class="ui-page-headline"><h4>${page.title}</h4><span class="ui-page-state">${page.status}</span></div><p class="ui-page-type">${page.modes} · ${page.type}</p>${live}${cue}${links.join('')}<details class="ui-page-details"><summary>页面说明与实现依据</summary><div class="ui-page-more"><div><strong>路径：</strong>${page.path}</div><div><strong>说明：</strong>${page.note}</div>${components}<div><strong>依据：</strong>${page.source}</div>${extra}</div></details></article>`;
   };
   const renderUiGroup = (group) => {
