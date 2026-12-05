@@ -1,0 +1,498 @@
+commit 65bfbd2e905880cb7a4f9d1cbccde53d1097766d
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Sat Dec 5 17:43:15 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Sat Dec 5 17:43:15 2026 +0800
+
+    实装湖畔开场与局前配置
+---
+ .../src/assets/ui/lake.jpg"                        | Bin 0 -> 138144 bytes
+ .../src/assets/ui/title-cover.webp"                | Bin 0 -> 1189792 bytes
+ "03_\344\273\243\347\240\201/src/index.html"       |  84 ++++++---
+ .../src/ui/lake-lobby.css"                         |  74 ++++++++
+ "03_\344\273\243\347\240\201/src/ui/lake-lobby.js" | 204 +++++++++++++++++++++
+ 5 files changed, 341 insertions(+), 21 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/lake.jpg" "b/03_\344\273\243\347\240\201/src/assets/ui/lake.jpg"
+new file mode 100644
+index 0000000..cc2b614
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/lake.jpg" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/title-cover.webp" "b/03_\344\273\243\347\240\201/src/assets/ui/title-cover.webp"
+new file mode 100644
+index 0000000..5cb9410
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/title-cover.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 7b58e8d..d389ea4 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -272,6 +272,7 @@ body.touch.portrait #rotateHint{display:flex}
+ #rotateHint h2{font-size:23px;margin:0 0 12px}
+ #rotateHint p{font-size:15px;color:#b5d4f4;margin:5px 0;line-height:1.7}
+ </style>
++<link rel="stylesheet" href="./ui/lake-lobby.css">
+ </head>
+ <body>
+ <!-- 答题期间的秒表走时声：整段循环的真实音效，与 index.html 同目录。
+@@ -311,9 +312,13 @@ body.touch.portrait #rotateHint{display:flex}
+     <div id="floatLayer"></div>
+   </div>
+ 
+-  <div id="menu" class="overlay">
++  <div id="menu" class="overlay" data-lake>
+     <div id="verTag"></div>
+-    <section id="lobbyScreen" tabindex="-1" aria-labelledby="lobbyTitle"></section>
++    <section id="lobbyScreen" tabindex="-1" inert aria-label="玩法"></section>
++    <section id="lakeCover" class="lake-cover" aria-label="年级答题秀开场">
++      <img src="./assets/ui/title-cover.webp" alt="年级答题秀" fetchpriority="high" draggable="false">
++      <button id="lakeStart" class="lake-start" type="button" aria-label="按任意键开始"></button>
++    </section>
+   </div>
+ 
+   <div id="result" class="overlay" style="display:none">
+@@ -335,6 +340,7 @@ body.touch.portrait #rotateHint{display:flex}
+ </div>
+ 
+ <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
++<script src="./ui/lake-lobby.js"></script>
+ <script>
+ /* ============================================================
+    跳跃答题体感游戏 · 单文件原型
+@@ -1604,7 +1610,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.19',         // 1.0 = 轮次档位版；1.1 = 连对/决胜/分关；1.2 = 冠军独享表演；1.3 = 一二年级低龄题库
++  VERSION: '1.20',         // 1.20 = 湖畔开场、四席主界面和三类局前配置卡
+                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
+                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
+                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
+@@ -2222,7 +2228,7 @@ const LOBBY_MODES = [
+ ];
+ const QUIZ_MODE = 1;
+ const LOBBY_GRADES = [1,2,3,4,5,6];
+-const SUBJECT_ICONS = {chinese:'文', math:'数', science:'科', morals:'德', english:'A', computer:'码', extra:'阅'};
++const LAKE_STEPS = new Set(['target','rounds','grade']);
+ const HEIGHT_TARGETS = [[6,'展翅高飞'],[12,'扶摇直上'],[23,'飞上云霄']]; // 暂定档位，仅配置，不接冲顶对局。
+ // 原型节奏：一块砖经过玩家站位约一秒，连续滚动以便错过后还能再选；待实测微调。
+ const SUBJECT_MOTION = { speed: 135, gap: 210, width: 140, jumpMs: 420, hitMs: 185 };
+@@ -2253,6 +2259,7 @@ const Lobby = {
+   init(game) {
+     this.game = game;
+     this.screen = $('lobbyScreen');
++    this.cover = LakeLobby.cover(this.screen,$('lakeCover'),$('lakeStart'),() => this.highlight());
+     this.screen.addEventListener('click', event => {
+       const button = event.target.closest('button[data-action]');
+       if (!button) return;
+@@ -2297,13 +2304,31 @@ const Lobby = {
+     const c = this.config();
+     const phase = this.page === 'setup' ? this.current() : this.page;
+     this.screen.dataset.phase = phase;
++    const lake = phase === 'home' || LAKE_STEPS.has(phase);
++    $('menu').toggleAttribute('data-lake',lake);
++    this.pending = LAKE_STEPS.has(phase) ? c[phase] : null;
++    if (lake) {
++      this.screen.innerHTML = phase === 'home' ? LakeLobby.home(LOBBY_MODES) :
++        LakeLobby.setup(phase,m.name,this.options(),grade => this.available(grade).map(id => ({
++          id, label:SUBJECTS[id].label,
++          isNew:grade > 1 && LakeLobby.firstCoveredGrade(id,LOBBY_GRADES,g => this.available(g)) === grade
++        })));
++      if (phase === 'home') {
++        this.screen.removeAttribute('aria-labelledby');
++        this.screen.setAttribute('aria-label','玩法');
++      } else {
++        this.screen.removeAttribute('aria-label');
++        this.screen.setAttribute('aria-labelledby','lobbyTitle');
++      }
++      this.highlight();
++      return;
++    }
++    this.screen.removeAttribute('aria-label');
++    this.screen.setAttribute('aria-labelledby','lobbyTitle');
+     const head = (title, sub = '', kicker = m.name) => `<div class="lobby-kicker">${kicker}</div><h1 id="lobbyTitle">${title}</h1>${sub ? `<p>${sub}</p>` : ''}`;
+     const back = '<button class="lobby-action" type="button" data-action="back">返回（ESC）</button>';
+     const status = '<p id="lobbyStatus" role="status"></p>';
+-    if (phase === 'home') {
+-      this.screen.innerHTML = head('跳跃答题','','选择玩法') + `<div class="lobby-options">${LOBBY_MODES.map((mode,i) =>
+-        `<button type="button" class="lobby-card lobby-mode ${mode.theme}${i===this.mode?' selected':''}" data-action="mode" data-index="${i}" aria-pressed="${i===this.mode}"><canvas width="190" height="134" aria-hidden="true"></canvas><strong>${mode.name}</strong></button>`).join('')}</div>`;
+-    } else if (phase === 'ready') {
++    if (phase === 'ready') {
+       const instructions = this.replay ? '沿用上一局配置。按玩家键识别，再按一次确认准备。' : '按玩家卡对应的键完成模拟识别，再按一次确认准备。';
+       this.screen.innerHTML = head('体感准备',instructions) + `<div class="lobby-options">${Array.from({length:c.players},(_,i) => {
+         const team = m.theme === 'team' ? `<span class="ready-team ${i<2?'red':'blue'}">${i<2?'红组':'蓝组'}</span>` : '';
+@@ -2326,11 +2351,8 @@ const Lobby = {
+       }));
+       $('lobbyStatus').textContent = `已选 0／${c.players}`;
+     } else {
+-      const labels = { target:'选择胜利数量', rounds:'选择题目数量', grade:'选择起始年级', players:'选择人数' };
+-      this.screen.innerHTML = head(labels[phase], `第 ${this.step+1} 步／共 ${m.steps.length} 步`) + `<div class="lobby-options">${this.options().map(([value,label,sub],i) => {
+-        const icons = phase === 'grade' ? `<span class="lobby-icons">${this.available(value).map(id => `<span class="lobby-icon" title="${SUBJECTS[id].label}">${SUBJECT_ICONS[id] || SUBJECTS[id].label[0]}</span>`).join('')}</span>` : '';
+-        return `<button type="button" class="lobby-card${phase==='grade'?' lobby-grade':''}${value===c[phase]?' selected':''}" data-action="option" data-index="${i}" aria-pressed="${value===c[phase]}"><strong>${label}</strong>${sub?`<small>${sub}</small>`:''}${icons}</button>`;
+-      }).join('')}</div>` + (phase === 'grade' ? '<div class="lobby-voice">题目配音<button type="button" disabled>暂未开放</button></div>' : '') +
++      this.screen.innerHTML = head('选择人数', `第 ${this.step+1} 步／共 ${m.steps.length} 步`) + `<div class="lobby-options">${this.options().map(([value,label,sub],i) =>
++        `<button type="button" class="lobby-card${value===c[phase]?' selected':''}" data-action="option" data-index="${i}" aria-pressed="${value===c[phase]}"><strong>${label}</strong>${sub?`<small>${sub}</small>`:''}</button>`).join('')}</div>` +
+         `<div class="lobby-actions">${back}<button class="lobby-action primary" type="button" data-action="confirm">确认（空格）</button></div>`;
+     }
+     this.screen.querySelectorAll('canvas').forEach(canvas => {
+@@ -2340,21 +2362,28 @@ const Lobby = {
+     (this.screen.querySelector('.selected') || this.screen).focus({preventScroll:true});
+   },
+ 
+-  // 用当前高亮更新焦点，不重建卡片，切换时只播放新选中入口的原型动效。
++  // 新界面只改变焦点；配置在确认时才提交。人数页维持原有即时选择。
+   highlight() {
+-    this.screen.querySelectorAll('button[data-action="mode"],button[data-action="option"]').forEach(button => {
++    const phase = this.screen.dataset.phase;
++    if (phase === 'home' || LAKE_STEPS.has(phase)) {
++      const next = phase === 'home' ? this.mode : this.options().findIndex(([v]) => v === this.pending);
++      LakeLobby.focus(this.screen,phase,next,!this.cover.active());
++      return;
++    }
++    this.screen.querySelectorAll('button[data-action="option"]').forEach(button => {
+       const i = Number(button.dataset.index);
+-      const selected = this.page === 'home' ? i === this.mode : this.options()[i][0] === this.config()[this.current()];
+-      const changed = selected !== button.classList.contains('selected');
++      const selected = this.options()[i][0] === this.config()[this.current()];
+       button.classList.toggle('selected',selected);
+       button.setAttribute('aria-pressed',String(selected));
+-      if (changed && this.page === 'home') this.paintBird(button.querySelector('canvas'),i,selected);
+       if (selected) button.focus({preventScroll:true});
+     });
+   },
+   choose(i) {
+     const option = this.options()[i];
+-    if (option) this.config()[this.current()] = option[0];
++    if (!option) return;
++    const phase = this.current();
++    if (LAKE_STEPS.has(phase)) this.pending = option[0];
++    else this.config()[phase] = option[0];
+   },
+   move(delta) {
+     const clamp = (i,n) => Math.max(0,Math.min(n-1,i));
+@@ -2362,7 +2391,9 @@ const Lobby = {
+     else {
+       const options = this.options();
+       if (!options.length) return;
+-      this.choose(clamp(options.findIndex(([v]) => v === this.config()[this.current()])+delta,options.length));
++      const phase = this.current();
++      const value = LAKE_STEPS.has(phase) ? this.pending : this.config()[phase];
++      this.choose(clamp(options.findIndex(([v]) => v === value)+delta,options.length));
+     }
+     this.highlight();
+   },
+@@ -2375,6 +2406,8 @@ const Lobby = {
+   confirm() {
+     if (this.page === 'home') { this.enter(); return; }
+     if (this.page !== 'setup' || this.current() === 'ready') return;
++    const phase = this.current();
++    if (LAKE_STEPS.has(phase)) this.config()[phase] = this.pending;
+     this.step++;
+     if (this.current() === 'ready') this.resetReady();
+     this.render();
+@@ -2528,7 +2561,16 @@ const Lobby = {
+ 
+   // 局前按键在菜单态消费，避免最后一个准备键或结束选科的空格落入答题阶段。
+   key(event) {
+-    const key = event.key;
++    if (this.cover.handle(event)) return;
++    if (this.page === 'home' || (this.page === 'setup' && LAKE_STEPS.has(this.current()))) {
++      const action = LakeLobby.action(event);
++      if (!action) return;
++      event.preventDefault();
++      if (action === 'left' || action === 'right') this.move(action === 'left' ? -1 : 1);
++      else if (!event.repeat) action === 'back' ? this.back() : this.confirm();
++      return;
++    }
++    const key = event.key || '';
+     const player = CFG.BODY_KEYS.indexOf(key.toLowerCase());
+     if (player >= 0 && (this.page === 'subjects' || (this.page === 'setup' && this.current() === 'ready'))) {
+       event.preventDefault();
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+new file mode 100644
+index 0000000..9c5ece1
+--- /dev/null
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+@@ -0,0 +1,74 @@
++/* 湖畔局前界面：复用游戏的横屏缩放，在其内部使用原型的 1920×1080 坐标。 */
++#menu[data-lake]{background:#c7e6f9 center/cover no-repeat url('../assets/ui/lake.jpg')}
++#menu[data-lake] #verTag{z-index:4;color:#193a6d;background:#f9f1dce8;border-color:#193a6d44;pointer-events:none}
++#menu[data-lake] #lobbyScreen{position:absolute;inset:0;width:100%;height:100%;min-height:0;display:block}
++.lake-stage,.lake-cover{position:absolute;inset:0 auto auto 0;width:1920px;height:1080px;transform:scale(.6666666667);transform-origin:0 0;overflow:hidden;isolation:isolate;color:#03073d;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei UI',sans-serif;--lake-ink:#03073d;--lake-navy:#193a6d;--lake-cream:#f9f1dc;--lake-focus:#0446d5;--lake-ease:cubic-bezier(.2,.72,.26,1)}
++.lake-stage *, .lake-cover *{box-sizing:border-box}
++#lobbyScreen [hidden]{display:none!important}
++.lake-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
++.lake-deck,.lake-seats{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
++.lake-deck-cap{z-index:3}
++.lake-seat{appearance:none;position:absolute;left:calc(var(--x) - 207.5px);top:316px;width:415px;height:583px;z-index:1;isolation:isolate;pointer-events:none;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;outline:none;--desk:425px;--plate:330px;--p-shell:path('M18 550V327C18 238 87.357 184 207.5 184C327.643 184 397 238 397 327V550Q397 583 362 583H53Q18 583 18 550Z');--p-window:path('M33 523V343C33 254 96.867 200 207.5 200C318.133 200 382 254 382 343V523Q382 556 347 556H68Q33 556 33 523Z');--p-rim:path('M25 543V334C25 245 91.795 191 207.5 191C323.205 191 390 245 390 334V543Q390 576 355 576H60Q25 576 25 543Z');--p-hill:path('M33 400Q207.5 351 382 400V429H33Z');--p-horizon:path('M35 401Q207.5 352 380 401');--p-board:path('M18 439Q24 425 46 425H369Q391 425 397 439V550Q397 583 362 583H53Q18 583 18 550Z');--p-lip:path('M36 433Q41 430 59 430H356Q374 430 379 433');--p-line:path('M59 438H356')}
++.lake-seat[aria-checked='true']{z-index:2;--desk:461px;--plate:356px;--p-shell:path('M0 550V143C0 54 75.945 0 207.5 0C339.055 0 415 54 415 143V550Q415 583 380 583H35Q0 583 0 550Z');--p-window:path('M15 523V159C15 70 85.455 16 207.5 16C329.545 16 400 70 400 159V523Q400 556 365 556H50Q15 556 15 523Z');--p-rim:path('M7 543V150C7 61 80.383 7 207.5 7C334.617 7 408 61 408 150V543Q408 576 373 576H42Q7 576 7 543Z');--p-hill:path('M15 436Q207.5 387 400 436V465H15Z');--p-horizon:path('M17 437Q207.5 388 398 437');--p-board:path('M0 475Q6 461 28 461H387Q409 461 415 475V550Q415 583 380 583H35Q0 583 0 550Z');--p-lip:path('M18 469Q23 466 41 466H374Q392 466 397 469');--p-line:path('M41 474H374')}
++.lake-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
++.lake-arc>path{transition:d 360ms var(--lake-ease),stroke 220ms,stroke-width 220ms,fill 220ms}
++.lake-arc .p-shell{d:var(--p-shell)}.lake-arc .p-window{d:var(--p-window)}.lake-arc .p-rim{d:var(--p-rim)}.lake-arc .p-hill{d:var(--p-hill)}.lake-arc .p-horizon{d:var(--p-horizon)}.lake-arc .p-board{d:var(--p-board)}.lake-arc .p-lip{d:var(--p-lip)}.lake-arc .p-line{d:var(--p-line)}
++.lake-arc .lake-hit{pointer-events:fill}
++.lake-shadow{transform:translateY(9px);filter:blur(10px);fill:#2a472f40}.lake-thick{transform:translateY(10px);fill:#bca879}.lake-outline{fill:none;stroke:#fffff0;stroke-width:3}.lake-arc .p-rim{fill:none;stroke:#fffff878;stroke-width:2}
++.lake-seat[aria-checked='true'] .lake-outline{stroke:var(--lake-focus);stroke-width:9}.lake-seat[aria-checked='true'] .p-rim{stroke:#f5fefd;stroke-width:3}.lake-seat[aria-checked='true'] .lake-thick{fill:#143f96}
++.lake-scene{position:absolute;left:15px;right:15px;top:19px;height:calc(var(--desk) - 19px);overflow:hidden;pointer-events:none;transition:height 360ms var(--lake-ease)}
++.lake-seat[aria-checked='true'] .lake-scene::before{content:'';position:absolute;inset:auto 0 -12px;height:36px;background:radial-gradient(ellipse 112px 18px at 50% 50%,#2650854a,#335d8b29 64%,transparent 95%)}
++.lake-seat[data-index='3'][aria-checked='true'] .lake-scene::before{background:radial-gradient(ellipse 68px 16px at calc(50% - 89px) 50%,#26508542,transparent 92%),radial-gradient(ellipse 68px 16px at calc(50% + 89px) 50%,#26508542,transparent 92%)}
++.lake-bird{position:absolute;width:var(--size);height:var(--size);left:calc(50% + var(--dx));bottom:var(--crop);max-width:none;transform:translateX(-50%);transition:width 360ms var(--lake-ease),height 360ms var(--lake-ease),left 360ms var(--lake-ease),bottom 360ms var(--lake-ease)}
++.lake-seat[aria-checked='true'] .lake-bird{width:var(--full);height:var(--full);left:calc(50% + var(--fx));bottom:var(--feet)}
++.lake-sign{position:absolute;top:486px;left:50%;transform:translateX(-50%);width:var(--plate);height:82px;padding:0 17px 0 93px;display:flex;align-items:center;justify-content:center;border-radius:41px;background:linear-gradient(#fffbef,var(--lake-cream));box-shadow:inset 0 0 0 2px #fffdf2,0 8px 0 #d7bd86,0 11px 7px #6f572d33;color:var(--lake-ink);white-space:nowrap;font-size:46px;font-weight:bold;line-height:1;transition:width 360ms var(--lake-ease),box-shadow 220ms}
++.lake-seat[aria-checked='true'] .lake-sign{background:linear-gradient(#fff08b,#ffdb50 60%,#ffd639);box-shadow:inset 0 0 0 2px #ffeca2,0 8px 0 #d6a232,0 11px 7px #6f572d33}
++.lake-emblem{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(#ffedaa,#f4d570);box-shadow:inset 0 0 0 2.5px #fff8db,0 2px 0 #ceb681;color:var(--lake-navy)}
++.lake-seat[aria-checked='true'] .lake-emblem{background:linear-gradient(#3484e3,#124b9f);box-shadow:inset 0 0 0 2.5px #edf8ff,0 2px 0 #0b3276;color:#f5fefd}.lake-emblem svg{width:var(--icon);height:var(--icon);overflow:visible}
++/* 数值卡只显示本步的决策；原有流程继续由 Lobby 负责。 */
++.lake-setup{display:grid;align-content:start;justify-items:center;padding-top:244px;gap:68px;--columns:3;--card-width:432px;--card-gap:72px;background:linear-gradient(180deg,#f5fefd88,#fbf3debb 40%,#d3e5bd99 100%)}
++.lake-setup[data-kind='rounds']{--columns:4;--card-width:356px;--card-gap:52px}
++.lake-head{display:grid;justify-items:center;gap:20px}
++#lobbyScreen .lake-mode{display:grid;place-items:center;min-height:64px;margin:0;color:var(--lake-navy);font-size:34px;line-height:1.1;font-weight:750;letter-spacing:.04em}
++#lobbyScreen .lake-head h1{margin:0;color:var(--lake-ink);font-size:88px;line-height:104px;font-weight:900;letter-spacing:0;text-shadow:none}
++.lake-options{display:grid;grid-template-columns:repeat(var(--columns),var(--card-width));justify-content:center;gap:var(--card-gap);width:100%}
++.lake-option{appearance:none;position:relative;display:grid;place-content:center;justify-items:center;gap:26px;min-width:0;height:320px;padding:25px 18px;border:0;border-radius:48px;outline:none;background:var(--lake-cream);box-shadow:0 7px 0 #e6cb85,0 11px 12px #193a6d1a;transform-origin:50% 78%;cursor:pointer;font:inherit}
++.lake-option[aria-checked='true']{z-index:2;outline:8px solid var(--lake-focus);transform:translateY(-11px) scale(1.018)}
++.lake-number{color:var(--lake-ink);font:900 124px/.99 'Segoe UI','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
++.lake-number small{padding-left:10px;color:var(--lake-navy);font:800 42px/1 'Microsoft YaHei UI','Microsoft YaHei',sans-serif}.lake-sub{font-size:38px;line-height:1.2;font-weight:800;color:var(--lake-navy)}
++/* 年级卡同底沿，预留焦点卡侧挂空间；学科图标不受点击或焦点控制。 */
++.lake-setup[data-kind='grade']{display:block;padding:0;background:#fbf3de55}
++.lake-setup[data-kind='grade'] .lake-head{position:absolute;top:100px;left:112px;justify-items:start;gap:7px}
++#lobbyScreen .lake-setup[data-kind='grade'] .lake-mode{min-height:36px;font-size:30px;font-weight:700;letter-spacing:0}
++#lobbyScreen .lake-setup[data-kind='grade'] .lake-head h1{font-size:49px;line-height:60px;font-weight:850}
++.lake-setup[data-kind='grade'] .lake-options{position:absolute;inset:0;display:block;pointer-events:none}
++.lake-setup[data-kind='grade'] .lake-option{position:absolute;left:var(--grade-x);bottom:298px;width:244px;height:376px;padding:0;display:block;border-radius:44px;background:none;box-shadow:none;outline:0;transform:none;pointer-events:auto;transition:left 260ms var(--lake-ease),width 260ms var(--lake-ease),height 260ms var(--lake-ease)}
++.lake-setup[data-kind='grade'] .lake-option[aria-checked='true']{width:314px;height:480px}
++.lake-options.lake-page-swap .lake-option{transition:none}
++.lake-grade-face{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:#e6e0c6;box-shadow:inset 0 0 0 3px #fff8dcad,0 9px 0 #7e816055;isolation:isolate}
++.lake-option[aria-checked='true'] .lake-grade-face{background:#fbf3de;box-shadow:inset 0 0 0 8px var(--lake-focus),0 9px 0 #9e8b6266,0 12px 20px #193a6d27}
++.lake-land{position:absolute;inset:10px 10px auto;width:calc(100% - 20px);height:41%;border-radius:34px 34px 0 0;color:#dbe9d8;background:currentColor}.lake-land path{fill:#bad7bd}
++.lake-option[aria-checked='true'] .lake-land{inset:auto 9px 9px;width:calc(100% - 18px);height:63%;border-radius:0 0 34px 34px;background:none;color:#d8ebf2}
++.lake-option[aria-checked='true'] .lake-land path:first-child{fill:currentColor}.lake-option[aria-checked='true'] .lake-land path:nth-child(2){fill:#c7dfc7}.lake-option[aria-checked='true'] .lake-land path:last-child{fill:none;stroke:#fbf7e4;stroke-width:3}
++.lake-setup[data-kind='grade'] .lake-number{position:absolute;z-index:1;left:0;right:0;top:36%;display:grid;justify-items:center;gap:7px;font-size:104px;line-height:.95;color:#355477}
++.lake-setup[data-kind='grade'] .lake-number small{padding:0;font-size:33px;line-height:1.15;color:inherit}
++.lake-setup[data-kind='grade'] .lake-option[aria-checked='true'] .lake-number{top:14px;font-size:116px;gap:5px}.lake-setup[data-kind='grade'] .lake-option[aria-checked='true'] .lake-number small{font-size:36px;color:var(--lake-navy)}
++.lake-mascot,.lake-ok,.lake-subjects,.lake-grade-foot{display:none}
++.lake-option[aria-checked='true'] .lake-mascot{position:absolute;display:block;bottom:42px;left:50%;width:246px;height:246px;transform:translateX(-50%);object-fit:contain}
++.lake-option[aria-checked='true'] .lake-grade-foot{display:block;position:absolute;left:50%;bottom:37px;width:178px;height:20px;border-radius:50%;transform:translateX(-50%);background:#526e6555}
++.lake-option[aria-checked='true'] .lake-ok{position:absolute;display:grid;place-items:center;left:50%;bottom:-41px;width:82px;height:82px;border:3px solid var(--lake-navy);border-radius:50%;transform:translateX(-50%);background:#fff9e9;box-shadow:0 0 0 4px #f7edcf,0 6px 0 3px #c9b481;color:var(--lake-navy);font:900 26px/1 'Segoe UI',sans-serif}
++.lake-option[aria-checked='true'] .lake-subjects{position:absolute;display:grid;left:calc(100% + 31px);top:18px;width:245px;height:417px;padding:24px 24px 20px;grid-template-rows:repeat(4,68px);grid-template-columns:repeat(2,68px);grid-auto-flow:column;gap:32px 38px;justify-content:center;align-content:center;border-radius:39px;background:var(--lake-cream);box-shadow:inset 0 0 0 2px #fcf5e4,0 10px 0 #a8916466;color:var(--lake-navy);pointer-events:none}
++.lake-subjects::before{content:'';position:absolute;left:-32px;top:32px;bottom:45px;width:42px;border-radius:0 21px 21px 0;background:#efe2bc}
++.lake-subject{position:relative;display:grid;place-items:center;border:2px solid #d6e2d7;border-radius:50%;background:#f8fcf5}
++.lake-subject svg{width:47px;height:47px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
++.lake-subject.is-new::after{content:'';position:absolute;right:-4px;top:-4px;width:24px;height:24px;border-radius:50%;background:linear-gradient(#614518,#614518) center/11px 2px no-repeat,linear-gradient(#614518,#614518) center/2px 11px no-repeat,#ffd639;box-shadow:0 0 0 2px #fff4ce}
++@keyframes lake-panel-in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
++@media(prefers-reduced-motion:no-preference){.lake-option.lake-panel-swap[aria-checked='true'] .lake-subjects{animation:lake-panel-in 145ms 235ms both var(--lake-ease)}}
++/* 封面上的片名和提示已画入原图；仅在原图按钮位置提供真实点击热区。 */
++.lake-cover{z-index:30;background:#c7e6f9;transition:opacity 250ms ease-out}
++.lake-cover[hidden]{display:none}
++.lake-cover[data-leaving]{opacity:0;pointer-events:none}
++.lake-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
++.lake-start{position:absolute;left:27.2%;top:86.1%;width:45%;height:9.6%;border:0;border-radius:999px;background:transparent;padding:0;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
++.lake-start:active{background:#193a6d19}
++@media(prefers-reduced-motion:reduce){.lake-stage *, .lake-cover{transition:none!important}.lake-option[aria-checked='true']{transform:none}}
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+new file mode 100644
+index 0000000..af9027b
+--- /dev/null
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+@@ -0,0 +1,204 @@
++/* 湖畔局前绘制层：流程、配置和题库继续由游戏入口管理。 */
++const LakeLobby = (() => {
++  'use strict';
++  const birds = './assets/characters/official-turnarounds/';
++  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
++  const seatArt = [
++    ['summit','step','0.5 -0.5 64 64',322.5,41.6,[[1,273.92,399.872,-103.79,4.438,0,0]]],
++    ['quiz','bolt','0 -0.5 64 64',748.5,39.04,[[3,273.92,399.872,-103.255,5.219,.535,.781]]],
++    ['school','cap','0 0 64 64',1174.5,37.44,[[2,267.776,399.872,-97.801,5.219,.2615,.3905]]],
++    ['teams','team','0 3 64 64',1596.5,35.52,[[4,249.856,312.32,-93.208,5.39,-70.756,-88.695],[2,222.208,312.32,-81.158,5.39,71.717,89.305]]]
++  ];
++  const arcColors = {
++    summit:['#fffae6','#f6e3a3','#dfcaa1'], quiz:['#f4fcfd','#c5e4f6','#92bbdb'],
++    school:['#f1f8e6','#d5e8cc','#afcfb9'], teams:['#f7eff7','#e6d9ee','#cbbad6'],
++    cream:['#fffeed','#f9f1dc','#f9f0d7','#ead7ad'], desk:['#fffceb','#fcf5e0','#f9f1dc','#e9d8b3'],
++    deck:['#486c92','#2a527c','#193a6d'], foot:['#254b77','#173456'], top:['#ffffeb','#f9f1dc','#f5e8c7','#d9c397']
++  };
++  const modeIcons = {
++    step:'<path fill="currentColor" d="M7 45h13V34h13V23h13V12h12v42H7z"/><path d="M12 31 34 9M23 9h11v11" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
++    bolt:'<path fill="currentColor" d="M34 4 13 34q-2 3 2 3h14l-4 20q-.5 4 3 1l26-31q2-3-2-3H38l4-17q1-5-8-3Z"/><path d="M11 13h8M15 9v8m35 28h10m-5-5v10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
++    cap:'<path fill="currentColor" d="m2 24 30-15 30 15-30 15Zm12 13 18 9 18-9v11q-18 12-36 0z"/><path d="M58 28v17m0-1-3 7h6z" stroke="currentColor" stroke-width="3" fill="currentColor" stroke-linecap="round"/>',
++    team:'<path fill="currentColor" d="M4 17h20q4 0 4 4v13q0 4-4 4H13l-7 5v-5H4q-4 0-4-4V21q0-4 4-4Zm36 0h20q4 0 4 4v13q0 4-4 4h-2v5l-7-5H40q-4 0-4-4V21q0-4 4-4Z"/><path d="M26 50h12m-12 0 4-4m8 4-4 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>'
++  };
++  const subjectIcons = {
++    chinese:'<path d="M16 8c-3-3-8-4-13-3v20c5-1 10 0 13 3 3-3 8-4 13-3V5c-5-1-10 0-13 3v20M7 11c2 0 4 .5 5.5 1.5M7 16c2 0 4 .5 5.5 1.5M19.5 12.5C21 11.5 23 11 25 11M19.5 17.5C21 16.5 23 16 25 16"/>',
++    math:'<rect x="3" y="3" width="26" height="26" rx="5"/><path d="M7 10h7m-3.5-3.5v7m8-3.5h7M8 19l5 5m0-5-5 5m11-4h6m-6 4h6"/>',
++    science:'<path d="M11 4h10m-8 0v8L5 25a2 2 0 0 0 2 3h18a2 2 0 0 0 2-3l-8-13V4M9 19c3 1.3 5.5 1.3 8 0s4.5-1.3 6 0m-11 5h.1m7-.5h.1"/>',
++    morals:'<path d="M16 27S4 20.2 4 12a6.4 6.4 0 0 1 12-3 6.4 6.4 0 0 1 12 3c0 8.2-12 15-12 15Z"/>',
++    english:'<path d="M9 4h14a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6H12l-6 4v-5a5.5 5.5 0 0 1-3-5v-9a6 6 0 0 1 6-6Z"/><path d="m11 19 5-11 5 11m-8.5-3.5h7"/>',
++    computer:'<rect x="3" y="4" width="26" height="19" rx="4"/><path d="M3 19h26m-13 4v5m-6 0h12"/>',
++    extra:'<circle cx="16" cy="16" r="12"/><path d="m21.5 10.5-3 8-8 3 3-8 8-3Z"/>'
++  };
++  const setupLabels = {target:['选择目标台阶数','级'], rounds:['选择题目数量','题'], grade:['选择起始年级','年级']};
++
++  // 从静态 SVG 定义生成共用的席位材质，避免在四个按钮中重复数据。
++  function defs() {
++    const stops = {cream:[0,.42,.78,1], desk:[0,.19,.7,1], deck:[0,.32,1], top:[0,.68,.81,1]};
++    return `<svg class="lake-defs" aria-hidden="true"><defs>${Object.entries(arcColors).map(([id,colors]) =>
++      `<linearGradient id="lake-${id}" x2="0" y2="1">${colors.map((color,i) => `<stop offset="${(stops[id] || (colors.length === 2 ? [0,1] : [0,.59,.87]))[i]}" stop-color="${color}"/>`).join('')}</linearGradient>`).join('')}
++      <radialGradient id="lake-glow" cx=".46" cy=".43" r=".48"><stop stop-color="#fffff9" stop-opacity=".94"/><stop offset=".62" stop-color="#fffff9" stop-opacity=".38"/><stop offset="1" stop-color="#fffff9" stop-opacity="0"/></radialGradient>
++      <filter id="lake-ground" x="-.1" y="-1" width="1.2" height="3"><feGaussianBlur stdDeviation="23"/></filter></defs></svg>`;
++  }
++
++  // 使用仓库现有的正式角色正面图；不同席位只调整构图，不修改图片。
++  function birdImage([id,size,full,crop,feet,dx,fx]) {
++    return `<img class="lake-bird" src="${birds}角色${id}_正面.png" alt="" draggable="false" style="--size:${size}px;--full:${full}px;--crop:${crop}px;--feet:${feet}px;--dx:${dx}px;--fx:${fx}px">`;
++  }
++
++  // 四席沿用原型的轮廓和图标，按钮动作交回 Lobby。
++  function home(modes) {
++    return `<div class="lake-stage">${defs()}
++      <svg class="lake-deck" viewBox="0 0 1920 1080" aria-hidden="true">
++        <ellipse cx="960" cy="952" rx="865" ry="40" fill="#26421e" opacity=".32" filter="url(#lake-ground)"/>
++        <path d="M117 867H1803Q1816 875 1816 890L1808 929Q1804 951 1776 951H144Q116 951 112 929L104 890Q103 875 117 867Z" fill="url(#lake-deck)"/><path d="M109 910Q117 935 146 935H1774Q1803 935 1811 910L1808 929Q1804 951 1776 951H144Q116 951 112 929Z" fill="url(#lake-foot)"/>
++        <path d="M105 883Q105 870 120 858L141 844Q151 839 169 839H1751Q1769 839 1779 844L1800 858Q1815 870 1815 883Q1815 904 1793 913L1781 916H139L127 913Q105 904 105 883Z" fill="url(#lake-top)"/><path d="M124 882Q116 895 143 903H1777Q1801 901 1798 884" fill="none" stroke="#fffdebbf" stroke-width="2.5"/><path d="M142 925H1778" stroke="#85aed485" stroke-width="2"/>
++      </svg>
++      <div class="lake-seats" role="radiogroup" aria-label="玩法">${seatArt.map(([id,icon,view,x,iconSize,characters],i) => `
++        <button type="button" class="lake-seat" role="radio" aria-checked="false" tabindex="-1" data-action="mode" data-index="${i}" style="--x:${x}px;--icon:${iconSize}px">
++          <svg class="lake-arc" viewBox="0 0 415 583" aria-hidden="true"><path class="p-shell lake-shadow"/><path class="p-shell lake-thick"/><path class="p-shell lake-hit" fill="url(#lake-cream)"/><path class="p-window" fill="url(#lake-${id})" stroke="#7468482b" stroke-width="2"/><path class="p-window" fill="url(#lake-glow)"/><path class="p-hill" fill="#fafefb38"/><path class="p-horizon" fill="none" stroke="#ffffff52" stroke-width="2"/></svg>
++          <span class="lake-scene" aria-hidden="true">${characters.map(birdImage).join('')}</span>
++          <svg class="lake-arc" viewBox="0 0 415 583" aria-hidden="true"><path class="p-board" fill="url(#lake-desk)"/><path class="p-lip" fill="none" stroke="#fffffbeb" stroke-width="3" stroke-linecap="round"/><path class="p-line" fill="none" stroke="#9b7d412e" stroke-width="2"/><path class="p-shell lake-outline"/><path class="p-rim"/></svg>
++          <span class="lake-sign"><span class="lake-emblem" aria-hidden="true"><svg viewBox="${view}">${modeIcons[icon]}</svg></span>${modes[i].name}</span>
++        </button>`).join('')}</div>
++      <svg class="lake-deck lake-deck-cap" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M155 907H1765" stroke="#fffde892" stroke-width="2"/></svg>
++    </div>`;
++  }
++
++  // 从实际题库覆盖生成图标与无障碍描述；基础年级不标新增。
++  function gradeCard(number, grade, meta) {
++    const subjects = meta.map(({id,label,isNew}) => `<span class="lake-subject${isNew ? ' is-new' : ''}" data-subject="${id}"><svg viewBox="0 0 32 32">${subjectIcons[id]}</svg></span>`).join('');
++    return `<span class="lake-grade-face"><svg class="lake-land" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52Q150-22 300 52V300H0Z"/><path d="M0 246Q135 183 300 230V300H0Z"/><path d="M0 275Q153 208 300 264"/></svg><span class="lake-grade-foot" aria-hidden="true"></span>${number}<img class="lake-mascot" src="${birds}角色3_正面.png" alt="" draggable="false"></span>
++      <span class="lake-ok" aria-hidden="true">OK</span>${subjects ? `<span class="lake-subjects" aria-hidden="true">${subjects}</span><span hidden id="lake-subjects-${grade}">答题科目：${meta.map(({label,isNew}) => `${isNew ? '新增' : ''}${label}`).join('、')}</span>` : ''}`;
++  }
++
++  // 同一套大卡接收既有档位，这里不保存配置或决定下一页。
++  function setup(phase, mode, options, gradeMeta) {
++    const [title,unit] = setupLabels[phase];
++    return `<div class="lake-stage lake-setup" data-kind="${phase}"><header class="lake-head"><p class="lake-mode">${mode}</p><h1 id="lobbyTitle">${title}</h1></header>
++      <div class="lake-options" role="radiogroup" aria-labelledby="lobbyTitle">${options.map(([value,label],i) => {
++        const number = `<span class="lake-number">${value}<small>${unit}</small></span>`;
++        const detail = phase === 'target' ? `<span class="lake-sub">${label}</span>` : '';
++        const meta = phase === 'grade' ? gradeMeta(value) : [];
++        const description = meta.length ? ` aria-describedby="lake-subjects-${value}"` : '';
++        return `<button class="lake-option" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="${value}${unit}${phase === 'target' ? ` · ${label}` : ''}"${description} data-action="option" data-index="${i}">${phase === 'grade' ? gradeCard(number,value,meta) : number + detail}</button>`;
++      }).join('')}</div></div>`;
++  }
++
++  // 四张完整年级卡共用底沿；只为当前焦点预留挂件宽度。
++  function placeGrades(group, nodes, next, previous) {
++    const count = Math.min(4,nodes.length), side = 244, main = 314, panel = 245, join = 31, gap = 72;
++    const startFor = i => Math.max(0,Math.min(i-1,nodes.length-count));
++    const start = startFor(next), changed = previous < 0 || start !== startFor(previous);
++    if (changed) group.classList.add('lake-page-swap');
++    let x = (1920 - main - side*(count-1) - join - panel - gap*(count-1))/2;
++    nodes.forEach((node,i) => {
++      node.hidden = i < start || i >= start + count;
++      node.classList.toggle('lake-panel-swap', !changed && i === next);
++      if (node.hidden) return;
++      node.style.setProperty('--grade-x', `${x}px`);
++      x += (i === next ? main+join+panel : side) + gap;
++    });
++    return changed ? (previous < 0 ? 0 : Math.sign(start-startFor(previous))) : 0;
++  }
++
++  // 交接焦点时从当前帧接续回弹，连按不会排队。
++  function bounce(card, from, entering) {
++    for (const motion of card.getAnimations()) motion.cancel();
++    const to = entering ? 'translateY(-11px) scale(1.018)' : 'translateY(0) scale(1)';
++    card.animate(entering ? [
++      {transform:from,offset:0}, {transform:'translateY(3px) scale(1.022,.93)',offset:.16},
++      {transform:'translateY(-18px) scale(.99,1.045)',offset:.4}, {transform:'translateY(-8px) scale(1.02,.98)',offset:.64},
++      {transform:'translateY(-13px) scale(1.014,1.023)',offset:.82}, {transform:to,offset:1}
++    ] : [{transform:from},{transform:'translateY(1px) scale(1.01,.983)',offset:.62},{transform:to}],
++    {duration:entering ? 350 : 195,easing:'ease-out'});
++  }
++
++  // 通过实际按钮承接焦点；隐藏的年级卡和学科图标不进入 Tab 顺序。
++  function focus(screen, phase, next, moveFocus = true) {
++    const nodes = [...screen.querySelectorAll('button[role="radio"]')];
++    if (!nodes[next]) return;
++    const previous = nodes.findIndex(node => node.getAttribute('aria-checked') === 'true');
++    const group = nodes[next].parentElement;
++    const grade = phase === 'grade';
++    const direction = grade && next !== previous ? placeGrades(group,nodes,next,previous) : 0;
++    const animate = !grade && phase !== 'home' && next !== previous && previous >= 0 && !reduced.matches && typeof nodes[next].animate === 'function';
++    const poses = animate ? [nodes[previous],nodes[next]].map(node => getComputedStyle(node).transform) : [];
++    nodes.forEach((node,i) => {
++      node.setAttribute('aria-checked',String(i === next));
++      node.tabIndex = Number(i === next) - 1;
++    });
++    if (group.classList.contains('lake-page-swap')) {
++      void group.offsetWidth;
++      group.classList.remove('lake-page-swap');
++      if (direction && !reduced.matches && typeof group.animate === 'function') {
++        for (const motion of group.getAnimations()) motion.cancel();
++        group.animate([{transform:`translateX(${direction*46}px)`},{transform:'translateX(0)'}],{duration:230,easing:'cubic-bezier(.2,.72,.26,1)'});
++      }
++    }
++    if (animate) {
++      bounce(nodes[previous],poses[0],false);
++      bounce(nodes[next],poses[1],true);
++    }
++    if (moveFocus) nodes[next].focus({preventScroll:true});
++  }
++
++  // 新页面的遥控器映射不改变原人数、准备、跳跃选科的键位。
++  function action(event) {
++    if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing || event.keyCode === 229) return null;
++    switch (event.key) {
++      case 'ArrowLeft': return 'left';
++      case 'ArrowRight': return 'right';
++      case 'Enter': case 'OK': case 'Accept': case 'Select': case ' ': case 'Space': case 'Spacebar': return 'confirm';
++      case 'Escape': case 'Backspace': case 'BrowserBack': case 'GoBack': case 'Back': case 'Return': return 'back';
++      default: return ({37:'left',39:'right',13:'confirm',32:'confirm',8:'back',27:'back',461:'back',10009:'back'})[event.keyCode] || null;
++    }
++  }
++
++  // 封面独占输入；持续按住用于开场的键，不会在主界面再次生效。
++  function cover(screen, coverNode, button, onFinish) {
++    const held = new Set();
++    let phase = 'cover';
++    const keyId = event => event.code && event.code !== 'Unidentified' ? event.code : (event.keyCode || event.key);
++    const finish = () => {
++      phase = 'done';
++      coverNode.hidden = true;
++      screen.inert = false;
++      onFinish();
++    };
++    const dismiss = () => {
++      if (phase !== 'cover') return;
++      phase = 'leaving';
++      coverNode.dataset.leaving = '';
++      if (reduced.matches) finish();
++      else window.setTimeout(finish,250);
++    };
++    button.addEventListener('click',dismiss);
++    window.addEventListener('keyup',event => held.delete(keyId(event)));
++    window.addEventListener('blur',() => held.clear());
++    button.focus({preventScroll:true});
++    return {
++      active: () => phase !== 'done',
++      handle(event) {
++        const id = keyId(event);
++        if (held.has(id)) { event.preventDefault(); return true; }
++        if (phase === 'done') return false;
++        if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing || event.keyCode === 229) return true;
++        event.preventDefault();
++        const remote = action(event);
++        if (event.shiftKey || remote === 'back') return true;
++        const wake = remote || ['ArrowUp','ArrowDown'].includes(event.key) || [38,40].includes(event.keyCode) || Array.from(event.key || '').length === 1;
++        if (wake && id != null) held.add(id);
++        if (wake && !event.repeat) dismiss();
++        return true;
++      }
++    };
++  }
++
++  // 新增从题库首个包含该科目的年级推出，不依赖原型的固定门槛。
++  function firstCoveredGrade(subject,grades,available) {
++    for (const grade of grades) if (available(grade).includes(subject)) return grade;
++    return null;
++  }
++  return {home,setup,focus,cover,action,firstCoveredGrade};
++})();
