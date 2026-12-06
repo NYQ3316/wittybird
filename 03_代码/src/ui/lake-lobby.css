@@ -1,6 +1,6 @@
 /* 湖畔局前界面：复用游戏的横屏缩放，在其内部使用原型的 1920×1080 坐标。 */
 #menu[data-lake]{background:#c7e6f9 center/cover no-repeat url('../assets/ui/lake.jpg')}
-#menu[data-lake] #verTag{z-index:4;color:#193a6d;background:#f9f1dce8;border-color:#193a6d44;pointer-events:none}
+#menu[data-lake] #verTag{z-index:4;right:30px;top:24px;font-size:19.5px;padding:3px 13.5px;letter-spacing:1.5px;border-radius:15px;color:#193a6d;background:#f9f1dce8;border-color:#193a6d44;pointer-events:none}
 #menu[data-lake] #lobbyScreen{position:absolute;inset:0;width:100%;height:100%;min-height:0;display:block}
 .lake-stage,.lake-cover{position:absolute;inset:0 auto auto 0;width:1920px;height:1080px;transform:scale(.6666666667);transform-origin:0 0;overflow:hidden;isolation:isolate;color:#03073d;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei UI',sans-serif;--lake-ink:#03073d;--lake-navy:#193a6d;--lake-cream:#f9f1dc;--lake-focus:#0446d5;--lake-ease:cubic-bezier(.2,.72,.26,1)}
 .lake-stage *, .lake-cover *{box-sizing:border-box}
