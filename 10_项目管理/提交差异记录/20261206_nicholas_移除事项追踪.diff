@@ -1,0 +1,178 @@
+commit dc2c441e019fbac713e01891a143b19a4aebfba5
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Sun Dec 6 14:20:23 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Sun Dec 6 14:20:23 2026 +0800
+
+    移除工作台事项追踪模块
+---
+ .../src/workbench/data.js"                         | 24 ++-----
+ .../src/workbench/index.html"                      | 78 ++--------------------
+ 2 files changed, 9 insertions(+), 93 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/data.js" "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+index 07cc9aa..a78f7bb 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+@@ -1,5 +1,5 @@
+ /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
+-const WORKBENCH_VERSION = '0.2.19';
++const WORKBENCH_VERSION = '0.2.20';
+ const LIVE_GAME = { version: '1.19', label: '网页 PC v1.19', commit: '同版发布', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+ const PROJECT_META = {
+   name: '跳跃答题体感游戏',
+@@ -587,19 +587,8 @@ document.addEventListener('DOMContentLoaded', () => {
+   });
+   resource.before(section);
+ 
+-  const toolbar = document.querySelector('.toolbar');
+-  const summary = document.querySelector('.summary-grid');
+   const project = document.querySelector('.project-strip');
+-  const tabs = document.getElementById('categoryTabs');
+-  const grid = document.getElementById('itemGrid');
+-  const empty = document.getElementById('emptyState');
+-  if (!toolbar || !summary || !project || !tabs || !grid || !empty) return;
+-
+-  const tracker = document.createElement('section');
+-  tracker.id = 'trackerPanel';
+-  tracker.setAttribute('aria-label', '事项追踪');
+-  toolbar.before(tracker);
+-  tracker.append(summary, toolbar, tabs, grid, empty);
++  if (!project) return;
+ 
+   const dashboard = document.createElement('section');
+   dashboard.className = 'module-dashboard';
+@@ -609,10 +598,6 @@ document.addEventListener('DOMContentLoaded', () => {
+   const requirementDistribution = REQUIREMENT_STATES.map(({ label, color }) => ({
+     label, color, count: requirementItems.filter((item) => item[1] === label).length
+   }));
+-  const trackerDistribution = [
+-    [STATUS.VERIFIED, 'done'], [STATUS.DONE, 'complete'], [STATUS.ACTIVE, 'partial'],
+-    [STATUS.TODO, 'missing'], [STATUS.LATER, 'unknown']
+-  ].map(([label, color]) => ({ label, color, count: ITEMS.filter((item) => item.status === label).length }));
+   const distribution = (items, total) => `
+     <span class="module-distribution" aria-hidden="true">${items.map(({ count, color }) => `<span class="module-segment ${color}" style="flex:${count}"></span>`).join('')}</span>
+     <span class="module-legend">${items.map(({ label, count, color }) => `<span class="module-stat ${color}">${label} <b>${count}</b></span>`).join('')}</span>
+@@ -624,8 +609,7 @@ document.addEventListener('DOMContentLoaded', () => {
+     <button type="button" class="module-card" data-panel="requirementTree"><span class="module-kicker">REQUIREMENTS</span><strong>全局需求树</strong><span class="module-intro">${REQUIREMENT_TREE.length} 个模块 · ${requirementCount} 项需求</span>${distribution(requirementDistribution, requirementCount)}<span class="module-note">对照 ${LIVE_GAME.label} · 主机移植另计</span><small>查看需求与实现状态 →</small></button>
+     <button type="button" class="module-card" data-panel="uiPageOverview"><span class="module-kicker">UI PAGE MAP</span><strong>UI 页面总览</strong><span class="module-intro">${UI_PAGE_OVERVIEW.length} 个页面、场景、过场与流程提示</span>${distribution(uiCounts.map(({ status, count }) => ({ label: status, count, color: status === '已存在' ? 'done' : status === '部分存在' ? 'partial' : status === '缺失' ? 'missing' : 'unknown' })), UI_PAGE_OVERVIEW.length)}<span class="module-note">按四种玩法分支查看 · 对照 ${LIVE_GAME.label}</span><small>查看页面缺口与依据 →</small></button>
+     <button type="button" class="module-card" data-panel="resourceLibrary"><span class="module-kicker">ASSET LIBRARY</span><strong>资源库</strong><span class="module-intro">资源需求坑位概览</span><span class="module-resource-count">${resourceSummary}</span><span class="module-resource-status" data-resource-status>状态待确认</span><span class="module-note">基于发布时已提交文件盘点；后续变化需重新核对</span><small>查看资源分类与详情 →</small></button>
+-    <button type="button" class="module-card" data-panel="questionBankPanel"><span class="module-kicker">QUESTION BANK</span><strong>题库管理</strong><span class="module-resource-count"><span id="bankHomeVersion">—</span> · <span id="bankHomeCount">—</span></span><span class="module-resource-status" id="bankHomeStatus" aria-live="polite">待核实</span><span class="module-note">题库文件、正式图库与发布状态</span><small>查看题库与更新方式 →</small></button>
+-    <button type="button" class="module-card" data-panel="trackerPanel"><span class="module-kicker">TRACKER</span><strong>事项追踪</strong><span class="module-intro">${ITEMS.length} 项工作事项</span>${distribution(trackerDistribution, ITEMS.length)}<span class="module-note">已验证与已完成分别展示；与需求树独立统计</span><small>查看事项与进展 →</small></button>`;
++    <button type="button" class="module-card" data-panel="questionBankPanel"><span class="module-kicker">QUESTION BANK</span><strong>题库管理</strong><span class="module-resource-count"><span id="bankHomeVersion">—</span> · <span id="bankHomeCount">—</span></span><span class="module-resource-status" id="bankHomeStatus" aria-live="polite">待核实</span><span class="module-note">题库文件、正式图库与发布状态</span><small>查看题库与更新方式 →</small></button>`;
+   section.before(dashboard);
+   const resourceStatus = dashboard.querySelector('[data-resource-status]');
+   if (location.protocol !== 'file:' && typeof RESOURCES !== 'undefined' && Array.isArray(RESOURCES)) {
+@@ -653,7 +637,7 @@ document.addEventListener('DOMContentLoaded', () => {
+   back.hidden = true;
+   // 项目状态栏先于所有面板；不能以运行时插入的首页卡片为锚点。
+   project.after(back);
+-  const panels = [section, resource, tracker, uiPanel, document.getElementById('questionBankPanel')];
++  const panels = [section, resource, uiPanel, document.getElementById('questionBankPanel')];
+   let lastCard = null;
+   const showPanel = (panel) => {
+     dashboard.hidden = Boolean(panel);
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/index.html" "b/03_\344\273\243\347\240\201/src/workbench/index.html"
+index 840de36..b773e1f 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/index.html"
++++ "b/03_\344\273\243\347\240\201/src/workbench/index.html"
+@@ -24,14 +24,6 @@
+       </div>
+     </header>
+ 
+-    <section class="summary-grid" aria-label="项目概览">
+-      <article class="summary-card summary-total"><span>全部事项</span><strong id="totalCount">0</strong><small>当前工作台清单</small></article>
+-      <article class="summary-card"><span>已完成 / 已验证</span><strong id="doneCount">0</strong><small>可进入回归或交付</small></article>
+-      <article class="summary-card summary-active"><span>进行中</span><strong id="activeCount">0</strong><small>需要持续跟进</small></article>
+-      <article class="summary-card summary-todo"><span>待处理</span><strong id="todoCount">0</strong><small>后续排期入口</small></article>
+-      <article class="summary-card summary-later"><span>暂不处理</span><strong id="laterCount">0</strong><small>明确留在范围外</small></article>
+-    </section>
+-
+     <section class="project-strip" aria-label="项目状态">
+       <div><span class="label">当前工作台同源游戏版本</span><strong id="gameVersion">待确认</strong></div>
+       <div><span class="label">代码入口</span><code id="gameEntry">—</code></div>
+@@ -85,79 +77,19 @@
+       <dialog class="resource-lightbox" id="resourceLightbox" aria-label="资源预览"><div class="lightbox-toolbar"><strong id="lightboxTitle">资源预览</strong><div><button type="button" id="zoomOut" aria-label="缩小">−</button><button type="button" id="zoomReset">重置</button><button type="button" id="zoomIn" aria-label="放大">+</button><button type="button" id="lightboxClose" aria-label="关闭">关闭</button></div></div><div class="lightbox-canvas" id="lightboxCanvas"></div></dialog>
+     </section>
+ 
+-    <section class="toolbar" aria-label="事项筛选">
+-      <div class="toolbar-title"><span class="section-kicker">TRACKER</span><h2>事项追踪</h2><span id="resultCount" class="result-count">0 项</span></div>
+-      <div class="filters">
+-        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜索事项、备注或文件" autocomplete="off"></label>
+-        <label class="select-wrap"><span>分类</span><select id="categoryFilter"><option value="全部分类">全部分类</option></select></label>
+-        <label class="select-wrap"><span>状态</span><select id="statusFilter"><option value="全部状态">全部状态</option></select></label>
+-        <label class="select-wrap"><span>优先级</span><select id="priorityFilter"><option value="全部优先级">全部优先级</option><option>高</option><option>中</option><option>低</option></select></label>
+-      </div>
+-    </section>
+-
+-    <section class="category-tabs" id="categoryTabs" aria-label="分类导航"></section>
+-    <section class="item-grid" id="itemGrid" aria-live="polite"></section>
+-    <div class="empty-state" id="emptyState" hidden><strong>没有匹配事项</strong><span>换一个关键词或清除筛选条件。</span></div>
+-
+     <footer class="footer"><span>数据来源：03_代码/src/workbench/data.js</span><span>状态变更请修改数据文件并提交 Git</span></footer>
+   </main>
+-  <script src="./data.js?v=0.2.18-nav1"></script>
++  <script src="./data.js?v=0.2.20"></script>
+   <script src="./resource-data.js"></script>
+   <script src="./resource-view.js"></script>
+   <script type="module" src="./bank-manager.mjs"></script>
+   <script>
+     (() => {
+       'use strict';
+-      const $ = (selector) => document.querySelector(selector);
+-      const categories = ['全部分类', '需求管理', '角色资产', '动画资产', 'UI 资产', '功能开发'];
+-      const statuses = ['全部状态', STATUS.DONE, STATUS.VERIFIED, STATUS.ACTIVE, STATUS.TODO, STATUS.LATER];
+-      const state = { search: '', category: '全部分类', status: '全部状态', priority: '全部优先级' };
+-
+-      const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
+-      const statusClass = (status) => ({ [STATUS.DONE]: 'done', [STATUS.VERIFIED]: 'verified', [STATUS.ACTIVE]: 'active', [STATUS.TODO]: 'todo', [STATUS.LATER]: 'later' }[status] || 'todo');
+-      const priorityClass = (priority) => priority === '高' ? 'priority-high' : priority === '中' ? 'priority-medium' : 'priority-low';
+-      const isMatch = (item) => {
+-        const query = state.search.trim().toLowerCase();
+-        const text = [item.id, item.title, item.note, item.owner, item.file].join(' ').toLowerCase();
+-        return (!query || text.includes(query)) && (state.category === '全部分类' || item.category === state.category) && (state.status === '全部状态' || item.status === state.status) && (state.priority === '全部优先级' || item.priority === state.priority);
+-      };
+-      const renderStats = () => {
+-        const done = ITEMS.filter((item) => item.status === STATUS.DONE || item.status === STATUS.VERIFIED).length;
+-        $('#totalCount').textContent = ITEMS.length;
+-        $('#doneCount').textContent = done;
+-        $('#activeCount').textContent = ITEMS.filter((item) => item.status === STATUS.ACTIVE).length;
+-        $('#todoCount').textContent = ITEMS.filter((item) => item.status === STATUS.TODO).length;
+-        $('#laterCount').textContent = ITEMS.filter((item) => item.status === STATUS.LATER).length;
+-        $('#workbenchVersion').textContent = `工作台 v${WORKBENCH_VERSION}`;
+-        $('#gameVersion').textContent = '待确认';
+-        $('#gameEntry').textContent = PROJECT_META.gameEntry;
+-        $('#updatedAt').textContent = PROJECT_META.updatedAt;
+-      };
+-      const renderTabs = () => {
+-        $('#categoryTabs').innerHTML = categories.map((category) => `<button class="tab ${state.category === category ? 'selected' : ''}" data-category="${escapeHtml(category)}">${escapeHtml(category)}<b>${category === '全部分类' ? ITEMS.length : ITEMS.filter((item) => item.category === category).length}</b></button>`).join('');
+-        document.querySelectorAll('.tab').forEach((button) => button.addEventListener('click', () => { state.category = button.dataset.category; $('#categoryFilter').value = state.category; render(); }));
+-      };
+-      const renderItems = () => {
+-        const filtered = ITEMS.filter(isMatch);
+-        $('#resultCount').textContent = `${filtered.length} 项`;
+-        $('#emptyState').hidden = filtered.length !== 0;
+-        $('#itemGrid').innerHTML = filtered.map((item) => `<article class="item-card ${statusClass(item.status)}">
+-          <div class="card-top"><span class="item-id">${escapeHtml(item.id)}</span><span class="status ${statusClass(item.status)}"><i></i>${escapeHtml(item.status)}</span></div>
+-          <h3>${escapeHtml(item.title)}</h3>
+-          <p>${escapeHtml(item.note)}</p>
+-          <div class="card-info"><span class="category-tag">${escapeHtml(item.category)}</span><span class="priority ${priorityClass(item.priority)}">优先级 ${escapeHtml(item.priority)}</span></div>
+-          <div class="card-foot"><span>执行方 <b>${escapeHtml(item.owner)}</b></span><code title="关联路径">${escapeHtml(item.file)}</code></div>
+-        </article>`).join('');
+-      };
+-      const render = () => { renderTabs(); renderItems(); };
+-      categories.slice(1).forEach((category) => $('#categoryFilter').insertAdjacentHTML('beforeend', `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`));
+-      statuses.slice(1).forEach((status) => $('#statusFilter').insertAdjacentHTML('beforeend', `<option value="${escapeHtml(status)}">${escapeHtml(status)}</option>`));
+-      $('#searchInput').addEventListener('input', (event) => { state.search = event.target.value; renderItems(); });
+-      $('#categoryFilter').addEventListener('change', (event) => { state.category = event.target.value; render(); });
+-      $('#statusFilter').addEventListener('change', (event) => { state.status = event.target.value; renderItems(); });
+-      $('#priorityFilter').addEventListener('change', (event) => { state.priority = event.target.value; renderItems(); });
+-      renderStats();
+-      render();
++      // 游戏版本仍由题库模块核对同源发布结果后更新。
++      document.getElementById('workbenchVersion').textContent = `工作台 v${WORKBENCH_VERSION}`;
++      document.getElementById('gameEntry').textContent = PROJECT_META.gameEntry;
++      document.getElementById('updatedAt').textContent = PROJECT_META.updatedAt;
+     })();
+   </script>
+ </body>
