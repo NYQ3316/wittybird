@@ -72,3 +72,42 @@
 .lake-start{position:absolute;left:27.2%;top:86.1%;width:45%;height:9.6%;border:0;border-radius:999px;background:transparent;padding:0;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .lake-start:active{background:#193a6d19}
 @media(prefers-reduced-motion:reduce){.lake-stage *, .lake-cover{transition:none!important}.lake-option[aria-checked='true']{transform:none}}
+
+/* 正式 PNG 图层：真实按钮接收输入，图片仅负责呈现。 */
+#menu[data-lake]{background-image:url('../assets/ui/page-01/shared/lake-day-stage.png')}
+.lake-stage img{pointer-events:none;max-width:none}
+.lake-deck-png{position:absolute;left:75px;top:812px;width:1770px;height:198px}
+.lake-deck-highlight{position:absolute;left:150px;top:902px;width:1620px;height:10px;z-index:3}
+.lake-seat{pointer-events:auto}
+.lake-pair{position:absolute;display:block;pointer-events:none}
+.lake-pair>img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 170ms var(--lake-ease)}
+:is(.lake-seat,.lake-option):not([aria-checked='true']) .lake-idle,:is(.lake-seat,.lake-option)[aria-checked='true'] .lake-focused{opacity:1}
+.lake-seat-back,.lake-seat-front{left:-32px;top:-32px;width:479px;height:647px}
+.lake-seat-shadow{position:absolute;left:0;bottom:0;width:100%;height:442px;opacity:0;transition:opacity 220ms}
+.lake-seat[aria-checked='true'] .lake-seat-shadow{opacity:1}
+.lake-seat[aria-checked='true'] .lake-scene::before{content:none}
+.lake-sign,.lake-seat[aria-checked='true'] .lake-sign{background:none;box-shadow:none;border-radius:0}
+.lake-sign-text{position:relative;width:100%;text-align:center;font-size:46px;font-weight:bold;line-height:1;transform:translateY(-1px)}
+.lake-entry-label{inset:-24px}.lake-entry-icon{left:11px;top:8px;width:66px;height:66px}
+.lake-setup{background:center/100% 100% no-repeat url('../assets/ui/page-01/setup/config-wash-number.png')}
+.lake-setup[data-kind='grade']{background:center/100% 100% no-repeat url('../assets/ui/page-01/setup/config-wash-grade.png')}
+.lake-option,.lake-option[aria-checked='true']{background:none;box-shadow:none;outline:none}
+.lake-number-card{position:absolute;inset:-32px;pointer-events:none}
+.lake-number-state{position:absolute;inset:0;visibility:hidden}
+.lake-option:not([aria-checked='true']) .lake-number-idle,.lake-option[aria-checked='true'] .lake-number-focus{visibility:visible}
+.lake-number-piece{position:absolute;top:0;height:100%}.lake-piece-left{left:0;width:138px}.lake-piece-middle{left:138px;width:calc(100% - 276px)}.lake-piece-right{right:0;width:138px}
+.lake-number,.lake-sub{position:relative}
+.lake-grade-face,.lake-option[aria-checked='true'] .lake-grade-face{overflow:visible;border-radius:0;background:none;box-shadow:none}
+.lake-grade-card{inset:-32px}
+.lake-option[aria-checked='true'] .lake-grade-foot{background:none;border-radius:0}
+.lake-option[aria-checked='true'] .lake-ok{display:block;bottom:-57px;width:114px;height:114px;border:0;border-radius:0;background:none;box-shadow:none}
+.lake-option[aria-checked='true'] .lake-subjects{border-radius:0;background:none;box-shadow:none}
+.lake-subjects::before,.lake-subject.is-new::after{content:none}
+.lake-panel-img{position:absolute;left:-40px;top:-16px;width:325px;height:449px}
+.lake-subject{width:68px;height:68px;border:0;border-radius:0;background:none}
+.lake-subject-icon{position:absolute;inset:0;width:68px;height:68px}.lake-new{position:absolute;left:46px;top:-4px;width:28px;height:28px}
+/* 开场图层按 1672×941 原画坐标映射至 1920×1080。 */
+.lake-cover{background:center/cover no-repeat url('../assets/ui/page-01/shared/lake-day-stage.png')}
+.lake-cover img.lake-login-art{inset:auto;width:auto;height:auto;object-fit:fill;left:calc(var(--x) * 100% / 1672);top:calc(var(--y) * 100% / 941);width:calc(var(--w) * 100% / 1672);height:calc(var(--h) * 100% / 941)}
+.lake-cover .lake-login-pressed{opacity:0}.lake-cover:has(.lake-start:active) .lake-login-pressed{opacity:1}
+.lake-start{background:none!important}.lake-start span{position:absolute;left:49.45%;top:48%;transform:translate(-50%,-50%);color:#103650;font:900 42px/1 'Microsoft YaHei UI','Microsoft Yahei',sans-serif;letter-spacing:9px;white-space:nowrap;pointer-events:none}

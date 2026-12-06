@@ -95,21 +95,21 @@ const UI_PAGE_COMPONENT_NOTES = {
 
 // PC 上线证据与正式制作口径分开：页面标记不代表真机或正式动画验收。
 const LIVE_LOBBY_UI = {
-  'PAGE-01': 'v1.20 提交含电视开场封面与湖畔四席；默认知识抢答，左右不循环，返回恢复焦点。正式 M1 动作未接入，线上验收待核实。',
-  'PAGE-02': '12／24／36／60 题独立选择，默认 24。',
-  'PAGE-03': 'v1.20 提交采用最多四张完整卡片、焦点卡侧挂实际题库学科；本页不显示配音占位，正式配音未接入。',
+  'PAGE-01': 'v1.21 代码改用正式 PNG 分层装配开场与湖畔四席；默认知识抢答，左右不循环，返回恢复焦点。正式 M1 动作未接入，线上验收待完成。',
+  'PAGE-02': 'v1.21 代码改用正式 PNG 三段数字卡；12／24／36／60 题，默认 24；线上验收待完成。',
+  'PAGE-03': 'v1.21 代码改用正式 PNG 年级卡及科目图标，最多四张完整卡片、焦点卡侧挂实际题库学科；配音未接入，线上验收待完成。',
   'PAGE-04': '知识抢答 1～4 人、冲顶 2～4 人，均默认 4 人。',
   'PAGE-05': 'Q／R／U／P 逐人识别、再按确认；升学单人、合伙四人分组。三种新模式停在准备完成。',
   'PAGE-06': '按键跳选滚动科目砖，选中砖移出队列；可提前结束。真机、正式 G0／G2 与落位动作未接入。',
   'PAGE-07': '正式题图随网页打包，配图题使用独立大图区；配音与正式角色帧动作未接入。',
   'PAGE-11': '知识抢答重开保留题数、年级、人数及科目，只重做准备；返回恢复模式焦点。',
-  'PAGE-17': '独立选择 6／12／23 级，默认 12 级；未接冲顶对局。'
+  'PAGE-17': 'v1.21 代码使用正式 PNG 三段数字卡；独立选择 6／12／23 级，默认 12 级；未接冲顶对局，线上验收待完成。'
 };
 
 const UI_PAGE_OVERVIEW = [
   { id: 'PAGE-01', title: '主界面／模式选择', type: '独立页面', modes: '四模式共用', status: '已存在', preview: 'modes', path: '启动游戏 → 选择模式 → 对应首个配置页', note: '正式角色动作与真机遥控器不在 PC 页面完成范围。', source: UI_SOURCES.entry },
   { id: 'PAGE-02', title: '题目数量选择', type: '配置页', modes: '知识抢答', status: '已存在', preview: 'options', path: '确认知识抢答 → 选择题数 → 起始年级', note: '独立配置页；不设计题量不足提示或自动降档。', source: `${UI_SOURCES.setup} §3.1` },
-  { id: 'PAGE-03', title: '起始年级选择', type: '配置页', modes: '四模式共用', status: '已存在', preview: 'grades', path: '进入年级配置 → 确认 → 按模式到人数选择或体感准备', note: '年级页已上线；正式配音开关和科目图标素材仍待做。', source: `${UI_SOURCES.setup} §3.3；${UI_SOURCES.school} §3.1；${UI_SOURCES.questions} §4` },
+  { id: 'PAGE-03', title: '起始年级选择', type: '配置页', modes: '四模式共用', status: '已存在', preview: 'grades', path: '进入年级配置 → 确认 → 按模式到人数选择或体感准备', note: '年级卡及科目图标使用正式 PNG，代码接入线上待验收；正式配音开关仍待做。', source: `${UI_SOURCES.setup} §3.3；${UI_SOURCES.school} §3.1；${UI_SOURCES.questions} §4` },
   { id: 'PAGE-04', title: '人数选择', type: '配置页', modes: '冲顶、知识抢答', status: '已存在', preview: 'players', path: '确认起始年级 → 确认人数 → 体感准备', note: '升学固定一人，合伙固定四人，均不经过人数选择页。', source: `${UI_SOURCES.setup} §3.5` },
   { id: 'PAGE-05', title: '体感准备', type: '独立页面', modes: '四模式共用', status: '已存在', preview: 'ready', path: '最后一个配置页 → 全部所需玩家识别并确认 → 知识抢答首次选科／重开进局；其他模式停留', note: 'PC 准备页已上线；真机体感待移植。不设分队或角色选择页。从选科返回时清除选科结果并重做准备。', source: `${UI_SOURCES.setup} §4–7` },
   { id: 'PAGE-06', title: '体感选科', type: '互动场景', modes: '知识抢答', status: '部分存在', preview: 'subjects', path: 'PC 首次准备完成 → 跳跃顶选科目 → 开场卡片 → 首题', note: '每人最多一科；无人选时随机一科，提前完成只保留已选，均为 PC 原型口径。正式路径为 G0 → G1 → G2 跳选；重复与未选满的正式规则待定。', source: `${UI_SOURCES.setup} §3.4、§7；${UI_SOURCES.animation} §2、§4` },
@@ -178,7 +178,8 @@ const REQUIREMENT_TREE = [
     ['启动游戏后进入主界面', '已实现'],
     ['四个模式入口及横向顺序', '已实现', '答题冲顶 → 知识抢答 → 升学挑战 → 合伙竞答。'],
     ['首次进入默认选中知识抢答', '已实现'],
-    ['入口选中与未选中状态表现', '部分实现', '底框抬高与程序小鸟反馈已接入；正式 M1 待制作。'],
+    ['开场及局前正式素材', '部分实现', 'v1.21 代码以 PNG 分层装配开场、四席和局前卡片；线上验收待完成，保留按键、鼠标与触屏。'],
+    ['入口选中与未选中状态表现', '部分实现', '四席使用正式 PNG 双态；角色静态图随焦点变化，正式 M1 动作待制作。'],
     ['方向键切换及边界停留', '已实现', 'PC 左右切换，首尾不循环；遥控器另列待移植。'],
     ['确认入口并进入局前配置', '已实现', '空格或点选进入当前模式的首步。'],
     ['从首个局前配置返回并恢复焦点', '已实现', 'ESC 返回，恢复原模式焦点。']
@@ -186,7 +187,7 @@ const REQUIREMENT_TREE = [
   { title: '2. 开局配置与准备', items: [
     ['各模式配置顺序与默认值', '已实现', '四模式分步配置；抢答默认 24 题，默认 3 年级；冲顶目标 6／12／23 级为待试玩初版。'],
     ['按模式选择人数与固定人数', '已实现', '冲顶 2～4 人、抢答 1～4 人、升学固定 1 人、合伙固定 4 人。'],
-    ['年级页卡与包含科目展示', '已实现', 'v1.20 代码为四卡同底沿，焦点卡侧挂题库实际覆盖的科目图标，首次覆盖有金色标记；线上验收待核实。'],
+    ['年级页卡与包含科目展示', '部分实现', 'v1.21 代码使用正式 PNG，最多四卡同底沿，焦点卡侧挂实际题库科目，首次覆盖有金色标记；线上验收待完成。'],
     ['知识抢答体感选科', '部分实现', 'PC 已接键盘滚动跳选；每人最多一科、已选移出、无人选随机一科。正式流程、动作和真机未接入。'],
     ['其他模式默认全部科目', '未实现', '三模式不单独选科，但对局及全科筛题尚未接入。'],
     ['合伙竞答固定分队', '已实现', 'PC 准备页固定 1P／2P 红组、3P／4P 蓝组；对局未开放。'],
@@ -404,6 +405,24 @@ document.addEventListener('DOMContentLoaded', () => {
     if (page.previewImage) return `<img class="ui-page-thumb" src="${page.previewImage}" alt="本地 v1.17 合并菜单参考，非独立配置页" loading="lazy"><span class="ui-thumb-label">参考图 · v1.17 旧菜单</span>`;
     return `<svg class="ui-page-thumb" viewBox="0 0 192 108" role="img" aria-label="${page.title}结构示意，非游戏截图"><rect width="192" height="108" rx="8" fill="#eaf1fb"/>${rectangle(14, 10, 164, 7, '#cadcf1')}${graphic}</svg><span class="ui-thumb-label">页面结构示意</span>`;
   };
+  // 正式组件的结构预览仅作静态示意，不等同游戏运行截图或验收。
+  const lakePagePreview = (kind) => {
+    const root = '../assets/ui/page-01/';
+    const img = (file, style) => `<img src="${root}${file}.png" alt="" style="position:absolute;${style}">`;
+    let body = '';
+    if (kind === 'modes') {
+      body = [['summit','答题冲顶'],['quiz','知识抢答'],['school','升学挑战'],['teams','合伙竞答']].map(([id,name],i) => {
+        const state = i === 1 ? 'focus' : 'idle';
+        return `<div style="position:relative;width:23%;height:72%">${img(`menu/seat-${id}-back-${state}`,'inset:0;width:100%;height:100%')}${img(`menu/entry-${id}-icon-${state}`,'left:6%;bottom:5%;width:22%;height:22%;object-fit:contain')}<span style="position:absolute;bottom:8%;left:25%;font-size:clamp(7px,1vw,14px);white-space:nowrap">${name}</span></div>`;
+      }).join('');
+    } else if (kind === 'grade') {
+      body = [1,2,3,4].map((n,i) => `<div style="position:relative;width:16%;height:58%">${img(`setup/grade-card-${i === 1 ? 'focus' : 'idle'}`,'inset:0;width:100%;height:100%')}<span style="position:absolute;top:23%;left:34%;font-size:clamp(9px,1.6vw,22px)">${n}年级</span>${i === 1 ? img('characters/character-3','left:18%;bottom:5%;width:64%;height:48%;object-fit:contain') : ''}</div>${i === 1 ? `<div style="position:relative;width:14%;height:54%">${img('setup/grade-subject-panel','inset:0;width:100%;height:100%')}${['chinese','math','science'].map((id,k) => img(`setup/subject-${id}`,`left:26%;top:${12+k*25}%;width:35%;height:20%;object-fit:contain`)).join('')}</div>` : ''}`).join('');
+    } else {
+      const values = kind === 'rounds' ? [12,24,36,60] : [6,12,23];
+      body = values.map((n,i) => { const state = i === 1 ? 'focus' : 'idle'; return `<div style="position:relative;width:${kind === 'rounds' ? 20 : 25}%;height:40%">${img(`setup/config-number-${state}-left`,'left:0;top:0;width:32%;height:100%')}${img(`setup/config-number-${state}-middle`,'left:32%;top:0;width:36%;height:100%')}${img(`setup/config-number-${state}-right`,'right:0;top:0;width:32%;height:100%')}<span style="position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(10px,2vw,28px);font-weight:900">${n}${kind === 'rounds' ? '题' : '级'}</span></div>`; }).join('');
+    }
+    return `<div style="position:relative;display:flex;align-items:center;justify-content:center;gap:1%;width:100%;aspect-ratio:16/9;overflow:hidden;color:#03073d;background:center/cover url('${root}shared/lake-day-stage.png')">${body}</div>`;
+  };
   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
   const renderStates = (title, states) => `<section class="ui-state-section" aria-label="${title}"><div class="ui-state-heading"><strong>${title}</strong><span>${states.length} 个状态</span></div><div class="ui-state-grid">${states.map(([id, name, body, caption]) => `<figure class="ui-state-card" id="ui-state-${id}" tabindex="-1"><figcaption>${name}</figcaption><div class="ui-demo">${body}</div><p>${caption}</p></figure>`).join('')}</div></section>`;
   const setupExample = (grade, voice) => {
@@ -415,7 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const setupVariants = [
     ['voice-on', '1–2 年级默认开', setupExample(2, true), '正式需求：任何年级均可手动修改，仅在局前切换。'],
     ['voice-off', '3 年级起默认关', setupExample(3, false), '正式需求：配音设置只对本局生效。'],
-    ['voice-placeholder', 'PC 当前年级页', setupExample(3, null), 'v1.20 代码无配音开关；焦点卡右侧展示实际题库学科，图例仅作结构示意。']
+    ['voice-placeholder', 'PC 当前年级页', lakePagePreview('grade'), 'v1.21 正式素材结构示意；仅焦点卡侧挂实际题库学科，线上验收待完成。']
   ];
   /* 题干大图承载作答信息；画面与选项分区。 */
   const stemPictureExample = () => `<svg class="ui-demo-stem-picture" viewBox="0 0 400 188" role="img" aria-label="示意图：三只并排的小鸟"><rect width="400" height="188" rx="12" fill="#e3f3f7"/><path d="M0 140Q110 112 200 145T400 138V188H0Z" fill="#c5e7c5"/>${[76, 190, 304].map((x, i) => `<g transform="translate(${x} 96)"><ellipse rx="36" ry="29" fill="${['#efb655','#79c5b0','#83aee4'][i]}"/><path d="M-11 21v13m18-13v13" stroke="#956238" stroke-width="5" stroke-linecap="round"/><circle cx="12" cy="-13" r="20" fill="${['#efb655','#79c5b0','#83aee4'][i]}"/><circle cx="20" cy="-16" r="3.5" fill="#243e58"/><path d="m30-14 14 7-14 6Z" fill="#e0893f"/><path d="M-23 3Q-5-8 7 4Q-4 19-23 3Z" fill="#fff" fill-opacity=".36"/></g>`).join('')}</svg>`;
@@ -440,7 +459,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const renderUiPage = (page) => {
     const stateClass = { '已存在': 'present', '部分存在': 'partial', '缺失': 'missing', '待确认': 'unknown' }[page.status] || 'unknown';
     const extra = page.extra ? `<div class="ui-page-extra"><strong>${page.extra.title}</strong>${uiPreview(page.extra)}<div>${page.extra.note}</div></div>` : '';
-    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面','<img src="../assets/ui/title-cover.webp" alt="游戏开场封面" style="display:block;width:100%;height:auto">','v1.20 代码引用的封面素材；确认后进入四席主界面，线上验收待核实。']])
+    const coverArt = [['login-logo',465,84,736,424],['login-spark-left',398,177,100,110],['login-spark-right',1175,178,99,111],['login-bird-yellow',216,383,271,436],['login-bird-teal',543,418,237,401],['login-bird-blue',852,417,254,402],['login-bird-purple',1143,458,278,368],['login-start',459,808,736,109]].map(([name,x,y,w,h]) => `<img alt="" src="../assets/ui/page-01/login/${name}.png" style="position:absolute;left:${x/1672*100}%;top:${y/941*100}%;width:${w/1672*100}%;height:${h/941*100}%">`).join('');
+    const coverPreview = `<div style="position:relative;aspect-ratio:1920/1080;background:center/cover url('../assets/ui/page-01/shared/lake-day-stage.png')">${coverArt}<span style="position:absolute;left:50%;top:91%;transform:translate(-50%,-50%);font-size:clamp(7px,1.4vw,18px);white-space:nowrap">按任意键开始</span></div>`;
+    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'v1.21 按正式 PNG 图层装配；确认后进入四席主界面，线上验收待完成。'],['lake-modes','四席主界面',lakePagePreview('modes'),'正式组件的静态结构示意；角色、座椅及双态以游戏运行表现为准。']])
+      : page.id === 'PAGE-02' ? renderStates('题量配置', [['lake-rounds','题目数量',lakePagePreview('rounds'),'正式三段卡片与实时数字；焦点仅作示意。']])
+      : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'正式三段卡片与实时数字；焦点仅作示意。']])
       : page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
       : page.id === 'PAGE-07' ? renderStates('共用题面', questionVariants) + renderStates('多人识别', interruptionVariants) : '';
     const links = [
@@ -450,7 +473,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ].filter(Boolean);
     const components = UI_PAGE_COMPONENT_NOTES[page.id] ? `<div><strong>页内组件与状态：</strong>${UI_PAGE_COMPONENT_NOTES[page.id]}</div>` : '';
     const cue = UI_ANIMATION_CUES[page.id] ? `<p class="ui-page-type ui-animation-cue"><strong>角色动作：</strong>${UI_ANIMATION_CUES[page.id]}</p>` : '';
-    const live = LIVE_LOBBY_UI[page.id] ? `<p class="ui-page-type"><strong>${['PAGE-01','PAGE-03'].includes(page.id) ? '代码变更' : LIVE_GAME.label}：</strong>${LIVE_LOBBY_UI[page.id]} <a href="${LIVE_GAME.run}">部署记录</a></p>` : '';
+    const live = LIVE_LOBBY_UI[page.id] ? `<p class="ui-page-type"><strong>${['PAGE-01','PAGE-02','PAGE-03','PAGE-17'].includes(page.id) ? '代码变更' : LIVE_GAME.label}：</strong>${LIVE_LOBBY_UI[page.id]} <a href="${LIVE_GAME.run}">历史部署记录</a></p>` : '';
     return `<article id="ui-${page.id}" tabindex="-1" class="ui-page-card ${stateClass}${states ? ' has-states' : ''}"><div class="ui-page-figure">${states ? `<span class="ui-thumb-label">工作台布局示意 · 非成品设计</span>${states}` : uiPreview(page)}</div><div class="ui-page-headline"><h4>${page.title}</h4><span class="ui-page-state">${page.status}</span></div><p class="ui-page-type">${page.modes} · ${page.type}</p>${live}${cue}${links.join('')}<details class="ui-page-details"><summary>页面说明与实现依据</summary><div class="ui-page-more"><div><strong>路径：</strong>${page.path}</div><div><strong>说明：</strong>${page.note}</div>${components}<div><strong>依据：</strong>${page.source}</div>${extra}</div></details></article>`;
   };
   const renderUiGroup = (group) => {

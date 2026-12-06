@@ -316,8 +316,16 @@ body.touch.portrait #rotateHint{display:flex}
     <div id="verTag"></div>
     <section id="lobbyScreen" tabindex="-1" inert aria-label="玩法"></section>
     <section id="lakeCover" class="lake-cover" aria-label="年级答题秀开场">
-      <img src="./assets/ui/title-cover.webp" alt="年级答题秀" fetchpriority="high" draggable="false">
-      <button id="lakeStart" class="lake-start" type="button" aria-label="按任意键开始"></button>
+      <img class="lake-login-art" src="./assets/ui/page-01/login/login-logo.png" style="--x:465;--y:84;--w:736;--h:424" alt="年级答题秀" fetchpriority="high" draggable="false">
+      <img class="lake-login-art" src="./assets/ui/page-01/login/login-spark-left.png" style="--x:398;--y:177;--w:100;--h:110" alt="" draggable="false">
+      <img class="lake-login-art" src="./assets/ui/page-01/login/login-spark-right.png" style="--x:1175;--y:178;--w:99;--h:111" alt="" draggable="false">
+      <img class="lake-login-art" src="./assets/ui/page-01/login/login-bird-yellow.png" style="--x:216;--y:383;--w:271;--h:436" alt="" draggable="false">
+      <img class="lake-login-art" src="./assets/ui/page-01/login/login-bird-teal.png" style="--x:543;--y:418;--w:237;--h:401" alt="" draggable="false">
+      <img class="lake-login-art" src="./assets/ui/page-01/login/login-bird-blue.png" style="--x:852;--y:417;--w:254;--h:402" alt="" draggable="false">
+      <img class="lake-login-art" src="./assets/ui/page-01/login/login-bird-purple.png" style="--x:1143;--y:458;--w:278;--h:368" alt="" draggable="false">
+      <img class="lake-login-art" src="./assets/ui/page-01/login/login-start.png" style="--x:459;--y:808;--w:736;--h:109" alt="" draggable="false">
+      <img class="lake-login-art lake-login-pressed" src="./assets/ui/page-01/login/login-start-pressed.png" style="--x:459;--y:808;--w:736;--h:109" alt="" draggable="false">
+      <button id="lakeStart" class="lake-start" type="button" aria-label="按任意键开始"><span>按任意键开始</span></button>
     </section>
   </div>
 
@@ -1610,7 +1618,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.20',         // 1.20 = 湖畔开场、四席主界面和三类局前配置卡
+  VERSION: '1.21',         // 1.21 = 湖畔开场及局前配置接入正式 PNG 素材
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）

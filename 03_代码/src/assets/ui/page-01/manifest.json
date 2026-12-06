@@ -1,0 +1,1328 @@
+{
+  "schemaVersion": 2,
+  "screen": "PAGE-01",
+  "prototypeCanvasPx": [
+    1920,
+    1080
+  ],
+  "loginSourceCanvasPx": [
+    1672,
+    941
+  ],
+  "assetFormat": "PNG",
+  "usage": {
+    "login": "开场图层按 1672×941 原画坐标装配；按钮 PNG 无文案，文字由原型实时渲染。",
+    "menu": "sourceRectPx 是原型采样坐标，部分坐标对应导出样卡；componentSizePx 为实际 PNG 尺寸。座椅前层共享，渲染偏移为相对卡片左上角 [-32,-32]。",
+    "config": "数字、单位及模式标题不在配置卡 PNG 内；配置遮罩 PNG 按舞台拉伸。idle／focus 分别为普通态和焦点态。",
+    "shared": "lake-day-stage 是唯一湖景底图，登录、主菜单、局前配置共享。PAGE-07 为迁入候选，未改动。",
+    "numberCard": "题量和台阶共享普通／焦点两态。左右 PNG 各 138px，中心仅横向伸缩。"
+  },
+  "assets": [
+    {
+      "id": "lobby-deck",
+      "file": "menu/lobby-deck.png",
+      "componentSizePx": [
+        1770,
+        198
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        75,
+        812,
+        1770,
+        198
+      ],
+      "sha256": "c6089cab94a81cac6d72aa5bb30fd2d36c0910e4754fc405abd287fbecd8c2fc"
+    },
+    {
+      "id": "lobby-deck-highlight",
+      "file": "menu/lobby-deck-highlight.png",
+      "componentSizePx": [
+        1620,
+        10
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        150,
+        902,
+        1620,
+        10
+      ],
+      "sha256": "070d7695f939d0577a17ff17240027b04618c303c8076004f155e709b9f489a4"
+    },
+    {
+      "id": "seat-summit-back-idle",
+      "file": "menu/seat-summit-back-idle.png",
+      "componentSizePx": [
+        479,
+        647
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        83,
+        284,
+        479,
+        647
+      ],
+      "sha256": "915a91f703001310e87919aee2b881519a990d183dae750a83a76f7aed9bf8ab",
+      "state": "idle"
+    },
+    {
+      "id": "entry-summit-icon-idle",
+      "file": "menu/entry-summit-icon-idle.png",
+      "componentSizePx": [
+        66,
+        66
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        168,
+        810,
+        66,
+        66
+      ],
+      "sha256": "fbb518d66246bfc1fb85ea8583ee1d5bba965170f24a2adf886eecb79db7f6b7",
+      "state": "idle"
+    },
+    {
+      "id": "entry-label-idle",
+      "file": "menu/entry-label-idle.png",
+      "componentSizePx": [
+        378,
+        130
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        133,
+        778,
+        378,
+        130
+      ],
+      "sha256": "04eb6c9e69e01ca44a756b97e631bba6385e686e9418d9513e964dc3ae846eee",
+      "state": "idle",
+      "usedBy": [
+        "summit",
+        "quiz",
+        "school",
+        "teams"
+      ]
+    },
+    {
+      "id": "seat-summit-back-focus",
+      "file": "menu/seat-summit-back-focus.png",
+      "componentSizePx": [
+        479,
+        647
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        83,
+        284,
+        479,
+        647
+      ],
+      "sha256": "a66b13d24c197f435a8f5ddbaf3014210cd93d432d20bd0788d0fa12c45d6f18",
+      "state": "focus"
+    },
+    {
+      "id": "entry-summit-icon-focus",
+      "file": "menu/entry-summit-icon-focus.png",
+      "componentSizePx": [
+        66,
+        66
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        155,
+        810,
+        66,
+        66
+      ],
+      "sha256": "67e107b0b541ed8524f599557b424dc492c9dc1a9a6ef24f68813130cb0d8d80",
+      "state": "focus"
+    },
+    {
+      "id": "entry-label-focus",
+      "file": "menu/entry-label-focus.png",
+      "componentSizePx": [
+        404,
+        130
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        120,
+        778,
+        404,
+        130
+      ],
+      "sha256": "b611cf5132e72a006f882d6387e2a410ed002d800477d5087076458f0110a47f",
+      "state": "focus",
+      "usedBy": [
+        "summit",
+        "quiz",
+        "school",
+        "teams"
+      ]
+    },
+    {
+      "id": "seat-shadow-single",
+      "file": "menu/seat-shadow-single.png",
+      "componentSizePx": [
+        385,
+        442
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        130,
+        335,
+        385,
+        442
+      ],
+      "sha256": "1b1819aeac381a558bcfc9bd0bbbc5a20ffb81c7f33c97aa263df01410d7f876"
+    },
+    {
+      "id": "seat-quiz-back-idle",
+      "file": "menu/seat-quiz-back-idle.png",
+      "componentSizePx": [
+        479,
+        647
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        509,
+        284,
+        479,
+        647
+      ],
+      "sha256": "a809b51b9f4e058cd0249c155386296a94cc091d1dc94fe4c52232947fb9ff8d",
+      "state": "idle"
+    },
+    {
+      "id": "entry-quiz-icon-idle",
+      "file": "menu/entry-quiz-icon-idle.png",
+      "componentSizePx": [
+        66,
+        66
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        594,
+        810,
+        66,
+        66
+      ],
+      "sha256": "0f67b94dca2727078cab7a95ed1be89df7a6e1ecfc827df2fdb28375d8691546",
+      "state": "idle"
+    },
+    {
+      "id": "seat-quiz-back-focus",
+      "file": "menu/seat-quiz-back-focus.png",
+      "componentSizePx": [
+        479,
+        647
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        509,
+        284,
+        479,
+        647
+      ],
+      "sha256": "a2d0760a21565c8319ceffdb10b86ae5238df00e84e5e9283dbcfdbcd60372a1",
+      "state": "focus"
+    },
+    {
+      "id": "entry-quiz-icon-focus",
+      "file": "menu/entry-quiz-icon-focus.png",
+      "componentSizePx": [
+        66,
+        66
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        581,
+        810,
+        66,
+        66
+      ],
+      "sha256": "4dbf0db8d27112399789fca2c8368f889e6469ac12e6ab66eb6054773c22320b",
+      "state": "focus"
+    },
+    {
+      "id": "seat-school-back-idle",
+      "file": "menu/seat-school-back-idle.png",
+      "componentSizePx": [
+        479,
+        647
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        935,
+        284,
+        479,
+        647
+      ],
+      "sha256": "028a005c896e6d1ae9967d272ec3e371fae5ad88f5b51f342622d96e4ec63ee9",
+      "state": "idle"
+    },
+    {
+      "id": "entry-school-icon-idle",
+      "file": "menu/entry-school-icon-idle.png",
+      "componentSizePx": [
+        66,
+        66
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        1020,
+        810,
+        66,
+        66
+      ],
+      "sha256": "eef8c1f79128c01faf7f183565d711fe35bf3713843756042fd1ab91210869db",
+      "state": "idle"
+    },
+    {
+      "id": "seat-school-back-focus",
+      "file": "menu/seat-school-back-focus.png",
+      "componentSizePx": [
+        479,
+        647
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        935,
+        284,
+        479,
+        647
+      ],
+      "sha256": "a2c26b475ba006c387e177095f8cd4463188b337c54982307d4ba433abdea7b6",
+      "state": "focus"
+    },
+    {
+      "id": "entry-school-icon-focus",
+      "file": "menu/entry-school-icon-focus.png",
+      "componentSizePx": [
+        66,
+        66
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        1007,
+        810,
+        66,
+        66
+      ],
+      "sha256": "37dc0f37ae5125b335aac2f30484dfc578650d375b4e03b264b33fa378444e5b",
+      "state": "focus"
+    },
+    {
+      "id": "seat-teams-back-idle",
+      "file": "menu/seat-teams-back-idle.png",
+      "componentSizePx": [
+        479,
+        647
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        1357,
+        284,
+        479,
+        647
+      ],
+      "sha256": "03e651fcc7bb445b2368dfa4fc29020b62d64839b7e4cd6686c98d274659da2d",
+      "state": "idle"
+    },
+    {
+      "id": "entry-teams-icon-idle",
+      "file": "menu/entry-teams-icon-idle.png",
+      "componentSizePx": [
+        66,
+        66
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        1442,
+        810,
+        66,
+        66
+      ],
+      "sha256": "8ff9d91b61aacca4481bf16568b701da08cd31834eaf55cc7fcf8ab3db432d37",
+      "state": "idle"
+    },
+    {
+      "id": "seat-teams-back-focus",
+      "file": "menu/seat-teams-back-focus.png",
+      "componentSizePx": [
+        479,
+        647
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        1357,
+        284,
+        479,
+        647
+      ],
+      "sha256": "33800edb507e6ad63b8b5e6251cbafca0d47eddc78b04cc5ec570f1439f5f914",
+      "state": "focus"
+    },
+    {
+      "id": "entry-teams-icon-focus",
+      "file": "menu/entry-teams-icon-focus.png",
+      "componentSizePx": [
+        66,
+        66
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        1429,
+        810,
+        66,
+        66
+      ],
+      "sha256": "2759dce88c4bb811110ee958c7e182c91d46440c368e1946eb9f1d7423620e76",
+      "state": "focus"
+    },
+    {
+      "id": "seat-shadow-duo",
+      "file": "menu/seat-shadow-duo.png",
+      "componentSizePx": [
+        385,
+        442
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        1404,
+        335,
+        385,
+        442
+      ],
+      "sha256": "bd2f744bfc88626f18dbe590cf4248b18ecb3f794abed436240709f108b693da"
+    },
+    {
+      "id": "grade-card-idle",
+      "file": "setup/grade-card-idle.png",
+      "componentSizePx": [
+        308,
+        440
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        159,
+        374,
+        308,
+        440
+      ],
+      "sha256": "488cbb43cfa0630c2ca42b81557d2938692b921df30ae3f9fe1efc508accb5c2",
+      "state": "idle"
+    },
+    {
+      "id": "grade-card-focus",
+      "file": "setup/grade-card-focus.png",
+      "componentSizePx": [
+        378,
+        544
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        475,
+        270,
+        378,
+        544
+      ],
+      "sha256": "028f4b669f9ace292f21bdaf44add669c4aa012f18c9803220f5760f839760d7",
+      "state": "focus"
+    },
+    {
+      "id": "grade-shadow",
+      "file": "setup/grade-shadow.png",
+      "componentSizePx": [
+        178,
+        20
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        575,
+        725,
+        178,
+        20
+      ],
+      "sha256": "e2a4929a6a294cfc19c452de97ec740daca7eccfbee84195e3a329258a7cdc36"
+    },
+    {
+      "id": "grade-confirm",
+      "file": "setup/grade-confirm.png",
+      "componentSizePx": [
+        114,
+        114
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        607,
+        725,
+        114,
+        114
+      ],
+      "sha256": "bccdf389558db2386e820c72e7ee21ce61a51d000a919900cb6b473ad47e4766"
+    },
+    {
+      "id": "grade-subject-panel",
+      "file": "setup/grade-subject-panel.png",
+      "componentSizePx": [
+        325,
+        449
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        812,
+        304,
+        325,
+        449
+      ],
+      "sha256": "54d92177799bcc65ef1a402d3b6f4a26412631b7903ef455b1c192cdd62777fe"
+    },
+    {
+      "id": "subject-chinese",
+      "file": "setup/subject-chinese.png",
+      "componentSizePx": [
+        68,
+        68
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        1203,
+        346,
+        68,
+        68
+      ],
+      "sha256": "cdc898cd738dba2a6a8045714439b6c723c777d8097bc32f291b8065a0e72696"
+    },
+    {
+      "id": "subject-math",
+      "file": "setup/subject-math.png",
+      "componentSizePx": [
+        68,
+        68
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        1203,
+        446,
+        68,
+        68
+      ],
+      "sha256": "72d820a21327a91949e96f0a7e7f332bfea719492c347178491cd78e82339c9b"
+    },
+    {
+      "id": "subject-science",
+      "file": "setup/subject-science.png",
+      "componentSizePx": [
+        68,
+        68
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        1203,
+        546,
+        68,
+        68
+      ],
+      "sha256": "44e5f3e6742f205284177b7ccc0c8f80e4600dfdee4b1d679591ce9223746550"
+    },
+    {
+      "id": "subject-ethics",
+      "file": "setup/subject-ethics.png",
+      "componentSizePx": [
+        68,
+        68
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        1203,
+        646,
+        68,
+        68
+      ],
+      "sha256": "e5129f41dc68a7d07a27435e2403bc58f81db4f8a7e3a870fe5d775d9f2f8cbe"
+    },
+    {
+      "id": "subject-english",
+      "file": "setup/subject-english.png",
+      "componentSizePx": [
+        68,
+        68
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        1309,
+        346,
+        68,
+        68
+      ],
+      "sha256": "de0fb140dc71b680f1bf9ac0091735f5480fc8081aab759f88bcc46c6768ccec"
+    },
+    {
+      "id": "subject-computing",
+      "file": "setup/subject-computing.png",
+      "componentSizePx": [
+        68,
+        68
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        1309,
+        446,
+        68,
+        68
+      ],
+      "sha256": "183b1bad43b94b097c42af31885471ccbfa36a8cf6ded3e86ab0407c55a2106e"
+    },
+    {
+      "id": "subject-extras",
+      "file": "setup/subject-extras.png",
+      "componentSizePx": [
+        68,
+        68
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        1309,
+        546,
+        68,
+        68
+      ],
+      "sha256": "ef86a3fb9bd5983a21fc25185bd74454df7f73bb45bc8bc27821f59ce1bdbf78"
+    },
+    {
+      "id": "subject-new",
+      "file": "setup/subject-new.png",
+      "componentSizePx": [
+        28,
+        28
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        1039,
+        442,
+        28,
+        28
+      ],
+      "sha256": "cd60d1e807082ac257f1b1da1aa06484ad8f6d26a157a0ea4f312df6c7b9d965"
+    },
+    {
+      "id": "login-logo",
+      "file": "login/login-logo.png",
+      "componentSizePx": [
+        736,
+        424
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        465,
+        84,
+        736,
+        424
+      ],
+      "sha256": "c4722b4eae7f8c0a8f6491e129381877137d1f2ababf313f2ea347ef98794669",
+      "mount": {
+        "anchor": "login-art-top-left",
+        "offsetPx": [
+          465,
+          84
+        ],
+        "referenceCanvasPx": [
+          1672,
+          941
+        ]
+      },
+      "usedBy": [
+        "login"
+      ]
+    },
+    {
+      "id": "login-spark-left",
+      "file": "login/login-spark-left.png",
+      "componentSizePx": [
+        100,
+        110
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        398,
+        177,
+        100,
+        110
+      ],
+      "sha256": "ab64307828134e7aa2c29fc1f3b3b7c05c2d6b84d76967ba728e86e7e8bae344",
+      "mount": {
+        "anchor": "login-art-top-left",
+        "offsetPx": [
+          398,
+          177
+        ],
+        "referenceCanvasPx": [
+          1672,
+          941
+        ]
+      },
+      "usedBy": [
+        "login"
+      ]
+    },
+    {
+      "id": "login-spark-right",
+      "file": "login/login-spark-right.png",
+      "componentSizePx": [
+        99,
+        111
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        1175,
+        178,
+        99,
+        111
+      ],
+      "sha256": "a84946d26fdb3d8f81caf234fcd034cfd02d137637d8dd8fbc19c773a15ceb2c",
+      "mount": {
+        "anchor": "login-art-top-left",
+        "offsetPx": [
+          1175,
+          178
+        ],
+        "referenceCanvasPx": [
+          1672,
+          941
+        ]
+      },
+      "usedBy": [
+        "login"
+      ]
+    },
+    {
+      "id": "login-bird-yellow",
+      "file": "login/login-bird-yellow.png",
+      "componentSizePx": [
+        271,
+        436
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        216,
+        383,
+        271,
+        436
+      ],
+      "sha256": "fce71fa83cc006f05d5a45d2ec8300441a548e09548f161d2e2a347f80416692",
+      "mount": {
+        "anchor": "login-art-top-left",
+        "offsetPx": [
+          216,
+          383
+        ],
+        "referenceCanvasPx": [
+          1672,
+          941
+        ],
+        "footAnchorLocalPx": [
+          107,
+          426
+        ],
+        "footAnchorSourcePx": [
+          323,
+          809
+        ]
+      },
+      "usedBy": [
+        "login"
+      ],
+      "role": "开场姿势专用，保留原角色姿势",
+      "subjectBoundsSourcePx": [
+        224,
+        391,
+        255,
+        420
+      ],
+      "transparentPaddingPx": 8,
+      "sourceArtwork": "img_v3_02180_9f3bd9ea-2768-4012-950a-6ce7ab7748bg.jpg",
+      "sourceArtworkSha256": "198c585833f22ebbd3a5ab7f12a81f196c9187cbbbd0c982b6547ff0fbad5288"
+    },
+    {
+      "id": "login-bird-teal",
+      "file": "login/login-bird-teal.png",
+      "componentSizePx": [
+        237,
+        401
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        543,
+        418,
+        237,
+        401
+      ],
+      "sha256": "4d30c920d6f690fd1feb8ba12d9fa578acee65d8bbeb5759e5a0ba7c00d4cc96",
+      "mount": {
+        "anchor": "login-art-top-left",
+        "offsetPx": [
+          543,
+          418
+        ],
+        "referenceCanvasPx": [
+          1672,
+          941
+        ],
+        "footAnchorLocalPx": [
+          123,
+          390
+        ],
+        "footAnchorSourcePx": [
+          666,
+          808
+        ]
+      },
+      "usedBy": [
+        "login"
+      ],
+      "role": "开场姿势专用，保留原角色姿势",
+      "subjectBoundsSourcePx": [
+        551,
+        426,
+        221,
+        385
+      ],
+      "transparentPaddingPx": 8,
+      "sourceArtwork": "img_v3_02180_9f3bd9ea-2768-4012-950a-6ce7ab7748bg.jpg",
+      "sourceArtworkSha256": "198c585833f22ebbd3a5ab7f12a81f196c9187cbbbd0c982b6547ff0fbad5288"
+    },
+    {
+      "id": "login-bird-blue",
+      "file": "login/login-bird-blue.png",
+      "componentSizePx": [
+        254,
+        402
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        852,
+        417,
+        254,
+        402
+      ],
+      "sha256": "069ea133f8f7635d23050faf10eddca6c045e350c379542039c97c82029b26d4",
+      "mount": {
+        "anchor": "login-art-top-left",
+        "offsetPx": [
+          852,
+          417
+        ],
+        "referenceCanvasPx": [
+          1672,
+          941
+        ],
+        "footAnchorLocalPx": [
+          112,
+          391
+        ],
+        "footAnchorSourcePx": [
+          964,
+          808
+        ]
+      },
+      "usedBy": [
+        "login"
+      ],
+      "role": "开场姿势专用，保留原角色姿势",
+      "subjectBoundsSourcePx": [
+        860,
+        425,
+        238,
+        386
+      ],
+      "transparentPaddingPx": 8,
+      "sourceArtwork": "img_v3_02180_9f3bd9ea-2768-4012-950a-6ce7ab7748bg.jpg",
+      "sourceArtworkSha256": "198c585833f22ebbd3a5ab7f12a81f196c9187cbbbd0c982b6547ff0fbad5288"
+    },
+    {
+      "id": "login-bird-purple",
+      "file": "login/login-bird-purple.png",
+      "componentSizePx": [
+        278,
+        368
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        1143,
+        458,
+        278,
+        368
+      ],
+      "sha256": "1406000964c493526df9ce8d4c9b6d889477c8dc77cb4ed06a91e9fa3bf77133",
+      "mount": {
+        "anchor": "login-art-top-left",
+        "offsetPx": [
+          1143,
+          458
+        ],
+        "referenceCanvasPx": [
+          1672,
+          941
+        ],
+        "footAnchorLocalPx": [
+          138,
+          358
+        ],
+        "footAnchorSourcePx": [
+          1281,
+          816
+        ]
+      },
+      "usedBy": [
+        "login"
+      ],
+      "role": "开场姿势专用，保留原角色姿势",
+      "subjectBoundsSourcePx": [
+        1151,
+        466,
+        262,
+        352
+      ],
+      "transparentPaddingPx": 8,
+      "sourceArtwork": "img_v3_02180_9f3bd9ea-2768-4012-950a-6ce7ab7748bg.jpg",
+      "sourceArtworkSha256": "198c585833f22ebbd3a5ab7f12a81f196c9187cbbbd0c982b6547ff0fbad5288"
+    },
+    {
+      "id": "login-start",
+      "file": "login/login-start.png",
+      "componentSizePx": [
+        736,
+        109
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        459,
+        808,
+        736,
+        109
+      ],
+      "sha256": "4f7b7e75c7aaec38df399d64cd7c2fe04ad29de032c54a532c38358d63c590a7",
+      "mount": {
+        "anchor": "login-art-top-left",
+        "offsetPx": [
+          459,
+          808
+        ],
+        "referenceCanvasPx": [
+          1672,
+          941
+        ]
+      },
+      "usedBy": [
+        "login"
+      ]
+    },
+    {
+      "id": "login-start-pressed",
+      "file": "login/login-start-pressed.png",
+      "componentSizePx": [
+        736,
+        109
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        459,
+        808,
+        736,
+        109
+      ],
+      "sha256": "e0dc6622aa1c2c2a12b772808e44ab7522e3dbcba17c29199a4523358ee91e32",
+      "state": "pressed",
+      "mount": {
+        "anchor": "login-art-top-left",
+        "offsetPx": [
+          459,
+          808
+        ],
+        "referenceCanvasPx": [
+          1672,
+          941
+        ]
+      },
+      "usedBy": [
+        "login"
+      ]
+    },
+    {
+      "id": "config-wash-number",
+      "file": "setup/config-wash-number.png",
+      "componentSizePx": [
+        1,
+        1080
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        0,
+        0,
+        1,
+        1080
+      ],
+      "sha256": "3e40f1861f1c2125a628ca91e1278a2b9c3ffc8328e63af7c58f3394da1721c4",
+      "displaySizePx": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "id": "config-wash-grade",
+      "file": "setup/config-wash-grade.png",
+      "componentSizePx": [
+        1,
+        1080
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        0,
+        0,
+        1,
+        1080
+      ],
+      "sha256": "66342ca3a5e3a6b7f560e6e246c3e0681e23fe8f58c7bbfb6ae302ead48bd128",
+      "displaySizePx": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "id": "character-1",
+      "file": "characters/character-1.png",
+      "componentSizePx": [
+        512,
+        512
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "sha256": "fb5b0709424b8abcba66444644bb9c931cd7ead367496dc4a9c66cffe131f12d"
+    },
+    {
+      "id": "character-2",
+      "file": "characters/character-2.png",
+      "componentSizePx": [
+        512,
+        512
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "sha256": "e3e741bc4a4ce200066f362dd65b94980f2bc3556c822e53de8b3c00d24247a9"
+    },
+    {
+      "id": "character-3",
+      "file": "characters/character-3.png",
+      "componentSizePx": [
+        512,
+        512
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "sha256": "7bd28f3a94f461c16623c581fea165a74d4842acf6567658e2c093cca113b34a"
+    },
+    {
+      "id": "character-4",
+      "file": "characters/character-4.png",
+      "componentSizePx": [
+        512,
+        512
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "sha256": "1fde5db6961498742dccd4a229b210cbfb1aa7f0b98e5d0ec6e16842775a5f99"
+    },
+    {
+      "id": "seat-front-idle",
+      "file": "menu/seat-front-idle.png",
+      "componentSizePx": [
+        479,
+        647
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        -32,
+        -32,
+        479,
+        647
+      ],
+      "sha256": "a518fc5643841ea1fa0f072612c8f09dea31ae83f72a05130d7243cc28eee97f",
+      "state": "idle",
+      "usedBy": [
+        "summit",
+        "quiz",
+        "school",
+        "teams"
+      ]
+    },
+    {
+      "id": "seat-front-focus",
+      "file": "menu/seat-front-focus.png",
+      "componentSizePx": [
+        479,
+        647
+      ],
+      "hasTransparency": true,
+      "sourceRectPx": [
+        -32,
+        -32,
+        479,
+        647
+      ],
+      "sha256": "e9c26fb7f0e791889aa88e0ad1025397adcd1851b76eee4df499c8775e22f2e5",
+      "state": "focus",
+      "usedBy": [
+        "summit",
+        "quiz",
+        "school",
+        "teams"
+      ]
+    },
+    {
+      "id": "lake-day-stage",
+      "file": "shared/lake-day-stage.png",
+      "componentSizePx": [
+        1920,
+        1080
+      ],
+      "hasTransparency": false,
+      "sourceRectPx": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "sha256": "bd74ba65a4cc34f874b956ddab70c58490662ce14884fa7aaabd4da293a84a0e",
+      "mount": {
+        "anchor": "stage-top-left",
+        "offsetPx": [
+          0,
+          0
+        ],
+        "displaySizePx": [
+          1920,
+          1080
+        ]
+      },
+      "usedBy": [
+        "login",
+        "menu",
+        "setup-stairs",
+        "setup-questions",
+        "setup-grade"
+      ],
+      "sourceNote": "采用用户单独提供的修正版湖景，替代素材包中的旧图"
+    },
+    {
+      "id": "config-number-idle-left",
+      "file": "setup/config-number-idle-left.png",
+      "sourceRectPx": [
+        0,
+        0,
+        138,
+        384
+      ],
+      "state": "idle",
+      "mount": {
+        "anchor": "number-card-top-left",
+        "offsetPx": [
+          0,
+          0
+        ],
+        "slice": "left",
+        "widthPx": 138,
+        "horizontalScale": false
+      },
+      "usedBy": [
+        "setup-stairs",
+        "setup-questions"
+      ],
+      "componentSizePx": [
+        138,
+        384
+      ],
+      "hasTransparency": true,
+      "sha256": "531517f4c4d7f7fe1a11c6149d41f151be649585d6e2f0ec79344d9590b14e8b"
+    },
+    {
+      "id": "config-number-idle-middle",
+      "file": "setup/config-number-idle-middle.png",
+      "sourceRectPx": [
+        138,
+        0,
+        220,
+        384
+      ],
+      "state": "idle",
+      "mount": {
+        "anchor": "number-card-top-left",
+        "offsetPx": [
+          138,
+          0
+        ],
+        "slice": "middle",
+        "widthPx": 220,
+        "horizontalScale": true
+      },
+      "usedBy": [
+        "setup-stairs",
+        "setup-questions"
+      ],
+      "componentSizePx": [
+        220,
+        384
+      ],
+      "hasTransparency": true,
+      "sha256": "cc2f329ccb729893713039417f79a436e7f1455dff2afb4c3081e772cd1ebfac"
+    },
+    {
+      "id": "config-number-idle-right",
+      "file": "setup/config-number-idle-right.png",
+      "sourceRectPx": [
+        358,
+        0,
+        138,
+        384
+      ],
+      "state": "idle",
+      "mount": {
+        "anchor": "number-card-top-right",
+        "offsetPx": [
+          0,
+          0
+        ],
+        "slice": "right",
+        "widthPx": 138,
+        "horizontalScale": false
+      },
+      "usedBy": [
+        "setup-stairs",
+        "setup-questions"
+      ],
+      "componentSizePx": [
+        138,
+        384
+      ],
+      "hasTransparency": true,
+      "sha256": "1472c117837617d2d03b3c2176bffef3d48892783563473486b702582371605a"
+    },
+    {
+      "id": "config-number-focus-left",
+      "file": "setup/config-number-focus-left.png",
+      "sourceRectPx": [
+        0,
+        0,
+        138,
+        384
+      ],
+      "state": "focus",
+      "mount": {
+        "anchor": "number-card-top-left",
+        "offsetPx": [
+          0,
+          0
+        ],
+        "slice": "left",
+        "widthPx": 138,
+        "horizontalScale": false
+      },
+      "usedBy": [
+        "setup-stairs",
+        "setup-questions"
+      ],
+      "componentSizePx": [
+        138,
+        384
+      ],
+      "hasTransparency": true,
+      "sha256": "814248f6add4fe1612d2aa852bce11e27f3f3ce202e3c49cbe6d32e46fde8850"
+    },
+    {
+      "id": "config-number-focus-middle",
+      "file": "setup/config-number-focus-middle.png",
+      "sourceRectPx": [
+        138,
+        0,
+        220,
+        384
+      ],
+      "state": "focus",
+      "mount": {
+        "anchor": "number-card-top-left",
+        "offsetPx": [
+          138,
+          0
+        ],
+        "slice": "middle",
+        "widthPx": 220,
+        "horizontalScale": true
+      },
+      "usedBy": [
+        "setup-stairs",
+        "setup-questions"
+      ],
+      "componentSizePx": [
+        220,
+        384
+      ],
+      "hasTransparency": true,
+      "sha256": "a8654f699066168de66cd8f0f38d6d02207916e6a42501309333a9d08d82b547"
+    },
+    {
+      "id": "config-number-focus-right",
+      "file": "setup/config-number-focus-right.png",
+      "sourceRectPx": [
+        358,
+        0,
+        138,
+        384
+      ],
+      "state": "focus",
+      "mount": {
+        "anchor": "number-card-top-right",
+        "offsetPx": [
+          0,
+          0
+        ],
+        "slice": "right",
+        "widthPx": 138,
+        "horizontalScale": false
+      },
+      "usedBy": [
+        "setup-stairs",
+        "setup-questions"
+      ],
+      "componentSizePx": [
+        138,
+        384
+      ],
+      "hasTransparency": true,
+      "sha256": "dcbf3454c933b878f049a58a3be8f0b448f0f7f8d25115dcc83164d13d5a2d26"
+    }
+  ]
+}

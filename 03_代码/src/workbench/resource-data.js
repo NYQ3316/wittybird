@@ -66,7 +66,7 @@ const RESOURCES = [
     return { id, name:`${profile.name} · ${profile.color}`, category:'character', role,
       source:'正式角色三视图原图', format:'PNG 三视图 · 1024 × 1024',
       type:'正式角色三视图', path:previews[0].path, previews, status:'待确认',
-      note:'v1.20 游戏代码已引用正面图用于局前界面，线上接入验收待核实；侧面和背面仍为储备。' };
+      note:'v1.21 局前改用 PAGE-01 素材包中的角色图；本组三视图保留原图参考，接入状态不因工作台展示而改变。' };
   }),
   ...[
     ['ANIM-BOX-HIT','正确盲盒反馈','游戏代码：答案块正确反馈'],
@@ -91,8 +91,8 @@ const RESOURCES = [
     {id:`FACE-${role.toUpperCase()}-HAPPY`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·答对表情`,category:'expression',role,source:'游戏代码：b9Head(mood="happy") / b9MoodIcon()',format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'答对闭眼笑脸及头顶星星；当前无单独表情文件。'},
     {id:`FACE-${role.toUpperCase()}-SAD`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·答错表情`,category:'expression',role,source:'游戏代码：b9Head(mood="sad") / b9MoodIcon()',format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'答错表情及头顶乌云由代码绘制；当前无单独表情文件。'}
   ]),
-  {id:'SCENE-LOBBY-LAKE',name:'局前湖畔背景',category:'scene',source:'v1.20 湖畔局前界面',format:'JPEG · 1920 × 1080',path:'../assets/ui/lake.jpg',preview:'../assets/ui/lake.jpg',status:'待确认',previewKind:'正式素材',note:'游戏代码已引用；线上接入验收待核实。'},
-  {id:'SCENE-TITLE-COVER',name:'游戏开场封面',category:'scene',source:'v1.20 开场封面',format:'WebP · 1672 × 941',path:'../assets/ui/title-cover.webp',preview:'../assets/ui/title-cover.webp',status:'待确认',previewKind:'正式素材',note:'游戏代码已引用；线上接入验收待核实。页面只在 UI 页面总览登记。'},
+  {id:'SCENE-LOBBY-LAKE',name:'局前湖畔背景',category:'scene',source:'PAGE-01 正式素材 · 修正版',format:'PNG · 1920 × 1080',path:'../assets/ui/page-01/shared/lake-day-stage.png',preview:'../assets/ui/page-01/shared/lake-day-stage.png',status:'储备',previewKind:'正式素材',note:'v1.21 代码引用修正版湖景，开场与局前共用；线上验收待完成。'},
+  {id:'SCENE-TITLE-COVER',name:'开场 Logo 素材',category:'scene',source:'PAGE-01 正式素材',format:'PNG · 透明图层',path:'../assets/ui/page-01/login/login-logo.png',preview:'../assets/ui/page-01/login/login-logo.png',status:'储备',previewKind:'正式素材',note:'开场由湖景、Logo、四鸟、装饰与按钮分层装配；页面只在 UI 页面总览登记，线上验收待完成。'},
   ...[
     ['SCENE-01','清晨的草地','morning'],['SCENE-02','正午的湖畔','noon'],['SCENE-03','黄昏的山谷','dusk'],['SCENE-04','傍晚的海边','evening'],['SCENE-05','雪后的原野','snow']
   ].map(([id,name,key])=>({id,name,category:'scene',source:'游戏代码：SCENES[] / Canvas 场景快照',format:'PNG 场景预览',path:'../index.html',status:'待确认',preview:`../assets/scenes/${key}.png`,previewKind:'程序绘制快照',archivePath:`../../../05_资产管理/美术/场景/预览/${key}.png`,note:'预览 PNG 为程序绘制快照，不是游戏运行依赖的场景素材。'})),
@@ -128,11 +128,10 @@ const RESOURCES = [
     ['ANIM-SETUP-SUBJECT-BRICK','科目砖循环滚动、选中上移与固定','PC v1.18 已有从左向右循环、命中后移出队列并固定显示；正式上移过渡和科目砖素材待做。','程序动画／正式表现待制作'],
     ['ANIM-SETUP-SUBJECT-LAND','体感选科·上砖落位衔接','PC v1.18 用程序定位停在选中位置；正式落位动作待做。起跳复用 G2，不另立角色帧动画。','程序动画／正式表现待制作']
   ]).map((item) => ({ ...item, path:'../index.html', status:'程序表现待抽离' })),
-  ...plannedResources('icon','科目图标',PLANNING_SOURCE.setup,[
-    ['ICON-SUBJECT-CHINESE','科目图标·语文'], ['ICON-SUBJECT-MATH','科目图标·数学'], ['ICON-SUBJECT-SCIENCE','科目图标·科学'],
-    ['ICON-SUBJECT-MORALS','科目图标·品德'], ['ICON-SUBJECT-ENGLISH','科目图标·英语'],
-    ['ICON-SUBJECT-COMPUTER','科目图标·计算机'], ['ICON-SUBJECT-EXTRA','科目图标·课外']
-  ].map(([id,name])=>[id,name,'起始年级页卡缩略图与体感选科科目砖共用；v1.16 科目入口是文字，不得把现有看图题 SVG 当作这套图标。'])),
+  ...[
+    ['CHINESE','语文','chinese'],['MATH','数学','math'],['SCIENCE','科学','science'],
+    ['MORALS','品德','ethics'],['ENGLISH','英语','english'],['COMPUTER','计算机','computing'],['EXTRA','课外','extras']
+  ].map(([id,name,file])=>({id:`ICON-SUBJECT-${id}`,name:`科目图标·${name}`,category:'icon',group:'科目图标',source:'PAGE-01 正式素材',format:'PNG',path:`../assets/ui/page-01/setup/subject-${file}.png`,preview:`../assets/ui/page-01/setup/subject-${file}.png`,status:'储备',previewKind:'正式素材',note:'v1.21 局前年级侧挂按实际题库引用，线上验收待完成；体感选科尚未接入。'})),
   ...plannedResources('scene','冲顶大战场景',PLANNING_SOURCE.height,[
     ['SCENE-HEIGHT-STEPS','冲顶大战·飞升台阶与高度环境','台阶、远近景和低处到高空的背景作为同一飞升场景系统；现有场景可评估复用，不按台阶级数重复列图。']
   ]),
