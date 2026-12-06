@@ -20,7 +20,7 @@ const LakeLobby = (() => {
     return `<img class="lake-bird" src="${assetRoot}characters/character-${id}.png" alt="" draggable="false" style="--size:${size}px;--full:${full}px;--crop:${crop}px;--feet:${feet}px;--dx:${dx}px;--fx:${fx}px">`;
   }
   function home(modes) {
-    return `<div class="lake-stage"><button type="button" class="lake-home-back" data-action="cover">返回登录页</button>${image('menu/lobby-deck','lake-deck-png')}
+    return `<div class="lake-stage">${image('menu/lobby-deck','lake-deck-png')}
       <div class="lake-seats" role="radiogroup" aria-label="玩法">${seatArt.map(([id,icon,view,x,iconSize,characters],i) => `
         <button type="button" class="lake-seat" role="radio" aria-checked="false" tabindex="-1" data-action="mode" data-index="${i}" style="--x:${x}px">
           ${pair('menu/seat-'+id+'-back','lake-seat-back')}

@@ -95,7 +95,7 @@ const UI_PAGE_COMPONENT_NOTES = {
 
 // PC 上线证据与正式制作口径分开：页面标记不代表真机或正式动画验收。
 const LIVE_LOBBY_UI = {
-  'PAGE-01': 'v1.22 主界面可返回开场封面，不刷新页面并保留模式焦点及已确认配置；四席正式 PNG 分层和正式 M1 动作状态不变。',
+  'PAGE-01': 'v1.23 主界面通过返回键返回开场封面，不新增屏幕按钮；保留模式焦点及已确认配置。',
   'PAGE-02': 'v1.21 代码改用正式 PNG 三段数字卡；12／24／36／60 题，默认 24；线上验收待完成。',
   'PAGE-03': 'v1.21 代码改用正式 PNG 年级卡及科目图标，最多四张完整卡片、焦点卡侧挂实际题库学科；配音未接入，线上验收待完成。',
   'PAGE-04': '知识抢答 1～4 人、冲顶 2～4 人，均默认 4 人。',
@@ -182,7 +182,7 @@ const REQUIREMENT_TREE = [
     ['入口选中与未选中状态表现', '部分实现', '四席使用正式 PNG 双态；角色静态图随焦点变化，正式 M1 动作待制作。'],
     ['方向键切换及边界停留', '已实现', 'PC 左右切换，首尾不循环；遥控器另列待移植。'],
     ['确认入口并进入局前配置', '已实现', '空格或点选进入当前模式的首步。'],
-    ['主界面返回登录页', '已实现', '返回开场封面，不刷新并保留模式焦点与已确认配置。'],
+    ['主界面返回登录页', '已实现', '通过返回键返回开场封面，不新增屏幕按钮；保留模式焦点与已确认配置。'],
     ['从首个局前配置返回并恢复焦点', '已实现', 'ESC 返回，恢复原模式焦点。']
   ] },
   { title: '2. 开局配置与准备', items: [
@@ -409,7 +409,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   // 页面预览使用对应 HTML 状态的快照，不在工作台重绘组件。
   const lakePagePreview = (kind) => {
-    const snapshots = {modes:'page01-modes-v122.png', grade:'page03-grade-v121.png', rounds:'page02-rounds-v121.png', target:'page01-target-v121.png'};
+    const snapshots = {modes:'page01-modes-v121.png', grade:'page03-grade-v121.png', rounds:'page02-rounds-v121.png', target:'page01-target-v121.png'};
     return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="游戏页面状态快照">`;
   };
   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
@@ -449,7 +449,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const stateClass = { '已存在': 'present', '部分存在': 'partial', '缺失': 'missing', '待确认': 'unknown' }[page.status] || 'unknown';
     const extra = page.extra ? `<div class="ui-page-extra"><strong>${page.extra.title}</strong>${uiPreview(page.extra)}<div>${page.extra.note}</div></div>` : '';
     const coverPreview = '<img class="ui-state-snapshot" src="./previews/page01-cover-v121.png" alt="游戏 v1.21 开场封面快照">';
-    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'v1.21 按正式 PNG 图层装配；确认后进入四席主界面，线上验收待完成。'],['lake-modes','四席主界面',lakePagePreview('modes'),'游戏 v1.22 实际主界面快照，包含返回登录页入口。']])
+    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'v1.21 按正式 PNG 图层装配；确认后进入四席主界面，线上验收待完成。'],['lake-modes','四席主界面',lakePagePreview('modes'),'游戏 v1.21 主界面状态快照；v1.23 移除额外按钮后画面相同，版本角标除外。']])
       : page.id === 'PAGE-02' ? renderStates('题量配置', [['lake-rounds','题目数量',lakePagePreview('rounds'),'游戏 v1.21 实际页面状态快照。']])
       : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.21 实际页面状态快照。']])
       : page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
