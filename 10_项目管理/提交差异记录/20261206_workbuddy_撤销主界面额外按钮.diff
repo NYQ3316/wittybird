@@ -1,0 +1,136 @@
+commit 2ee5887b46a3bebecbd3b5c457718e776f6977e8
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Sun Dec 6 10:42:43 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Sun Dec 6 10:42:43 2026 +0800
+
+    移除主界面未经确认的返回按钮
+---
+ 03_代码/src/index.html                               |   9 ++-------
+ 03_代码/src/ui/lake-lobby.css                        |   3 ---
+ 03_代码/src/ui/lake-lobby.js                         |   2 +-
+ 03_代码/src/workbench/data.js                        |   8 ++++----
+ 03_代码/src/workbench/previews/page01-modes-v121.png | Bin 0 -> 775222 bytes
+ 10_项目管理/工作台预览与返回入口修复记录261206.md    |   4 ++--
+ 6 files changed, 9 insertions(+), 17 deletions(-)
+
+diff --git a/03_代码/src/index.html b/03_代码/src/index.html
+index 94375ed..e708ee5 100644
+--- a/03_代码/src/index.html
++++ b/03_代码/src/index.html
+@@ -1618,7 +1618,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.22',         // 1.22 = 主界面可返回开场封面并保留局前配置
++  VERSION: '1.23',         // 1.23 = 移除未经确认的主界面按钮，保留返回键
+                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
+                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
+                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
+@@ -2273,7 +2273,6 @@ const Lobby = {
+       if (!button) return;
+       const index = Number(button.dataset.index);
+       switch (button.dataset.action) {
+-        case 'cover': this.cover.show(); break;
+         case 'mode': this.mode = index; this.enter(); break;
+         case 'option': this.choose(index); this.confirm(); break;
+         case 'confirm': this.confirm(); break;
+@@ -2576,11 +2575,7 @@ const Lobby = {
+       if (!action) return;
+       event.preventDefault();
+       if (action === 'left' || action === 'right') this.move(action === 'left' ? -1 : 1);
+-      else if (!event.repeat) {
+-        // 键盘聚焦返回入口时，确认应返回封面而不是进入玩法。
+-        if (action === 'confirm' && event.target.closest?.('[data-action="cover"]')) this.cover.show();
+-        else action === 'back' ? this.back() : this.confirm();
+-      }
++      else if (!event.repeat) action === 'back' ? this.back() : this.confirm();
+       return;
+     }
+     const key = event.key || '';
+diff --git a/03_代码/src/ui/lake-lobby.css b/03_代码/src/ui/lake-lobby.css
+index ef74e80..c4b7402 100644
+--- a/03_代码/src/ui/lake-lobby.css
++++ b/03_代码/src/ui/lake-lobby.css
+@@ -73,9 +73,6 @@
+ .lake-start:active{background:#193a6d19}
+ @media(prefers-reduced-motion:reduce){.lake-stage *, .lake-cover{transition:none!important}.lake-option[aria-checked='true']{transform:none}}
+ 
+-/* 返回入口使用文字与焦点样式，不绘制新增美术组件。 */
+-.lake-home-back{position:absolute;z-index:10;top:44px;left:60px;padding:12px 16px;border:0;background:transparent;color:#193a6d;font:700 30px/1.2 'Microsoft YaHei',sans-serif;cursor:pointer}
+-.lake-home-back:focus-visible{outline:4px solid #0446d5;outline-offset:4px}
+ /* 正式 PNG 图层：真实按钮接收输入，图片仅负责呈现。 */
+ #menu[data-lake]{background-image:url('../assets/ui/page-01/shared/lake-day-stage.png')}
+ .lake-stage img{pointer-events:none;max-width:none}
+diff --git a/03_代码/src/ui/lake-lobby.js b/03_代码/src/ui/lake-lobby.js
+index ff9ff31..a1c5c89 100644
+--- a/03_代码/src/ui/lake-lobby.js
++++ b/03_代码/src/ui/lake-lobby.js
+@@ -20,7 +20,7 @@ const LakeLobby = (() => {
+     return `<img class="lake-bird" src="${assetRoot}characters/character-${id}.png" alt="" draggable="false" style="--size:${size}px;--full:${full}px;--crop:${crop}px;--feet:${feet}px;--dx:${dx}px;--fx:${fx}px">`;
+   }
+   function home(modes) {
+-    return `<div class="lake-stage"><button type="button" class="lake-home-back" data-action="cover">返回登录页</button>${image('menu/lobby-deck','lake-deck-png')}
++    return `<div class="lake-stage">${image('menu/lobby-deck','lake-deck-png')}
+       <div class="lake-seats" role="radiogroup" aria-label="玩法">${seatArt.map(([id,icon,view,x,iconSize,characters],i) => `
+         <button type="button" class="lake-seat" role="radio" aria-checked="false" tabindex="-1" data-action="mode" data-index="${i}" style="--x:${x}px">
+           ${pair('menu/seat-'+id+'-back','lake-seat-back')}
+diff --git a/03_代码/src/workbench/data.js b/03_代码/src/workbench/data.js
+index 2326d5b..15f5d7b 100644
+--- a/03_代码/src/workbench/data.js
++++ b/03_代码/src/workbench/data.js
+@@ -95,7 +95,7 @@ const UI_PAGE_COMPONENT_NOTES = {
+ 
+ // PC 上线证据与正式制作口径分开：页面标记不代表真机或正式动画验收。
+ const LIVE_LOBBY_UI = {
+-  'PAGE-01': 'v1.22 主界面可返回开场封面，不刷新页面并保留模式焦点及已确认配置；四席正式 PNG 分层和正式 M1 动作状态不变。',
++  'PAGE-01': 'v1.23 主界面通过返回键返回开场封面，不新增屏幕按钮；保留模式焦点及已确认配置。',
+   'PAGE-02': 'v1.21 代码改用正式 PNG 三段数字卡；12／24／36／60 题，默认 24；线上验收待完成。',
+   'PAGE-03': 'v1.21 代码改用正式 PNG 年级卡及科目图标，最多四张完整卡片、焦点卡侧挂实际题库学科；配音未接入，线上验收待完成。',
+   'PAGE-04': '知识抢答 1～4 人、冲顶 2～4 人，均默认 4 人。',
+@@ -182,7 +182,7 @@ const REQUIREMENT_TREE = [
+     ['入口选中与未选中状态表现', '部分实现', '四席使用正式 PNG 双态；角色静态图随焦点变化，正式 M1 动作待制作。'],
+     ['方向键切换及边界停留', '已实现', 'PC 左右切换，首尾不循环；遥控器另列待移植。'],
+     ['确认入口并进入局前配置', '已实现', '空格或点选进入当前模式的首步。'],
+-    ['主界面返回登录页', '已实现', '返回开场封面，不刷新并保留模式焦点与已确认配置。'],
++    ['主界面返回登录页', '已实现', '通过返回键返回开场封面，不新增屏幕按钮；保留模式焦点与已确认配置。'],
+     ['从首个局前配置返回并恢复焦点', '已实现', 'ESC 返回，恢复原模式焦点。']
+   ] },
+   { title: '2. 开局配置与准备', items: [
+@@ -409,7 +409,7 @@ document.addEventListener('DOMContentLoaded', () => {
+   };
+   // 页面预览使用对应 HTML 状态的快照，不在工作台重绘组件。
+   const lakePagePreview = (kind) => {
+-    const snapshots = {modes:'page01-modes-v122.png', grade:'page03-grade-v121.png', rounds:'page02-rounds-v121.png', target:'page01-target-v121.png'};
++    const snapshots = {modes:'page01-modes-v121.png', grade:'page03-grade-v121.png', rounds:'page02-rounds-v121.png', target:'page01-target-v121.png'};
+     return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="游戏页面状态快照">`;
+   };
+   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
+@@ -449,7 +449,7 @@ document.addEventListener('DOMContentLoaded', () => {
+     const stateClass = { '已存在': 'present', '部分存在': 'partial', '缺失': 'missing', '待确认': 'unknown' }[page.status] || 'unknown';
+     const extra = page.extra ? `<div class="ui-page-extra"><strong>${page.extra.title}</strong>${uiPreview(page.extra)}<div>${page.extra.note}</div></div>` : '';
+     const coverPreview = '<img class="ui-state-snapshot" src="./previews/page01-cover-v121.png" alt="游戏 v1.21 开场封面快照">';
+-    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'v1.21 按正式 PNG 图层装配；确认后进入四席主界面，线上验收待完成。'],['lake-modes','四席主界面',lakePagePreview('modes'),'游戏 v1.22 实际主界面快照，包含返回登录页入口。']])
++    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'v1.21 按正式 PNG 图层装配；确认后进入四席主界面，线上验收待完成。'],['lake-modes','四席主界面',lakePagePreview('modes'),'游戏 v1.21 主界面状态快照；v1.23 移除额外按钮后画面相同，版本角标除外。']])
+       : page.id === 'PAGE-02' ? renderStates('题量配置', [['lake-rounds','题目数量',lakePagePreview('rounds'),'游戏 v1.21 实际页面状态快照。']])
+       : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.21 实际页面状态快照。']])
+       : page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
+diff --git a/03_代码/src/workbench/previews/page01-modes-v121.png b/03_代码/src/workbench/previews/page01-modes-v121.png
+new file mode 100644
+index 0000000..85c7e72
+Binary files /dev/null and b/03_代码/src/workbench/previews/page01-modes-v121.png differ
+diff --git a/10_项目管理/工作台预览与返回入口修复记录261206.md b/10_项目管理/工作台预览与返回入口修复记录261206.md
+index 876bc71..a5ce7f0 100644
+--- a/10_项目管理/工作台预览与返回入口修复记录261206.md
++++ b/10_项目管理/工作台预览与返回入口修复记录261206.md
+@@ -8,8 +8,8 @@
+ 
+ ## 修复
+ 
+-- 主界面新增返回登录页入口；显示已有开场封面而不刷新页面，保留当前模式和各模式已确认配置。支持点击和返回键。
+-- 工作台开场、四席、题量、目标台阶与年级状态改为实际游戏 HTML 页面快照；按 16:9 等比显示，不在工作台重新拼装画面。主界面使用 v1.22 快照，其余沿用 v1.21 对应状态并标注来源版本。
++- v1.22 曾擅自新增可见的返回按钮，与原型不符；按用户纠正，v1.23 移除按钮，仅保留返回键显示开场封面，不刷新页面，保留当前模式和已确认配置。
++- 工作台开场、四席、题量、目标台阶与年级状态使用实际游戏 HTML 页面快照；按 16:9 等比显示。四席暂回用不含额外按钮的 v1.21 快照，部署 v1.23 后更新。
+ 
+ ## 后续规避
+ 
