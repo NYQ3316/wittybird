@@ -410,7 +410,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   // 页面预览使用对应 HTML 状态的快照，不在工作台重绘组件。
   const lakePagePreview = (kind) => {
-    const snapshots = {modes:'page01-modes-v123.png', grade:'page03-grade-v121.png', rounds:'page02-rounds-v121.png', target:'page01-target-v121.png'};
+    const snapshots = {modes:'page01-modes-v124.png', grade:'page03-grade-v121.png', rounds:'page02-rounds-v121.png', target:'page01-target-v121.png'};
     return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="游戏页面状态快照">`;
   };
   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
@@ -449,8 +449,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const renderUiPage = (page) => {
     const stateClass = { '已存在': 'present', '部分存在': 'partial', '缺失': 'missing', '待确认': 'unknown' }[page.status] || 'unknown';
     const extra = page.extra ? `<div class="ui-page-extra"><strong>${page.extra.title}</strong>${uiPreview(page.extra)}<div>${page.extra.note}</div></div>` : '';
-    const coverPreview = '<img class="ui-state-snapshot" src="./previews/page01-cover-v121.png" alt="游戏 v1.21 开场封面快照">';
-    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'v1.21 按正式 PNG 图层装配；确认后进入四席主界面，线上验收待完成。'],['lake-modes','四席主界面',lakePagePreview('modes'),'游戏 v1.23 实际主界面状态快照，不含额外按钮。']])
+    const coverPreview = '<img class="ui-state-snapshot" src="./previews/page01-cover-v124.png" alt="游戏 v1.24 开场封面快照">';
+    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'游戏 v1.24 开场状态快照；版本号位于登录页。'],['lake-modes','四席主界面',lakePagePreview('modes'),'游戏 v1.24 实际主界面状态快照，不显示版本号。']])
       : page.id === 'PAGE-02' ? renderStates('题量配置', [['lake-rounds','题目数量',lakePagePreview('rounds'),'游戏 v1.21 实际页面状态快照。']])
       : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.21 实际页面状态快照。']])
       : page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
