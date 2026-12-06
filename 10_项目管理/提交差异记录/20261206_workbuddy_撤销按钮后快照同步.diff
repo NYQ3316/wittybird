@@ -1,0 +1,62 @@
+commit 5a21a8fb441fdc70010c854c0db36e7193d982b4
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Sun Dec 6 10:44:38 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Sun Dec 6 10:44:38 2026 +0800
+
+    同步撤销按钮后的主界面快照
+---
+ 03_代码/src/workbench/data.js                        |   4 ++--
+ 03_代码/src/workbench/previews/page01-modes-v121.png | Bin 775222 -> 0 bytes
+ 03_代码/src/workbench/previews/page01-modes-v122.png | Bin 1525435 -> 0 bytes
+ 03_代码/src/workbench/previews/page01-modes-v123.png | Bin 0 -> 1521423 bytes
+ 10_项目管理/工作台预览与返回入口修复记录261206.md    |   2 +-
+ 5 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/03_代码/src/workbench/data.js b/03_代码/src/workbench/data.js
+index 15f5d7b..45fb6aa 100644
+--- a/03_代码/src/workbench/data.js
++++ b/03_代码/src/workbench/data.js
+@@ -409,7 +409,7 @@ document.addEventListener('DOMContentLoaded', () => {
+   };
+   // 页面预览使用对应 HTML 状态的快照，不在工作台重绘组件。
+   const lakePagePreview = (kind) => {
+-    const snapshots = {modes:'page01-modes-v121.png', grade:'page03-grade-v121.png', rounds:'page02-rounds-v121.png', target:'page01-target-v121.png'};
++    const snapshots = {modes:'page01-modes-v123.png', grade:'page03-grade-v121.png', rounds:'page02-rounds-v121.png', target:'page01-target-v121.png'};
+     return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="游戏页面状态快照">`;
+   };
+   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
+@@ -449,7 +449,7 @@ document.addEventListener('DOMContentLoaded', () => {
+     const stateClass = { '已存在': 'present', '部分存在': 'partial', '缺失': 'missing', '待确认': 'unknown' }[page.status] || 'unknown';
+     const extra = page.extra ? `<div class="ui-page-extra"><strong>${page.extra.title}</strong>${uiPreview(page.extra)}<div>${page.extra.note}</div></div>` : '';
+     const coverPreview = '<img class="ui-state-snapshot" src="./previews/page01-cover-v121.png" alt="游戏 v1.21 开场封面快照">';
+-    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'v1.21 按正式 PNG 图层装配；确认后进入四席主界面，线上验收待完成。'],['lake-modes','四席主界面',lakePagePreview('modes'),'游戏 v1.21 主界面状态快照；v1.23 移除额外按钮后画面相同，版本角标除外。']])
++    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'v1.21 按正式 PNG 图层装配；确认后进入四席主界面，线上验收待完成。'],['lake-modes','四席主界面',lakePagePreview('modes'),'游戏 v1.23 实际主界面状态快照，不含额外按钮。']])
+       : page.id === 'PAGE-02' ? renderStates('题量配置', [['lake-rounds','题目数量',lakePagePreview('rounds'),'游戏 v1.21 实际页面状态快照。']])
+       : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.21 实际页面状态快照。']])
+       : page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
+diff --git a/03_代码/src/workbench/previews/page01-modes-v121.png b/03_代码/src/workbench/previews/page01-modes-v121.png
+deleted file mode 100644
+index 85c7e72..0000000
+Binary files a/03_代码/src/workbench/previews/page01-modes-v121.png and /dev/null differ
+diff --git a/03_代码/src/workbench/previews/page01-modes-v122.png b/03_代码/src/workbench/previews/page01-modes-v122.png
+deleted file mode 100644
+index bd08f62..0000000
+Binary files a/03_代码/src/workbench/previews/page01-modes-v122.png and /dev/null differ
+diff --git a/03_代码/src/workbench/previews/page01-modes-v123.png b/03_代码/src/workbench/previews/page01-modes-v123.png
+new file mode 100644
+index 0000000..98dadee
+Binary files /dev/null and b/03_代码/src/workbench/previews/page01-modes-v123.png differ
+diff --git a/10_项目管理/工作台预览与返回入口修复记录261206.md b/10_项目管理/工作台预览与返回入口修复记录261206.md
+index a5ce7f0..3a843b9 100644
+--- a/10_项目管理/工作台预览与返回入口修复记录261206.md
++++ b/10_项目管理/工作台预览与返回入口修复记录261206.md
+@@ -9,7 +9,7 @@
+ ## 修复
+ 
+ - v1.22 曾擅自新增可见的返回按钮，与原型不符；按用户纠正，v1.23 移除按钮，仅保留返回键显示开场封面，不刷新页面，保留当前模式和已确认配置。
+-- 工作台开场、四席、题量、目标台阶与年级状态使用实际游戏 HTML 页面快照；按 16:9 等比显示。四席暂回用不含额外按钮的 v1.21 快照，部署 v1.23 后更新。
++- 工作台开场、四席、题量、目标台阶与年级状态使用实际游戏 HTML 页面快照；按 16:9 等比显示。四席已更新为不含额外按钮的 v1.23 线上快照。
+ 
+ ## 后续规避
+ 
