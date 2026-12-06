@@ -1,0 +1,2002 @@
+commit 12e50ed860b9bb5f6772e5eb3314773201f31c5e
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Sun Dec 6 08:46:04 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Sun Dec 6 08:46:04 2026 +0800
+
+    接入湖畔局前正式PNG素材并同步工作台
+---
+ .../assets/ui/page-01/characters/character-1.png   |  Bin 0 -> 144742 bytes
+ .../assets/ui/page-01/characters/character-2.png   |  Bin 0 -> 121934 bytes
+ .../assets/ui/page-01/characters/character-3.png   |  Bin 0 -> 151363 bytes
+ .../assets/ui/page-01/characters/character-4.png   |  Bin 0 -> 148996 bytes
+ .../assets/ui/page-01/login/login-bird-blue.png    |  Bin 0 -> 96817 bytes
+ .../assets/ui/page-01/login/login-bird-purple.png  |  Bin 0 -> 94175 bytes
+ .../assets/ui/page-01/login/login-bird-teal.png    |  Bin 0 -> 87453 bytes
+ .../assets/ui/page-01/login/login-bird-yellow.png  |  Bin 0 -> 97789 bytes
+ 03_代码/src/assets/ui/page-01/login/login-logo.png |  Bin 0 -> 217290 bytes
+ .../assets/ui/page-01/login/login-spark-left.png   |  Bin 0 -> 8655 bytes
+ .../assets/ui/page-01/login/login-spark-right.png  |  Bin 0 -> 8796 bytes
+ .../ui/page-01/login/login-start-pressed.png       |  Bin 0 -> 15967 bytes
+ .../src/assets/ui/page-01/login/login-start.png    |  Bin 0 -> 15628 bytes
+ 03_代码/src/assets/ui/page-01/manifest.json        | 1328 ++++++++++++++++++++
+ .../assets/ui/page-01/menu/entry-label-focus.png   |  Bin 0 -> 7755 bytes
+ .../assets/ui/page-01/menu/entry-label-idle.png    |  Bin 0 -> 7654 bytes
+ .../ui/page-01/menu/entry-quiz-icon-focus.png      |  Bin 0 -> 3644 bytes
+ .../ui/page-01/menu/entry-quiz-icon-idle.png       |  Bin 0 -> 3225 bytes
+ .../ui/page-01/menu/entry-school-icon-focus.png    |  Bin 0 -> 3686 bytes
+ .../ui/page-01/menu/entry-school-icon-idle.png     |  Bin 0 -> 3249 bytes
+ .../ui/page-01/menu/entry-summit-icon-focus.png    |  Bin 0 -> 3446 bytes
+ .../ui/page-01/menu/entry-summit-icon-idle.png     |  Bin 0 -> 3017 bytes
+ .../ui/page-01/menu/entry-teams-icon-focus.png     |  Bin 0 -> 3303 bytes
+ .../ui/page-01/menu/entry-teams-icon-idle.png      |  Bin 0 -> 2880 bytes
+ .../ui/page-01/menu/lobby-deck-highlight.png       |  Bin 0 -> 205 bytes
+ 03_代码/src/assets/ui/page-01/menu/lobby-deck.png  |  Bin 0 -> 28329 bytes
+ .../assets/ui/page-01/menu/seat-front-focus.png    |  Bin 0 -> 9802 bytes
+ .../src/assets/ui/page-01/menu/seat-front-idle.png |  Bin 0 -> 10114 bytes
+ .../ui/page-01/menu/seat-quiz-back-focus.png       |  Bin 0 -> 150514 bytes
+ .../assets/ui/page-01/menu/seat-quiz-back-idle.png |  Bin 0 -> 101367 bytes
+ .../ui/page-01/menu/seat-school-back-focus.png     |  Bin 0 -> 150682 bytes
+ .../ui/page-01/menu/seat-school-back-idle.png      |  Bin 0 -> 103274 bytes
+ .../src/assets/ui/page-01/menu/seat-shadow-duo.png |  Bin 0 -> 1392 bytes
+ .../assets/ui/page-01/menu/seat-shadow-single.png  |  Bin 0 -> 1375 bytes
+ .../ui/page-01/menu/seat-summit-back-focus.png     |  Bin 0 -> 147346 bytes
+ .../ui/page-01/menu/seat-summit-back-idle.png      |  Bin 0 -> 99943 bytes
+ .../ui/page-01/menu/seat-teams-back-focus.png      |  Bin 0 -> 150257 bytes
+ .../ui/page-01/menu/seat-teams-back-idle.png       |  Bin 0 -> 101178 bytes
+ .../ui/page-01/setup/config-number-focus-left.png  |  Bin 0 -> 3523 bytes
+ .../page-01/setup/config-number-focus-middle.png   |  Bin 0 -> 919 bytes
+ .../ui/page-01/setup/config-number-focus-right.png |  Bin 0 -> 3527 bytes
+ .../ui/page-01/setup/config-number-idle-left.png   |  Bin 0 -> 3531 bytes
+ .../ui/page-01/setup/config-number-idle-middle.png |  Bin 0 -> 913 bytes
+ .../ui/page-01/setup/config-number-idle-right.png  |  Bin 0 -> 3582 bytes
+ .../assets/ui/page-01/setup/config-wash-grade.png  |  Bin 0 -> 97 bytes
+ .../assets/ui/page-01/setup/config-wash-number.png |  Bin 0 -> 379 bytes
+ .../assets/ui/page-01/setup/grade-card-focus.png   |  Bin 0 -> 12438 bytes
+ .../assets/ui/page-01/setup/grade-card-idle.png    |  Bin 0 -> 5968 bytes
+ .../src/assets/ui/page-01/setup/grade-confirm.png  |  Bin 0 -> 5310 bytes
+ .../src/assets/ui/page-01/setup/grade-shadow.png   |  Bin 0 -> 454 bytes
+ .../ui/page-01/setup/grade-subject-panel.png       |  Bin 0 -> 4821 bytes
+ .../assets/ui/page-01/setup/subject-chinese.png    |  Bin 0 -> 4518 bytes
+ .../assets/ui/page-01/setup/subject-computing.png  |  Bin 0 -> 2974 bytes
+ .../assets/ui/page-01/setup/subject-english.png    |  Bin 0 -> 4197 bytes
+ .../src/assets/ui/page-01/setup/subject-ethics.png |  Bin 0 -> 3928 bytes
+ .../src/assets/ui/page-01/setup/subject-extras.png |  Bin 0 -> 4837 bytes
+ .../src/assets/ui/page-01/setup/subject-math.png   |  Bin 0 -> 4254 bytes
+ .../src/assets/ui/page-01/setup/subject-new.png    |  Bin 0 -> 912 bytes
+ .../assets/ui/page-01/setup/subject-science.png    |  Bin 0 -> 3969 bytes
+ .../assets/ui/page-01/shared/lake-day-stage.png    |  Bin 0 -> 1908698 bytes
+ 03_代码/src/index.html                             |   14 +-
+ 03_代码/src/ui/lake-lobby.css                      |   39 +
+ 03_代码/src/ui/lake-lobby.js                       |   79 +-
+ 03_代码/src/workbench/data.js                      |   43 +-
+ 03_代码/src/workbench/resource-data.js             |   15 +-
+ 03_代码/src/workbench/resource-view.js             |    2 +-
+ 66 files changed, 1443 insertions(+), 77 deletions(-)
+
+diff --git a/03_代码/src/assets/ui/page-01/characters/character-1.png b/03_代码/src/assets/ui/page-01/characters/character-1.png
+new file mode 100644
+index 0000000..2e8c4f9
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/characters/character-1.png differ
+diff --git a/03_代码/src/assets/ui/page-01/characters/character-2.png b/03_代码/src/assets/ui/page-01/characters/character-2.png
+new file mode 100644
+index 0000000..f2d5453
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/characters/character-2.png differ
+diff --git a/03_代码/src/assets/ui/page-01/characters/character-3.png b/03_代码/src/assets/ui/page-01/characters/character-3.png
+new file mode 100644
+index 0000000..add6706
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/characters/character-3.png differ
+diff --git a/03_代码/src/assets/ui/page-01/characters/character-4.png b/03_代码/src/assets/ui/page-01/characters/character-4.png
+new file mode 100644
+index 0000000..78e786c
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/characters/character-4.png differ
+diff --git a/03_代码/src/assets/ui/page-01/login/login-bird-blue.png b/03_代码/src/assets/ui/page-01/login/login-bird-blue.png
+new file mode 100644
+index 0000000..6d85010
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/login/login-bird-blue.png differ
+diff --git a/03_代码/src/assets/ui/page-01/login/login-bird-purple.png b/03_代码/src/assets/ui/page-01/login/login-bird-purple.png
+new file mode 100644
+index 0000000..1c6ef73
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/login/login-bird-purple.png differ
+diff --git a/03_代码/src/assets/ui/page-01/login/login-bird-teal.png b/03_代码/src/assets/ui/page-01/login/login-bird-teal.png
+new file mode 100644
+index 0000000..28f37c6
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/login/login-bird-teal.png differ
+diff --git a/03_代码/src/assets/ui/page-01/login/login-bird-yellow.png b/03_代码/src/assets/ui/page-01/login/login-bird-yellow.png
+new file mode 100644
+index 0000000..2b030af
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/login/login-bird-yellow.png differ
+diff --git a/03_代码/src/assets/ui/page-01/login/login-logo.png b/03_代码/src/assets/ui/page-01/login/login-logo.png
+new file mode 100644
+index 0000000..838435c
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/login/login-logo.png differ
+diff --git a/03_代码/src/assets/ui/page-01/login/login-spark-left.png b/03_代码/src/assets/ui/page-01/login/login-spark-left.png
+new file mode 100644
+index 0000000..759802e
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/login/login-spark-left.png differ
+diff --git a/03_代码/src/assets/ui/page-01/login/login-spark-right.png b/03_代码/src/assets/ui/page-01/login/login-spark-right.png
+new file mode 100644
+index 0000000..1efc853
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/login/login-spark-right.png differ
+diff --git a/03_代码/src/assets/ui/page-01/login/login-start-pressed.png b/03_代码/src/assets/ui/page-01/login/login-start-pressed.png
+new file mode 100644
+index 0000000..cb35e47
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/login/login-start-pressed.png differ
+diff --git a/03_代码/src/assets/ui/page-01/login/login-start.png b/03_代码/src/assets/ui/page-01/login/login-start.png
+new file mode 100644
+index 0000000..37cbcda
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/login/login-start.png differ
+diff --git a/03_代码/src/assets/ui/page-01/manifest.json b/03_代码/src/assets/ui/page-01/manifest.json
+new file mode 100644
+index 0000000..13a7522
+--- /dev/null
++++ b/03_代码/src/assets/ui/page-01/manifest.json
+@@ -0,0 +1,1328 @@
++{
++  "schemaVersion": 2,
++  "screen": "PAGE-01",
++  "prototypeCanvasPx": [
++    1920,
++    1080
++  ],
++  "loginSourceCanvasPx": [
++    1672,
++    941
++  ],
++  "assetFormat": "PNG",
++  "usage": {
++    "login": "开场图层按 1672×941 原画坐标装配；按钮 PNG 无文案，文字由原型实时渲染。",
++    "menu": "sourceRectPx 是原型采样坐标，部分坐标对应导出样卡；componentSizePx 为实际 PNG 尺寸。座椅前层共享，渲染偏移为相对卡片左上角 [-32,-32]。",
++    "config": "数字、单位及模式标题不在配置卡 PNG 内；配置遮罩 PNG 按舞台拉伸。idle／focus 分别为普通态和焦点态。",
++    "shared": "lake-day-stage 是唯一湖景底图，登录、主菜单、局前配置共享。PAGE-07 为迁入候选，未改动。",
++    "numberCard": "题量和台阶共享普通／焦点两态。左右 PNG 各 138px，中心仅横向伸缩。"
++  },
++  "assets": [
++    {
++      "id": "lobby-deck",
++      "file": "menu/lobby-deck.png",
++      "componentSizePx": [
++        1770,
++        198
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        75,
++        812,
++        1770,
++        198
++      ],
++      "sha256": "c6089cab94a81cac6d72aa5bb30fd2d36c0910e4754fc405abd287fbecd8c2fc"
++    },
++    {
++      "id": "lobby-deck-highlight",
++      "file": "menu/lobby-deck-highlight.png",
++      "componentSizePx": [
++        1620,
++        10
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        150,
++        902,
++        1620,
++        10
++      ],
++      "sha256": "070d7695f939d0577a17ff17240027b04618c303c8076004f155e709b9f489a4"
++    },
++    {
++      "id": "seat-summit-back-idle",
++      "file": "menu/seat-summit-back-idle.png",
++      "componentSizePx": [
++        479,
++        647
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        83,
++        284,
++        479,
++        647
++      ],
++      "sha256": "915a91f703001310e87919aee2b881519a990d183dae750a83a76f7aed9bf8ab",
++      "state": "idle"
++    },
++    {
++      "id": "entry-summit-icon-idle",
++      "file": "menu/entry-summit-icon-idle.png",
++      "componentSizePx": [
++        66,
++        66
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        168,
++        810,
++        66,
++        66
++      ],
++      "sha256": "fbb518d66246bfc1fb85ea8583ee1d5bba965170f24a2adf886eecb79db7f6b7",
++      "state": "idle"
++    },
++    {
++      "id": "entry-label-idle",
++      "file": "menu/entry-label-idle.png",
++      "componentSizePx": [
++        378,
++        130
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        133,
++        778,
++        378,
++        130
++      ],
++      "sha256": "04eb6c9e69e01ca44a756b97e631bba6385e686e9418d9513e964dc3ae846eee",
++      "state": "idle",
++      "usedBy": [
++        "summit",
++        "quiz",
++        "school",
++        "teams"
++      ]
++    },
++    {
++      "id": "seat-summit-back-focus",
++      "file": "menu/seat-summit-back-focus.png",
++      "componentSizePx": [
++        479,
++        647
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        83,
++        284,
++        479,
++        647
++      ],
++      "sha256": "a66b13d24c197f435a8f5ddbaf3014210cd93d432d20bd0788d0fa12c45d6f18",
++      "state": "focus"
++    },
++    {
++      "id": "entry-summit-icon-focus",
++      "file": "menu/entry-summit-icon-focus.png",
++      "componentSizePx": [
++        66,
++        66
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        155,
++        810,
++        66,
++        66
++      ],
++      "sha256": "67e107b0b541ed8524f599557b424dc492c9dc1a9a6ef24f68813130cb0d8d80",
++      "state": "focus"
++    },
++    {
++      "id": "entry-label-focus",
++      "file": "menu/entry-label-focus.png",
++      "componentSizePx": [
++        404,
++        130
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        120,
++        778,
++        404,
++        130
++      ],
++      "sha256": "b611cf5132e72a006f882d6387e2a410ed002d800477d5087076458f0110a47f",
++      "state": "focus",
++      "usedBy": [
++        "summit",
++        "quiz",
++        "school",
++        "teams"
++      ]
++    },
++    {
++      "id": "seat-shadow-single",
++      "file": "menu/seat-shadow-single.png",
++      "componentSizePx": [
++        385,
++        442
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        130,
++        335,
++        385,
++        442
++      ],
++      "sha256": "1b1819aeac381a558bcfc9bd0bbbc5a20ffb81c7f33c97aa263df01410d7f876"
++    },
++    {
++      "id": "seat-quiz-back-idle",
++      "file": "menu/seat-quiz-back-idle.png",
++      "componentSizePx": [
++        479,
++        647
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        509,
++        284,
++        479,
++        647
++      ],
++      "sha256": "a809b51b9f4e058cd0249c155386296a94cc091d1dc94fe4c52232947fb9ff8d",
++      "state": "idle"
++    },
++    {
++      "id": "entry-quiz-icon-idle",
++      "file": "menu/entry-quiz-icon-idle.png",
++      "componentSizePx": [
++        66,
++        66
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        594,
++        810,
++        66,
++        66
++      ],
++      "sha256": "0f67b94dca2727078cab7a95ed1be89df7a6e1ecfc827df2fdb28375d8691546",
++      "state": "idle"
++    },
++    {
++      "id": "seat-quiz-back-focus",
++      "file": "menu/seat-quiz-back-focus.png",
++      "componentSizePx": [
++        479,
++        647
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        509,
++        284,
++        479,
++        647
++      ],
++      "sha256": "a2d0760a21565c8319ceffdb10b86ae5238df00e84e5e9283dbcfdbcd60372a1",
++      "state": "focus"
++    },
++    {
++      "id": "entry-quiz-icon-focus",
++      "file": "menu/entry-quiz-icon-focus.png",
++      "componentSizePx": [
++        66,
++        66
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        581,
++        810,
++        66,
++        66
++      ],
++      "sha256": "4dbf0db8d27112399789fca2c8368f889e6469ac12e6ab66eb6054773c22320b",
++      "state": "focus"
++    },
++    {
++      "id": "seat-school-back-idle",
++      "file": "menu/seat-school-back-idle.png",
++      "componentSizePx": [
++        479,
++        647
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        935,
++        284,
++        479,
++        647
++      ],
++      "sha256": "028a005c896e6d1ae9967d272ec3e371fae5ad88f5b51f342622d96e4ec63ee9",
++      "state": "idle"
++    },
++    {
++      "id": "entry-school-icon-idle",
++      "file": "menu/entry-school-icon-idle.png",
++      "componentSizePx": [
++        66,
++        66
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        1020,
++        810,
++        66,
++        66
++      ],
++      "sha256": "eef8c1f79128c01faf7f183565d711fe35bf3713843756042fd1ab91210869db",
++      "state": "idle"
++    },
++    {
++      "id": "seat-school-back-focus",
++      "file": "menu/seat-school-back-focus.png",
++      "componentSizePx": [
++        479,
++        647
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        935,
++        284,
++        479,
++        647
++      ],
++      "sha256": "a2c26b475ba006c387e177095f8cd4463188b337c54982307d4ba433abdea7b6",
++      "state": "focus"
++    },
++    {
++      "id": "entry-school-icon-focus",
++      "file": "menu/entry-school-icon-focus.png",
++      "componentSizePx": [
++        66,
++        66
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        1007,
++        810,
++        66,
++        66
++      ],
++      "sha256": "37dc0f37ae5125b335aac2f30484dfc578650d375b4e03b264b33fa378444e5b",
++      "state": "focus"
++    },
++    {
++      "id": "seat-teams-back-idle",
++      "file": "menu/seat-teams-back-idle.png",
++      "componentSizePx": [
++        479,
++        647
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        1357,
++        284,
++        479,
++        647
++      ],
++      "sha256": "03e651fcc7bb445b2368dfa4fc29020b62d64839b7e4cd6686c98d274659da2d",
++      "state": "idle"
++    },
++    {
++      "id": "entry-teams-icon-idle",
++      "file": "menu/entry-teams-icon-idle.png",
++      "componentSizePx": [
++        66,
++        66
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        1442,
++        810,
++        66,
++        66
++      ],
++      "sha256": "8ff9d91b61aacca4481bf16568b701da08cd31834eaf55cc7fcf8ab3db432d37",
++      "state": "idle"
++    },
++    {
++      "id": "seat-teams-back-focus",
++      "file": "menu/seat-teams-back-focus.png",
++      "componentSizePx": [
++        479,
++        647
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        1357,
++        284,
++        479,
++        647
++      ],
++      "sha256": "33800edb507e6ad63b8b5e6251cbafca0d47eddc78b04cc5ec570f1439f5f914",
++      "state": "focus"
++    },
++    {
++      "id": "entry-teams-icon-focus",
++      "file": "menu/entry-teams-icon-focus.png",
++      "componentSizePx": [
++        66,
++        66
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        1429,
++        810,
++        66,
++        66
++      ],
++      "sha256": "2759dce88c4bb811110ee958c7e182c91d46440c368e1946eb9f1d7423620e76",
++      "state": "focus"
++    },
++    {
++      "id": "seat-shadow-duo",
++      "file": "menu/seat-shadow-duo.png",
++      "componentSizePx": [
++        385,
++        442
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        1404,
++        335,
++        385,
++        442
++      ],
++      "sha256": "bd2f744bfc88626f18dbe590cf4248b18ecb3f794abed436240709f108b693da"
++    },
++    {
++      "id": "grade-card-idle",
++      "file": "setup/grade-card-idle.png",
++      "componentSizePx": [
++        308,
++        440
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        159,
++        374,
++        308,
++        440
++      ],
++      "sha256": "488cbb43cfa0630c2ca42b81557d2938692b921df30ae3f9fe1efc508accb5c2",
++      "state": "idle"
++    },
++    {
++      "id": "grade-card-focus",
++      "file": "setup/grade-card-focus.png",
++      "componentSizePx": [
++        378,
++        544
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        475,
++        270,
++        378,
++        544
++      ],
++      "sha256": "028f4b669f9ace292f21bdaf44add669c4aa012f18c9803220f5760f839760d7",
++      "state": "focus"
++    },
++    {
++      "id": "grade-shadow",
++      "file": "setup/grade-shadow.png",
++      "componentSizePx": [
++        178,
++        20
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        575,
++        725,
++        178,
++        20
++      ],
++      "sha256": "e2a4929a6a294cfc19c452de97ec740daca7eccfbee84195e3a329258a7cdc36"
++    },
++    {
++      "id": "grade-confirm",
++      "file": "setup/grade-confirm.png",
++      "componentSizePx": [
++        114,
++        114
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        607,
++        725,
++        114,
++        114
++      ],
++      "sha256": "bccdf389558db2386e820c72e7ee21ce61a51d000a919900cb6b473ad47e4766"
++    },
++    {
++      "id": "grade-subject-panel",
++      "file": "setup/grade-subject-panel.png",
++      "componentSizePx": [
++        325,
++        449
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        812,
++        304,
++        325,
++        449
++      ],
++      "sha256": "54d92177799bcc65ef1a402d3b6f4a26412631b7903ef455b1c192cdd62777fe"
++    },
++    {
++      "id": "subject-chinese",
++      "file": "setup/subject-chinese.png",
++      "componentSizePx": [
++        68,
++        68
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        1203,
++        346,
++        68,
++        68
++      ],
++      "sha256": "cdc898cd738dba2a6a8045714439b6c723c777d8097bc32f291b8065a0e72696"
++    },
++    {
++      "id": "subject-math",
++      "file": "setup/subject-math.png",
++      "componentSizePx": [
++        68,
++        68
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        1203,
++        446,
++        68,
++        68
++      ],
++      "sha256": "72d820a21327a91949e96f0a7e7f332bfea719492c347178491cd78e82339c9b"
++    },
++    {
++      "id": "subject-science",
++      "file": "setup/subject-science.png",
++      "componentSizePx": [
++        68,
++        68
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        1203,
++        546,
++        68,
++        68
++      ],
++      "sha256": "44e5f3e6742f205284177b7ccc0c8f80e4600dfdee4b1d679591ce9223746550"
++    },
++    {
++      "id": "subject-ethics",
++      "file": "setup/subject-ethics.png",
++      "componentSizePx": [
++        68,
++        68
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        1203,
++        646,
++        68,
++        68
++      ],
++      "sha256": "e5129f41dc68a7d07a27435e2403bc58f81db4f8a7e3a870fe5d775d9f2f8cbe"
++    },
++    {
++      "id": "subject-english",
++      "file": "setup/subject-english.png",
++      "componentSizePx": [
++        68,
++        68
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        1309,
++        346,
++        68,
++        68
++      ],
++      "sha256": "de0fb140dc71b680f1bf9ac0091735f5480fc8081aab759f88bcc46c6768ccec"
++    },
++    {
++      "id": "subject-computing",
++      "file": "setup/subject-computing.png",
++      "componentSizePx": [
++        68,
++        68
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        1309,
++        446,
++        68,
++        68
++      ],
++      "sha256": "183b1bad43b94b097c42af31885471ccbfa36a8cf6ded3e86ab0407c55a2106e"
++    },
++    {
++      "id": "subject-extras",
++      "file": "setup/subject-extras.png",
++      "componentSizePx": [
++        68,
++        68
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        1309,
++        546,
++        68,
++        68
++      ],
++      "sha256": "ef86a3fb9bd5983a21fc25185bd74454df7f73bb45bc8bc27821f59ce1bdbf78"
++    },
++    {
++      "id": "subject-new",
++      "file": "setup/subject-new.png",
++      "componentSizePx": [
++        28,
++        28
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        1039,
++        442,
++        28,
++        28
++      ],
++      "sha256": "cd60d1e807082ac257f1b1da1aa06484ad8f6d26a157a0ea4f312df6c7b9d965"
++    },
++    {
++      "id": "login-logo",
++      "file": "login/login-logo.png",
++      "componentSizePx": [
++        736,
++        424
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        465,
++        84,
++        736,
++        424
++      ],
++      "sha256": "c4722b4eae7f8c0a8f6491e129381877137d1f2ababf313f2ea347ef98794669",
++      "mount": {
++        "anchor": "login-art-top-left",
++        "offsetPx": [
++          465,
++          84
++        ],
++        "referenceCanvasPx": [
++          1672,
++          941
++        ]
++      },
++      "usedBy": [
++        "login"
++      ]
++    },
++    {
++      "id": "login-spark-left",
++      "file": "login/login-spark-left.png",
++      "componentSizePx": [
++        100,
++        110
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        398,
++        177,
++        100,
++        110
++      ],
++      "sha256": "ab64307828134e7aa2c29fc1f3b3b7c05c2d6b84d76967ba728e86e7e8bae344",
++      "mount": {
++        "anchor": "login-art-top-left",
++        "offsetPx": [
++          398,
++          177
++        ],
++        "referenceCanvasPx": [
++          1672,
++          941
++        ]
++      },
++      "usedBy": [
++        "login"
++      ]
++    },
++    {
++      "id": "login-spark-right",
++      "file": "login/login-spark-right.png",
++      "componentSizePx": [
++        99,
++        111
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        1175,
++        178,
++        99,
++        111
++      ],
++      "sha256": "a84946d26fdb3d8f81caf234fcd034cfd02d137637d8dd8fbc19c773a15ceb2c",
++      "mount": {
++        "anchor": "login-art-top-left",
++        "offsetPx": [
++          1175,
++          178
++        ],
++        "referenceCanvasPx": [
++          1672,
++          941
++        ]
++      },
++      "usedBy": [
++        "login"
++      ]
++    },
++    {
++      "id": "login-bird-yellow",
++      "file": "login/login-bird-yellow.png",
++      "componentSizePx": [
++        271,
++        436
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        216,
++        383,
++        271,
++        436
++      ],
++      "sha256": "fce71fa83cc006f05d5a45d2ec8300441a548e09548f161d2e2a347f80416692",
++      "mount": {
++        "anchor": "login-art-top-left",
++        "offsetPx": [
++          216,
++          383
++        ],
++        "referenceCanvasPx": [
++          1672,
++          941
++        ],
++        "footAnchorLocalPx": [
++          107,
++          426
++        ],
++        "footAnchorSourcePx": [
++          323,
++          809
++        ]
++      },
++      "usedBy": [
++        "login"
++      ],
++      "role": "开场姿势专用，保留原角色姿势",
++      "subjectBoundsSourcePx": [
++        224,
++        391,
++        255,
++        420
++      ],
++      "transparentPaddingPx": 8,
++      "sourceArtwork": "img_v3_02180_9f3bd9ea-2768-4012-950a-6ce7ab7748bg.jpg",
++      "sourceArtworkSha256": "198c585833f22ebbd3a5ab7f12a81f196c9187cbbbd0c982b6547ff0fbad5288"
++    },
++    {
++      "id": "login-bird-teal",
++      "file": "login/login-bird-teal.png",
++      "componentSizePx": [
++        237,
++        401
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        543,
++        418,
++        237,
++        401
++      ],
++      "sha256": "4d30c920d6f690fd1feb8ba12d9fa578acee65d8bbeb5759e5a0ba7c00d4cc96",
++      "mount": {
++        "anchor": "login-art-top-left",
++        "offsetPx": [
++          543,
++          418
++        ],
++        "referenceCanvasPx": [
++          1672,
++          941
++        ],
++        "footAnchorLocalPx": [
++          123,
++          390
++        ],
++        "footAnchorSourcePx": [
++          666,
++          808
++        ]
++      },
++      "usedBy": [
++        "login"
++      ],
++      "role": "开场姿势专用，保留原角色姿势",
++      "subjectBoundsSourcePx": [
++        551,
++        426,
++        221,
++        385
++      ],
++      "transparentPaddingPx": 8,
++      "sourceArtwork": "img_v3_02180_9f3bd9ea-2768-4012-950a-6ce7ab7748bg.jpg",
++      "sourceArtworkSha256": "198c585833f22ebbd3a5ab7f12a81f196c9187cbbbd0c982b6547ff0fbad5288"
++    },
++    {
++      "id": "login-bird-blue",
++      "file": "login/login-bird-blue.png",
++      "componentSizePx": [
++        254,
++        402
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        852,
++        417,
++        254,
++        402
++      ],
++      "sha256": "069ea133f8f7635d23050faf10eddca6c045e350c379542039c97c82029b26d4",
++      "mount": {
++        "anchor": "login-art-top-left",
++        "offsetPx": [
++          852,
++          417
++        ],
++        "referenceCanvasPx": [
++          1672,
++          941
++        ],
++        "footAnchorLocalPx": [
++          112,
++          391
++        ],
++        "footAnchorSourcePx": [
++          964,
++          808
++        ]
++      },
++      "usedBy": [
++        "login"
++      ],
++      "role": "开场姿势专用，保留原角色姿势",
++      "subjectBoundsSourcePx": [
++        860,
++        425,
++        238,
++        386
++      ],
++      "transparentPaddingPx": 8,
++      "sourceArtwork": "img_v3_02180_9f3bd9ea-2768-4012-950a-6ce7ab7748bg.jpg",
++      "sourceArtworkSha256": "198c585833f22ebbd3a5ab7f12a81f196c9187cbbbd0c982b6547ff0fbad5288"
++    },
++    {
++      "id": "login-bird-purple",
++      "file": "login/login-bird-purple.png",
++      "componentSizePx": [
++        278,
++        368
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        1143,
++        458,
++        278,
++        368
++      ],
++      "sha256": "1406000964c493526df9ce8d4c9b6d889477c8dc77cb4ed06a91e9fa3bf77133",
++      "mount": {
++        "anchor": "login-art-top-left",
++        "offsetPx": [
++          1143,
++          458
++        ],
++        "referenceCanvasPx": [
++          1672,
++          941
++        ],
++        "footAnchorLocalPx": [
++          138,
++          358
++        ],
++        "footAnchorSourcePx": [
++          1281,
++          816
++        ]
++      },
++      "usedBy": [
++        "login"
++      ],
++      "role": "开场姿势专用，保留原角色姿势",
++      "subjectBoundsSourcePx": [
++        1151,
++        466,
++        262,
++        352
++      ],
++      "transparentPaddingPx": 8,
++      "sourceArtwork": "img_v3_02180_9f3bd9ea-2768-4012-950a-6ce7ab7748bg.jpg",
++      "sourceArtworkSha256": "198c585833f22ebbd3a5ab7f12a81f196c9187cbbbd0c982b6547ff0fbad5288"
++    },
++    {
++      "id": "login-start",
++      "file": "login/login-start.png",
++      "componentSizePx": [
++        736,
++        109
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        459,
++        808,
++        736,
++        109
++      ],
++      "sha256": "4f7b7e75c7aaec38df399d64cd7c2fe04ad29de032c54a532c38358d63c590a7",
++      "mount": {
++        "anchor": "login-art-top-left",
++        "offsetPx": [
++          459,
++          808
++        ],
++        "referenceCanvasPx": [
++          1672,
++          941
++        ]
++      },
++      "usedBy": [
++        "login"
++      ]
++    },
++    {
++      "id": "login-start-pressed",
++      "file": "login/login-start-pressed.png",
++      "componentSizePx": [
++        736,
++        109
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        459,
++        808,
++        736,
++        109
++      ],
++      "sha256": "e0dc6622aa1c2c2a12b772808e44ab7522e3dbcba17c29199a4523358ee91e32",
++      "state": "pressed",
++      "mount": {
++        "anchor": "login-art-top-left",
++        "offsetPx": [
++          459,
++          808
++        ],
++        "referenceCanvasPx": [
++          1672,
++          941
++        ]
++      },
++      "usedBy": [
++        "login"
++      ]
++    },
++    {
++      "id": "config-wash-number",
++      "file": "setup/config-wash-number.png",
++      "componentSizePx": [
++        1,
++        1080
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        0,
++        0,
++        1,
++        1080
++      ],
++      "sha256": "3e40f1861f1c2125a628ca91e1278a2b9c3ffc8328e63af7c58f3394da1721c4",
++      "displaySizePx": [
++        1920,
++        1080
++      ]
++    },
++    {
++      "id": "config-wash-grade",
++      "file": "setup/config-wash-grade.png",
++      "componentSizePx": [
++        1,
++        1080
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        0,
++        0,
++        1,
++        1080
++      ],
++      "sha256": "66342ca3a5e3a6b7f560e6e246c3e0681e23fe8f58c7bbfb6ae302ead48bd128",
++      "displaySizePx": [
++        1920,
++        1080
++      ]
++    },
++    {
++      "id": "character-1",
++      "file": "characters/character-1.png",
++      "componentSizePx": [
++        512,
++        512
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        0,
++        0,
++        512,
++        512
++      ],
++      "sha256": "fb5b0709424b8abcba66444644bb9c931cd7ead367496dc4a9c66cffe131f12d"
++    },
++    {
++      "id": "character-2",
++      "file": "characters/character-2.png",
++      "componentSizePx": [
++        512,
++        512
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        0,
++        0,
++        512,
++        512
++      ],
++      "sha256": "e3e741bc4a4ce200066f362dd65b94980f2bc3556c822e53de8b3c00d24247a9"
++    },
++    {
++      "id": "character-3",
++      "file": "characters/character-3.png",
++      "componentSizePx": [
++        512,
++        512
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        0,
++        0,
++        512,
++        512
++      ],
++      "sha256": "7bd28f3a94f461c16623c581fea165a74d4842acf6567658e2c093cca113b34a"
++    },
++    {
++      "id": "character-4",
++      "file": "characters/character-4.png",
++      "componentSizePx": [
++        512,
++        512
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        0,
++        0,
++        512,
++        512
++      ],
++      "sha256": "1fde5db6961498742dccd4a229b210cbfb1aa7f0b98e5d0ec6e16842775a5f99"
++    },
++    {
++      "id": "seat-front-idle",
++      "file": "menu/seat-front-idle.png",
++      "componentSizePx": [
++        479,
++        647
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        -32,
++        -32,
++        479,
++        647
++      ],
++      "sha256": "a518fc5643841ea1fa0f072612c8f09dea31ae83f72a05130d7243cc28eee97f",
++      "state": "idle",
++      "usedBy": [
++        "summit",
++        "quiz",
++        "school",
++        "teams"
++      ]
++    },
++    {
++      "id": "seat-front-focus",
++      "file": "menu/seat-front-focus.png",
++      "componentSizePx": [
++        479,
++        647
++      ],
++      "hasTransparency": true,
++      "sourceRectPx": [
++        -32,
++        -32,
++        479,
++        647
++      ],
++      "sha256": "e9c26fb7f0e791889aa88e0ad1025397adcd1851b76eee4df499c8775e22f2e5",
++      "state": "focus",
++      "usedBy": [
++        "summit",
++        "quiz",
++        "school",
++        "teams"
++      ]
++    },
++    {
++      "id": "lake-day-stage",
++      "file": "shared/lake-day-stage.png",
++      "componentSizePx": [
++        1920,
++        1080
++      ],
++      "hasTransparency": false,
++      "sourceRectPx": [
++        0,
++        0,
++        1920,
++        1080
++      ],
++      "sha256": "bd74ba65a4cc34f874b956ddab70c58490662ce14884fa7aaabd4da293a84a0e",
++      "mount": {
++        "anchor": "stage-top-left",
++        "offsetPx": [
++          0,
++          0
++        ],
++        "displaySizePx": [
++          1920,
++          1080
++        ]
++      },
++      "usedBy": [
++        "login",
++        "menu",
++        "setup-stairs",
++        "setup-questions",
++        "setup-grade"
++      ],
++      "sourceNote": "采用用户单独提供的修正版湖景，替代素材包中的旧图"
++    },
++    {
++      "id": "config-number-idle-left",
++      "file": "setup/config-number-idle-left.png",
++      "sourceRectPx": [
++        0,
++        0,
++        138,
++        384
++      ],
++      "state": "idle",
++      "mount": {
++        "anchor": "number-card-top-left",
++        "offsetPx": [
++          0,
++          0
++        ],
++        "slice": "left",
++        "widthPx": 138,
++        "horizontalScale": false
++      },
++      "usedBy": [
++        "setup-stairs",
++        "setup-questions"
++      ],
++      "componentSizePx": [
++        138,
++        384
++      ],
++      "hasTransparency": true,
++      "sha256": "531517f4c4d7f7fe1a11c6149d41f151be649585d6e2f0ec79344d9590b14e8b"
++    },
++    {
++      "id": "config-number-idle-middle",
++      "file": "setup/config-number-idle-middle.png",
++      "sourceRectPx": [
++        138,
++        0,
++        220,
++        384
++      ],
++      "state": "idle",
++      "mount": {
++        "anchor": "number-card-top-left",
++        "offsetPx": [
++          138,
++          0
++        ],
++        "slice": "middle",
++        "widthPx": 220,
++        "horizontalScale": true
++      },
++      "usedBy": [
++        "setup-stairs",
++        "setup-questions"
++      ],
++      "componentSizePx": [
++        220,
++        384
++      ],
++      "hasTransparency": true,
++      "sha256": "cc2f329ccb729893713039417f79a436e7f1455dff2afb4c3081e772cd1ebfac"
++    },
++    {
++      "id": "config-number-idle-right",
++      "file": "setup/config-number-idle-right.png",
++      "sourceRectPx": [
++        358,
++        0,
++        138,
++        384
++      ],
++      "state": "idle",
++      "mount": {
++        "anchor": "number-card-top-right",
++        "offsetPx": [
++          0,
++          0
++        ],
++        "slice": "right",
++        "widthPx": 138,
++        "horizontalScale": false
++      },
++      "usedBy": [
++        "setup-stairs",
++        "setup-questions"
++      ],
++      "componentSizePx": [
++        138,
++        384
++      ],
++      "hasTransparency": true,
++      "sha256": "1472c117837617d2d03b3c2176bffef3d48892783563473486b702582371605a"
++    },
++    {
++      "id": "config-number-focus-left",
++      "file": "setup/config-number-focus-left.png",
++      "sourceRectPx": [
++        0,
++        0,
++        138,
++        384
++      ],
++      "state": "focus",
++      "mount": {
++        "anchor": "number-card-top-left",
++        "offsetPx": [
++          0,
++          0
++        ],
++        "slice": "left",
++        "widthPx": 138,
++        "horizontalScale": false
++      },
++      "usedBy": [
++        "setup-stairs",
++        "setup-questions"
++      ],
++      "componentSizePx": [
++        138,
++        384
++      ],
++      "hasTransparency": true,
++      "sha256": "814248f6add4fe1612d2aa852bce11e27f3f3ce202e3c49cbe6d32e46fde8850"
++    },
++    {
++      "id": "config-number-focus-middle",
++      "file": "setup/config-number-focus-middle.png",
++      "sourceRectPx": [
++        138,
++        0,
++        220,
++        384
++      ],
++      "state": "focus",
++      "mount": {
++        "anchor": "number-card-top-left",
++        "offsetPx": [
++          138,
++          0
++        ],
++        "slice": "middle",
++        "widthPx": 220,
++        "horizontalScale": true
++      },
++      "usedBy": [
++        "setup-stairs",
++        "setup-questions"
++      ],
++      "componentSizePx": [
++        220,
++        384
++      ],
++      "hasTransparency": true,
++      "sha256": "a8654f699066168de66cd8f0f38d6d02207916e6a42501309333a9d08d82b547"
++    },
++    {
++      "id": "config-number-focus-right",
++      "file": "setup/config-number-focus-right.png",
++      "sourceRectPx": [
++        358,
++        0,
++        138,
++        384
++      ],
++      "state": "focus",
++      "mount": {
++        "anchor": "number-card-top-right",
++        "offsetPx": [
++          0,
++          0
++        ],
++        "slice": "right",
++        "widthPx": 138,
++        "horizontalScale": false
++      },
++      "usedBy": [
++        "setup-stairs",
++        "setup-questions"
++      ],
++      "componentSizePx": [
++        138,
++        384
++      ],
++      "hasTransparency": true,
++      "sha256": "dcbf3454c933b878f049a58a3be8f0b448f0f7f8d25115dcc83164d13d5a2d26"
++    }
++  ]
++}
+diff --git a/03_代码/src/assets/ui/page-01/menu/entry-label-focus.png b/03_代码/src/assets/ui/page-01/menu/entry-label-focus.png
+new file mode 100644
+index 0000000..8447018
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/entry-label-focus.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/entry-label-idle.png b/03_代码/src/assets/ui/page-01/menu/entry-label-idle.png
+new file mode 100644
+index 0000000..97dd158
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/entry-label-idle.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/entry-quiz-icon-focus.png b/03_代码/src/assets/ui/page-01/menu/entry-quiz-icon-focus.png
+new file mode 100644
+index 0000000..581ee4d
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/entry-quiz-icon-focus.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/entry-quiz-icon-idle.png b/03_代码/src/assets/ui/page-01/menu/entry-quiz-icon-idle.png
+new file mode 100644
+index 0000000..824f6a3
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/entry-quiz-icon-idle.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/entry-school-icon-focus.png b/03_代码/src/assets/ui/page-01/menu/entry-school-icon-focus.png
+new file mode 100644
+index 0000000..ea2ddc0
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/entry-school-icon-focus.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/entry-school-icon-idle.png b/03_代码/src/assets/ui/page-01/menu/entry-school-icon-idle.png
+new file mode 100644
+index 0000000..f94d7da
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/entry-school-icon-idle.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/entry-summit-icon-focus.png b/03_代码/src/assets/ui/page-01/menu/entry-summit-icon-focus.png
+new file mode 100644
+index 0000000..5717744
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/entry-summit-icon-focus.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/entry-summit-icon-idle.png b/03_代码/src/assets/ui/page-01/menu/entry-summit-icon-idle.png
+new file mode 100644
+index 0000000..2eda5e0
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/entry-summit-icon-idle.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/entry-teams-icon-focus.png b/03_代码/src/assets/ui/page-01/menu/entry-teams-icon-focus.png
+new file mode 100644
+index 0000000..061f8ac
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/entry-teams-icon-focus.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/entry-teams-icon-idle.png b/03_代码/src/assets/ui/page-01/menu/entry-teams-icon-idle.png
+new file mode 100644
+index 0000000..119c182
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/entry-teams-icon-idle.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/lobby-deck-highlight.png b/03_代码/src/assets/ui/page-01/menu/lobby-deck-highlight.png
+new file mode 100644
+index 0000000..af67df4
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/lobby-deck-highlight.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/lobby-deck.png b/03_代码/src/assets/ui/page-01/menu/lobby-deck.png
+new file mode 100644
+index 0000000..59afeb7
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/lobby-deck.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/seat-front-focus.png b/03_代码/src/assets/ui/page-01/menu/seat-front-focus.png
+new file mode 100644
+index 0000000..af72f88
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/seat-front-focus.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/seat-front-idle.png b/03_代码/src/assets/ui/page-01/menu/seat-front-idle.png
+new file mode 100644
+index 0000000..1e017ae
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/seat-front-idle.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/seat-quiz-back-focus.png b/03_代码/src/assets/ui/page-01/menu/seat-quiz-back-focus.png
+new file mode 100644
+index 0000000..b450c03
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/seat-quiz-back-focus.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/seat-quiz-back-idle.png b/03_代码/src/assets/ui/page-01/menu/seat-quiz-back-idle.png
+new file mode 100644
+index 0000000..75a1e71
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/seat-quiz-back-idle.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/seat-school-back-focus.png b/03_代码/src/assets/ui/page-01/menu/seat-school-back-focus.png
+new file mode 100644
+index 0000000..1ecb883
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/seat-school-back-focus.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/seat-school-back-idle.png b/03_代码/src/assets/ui/page-01/menu/seat-school-back-idle.png
+new file mode 100644
+index 0000000..b83570c
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/seat-school-back-idle.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/seat-shadow-duo.png b/03_代码/src/assets/ui/page-01/menu/seat-shadow-duo.png
+new file mode 100644
+index 0000000..47fdd6c
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/seat-shadow-duo.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/seat-shadow-single.png b/03_代码/src/assets/ui/page-01/menu/seat-shadow-single.png
+new file mode 100644
+index 0000000..e30e0c3
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/seat-shadow-single.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/seat-summit-back-focus.png b/03_代码/src/assets/ui/page-01/menu/seat-summit-back-focus.png
+new file mode 100644
+index 0000000..7106f25
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/seat-summit-back-focus.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/seat-summit-back-idle.png b/03_代码/src/assets/ui/page-01/menu/seat-summit-back-idle.png
+new file mode 100644
+index 0000000..eed9716
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/seat-summit-back-idle.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/seat-teams-back-focus.png b/03_代码/src/assets/ui/page-01/menu/seat-teams-back-focus.png
+new file mode 100644
+index 0000000..ac5b90b
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/seat-teams-back-focus.png differ
+diff --git a/03_代码/src/assets/ui/page-01/menu/seat-teams-back-idle.png b/03_代码/src/assets/ui/page-01/menu/seat-teams-back-idle.png
+new file mode 100644
+index 0000000..92ec626
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/menu/seat-teams-back-idle.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/config-number-focus-left.png b/03_代码/src/assets/ui/page-01/setup/config-number-focus-left.png
+new file mode 100644
+index 0000000..df041ec
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/config-number-focus-left.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/config-number-focus-middle.png b/03_代码/src/assets/ui/page-01/setup/config-number-focus-middle.png
+new file mode 100644
+index 0000000..290c0a1
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/config-number-focus-middle.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/config-number-focus-right.png b/03_代码/src/assets/ui/page-01/setup/config-number-focus-right.png
+new file mode 100644
+index 0000000..ac685df
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/config-number-focus-right.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/config-number-idle-left.png b/03_代码/src/assets/ui/page-01/setup/config-number-idle-left.png
+new file mode 100644
+index 0000000..18043cb
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/config-number-idle-left.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/config-number-idle-middle.png b/03_代码/src/assets/ui/page-01/setup/config-number-idle-middle.png
+new file mode 100644
+index 0000000..833abec
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/config-number-idle-middle.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/config-number-idle-right.png b/03_代码/src/assets/ui/page-01/setup/config-number-idle-right.png
+new file mode 100644
+index 0000000..7569866
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/config-number-idle-right.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/config-wash-grade.png b/03_代码/src/assets/ui/page-01/setup/config-wash-grade.png
+new file mode 100644
+index 0000000..aee2162
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/config-wash-grade.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/config-wash-number.png b/03_代码/src/assets/ui/page-01/setup/config-wash-number.png
+new file mode 100644
+index 0000000..e5828a3
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/config-wash-number.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/grade-card-focus.png b/03_代码/src/assets/ui/page-01/setup/grade-card-focus.png
+new file mode 100644
+index 0000000..ce98f4c
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/grade-card-focus.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/grade-card-idle.png b/03_代码/src/assets/ui/page-01/setup/grade-card-idle.png
+new file mode 100644
+index 0000000..4c179b3
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/grade-card-idle.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/grade-confirm.png b/03_代码/src/assets/ui/page-01/setup/grade-confirm.png
+new file mode 100644
+index 0000000..34ba3eb
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/grade-confirm.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/grade-shadow.png b/03_代码/src/assets/ui/page-01/setup/grade-shadow.png
+new file mode 100644
+index 0000000..e5555a7
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/grade-shadow.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/grade-subject-panel.png b/03_代码/src/assets/ui/page-01/setup/grade-subject-panel.png
+new file mode 100644
+index 0000000..98b91e8
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/grade-subject-panel.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/subject-chinese.png b/03_代码/src/assets/ui/page-01/setup/subject-chinese.png
+new file mode 100644
+index 0000000..01c6160
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/subject-chinese.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/subject-computing.png b/03_代码/src/assets/ui/page-01/setup/subject-computing.png
+new file mode 100644
+index 0000000..c71b477
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/subject-computing.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/subject-english.png b/03_代码/src/assets/ui/page-01/setup/subject-english.png
+new file mode 100644
+index 0000000..85bbd42
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/subject-english.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/subject-ethics.png b/03_代码/src/assets/ui/page-01/setup/subject-ethics.png
+new file mode 100644
+index 0000000..f5e3998
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/subject-ethics.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/subject-extras.png b/03_代码/src/assets/ui/page-01/setup/subject-extras.png
+new file mode 100644
+index 0000000..5928c76
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/subject-extras.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/subject-math.png b/03_代码/src/assets/ui/page-01/setup/subject-math.png
+new file mode 100644
+index 0000000..3e38a49
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/subject-math.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/subject-new.png b/03_代码/src/assets/ui/page-01/setup/subject-new.png
+new file mode 100644
+index 0000000..703f32e
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/subject-new.png differ
+diff --git a/03_代码/src/assets/ui/page-01/setup/subject-science.png b/03_代码/src/assets/ui/page-01/setup/subject-science.png
+new file mode 100644
+index 0000000..b627691
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/setup/subject-science.png differ
+diff --git a/03_代码/src/assets/ui/page-01/shared/lake-day-stage.png b/03_代码/src/assets/ui/page-01/shared/lake-day-stage.png
+new file mode 100644
+index 0000000..6f93537
+Binary files /dev/null and b/03_代码/src/assets/ui/page-01/shared/lake-day-stage.png differ
+diff --git a/03_代码/src/index.html b/03_代码/src/index.html
+index d389ea4..f283f85 100644
+--- a/03_代码/src/index.html
++++ b/03_代码/src/index.html
+@@ -316,8 +316,16 @@ body.touch.portrait #rotateHint{display:flex}
+     <div id="verTag"></div>
+     <section id="lobbyScreen" tabindex="-1" inert aria-label="玩法"></section>
+     <section id="lakeCover" class="lake-cover" aria-label="年级答题秀开场">
+-      <img src="./assets/ui/title-cover.webp" alt="年级答题秀" fetchpriority="high" draggable="false">
+-      <button id="lakeStart" class="lake-start" type="button" aria-label="按任意键开始"></button>
++      <img class="lake-login-art" src="./assets/ui/page-01/login/login-logo.png" style="--x:465;--y:84;--w:736;--h:424" alt="年级答题秀" fetchpriority="high" draggable="false">
++      <img class="lake-login-art" src="./assets/ui/page-01/login/login-spark-left.png" style="--x:398;--y:177;--w:100;--h:110" alt="" draggable="false">
++      <img class="lake-login-art" src="./assets/ui/page-01/login/login-spark-right.png" style="--x:1175;--y:178;--w:99;--h:111" alt="" draggable="false">
++      <img class="lake-login-art" src="./assets/ui/page-01/login/login-bird-yellow.png" style="--x:216;--y:383;--w:271;--h:436" alt="" draggable="false">
++      <img class="lake-login-art" src="./assets/ui/page-01/login/login-bird-teal.png" style="--x:543;--y:418;--w:237;--h:401" alt="" draggable="false">
++      <img class="lake-login-art" src="./assets/ui/page-01/login/login-bird-blue.png" style="--x:852;--y:417;--w:254;--h:402" alt="" draggable="false">
++      <img class="lake-login-art" src="./assets/ui/page-01/login/login-bird-purple.png" style="--x:1143;--y:458;--w:278;--h:368" alt="" draggable="false">
++      <img class="lake-login-art" src="./assets/ui/page-01/login/login-start.png" style="--x:459;--y:808;--w:736;--h:109" alt="" draggable="false">
++      <img class="lake-login-art lake-login-pressed" src="./assets/ui/page-01/login/login-start-pressed.png" style="--x:459;--y:808;--w:736;--h:109" alt="" draggable="false">
++      <button id="lakeStart" class="lake-start" type="button" aria-label="按任意键开始"><span>按任意键开始</span></button>
+     </section>
+   </div>
+ 
+@@ -1610,7 +1618,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.20',         // 1.20 = 湖畔开场、四席主界面和三类局前配置卡
++  VERSION: '1.21',         // 1.21 = 湖畔开场及局前配置接入正式 PNG 素材
+                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
+                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
+                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
+diff --git a/03_代码/src/ui/lake-lobby.css b/03_代码/src/ui/lake-lobby.css
+index 9c5ece1..c4b7402 100644
+--- a/03_代码/src/ui/lake-lobby.css
++++ b/03_代码/src/ui/lake-lobby.css
+@@ -72,3 +72,42 @@
+ .lake-start{position:absolute;left:27.2%;top:86.1%;width:45%;height:9.6%;border:0;border-radius:999px;background:transparent;padding:0;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+ .lake-start:active{background:#193a6d19}
+ @media(prefers-reduced-motion:reduce){.lake-stage *, .lake-cover{transition:none!important}.lake-option[aria-checked='true']{transform:none}}
++
++/* 正式 PNG 图层：真实按钮接收输入，图片仅负责呈现。 */
++#menu[data-lake]{background-image:url('../assets/ui/page-01/shared/lake-day-stage.png')}
++.lake-stage img{pointer-events:none;max-width:none}
++.lake-deck-png{position:absolute;left:75px;top:812px;width:1770px;height:198px}
++.lake-deck-highlight{position:absolute;left:150px;top:902px;width:1620px;height:10px;z-index:3}
++.lake-seat{pointer-events:auto}
++.lake-pair{position:absolute;display:block;pointer-events:none}
++.lake-pair>img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 170ms var(--lake-ease)}
++:is(.lake-seat,.lake-option):not([aria-checked='true']) .lake-idle,:is(.lake-seat,.lake-option)[aria-checked='true'] .lake-focused{opacity:1}
++.lake-seat-back,.lake-seat-front{left:-32px;top:-32px;width:479px;height:647px}
++.lake-seat-shadow{position:absolute;left:0;bottom:0;width:100%;height:442px;opacity:0;transition:opacity 220ms}
++.lake-seat[aria-checked='true'] .lake-seat-shadow{opacity:1}
++.lake-seat[aria-checked='true'] .lake-scene::before{content:none}
++.lake-sign,.lake-seat[aria-checked='true'] .lake-sign{background:none;box-shadow:none;border-radius:0}
++.lake-sign-text{position:relative;width:100%;text-align:center;font-size:46px;font-weight:bold;line-height:1;transform:translateY(-1px)}
++.lake-entry-label{inset:-24px}.lake-entry-icon{left:11px;top:8px;width:66px;height:66px}
++.lake-setup{background:center/100% 100% no-repeat url('../assets/ui/page-01/setup/config-wash-number.png')}
++.lake-setup[data-kind='grade']{background:center/100% 100% no-repeat url('../assets/ui/page-01/setup/config-wash-grade.png')}
++.lake-option,.lake-option[aria-checked='true']{background:none;box-shadow:none;outline:none}
++.lake-number-card{position:absolute;inset:-32px;pointer-events:none}
++.lake-number-state{position:absolute;inset:0;visibility:hidden}
++.lake-option:not([aria-checked='true']) .lake-number-idle,.lake-option[aria-checked='true'] .lake-number-focus{visibility:visible}
++.lake-number-piece{position:absolute;top:0;height:100%}.lake-piece-left{left:0;width:138px}.lake-piece-middle{left:138px;width:calc(100% - 276px)}.lake-piece-right{right:0;width:138px}
++.lake-number,.lake-sub{position:relative}
++.lake-grade-face,.lake-option[aria-checked='true'] .lake-grade-face{overflow:visible;border-radius:0;background:none;box-shadow:none}
++.lake-grade-card{inset:-32px}
++.lake-option[aria-checked='true'] .lake-grade-foot{background:none;border-radius:0}
++.lake-option[aria-checked='true'] .lake-ok{display:block;bottom:-57px;width:114px;height:114px;border:0;border-radius:0;background:none;box-shadow:none}
++.lake-option[aria-checked='true'] .lake-subjects{border-radius:0;background:none;box-shadow:none}
++.lake-subjects::before,.lake-subject.is-new::after{content:none}
++.lake-panel-img{position:absolute;left:-40px;top:-16px;width:325px;height:449px}
++.lake-subject{width:68px;height:68px;border:0;border-radius:0;background:none}
++.lake-subject-icon{position:absolute;inset:0;width:68px;height:68px}.lake-new{position:absolute;left:46px;top:-4px;width:28px;height:28px}
++/* 开场图层按 1672×941 原画坐标映射至 1920×1080。 */
++.lake-cover{background:center/cover no-repeat url('../assets/ui/page-01/shared/lake-day-stage.png')}
++.lake-cover img.lake-login-art{inset:auto;width:auto;height:auto;object-fit:fill;left:calc(var(--x) * 100% / 1672);top:calc(var(--y) * 100% / 941);width:calc(var(--w) * 100% / 1672);height:calc(var(--h) * 100% / 941)}
++.lake-cover .lake-login-pressed{opacity:0}.lake-cover:has(.lake-start:active) .lake-login-pressed{opacity:1}
++.lake-start{background:none!important}.lake-start span{position:absolute;left:49.45%;top:48%;transform:translate(-50%,-50%);color:#103650;font:900 42px/1 'Microsoft YaHei UI','Microsoft Yahei',sans-serif;letter-spacing:9px;white-space:nowrap;pointer-events:none}
+diff --git a/03_代码/src/ui/lake-lobby.js b/03_代码/src/ui/lake-lobby.js
+index af9027b..1f404bd 100644
+--- a/03_代码/src/ui/lake-lobby.js
++++ b/03_代码/src/ui/lake-lobby.js
+@@ -1,7 +1,6 @@
+ /* 湖畔局前绘制层：流程、配置和题库继续由游戏入口管理。 */
+ const LakeLobby = (() => {
+   'use strict';
+-  const birds = './assets/characters/official-turnarounds/';
+   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+   const seatArt = [
+     ['summit','step','0.5 -0.5 64 64',322.5,41.6,[[1,273.92,399.872,-103.79,4.438,0,0]]],
+@@ -9,70 +8,39 @@ const LakeLobby = (() => {
+     ['school','cap','0 0 64 64',1174.5,37.44,[[2,267.776,399.872,-97.801,5.219,.2615,.3905]]],
+     ['teams','team','0 3 64 64',1596.5,35.52,[[4,249.856,312.32,-93.208,5.39,-70.756,-88.695],[2,222.208,312.32,-81.158,5.39,71.717,89.305]]]
+   ];
+-  const arcColors = {
+-    summit:['#fffae6','#f6e3a3','#dfcaa1'], quiz:['#f4fcfd','#c5e4f6','#92bbdb'],
+-    school:['#f1f8e6','#d5e8cc','#afcfb9'], teams:['#f7eff7','#e6d9ee','#cbbad6'],
+-    cream:['#fffeed','#f9f1dc','#f9f0d7','#ead7ad'], desk:['#fffceb','#fcf5e0','#f9f1dc','#e9d8b3'],
+-    deck:['#486c92','#2a527c','#193a6d'], foot:['#254b77','#173456'], top:['#ffffeb','#f9f1dc','#f5e8c7','#d9c397']
+-  };
+-  const modeIcons = {
+-    step:'<path fill="currentColor" d="M7 45h13V34h13V23h13V12h12v42H7z"/><path d="M12 31 34 9M23 9h11v11" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+-    bolt:'<path fill="currentColor" d="M34 4 13 34q-2 3 2 3h14l-4 20q-.5 4 3 1l26-31q2-3-2-3H38l4-17q1-5-8-3Z"/><path d="M11 13h8M15 9v8m35 28h10m-5-5v10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+-    cap:'<path fill="currentColor" d="m2 24 30-15 30 15-30 15Zm12 13 18 9 18-9v11q-18 12-36 0z"/><path d="M58 28v17m0-1-3 7h6z" stroke="currentColor" stroke-width="3" fill="currentColor" stroke-linecap="round"/>',
+-    team:'<path fill="currentColor" d="M4 17h20q4 0 4 4v13q0 4-4 4H13l-7 5v-5H4q-4 0-4-4V21q0-4 4-4Zm36 0h20q4 0 4 4v13q0 4-4 4h-2v5l-7-5H40q-4 0-4-4V21q0-4 4-4Z"/><path d="M26 50h12m-12 0 4-4m8 4-4 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>'
+-  };
+-  const subjectIcons = {
+-    chinese:'<path d="M16 8c-3-3-8-4-13-3v20c5-1 10 0 13 3 3-3 8-4 13-3V5c-5-1-10 0-13 3v20M7 11c2 0 4 .5 5.5 1.5M7 16c2 0 4 .5 5.5 1.5M19.5 12.5C21 11.5 23 11 25 11M19.5 17.5C21 16.5 23 16 25 16"/>',
+-    math:'<rect x="3" y="3" width="26" height="26" rx="5"/><path d="M7 10h7m-3.5-3.5v7m8-3.5h7M8 19l5 5m0-5-5 5m11-4h6m-6 4h6"/>',
+-    science:'<path d="M11 4h10m-8 0v8L5 25a2 2 0 0 0 2 3h18a2 2 0 0 0 2-3l-8-13V4M9 19c3 1.3 5.5 1.3 8 0s4.5-1.3 6 0m-11 5h.1m7-.5h.1"/>',
+-    morals:'<path d="M16 27S4 20.2 4 12a6.4 6.4 0 0 1 12-3 6.4 6.4 0 0 1 12 3c0 8.2-12 15-12 15Z"/>',
+-    english:'<path d="M9 4h14a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6H12l-6 4v-5a5.5 5.5 0 0 1-3-5v-9a6 6 0 0 1 6-6Z"/><path d="m11 19 5-11 5 11m-8.5-3.5h7"/>',
+-    computer:'<rect x="3" y="4" width="26" height="19" rx="4"/><path d="M3 19h26m-13 4v5m-6 0h12"/>',
+-    extra:'<circle cx="16" cy="16" r="12"/><path d="m21.5 10.5-3 8-8 3 3-8 8-3Z"/>'
+-  };
++  // 正式素材按组件和状态装配；保留真实按钮与原有流程接口。
++  const assetRoot = './assets/ui/page-01/';
++  const image = (file, cls = '') => `<img class="${cls}" src="${assetRoot}${file}.png" alt="" draggable="false">`;
++  const pair = (file, cls) => `<span class="lake-pair ${cls}" aria-hidden="true">${image(file+'-idle','lake-idle')}${image(file+'-focus','lake-focused')}</span>`;
++  const subjectFiles = {chinese:'chinese',math:'math',science:'science',morals:'ethics',english:'english',computer:'computing',extra:'extras'};
+   const setupLabels = {target:['选择目标台阶数','级'], rounds:['选择题目数量','题'], grade:['选择起始年级','年级']};
+ 
+-  // 从静态 SVG 定义生成共用的席位材质，避免在四个按钮中重复数据。
+-  function defs() {
+-    const stops = {cream:[0,.42,.78,1], desk:[0,.19,.7,1], deck:[0,.32,1], top:[0,.68,.81,1]};
+-    return `<svg class="lake-defs" aria-hidden="true"><defs>${Object.entries(arcColors).map(([id,colors]) =>
+-      `<linearGradient id="lake-${id}" x2="0" y2="1">${colors.map((color,i) => `<stop offset="${(stops[id] || (colors.length === 2 ? [0,1] : [0,.59,.87]))[i]}" stop-color="${color}"/>`).join('')}</linearGradient>`).join('')}
+-      <radialGradient id="lake-glow" cx=".46" cy=".43" r=".48"><stop stop-color="#fffff9" stop-opacity=".94"/><stop offset=".62" stop-color="#fffff9" stop-opacity=".38"/><stop offset="1" stop-color="#fffff9" stop-opacity="0"/></radialGradient>
+-      <filter id="lake-ground" x="-.1" y="-1" width="1.2" height="3"><feGaussianBlur stdDeviation="23"/></filter></defs></svg>`;
+-  }
+-
+-  // 使用仓库现有的正式角色正面图；不同席位只调整构图，不修改图片。
++  // 四席的位置与角色构图沿用正式素材原型。
+   function birdImage([id,size,full,crop,feet,dx,fx]) {
+-    return `<img class="lake-bird" src="${birds}角色${id}_正面.png" alt="" draggable="false" style="--size:${size}px;--full:${full}px;--crop:${crop}px;--feet:${feet}px;--dx:${dx}px;--fx:${fx}px">`;
++    return `<img class="lake-bird" src="${assetRoot}characters/character-${id}.png" alt="" draggable="false" style="--size:${size}px;--full:${full}px;--crop:${crop}px;--feet:${feet}px;--dx:${dx}px;--fx:${fx}px">`;
+   }
+-
+-  // 四席沿用原型的轮廓和图标，按钮动作交回 Lobby。
+   function home(modes) {
+-    return `<div class="lake-stage">${defs()}
+-      <svg class="lake-deck" viewBox="0 0 1920 1080" aria-hidden="true">
+-        <ellipse cx="960" cy="952" rx="865" ry="40" fill="#26421e" opacity=".32" filter="url(#lake-ground)"/>
+-        <path d="M117 867H1803Q1816 875 1816 890L1808 929Q1804 951 1776 951H144Q116 951 112 929L104 890Q103 875 117 867Z" fill="url(#lake-deck)"/><path d="M109 910Q117 935 146 935H1774Q1803 935 1811 910L1808 929Q1804 951 1776 951H144Q116 951 112 929Z" fill="url(#lake-foot)"/>
+-        <path d="M105 883Q105 870 120 858L141 844Q151 839 169 839H1751Q1769 839 1779 844L1800 858Q1815 870 1815 883Q1815 904 1793 913L1781 916H139L127 913Q105 904 105 883Z" fill="url(#lake-top)"/><path d="M124 882Q116 895 143 903H1777Q1801 901 1798 884" fill="none" stroke="#fffdebbf" stroke-width="2.5"/><path d="M142 925H1778" stroke="#85aed485" stroke-width="2"/>
+-      </svg>
++    return `<div class="lake-stage">${image('menu/lobby-deck','lake-deck-png')}
+       <div class="lake-seats" role="radiogroup" aria-label="玩法">${seatArt.map(([id,icon,view,x,iconSize,characters],i) => `
+-        <button type="button" class="lake-seat" role="radio" aria-checked="false" tabindex="-1" data-action="mode" data-index="${i}" style="--x:${x}px;--icon:${iconSize}px">
+-          <svg class="lake-arc" viewBox="0 0 415 583" aria-hidden="true"><path class="p-shell lake-shadow"/><path class="p-shell lake-thick"/><path class="p-shell lake-hit" fill="url(#lake-cream)"/><path class="p-window" fill="url(#lake-${id})" stroke="#7468482b" stroke-width="2"/><path class="p-window" fill="url(#lake-glow)"/><path class="p-hill" fill="#fafefb38"/><path class="p-horizon" fill="none" stroke="#ffffff52" stroke-width="2"/></svg>
+-          <span class="lake-scene" aria-hidden="true">${characters.map(birdImage).join('')}</span>
+-          <svg class="lake-arc" viewBox="0 0 415 583" aria-hidden="true"><path class="p-board" fill="url(#lake-desk)"/><path class="p-lip" fill="none" stroke="#fffffbeb" stroke-width="3" stroke-linecap="round"/><path class="p-line" fill="none" stroke="#9b7d412e" stroke-width="2"/><path class="p-shell lake-outline"/><path class="p-rim"/></svg>
+-          <span class="lake-sign"><span class="lake-emblem" aria-hidden="true"><svg viewBox="${view}">${modeIcons[icon]}</svg></span>${modes[i].name}</span>
+-        </button>`).join('')}</div>
+-      <svg class="lake-deck lake-deck-cap" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M155 907H1765" stroke="#fffde892" stroke-width="2"/></svg>
++        <button type="button" class="lake-seat" role="radio" aria-checked="false" tabindex="-1" data-action="mode" data-index="${i}" style="--x:${x}px">
++          ${pair('menu/seat-'+id+'-back','lake-seat-back')}
++          <span class="lake-scene" aria-hidden="true">${image('menu/seat-shadow-'+(id==='teams'?'duo':'single'),'lake-seat-shadow')}${characters.map(birdImage).join('')}</span>
++          ${pair('menu/seat-front','lake-seat-front')}
++          <span class="lake-sign">${pair('menu/entry-label','lake-entry-label')}${pair('menu/entry-'+id+'-icon','lake-entry-icon')}<span class="lake-sign-text">${modes[i].name}</span></span>
++        </button>`).join('')}</div>${image('menu/lobby-deck-highlight','lake-deck-highlight')}
+     </div>`;
+   }
+ 
+-  // 从实际题库覆盖生成图标与无障碍描述；基础年级不标新增。
++  // 学科从真实题库传入，仅切换显示资源，不改变新增判定。
+   function gradeCard(number, grade, meta) {
+-    const subjects = meta.map(({id,label,isNew}) => `<span class="lake-subject${isNew ? ' is-new' : ''}" data-subject="${id}"><svg viewBox="0 0 32 32">${subjectIcons[id]}</svg></span>`).join('');
+-    return `<span class="lake-grade-face"><svg class="lake-land" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52Q150-22 300 52V300H0Z"/><path d="M0 246Q135 183 300 230V300H0Z"/><path d="M0 275Q153 208 300 264"/></svg><span class="lake-grade-foot" aria-hidden="true"></span>${number}<img class="lake-mascot" src="${birds}角色3_正面.png" alt="" draggable="false"></span>
+-      <span class="lake-ok" aria-hidden="true">OK</span>${subjects ? `<span class="lake-subjects" aria-hidden="true">${subjects}</span><span hidden id="lake-subjects-${grade}">答题科目：${meta.map(({label,isNew}) => `${isNew ? '新增' : ''}${label}`).join('、')}</span>` : ''}`;
++    const subjects = meta.map(({id,isNew}) => `<span class="lake-subject" data-subject="${id}">${image('setup/subject-'+subjectFiles[id],'lake-subject-icon')}${isNew ? image('setup/subject-new','lake-new') : ''}</span>`).join('');
++    return `<span class="lake-grade-face">${pair('setup/grade-card','lake-grade-card')}${image('setup/grade-shadow','lake-grade-foot')}${number}${image('characters/character-3','lake-mascot')}</span>
++      ${image('setup/grade-confirm','lake-ok')}${subjects ? `<span class="lake-subjects" aria-hidden="true">${image('setup/grade-subject-panel','lake-panel-img')}${subjects}</span><span hidden id="lake-subjects-${grade}">答题科目：${meta.map(({label,isNew}) => `${isNew ? '新增' : ''}${label}`).join('、')}</span>` : ''}`;
++  }
++  // 数字卡的左右端固定，仅中段横向伸缩。
++  function numberCard() {
++    return `<span class="lake-number-card" aria-hidden="true">${['idle','focus'].map(state => `<span class="lake-number-state lake-number-${state}">${['left','middle','right'].map(part => image(`setup/config-number-${state}-${part}`,`lake-number-piece lake-piece-${part}`)).join('')}</span>`).join('')}</span>`;
+   }
+-
+-  // 同一套大卡接收既有档位，这里不保存配置或决定下一页。
+   function setup(phase, mode, options, gradeMeta) {
+     const [title,unit] = setupLabels[phase];
+     return `<div class="lake-stage lake-setup" data-kind="${phase}"><header class="lake-head"><p class="lake-mode">${mode}</p><h1 id="lobbyTitle">${title}</h1></header>
+@@ -81,10 +49,11 @@ const LakeLobby = (() => {
+         const detail = phase === 'target' ? `<span class="lake-sub">${label}</span>` : '';
+         const meta = phase === 'grade' ? gradeMeta(value) : [];
+         const description = meta.length ? ` aria-describedby="lake-subjects-${value}"` : '';
+-        return `<button class="lake-option" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="${value}${unit}${phase === 'target' ? ` · ${label}` : ''}"${description} data-action="option" data-index="${i}">${phase === 'grade' ? gradeCard(number,value,meta) : number + detail}</button>`;
++        return `<button class="lake-option" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="${value}${unit}${phase === 'target' ? ` · ${label}` : ''}"${description} data-action="option" data-index="${i}">${phase === 'grade' ? gradeCard(number,value,meta) : numberCard()+number+detail}</button>`;
+       }).join('')}</div></div>`;
+   }
+ 
++
+   // 四张完整年级卡共用底沿；只为当前焦点预留挂件宽度。
+   function placeGrades(group, nodes, next, previous) {
+     const count = Math.min(4,nodes.length), side = 244, main = 314, panel = 245, join = 31, gap = 72;
+diff --git a/03_代码/src/workbench/data.js b/03_代码/src/workbench/data.js
+index 09f11d0..042a1c4 100644
+--- a/03_代码/src/workbench/data.js
++++ b/03_代码/src/workbench/data.js
+@@ -95,21 +95,21 @@ const UI_PAGE_COMPONENT_NOTES = {
+ 
+ // PC 上线证据与正式制作口径分开：页面标记不代表真机或正式动画验收。
+ const LIVE_LOBBY_UI = {
+-  'PAGE-01': 'v1.20 提交含电视开场封面与湖畔四席；默认知识抢答，左右不循环，返回恢复焦点。正式 M1 动作未接入，线上验收待核实。',
+-  'PAGE-02': '12／24／36／60 题独立选择，默认 24。',
+-  'PAGE-03': 'v1.20 提交采用最多四张完整卡片、焦点卡侧挂实际题库学科；本页不显示配音占位，正式配音未接入。',
++  'PAGE-01': 'v1.21 代码改用正式 PNG 分层装配开场与湖畔四席；默认知识抢答，左右不循环，返回恢复焦点。正式 M1 动作未接入，线上验收待完成。',
++  'PAGE-02': 'v1.21 代码改用正式 PNG 三段数字卡；12／24／36／60 题，默认 24；线上验收待完成。',
++  'PAGE-03': 'v1.21 代码改用正式 PNG 年级卡及科目图标，最多四张完整卡片、焦点卡侧挂实际题库学科；配音未接入，线上验收待完成。',
+   'PAGE-04': '知识抢答 1～4 人、冲顶 2～4 人，均默认 4 人。',
+   'PAGE-05': 'Q／R／U／P 逐人识别、再按确认；升学单人、合伙四人分组。三种新模式停在准备完成。',
+   'PAGE-06': '按键跳选滚动科目砖，选中砖移出队列；可提前结束。真机、正式 G0／G2 与落位动作未接入。',
+   'PAGE-07': '正式题图随网页打包，配图题使用独立大图区；配音与正式角色帧动作未接入。',
+   'PAGE-11': '知识抢答重开保留题数、年级、人数及科目，只重做准备；返回恢复模式焦点。',
+-  'PAGE-17': '独立选择 6／12／23 级，默认 12 级；未接冲顶对局。'
++  'PAGE-17': 'v1.21 代码使用正式 PNG 三段数字卡；独立选择 6／12／23 级，默认 12 级；未接冲顶对局，线上验收待完成。'
+ };
+ 
+ const UI_PAGE_OVERVIEW = [
+   { id: 'PAGE-01', title: '主界面／模式选择', type: '独立页面', modes: '四模式共用', status: '已存在', preview: 'modes', path: '启动游戏 → 选择模式 → 对应首个配置页', note: '正式角色动作与真机遥控器不在 PC 页面完成范围。', source: UI_SOURCES.entry },
+   { id: 'PAGE-02', title: '题目数量选择', type: '配置页', modes: '知识抢答', status: '已存在', preview: 'options', path: '确认知识抢答 → 选择题数 → 起始年级', note: '独立配置页；不设计题量不足提示或自动降档。', source: `${UI_SOURCES.setup} §3.1` },
+-  { id: 'PAGE-03', title: '起始年级选择', type: '配置页', modes: '四模式共用', status: '已存在', preview: 'grades', path: '进入年级配置 → 确认 → 按模式到人数选择或体感准备', note: '年级页已上线；正式配音开关和科目图标素材仍待做。', source: `${UI_SOURCES.setup} §3.3；${UI_SOURCES.school} §3.1；${UI_SOURCES.questions} §4` },
++  { id: 'PAGE-03', title: '起始年级选择', type: '配置页', modes: '四模式共用', status: '已存在', preview: 'grades', path: '进入年级配置 → 确认 → 按模式到人数选择或体感准备', note: '年级卡及科目图标使用正式 PNG，代码接入线上待验收；正式配音开关仍待做。', source: `${UI_SOURCES.setup} §3.3；${UI_SOURCES.school} §3.1；${UI_SOURCES.questions} §4` },
+   { id: 'PAGE-04', title: '人数选择', type: '配置页', modes: '冲顶、知识抢答', status: '已存在', preview: 'players', path: '确认起始年级 → 确认人数 → 体感准备', note: '升学固定一人，合伙固定四人，均不经过人数选择页。', source: `${UI_SOURCES.setup} §3.5` },
+   { id: 'PAGE-05', title: '体感准备', type: '独立页面', modes: '四模式共用', status: '已存在', preview: 'ready', path: '最后一个配置页 → 全部所需玩家识别并确认 → 知识抢答首次选科／重开进局；其他模式停留', note: 'PC 准备页已上线；真机体感待移植。不设分队或角色选择页。从选科返回时清除选科结果并重做准备。', source: `${UI_SOURCES.setup} §4–7` },
+   { id: 'PAGE-06', title: '体感选科', type: '互动场景', modes: '知识抢答', status: '部分存在', preview: 'subjects', path: 'PC 首次准备完成 → 跳跃顶选科目 → 开场卡片 → 首题', note: '每人最多一科；无人选时随机一科，提前完成只保留已选，均为 PC 原型口径。正式路径为 G0 → G1 → G2 跳选；重复与未选满的正式规则待定。', source: `${UI_SOURCES.setup} §3.4、§7；${UI_SOURCES.animation} §2、§4` },
+@@ -178,7 +178,8 @@ const REQUIREMENT_TREE = [
+     ['启动游戏后进入主界面', '已实现'],
+     ['四个模式入口及横向顺序', '已实现', '答题冲顶 → 知识抢答 → 升学挑战 → 合伙竞答。'],
+     ['首次进入默认选中知识抢答', '已实现'],
+-    ['入口选中与未选中状态表现', '部分实现', '底框抬高与程序小鸟反馈已接入；正式 M1 待制作。'],
++    ['开场及局前正式素材', '部分实现', 'v1.21 代码以 PNG 分层装配开场、四席和局前卡片；线上验收待完成，保留按键、鼠标与触屏。'],
++    ['入口选中与未选中状态表现', '部分实现', '四席使用正式 PNG 双态；角色静态图随焦点变化，正式 M1 动作待制作。'],
+     ['方向键切换及边界停留', '已实现', 'PC 左右切换，首尾不循环；遥控器另列待移植。'],
+     ['确认入口并进入局前配置', '已实现', '空格或点选进入当前模式的首步。'],
+     ['从首个局前配置返回并恢复焦点', '已实现', 'ESC 返回，恢复原模式焦点。']
+@@ -186,7 +187,7 @@ const REQUIREMENT_TREE = [
+   { title: '2. 开局配置与准备', items: [
+     ['各模式配置顺序与默认值', '已实现', '四模式分步配置；抢答默认 24 题，默认 3 年级；冲顶目标 6／12／23 级为待试玩初版。'],
+     ['按模式选择人数与固定人数', '已实现', '冲顶 2～4 人、抢答 1～4 人、升学固定 1 人、合伙固定 4 人。'],
+-    ['年级页卡与包含科目展示', '已实现', 'v1.20 代码为四卡同底沿，焦点卡侧挂题库实际覆盖的科目图标，首次覆盖有金色标记；线上验收待核实。'],
++    ['年级页卡与包含科目展示', '部分实现', 'v1.21 代码使用正式 PNG，最多四卡同底沿，焦点卡侧挂实际题库科目，首次覆盖有金色标记；线上验收待完成。'],
+     ['知识抢答体感选科', '部分实现', 'PC 已接键盘滚动跳选；每人最多一科、已选移出、无人选随机一科。正式流程、动作和真机未接入。'],
+     ['其他模式默认全部科目', '未实现', '三模式不单独选科，但对局及全科筛题尚未接入。'],
+     ['合伙竞答固定分队', '已实现', 'PC 准备页固定 1P／2P 红组、3P／4P 蓝组；对局未开放。'],
+@@ -404,6 +405,24 @@ document.addEventListener('DOMContentLoaded', () => {
+     if (page.previewImage) return `<img class="ui-page-thumb" src="${page.previewImage}" alt="本地 v1.17 合并菜单参考，非独立配置页" loading="lazy"><span class="ui-thumb-label">参考图 · v1.17 旧菜单</span>`;
+     return `<svg class="ui-page-thumb" viewBox="0 0 192 108" role="img" aria-label="${page.title}结构示意，非游戏截图"><rect width="192" height="108" rx="8" fill="#eaf1fb"/>${rectangle(14, 10, 164, 7, '#cadcf1')}${graphic}</svg><span class="ui-thumb-label">页面结构示意</span>`;
+   };
++  // 正式组件的结构预览仅作静态示意，不等同游戏运行截图或验收。
++  const lakePagePreview = (kind) => {
++    const root = '../assets/ui/page-01/';
++    const img = (file, style) => `<img src="${root}${file}.png" alt="" style="position:absolute;${style}">`;
++    let body = '';
++    if (kind === 'modes') {
++      body = [['summit','答题冲顶'],['quiz','知识抢答'],['school','升学挑战'],['teams','合伙竞答']].map(([id,name],i) => {
++        const state = i === 1 ? 'focus' : 'idle';
++        return `<div style="position:relative;width:23%;height:72%">${img(`menu/seat-${id}-back-${state}`,'inset:0;width:100%;height:100%')}${img(`menu/entry-${id}-icon-${state}`,'left:6%;bottom:5%;width:22%;height:22%;object-fit:contain')}<span style="position:absolute;bottom:8%;left:25%;font-size:clamp(7px,1vw,14px);white-space:nowrap">${name}</span></div>`;
++      }).join('');
++    } else if (kind === 'grade') {
++      body = [1,2,3,4].map((n,i) => `<div style="position:relative;width:16%;height:58%">${img(`setup/grade-card-${i === 1 ? 'focus' : 'idle'}`,'inset:0;width:100%;height:100%')}<span style="position:absolute;top:23%;left:34%;font-size:clamp(9px,1.6vw,22px)">${n}年级</span>${i === 1 ? img('characters/character-3','left:18%;bottom:5%;width:64%;height:48%;object-fit:contain') : ''}</div>${i === 1 ? `<div style="position:relative;width:14%;height:54%">${img('setup/grade-subject-panel','inset:0;width:100%;height:100%')}${['chinese','math','science'].map((id,k) => img(`setup/subject-${id}`,`left:26%;top:${12+k*25}%;width:35%;height:20%;object-fit:contain`)).join('')}</div>` : ''}`).join('');
++    } else {
++      const values = kind === 'rounds' ? [12,24,36,60] : [6,12,23];
++      body = values.map((n,i) => { const state = i === 1 ? 'focus' : 'idle'; return `<div style="position:relative;width:${kind === 'rounds' ? 20 : 25}%;height:40%">${img(`setup/config-number-${state}-left`,'left:0;top:0;width:32%;height:100%')}${img(`setup/config-number-${state}-middle`,'left:32%;top:0;width:36%;height:100%')}${img(`setup/config-number-${state}-right`,'right:0;top:0;width:32%;height:100%')}<span style="position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(10px,2vw,28px);font-weight:900">${n}${kind === 'rounds' ? '题' : '级'}</span></div>`; }).join('');
++    }
++    return `<div style="position:relative;display:flex;align-items:center;justify-content:center;gap:1%;width:100%;aspect-ratio:16/9;overflow:hidden;color:#03073d;background:center/cover url('${root}shared/lake-day-stage.png')">${body}</div>`;
++  };
+   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
+   const renderStates = (title, states) => `<section class="ui-state-section" aria-label="${title}"><div class="ui-state-heading"><strong>${title}</strong><span>${states.length} 个状态</span></div><div class="ui-state-grid">${states.map(([id, name, body, caption]) => `<figure class="ui-state-card" id="ui-state-${id}" tabindex="-1"><figcaption>${name}</figcaption><div class="ui-demo">${body}</div><p>${caption}</p></figure>`).join('')}</div></section>`;
+   const setupExample = (grade, voice) => {
+@@ -415,7 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
+   const setupVariants = [
+     ['voice-on', '1–2 年级默认开', setupExample(2, true), '正式需求：任何年级均可手动修改，仅在局前切换。'],
+     ['voice-off', '3 年级起默认关', setupExample(3, false), '正式需求：配音设置只对本局生效。'],
+-    ['voice-placeholder', 'PC 当前年级页', setupExample(3, null), 'v1.20 代码无配音开关；焦点卡右侧展示实际题库学科，图例仅作结构示意。']
++    ['voice-placeholder', 'PC 当前年级页', lakePagePreview('grade'), 'v1.21 正式素材结构示意；仅焦点卡侧挂实际题库学科，线上验收待完成。']
+   ];
+   /* 题干大图承载作答信息；画面与选项分区。 */
+   const stemPictureExample = () => `<svg class="ui-demo-stem-picture" viewBox="0 0 400 188" role="img" aria-label="示意图：三只并排的小鸟"><rect width="400" height="188" rx="12" fill="#e3f3f7"/><path d="M0 140Q110 112 200 145T400 138V188H0Z" fill="#c5e7c5"/>${[76, 190, 304].map((x, i) => `<g transform="translate(${x} 96)"><ellipse rx="36" ry="29" fill="${['#efb655','#79c5b0','#83aee4'][i]}"/><path d="M-11 21v13m18-13v13" stroke="#956238" stroke-width="5" stroke-linecap="round"/><circle cx="12" cy="-13" r="20" fill="${['#efb655','#79c5b0','#83aee4'][i]}"/><circle cx="20" cy="-16" r="3.5" fill="#243e58"/><path d="m30-14 14 7-14 6Z" fill="#e0893f"/><path d="M-23 3Q-5-8 7 4Q-4 19-23 3Z" fill="#fff" fill-opacity=".36"/></g>`).join('')}</svg>`;
+@@ -440,7 +459,11 @@ document.addEventListener('DOMContentLoaded', () => {
+   const renderUiPage = (page) => {
+     const stateClass = { '已存在': 'present', '部分存在': 'partial', '缺失': 'missing', '待确认': 'unknown' }[page.status] || 'unknown';
+     const extra = page.extra ? `<div class="ui-page-extra"><strong>${page.extra.title}</strong>${uiPreview(page.extra)}<div>${page.extra.note}</div></div>` : '';
+-    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面','<img src="../assets/ui/title-cover.webp" alt="游戏开场封面" style="display:block;width:100%;height:auto">','v1.20 代码引用的封面素材；确认后进入四席主界面，线上验收待核实。']])
++    const coverArt = [['login-logo',465,84,736,424],['login-spark-left',398,177,100,110],['login-spark-right',1175,178,99,111],['login-bird-yellow',216,383,271,436],['login-bird-teal',543,418,237,401],['login-bird-blue',852,417,254,402],['login-bird-purple',1143,458,278,368],['login-start',459,808,736,109]].map(([name,x,y,w,h]) => `<img alt="" src="../assets/ui/page-01/login/${name}.png" style="position:absolute;left:${x/1672*100}%;top:${y/941*100}%;width:${w/1672*100}%;height:${h/941*100}%">`).join('');
++    const coverPreview = `<div style="position:relative;aspect-ratio:1920/1080;background:center/cover url('../assets/ui/page-01/shared/lake-day-stage.png')">${coverArt}<span style="position:absolute;left:50%;top:91%;transform:translate(-50%,-50%);font-size:clamp(7px,1.4vw,18px);white-space:nowrap">按任意键开始</span></div>`;
++    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'v1.21 按正式 PNG 图层装配；确认后进入四席主界面，线上验收待完成。'],['lake-modes','四席主界面',lakePagePreview('modes'),'正式组件的静态结构示意；角色、座椅及双态以游戏运行表现为准。']])
++      : page.id === 'PAGE-02' ? renderStates('题量配置', [['lake-rounds','题目数量',lakePagePreview('rounds'),'正式三段卡片与实时数字；焦点仅作示意。']])
++      : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'正式三段卡片与实时数字；焦点仅作示意。']])
+       : page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
+       : page.id === 'PAGE-07' ? renderStates('共用题面', questionVariants) + renderStates('多人识别', interruptionVariants) : '';
+     const links = [
+@@ -450,7 +473,7 @@ document.addEventListener('DOMContentLoaded', () => {
+     ].filter(Boolean);
+     const components = UI_PAGE_COMPONENT_NOTES[page.id] ? `<div><strong>页内组件与状态：</strong>${UI_PAGE_COMPONENT_NOTES[page.id]}</div>` : '';
+     const cue = UI_ANIMATION_CUES[page.id] ? `<p class="ui-page-type ui-animation-cue"><strong>角色动作：</strong>${UI_ANIMATION_CUES[page.id]}</p>` : '';
+-    const live = LIVE_LOBBY_UI[page.id] ? `<p class="ui-page-type"><strong>${['PAGE-01','PAGE-03'].includes(page.id) ? '代码变更' : LIVE_GAME.label}：</strong>${LIVE_LOBBY_UI[page.id]} <a href="${LIVE_GAME.run}">部署记录</a></p>` : '';
++    const live = LIVE_LOBBY_UI[page.id] ? `<p class="ui-page-type"><strong>${['PAGE-01','PAGE-02','PAGE-03','PAGE-17'].includes(page.id) ? '代码变更' : LIVE_GAME.label}：</strong>${LIVE_LOBBY_UI[page.id]} <a href="${LIVE_GAME.run}">历史部署记录</a></p>` : '';
+     return `<article id="ui-${page.id}" tabindex="-1" class="ui-page-card ${stateClass}${states ? ' has-states' : ''}"><div class="ui-page-figure">${states ? `<span class="ui-thumb-label">工作台布局示意 · 非成品设计</span>${states}` : uiPreview(page)}</div><div class="ui-page-headline"><h4>${page.title}</h4><span class="ui-page-state">${page.status}</span></div><p class="ui-page-type">${page.modes} · ${page.type}</p>${live}${cue}${links.join('')}<details class="ui-page-details"><summary>页面说明与实现依据</summary><div class="ui-page-more"><div><strong>路径：</strong>${page.path}</div><div><strong>说明：</strong>${page.note}</div>${components}<div><strong>依据：</strong>${page.source}</div>${extra}</div></details></article>`;
+   };
+   const renderUiGroup = (group) => {
+diff --git a/03_代码/src/workbench/resource-data.js b/03_代码/src/workbench/resource-data.js
+index bbe75a9..ddc2778 100644
+--- a/03_代码/src/workbench/resource-data.js
++++ b/03_代码/src/workbench/resource-data.js
+@@ -66,7 +66,7 @@ const RESOURCES = [
+     return { id, name:`${profile.name} · ${profile.color}`, category:'character', role,
+       source:'正式角色三视图原图', format:'PNG 三视图 · 1024 × 1024',
+       type:'正式角色三视图', path:previews[0].path, previews, status:'待确认',
+-      note:'v1.20 游戏代码已引用正面图用于局前界面，线上接入验收待核实；侧面和背面仍为储备。' };
++      note:'v1.21 局前改用 PAGE-01 素材包中的角色图；本组三视图保留原图参考，接入状态不因工作台展示而改变。' };
+   }),
+   ...[
+     ['ANIM-BOX-HIT','正确盲盒反馈','游戏代码：答案块正确反馈'],
+@@ -91,8 +91,8 @@ const RESOURCES = [
+     {id:`FACE-${role.toUpperCase()}-HAPPY`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·答对表情`,category:'expression',role,source:'游戏代码：b9Head(mood="happy") / b9MoodIcon()',format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'答对闭眼笑脸及头顶星星；当前无单独表情文件。'},
+     {id:`FACE-${role.toUpperCase()}-SAD`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·答错表情`,category:'expression',role,source:'游戏代码：b9Head(mood="sad") / b9MoodIcon()',format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'答错表情及头顶乌云由代码绘制；当前无单独表情文件。'}
+   ]),
+-  {id:'SCENE-LOBBY-LAKE',name:'局前湖畔背景',category:'scene',source:'v1.20 湖畔局前界面',format:'JPEG · 1920 × 1080',path:'../assets/ui/lake.jpg',preview:'../assets/ui/lake.jpg',status:'待确认',previewKind:'正式素材',note:'游戏代码已引用；线上接入验收待核实。'},
+-  {id:'SCENE-TITLE-COVER',name:'游戏开场封面',category:'scene',source:'v1.20 开场封面',format:'WebP · 1672 × 941',path:'../assets/ui/title-cover.webp',preview:'../assets/ui/title-cover.webp',status:'待确认',previewKind:'正式素材',note:'游戏代码已引用；线上接入验收待核实。页面只在 UI 页面总览登记。'},
++  {id:'SCENE-LOBBY-LAKE',name:'局前湖畔背景',category:'scene',source:'PAGE-01 正式素材 · 修正版',format:'PNG · 1920 × 1080',path:'../assets/ui/page-01/shared/lake-day-stage.png',preview:'../assets/ui/page-01/shared/lake-day-stage.png',status:'储备',previewKind:'正式素材',note:'v1.21 代码引用修正版湖景，开场与局前共用；线上验收待完成。'},
++  {id:'SCENE-TITLE-COVER',name:'开场 Logo 素材',category:'scene',source:'PAGE-01 正式素材',format:'PNG · 透明图层',path:'../assets/ui/page-01/login/login-logo.png',preview:'../assets/ui/page-01/login/login-logo.png',status:'储备',previewKind:'正式素材',note:'开场由湖景、Logo、四鸟、装饰与按钮分层装配；页面只在 UI 页面总览登记，线上验收待完成。'},
+   ...[
+     ['SCENE-01','清晨的草地','morning'],['SCENE-02','正午的湖畔','noon'],['SCENE-03','黄昏的山谷','dusk'],['SCENE-04','傍晚的海边','evening'],['SCENE-05','雪后的原野','snow']
+   ].map(([id,name,key])=>({id,name,category:'scene',source:'游戏代码：SCENES[] / Canvas 场景快照',format:'PNG 场景预览',path:'../index.html',status:'待确认',preview:`../assets/scenes/${key}.png`,previewKind:'程序绘制快照',archivePath:`../../../05_资产管理/美术/场景/预览/${key}.png`,note:'预览 PNG 为程序绘制快照，不是游戏运行依赖的场景素材。'})),
+@@ -128,11 +128,10 @@ const RESOURCES = [
+     ['ANIM-SETUP-SUBJECT-BRICK','科目砖循环滚动、选中上移与固定','PC v1.18 已有从左向右循环、命中后移出队列并固定显示；正式上移过渡和科目砖素材待做。','程序动画／正式表现待制作'],
+     ['ANIM-SETUP-SUBJECT-LAND','体感选科·上砖落位衔接','PC v1.18 用程序定位停在选中位置；正式落位动作待做。起跳复用 G2，不另立角色帧动画。','程序动画／正式表现待制作']
+   ]).map((item) => ({ ...item, path:'../index.html', status:'程序表现待抽离' })),
+-  ...plannedResources('icon','科目图标',PLANNING_SOURCE.setup,[
+-    ['ICON-SUBJECT-CHINESE','科目图标·语文'], ['ICON-SUBJECT-MATH','科目图标·数学'], ['ICON-SUBJECT-SCIENCE','科目图标·科学'],
+-    ['ICON-SUBJECT-MORALS','科目图标·品德'], ['ICON-SUBJECT-ENGLISH','科目图标·英语'],
+-    ['ICON-SUBJECT-COMPUTER','科目图标·计算机'], ['ICON-SUBJECT-EXTRA','科目图标·课外']
+-  ].map(([id,name])=>[id,name,'起始年级页卡缩略图与体感选科科目砖共用；v1.16 科目入口是文字，不得把现有看图题 SVG 当作这套图标。'])),
++  ...[
++    ['CHINESE','语文','chinese'],['MATH','数学','math'],['SCIENCE','科学','science'],
++    ['MORALS','品德','ethics'],['ENGLISH','英语','english'],['COMPUTER','计算机','computing'],['EXTRA','课外','extras']
++  ].map(([id,name,file])=>({id:`ICON-SUBJECT-${id}`,name:`科目图标·${name}`,category:'icon',group:'科目图标',source:'PAGE-01 正式素材',format:'PNG',path:`../assets/ui/page-01/setup/subject-${file}.png`,preview:`../assets/ui/page-01/setup/subject-${file}.png`,status:'储备',previewKind:'正式素材',note:'v1.21 局前年级侧挂按实际题库引用，线上验收待完成；体感选科尚未接入。'})),
+   ...plannedResources('scene','冲顶大战场景',PLANNING_SOURCE.height,[
+     ['SCENE-HEIGHT-STEPS','冲顶大战·飞升台阶与高度环境','台阶、远近景和低处到高空的背景作为同一飞升场景系统；现有场景可评估复用，不按台阶级数重复列图。']
+   ]),
+diff --git a/03_代码/src/workbench/resource-view.js b/03_代码/src/workbench/resource-view.js
+index 713b315..5628d1e 100644
+--- a/03_代码/src/workbench/resource-view.js
++++ b/03_代码/src/workbench/resource-view.js
+@@ -83,7 +83,7 @@
+     const statusNote = item.planningGap ? `策划缺口（${RESOURCE_GAME_BASE}人工声明）：${declared}。`
+       : hasInventoryRecord && status !== declared ? `${RESOURCE_GAME_BASE}人工声明：${declared}。` : '';
+     const statusClass = allowedStatuses.indexOf(status);
+-    const previewNote = item.type === '正式角色三视图' ? '' : item.actionCode === 'G2' && item.role === 'blue' && item.preview ? '蓝鸟 12 帧试样 · 点击放大 · 非正式素材' : snapshotKind ? `程序${snapshotKind} · 非正式素材` : preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
++    const previewNote = item.type === '正式角色三视图' ? '' : item.previewKind === '正式素材' ? '正式素材 · 点击放大 · 接入验收状态以盘点为准' : item.actionCode === 'G2' && item.role === 'blue' && item.preview ? '蓝鸟 12 帧试样 · 点击放大 · 非正式素材' : snapshotKind ? `程序${snapshotKind} · 非正式素材` : preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
+     const heading = `<div class="resource-card-heading"><h3>${escapeHtml(item.name)}</h3><span class="resource-status status-${statusClass}">${escapeHtml(status)}</span>${changedIds.has(item.id) ? '<span class="resource-changed">本次有变化</span>' : ''}</div>`;
+     const profile = CHARACTER_PROFILES[item.role];
+     const isCharacterCard = item.category === 'character' && profile;
