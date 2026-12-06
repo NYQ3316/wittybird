@@ -73,6 +73,9 @@
 .lake-start:active{background:#193a6d19}
 @media(prefers-reduced-motion:reduce){.lake-stage *, .lake-cover{transition:none!important}.lake-option[aria-checked='true']{transform:none}}
 
+/* 返回入口使用文字与焦点样式，不绘制新增美术组件。 */
+.lake-home-back{position:absolute;z-index:10;top:44px;left:60px;padding:12px 16px;border:0;background:transparent;color:#193a6d;font:700 30px/1.2 'Microsoft YaHei',sans-serif;cursor:pointer}
+.lake-home-back:focus-visible{outline:4px solid #0446d5;outline-offset:4px}
 /* 正式 PNG 图层：真实按钮接收输入，图片仅负责呈现。 */
 #menu[data-lake]{background-image:url('../assets/ui/page-01/shared/lake-day-stage.png')}
 .lake-stage img{pointer-events:none;max-width:none}

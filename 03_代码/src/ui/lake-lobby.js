@@ -20,7 +20,7 @@ const LakeLobby = (() => {
     return `<img class="lake-bird" src="${assetRoot}characters/character-${id}.png" alt="" draggable="false" style="--size:${size}px;--full:${full}px;--crop:${crop}px;--feet:${feet}px;--dx:${dx}px;--fx:${fx}px">`;
   }
   function home(modes) {
-    return `<div class="lake-stage">${image('menu/lobby-deck','lake-deck-png')}
+    return `<div class="lake-stage"><button type="button" class="lake-home-back" data-action="cover">返回登录页</button>${image('menu/lobby-deck','lake-deck-png')}
       <div class="lake-seats" role="radiogroup" aria-label="玩法">${seatArt.map(([id,icon,view,x,iconSize,characters],i) => `
         <button type="button" class="lake-seat" role="radio" aria-checked="false" tabindex="-1" data-action="mode" data-index="${i}" style="--x:${x}px">
           ${pair('menu/seat-'+id+'-back','lake-seat-back')}
@@ -128,8 +128,10 @@ const LakeLobby = (() => {
   function cover(screen, coverNode, button, onFinish) {
     const held = new Set();
     let phase = 'cover';
+    let leaveTimer = null;
     const keyId = event => event.code && event.code !== 'Unidentified' ? event.code : (event.keyCode || event.key);
     const finish = () => {
+      leaveTimer = null;
       phase = 'done';
       coverNode.hidden = true;
       screen.inert = false;
@@ -140,13 +142,24 @@ const LakeLobby = (() => {
       phase = 'leaving';
       coverNode.dataset.leaving = '';
       if (reduced.matches) finish();
-      else window.setTimeout(finish,250);
+      else leaveTimer = window.setTimeout(finish,250);
+    };
+    // 仅恢复封面，不重建局前状态或清除已确认配置。
+    const show = () => {
+      if (leaveTimer !== null) window.clearTimeout(leaveTimer);
+      leaveTimer = null;
+      phase = 'cover';
+      delete coverNode.dataset.leaving;
+      coverNode.hidden = false;
+      screen.inert = true;
+      button.focus({preventScroll:true});
     };
     button.addEventListener('click',dismiss);
     window.addEventListener('keyup',event => held.delete(keyId(event)));
     window.addEventListener('blur',() => held.clear());
     button.focus({preventScroll:true});
     return {
+      show,
       active: () => phase !== 'done',
       handle(event) {
         const id = keyId(event);

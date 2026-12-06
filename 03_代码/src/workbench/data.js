@@ -86,7 +86,7 @@ const UI_ANIMATION_CUES = {
 
 // 组件细节随所属页面维护，不另设资产条目或统计口径。
 const UI_PAGE_COMPONENT_NOTES = {
-  'PAGE-01': '选中入口底框抬高，切换时旧入口复位；从首个配置环节返回时恢复原焦点。',
+  'PAGE-01': '选中入口底框抬高，切换时旧入口复位；从首个配置环节返回时恢复原焦点。主界面支持返回开场封面并保留配置。',
   'PAGE-02': '局前选项区分未选中、聚焦、已确认三种状态，其他配置页复用。',
   'PAGE-07': '题目栏、计时条、答案盲盒、玩家计分卡、底部操作提示和答题飘字均随对局页维护。',
   'PAGE-09': '在原位置显示队伍标识、救援进度与门槛，区分在场、待救援和下一题待回归。待救援者不生成可作答方块；决胜阶段保留标识，并区分掉落与进攻伤害。',
@@ -95,7 +95,7 @@ const UI_PAGE_COMPONENT_NOTES = {
 
 // PC 上线证据与正式制作口径分开：页面标记不代表真机或正式动画验收。
 const LIVE_LOBBY_UI = {
-  'PAGE-01': 'v1.21 代码改用正式 PNG 分层装配开场与湖畔四席；默认知识抢答，左右不循环，返回恢复焦点。正式 M1 动作未接入，线上验收待完成。',
+  'PAGE-01': 'v1.22 主界面可返回开场封面，不刷新页面并保留模式焦点及已确认配置；四席正式 PNG 分层和正式 M1 动作状态不变。',
   'PAGE-02': 'v1.21 代码改用正式 PNG 三段数字卡；12／24／36／60 题，默认 24；线上验收待完成。',
   'PAGE-03': 'v1.21 代码改用正式 PNG 年级卡及科目图标，最多四张完整卡片、焦点卡侧挂实际题库学科；配音未接入，线上验收待完成。',
   'PAGE-04': '知识抢答 1～4 人、冲顶 2～4 人，均默认 4 人。',
@@ -182,6 +182,7 @@ const REQUIREMENT_TREE = [
     ['入口选中与未选中状态表现', '部分实现', '四席使用正式 PNG 双态；角色静态图随焦点变化，正式 M1 动作待制作。'],
     ['方向键切换及边界停留', '已实现', 'PC 左右切换，首尾不循环；遥控器另列待移植。'],
     ['确认入口并进入局前配置', '已实现', '空格或点选进入当前模式的首步。'],
+    ['主界面返回登录页', '已实现', '返回开场封面，不刷新并保留模式焦点与已确认配置。'],
     ['从首个局前配置返回并恢复焦点', '已实现', 'ESC 返回，恢复原模式焦点。']
   ] },
   { title: '2. 开局配置与准备', items: [
@@ -349,6 +350,7 @@ document.addEventListener('DOMContentLoaded', () => {
     .ui-page-card{display:block;padding:9px;min-width:0;overflow-wrap:anywhere}.ui-page-figure{margin:0}.ui-page-figure .ui-page-thumb{width:100%;height:auto;aspect-ratio:16/9;max-height:280px;object-fit:contain}.ui-page-headline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin:8px 0 3px}.ui-page-headline h4{margin:0;font-size:14px}.ui-page-details>summary{color:#426aa2;font-size:12px;line-height:1.5;padding:4px 0}.ui-page-details>summary::before{content:'› ';color:#4774ad}.ui-page-details[open]>summary::before{content:'⌄ '}.ui-page-type{font-size:11px;color:#586b82}.ui-page-card .ui-variant-link{display:block;width:max-content;max-width:100%;text-align:left}.ui-page-extra{margin-top:7px}.ui-page-extra .ui-page-thumb{width:min(100%,200px);height:auto}.ui-page-card [hidden]{display:none}
     @media(max-width:760px){.ui-group-pages{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}.ui-page-figure .ui-page-thumb{max-height:230px}}
     .ui-state-section + .ui-state-section{margin-top:14px}.ui-state-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:6px 0;color:#365677;font-size:13px}.ui-state-heading span{font-size:11px;color:#586b82}.ui-state-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ui-page-card.has-states{grid-column:1/-1;display:flex;flex-direction:column;align-items:stretch;gap:0}.ui-page-card.has-states .ui-page-headline{order:-2;margin-top:0}.ui-page-card.has-states .ui-page-type{order:-1;margin:0 0 4px}.ui-state-card{min-width:0;margin:0;padding:8px;border:1px solid #dce7f2;border-radius:9px;background:#f8fbff;scroll-margin-block:16px}.ui-state-card:focus,.ui-page-card:focus{outline:2px solid #2d72e8;outline-offset:2px}.ui-state-card>figcaption{color:#244e80;font-size:13px;font-weight:800}.ui-state-card .ui-demo{margin:5px 0 0}.ui-state-card p{margin:5px 0 0;color:#456280;font-size:11px;line-height:1.45}.ui-demo-stem.has-picture{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:7px}.ui-demo-stem-picture{display:block;width:100%;height:auto;aspect-ratio:400/188}.ui-demo-answer-cue{display:inline-block;color:#255974;font-size:9px;white-space:nowrap}
+    .ui-state-snapshot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
     @media(max-width:700px){.ui-state-grid{grid-template-columns:minmax(0,1fr)}}
     @media(max-width:380px){.ui-demo-grades{grid-template-columns:repeat(3,minmax(0,1fr))}}
   `;
@@ -405,23 +407,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (page.previewImage) return `<img class="ui-page-thumb" src="${page.previewImage}" alt="本地 v1.17 合并菜单参考，非独立配置页" loading="lazy"><span class="ui-thumb-label">参考图 · v1.17 旧菜单</span>`;
     return `<svg class="ui-page-thumb" viewBox="0 0 192 108" role="img" aria-label="${page.title}结构示意，非游戏截图"><rect width="192" height="108" rx="8" fill="#eaf1fb"/>${rectangle(14, 10, 164, 7, '#cadcf1')}${graphic}</svg><span class="ui-thumb-label">页面结构示意</span>`;
   };
-  // 正式组件的结构预览仅作静态示意，不等同游戏运行截图或验收。
+  // 页面预览使用对应 HTML 状态的快照，不在工作台重绘组件。
   const lakePagePreview = (kind) => {
-    const root = '../assets/ui/page-01/';
-    const img = (file, style) => `<img src="${root}${file}.png" alt="" style="position:absolute;${style}">`;
-    let body = '';
-    if (kind === 'modes') {
-      body = [['summit','答题冲顶'],['quiz','知识抢答'],['school','升学挑战'],['teams','合伙竞答']].map(([id,name],i) => {
-        const state = i === 1 ? 'focus' : 'idle';
-        return `<div style="position:relative;width:23%;height:72%">${img(`menu/seat-${id}-back-${state}`,'inset:0;width:100%;height:100%')}${img(`menu/entry-${id}-icon-${state}`,'left:6%;bottom:5%;width:22%;height:22%;object-fit:contain')}<span style="position:absolute;bottom:8%;left:25%;font-size:clamp(7px,1vw,14px);white-space:nowrap">${name}</span></div>`;
-      }).join('');
-    } else if (kind === 'grade') {
-      body = [1,2,3,4].map((n,i) => `<div style="position:relative;width:16%;height:58%">${img(`setup/grade-card-${i === 1 ? 'focus' : 'idle'}`,'inset:0;width:100%;height:100%')}<span style="position:absolute;top:23%;left:34%;font-size:clamp(9px,1.6vw,22px)">${n}年级</span>${i === 1 ? img('characters/character-3','left:18%;bottom:5%;width:64%;height:48%;object-fit:contain') : ''}</div>${i === 1 ? `<div style="position:relative;width:14%;height:54%">${img('setup/grade-subject-panel','inset:0;width:100%;height:100%')}${['chinese','math','science'].map((id,k) => img(`setup/subject-${id}`,`left:26%;top:${12+k*25}%;width:35%;height:20%;object-fit:contain`)).join('')}</div>` : ''}`).join('');
-    } else {
-      const values = kind === 'rounds' ? [12,24,36,60] : [6,12,23];
-      body = values.map((n,i) => { const state = i === 1 ? 'focus' : 'idle'; return `<div style="position:relative;width:${kind === 'rounds' ? 20 : 25}%;height:40%">${img(`setup/config-number-${state}-left`,'left:0;top:0;width:32%;height:100%')}${img(`setup/config-number-${state}-middle`,'left:32%;top:0;width:36%;height:100%')}${img(`setup/config-number-${state}-right`,'right:0;top:0;width:32%;height:100%')}<span style="position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(10px,2vw,28px);font-weight:900">${n}${kind === 'rounds' ? '题' : '级'}</span></div>`; }).join('');
-    }
-    return `<div style="position:relative;display:flex;align-items:center;justify-content:center;gap:1%;width:100%;aspect-ratio:16/9;overflow:hidden;color:#03073d;background:center/cover url('${root}shared/lake-day-stage.png')">${body}</div>`;
+    const snapshots = {modes:'page01-modes-v121.png', grade:'page03-grade-v121.png', rounds:'page02-rounds-v121.png', target:'page01-target-v121.png'};
+    return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="游戏 v1.21 页面状态快照">`;
   };
   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
   const renderStates = (title, states) => `<section class="ui-state-section" aria-label="${title}"><div class="ui-state-heading"><strong>${title}</strong><span>${states.length} 个状态</span></div><div class="ui-state-grid">${states.map(([id, name, body, caption]) => `<figure class="ui-state-card" id="ui-state-${id}" tabindex="-1"><figcaption>${name}</figcaption><div class="ui-demo">${body}</div><p>${caption}</p></figure>`).join('')}</div></section>`;
@@ -434,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const setupVariants = [
     ['voice-on', '1–2 年级默认开', setupExample(2, true), '正式需求：任何年级均可手动修改，仅在局前切换。'],
     ['voice-off', '3 年级起默认关', setupExample(3, false), '正式需求：配音设置只对本局生效。'],
-    ['voice-placeholder', 'PC 当前年级页', lakePagePreview('grade'), 'v1.21 正式素材结构示意；仅焦点卡侧挂实际题库学科，线上验收待完成。']
+    ['voice-placeholder', 'PC 当前年级页', lakePagePreview('grade'), '游戏 v1.21 实际年级页面状态快照；学科按题库覆盖显示。']
   ];
   /* 题干大图承载作答信息；画面与选项分区。 */
   const stemPictureExample = () => `<svg class="ui-demo-stem-picture" viewBox="0 0 400 188" role="img" aria-label="示意图：三只并排的小鸟"><rect width="400" height="188" rx="12" fill="#e3f3f7"/><path d="M0 140Q110 112 200 145T400 138V188H0Z" fill="#c5e7c5"/>${[76, 190, 304].map((x, i) => `<g transform="translate(${x} 96)"><ellipse rx="36" ry="29" fill="${['#efb655','#79c5b0','#83aee4'][i]}"/><path d="M-11 21v13m18-13v13" stroke="#956238" stroke-width="5" stroke-linecap="round"/><circle cx="12" cy="-13" r="20" fill="${['#efb655','#79c5b0','#83aee4'][i]}"/><circle cx="20" cy="-16" r="3.5" fill="#243e58"/><path d="m30-14 14 7-14 6Z" fill="#e0893f"/><path d="M-23 3Q-5-8 7 4Q-4 19-23 3Z" fill="#fff" fill-opacity=".36"/></g>`).join('')}</svg>`;
@@ -459,11 +448,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const renderUiPage = (page) => {
     const stateClass = { '已存在': 'present', '部分存在': 'partial', '缺失': 'missing', '待确认': 'unknown' }[page.status] || 'unknown';
     const extra = page.extra ? `<div class="ui-page-extra"><strong>${page.extra.title}</strong>${uiPreview(page.extra)}<div>${page.extra.note}</div></div>` : '';
-    const coverArt = [['login-logo',465,84,736,424],['login-spark-left',398,177,100,110],['login-spark-right',1175,178,99,111],['login-bird-yellow',216,383,271,436],['login-bird-teal',543,418,237,401],['login-bird-blue',852,417,254,402],['login-bird-purple',1143,458,278,368],['login-start',459,808,736,109]].map(([name,x,y,w,h]) => `<img alt="" src="../assets/ui/page-01/login/${name}.png" style="position:absolute;left:${x/1672*100}%;top:${y/941*100}%;width:${w/1672*100}%;height:${h/941*100}%">`).join('');
-    const coverPreview = `<div style="position:relative;aspect-ratio:1920/1080;background:center/cover url('../assets/ui/page-01/shared/lake-day-stage.png')">${coverArt}<span style="position:absolute;left:50%;top:91%;transform:translate(-50%,-50%);font-size:clamp(7px,1.4vw,18px);white-space:nowrap">按任意键开始</span></div>`;
-    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'v1.21 按正式 PNG 图层装配；确认后进入四席主界面，线上验收待完成。'],['lake-modes','四席主界面',lakePagePreview('modes'),'正式组件的静态结构示意；角色、座椅及双态以游戏运行表现为准。']])
-      : page.id === 'PAGE-02' ? renderStates('题量配置', [['lake-rounds','题目数量',lakePagePreview('rounds'),'正式三段卡片与实时数字；焦点仅作示意。']])
-      : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'正式三段卡片与实时数字；焦点仅作示意。']])
+    const coverPreview = '<img class="ui-state-snapshot" src="./previews/page01-cover-v121.png" alt="游戏 v1.21 开场封面快照">';
+    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'v1.21 按正式 PNG 图层装配；确认后进入四席主界面，线上验收待完成。'],['lake-modes','四席主界面',lakePagePreview('modes'),'游戏 v1.21 状态快照；返回入口见 v1.22 线上游戏。']])
+      : page.id === 'PAGE-02' ? renderStates('题量配置', [['lake-rounds','题目数量',lakePagePreview('rounds'),'游戏 v1.21 实际页面状态快照。']])
+      : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.21 实际页面状态快照。']])
       : page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
       : page.id === 'PAGE-07' ? renderStates('共用题面', questionVariants) + renderStates('多人识别', interruptionVariants) : '';
     const links = [

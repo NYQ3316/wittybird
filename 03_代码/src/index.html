@@ -1618,7 +1618,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.21',         // 1.21 = 湖畔开场及局前配置接入正式 PNG 素材
+  VERSION: '1.22',         // 1.22 = 主界面可返回开场封面并保留局前配置
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
@@ -2273,6 +2273,7 @@ const Lobby = {
       if (!button) return;
       const index = Number(button.dataset.index);
       switch (button.dataset.action) {
+        case 'cover': this.cover.show(); break;
         case 'mode': this.mode = index; this.enter(); break;
         case 'option': this.choose(index); this.confirm(); break;
         case 'confirm': this.confirm(); break;
@@ -2424,7 +2425,7 @@ const Lobby = {
 
   // 再来一局仍可返回；返回结算，不经由配置或选科。
   back() {
-    if (this.page === 'home') return;
+    if (this.page === 'home') { this.cover.show(); return; }
     if (this.replay) {
       this.replay = false;
       this.resetReady();
@@ -2575,7 +2576,11 @@ const Lobby = {
       if (!action) return;
       event.preventDefault();
       if (action === 'left' || action === 'right') this.move(action === 'left' ? -1 : 1);
-      else if (!event.repeat) action === 'back' ? this.back() : this.confirm();
+      else if (!event.repeat) {
+        // 键盘聚焦返回入口时，确认应返回封面而不是进入玩法。
+        if (action === 'confirm' && event.target.closest?.('[data-action="cover"]')) this.cover.show();
+        else action === 'back' ? this.back() : this.confirm();
+      }
       return;
     }
     const key = event.key || '';
