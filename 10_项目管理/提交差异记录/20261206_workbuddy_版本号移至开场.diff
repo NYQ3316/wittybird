@@ -1,0 +1,70 @@
+commit a5fbbf7ae0ba4fbf54fa65a1a3fc195962d0455d
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Sun Dec 6 10:56:12 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Sun Dec 6 10:56:12 2026 +0800
+
+    将版本号移至开场封面
+---
+ 03_代码/src/index.html        | 4 ++--
+ 03_代码/src/ui/lake-lobby.css | 2 +-
+ 03_代码/src/workbench/data.js | 3 ++-
+ 3 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/03_代码/src/index.html b/03_代码/src/index.html
+index e708ee5..2588c57 100644
+--- a/03_代码/src/index.html
++++ b/03_代码/src/index.html
+@@ -313,9 +313,9 @@ body.touch.portrait #rotateHint{display:flex}
+   </div>
+ 
+   <div id="menu" class="overlay" data-lake>
+-    <div id="verTag"></div>
+     <section id="lobbyScreen" tabindex="-1" inert aria-label="玩法"></section>
+     <section id="lakeCover" class="lake-cover" aria-label="年级答题秀开场">
++      <div id="verTag"></div>
+       <img class="lake-login-art" src="./assets/ui/page-01/login/login-logo.png" style="--x:465;--y:84;--w:736;--h:424" alt="年级答题秀" fetchpriority="high" draggable="false">
+       <img class="lake-login-art" src="./assets/ui/page-01/login/login-spark-left.png" style="--x:398;--y:177;--w:100;--h:110" alt="" draggable="false">
+       <img class="lake-login-art" src="./assets/ui/page-01/login/login-spark-right.png" style="--x:1175;--y:178;--w:99;--h:111" alt="" draggable="false">
+@@ -1618,7 +1618,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.23',         // 1.23 = 移除未经确认的主界面按钮，保留返回键
++  VERSION: '1.24',         // 1.24 = 版本号只显示在开场封面
+                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
+                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
+                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
+diff --git a/03_代码/src/ui/lake-lobby.css b/03_代码/src/ui/lake-lobby.css
+index c4b7402..3128e95 100644
+--- a/03_代码/src/ui/lake-lobby.css
++++ b/03_代码/src/ui/lake-lobby.css
+@@ -1,6 +1,6 @@
+ /* 湖畔局前界面：复用游戏的横屏缩放，在其内部使用原型的 1920×1080 坐标。 */
+ #menu[data-lake]{background:#c7e6f9 center/cover no-repeat url('../assets/ui/lake.jpg')}
+-#menu[data-lake] #verTag{z-index:4;color:#193a6d;background:#f9f1dce8;border-color:#193a6d44;pointer-events:none}
++#menu[data-lake] #verTag{z-index:4;right:30px;top:24px;font-size:19.5px;padding:3px 13.5px;letter-spacing:1.5px;border-radius:15px;color:#193a6d;background:#f9f1dce8;border-color:#193a6d44;pointer-events:none}
+ #menu[data-lake] #lobbyScreen{position:absolute;inset:0;width:100%;height:100%;min-height:0;display:block}
+ .lake-stage,.lake-cover{position:absolute;inset:0 auto auto 0;width:1920px;height:1080px;transform:scale(.6666666667);transform-origin:0 0;overflow:hidden;isolation:isolate;color:#03073d;font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei UI',sans-serif;--lake-ink:#03073d;--lake-navy:#193a6d;--lake-cream:#f9f1dc;--lake-focus:#0446d5;--lake-ease:cubic-bezier(.2,.72,.26,1)}
+ .lake-stage *, .lake-cover *{box-sizing:border-box}
+diff --git a/03_代码/src/workbench/data.js b/03_代码/src/workbench/data.js
+index 45fb6aa..4c09a09 100644
+--- a/03_代码/src/workbench/data.js
++++ b/03_代码/src/workbench/data.js
+@@ -95,7 +95,7 @@ const UI_PAGE_COMPONENT_NOTES = {
+ 
+ // PC 上线证据与正式制作口径分开：页面标记不代表真机或正式动画验收。
+ const LIVE_LOBBY_UI = {
+-  'PAGE-01': 'v1.23 主界面通过返回键返回开场封面，不新增屏幕按钮；保留模式焦点及已确认配置。',
++  'PAGE-01': 'v1.24 版本号仅显示在开场封面；主界面通过返回键返回开场，不新增屏幕按钮并保留模式焦点及已确认配置。',
+   'PAGE-02': 'v1.21 代码改用正式 PNG 三段数字卡；12／24／36／60 题，默认 24；线上验收待完成。',
+   'PAGE-03': 'v1.21 代码改用正式 PNG 年级卡及科目图标，最多四张完整卡片、焦点卡侧挂实际题库学科；配音未接入，线上验收待完成。',
+   'PAGE-04': '知识抢答 1～4 人、冲顶 2～4 人，均默认 4 人。',
+@@ -182,6 +182,7 @@ const REQUIREMENT_TREE = [
+     ['入口选中与未选中状态表现', '部分实现', '四席使用正式 PNG 双态；角色静态图随焦点变化，正式 M1 动作待制作。'],
+     ['方向键切换及边界停留', '已实现', 'PC 左右切换，首尾不循环；遥控器另列待移植。'],
+     ['确认入口并进入局前配置', '已实现', '空格或点选进入当前模式的首步。'],
++    ['版本号显示位置', '已实现', '版本号仅显示在登录开场页，不显示在主界面。'],
+     ['主界面返回登录页', '已实现', '通过返回键返回开场封面，不新增屏幕按钮；保留模式焦点与已确认配置。'],
+     ['从首个局前配置返回并恢复焦点', '已实现', 'ESC 返回，恢复原模式焦点。']
+   ] },
