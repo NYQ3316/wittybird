@@ -1,0 +1,22 @@
+commit 9553c21d6ff5a06b4fbd1e395378bb5f84dea334
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Sun Dec 6 08:55:46 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Sun Dec 6 08:55:46 2026 +0800
+
+    修正局前素材复核基线覆盖
+---
+ 03_代码/src/workbench/resource-data.js | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/03_代码/src/workbench/resource-data.js b/03_代码/src/workbench/resource-data.js
+index 425ee2b..cb02ad7 100644
+--- a/03_代码/src/workbench/resource-data.js
++++ b/03_代码/src/workbench/resource-data.js
+@@ -228,4 +228,6 @@ for (const resource of RESOURCES) {
+ for (const resource of RESOURCES) {
+   const revisedActionSlot = resource.category === 'animation' && resource.role === 'yellow' && !!resource.actionCode && !['G1','G2','G4','G5'].includes(resource.actionCode);
+   if (revisedActionSlot || ['effect','motion'].includes(resource.category)) resource.reviewBase = '698d1bc5570532b97d03b225e3c8fd567129be61';
++  // 正式素材已核对文件与线上引用；储备不代表全面验收通过。
++  if (['SCENE-LOBBY-LAKE','SCENE-TITLE-COVER'].includes(resource.id) || resource.id.startsWith('ICON-SUBJECT-')) resource.reviewBase = '8e8a9d89024d24c460cb4f6c10b03e0294731764';
+ }
