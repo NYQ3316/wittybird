@@ -1,5 +1,5 @@
 /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
-const WORKBENCH_VERSION = '0.2.19';
+const WORKBENCH_VERSION = '0.2.20';
 const LIVE_GAME = { version: '1.19', label: '网页 PC v1.19', commit: '同版发布', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
@@ -587,19 +587,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   resource.before(section);
 
-  const toolbar = document.querySelector('.toolbar');
-  const summary = document.querySelector('.summary-grid');
   const project = document.querySelector('.project-strip');
-  const tabs = document.getElementById('categoryTabs');
-  const grid = document.getElementById('itemGrid');
-  const empty = document.getElementById('emptyState');
-  if (!toolbar || !summary || !project || !tabs || !grid || !empty) return;
-
-  const tracker = document.createElement('section');
-  tracker.id = 'trackerPanel';
-  tracker.setAttribute('aria-label', '事项追踪');
-  toolbar.before(tracker);
-  tracker.append(summary, toolbar, tabs, grid, empty);
+  if (!project) return;
 
   const dashboard = document.createElement('section');
   dashboard.className = 'module-dashboard';
@@ -609,10 +598,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const requirementDistribution = REQUIREMENT_STATES.map(({ label, color }) => ({
     label, color, count: requirementItems.filter((item) => item[1] === label).length
   }));
-  const trackerDistribution = [
-    [STATUS.VERIFIED, 'done'], [STATUS.DONE, 'complete'], [STATUS.ACTIVE, 'partial'],
-    [STATUS.TODO, 'missing'], [STATUS.LATER, 'unknown']
-  ].map(([label, color]) => ({ label, color, count: ITEMS.filter((item) => item.status === label).length }));
   const distribution = (items, total) => `
     <span class="module-distribution" aria-hidden="true">${items.map(({ count, color }) => `<span class="module-segment ${color}" style="flex:${count}"></span>`).join('')}</span>
     <span class="module-legend">${items.map(({ label, count, color }) => `<span class="module-stat ${color}">${label} <b>${count}</b></span>`).join('')}</span>
@@ -624,8 +609,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <button type="button" class="module-card" data-panel="requirementTree"><span class="module-kicker">REQUIREMENTS</span><strong>全局需求树</strong><span class="module-intro">${REQUIREMENT_TREE.length} 个模块 · ${requirementCount} 项需求</span>${distribution(requirementDistribution, requirementCount)}<span class="module-note">对照 ${LIVE_GAME.label} · 主机移植另计</span><small>查看需求与实现状态 →</small></button>
     <button type="button" class="module-card" data-panel="uiPageOverview"><span class="module-kicker">UI PAGE MAP</span><strong>UI 页面总览</strong><span class="module-intro">${UI_PAGE_OVERVIEW.length} 个页面、场景、过场与流程提示</span>${distribution(uiCounts.map(({ status, count }) => ({ label: status, count, color: status === '已存在' ? 'done' : status === '部分存在' ? 'partial' : status === '缺失' ? 'missing' : 'unknown' })), UI_PAGE_OVERVIEW.length)}<span class="module-note">按四种玩法分支查看 · 对照 ${LIVE_GAME.label}</span><small>查看页面缺口与依据 →</small></button>
     <button type="button" class="module-card" data-panel="resourceLibrary"><span class="module-kicker">ASSET LIBRARY</span><strong>资源库</strong><span class="module-intro">资源需求坑位概览</span><span class="module-resource-count">${resourceSummary}</span><span class="module-resource-status" data-resource-status>状态待确认</span><span class="module-note">基于发布时已提交文件盘点；后续变化需重新核对</span><small>查看资源分类与详情 →</small></button>
-    <button type="button" class="module-card" data-panel="questionBankPanel"><span class="module-kicker">QUESTION BANK</span><strong>题库管理</strong><span class="module-resource-count"><span id="bankHomeVersion">—</span> · <span id="bankHomeCount">—</span></span><span class="module-resource-status" id="bankHomeStatus" aria-live="polite">待核实</span><span class="module-note">题库文件、正式图库与发布状态</span><small>查看题库与更新方式 →</small></button>
-    <button type="button" class="module-card" data-panel="trackerPanel"><span class="module-kicker">TRACKER</span><strong>事项追踪</strong><span class="module-intro">${ITEMS.length} 项工作事项</span>${distribution(trackerDistribution, ITEMS.length)}<span class="module-note">已验证与已完成分别展示；与需求树独立统计</span><small>查看事项与进展 →</small></button>`;
+    <button type="button" class="module-card" data-panel="questionBankPanel"><span class="module-kicker">QUESTION BANK</span><strong>题库管理</strong><span class="module-resource-count"><span id="bankHomeVersion">—</span> · <span id="bankHomeCount">—</span></span><span class="module-resource-status" id="bankHomeStatus" aria-live="polite">待核实</span><span class="module-note">题库文件、正式图库与发布状态</span><small>查看题库与更新方式 →</small></button>`;
   section.before(dashboard);
   const resourceStatus = dashboard.querySelector('[data-resource-status]');
   if (location.protocol !== 'file:' && typeof RESOURCES !== 'undefined' && Array.isArray(RESOURCES)) {
@@ -653,7 +637,7 @@ document.addEventListener('DOMContentLoaded', () => {
   back.hidden = true;
   // 项目状态栏先于所有面板；不能以运行时插入的首页卡片为锚点。
   project.after(back);
-  const panels = [section, resource, tracker, uiPanel, document.getElementById('questionBankPanel')];
+  const panels = [section, resource, uiPanel, document.getElementById('questionBankPanel')];
   let lastCard = null;
   const showPanel = (panel) => {
     dashboard.hidden = Boolean(panel);
