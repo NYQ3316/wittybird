@@ -1,0 +1,262 @@
+commit 9bd6622e8c3a0be62ec1835d6f3a63684ab76dda
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Sun Dec 6 09:20:22 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Sun Dec 6 09:20:22 2026 +0800
+
+    支持返回开场并以快照修复工作台预览
+---
+ 03_代码/src/index.html                             |  11 +++++--
+ 03_代码/src/ui/lake-lobby.css                      |   3 ++
+ 03_代码/src/ui/lake-lobby.js                       |  17 ++++++++--
+ 03_代码/src/workbench/data.js                      |  36 +++++++--------------
+ .../src/workbench/previews/page01-cover-v121.png   | Bin 0 -> 963096 bytes
+ .../src/workbench/previews/page01-modes-v121.png   | Bin 0 -> 775222 bytes
+ .../src/workbench/previews/page01-target-v121.png  | Bin 0 -> 902088 bytes
+ .../src/workbench/previews/page02-rounds-v121.png  | Bin 0 -> 454203 bytes
+ .../src/workbench/previews/page03-grade-v121.png   | Bin 0 -> 634484 bytes
+ 10_项目管理/工作台预览与返回入口修复记录261206.md  |  19 +++++++++++
+ 10 files changed, 57 insertions(+), 29 deletions(-)
+
+diff --git a/03_代码/src/index.html b/03_代码/src/index.html
+index f283f85..94375ed 100644
+--- a/03_代码/src/index.html
++++ b/03_代码/src/index.html
+@@ -1618,7 +1618,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.21',         // 1.21 = 湖畔开场及局前配置接入正式 PNG 素材
++  VERSION: '1.22',         // 1.22 = 主界面可返回开场封面并保留局前配置
+                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
+                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
+                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
+@@ -2273,6 +2273,7 @@ const Lobby = {
+       if (!button) return;
+       const index = Number(button.dataset.index);
+       switch (button.dataset.action) {
++        case 'cover': this.cover.show(); break;
+         case 'mode': this.mode = index; this.enter(); break;
+         case 'option': this.choose(index); this.confirm(); break;
+         case 'confirm': this.confirm(); break;
+@@ -2424,7 +2425,7 @@ const Lobby = {
+ 
+   // 再来一局仍可返回；返回结算，不经由配置或选科。
+   back() {
+-    if (this.page === 'home') return;
++    if (this.page === 'home') { this.cover.show(); return; }
+     if (this.replay) {
+       this.replay = false;
+       this.resetReady();
+@@ -2575,7 +2576,11 @@ const Lobby = {
+       if (!action) return;
+       event.preventDefault();
+       if (action === 'left' || action === 'right') this.move(action === 'left' ? -1 : 1);
+-      else if (!event.repeat) action === 'back' ? this.back() : this.confirm();
++      else if (!event.repeat) {
++        // 键盘聚焦返回入口时，确认应返回封面而不是进入玩法。
++        if (action === 'confirm' && event.target.closest?.('[data-action="cover"]')) this.cover.show();
++        else action === 'back' ? this.back() : this.confirm();
++      }
+       return;
+     }
+     const key = event.key || '';
+diff --git a/03_代码/src/ui/lake-lobby.css b/03_代码/src/ui/lake-lobby.css
+index c4b7402..ef74e80 100644
+--- a/03_代码/src/ui/lake-lobby.css
++++ b/03_代码/src/ui/lake-lobby.css
+@@ -73,6 +73,9 @@
+ .lake-start:active{background:#193a6d19}
+ @media(prefers-reduced-motion:reduce){.lake-stage *, .lake-cover{transition:none!important}.lake-option[aria-checked='true']{transform:none}}
+ 
++/* 返回入口使用文字与焦点样式，不绘制新增美术组件。 */
++.lake-home-back{position:absolute;z-index:10;top:44px;left:60px;padding:12px 16px;border:0;background:transparent;color:#193a6d;font:700 30px/1.2 'Microsoft YaHei',sans-serif;cursor:pointer}
++.lake-home-back:focus-visible{outline:4px solid #0446d5;outline-offset:4px}
+ /* 正式 PNG 图层：真实按钮接收输入，图片仅负责呈现。 */
+ #menu[data-lake]{background-image:url('../assets/ui/page-01/shared/lake-day-stage.png')}
+ .lake-stage img{pointer-events:none;max-width:none}
+diff --git a/03_代码/src/ui/lake-lobby.js b/03_代码/src/ui/lake-lobby.js
+index 1f404bd..ff9ff31 100644
+--- a/03_代码/src/ui/lake-lobby.js
++++ b/03_代码/src/ui/lake-lobby.js
+@@ -20,7 +20,7 @@ const LakeLobby = (() => {
+     return `<img class="lake-bird" src="${assetRoot}characters/character-${id}.png" alt="" draggable="false" style="--size:${size}px;--full:${full}px;--crop:${crop}px;--feet:${feet}px;--dx:${dx}px;--fx:${fx}px">`;
+   }
+   function home(modes) {
+-    return `<div class="lake-stage">${image('menu/lobby-deck','lake-deck-png')}
++    return `<div class="lake-stage"><button type="button" class="lake-home-back" data-action="cover">返回登录页</button>${image('menu/lobby-deck','lake-deck-png')}
+       <div class="lake-seats" role="radiogroup" aria-label="玩法">${seatArt.map(([id,icon,view,x,iconSize,characters],i) => `
+         <button type="button" class="lake-seat" role="radio" aria-checked="false" tabindex="-1" data-action="mode" data-index="${i}" style="--x:${x}px">
+           ${pair('menu/seat-'+id+'-back','lake-seat-back')}
+@@ -128,8 +128,10 @@ const LakeLobby = (() => {
+   function cover(screen, coverNode, button, onFinish) {
+     const held = new Set();
+     let phase = 'cover';
++    let leaveTimer = null;
+     const keyId = event => event.code && event.code !== 'Unidentified' ? event.code : (event.keyCode || event.key);
+     const finish = () => {
++      leaveTimer = null;
+       phase = 'done';
+       coverNode.hidden = true;
+       screen.inert = false;
+@@ -140,13 +142,24 @@ const LakeLobby = (() => {
+       phase = 'leaving';
+       coverNode.dataset.leaving = '';
+       if (reduced.matches) finish();
+-      else window.setTimeout(finish,250);
++      else leaveTimer = window.setTimeout(finish,250);
++    };
++    // 仅恢复封面，不重建局前状态或清除已确认配置。
++    const show = () => {
++      if (leaveTimer !== null) window.clearTimeout(leaveTimer);
++      leaveTimer = null;
++      phase = 'cover';
++      delete coverNode.dataset.leaving;
++      coverNode.hidden = false;
++      screen.inert = true;
++      button.focus({preventScroll:true});
+     };
+     button.addEventListener('click',dismiss);
+     window.addEventListener('keyup',event => held.delete(keyId(event)));
+     window.addEventListener('blur',() => held.clear());
+     button.focus({preventScroll:true});
+     return {
++      show,
+       active: () => phase !== 'done',
+       handle(event) {
+         const id = keyId(event);
+diff --git a/03_代码/src/workbench/data.js b/03_代码/src/workbench/data.js
+index 042a1c4..a9df97b 100644
+--- a/03_代码/src/workbench/data.js
++++ b/03_代码/src/workbench/data.js
+@@ -86,7 +86,7 @@ const UI_ANIMATION_CUES = {
+ 
+ // 组件细节随所属页面维护，不另设资产条目或统计口径。
+ const UI_PAGE_COMPONENT_NOTES = {
+-  'PAGE-01': '选中入口底框抬高，切换时旧入口复位；从首个配置环节返回时恢复原焦点。',
++  'PAGE-01': '选中入口底框抬高，切换时旧入口复位；从首个配置环节返回时恢复原焦点。主界面支持返回开场封面并保留配置。',
+   'PAGE-02': '局前选项区分未选中、聚焦、已确认三种状态，其他配置页复用。',
+   'PAGE-07': '题目栏、计时条、答案盲盒、玩家计分卡、底部操作提示和答题飘字均随对局页维护。',
+   'PAGE-09': '在原位置显示队伍标识、救援进度与门槛，区分在场、待救援和下一题待回归。待救援者不生成可作答方块；决胜阶段保留标识，并区分掉落与进攻伤害。',
+@@ -95,7 +95,7 @@ const UI_PAGE_COMPONENT_NOTES = {
+ 
+ // PC 上线证据与正式制作口径分开：页面标记不代表真机或正式动画验收。
+ const LIVE_LOBBY_UI = {
+-  'PAGE-01': 'v1.21 代码改用正式 PNG 分层装配开场与湖畔四席；默认知识抢答，左右不循环，返回恢复焦点。正式 M1 动作未接入，线上验收待完成。',
++  'PAGE-01': 'v1.22 主界面可返回开场封面，不刷新页面并保留模式焦点及已确认配置；四席正式 PNG 分层和正式 M1 动作状态不变。',
+   'PAGE-02': 'v1.21 代码改用正式 PNG 三段数字卡；12／24／36／60 题，默认 24；线上验收待完成。',
+   'PAGE-03': 'v1.21 代码改用正式 PNG 年级卡及科目图标，最多四张完整卡片、焦点卡侧挂实际题库学科；配音未接入，线上验收待完成。',
+   'PAGE-04': '知识抢答 1～4 人、冲顶 2～4 人，均默认 4 人。',
+@@ -182,6 +182,7 @@ const REQUIREMENT_TREE = [
+     ['入口选中与未选中状态表现', '部分实现', '四席使用正式 PNG 双态；角色静态图随焦点变化，正式 M1 动作待制作。'],
+     ['方向键切换及边界停留', '已实现', 'PC 左右切换，首尾不循环；遥控器另列待移植。'],
+     ['确认入口并进入局前配置', '已实现', '空格或点选进入当前模式的首步。'],
++    ['主界面返回登录页', '已实现', '返回开场封面，不刷新并保留模式焦点与已确认配置。'],
+     ['从首个局前配置返回并恢复焦点', '已实现', 'ESC 返回，恢复原模式焦点。']
+   ] },
+   { title: '2. 开局配置与准备', items: [
+@@ -349,6 +350,7 @@ document.addEventListener('DOMContentLoaded', () => {
+     .ui-page-card{display:block;padding:9px;min-width:0;overflow-wrap:anywhere}.ui-page-figure{margin:0}.ui-page-figure .ui-page-thumb{width:100%;height:auto;aspect-ratio:16/9;max-height:280px;object-fit:contain}.ui-page-headline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin:8px 0 3px}.ui-page-headline h4{margin:0;font-size:14px}.ui-page-details>summary{color:#426aa2;font-size:12px;line-height:1.5;padding:4px 0}.ui-page-details>summary::before{content:'› ';color:#4774ad}.ui-page-details[open]>summary::before{content:'⌄ '}.ui-page-type{font-size:11px;color:#586b82}.ui-page-card .ui-variant-link{display:block;width:max-content;max-width:100%;text-align:left}.ui-page-extra{margin-top:7px}.ui-page-extra .ui-page-thumb{width:min(100%,200px);height:auto}.ui-page-card [hidden]{display:none}
+     @media(max-width:760px){.ui-group-pages{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}.ui-page-figure .ui-page-thumb{max-height:230px}}
+     .ui-state-section + .ui-state-section{margin-top:14px}.ui-state-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:6px 0;color:#365677;font-size:13px}.ui-state-heading span{font-size:11px;color:#586b82}.ui-state-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ui-page-card.has-states{grid-column:1/-1;display:flex;flex-direction:column;align-items:stretch;gap:0}.ui-page-card.has-states .ui-page-headline{order:-2;margin-top:0}.ui-page-card.has-states .ui-page-type{order:-1;margin:0 0 4px}.ui-state-card{min-width:0;margin:0;padding:8px;border:1px solid #dce7f2;border-radius:9px;background:#f8fbff;scroll-margin-block:16px}.ui-state-card:focus,.ui-page-card:focus{outline:2px solid #2d72e8;outline-offset:2px}.ui-state-card>figcaption{color:#244e80;font-size:13px;font-weight:800}.ui-state-card .ui-demo{margin:5px 0 0}.ui-state-card p{margin:5px 0 0;color:#456280;font-size:11px;line-height:1.45}.ui-demo-stem.has-picture{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:7px}.ui-demo-stem-picture{display:block;width:100%;height:auto;aspect-ratio:400/188}.ui-demo-answer-cue{display:inline-block;color:#255974;font-size:9px;white-space:nowrap}
++    .ui-state-snapshot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+     @media(max-width:700px){.ui-state-grid{grid-template-columns:minmax(0,1fr)}}
+     @media(max-width:380px){.ui-demo-grades{grid-template-columns:repeat(3,minmax(0,1fr))}}
+   `;
+@@ -405,23 +407,10 @@ document.addEventListener('DOMContentLoaded', () => {
+     if (page.previewImage) return `<img class="ui-page-thumb" src="${page.previewImage}" alt="本地 v1.17 合并菜单参考，非独立配置页" loading="lazy"><span class="ui-thumb-label">参考图 · v1.17 旧菜单</span>`;
+     return `<svg class="ui-page-thumb" viewBox="0 0 192 108" role="img" aria-label="${page.title}结构示意，非游戏截图"><rect width="192" height="108" rx="8" fill="#eaf1fb"/>${rectangle(14, 10, 164, 7, '#cadcf1')}${graphic}</svg><span class="ui-thumb-label">页面结构示意</span>`;
+   };
+-  // 正式组件的结构预览仅作静态示意，不等同游戏运行截图或验收。
++  // 页面预览使用对应 HTML 状态的快照，不在工作台重绘组件。
+   const lakePagePreview = (kind) => {
+-    const root = '../assets/ui/page-01/';
+-    const img = (file, style) => `<img src="${root}${file}.png" alt="" style="position:absolute;${style}">`;
+-    let body = '';
+-    if (kind === 'modes') {
+-      body = [['summit','答题冲顶'],['quiz','知识抢答'],['school','升学挑战'],['teams','合伙竞答']].map(([id,name],i) => {
+-        const state = i === 1 ? 'focus' : 'idle';
+-        return `<div style="position:relative;width:23%;height:72%">${img(`menu/seat-${id}-back-${state}`,'inset:0;width:100%;height:100%')}${img(`menu/entry-${id}-icon-${state}`,'left:6%;bottom:5%;width:22%;height:22%;object-fit:contain')}<span style="position:absolute;bottom:8%;left:25%;font-size:clamp(7px,1vw,14px);white-space:nowrap">${name}</span></div>`;
+-      }).join('');
+-    } else if (kind === 'grade') {
+-      body = [1,2,3,4].map((n,i) => `<div style="position:relative;width:16%;height:58%">${img(`setup/grade-card-${i === 1 ? 'focus' : 'idle'}`,'inset:0;width:100%;height:100%')}<span style="position:absolute;top:23%;left:34%;font-size:clamp(9px,1.6vw,22px)">${n}年级</span>${i === 1 ? img('characters/character-3','left:18%;bottom:5%;width:64%;height:48%;object-fit:contain') : ''}</div>${i === 1 ? `<div style="position:relative;width:14%;height:54%">${img('setup/grade-subject-panel','inset:0;width:100%;height:100%')}${['chinese','math','science'].map((id,k) => img(`setup/subject-${id}`,`left:26%;top:${12+k*25}%;width:35%;height:20%;object-fit:contain`)).join('')}</div>` : ''}`).join('');
+-    } else {
+-      const values = kind === 'rounds' ? [12,24,36,60] : [6,12,23];
+-      body = values.map((n,i) => { const state = i === 1 ? 'focus' : 'idle'; return `<div style="position:relative;width:${kind === 'rounds' ? 20 : 25}%;height:40%">${img(`setup/config-number-${state}-left`,'left:0;top:0;width:32%;height:100%')}${img(`setup/config-number-${state}-middle`,'left:32%;top:0;width:36%;height:100%')}${img(`setup/config-number-${state}-right`,'right:0;top:0;width:32%;height:100%')}<span style="position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(10px,2vw,28px);font-weight:900">${n}${kind === 'rounds' ? '题' : '级'}</span></div>`; }).join('');
+-    }
+-    return `<div style="position:relative;display:flex;align-items:center;justify-content:center;gap:1%;width:100%;aspect-ratio:16/9;overflow:hidden;color:#03073d;background:center/cover url('${root}shared/lake-day-stage.png')">${body}</div>`;
++    const snapshots = {modes:'page01-modes-v121.png', grade:'page03-grade-v121.png', rounds:'page02-rounds-v121.png', target:'page01-target-v121.png'};
++    return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="游戏 v1.21 页面状态快照">`;
+   };
+   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
+   const renderStates = (title, states) => `<section class="ui-state-section" aria-label="${title}"><div class="ui-state-heading"><strong>${title}</strong><span>${states.length} 个状态</span></div><div class="ui-state-grid">${states.map(([id, name, body, caption]) => `<figure class="ui-state-card" id="ui-state-${id}" tabindex="-1"><figcaption>${name}</figcaption><div class="ui-demo">${body}</div><p>${caption}</p></figure>`).join('')}</div></section>`;
+@@ -434,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
+   const setupVariants = [
+     ['voice-on', '1–2 年级默认开', setupExample(2, true), '正式需求：任何年级均可手动修改，仅在局前切换。'],
+     ['voice-off', '3 年级起默认关', setupExample(3, false), '正式需求：配音设置只对本局生效。'],
+-    ['voice-placeholder', 'PC 当前年级页', lakePagePreview('grade'), 'v1.21 正式素材结构示意；仅焦点卡侧挂实际题库学科，线上验收待完成。']
++    ['voice-placeholder', 'PC 当前年级页', lakePagePreview('grade'), '游戏 v1.21 实际年级页面状态快照；学科按题库覆盖显示。']
+   ];
+   /* 题干大图承载作答信息；画面与选项分区。 */
+   const stemPictureExample = () => `<svg class="ui-demo-stem-picture" viewBox="0 0 400 188" role="img" aria-label="示意图：三只并排的小鸟"><rect width="400" height="188" rx="12" fill="#e3f3f7"/><path d="M0 140Q110 112 200 145T400 138V188H0Z" fill="#c5e7c5"/>${[76, 190, 304].map((x, i) => `<g transform="translate(${x} 96)"><ellipse rx="36" ry="29" fill="${['#efb655','#79c5b0','#83aee4'][i]}"/><path d="M-11 21v13m18-13v13" stroke="#956238" stroke-width="5" stroke-linecap="round"/><circle cx="12" cy="-13" r="20" fill="${['#efb655','#79c5b0','#83aee4'][i]}"/><circle cx="20" cy="-16" r="3.5" fill="#243e58"/><path d="m30-14 14 7-14 6Z" fill="#e0893f"/><path d="M-23 3Q-5-8 7 4Q-4 19-23 3Z" fill="#fff" fill-opacity=".36"/></g>`).join('')}</svg>`;
+@@ -459,11 +448,10 @@ document.addEventListener('DOMContentLoaded', () => {
+   const renderUiPage = (page) => {
+     const stateClass = { '已存在': 'present', '部分存在': 'partial', '缺失': 'missing', '待确认': 'unknown' }[page.status] || 'unknown';
+     const extra = page.extra ? `<div class="ui-page-extra"><strong>${page.extra.title}</strong>${uiPreview(page.extra)}<div>${page.extra.note}</div></div>` : '';
+-    const coverArt = [['login-logo',465,84,736,424],['login-spark-left',398,177,100,110],['login-spark-right',1175,178,99,111],['login-bird-yellow',216,383,271,436],['login-bird-teal',543,418,237,401],['login-bird-blue',852,417,254,402],['login-bird-purple',1143,458,278,368],['login-start',459,808,736,109]].map(([name,x,y,w,h]) => `<img alt="" src="../assets/ui/page-01/login/${name}.png" style="position:absolute;left:${x/1672*100}%;top:${y/941*100}%;width:${w/1672*100}%;height:${h/941*100}%">`).join('');
+-    const coverPreview = `<div style="position:relative;aspect-ratio:1920/1080;background:center/cover url('../assets/ui/page-01/shared/lake-day-stage.png')">${coverArt}<span style="position:absolute;left:50%;top:91%;transform:translate(-50%,-50%);font-size:clamp(7px,1.4vw,18px);white-space:nowrap">按任意键开始</span></div>`;
+-    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'v1.21 按正式 PNG 图层装配；确认后进入四席主界面，线上验收待完成。'],['lake-modes','四席主界面',lakePagePreview('modes'),'正式组件的静态结构示意；角色、座椅及双态以游戏运行表现为准。']])
+-      : page.id === 'PAGE-02' ? renderStates('题量配置', [['lake-rounds','题目数量',lakePagePreview('rounds'),'正式三段卡片与实时数字；焦点仅作示意。']])
+-      : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'正式三段卡片与实时数字；焦点仅作示意。']])
++    const coverPreview = '<img class="ui-state-snapshot" src="./previews/page01-cover-v121.png" alt="游戏 v1.21 开场封面快照">';
++    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'v1.21 按正式 PNG 图层装配；确认后进入四席主界面，线上验收待完成。'],['lake-modes','四席主界面',lakePagePreview('modes'),'游戏 v1.21 状态快照；返回入口见 v1.22 线上游戏。']])
++      : page.id === 'PAGE-02' ? renderStates('题量配置', [['lake-rounds','题目数量',lakePagePreview('rounds'),'游戏 v1.21 实际页面状态快照。']])
++      : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.21 实际页面状态快照。']])
+       : page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
+       : page.id === 'PAGE-07' ? renderStates('共用题面', questionVariants) + renderStates('多人识别', interruptionVariants) : '';
+     const links = [
+diff --git a/03_代码/src/workbench/previews/page01-cover-v121.png b/03_代码/src/workbench/previews/page01-cover-v121.png
+new file mode 100644
+index 0000000..408cee8
+Binary files /dev/null and b/03_代码/src/workbench/previews/page01-cover-v121.png differ
+diff --git a/03_代码/src/workbench/previews/page01-modes-v121.png b/03_代码/src/workbench/previews/page01-modes-v121.png
+new file mode 100644
+index 0000000..85c7e72
+Binary files /dev/null and b/03_代码/src/workbench/previews/page01-modes-v121.png differ
+diff --git a/03_代码/src/workbench/previews/page01-target-v121.png b/03_代码/src/workbench/previews/page01-target-v121.png
+new file mode 100644
+index 0000000..68e204f
+Binary files /dev/null and b/03_代码/src/workbench/previews/page01-target-v121.png differ
+diff --git a/03_代码/src/workbench/previews/page02-rounds-v121.png b/03_代码/src/workbench/previews/page02-rounds-v121.png
+new file mode 100644
+index 0000000..c82cdf1
+Binary files /dev/null and b/03_代码/src/workbench/previews/page02-rounds-v121.png differ
+diff --git a/03_代码/src/workbench/previews/page03-grade-v121.png b/03_代码/src/workbench/previews/page03-grade-v121.png
+new file mode 100644
+index 0000000..8172037
+Binary files /dev/null and b/03_代码/src/workbench/previews/page03-grade-v121.png differ
+diff --git a/10_项目管理/工作台预览与返回入口修复记录261206.md b/10_项目管理/工作台预览与返回入口修复记录261206.md
+new file mode 100644
+index 0000000..1e01770
+--- /dev/null
++++ b/10_项目管理/工作台预览与返回入口修复记录261206.md
+@@ -0,0 +1,19 @@
++# 主界面返回与工作台预览修复记录
++
++## 问题与原因
++
++- 主界面原先没有返回开场封面的入口；封面控制器只支持关闭，不支持重新展示。
++- 工作台上一版将页面图片拆成多个图层重新拼装：四席缺少角色、前景和底座，数字卡两端按比例拉伸，年级侧挂采用简化布局，与 HTML 的实际画面不一致。已抽查的正式图片可加载，不能将所有问题归因于路径失效。
++- 上次只检查了预览节点存在和部分图片加载，没有打开实际状态逐项对照画面，因此未发现错误装配。
++
++## 修复
++
++- 主界面新增返回登录页入口；显示已有开场封面而不刷新页面，保留当前模式和各模式已确认配置。支持点击和返回键。
++- 工作台开场、四席、题量、目标台阶与年级状态改为实际游戏 HTML 页面快照；按 16:9 等比显示，不在工作台重新拼装画面。快照标注来源版本；返回按钮更新后应同步替换主界面快照。
++
++## 后续规避
++
++1. 工作台页面状态采用对应 HTML 的实际快照，不重新绘制或拼贴页面组件；源页面更新时同步更新对应状态快照及版本标注。
++2. 线上核验需打开对应的可见状态，检查图片加载、内容、比例和对齐，不以 DOM 存在或图片请求成功代替画面验收。
++3. 验证返回入口时检查鼠标、键盘及返回前后模式焦点和配置；真机与触屏需单独标注验证范围。
++4. 页面、组件和状态只在 UI 页面总览登记；截图是预览，不作为独立美术组件或新增页面统计。
