@@ -228,4 +228,6 @@ for (const resource of RESOURCES) {
 for (const resource of RESOURCES) {
   const revisedActionSlot = resource.category === 'animation' && resource.role === 'yellow' && !!resource.actionCode && !['G1','G2','G4','G5'].includes(resource.actionCode);
   if (revisedActionSlot || ['effect','motion'].includes(resource.category)) resource.reviewBase = '698d1bc5570532b97d03b225e3c8fd567129be61';
+  // 正式素材已核对文件与线上引用；储备不代表全面验收通过。
+  if (['SCENE-LOBBY-LAKE','SCENE-TITLE-COVER'].includes(resource.id) || resource.id.startsWith('ICON-SUBJECT-')) resource.reviewBase = '8e8a9d89024d24c460cb4f6c10b03e0294731764';
 }
