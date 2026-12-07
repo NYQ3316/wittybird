@@ -1,0 +1,54 @@
+commit a08f7af30724b7ae48a6d8412dda52c445c09094 (HEAD, origin/main, origin/HEAD)
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 7 15:52:43 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 7 15:52:43 2026 +0800
+
+    校准知识抢答撞砖并同步实际快照
+---
+ 03_代码/src/index.html                              |   6 ++++--
+ 03_代码/src/workbench/data.js                       |   2 +-
+ 03_代码/src/workbench/previews/page07-text-v127.png | Bin 0 -> 181286 bytes
+ 3 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/03_代码/src/index.html b/03_代码/src/index.html
+index aeaf94b..119d60b 100644
+--- a/03_代码/src/index.html
++++ b/03_代码/src/index.html
+@@ -1641,7 +1641,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.27',         // 1.27 = 知识抢答正式界面接入进行中
++  VERSION: '1.28',         // 1.28 = 校准正式小鸟撞砖位置
+                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
+                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
+                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
+@@ -3972,7 +3972,9 @@ const Game = {
+     if (!ovr && img?.complete && img.naturalWidth) {
+       const sizes = [162.4,161,159.2,184.1], tops = [499.2,500,497.4,477.9];
+       const t = (now - this.jumpAt[i]) / CFG.JUMP_MS;
+-      const lift = t >= 0 && t <= 1 ? 98 * Math.sin(Math.PI * t) : 0;
++      // 按各角色 PNG 的透明边界校准，使最高点接触答案砖底沿。
++      const contactLift = [83.9578125, 85.66015625, 83.3078125, 84.8677734375];
++      const lift = t >= 0 && t <= 1 ? contactLift[i] * Math.sin(Math.PI * t) : 0;
+       ctx.drawImage(img, this.playerX(i) - sizes[i] / 2, tops[i] - lift, sizes[i], sizes[i]);
+       return;
+     }
+diff --git a/03_代码/src/workbench/data.js b/03_代码/src/workbench/data.js
+index f8bdc51..7da34c8 100644
+--- a/03_代码/src/workbench/data.js
++++ b/03_代码/src/workbench/data.js
+@@ -441,7 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
+     return `<div class="ui-demo-head"><span>答题中</span><span class="ui-demo-clock"><i aria-hidden="true"></i>剩余 08 秒</span>${voice ? '<span class="ui-demo-voice">正在朗读题干</span>' : ''}</div><div class="ui-demo-stem${image ? ' has-picture' : ''}"><span>${stem}</span>${image ? stemPictureExample() : ''}</div><div class="ui-demo-options">${options.map((name, i) => `<span><em>${name}</em>${image ? cue(i + 2) : ''}</span>`).join('')}</div>${playerState ? `<div class="ui-demo-players"><span>1P 作答中</span><span class="${playerState === '断流' ? 'is-paused' : 'is-recovering'}">2P ${playerState}</span><span>3P 作答中</span></div>` : ''}`;
+   };
+   const questionVariants = [
+-    ['question-text', '文字题', '', '已存在：游戏支持文字题；暂无实际状态快照。'],
++    ['question-text', '文字题', '<img class="ui-state-snapshot" src="./previews/page07-text-v127.png" alt="线上游戏文字题实际画面" loading="lazy" decoding="async">', '游戏 v1.27 线上实际对局文字题快照。'],
+     ['question-voice', '题干朗读', '', '缺失：题干朗读尚未接入。'],
+     ['question-image', '配图题', '', '已存在：题干配图及答案辅助图已接入；暂无实际状态快照。'],
+     ['question-voice-image', '配音＋配图', '', '缺失：题干朗读尚未接入。']
+diff --git a/03_代码/src/workbench/previews/page07-text-v127.png b/03_代码/src/workbench/previews/page07-text-v127.png
+new file mode 100644
+index 0000000..6535884
+Binary files /dev/null and b/03_代码/src/workbench/previews/page07-text-v127.png differ
