@@ -101,7 +101,7 @@ const LIVE_LOBBY_UI = {
   'PAGE-04': '知识抢答 1～4 人、冲顶 2～4 人，均默认 4 人。',
   'PAGE-05': 'Q／R／U／P 逐人识别、再按确认；升学单人、合伙四人分组。三种新模式停在准备完成。',
   'PAGE-06': '按键跳选滚动科目砖，选中砖移出队列；可提前结束。真机、正式 G0／G2 与落位动作未接入。',
-  'PAGE-07': 'v1.31 对齐 C1 题匣与题纸、计时轨并补齐信息栏图标；题干与答案同步入场后计时 6 秒。真实拍摄、配音及正式角色序列帧未接入；配图题及完整对局仍待验收。',
+  'PAGE-07': 'v1.32 接入暖金决胜与全错轮结束提示；题型组件移除，题干与答案同步入场后计时 6 秒。真实拍摄、配音及正式角色序列帧未接入。',
   'PAGE-11': '知识抢答重开保留题数、年级、人数及科目，只重做准备；返回恢复模式焦点。',
   'PAGE-17': 'v1.21 代码使用正式 PNG 三段数字卡；独立选择 6／12／23 级，默认 12 级；未接冲顶对局，线上验收待完成。'
 };
@@ -452,7 +452,9 @@ document.addEventListener('DOMContentLoaded', () => {
     ['question-text', '文字题', '<img class="ui-state-snapshot" src="./previews/page07-text-v131.png" alt="线上游戏文字题实际画面" loading="lazy" decoding="async">', '游戏 v1.31 线上实际对局文字题快照。'],
     ['question-voice', '题干朗读', '', '缺失：题干朗读尚未接入。'],
     ['question-image', '配图题', '<img class="ui-state-snapshot" src="./previews/page07-image.png" alt="配图题实际画面" loading="lazy" decoding="async">', '已存在：游戏 v1.27 实际画面，采集时定向选取题目。'],
-    ['question-voice-image', '配音＋配图', '', '缺失：题干朗读尚未接入。']
+    ['question-voice-image', '配音＋配图', '', '缺失：题干朗读尚未接入。'],
+    ['question-sprint', '决胜阶段', '<img class="ui-state-snapshot" src="./previews/page07-sprint-v132.png" alt="决胜阶段实际画面" loading="lazy" decoding="async">', '游戏 v1.32 线上定向进入状态的实际截图。'],
+    ['question-noanswer', '全错轮结束', '<img class="ui-state-snapshot" src="./previews/page07-noanswer-v132.png" alt="全错轮结束实际画面" loading="lazy" decoding="async">', '游戏 v1.32 线上定向进入状态的实际截图。']
   ];
   const interruptionVariants = [
     ['player-dropout', '单人断流', '', '缺失：真实识别断流状态尚未接入。'],
