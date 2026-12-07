@@ -449,12 +449,12 @@ document.addEventListener('DOMContentLoaded', () => {
     return `<div class="ui-demo-head"><span>答题中</span><span class="ui-demo-clock"><i aria-hidden="true"></i>剩余 08 秒</span>${voice ? '<span class="ui-demo-voice">正在朗读题干</span>' : ''}</div><div class="ui-demo-stem${image ? ' has-picture' : ''}"><span>${stem}</span>${image ? stemPictureExample() : ''}</div><div class="ui-demo-options">${options.map((name, i) => `<span><em>${name}</em>${image ? cue(i + 2) : ''}</span>`).join('')}</div>${playerState ? `<div class="ui-demo-players"><span>1P 作答中</span><span class="${playerState === '断流' ? 'is-paused' : 'is-recovering'}">2P ${playerState}</span><span>3P 作答中</span></div>` : ''}`;
   };
   const questionVariants = [
-    ['question-text', '文字题', '<img class="ui-state-snapshot" src="./previews/page07-text-v131.png" alt="线上游戏文字题实际画面" loading="lazy" decoding="async">', '游戏 v1.31 线上实际对局文字题快照。'],
+    ['question-text', '文字题', '<img class="ui-state-snapshot" src="./previews/page07-normal-v139.png" alt="线上游戏文字题实际画面" loading="lazy" decoding="async">', '游戏 v1.39 线上实际对局文字题快照。'],
     ['question-voice', '题干朗读', '', '缺失：题干朗读尚未接入。'],
-    ['question-image', '图片选项题', '<img class="ui-state-snapshot" src="./previews/page07-image-v136.png" alt="线上游戏图片选项题实际画面" loading="lazy" decoding="async">', '游戏 v1.36 线上实际画面；采集时定向选取题目和轮次，非完整自然对局。'],
+    ['question-image', '图片选项题', '<img class="ui-state-snapshot" src="./previews/page07-image-v136.png" alt="线上游戏图片选项题实际画面" loading="lazy" decoding="async">', '历史快照：游戏 v1.36 定向选题，题目信息栏尚未更新至 v1.39。'],
     ['question-voice-image', '配音＋配图', '', '缺失：题干朗读尚未接入。'],
-    ['question-sprint', '决胜阶段', '<img class="ui-state-snapshot" src="./previews/page07-sprint-v132.png" alt="决胜阶段实际画面" loading="lazy" decoding="async">', '游戏 v1.32 线上定向进入状态的实际截图。'],
-    ['question-noanswer', '全错轮结束', '<img class="ui-state-snapshot" src="./previews/page07-noanswer-v132.png" alt="全错轮结束实际画面" loading="lazy" decoding="async">', '游戏 v1.32 线上定向进入状态的实际截图。']
+    ['question-sprint', '决胜阶段', '<img class="ui-state-snapshot" src="./previews/page07-sprint-v139.png" alt="决胜阶段实际画面" loading="lazy" decoding="async">', '游戏 v1.39 线上定向进入状态的实际截图。'],
+    ['question-noanswer', '全错轮结束', '<img class="ui-state-snapshot" src="./previews/page07-noanswer-v139.png" alt="全错轮结束实际画面" loading="lazy" decoding="async">', '游戏 v1.39 线上定向进入状态的实际截图。']
   ];
   const interruptionVariants = [
     ['player-dropout', '单人断流', '', '缺失：真实识别断流状态尚未接入。'],
