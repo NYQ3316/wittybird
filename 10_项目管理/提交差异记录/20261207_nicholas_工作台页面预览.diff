@@ -1,12 +1,12 @@
-commit bad390335bbef6d659bebad026d25f3e1b0d63df
+commit 0e326ba9eba3601464bdeec61e2579a2d6ca33ec
 Author:     NYQ3316 <yonghengqiu8@gmail.com>
 AuthorDate: Mon Dec 7 15:54:45 2026 +0800
 Commit:     NYQ3316 <yonghengqiu8@gmail.com>
-CommitDate: Mon Dec 7 15:54:46 2026 +0800
+CommitDate: Mon Dec 7 15:56:54 2026 +0800
 
     修正工作台页面状态筛选与真实预览
 ---
- .../src/workbench/data.js"                         |  39 +++++++++++++--------
+ .../src/workbench/data.js"                         |  37 +++++++++++++--------
  .../src/workbench/index.html"                      |   2 +-
  .../src/workbench/previews/page-grade-v126.png"    | Bin 0 -> 633771 bytes
  .../src/workbench/previews/page-rounds-v126.png"   | Bin 0 -> 453269 bytes
@@ -21,10 +21,10 @@ CommitDate: Mon Dec 7 15:54:46 2026 +0800
  .../src/workbench/previews/page11-results.png"     | Bin 0 -> 60216 bytes
  .../src/workbench/previews/page14-champion.png"    | Bin 0 -> 446707 bytes
  .../src/workbench/previews/page15-transition.png"  | Bin 0 -> 147293 bytes
- 15 files changed, 25 insertions(+), 16 deletions(-)
+ 15 files changed, 24 insertions(+), 15 deletions(-)
 
 diff --git "a/03_\344\273\243\347\240\201/src/workbench/data.js" "b/03_\344\273\243\347\240\201/src/workbench/data.js"
-index f8bdc51..b062fbe 100644
+index 7da34c8..a56747d 100644
 --- "a/03_\344\273\243\347\240\201/src/workbench/data.js"
 +++ "b/03_\344\273\243\347\240\201/src/workbench/data.js"
 @@ -1,5 +1,5 @@
@@ -62,12 +62,9 @@ index f8bdc51..b062fbe 100644
      return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="游戏页面状态快照" loading="lazy" decoding="async">`;
    };
    /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
-@@ -441,9 +449,9 @@ document.addEventListener('DOMContentLoaded', () => {
-     return `<div class="ui-demo-head"><span>答题中</span><span class="ui-demo-clock"><i aria-hidden="true"></i>剩余 08 秒</span>${voice ? '<span class="ui-demo-voice">正在朗读题干</span>' : ''}</div><div class="ui-demo-stem${image ? ' has-picture' : ''}"><span>${stem}</span>${image ? stemPictureExample() : ''}</div><div class="ui-demo-options">${options.map((name, i) => `<span><em>${name}</em>${image ? cue(i + 2) : ''}</span>`).join('')}</div>${playerState ? `<div class="ui-demo-players"><span>1P 作答中</span><span class="${playerState === '断流' ? 'is-paused' : 'is-recovering'}">2P ${playerState}</span><span>3P 作答中</span></div>` : ''}`;
-   };
+@@ -443,7 +451,7 @@ document.addEventListener('DOMContentLoaded', () => {
    const questionVariants = [
--    ['question-text', '文字题', '', '已存在：游戏支持文字题；暂无实际状态快照。'],
-+    ['question-text', '文字题', '<img class="ui-state-snapshot" src="./previews/page07-text.png" alt="文字题实际画面" loading="lazy" decoding="async">', '已存在：游戏 v1.27 实际画面，采集时定向选取题目。'],
+     ['question-text', '文字题', '<img class="ui-state-snapshot" src="./previews/page07-text-v127.png" alt="线上游戏文字题实际画面" loading="lazy" decoding="async">', '游戏 v1.27 线上实际对局文字题快照。'],
      ['question-voice', '题干朗读', '', '缺失：题干朗读尚未接入。'],
 -    ['question-image', '配图题', '', '已存在：题干配图及答案辅助图已接入；暂无实际状态快照。'],
 +    ['question-image', '配图题', '<img class="ui-state-snapshot" src="./previews/page07-image.png" alt="配图题实际画面" loading="lazy" decoding="async">', '已存在：游戏 v1.27 实际画面，采集时定向选取题目。'],
