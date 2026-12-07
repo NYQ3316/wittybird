@@ -5,7 +5,7 @@ const RESOURCE_CATEGORIES = [
   { id: 'effect', name: '特效', description: '盲盒、命中与场景特效，不计入角色动作。' },
   { id: 'motion', name: '其他动效', description: '过场、镜头、对象衔接和页内动效，不计入角色动作。' },
   { id: 'expression', name: '表情', description: '角色的正常、答对及答错表情，当前由程序绘制。' },
-  { id: 'scene', name: '场景', description: '游戏 Canvas 绘制场景；当前由代码绘制，后续可在此增加场景快照和替换版本。' },
+  { id: 'scene', name: '场景', description: '局前使用湖畔 PNG 背景；知识抢答场景含程序绘制内容，具体以各资源条目为准。' },
   { id: 'icon', name: '图标', description: '局前科目图标；规范版题图统一登记在题库。' },
   { id: 'audio', name: '音频', description: '倒计时音频文件与 Web Audio 程序合成音效。' },
   { id: 'question', name: '题库', description: '历史迁移参考与技术规范；当前正式题库和图库见首页题库管理。' },
@@ -116,7 +116,7 @@ const RESOURCES = [
     ['Q-ANSWER-IMAGE-V119','答案图片接入','question','已接入','PC v1.19 的纯图选项已使用正式 PNG，亦支持可选文字附图；未批量补绘。'],
     ['Q-VOICE','全题库题干预录音频','audio','缺失','需求要求全量题干音频按题目 ID 管理，新题同步录制；开启配音时缺音频题不入池。v1.16 无逐题题干音频。'],
     ['AUD-QUESTION-VOICE','题干自动朗读','audio','缺失','题目展示后自动朗读题干一次，计入倒计时；不朗读答案、不重播。计时 MP3 与答题音效不是该资源。'],
-    ['ANIM-QUESTION-REVEAL','题干与答案块错落展示','motion','程序表现待抽离','v1.16 已实现题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效；不计入角色动作。']
+    ['ANIM-QUESTION-REVEAL','题干下抽与答案同步入场','motion','程序表现待抽离','PC 题干下抽与答案淡入同步，到位后开始计时；不计入角色动作。']
   ].map(([id,name,category,status,note])=>({id,name,category,status,note,source:'《题库与题目呈现需求 v1.0》及已提交 v1.16',...(category==='motion'?{group:'页内动效'}:{}),format:category==='motion'?'程序动画':'需求功能/资源',path:'../index.html',previewKind:category==='motion'?'v1.16 程序表现':'无独立预览'})),
   ...[
     ['MODE-2V2','合伙竞答（2v2）分队与对局状态','PC v1.18 准备页已有固定红蓝组；对局、生命、队伍能量及救援未接入。此条保留模式内资产缺口。',PLANNING_SOURCE.team],
