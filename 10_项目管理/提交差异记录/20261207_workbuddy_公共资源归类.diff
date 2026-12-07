@@ -1,0 +1,651 @@
+commit d0932c851b26d075ae82b990ace8fb57c1337d2e
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 7 21:12:47 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 7 21:12:47 2026 +0800
+
+    整理公共运行资源并统一引用
+---
+ .../src/assets/shared/audio/timer-loop.mp3"        | Bin
+ .../assets/shared/backgrounds/lake-day-stage.png"  | Bin
+ .../src/assets/shared/characters/character-1.png"  | Bin
+ .../src/assets/shared/characters/character-2.png"  | Bin
+ .../src/assets/shared/characters/character-3.png"  | Bin
+ .../src/assets/shared/characters/character-4.png"  | Bin
+ .../assets/shared/ui/question/quiz-avatar-1.png"   | Bin
+ .../assets/shared/ui/question/quiz-avatar-2.png"   | Bin
+ .../assets/shared/ui/question/quiz-avatar-3.png"   | Bin
+ .../assets/shared/ui/question/quiz-avatar-4.png"   | Bin
+ .../shared/ui/question/quiz-brick-correct.png"     | Bin
+ .../assets/shared/ui/question/quiz-brick-idle.png" | Bin
+ .../shared/ui/question/quiz-brick-wrong.png"       | Bin
+ .../shared/ui/question/quiz-choice-boat.png"       | Bin
+ .../assets/shared/ui/question/quiz-choice-cat.png" | Bin
+ .../shared/ui/question/quiz-choice-flower.png"     | Bin
+ .../shared/ui/question/quiz-choice-tree.png"       | Bin
+ .../src/assets/shared/ui/question/quiz-clock.png"  | Bin
+ .../shared/ui/question/quiz-decisive-badge.png"    | Bin
+ .../shared/ui/question/quiz-drawer-sprint.png"     | Bin
+ .../src/assets/shared/ui/question/quiz-drawer.png" | Bin
+ .../shared/ui/question/quiz-focus-answer.png"      | Bin
+ .../shared/ui/question/quiz-focus-drawer.png"      | Bin
+ .../shared/ui/question/quiz-mark-correct.png"      | Bin
+ .../assets/shared/ui/question/quiz-mark-wrong.png" | Bin
+ .../shared/ui/question/quiz-meta-divider.png"      | Bin
+ .../assets/shared/ui/question/quiz-pipi-smirk.png" | Bin
+ .../ui/question/quiz-question-panel-sprint.png"    | Bin
+ .../shared/ui/question/quiz-question-panel.png"    | Bin
+ .../assets/shared/ui/question/quiz-score-deck.png" | Bin
+ .../shared/ui/question/quiz-score-plate.png"       | Bin
+ .../shared/ui/question/quiz-ticks-correct.png"     | Bin
+ .../shared/ui/question/quiz-ticks-wrong.png"       | Bin
+ .../assets/shared/ui/question/quiz-timer-fill.png" | Bin
+ .../shared/ui/question/quiz-timer-track.png"       | Bin
+ .../assets/shared/ui/question/quiz-type-icon.png"  | Bin
+ .../src/assets/ui/page-01/manifest.json"           | 190 +++++++++++++++++++--
+ "03_\344\273\243\347\240\201/src/index.html"       |  44 ++---
+ "03_\344\273\243\347\240\201/src/timer-loop.mp3"   | Bin 720620 -> 0 bytes
+ .../src/ui/lake-lobby.css"                         |   4 +-
+ "03_\344\273\243\347\240\201/src/ui/lake-lobby.js" |   5 +-
+ .../src/workbench/resource-data.js"                |   4 +-
+ .../resource-manifest.json"                        |   2 +-
+ 43 files changed, 210 insertions(+), 39 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/assets/audio/sfx/timer-loop.mp3" "b/03_\344\273\243\347\240\201/src/assets/shared/audio/timer-loop.mp3"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/audio/sfx/timer-loop.mp3"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/audio/timer-loop.mp3"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-01/shared/lake-day-stage.png" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-day-stage.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-01/shared/lake-day-stage.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-day-stage.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-01/characters/character-1.png" "b/03_\344\273\243\347\240\201/src/assets/shared/characters/character-1.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-01/characters/character-1.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/characters/character-1.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-01/characters/character-2.png" "b/03_\344\273\243\347\240\201/src/assets/shared/characters/character-2.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-01/characters/character-2.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/characters/character-2.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-01/characters/character-3.png" "b/03_\344\273\243\347\240\201/src/assets/shared/characters/character-3.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-01/characters/character-3.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/characters/character-3.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-01/characters/character-4.png" "b/03_\344\273\243\347\240\201/src/assets/shared/characters/character-4.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-01/characters/character-4.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/characters/character-4.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-avatar-1.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-avatar-1.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-avatar-1.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-avatar-1.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-avatar-2.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-avatar-2.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-avatar-2.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-avatar-2.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-avatar-3.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-avatar-3.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-avatar-3.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-avatar-3.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-avatar-4.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-avatar-4.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-avatar-4.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-avatar-4.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-brick-correct.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-brick-correct.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-brick-correct.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-brick-correct.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-brick-idle.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-brick-idle.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-brick-idle.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-brick-idle.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-brick-wrong.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-brick-wrong.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-brick-wrong.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-brick-wrong.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-choice-boat.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-choice-boat.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-choice-boat.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-choice-boat.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-choice-cat.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-choice-cat.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-choice-cat.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-choice-cat.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-choice-flower.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-choice-flower.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-choice-flower.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-choice-flower.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-choice-tree.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-choice-tree.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-choice-tree.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-choice-tree.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-clock.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-clock.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-clock.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-clock.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-decisive-badge.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-decisive-badge.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-decisive-badge.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-decisive-badge.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-drawer-sprint.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-drawer-sprint.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-drawer-sprint.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-drawer-sprint.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-drawer.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-drawer.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-drawer.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-drawer.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-focus-answer.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-focus-answer.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-focus-answer.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-focus-answer.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-focus-drawer.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-focus-drawer.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-focus-drawer.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-focus-drawer.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-mark-correct.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-mark-correct.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-mark-correct.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-mark-correct.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-mark-wrong.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-mark-wrong.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-mark-wrong.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-mark-wrong.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-meta-divider.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-meta-divider.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-meta-divider.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-meta-divider.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-pipi-smirk.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-pipi-smirk.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-pipi-smirk.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-pipi-smirk.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-question-panel-sprint.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-question-panel-sprint.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-question-panel-sprint.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-question-panel-sprint.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-question-panel.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-question-panel.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-question-panel.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-question-panel.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-score-deck.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-score-deck.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-score-deck.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-score-deck.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-score-plate.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-score-plate.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-score-plate.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-score-plate.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-ticks-correct.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-ticks-correct.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-ticks-correct.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-ticks-correct.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-ticks-wrong.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-ticks-wrong.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-ticks-wrong.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-ticks-wrong.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-timer-fill.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-timer-fill.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-timer-fill.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-timer-fill.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-timer-track.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-timer-track.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-timer-track.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-timer-track.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-type-icon.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-type-icon.png"
+similarity index 100%
+rename from "03_\344\273\243\347\240\201/src/assets/ui/page-07/quiz-type-icon.png"
+rename to "03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-type-icon.png"
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-01/manifest.json" "b/03_\344\273\243\347\240\201/src/assets/ui/page-01/manifest.json"
+index 13a7522..26915e3 100644
+--- "a/03_\344\273\243\347\240\201/src/assets/ui/page-01/manifest.json"
++++ "b/03_\344\273\243\347\240\201/src/assets/ui/page-01/manifest.json"
+@@ -14,8 +14,8 @@
+     "login": "开场图层按 1672×941 原画坐标装配；按钮 PNG 无文案，文字由原型实时渲染。",
+     "menu": "sourceRectPx 是原型采样坐标，部分坐标对应导出样卡；componentSizePx 为实际 PNG 尺寸。座椅前层共享，渲染偏移为相对卡片左上角 [-32,-32]。",
+     "config": "数字、单位及模式标题不在配置卡 PNG 内；配置遮罩 PNG 按舞台拉伸。idle／focus 分别为普通态和焦点态。",
+-    "shared": "lake-day-stage 是唯一湖景底图，登录、主菜单、局前配置共享。PAGE-07 为迁入候选，未改动。",
+-    "numberCard": "题量和台阶共享普通／焦点两态。左右 PNG 各 138px，中心仅横向伸缩。"
++    "shared": "湖景与角色位于 assets/shared，跨局前与对局复用；题匣、答案砖及状态资源位于 assets/shared/ui/question，归属公共组件，不代表其他模式已接入。file 路径相对于本清单。题库发布输入、源资产归档和工作台状态快照各自独立。",
++    "numberCard": "题量和人数共用 count 普通／焦点卡；台阶使用三段数字卡，左右 PNG 各 138px，中心仅横向伸缩。"
+   },
+   "assets": [
+     {
+@@ -995,7 +995,7 @@
+     },
+     {
+       "id": "character-1",
+-      "file": "characters/character-1.png",
++      "file": "../../shared/characters/character-1.png",
+       "componentSizePx": [
+         512,
+         512
+@@ -1011,7 +1011,7 @@
+     },
+     {
+       "id": "character-2",
+-      "file": "characters/character-2.png",
++      "file": "../../shared/characters/character-2.png",
+       "componentSizePx": [
+         512,
+         512
+@@ -1027,7 +1027,7 @@
+     },
+     {
+       "id": "character-3",
+-      "file": "characters/character-3.png",
++      "file": "../../shared/characters/character-3.png",
+       "componentSizePx": [
+         512,
+         512
+@@ -1043,7 +1043,7 @@
+     },
+     {
+       "id": "character-4",
+-      "file": "characters/character-4.png",
++      "file": "../../shared/characters/character-4.png",
+       "componentSizePx": [
+         512,
+         512
+@@ -1105,10 +1105,10 @@
+     },
+     {
+       "id": "lake-day-stage",
+-      "file": "shared/lake-day-stage.png",
++      "file": "../../shared/backgrounds/lake-day-stage.png",
+       "componentSizePx": [
+-        1920,
+-        1080
++        2816,
++        1584
+       ],
+       "hasTransparency": false,
+       "sourceRectPx": [
+@@ -1117,7 +1117,7 @@
+         1920,
+         1080
+       ],
+-      "sha256": "bd74ba65a4cc34f874b956ddab70c58490662ce14884fa7aaabd4da293a84a0e",
++      "sha256": "f861fd6fb5033357daac0ed05aeb2b2203759ef6cdbb439397f906f6114dce04",
+       "mount": {
+         "anchor": "stage-top-left",
+         "offsetPx": [
+@@ -1323,6 +1323,176 @@
+       ],
+       "hasTransparency": true,
+       "sha256": "dcbf3454c933b878f049a58a3be8f0b448f0f7f8d25115dcc83164d13d5a2d26"
++    },
++    {
++      "id": "count-card-focus",
++      "file": "setup/count-card-focus.png",
++      "componentSizePx": [
++        372,
++        340
++      ],
++      "hasTransparency": true,
++      "sha256": "74323e0859c224a5831841f3eb826e44c73a4647ba300cb326b17306b6c094e4"
++    },
++    {
++      "id": "count-card-idle",
++      "file": "setup/count-card-idle.png",
++      "componentSizePx": [
++        372,
++        340
++      ],
++      "hasTransparency": true,
++      "sha256": "8728f72fa1f747cc56d7241c338e390c42c91e27121993f8004abfb3189d8c82"
++    },
++    {
++      "id": "ready-avatar-1",
++      "file": "ready/ready-avatar-1.png",
++      "componentSizePx": [
++        116,
++        116
++      ],
++      "hasTransparency": true,
++      "sha256": "b1c4d84494c5301079e376e0bbbd65cb84f87c2a5011917a9b50041241f8f4b1"
++    },
++    {
++      "id": "ready-avatar-2",
++      "file": "ready/ready-avatar-2.png",
++      "componentSizePx": [
++        116,
++        116
++      ],
++      "hasTransparency": true,
++      "sha256": "6aad8099bb00d7713aaed1239cb617d2f5c7dd2068343085481356d222c48d83"
++    },
++    {
++      "id": "ready-avatar-3",
++      "file": "ready/ready-avatar-3.png",
++      "componentSizePx": [
++        116,
++        116
++      ],
++      "hasTransparency": true,
++      "sha256": "7c859e4127973f08710db845780512d1a1c27544491dedf98927000f77d6d082"
++    },
++    {
++      "id": "ready-avatar-4",
++      "file": "ready/ready-avatar-4.png",
++      "componentSizePx": [
++        116,
++        116
++      ],
++      "hasTransparency": true,
++      "sha256": "e0eac75cfdfdbdfeb489de4c25ac05303fa0df96a3017895cd778019e822513f"
++    },
++    {
++      "id": "ready-gesture-bird-1",
++      "file": "ready/ready-gesture-bird-1.png",
++      "componentSizePx": [
++        276,
++        512
++      ],
++      "hasTransparency": true,
++      "sha256": "e6ea92dcc5b0c02c29436180f9d6aec8d7bd46c0e6437edafd279ad79fc037ea"
++    },
++    {
++      "id": "ready-gesture-bird-2",
++      "file": "ready/ready-gesture-bird-2.png",
++      "componentSizePx": [
++        309,
++        512
++      ],
++      "hasTransparency": true,
++      "sha256": "3cbfd123b89ca064b64d0992e649bd77d481c04da1fa5a3dbaa002b23a2fb31d"
++    },
++    {
++      "id": "ready-gesture-bird-3",
++      "file": "ready/ready-gesture-bird-3.png",
++      "componentSizePx": [
++        320,
++        512
++      ],
++      "hasTransparency": true,
++      "sha256": "5ca168a26998b16c50e543c517f32d8b0db362983fe06ddee751a88908f449e8"
++    },
++    {
++      "id": "ready-gesture-bird-4",
++      "file": "ready/ready-gesture-bird-4.png",
++      "componentSizePx": [
++        394,
++        512
++      ],
++      "hasTransparency": true,
++      "sha256": "fb2a342371a5f531239448586ab0cbb0d0af7ddded55b3c60291fadac7bbd48a"
++    },
++    {
++      "id": "ready-panel",
++      "file": "ready/ready-panel.png",
++      "componentSizePx": [
++        336,
++        657
++      ],
++      "hasTransparency": true,
++      "sha256": "b49efe6a7a37c4999a69502ed8c020dd7daac94dfc2676cfab5742f5af0c65aa"
++    },
++    {
++      "id": "ready-team-blue",
++      "file": "ready/ready-team-blue.png",
++      "componentSizePx": [
++        760,
++        800
++      ],
++      "hasTransparency": true,
++      "sha256": "8708669e8c6f71ec74141c52003c67b62febb69d9e62deac3bea9cf83925318f"
++    },
++    {
++      "id": "ready-team-red",
++      "file": "ready/ready-team-red.png",
++      "componentSizePx": [
++        760,
++        800
++      ],
++      "hasTransparency": true,
++      "sha256": "08cba0f263171859468aff876038ef60696b5958bd560e72050737571a3badd4"
++    },
++    {
++      "id": "ready-versus",
++      "file": "ready/ready-versus.png",
++      "componentSizePx": [
++        126,
++        112
++      ],
++      "hasTransparency": true,
++      "sha256": "1df516b869ed4d4eac394142599e8cc6c2f7739689bc9098f0f54621f5767735"
++    },
++    {
++      "id": "ready-window-locked",
++      "file": "ready/ready-window-locked.png",
++      "componentSizePx": [
++        306,
++        510
++      ],
++      "hasTransparency": true,
++      "sha256": "f7c72d975d3351781fe10ae5a7d503b5705b8a971a9e5b8adcd2d42860ce8916"
++    },
++    {
++      "id": "ready-window-recognizing",
++      "file": "ready/ready-window-recognizing.png",
++      "componentSizePx": [
++        306,
++        510
++      ],
++      "hasTransparency": true,
++      "sha256": "55a0afd2cac0ac572a0a2b2f46e22477bc9b852e5139c4bd7503973ea9fd205e"
++    },
++    {
++      "id": "ready-window-waiting",
++      "file": "ready/ready-window-waiting.png",
++      "componentSizePx": [
++        306,
++        510
++      ],
++      "hasTransparency": true,
++      "sha256": "cb5477a59e1033209cd3f7f9183939278b69ee61b904c6a7f8d99e50770525a9"
+     }
+   ]
+ }
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index ccc07db..524fade 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -21,35 +21,35 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，
+ 
+ /* PAGE-07：正式题匣与计分组件，图片仅在进入对局后启用。 */
+ #stage.quiz-active #questionBar{left:0;top:0;transform:none;width:1280px;height:230px;background:none;box-shadow:none;padding:0}
+-#stage.quiz-active #questionBar::before{content:'';position:absolute;left:229px;top:0;width:823px;height:60px;background:url('assets/ui/page-07/quiz-drawer.png') center/100% 100% no-repeat;z-index:2}
++#stage.quiz-active #questionBar::before{content:'';position:absolute;left:229px;top:0;width:823px;height:60px;background:url('assets/shared/ui/question/quiz-drawer.png') center/100% 100% no-repeat;z-index:2}
+ #stage.quiz-active #qRound,#stage.quiz-active #qSubject,#stage.quiz-active #qType{position:absolute;top:0;height:58px;display:flex;align-items:center;justify-content:center;color:#40586b;font-weight:800;font-size:25px;z-index:3;margin:0}
+ #stage.quiz-active #qRound{left:231px;width:240px}#stage.quiz-active #qSubject{left:471px;width:323px}#stage.quiz-active #qType{left:794px;width:256px;gap:17px}
+ /* 按原型素材画布坐标布置分隔线和题型图标，不把透明留白当作可见边界。 */
+-#stage.quiz-active #qRound::after,#stage.quiz-active #qSubject::after{content:'';position:absolute;top:14px;right:-4.67px;width:5.33px;height:28.67px;background:url('assets/ui/page-07/quiz-meta-divider.png') center/100% 100% no-repeat}
+-#stage.quiz-active #qType::before{content:'';width:33.33px;height:26px;flex:none;background:url('assets/ui/page-07/quiz-type-icon.png') center/100% 100% no-repeat}
++#stage.quiz-active #qRound::after,#stage.quiz-active #qSubject::after{content:'';position:absolute;top:14px;right:-4.67px;width:5.33px;height:28.67px;background:url('assets/shared/ui/question/quiz-meta-divider.png') center/100% 100% no-repeat}
++#stage.quiz-active #qType::before{content:'';width:33.33px;height:26px;flex:none;background:url('assets/shared/ui/question/quiz-type-icon.png') center/100% 100% no-repeat}
+ #stage.quiz-active #quizWindow{position:absolute;left:236px;top:54.67px;width:808px;height:176px;overflow:hidden}
+-#stage.quiz-active #quizPaper{position:absolute;left:13.33px;top:-13.33px;width:781.33px;height:172px;background:url('assets/ui/page-07/quiz-question-panel.png') center/100% 100% no-repeat}
++#stage.quiz-active #quizPaper{position:absolute;left:13.33px;top:-13.33px;width:781.33px;height:172px;background:url('assets/shared/ui/question/quiz-question-panel.png') center/100% 100% no-repeat}
+ #stage.quiz-active #qStem{position:absolute;left:10.67px;top:10.67px;width:760px;height:150.67px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;color:#03073d;text-shadow:none;margin:0;min-height:0;line-height:1.1}
+ #stage.quiz-active #qStem .stemIcon{width:36px;height:36px}#stage.quiz-active #qStemImage{top:80px;left:50%;width:700px;height:68px}#stage.quiz-active #quizPaper:has(#qStemImage:not([hidden])) #qStem{height:70px}
+-#stage.quiz-active #timeTrack{position:absolute;left:121.33px;top:146px;width:609.33px;height:4px;border:0;margin:0;overflow:visible;background:url('assets/ui/page-07/quiz-timer-track.png') center/100% 100% no-repeat}
+-#stage.quiz-active #timeTrack::before{content:'';position:absolute;left:-34.67px;top:-10px;width:24px;height:24px;background:url('assets/ui/page-07/quiz-clock.png') center/contain no-repeat}
+-#stage.quiz-active #timeFill{background:url('assets/ui/page-07/quiz-timer-fill.png') left center/100% 100% no-repeat}
++#stage.quiz-active #timeTrack{position:absolute;left:121.33px;top:146px;width:609.33px;height:4px;border:0;margin:0;overflow:visible;background:url('assets/shared/ui/question/quiz-timer-track.png') center/100% 100% no-repeat}
++#stage.quiz-active #timeTrack::before{content:'';position:absolute;left:-34.67px;top:-10px;width:24px;height:24px;background:url('assets/shared/ui/question/quiz-clock.png') center/contain no-repeat}
++#stage.quiz-active #timeFill{background:url('assets/shared/ui/question/quiz-timer-fill.png') left center/100% 100% no-repeat}
+ /* 决胜题匣及全错轮结算提示均使用已确认的独立 PNG 素材。 */
+ #stage.quiz-active #qType,#stage.quiz-active #qSubject::after{display:none}
+-#stage.quiz-active #questionBar.sprint::before{background-image:url('assets/ui/page-07/quiz-drawer-sprint.png')}
+-#stage.quiz-active #questionBar.sprint #quizPaper{background-image:url('assets/ui/page-07/quiz-question-panel-sprint.png')}
++#stage.quiz-active #questionBar.sprint::before{background-image:url('assets/shared/ui/question/quiz-drawer-sprint.png')}
++#stage.quiz-active #questionBar.sprint #quizPaper{background-image:url('assets/shared/ui/question/quiz-question-panel-sprint.png')}
+ #stage.quiz-active #questionBar.sprint #qRound{padding-left:82px;box-sizing:border-box;font-size:22px;white-space:nowrap}
+-#stage.quiz-active #questionBar.sprint #qRound::before{content:'';position:absolute;left:2px;top:13px;width:82.67px;height:32px;background:url('assets/ui/page-07/quiz-decisive-badge.png') center/contain no-repeat}
++#stage.quiz-active #questionBar.sprint #qRound::before{content:'';position:absolute;left:2px;top:13px;width:82.67px;height:32px;background:url('assets/shared/ui/question/quiz-decisive-badge.png') center/contain no-repeat}
+ #stage.quiz-active #noCorrectHint{position:absolute;top:216px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;color:#103b70;font-size:41px;line-height:1.2;font-weight:900;z-index:4}
+ #stage.quiz-active #noCorrectHint[hidden]{display:none}
+ #stage.quiz-active #noCorrectHint img{width:40px;height:48px;object-fit:contain}
+-#stage.quiz-active .block{background:url('assets/ui/page-07/quiz-brick-idle.png') center/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;color:#03073d;padding:16px}
+-#stage.quiz-active .block::before,#stage.quiz-active .block::after{content:none}#stage.quiz-active .block.hit{background-image:url('assets/ui/page-07/quiz-brick-correct.png');animation:quiz-impact .155s linear}#stage.quiz-active .block.miss{background-image:url('assets/ui/page-07/quiz-brick-wrong.png');animation:quiz-impact .155s linear}
++#stage.quiz-active .block{background:url('assets/shared/ui/question/quiz-brick-idle.png') center/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;color:#03073d;padding:16px}
++#stage.quiz-active .block::before,#stage.quiz-active .block::after{content:none}#stage.quiz-active .block.hit{background-image:url('assets/shared/ui/question/quiz-brick-correct.png');animation:quiz-impact .155s linear}#stage.quiz-active .block.miss{background-image:url('assets/shared/ui/question/quiz-brick-wrong.png');animation:quiz-impact .155s linear}
+ @keyframes quiz-impact{0%,100%{transform:translateX(-50%) translateY(0)}25%{transform:translateX(-50%) translateY(-6px)}60%{transform:translateX(-50%) translateY(0)}}
+ #stage.quiz-active .quiz-impact-mark{position:absolute;left:50%;top:50%;width:84px;height:84px;transform:translate(-50%,-50%);object-fit:contain;pointer-events:none;animation:quiz-mark .36s linear both}
+ @keyframes quiz-mark{0%,64%{opacity:1}100%{opacity:0}}
+-#stage.quiz-active #bottomBar{height:104px;border:0;border-radius:0;background:url('assets/ui/page-07/quiz-score-deck.png') center/100% 100% no-repeat}
+-#stage.quiz-active .scoreTag{top:636px;width:201px;height:59px;border:0;border-radius:0;box-shadow:none;padding:4px 8px;display:flex;align-items:center;background:url('assets/ui/page-07/quiz-score-plate.png') center/100% 100% no-repeat}
++#stage.quiz-active #bottomBar{height:104px;border:0;border-radius:0;background:url('assets/shared/ui/question/quiz-score-deck.png') center/100% 100% no-repeat}
++#stage.quiz-active .scoreTag{top:636px;width:201px;height:59px;border:0;border-radius:0;box-shadow:none;padding:4px 8px;display:flex;align-items:center;background:url('assets/shared/ui/question/quiz-score-plate.png') center/100% 100% no-repeat}
+ #stage.quiz-active .scoreAvatar{width:51px;height:51px;object-fit:contain;flex:none}#stage.quiz-active .scoreValRow{flex:1;justify-content:center}#stage.quiz-active .scoreVal{font-size:60px;line-height:1}
+ 
+ #stage.quiz-active #quizPaper.entering,#stage.quiz-active #timeTrack.entering{animation:quiz-drawer-enter .36s cubic-bezier(.2,.72,.22,1) both}
+@@ -313,9 +313,9 @@ body.touch.portrait #rotateHint{display:flex}
+ <link rel="stylesheet" href="./ui/lake-lobby.css">
+ </head>
+ <body>
+-<!-- 答题期间的秒表走时声：整段循环的真实音效，与 index.html 同目录。
++<!-- 答题期间的秒表走时声使用公共音效。
+      开场不预载，进入配置时提前加载，作答时播放。 -->
+-<audio id="timerSfx" src="timer-loop.mp3" loop preload="none"></audio>
++<audio id="timerSfx" src="assets/shared/audio/timer-loop.mp3" loop preload="none"></audio>
+ <!-- 手机竖屏提醒：把手机横过来才能完整看到 16:9 的游戏画面 -->
+ <div id="rotateHint">
+   <div class="rotDevice"></div>
+@@ -1654,7 +1654,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.34',         // 1.34 = 恢复准备完成后的知识抢答流程
++  VERSION: '1.35',         // 1.35 = 公共资源按用途归类并统一引用
+                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
+                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
+                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
+@@ -2810,7 +2810,7 @@ const Game = {
+     $('stage').classList.add('quiz-active');
+     // 进入对局时才准备角色图，避免增加登录首屏请求。
+     if (!this.quizBirds) this.quizBirds = Array.from({length:4}, (_, i) => {
+-      const img = new Image(); img.src = 'assets/ui/page-01/characters/character-' + (i + 1) + '.png'; return img;
++      const img = new Image(); img.src = 'assets/shared/characters/character-' + (i + 1) + '.png'; return img;
+     });
+     this.round = 0;
+     this.clearIntro();       // 上一局可能停在关卡过场中途（返回菜单再开），先把暗场/关卡卡清干净
+@@ -2912,7 +2912,7 @@ const Game = {
+       // 对局按原型展示头像与分数；键盘映射不变。
+       // 标签布局：连对标签与决胜标记都放分数行（那一行最宽裕，手机端名字行还要塞"点本列"）。
+       // 两个标签都不越出卡片、也不改卡片高度 → 不会超出底部黑条（验收 4-3 要求卡上沿落在 650~720）。
+-      tag.innerHTML = `<img class="scoreAvatar" src="assets/ui/page-07/quiz-avatar-${i+1}.png" alt="">` +
++      tag.innerHTML = `<img class="scoreAvatar" src="assets/shared/ui/question/quiz-avatar-${i+1}.png" alt="">` +
+         `<div class="scoreValRow"><span class="scoreVal" id="sv${i}">0</span>` +
+         `<span class="sprintTag" id="sp${i}">×${CFG.FINAL_MULT}</span>` +
+         `<span class="comboTag" id="cb${i}"></span></div>`;
+@@ -2920,7 +2920,7 @@ const Game = {
+       const avatar = tag.querySelector('.scoreAvatar');
+       const captured = this.playerAvatars?.[i];
+       if (typeof captured === 'string' && captured) {
+-        avatar.onerror = () => { avatar.onerror = null; avatar.src = 'assets/ui/page-07/quiz-avatar-' + (i + 1) + '.png'; };
++        avatar.onerror = () => { avatar.onerror = null; avatar.src = 'assets/shared/ui/question/quiz-avatar-' + (i + 1) + '.png'; };
+         avatar.src = captured;
+       }
+       scoreLayer.appendChild(tag);
+@@ -3493,7 +3493,7 @@ const Game = {
+     // 撞击符号是瞬时效果，砖面颜色持续至换题。
+     const mark = document.createElement('img');
+     mark.className = 'quiz-impact-mark';
+-    mark.src = 'assets/ui/page-07/quiz-mark-' + (correct ? 'correct' : 'wrong') + '.png';
++    mark.src = 'assets/shared/ui/question/quiz-mark-' + (correct ? 'correct' : 'wrong') + '.png';
+     mark.alt = '';
+     b.el.appendChild(mark);
+     setTimeout(() => mark.remove(), 360);
+@@ -3550,7 +3550,7 @@ const Game = {
+     });
+     if (!this.correctPos.length) {
+       const hint = $('noCorrectHint');
+-      hint.querySelector('img').src = 'assets/ui/page-07/quiz-pipi-smirk.png';
++      hint.querySelector('img').src = 'assets/shared/ui/question/quiz-pipi-smirk.png';
+       hint.hidden = false; // 只在全错轮结束后揭示，避免提前泄题。
+     }
+   },
+diff --git "a/03_\344\273\243\347\240\201/src/timer-loop.mp3" "b/03_\344\273\243\347\240\201/src/timer-loop.mp3"
+deleted file mode 100644
+index 721672c..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/timer-loop.mp3" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+index e90c988..c19e9f4 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+@@ -74,7 +74,7 @@
+ @media(prefers-reduced-motion:reduce){.lake-stage *, .lake-cover{transition:none!important}.lake-option[aria-checked='true']{transform:none}}
+ 
+ /* 正式 PNG 图层：真实按钮接收输入，图片仅负责呈现。 */
+-#menu[data-lake]{background-image:url('../assets/ui/page-01/shared/lake-day-stage.png')}
++#menu[data-lake]{background-image:url('../assets/shared/backgrounds/lake-day-stage.png')}
+ .lake-stage img{pointer-events:none;max-width:none}
+ .lake-deck-png{position:absolute;left:75px;top:812px;width:1770px;height:198px}
+ .lake-deck-highlight{position:absolute;left:150px;top:902px;width:1620px;height:10px;z-index:3}
+@@ -107,7 +107,7 @@
+ .lake-subject{width:68px;height:68px;border:0;border-radius:0;background:none}
+ .lake-subject-icon{position:absolute;inset:0;width:68px;height:68px}.lake-new{position:absolute;left:46px;top:-4px;width:28px;height:28px}
+ /* 开场图层按 1672×941 原画坐标映射至 1920×1080。 */
+-.lake-cover{background:center/cover no-repeat url('../assets/ui/page-01/shared/lake-day-stage.png')}
++.lake-cover{background:center/cover no-repeat url('../assets/shared/backgrounds/lake-day-stage.png')}
+ .lake-cover img.lake-login-art{inset:auto;width:auto;height:auto;object-fit:fill;left:calc(var(--x) * 100% / 1672);top:calc(var(--y) * 100% / 941);width:calc(var(--w) * 100% / 1672);height:calc(var(--h) * 100% / 941)}
+ .lake-cover .lake-login-pressed{opacity:0}.lake-cover:has(.lake-start:active) .lake-login-pressed{opacity:1}
+ .lake-start{background:none!important}.lake-start span{position:absolute;left:49.45%;top:48%;transform:translate(-50%,-50%);color:#103650;font:900 42px/1 'Microsoft YaHei UI','Microsoft Yahei',sans-serif;letter-spacing:9px;white-space:nowrap;pointer-events:none}
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+index 428707a..0b7ffbf 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+@@ -10,14 +10,15 @@ const LakeLobby = (() => {
+   ];
+   // 正式素材按组件和状态装配；保留真实按钮与原有流程接口。
+   const assetRoot = './assets/ui/page-01/';
+-  const image = (file, cls = '') => `<img class="${cls}" src="${assetRoot}${file}.png" alt="" draggable="false">`;
++  // 角色跨页面共享，其余组件按局前界面目录引用。
++  const image = (file, cls = '') => `<img class="${cls}" src="${file.startsWith('characters/') ? './assets/shared/' : assetRoot}${file}.png" alt="" draggable="false">`;
+   const pair = (file, cls) => `<span class="lake-pair ${cls}" aria-hidden="true">${image(file+'-idle','lake-idle')}${image(file+'-focus','lake-focused')}</span>`;
+   const subjectFiles = {chinese:'chinese',math:'math',science:'science',morals:'ethics',english:'english',computer:'computing',extra:'extras'};
+   const setupLabels = {target:['选择目标台阶数','级'], rounds:['选择题目数量','题'], players:['选择玩家人数','人'], grade:['选择起始年级','年级']};
+ 
+   // 四席的位置与角色构图沿用正式素材原型。
+   function birdImage([id,size,full,crop,feet,dx,fx]) {
+-    return `<img class="lake-bird" src="${assetRoot}characters/character-${id}.png" alt="" draggable="false" style="--size:${size}px;--full:${full}px;--crop:${crop}px;--feet:${feet}px;--dx:${dx}px;--fx:${fx}px">`;
++    return `<img class="lake-bird" src="./assets/shared/characters/character-${id}.png" alt="" draggable="false" style="--size:${size}px;--full:${full}px;--crop:${crop}px;--feet:${feet}px;--dx:${dx}px;--fx:${fx}px">`;
+   }
+   function home(modes) {
+     return `<div class="lake-stage">${image('menu/lobby-deck','lake-deck-png')}
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/resource-data.js" "b/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
+index cb02ad7..ebed4c6 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
+@@ -91,7 +91,7 @@ const RESOURCES = [
+     {id:`FACE-${role.toUpperCase()}-HAPPY`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·答对表情`,category:'expression',role,source:'游戏代码：b9Head(mood="happy") / b9MoodIcon()',format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'答对闭眼笑脸及头顶星星；当前无单独表情文件。'},
+     {id:`FACE-${role.toUpperCase()}-SAD`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·答错表情`,category:'expression',role,source:'游戏代码：b9Head(mood="sad") / b9MoodIcon()',format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'答错表情及头顶乌云由代码绘制；当前无单独表情文件。'}
+   ]),
+-  {id:'SCENE-LOBBY-LAKE',name:'局前湖畔背景',category:'scene',source:'PAGE-01 正式素材 · 修正版',format:'PNG · 1920 × 1080',path:'../assets/ui/page-01/shared/lake-day-stage.png',preview:'../assets/ui/page-01/shared/lake-day-stage.png',status:'储备',reviewBase:'fc08449ff010a06973ec14145dbd18e9e3e9a6e2',previewKind:'正式素材',note:'v1.21 代码引用修正版湖景，开场与局前共用；线上验收待完成。'},
++  {id:'SCENE-LOBBY-LAKE',name:'局前湖畔背景',category:'scene',source:'PAGE-01 正式素材 · 修正版',format:'PNG · 2816 × 1584',path:'../assets/shared/backgrounds/lake-day-stage.png',preview:'../assets/shared/backgrounds/lake-day-stage.png',status:'已接入',reviewBase:'fc08449ff010a06973ec14145dbd18e9e3e9a6e2',previewKind:'正式素材',note:'开场与局前共用的运行背景；原图 2816 × 1584，舞台设计尺寸为 1920 × 1080。'},
+   {id:'SCENE-TITLE-COVER',name:'开场 Logo 素材',category:'scene',source:'PAGE-01 正式素材',format:'PNG · 透明图层',path:'../assets/ui/page-01/login/login-logo.png',preview:'../assets/ui/page-01/login/login-logo.png',status:'储备',reviewBase:'fc08449ff010a06973ec14145dbd18e9e3e9a6e2',previewKind:'正式素材',note:'开场由湖景、Logo、四鸟、装饰与按钮分层装配；页面只在 UI 页面总览登记，线上验收待完成。'},
+   ...[
+     ['SCENE-01','清晨的草地','morning'],['SCENE-02','正午的湖畔','noon'],['SCENE-03','黄昏的山谷','dusk'],['SCENE-04','傍晚的海边','evening'],['SCENE-05','雪后的原野','snow']
+@@ -106,7 +106,7 @@ const RESOURCES = [
+   ...[
+     ['AUDIO-SPEC-RECOMMEND','音效源文件归档建议','答题音效为 Web Audio 合成；是否需要外部音频文件与音频交付规格待确认。']
+   ].map(([id,name,note])=>({id,name,category:'recommendation',source:'资产盘点建议',format:'建议项',path:'../index.html',status:'待确认',note,previewKind:'无预览'})),
+-  {id:'AUD-TIMER-LOOP',name:'倒计时循环音效',category:'audio',source:'03_代码/src/timer-loop.mp3（游戏实际引用）',format:'MP3 音频',path:'../timer-loop.mp3',archivePath:'../../../05_资产管理/音频/音效/timer-loop.mp3',preview:'../timer-loop.mp3'},
++  {id:'AUD-TIMER-LOOP',name:'倒计时循环音效',category:'audio',source:'03_代码/src/assets/shared/audio/timer-loop.mp3（游戏实际引用）',format:'MP3 音频',path:'../assets/shared/audio/timer-loop.mp3',archivePath:'../../../05_资产管理/音频/音效/timer-loop.mp3',preview:'../assets/shared/audio/timer-loop.mp3'},
+   ...[
+     ['AUD-SFX-CORRECT','答对音效','Sfx.right()'],['AUD-SFX-WRONG','答错音效','Sfx.wrong()'],['AUD-SFX-JUMP','跳跃音效','Sfx.jump()'],['AUD-SFX-COMBO','连击音效','Sfx.combo()'],['AUD-SFX-WIN','胜利音效','Sfx.win()'],['AUD-SFX-LEVEL','分关门铃','Sfx.level()'],['AUD-SFX-FINALE','冠军登场音效','Sfx.finale()']
+   ].map(([id,name,method])=>({id,name,category:'audio',source:`游戏代码：${method}`,format:'Web Audio 合成音效',path:'../index.html',status:'待确认',previewKind:'无独立音频文件',note:'实时合成，不是随包音频素材；音频交付规格待确认。'})),
+diff --git "a/05_\350\265\204\344\272\247\347\256\241\347\220\206/resource-manifest.json" "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/resource-manifest.json"
+index e093a10..69df9d3 100644
+--- "a/05_\350\265\204\344\272\247\347\256\241\347\220\206/resource-manifest.json"
++++ "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/resource-manifest.json"
+@@ -361,7 +361,7 @@
+       "category": "audio",
+       "file": "05_资产管理/音频/音效/timer-loop.mp3",
+       "runtimeSource": "03_代码/src/index.html#audio#timerSfx",
+-      "preview": "03_代码/src/assets/audio/sfx/timer-loop.mp3",
++      "preview": "03_代码/src/assets/shared/audio/timer-loop.mp3",
+       "status": "已整理"
+     },
+     {
