@@ -120,6 +120,13 @@
 .lake-count .lake-option{width:356px;height:324px;flex:0 0 356px;gap:0}
 .lake-count .lake-option[aria-checked='true']{transform:none}
 .lake-count-card{inset:-8px}.lake-count .lake-number{font-size:120px}
+/* 目标台阶沿用独有卡面与文案，对齐数字配置页标题、卡组和焦点底沿。 */
+.lake-setup[data-kind='target']{display:block;padding:0}
+.lake-setup[data-kind='target'] .lake-head{position:absolute;inset:131px 0 auto;gap:18px}
+#lobbyScreen .lake-setup[data-kind='target'] .lake-mode{min-height:55px;font-size:36px;letter-spacing:0}
+#lobbyScreen .lake-setup[data-kind='target'] .lake-head h1{font-size:82px;line-height:94px}
+.lake-setup[data-kind='target'] .lake-options{position:absolute;left:0;top:380px}
+.lake-setup[data-kind='target'] .lake-option[aria-checked='true']{transform:none}
 /* 准备页素材按原始画布布局，状态只改变窗口与文字。 */
 .lake-ready{text-align:center;font-family:'Microsoft YaHei UI','Microsoft YaHei',sans-serif}
 #lobbyScreen .lake-ready-title{position:absolute;top:94px;left:0;right:0;margin:0;color:#03073d;font-size:58px;font-weight:900;line-height:1.25}
