@@ -1,5 +1,5 @@
 /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
-const WORKBENCH_VERSION = '0.2.20';
+const WORKBENCH_VERSION = '0.2.21';
 const LIVE_GAME = { version: '1.19', label: '网页 PC v1.19', commit: '同版发布', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
@@ -123,7 +123,7 @@ const UI_PAGE_OVERVIEW = [
   { id: 'PAGE-15', title: '换关过场', type: '对局中过场', modes: '知识抢答', status: '已存在', preview: 'transition', path: '做完每组 12 题且仍有后续题 → 换场景与关卡标题 → 继续答题', note: '原型为约 2.6 秒的换关表现；与开场可共用程序模板，不等同于其他模式的阶段提示。', source: `${UI_SOURCES.quiz} §6；${UI_SOURCES.base} #roundCard / LEVEL_INTRO_MS` },
   { id: 'PAGE-17', title: '胜利数量选择', type: '配置页', modes: '答题冲顶', status: '已存在', preview: 'options3', path: '确认答题冲顶 → 选择目标台阶数 → 起始年级', note: '目标档位已可选；局长及档位数值待试玩，冲顶对局未开放。', source: `${UI_SOURCES.setup} §3.2` },
   { id: 'PAGE-18', title: '冲顶大战结算 · 级数榜', type: '结果页', modes: '答题冲顶', status: '缺失', preview: 'summitResult', path: '胜负表演 → 淡入级数榜 → 按原配置重新体感准备或返回', note: '达标者同为第一，其余按最终级数排名，同级并列。显示名次、级数、答对／答错次数、目标级数和完成题数。', source: `${UI_SOURCES.end} §2、§3、§5.2` },
-  { id: 'PAGE-19', title: '共用开场演出', type: '入场过场', modes: '四模式共用', status: '部分存在', preview: 'opening', path: '所有局前配置完成 → 进入场景 → G0 打招呼 → G1 待机 → 体感选科／首题／入学或年级准备', note: '含再来一局及升学单人；短演出不跳过。v1.16 只有知识抢答约 1.2 秒的 roundCard 开场卡片，不是 G0 角色动作。开场节点共用，不另增页面。', source: `${UI_SOURCES.animation} §2、§4；${UI_SOURCES.base} #roundCard / OPENING_INTRO_MS` },
+  { id: 'PAGE-19', title: '共用开场演出', type: '入场过场', modes: '四模式共用', status: '缺失', preview: 'opening', path: '所有局前配置完成 → 进入场景 → G0 打招呼 → G1 待机 → 体感选科／首题／入学或年级准备', note: '含再来一局及升学单人；短演出不跳过。v1.16 只有知识抢答约 1.2 秒的 roundCard 开场卡片，不是 G0 角色动作。开场节点共用，不另增页面。', source: `${UI_SOURCES.animation} §2、§4；${UI_SOURCES.base} #roundCard / OPENING_INTRO_MS` },
   { id: 'PAGE-20', title: '入学／首次规则提示', type: '流程提示', modes: '升学挑战', status: '缺失', preview: 'opening', path: '首次体感准备完成 → 读入学规则 → 首个年级准备', note: '说明左右移动、跳跃提交、进度变化和 0 格答错颁证。只在首次入学，不是每级的目标提示；两者可共用版式，是否同屏待定。', source: `${UI_SOURCES.school} §2、§3.2、§8` },
   { id: 'PAGE-21', title: '年级开始／本级目标', type: '流程提示', modes: '升学挑战', status: '缺失', preview: 'level', path: '首次进入或升入下一年级 → 展示目标 → 出第 1 题', note: '显示当前年级、目标、起始进度；过场时长和确认方式待定。', source: `${UI_SOURCES.school} §4、§8` },
   { id: 'PAGE-22', title: '升学表演 · 升学动画与成绩单', type: '晋级过场', modes: '升学挑战', status: '缺失', preview: 'promotion', path: '非考试年级达标 → 最后一题揭晓 → 升学表演 → 下一年级准备', note: '突出完成年级及即将进入的新年级，展示轻量成绩单。原图另有「考试通过 → 升学动画 → 继续」的连线；专项稿普通年级采用本过场，考试通过后的去向单独待确认。', source: `${UI_SOURCES.flow}「升学动画」；${UI_SOURCES.school} §2、§4、§8` },
@@ -351,6 +351,7 @@ document.addEventListener('DOMContentLoaded', () => {
     .ui-page-card{display:block;padding:9px;min-width:0;overflow-wrap:anywhere}.ui-page-figure{margin:0}.ui-page-figure .ui-page-thumb{width:100%;height:auto;aspect-ratio:16/9;max-height:280px;object-fit:contain}.ui-page-headline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin:8px 0 3px}.ui-page-headline h4{margin:0;font-size:14px}.ui-page-details>summary{color:#426aa2;font-size:12px;line-height:1.5;padding:4px 0}.ui-page-details>summary::before{content:'› ';color:#4774ad}.ui-page-details[open]>summary::before{content:'⌄ '}.ui-page-type{font-size:11px;color:#586b82}.ui-page-card .ui-variant-link{display:block;width:max-content;max-width:100%;text-align:left}.ui-page-extra{margin-top:7px}.ui-page-extra .ui-page-thumb{width:min(100%,200px);height:auto}.ui-page-card [hidden]{display:none}
     @media(max-width:760px){.ui-group-pages{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}.ui-page-figure .ui-page-thumb{max-height:230px}}
     .ui-state-section + .ui-state-section{margin-top:14px}.ui-state-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:6px 0;color:#365677;font-size:13px}.ui-state-heading span{font-size:11px;color:#586b82}.ui-state-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ui-page-card.has-states{grid-column:1/-1;display:flex;flex-direction:column;align-items:stretch;gap:0}.ui-page-card.has-states .ui-page-headline{order:-2;margin-top:0}.ui-page-card.has-states .ui-page-type{order:-1;margin:0 0 4px}.ui-state-card{min-width:0;margin:0;padding:8px;border:1px solid #dce7f2;border-radius:9px;background:#f8fbff;scroll-margin-block:16px}.ui-state-card:focus,.ui-page-card:focus{outline:2px solid #2d72e8;outline-offset:2px}.ui-state-card>figcaption{color:#244e80;font-size:13px;font-weight:800}.ui-state-card .ui-demo{margin:5px 0 0}.ui-state-card p{margin:5px 0 0;color:#456280;font-size:11px;line-height:1.45}.ui-demo-stem.has-picture{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:7px}.ui-demo-stem-picture{display:block;width:100%;height:auto;aspect-ratio:400/188}.ui-demo-answer-cue{display:inline-block;color:#255974;font-size:9px;white-space:nowrap}
+    .ui-page-filter{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.ui-page-filter button{padding:8px 14px;border:1px solid #b8cbe0;border-radius:8px;background:#fff;color:#244e80;cursor:pointer}.ui-page-filter button[aria-pressed="true"]{background:#244e80;color:#fff}.ui-page-group[hidden],.ui-stage[hidden],.ui-page-card[hidden]{display:none}.ui-no-snapshot{margin:8px 0;color:#586b82;font-size:12px}
     .ui-state-snapshot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
     @media(max-width:700px){.ui-state-grid{grid-template-columns:minmax(0,1fr)}}
     @media(max-width:380px){.ui-demo-grades{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -366,6 +367,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
   /* 缩略图只表达页面结构，不冒充已存在的游戏截图或最终设计稿。 */
   const uiPreview = (page) => {
+    // 未获取游戏实际快照时只显示文字，不绘制结构示意图。
+    return `<p class="ui-no-snapshot">${page.status === '缺失' ? '游戏中尚无此页面' : '游戏中已有，暂无实际状态快照'}</p>`;
+  };
+  /* 历史结构图生成逻辑不参与展示。 */
+  const unusedUiPreview = (page) => {
     const rectangle = (x, y, width, height, fill, rx = 4) => `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${rx}" fill="${fill}"/>`;
     const label = (x, y, text, fill = '#31547d') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="${fill}">${text}</text>`;
     const star = (x, y) => `<path d="M0-11 3-4 11-4 5 1 7 9 0 5-7 9-5 1-11-4-3-4Z" transform="translate(${x} ${y})" fill="#ad7925"/>`;
@@ -414,7 +420,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="游戏页面状态快照" loading="lazy" decoding="async">`;
   };
   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
-  const renderStates = (title, states) => `<section class="ui-state-section" aria-label="${title}"><div class="ui-state-heading"><strong>${title}</strong><span>${states.length} 个状态</span></div><div class="ui-state-grid">${states.map(([id, name, body, caption]) => `<figure class="ui-state-card" id="ui-state-${id}" tabindex="-1"><figcaption>${name}</figcaption><div class="ui-demo">${body}</div><p>${caption}</p></figure>`).join('')}</div></section>`;
+  const renderStates = (title, states) => `<section class="ui-state-section" aria-label="${title}"><div class="ui-state-heading"><strong>${title}</strong><span>${states.length} 个状态</span></div><div class="ui-state-grid">${states.map(([id, name, body, caption]) => `<figure class="ui-state-card" id="ui-state-${id}" tabindex="-1"><figcaption>${name}</figcaption>${body ? `<div class="ui-demo">${body}</div>` : ''}<p>${caption}</p></figure>`).join('')}</div></section>`;
   const setupExample = (grade, voice) => {
     // PC 当前只有焦点年级右挂学科；示意不代表实际题库覆盖。
     const cards = [1, 2, 3, 4].map((n) => `<span${grade === n ? ' class="selected"' : ''}>${n}${grade === n ? '<small>● ◇ ✦</small>' : ''}</span>`).join('');
@@ -422,9 +428,9 @@ document.addEventListener('DOMContentLoaded', () => {
     return `<div class="ui-demo-head"><span>起始年级</span><span>四模式共用</span></div><div class="ui-demo-grades" style="grid-template-columns:repeat(4,minmax(0,1fr))">${cards}</div>${planned}`;
   };
   const setupVariants = [
-    ['voice-on', '1–2 年级默认开', setupExample(2, true), '正式需求：任何年级均可手动修改，仅在局前切换。'],
-    ['voice-off', '3 年级起默认关', setupExample(3, false), '正式需求：配音设置只对本局生效。'],
-    ['voice-placeholder', 'PC 当前年级页', lakePagePreview('grade'), '游戏 v1.21 实际年级页面状态快照；学科按题库覆盖显示。']
+    ['voice-placeholder', '当前年级页', lakePagePreview('grade'), '游戏实际年级页面快照；学科按题库覆盖显示。'],
+    ['voice-on', '1–2 年级配音默认开', '', '缺失：题目配音开关尚未接入。'],
+    ['voice-off', '3 年级起配音默认关', '', '缺失：题目配音开关尚未接入。']
   ];
   /* 题干大图承载作答信息；画面与选项分区。 */
   const stemPictureExample = () => `<svg class="ui-demo-stem-picture" viewBox="0 0 400 188" role="img" aria-label="示意图：三只并排的小鸟"><rect width="400" height="188" rx="12" fill="#e3f3f7"/><path d="M0 140Q110 112 200 145T400 138V188H0Z" fill="#c5e7c5"/>${[76, 190, 304].map((x, i) => `<g transform="translate(${x} 96)"><ellipse rx="36" ry="29" fill="${['#efb655','#79c5b0','#83aee4'][i]}"/><path d="M-11 21v13m18-13v13" stroke="#956238" stroke-width="5" stroke-linecap="round"/><circle cx="12" cy="-13" r="20" fill="${['#efb655','#79c5b0','#83aee4'][i]}"/><circle cx="20" cy="-16" r="3.5" fill="#243e58"/><path d="m30-14 14 7-14 6Z" fill="#e0893f"/><path d="M-23 3Q-5-8 7 4Q-4 19-23 3Z" fill="#fff" fill-opacity=".36"/></g>`).join('')}</svg>`;
@@ -435,14 +441,14 @@ document.addEventListener('DOMContentLoaded', () => {
     return `<div class="ui-demo-head"><span>答题中</span><span class="ui-demo-clock"><i aria-hidden="true"></i>剩余 08 秒</span>${voice ? '<span class="ui-demo-voice">正在朗读题干</span>' : ''}</div><div class="ui-demo-stem${image ? ' has-picture' : ''}"><span>${stem}</span>${image ? stemPictureExample() : ''}</div><div class="ui-demo-options">${options.map((name, i) => `<span><em>${name}</em>${image ? cue(i + 2) : ''}</span>`).join('')}</div>${playerState ? `<div class="ui-demo-players"><span>1P 作答中</span><span class="${playerState === '断流' ? 'is-paused' : 'is-recovering'}">2P ${playerState}</span><span>3P 作答中</span></div>` : ''}`;
   };
   const questionVariants = [
-    ['question-text', '文字题', questionExample(), '题干与答案均以文字展示。'],
-    ['question-voice', '题干朗读', questionExample({ voice: true }), '仅读题干一次；倒计时继续。'],
-    ['question-image', '配图题', questionExample({ image: true }), '题干独立大图，答案辅助图与文字同显。'],
-    ['question-voice-image', '配音＋配图', questionExample({ image: true, voice: true }), '朗读不挤占图片区，答案区独立。']
+    ['question-text', '文字题', '', '已存在：游戏支持文字题；暂无实际状态快照。'],
+    ['question-voice', '题干朗读', '', '缺失：题干朗读尚未接入。'],
+    ['question-image', '配图题', '', '已存在：题干配图及答案辅助图已接入；暂无实际状态快照。'],
+    ['question-voice-image', '配音＋配图', '', '缺失：题干朗读尚未接入。']
   ];
   const interruptionVariants = [
-    ['player-dropout', '单人断流', questionExample({ playerState: '断流' }), '对局不停，本题该玩家按未作答处理。'],
-    ['player-recovered', '识别恢复', questionExample({ playerState: '已恢复 · 下题加入' }), '本题不补算，下一题恢复参与。']
+    ['player-dropout', '单人断流', '', '缺失：真实识别断流状态尚未接入。'],
+    ['player-recovered', '识别恢复', '', '缺失：真实识别恢复状态尚未接入。']
   ];
   const uiPageById = new Map(UI_PAGE_OVERVIEW.map((page) => [page.id, page]));
   /* 复用节点可从各模式局前路径直接跳到原卡片，避免统计与说明重复。 */
@@ -463,7 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const components = UI_PAGE_COMPONENT_NOTES[page.id] ? `<div><strong>页内组件与状态：</strong>${UI_PAGE_COMPONENT_NOTES[page.id]}</div>` : '';
     const cue = UI_ANIMATION_CUES[page.id] ? `<p class="ui-page-type ui-animation-cue"><strong>角色动作：</strong>${UI_ANIMATION_CUES[page.id]}</p>` : '';
     const live = LIVE_LOBBY_UI[page.id] ? `<p class="ui-page-type"><strong>${['PAGE-01','PAGE-02','PAGE-03','PAGE-17'].includes(page.id) ? '代码变更' : LIVE_GAME.label}：</strong>${LIVE_LOBBY_UI[page.id]} <a href="${LIVE_GAME.run}">历史部署记录</a></p>` : '';
-    return `<article id="ui-${page.id}" tabindex="-1" class="ui-page-card ${stateClass}${states ? ' has-states' : ''}"><div class="ui-page-figure">${states ? `<span class="ui-thumb-label">工作台布局示意 · 非成品设计</span>${states}` : uiPreview(page)}</div><div class="ui-page-headline"><h4>${page.title}</h4><span class="ui-page-state">${page.status}</span></div><p class="ui-page-type">${page.modes} · ${page.type}</p>${live}${cue}${links.join('')}<details class="ui-page-details"><summary>页面说明与实现依据</summary><div class="ui-page-more"><div><strong>路径：</strong>${page.path}</div><div><strong>说明：</strong>${page.note}</div>${components}<div><strong>依据：</strong>${page.source}</div>${extra}</div></details></article>`;
+    return `<article id="ui-${page.id}" tabindex="-1" class="ui-page-card ${stateClass}${states ? ' has-states' : ''}"><div class="ui-page-figure">${states ? states : uiPreview(page)}</div><div class="ui-page-headline"><h4>${page.title}</h4><span class="ui-page-state">${page.status}</span></div><p class="ui-page-type">${page.modes} · ${page.type}</p>${live}${cue}${links.join('')}<details class="ui-page-details"><summary>页面说明与实现依据</summary><div class="ui-page-more"><div><strong>路径：</strong>${page.path}</div><div><strong>说明：</strong>${page.note}</div>${components}<div><strong>依据：</strong>${page.source}</div>${extra}</div></details></article>`;
   };
   const renderUiGroup = (group) => {
     const count = group.stages.reduce((total, stage) => total + stage.pages.length, 0);
@@ -471,21 +477,33 @@ document.addEventListener('DOMContentLoaded', () => {
     const steps = group.setup ? [...group.setup.map(step), step('PAGE-19'), uiPageById.has(group.openingNext) ? step(group.openingNext) : `<span>${group.openingNext}</span>`] : [];
     const setup = steps.length ? `<div class="ui-mode-path"><strong>正式开局顺序</strong>${steps.join('<span aria-hidden="true">›</span>')}</div><div class="ui-mode-path"><strong>PC 已上线</strong><span>${group.id === 'quiz' ? '配置 → 准备 → 首次跳选科目 → 首题；重开跳过配置和选科。' : '配置 → 准备；尚未接入对局。'}</span></div>` : '';
     const stages = group.stages.map((stage) => `<section class="ui-stage"><h3>${stage.title}</h3><div class="ui-group-pages">${stage.pages.map((id) => renderUiPage(uiPageById.get(id))).join('')}</div></section>`).join('');
-    return `<details class="ui-page-group" data-ui-group="${group.id}" open><summary><span class="ui-group-title">${group.title}</span><span class="ui-group-count">${count} 项</span></summary>${setup}${stages}</details>`;
+    const present = group.stages.flatMap(stage => stage.pages).filter(id => uiPageById.get(id).status !== '缺失').length;
+    return `<details class="ui-page-group" data-ui-group="${group.id}" open><summary><span class="ui-group-title">${group.title}</span><span class="ui-group-count">已有 ${present} · 缺失 ${count - present}</span></summary>${setup}${stages}</details>`;
   };
   uiPanel.innerHTML = `
-    <div class="ui-page-heading"><div><span class="section-kicker">UI PAGE MAP</span><h2 id="uiPageOverviewTitle">UI 页面总览</h2><p>${UI_PAGE_OVERVIEW.length} 个 UI 节点 · ${setupVariants.length + questionVariants.length + interruptionVariants.length} 个单列状态预览（不计入节点）· 对照 ${LIVE_GAME.label}（${LIVE_GAME.commit}）</p></div>
+    <div class="ui-page-heading"><div><span class="section-kicker">UI PAGE MAP</span><h2 id="uiPageOverviewTitle">UI 页面总览</h2><p>${UI_PAGE_OVERVIEW.length} 个页面节点；以已发布游戏为准。页内状态单独列明，不重复计入页面；仅展示游戏实际快照。</p></div>
     <div class="ui-page-counts" aria-label="界面实现状态统计">${uiCounts.map(({ status, count }) => `<span class="ui-page-count ${status === '已存在' ? 'present' : status === '部分存在' ? 'partial' : status === '缺失' ? 'missing' : 'unknown'}"><b>${count}</b>${status}</span>`).join('')}</div></div>
+    <div class="ui-page-filter" role="group" aria-label="按游戏实际状态筛选"><button type="button" data-ui-filter="all" aria-pressed="true">全部</button><button type="button" data-ui-filter="present" aria-pressed="false">游戏已有</button><button type="button" data-ui-filter="missing" aria-pressed="false">缺失</button></div>
     <div class="ui-page-tree">${UI_PAGE_GROUPS.map(renderUiGroup).join('')}</div>
     <details class="ui-page-scope"><summary>共用题目 UI · 局前配置与对局内</summary><p>30 张正式 PNG 已随 v1.19 打包；题干配图有独立大图区，支持图片选项及文字答案附图。配音尚未接入，按钮仅展示。状态仍随所属页面，不另计节点。依据：${UI_SOURCES.questions} §3–7。</p></details>
     <details class="ui-page-scope"><summary>共用结算操作</summary><p>知识抢答已上线：默认聚焦「再来一局」，沿用配置只重做准备；「返回主界面」恢复模式焦点。其他三模式尚未接入对局与结算。</p></details>
     <details class="ui-page-scope"><summary>规则待确认（不影响界面盘点）</summary><ul><li><strong>升学考试：</strong>专项稿 §7.1 写错题不计已答数，§7.2 表格有答错已答数 +1；「错满 3 立即结束」与「24 题且错 ≤3 可毕业」的交界也待定。</li><li><strong>毕业后去向：</strong>流程图有「考试通过 → 升学动画 → 继续」的连线，专项稿写学段毕业表演后结算。6／9／12 年级毕业后是结算还是续升待确认。</li><li><strong>毕业是否也播颁证：</strong>共用稿 §5.4 明列止步、考试失败在结算页内颁证，§6 表格另列「学段毕业共用流程」。毕业表演可确认在对局内，毕业后是否还播结算页内颁证未定。</li><li><strong>异常结算：</strong>升学成绩字段保留「异常中断」，但中途退出、全员断流明确作废，不结算；其他异常是否进结果页未定。</li><li><strong>平台与提示形式：</strong>暂停按键、全员断流等待上限、长时间单人断流的处理、合伙决胜前提示的展示形式待定。</li></ul></details>
-    <details class="ui-page-scope"><summary>统计口径与资料范围</summary><ul><li>页面、互动场景、独立过场、覆盖层和单次流程提示都列为节点；共享界面只计一次。页内颁证、题干、计时、答案块、角色动作、救援和单人断流不另计。中断作废、横屏提示不纳入页面盘点。</li><li>局前和结算以各自需求稿为准，四份模式稿补充玩法。当前不增设分队、角色选择、设置或帮助页。</li><li>实现状态对照 ${LIVE_GAME.label}（${LIVE_GAME.commit}），不代表真机验收；缩略图为结构示意。</li></ul></details>`;
+    <details class="ui-page-scope"><summary>统计口径与资料范围</summary><ul><li>页面、互动场景、独立过场、覆盖层和单次流程提示都列为节点；共享界面只计一次。页内颁证、题干、计时、答案块、角色动作、救援和单人断流不另计。中断作废、横屏提示不纳入页面盘点。</li><li>局前和结算以各自需求稿为准，四份模式稿补充玩法。当前不增设分队、角色选择、设置或帮助页。</li><li>实现状态以当前线上网页游戏为准，不代表真机验收；无真实快照时只显示文字，不使用示意图。</li></ul></details>`;
   uiPanel.addEventListener('click', (event) => {
+    const filter = event.target.closest('[data-ui-filter]');
+    if (filter) {
+      const value = filter.dataset.uiFilter;
+      uiPanel.querySelectorAll('[data-ui-filter]').forEach(button => button.setAttribute('aria-pressed', String(button === filter)));
+      uiPanel.querySelectorAll('.ui-page-card').forEach(card => { card.hidden = value !== 'all' && (value === 'missing' ? !card.classList.contains('missing') : card.classList.contains('missing')); });
+      uiPanel.querySelectorAll('.ui-stage').forEach(stage => { stage.hidden = !stage.querySelector('.ui-page-card:not([hidden])'); });
+      uiPanel.querySelectorAll('.ui-page-group').forEach(group => { group.hidden = !group.querySelector('.ui-stage:not([hidden])'); });
+      return;
+    }
     const jump = event.target.closest('[data-ui-jump]');
     if (!jump) return;
     const target = uiPanel.querySelector(`#ui-${jump.dataset.uiJump}`);
     if (!target) return;
+    if (target.hidden) uiPanel.querySelector('[data-ui-filter="all"]').click();
     target.closest('.ui-page-group').open = true;
     const destination = jump.dataset.uiState ? target.querySelector(`#ui-state-${jump.dataset.uiState}`) || target : target;
     destination.focus({ preventScroll: true });
