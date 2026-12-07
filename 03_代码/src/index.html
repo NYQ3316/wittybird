@@ -23,9 +23,10 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 #stage.quiz-active #questionBar{left:0;top:0;transform:none;width:1280px;height:230px;background:none;box-shadow:none;padding:0}
 #stage.quiz-active #questionBar::before{content:'';position:absolute;left:229px;top:0;width:823px;height:60px;background:url('assets/shared/ui/question/quiz-drawer.png') center/100% 100% no-repeat;z-index:2}
 #stage.quiz-active #qRound,#stage.quiz-active #qSubject,#stage.quiz-active #qType{position:absolute;top:0;height:58px;display:flex;align-items:center;justify-content:center;color:#40586b;font-weight:800;font-size:25px;z-index:3;margin:0}
-#stage.quiz-active #qRound{left:231px;width:240px}#stage.quiz-active #qSubject{left:471px;width:323px}#stage.quiz-active #qType{left:794px;width:256px;gap:17px}
+/* 题目信息分成等宽双栏，轮次和年级科目分别居中。 */
+#stage.quiz-active #qRound{left:231px;width:409.5px}#stage.quiz-active #qSubject{left:640.5px;width:409.5px}#stage.quiz-active #qType{left:794px;width:256px;gap:17px}
 /* 按原型素材画布坐标布置分隔线和题型图标，不把透明留白当作可见边界。 */
-#stage.quiz-active #qRound::after,#stage.quiz-active #qSubject::after{content:'';position:absolute;top:14px;right:-4.67px;width:5.33px;height:28.67px;background:url('assets/shared/ui/question/quiz-meta-divider.png') center/100% 100% no-repeat}
+#stage.quiz-active #qRound::after,#stage.quiz-active #qSubject::after{content:'';position:absolute;top:14px;right:-2.665px;width:5.33px;height:28.67px;background:url('assets/shared/ui/question/quiz-meta-divider.png') center/100% 100% no-repeat}
 #stage.quiz-active #qType::before{content:'';width:33.33px;height:26px;flex:none;background:url('assets/shared/ui/question/quiz-type-icon.png') center/100% 100% no-repeat}
 #stage.quiz-active #quizWindow{position:absolute;left:236px;top:54.67px;width:808px;height:176px;overflow:hidden}
 #stage.quiz-active #quizPaper{position:absolute;left:13.33px;top:-13.33px;width:781.33px;height:172px;background:url('assets/shared/ui/question/quiz-question-panel.png') center/100% 100% no-repeat}
@@ -38,8 +39,8 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 #stage.quiz-active #qType,#stage.quiz-active #qSubject::after{display:none}
 #stage.quiz-active #questionBar.sprint::before{background-image:url('assets/shared/ui/question/quiz-drawer-sprint.png')}
 #stage.quiz-active #questionBar.sprint #quizPaper{background-image:url('assets/shared/ui/question/quiz-question-panel-sprint.png')}
-#stage.quiz-active #questionBar.sprint #qRound{padding-left:82px;box-sizing:border-box;font-size:22px;white-space:nowrap}
-#stage.quiz-active #questionBar.sprint #qRound::before{content:'';position:absolute;left:2px;top:13px;width:82.67px;height:32px;background:url('assets/shared/ui/question/quiz-decisive-badge.png') center/contain no-repeat}
+#stage.quiz-active #questionBar.sprint #qRound{padding-left:0;box-sizing:border-box;font-size:22px;white-space:nowrap;gap:6px}
+#stage.quiz-active #questionBar.sprint #qRound::before{content:'';position:static;flex:0 0 82.67px;width:82.67px;height:32px;background:url('assets/shared/ui/question/quiz-decisive-badge.png') center/contain no-repeat}
 #stage.quiz-active #noCorrectHint{position:absolute;top:216px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;color:#103b70;font-size:41px;line-height:1.2;font-weight:900;z-index:4}
 #stage.quiz-active #noCorrectHint[hidden]{display:none}
 #stage.quiz-active #noCorrectHint img{width:40px;height:48px;object-fit:contain}
@@ -1654,7 +1655,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.38',         // 1.38 = 修复体感准备标题阴影和字重
+  VERSION: '1.39',         // 1.39 = 题目信息栏双栏均分
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
