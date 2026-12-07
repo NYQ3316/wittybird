@@ -10,14 +10,15 @@ const LakeLobby = (() => {
   ];
   // 正式素材按组件和状态装配；保留真实按钮与原有流程接口。
   const assetRoot = './assets/ui/page-01/';
-  const image = (file, cls = '') => `<img class="${cls}" src="${assetRoot}${file}.png" alt="" draggable="false">`;
+  // 角色跨页面共享，其余组件按局前界面目录引用。
+  const image = (file, cls = '') => `<img class="${cls}" src="${file.startsWith('characters/') ? './assets/shared/' : assetRoot}${file}.png" alt="" draggable="false">`;
   const pair = (file, cls) => `<span class="lake-pair ${cls}" aria-hidden="true">${image(file+'-idle','lake-idle')}${image(file+'-focus','lake-focused')}</span>`;
   const subjectFiles = {chinese:'chinese',math:'math',science:'science',morals:'ethics',english:'english',computer:'computing',extra:'extras'};
   const setupLabels = {target:['选择目标台阶数','级'], rounds:['选择题目数量','题'], players:['选择玩家人数','人'], grade:['选择起始年级','年级']};
 
   // 四席的位置与角色构图沿用正式素材原型。
   function birdImage([id,size,full,crop,feet,dx,fx]) {
-    return `<img class="lake-bird" src="${assetRoot}characters/character-${id}.png" alt="" draggable="false" style="--size:${size}px;--full:${full}px;--crop:${crop}px;--feet:${feet}px;--dx:${dx}px;--fx:${fx}px">`;
+    return `<img class="lake-bird" src="./assets/shared/characters/character-${id}.png" alt="" draggable="false" style="--size:${size}px;--full:${full}px;--crop:${crop}px;--feet:${feet}px;--dx:${dx}px;--fx:${fx}px">`;
   }
   function home(modes) {
     return `<div class="lake-stage">${image('menu/lobby-deck','lake-deck-png')}

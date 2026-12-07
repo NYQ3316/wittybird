@@ -361,7 +361,7 @@
       "category": "audio",
       "file": "05_资产管理/音频/音效/timer-loop.mp3",
       "runtimeSource": "03_代码/src/index.html#audio#timerSfx",
-      "preview": "03_代码/src/assets/audio/sfx/timer-loop.mp3",
+      "preview": "03_代码/src/assets/shared/audio/timer-loop.mp3",
       "status": "已整理"
     },
     {

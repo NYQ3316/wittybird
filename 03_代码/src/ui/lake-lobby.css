@@ -74,7 +74,7 @@
 @media(prefers-reduced-motion:reduce){.lake-stage *, .lake-cover{transition:none!important}.lake-option[aria-checked='true']{transform:none}}
 
 /* 正式 PNG 图层：真实按钮接收输入，图片仅负责呈现。 */
-#menu[data-lake]{background-image:url('../assets/ui/page-01/shared/lake-day-stage.png')}
+#menu[data-lake]{background-image:url('../assets/shared/backgrounds/lake-day-stage.png')}
 .lake-stage img{pointer-events:none;max-width:none}
 .lake-deck-png{position:absolute;left:75px;top:812px;width:1770px;height:198px}
 .lake-deck-highlight{position:absolute;left:150px;top:902px;width:1620px;height:10px;z-index:3}
@@ -107,7 +107,7 @@
 .lake-subject{width:68px;height:68px;border:0;border-radius:0;background:none}
 .lake-subject-icon{position:absolute;inset:0;width:68px;height:68px}.lake-new{position:absolute;left:46px;top:-4px;width:28px;height:28px}
 /* 开场图层按 1672×941 原画坐标映射至 1920×1080。 */
-.lake-cover{background:center/cover no-repeat url('../assets/ui/page-01/shared/lake-day-stage.png')}
+.lake-cover{background:center/cover no-repeat url('../assets/shared/backgrounds/lake-day-stage.png')}
 .lake-cover img.lake-login-art{inset:auto;width:auto;height:auto;object-fit:fill;left:calc(var(--x) * 100% / 1672);top:calc(var(--y) * 100% / 941);width:calc(var(--w) * 100% / 1672);height:calc(var(--h) * 100% / 941)}
 .lake-cover .lake-login-pressed{opacity:0}.lake-cover:has(.lake-start:active) .lake-login-pressed{opacity:1}
 .lake-start{background:none!important}.lake-start span{position:absolute;left:49.45%;top:48%;transform:translate(-50%,-50%);color:#103650;font:900 42px/1 'Microsoft YaHei UI','Microsoft Yahei',sans-serif;letter-spacing:9px;white-space:nowrap;pointer-events:none}

@@ -14,8 +14,8 @@
     "login": "开场图层按 1672×941 原画坐标装配；按钮 PNG 无文案，文字由原型实时渲染。",
     "menu": "sourceRectPx 是原型采样坐标，部分坐标对应导出样卡；componentSizePx 为实际 PNG 尺寸。座椅前层共享，渲染偏移为相对卡片左上角 [-32,-32]。",
     "config": "数字、单位及模式标题不在配置卡 PNG 内；配置遮罩 PNG 按舞台拉伸。idle／focus 分别为普通态和焦点态。",
-    "shared": "lake-day-stage 是唯一湖景底图，登录、主菜单、局前配置共享。PAGE-07 为迁入候选，未改动。",
-    "numberCard": "题量和台阶共享普通／焦点两态。左右 PNG 各 138px，中心仅横向伸缩。"
+    "shared": "湖景与角色位于 assets/shared，跨局前与对局复用；题匣、答案砖及状态资源位于 assets/shared/ui/question，归属公共组件，不代表其他模式已接入。file 路径相对于本清单。题库发布输入、源资产归档和工作台状态快照各自独立。",
+    "numberCard": "题量和人数共用 count 普通／焦点卡；台阶使用三段数字卡，左右 PNG 各 138px，中心仅横向伸缩。"
   },
   "assets": [
     {
@@ -995,7 +995,7 @@
     },
     {
       "id": "character-1",
-      "file": "characters/character-1.png",
+      "file": "../../shared/characters/character-1.png",
       "componentSizePx": [
         512,
         512
@@ -1011,7 +1011,7 @@
     },
     {
       "id": "character-2",
-      "file": "characters/character-2.png",
+      "file": "../../shared/characters/character-2.png",
       "componentSizePx": [
         512,
         512
@@ -1027,7 +1027,7 @@
     },
     {
       "id": "character-3",
-      "file": "characters/character-3.png",
+      "file": "../../shared/characters/character-3.png",
       "componentSizePx": [
         512,
         512
@@ -1043,7 +1043,7 @@
     },
     {
       "id": "character-4",
-      "file": "characters/character-4.png",
+      "file": "../../shared/characters/character-4.png",
       "componentSizePx": [
         512,
         512
@@ -1105,10 +1105,10 @@
     },
     {
       "id": "lake-day-stage",
-      "file": "shared/lake-day-stage.png",
+      "file": "../../shared/backgrounds/lake-day-stage.png",
       "componentSizePx": [
-        1920,
-        1080
+        2816,
+        1584
       ],
       "hasTransparency": false,
       "sourceRectPx": [
@@ -1117,7 +1117,7 @@
         1920,
         1080
       ],
-      "sha256": "bd74ba65a4cc34f874b956ddab70c58490662ce14884fa7aaabd4da293a84a0e",
+      "sha256": "f861fd6fb5033357daac0ed05aeb2b2203759ef6cdbb439397f906f6114dce04",
       "mount": {
         "anchor": "stage-top-left",
         "offsetPx": [
@@ -1323,6 +1323,176 @@
       ],
       "hasTransparency": true,
       "sha256": "dcbf3454c933b878f049a58a3be8f0b448f0f7f8d25115dcc83164d13d5a2d26"
+    },
+    {
+      "id": "count-card-focus",
+      "file": "setup/count-card-focus.png",
+      "componentSizePx": [
+        372,
+        340
+      ],
+      "hasTransparency": true,
+      "sha256": "74323e0859c224a5831841f3eb826e44c73a4647ba300cb326b17306b6c094e4"
+    },
+    {
+      "id": "count-card-idle",
+      "file": "setup/count-card-idle.png",
+      "componentSizePx": [
+        372,
+        340
+      ],
+      "hasTransparency": true,
+      "sha256": "8728f72fa1f747cc56d7241c338e390c42c91e27121993f8004abfb3189d8c82"
+    },
+    {
+      "id": "ready-avatar-1",
+      "file": "ready/ready-avatar-1.png",
+      "componentSizePx": [
+        116,
+        116
+      ],
+      "hasTransparency": true,
+      "sha256": "b1c4d84494c5301079e376e0bbbd65cb84f87c2a5011917a9b50041241f8f4b1"
+    },
+    {
+      "id": "ready-avatar-2",
+      "file": "ready/ready-avatar-2.png",
+      "componentSizePx": [
+        116,
+        116
+      ],
+      "hasTransparency": true,
+      "sha256": "6aad8099bb00d7713aaed1239cb617d2f5c7dd2068343085481356d222c48d83"
+    },
+    {
+      "id": "ready-avatar-3",
+      "file": "ready/ready-avatar-3.png",
+      "componentSizePx": [
+        116,
+        116
+      ],
+      "hasTransparency": true,
+      "sha256": "7c859e4127973f08710db845780512d1a1c27544491dedf98927000f77d6d082"
+    },
+    {
+      "id": "ready-avatar-4",
+      "file": "ready/ready-avatar-4.png",
+      "componentSizePx": [
+        116,
+        116
+      ],
+      "hasTransparency": true,
+      "sha256": "e0eac75cfdfdbdfeb489de4c25ac05303fa0df96a3017895cd778019e822513f"
+    },
+    {
+      "id": "ready-gesture-bird-1",
+      "file": "ready/ready-gesture-bird-1.png",
+      "componentSizePx": [
+        276,
+        512
+      ],
+      "hasTransparency": true,
+      "sha256": "e6ea92dcc5b0c02c29436180f9d6aec8d7bd46c0e6437edafd279ad79fc037ea"
+    },
+    {
+      "id": "ready-gesture-bird-2",
+      "file": "ready/ready-gesture-bird-2.png",
+      "componentSizePx": [
+        309,
+        512
+      ],
+      "hasTransparency": true,
+      "sha256": "3cbfd123b89ca064b64d0992e649bd77d481c04da1fa5a3dbaa002b23a2fb31d"
+    },
+    {
+      "id": "ready-gesture-bird-3",
+      "file": "ready/ready-gesture-bird-3.png",
+      "componentSizePx": [
+        320,
+        512
+      ],
+      "hasTransparency": true,
+      "sha256": "5ca168a26998b16c50e543c517f32d8b0db362983fe06ddee751a88908f449e8"
+    },
+    {
+      "id": "ready-gesture-bird-4",
+      "file": "ready/ready-gesture-bird-4.png",
+      "componentSizePx": [
+        394,
+        512
+      ],
+      "hasTransparency": true,
+      "sha256": "fb2a342371a5f531239448586ab0cbb0d0af7ddded55b3c60291fadac7bbd48a"
+    },
+    {
+      "id": "ready-panel",
+      "file": "ready/ready-panel.png",
+      "componentSizePx": [
+        336,
+        657
+      ],
+      "hasTransparency": true,
+      "sha256": "b49efe6a7a37c4999a69502ed8c020dd7daac94dfc2676cfab5742f5af0c65aa"
+    },
+    {
+      "id": "ready-team-blue",
+      "file": "ready/ready-team-blue.png",
+      "componentSizePx": [
+        760,
+        800
+      ],
+      "hasTransparency": true,
+      "sha256": "8708669e8c6f71ec74141c52003c67b62febb69d9e62deac3bea9cf83925318f"
+    },
+    {
+      "id": "ready-team-red",
+      "file": "ready/ready-team-red.png",
+      "componentSizePx": [
+        760,
+        800
+      ],
+      "hasTransparency": true,
+      "sha256": "08cba0f263171859468aff876038ef60696b5958bd560e72050737571a3badd4"
+    },
+    {
+      "id": "ready-versus",
+      "file": "ready/ready-versus.png",
+      "componentSizePx": [
+        126,
+        112
+      ],
+      "hasTransparency": true,
+      "sha256": "1df516b869ed4d4eac394142599e8cc6c2f7739689bc9098f0f54621f5767735"
+    },
+    {
+      "id": "ready-window-locked",
+      "file": "ready/ready-window-locked.png",
+      "componentSizePx": [
+        306,
+        510
+      ],
+      "hasTransparency": true,
+      "sha256": "f7c72d975d3351781fe10ae5a7d503b5705b8a971a9e5b8adcd2d42860ce8916"
+    },
+    {
+      "id": "ready-window-recognizing",
+      "file": "ready/ready-window-recognizing.png",
+      "componentSizePx": [
+        306,
+        510
+      ],
+      "hasTransparency": true,
+      "sha256": "55a0afd2cac0ac572a0a2b2f46e22477bc9b852e5139c4bd7503973ea9fd205e"
+    },
+    {
+      "id": "ready-window-waiting",
+      "file": "ready/ready-window-waiting.png",
+      "componentSizePx": [
+        306,
+        510
+      ],
+      "hasTransparency": true,
+      "sha256": "cb5477a59e1033209cd3f7f9183939278b69ee61b904c6a7f8d99e50770525a9"
     }
   ]
 }
