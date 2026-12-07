@@ -1,0 +1,146 @@
+﻿commit 9368e323aad8130b0418e4884a4501af8e4f49ad
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 7 12:21:05 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 7 12:21:05 2026 +0800
+
+    鎸夐〉闈㈡椂鏈哄欢杩熷姞杞借祫婧?---
+ "03_\344\273\243\347\240\201/src/index.html"       | 24 ++++++++++++++++------
+ "03_\344\273\243\347\240\201/src/ui/lake-lobby.js" | 11 ++++++++--
+ .../src/workbench/data.js"                         |  4 ++--
+ .../src/workbench/index.html"                      |  2 +-
+ 4 files changed, 30 insertions(+), 11 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 2588c57..d298c5b 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -276,8 +276,8 @@ body.touch.portrait #rotateHint{display:flex}
+ </head>
+ <body>
+ <!-- 绛旈鏈熼棿鐨勭琛ㄨ蛋鏃跺０锛氭暣娈靛惊鐜殑鐪熷疄闊虫晥锛屼笌 index.html 鍚岀洰褰曘€?-     棰勫姞杞戒絾涓嶈嚜鍔ㄦ挱鏀锯€斺€旀祻瑙堝櫒鑷姩鎾斁绛栫暐瑕佹眰鐢ㄦ埛浜や簰鍚庢墠鍙挱锛岀敱 Sfx.startTimerLoop() 鍦ㄤ綔绛斿紑濮嬫椂瑙﹀彂銆?-->
+-<audio id="timerSfx" src="timer-loop.mp3" loop preload="auto"></audio>
++     寮€鍦轰笉棰勮浇锛岃繘鍏ラ厤缃椂鎻愬墠鍔犺浇锛屼綔绛旀椂鎾斁銆?-->
++<audio id="timerSfx" src="timer-loop.mp3" loop preload="none"></audio>
+ <!-- 鎵嬫満绔栧睆鎻愰啋锛氭妸鎵嬫満妯繃鏉ユ墠鑳藉畬鏁寸湅鍒?16:9 鐨勬父鎴忕敾闈?-->
+ <div id="rotateHint">
+   <div class="rotDevice"></div>
+@@ -348,7 +348,7 @@ body.touch.portrait #rotateHint{display:flex}
+ </div>
+ 
+ <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
+-<script src="./ui/lake-lobby.js"></script>
++<script src="./ui/lake-lobby.js?v=1.26"></script>
+ <script>
+ /* ============================================================
+    璺宠穬绛旈浣撴劅娓告垙 路 鍗曟枃浠跺師鍨?@@ -1618,7 +1618,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 涓繙璺濈鎸夐敭锛堥敭鐩樹笂鎺掑垎鍥涘尯锛?-4P 瀵瑰簲 Q/R/U/P锛? 
+   /* ---------- 1.1 鏂板锛氳繛瀵瑰姞鎴?/ 鍐宠儨杞?/ 鍒嗗叧 ---------- */
+-  VERSION: '1.24',         // 1.24 = 鐗堟湰鍙峰彧鏄剧ず鍦ㄥ紑鍦哄皝闈?+  VERSION: '1.26',         // 1.26 = 鎸変娇鐢ㄦ椂鏈哄垎闃舵鍔犺浇璧勬簮
+                            // 1.4 = 闀垮眬閲嶅/浣庡辜姣旇緝棰樹慨澶嶏紱1.5 = 骞叉壈椤硅涔夊垎姹?+ 鍙屾纭疆鏀瑰绛旀棰?                            // 1.6 = 绉戝瀹舵寜鍥界睄鍒嗘睜锛?.7 = 鑻辫棰樿ˉ绉戠洰閿氱偣锛堢函涓枃棰樺共鐪嬩笉鍑鸿€冭嫳璇級
+                            // 1.8 = 4 浜哄眬琛ラ綈"3 瀵?1 閿?妗ｄ綅锛?/2/3/4 瀵瑰洓绉嶅垎甯冮綈澶囷級
+@@ -2267,7 +2267,17 @@ const Lobby = {
+   init(game) {
+     this.game = game;
+     this.screen = $('lobbyScreen');
+-    this.cover = LakeLobby.cover(this.screen,$('lakeCover'),$('lakeStart'),() => this.highlight());
++    this.cover = LakeLobby.cover(this.screen,$('lakeCover'),$('lakeStart'),() => this.highlight(), async () => {
++      // 棣栨寮€濮嬫墠鍒涘缓涓荤晫闈紱杩斿洖灏侀潰鍚庣户缁娇鐢ㄥ師鏈夌姸鎬併€?+      if (this.screen.dataset.phase) return;
++      this.render();
++      const images = [...this.screen.querySelectorAll('img')];
++      await Promise.all(images.map(img => img.decode ? img.decode().catch(() => {}) :
++        (img.complete ? Promise.resolve() : new Promise(resolve => {
++          img.addEventListener('load',resolve,{once:true});
++          img.addEventListener('error',resolve,{once:true});
++        }))));
++    });
+     this.screen.addEventListener('click', event => {
+       const button = event.target.closest('button[data-action]');
+       if (!button) return;
+@@ -2282,7 +2292,6 @@ const Lobby = {
+         case 'finish': this.finishSubjects(); break;
+       }
+     });
+-    this.render();
+   },
+ 
+   // SVG/绱犳潗鏈氦浠樺墠澶嶇敤褰撳墠娓告垙灏忛笩锛岀敾鍦ㄥ眬鍓嶈嚜宸辩殑鐢诲竷锛屼笉鏀瑰灞€缁樺埗銆?@@ -2406,6 +2415,9 @@ const Lobby = {
+     this.highlight();
+   },
+   enter() {
++    // 寮€濮嬮厤缃悗鎻愬墠鍑嗗璁℃椂闊抽锛屼笉鍗犵敤寮€鍦鸿祫婧愬甫瀹姐€?+    const timer = Sfx.getTimerEl();
++    if (timer && timer.preload === 'none') { timer.preload = 'auto'; timer.load(); }
+     this.replay = false;
+     this.page = 'setup';
+     this.step = 0;
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+index a1c5c89..4cbdcaf 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+@@ -125,10 +125,11 @@ const LakeLobby = (() => {
+   }
+ 
+   // 灏侀潰鐙崰杈撳叆锛涙寔缁寜浣忕敤浜庡紑鍦虹殑閿紝涓嶄細鍦ㄤ富鐣岄潰鍐嶆鐢熸晥銆?-  function cover(screen, coverNode, button, onFinish) {
++  function cover(screen, coverNode, button, onFinish, onStart) {
+     const held = new Set();
+     let phase = 'cover';
+     let leaveTimer = null;
++    let generation = 0;
+     const keyId = event => event.code && event.code !== 'Unidentified' ? event.code : (event.keyCode || event.key);
+     const finish = () => {
+       leaveTimer = null;
+@@ -137,8 +138,13 @@ const LakeLobby = (() => {
+       screen.inert = false;
+       onFinish();
+     };
+-    const dismiss = () => {
++    const dismiss = async () => {
+       if (phase !== 'cover') return;
++      phase = 'preparing';
++      const request = ++generation;
++      // 绛変富鐣岄潰鍥剧墖灏辩华鍚庡啀绂诲紑灏侀潰锛岄伩鍏嶅急缃戝垏椤靛嚭鐜扮┖鐧姐€?+      await onStart();
++      if (request !== generation || phase !== 'preparing') return;
+       phase = 'leaving';
+       coverNode.dataset.leaving = '';
+       if (reduced.matches) finish();
+@@ -146,6 +152,7 @@ const LakeLobby = (() => {
+     };
+     // 浠呮仮澶嶅皝闈紝涓嶉噸寤哄眬鍓嶇姸鎬佹垨娓呴櫎宸茬‘璁ら厤缃€?     const show = () => {
++      generation++;
+       if (leaveTimer !== null) window.clearTimeout(leaveTimer);
+       leaveTimer = null;
+       phase = 'cover';
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/data.js" "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+index a78f7bb..f584d81 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+@@ -411,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
+   // 椤甸潰棰勮浣跨敤瀵瑰簲 HTML 鐘舵€佺殑蹇収锛屼笉鍦ㄥ伐浣滃彴閲嶇粯缁勪欢銆?   const lakePagePreview = (kind) => {
+     const snapshots = {modes:'page01-modes-v124.png', grade:'page03-grade-v121.png', rounds:'page02-rounds-v121.png', target:'page01-target-v121.png'};
+-    return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="娓告垙椤甸潰鐘舵€佸揩鐓?>`;
++    return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="娓告垙椤甸潰鐘舵€佸揩鐓? loading="lazy" decoding="async">`;
+   };
+   /* 鍚屼竴椤甸潰鐨勫悇鐘舵€佺嫭绔嬮瑙堬紝淇濇寔鍞竴閿氱偣浠ヤ究寮曠敤鍜岃鏁般€?*/
+   const renderStates = (title, states) => `<section class="ui-state-section" aria-label="${title}"><div class="ui-state-heading"><strong>${title}</strong><span>${states.length} 涓姸鎬?/span></div><div class="ui-state-grid">${states.map(([id, name, body, caption]) => `<figure class="ui-state-card" id="ui-state-${id}" tabindex="-1"><figcaption>${name}</figcaption><div class="ui-demo">${body}</div><p>${caption}</p></figure>`).join('')}</div></section>`;
+@@ -449,7 +449,7 @@ document.addEventListener('DOMContentLoaded', () => {
+   const renderUiPage = (page) => {
+     const stateClass = { '宸插瓨鍦?: 'present', '閮ㄥ垎瀛樺湪': 'partial', '缂哄け': 'missing', '寰呯‘璁?: 'unknown' }[page.status] || 'unknown';
+     const extra = page.extra ? `<div class="ui-page-extra"><strong>${page.extra.title}</strong>${uiPreview(page.extra)}<div>${page.extra.note}</div></div>` : '';
+-    const coverPreview = '<img class="ui-state-snapshot" src="./previews/page01-cover-v124.png" alt="娓告垙 v1.24 寮€鍦哄皝闈㈠揩鐓?>';
++    const coverPreview = '<img class="ui-state-snapshot" src="./previews/page01-cover-v124.png" alt="娓告垙 v1.24 寮€鍦哄皝闈㈠揩鐓? loading="lazy" decoding="async">';
+     const states = page.id === 'PAGE-01' ? renderStates('鍏ュ彛鐘舵€?, [['title-cover','寮€鍦哄皝闈?,coverPreview,'娓告垙 v1.24 寮€鍦虹姸鎬佸揩鐓э紱鐗堟湰鍙蜂綅浜庣櫥褰曢〉銆?],['lake-modes','鍥涘腑涓荤晫闈?,lakePagePreview('modes'),'娓告垙 v1.24 瀹為檯涓荤晫闈㈢姸鎬佸揩鐓э紝涓嶆樉绀虹増鏈彿銆?]])
+       : page.id === 'PAGE-02' ? renderStates('棰橀噺閰嶇疆', [['lake-rounds','棰樼洰鏁伴噺',lakePagePreview('rounds'),'娓告垙 v1.21 瀹為檯椤甸潰鐘舵€佸揩鐓с€?]])
+       : page.id === 'PAGE-17' ? renderStates('鐩爣閰嶇疆', [['lake-target','鐩爣鍙伴樁鏁?,lakePagePreview('target'),'娓告垙 v1.21 瀹為檯椤甸潰鐘舵€佸揩鐓с€?]])
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/index.html" "b/03_\344\273\243\347\240\201/src/workbench/index.html"
+index b773e1f..e160b9f 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/index.html"
++++ "b/03_\344\273\243\347\240\201/src/workbench/index.html"
+@@ -79,7 +79,7 @@
+ 
+     <footer class="footer"><span>鏁版嵁鏉ユ簮锛?3_浠ｇ爜/src/workbench/data.js</span><span>鐘舵€佸彉鏇磋淇敼鏁版嵁鏂囦欢骞舵彁浜?Git</span></footer>
+   </main>
+-  <script src="./data.js?v=0.2.20"></script>
++  <script src="./data.js?v=0.2.21"></script>
+   <script src="./resource-data.js"></script>
+   <script src="./resource-view.js"></script>
+   <script type="module" src="./bank-manager.mjs"></script>
