@@ -441,7 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return `<div class="ui-demo-head"><span>答题中</span><span class="ui-demo-clock"><i aria-hidden="true"></i>剩余 08 秒</span>${voice ? '<span class="ui-demo-voice">正在朗读题干</span>' : ''}</div><div class="ui-demo-stem${image ? ' has-picture' : ''}"><span>${stem}</span>${image ? stemPictureExample() : ''}</div><div class="ui-demo-options">${options.map((name, i) => `<span><em>${name}</em>${image ? cue(i + 2) : ''}</span>`).join('')}</div>${playerState ? `<div class="ui-demo-players"><span>1P 作答中</span><span class="${playerState === '断流' ? 'is-paused' : 'is-recovering'}">2P ${playerState}</span><span>3P 作答中</span></div>` : ''}`;
   };
   const questionVariants = [
-    ['question-text', '文字题', '', '已存在：游戏支持文字题；暂无实际状态快照。'],
+    ['question-text', '文字题', '<img class="ui-state-snapshot" src="./previews/page07-text-v127.png" alt="线上游戏文字题实际画面" loading="lazy" decoding="async">', '游戏 v1.27 线上实际对局文字题快照。'],
     ['question-voice', '题干朗读', '', '缺失：题干朗读尚未接入。'],
     ['question-image', '配图题', '', '已存在：题干配图及答案辅助图已接入；暂无实际状态快照。'],
     ['question-voice-image', '配音＋配图', '', '缺失：题干朗读尚未接入。']
