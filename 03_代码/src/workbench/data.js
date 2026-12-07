@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   // 页面预览使用对应 HTML 状态的快照，不在工作台重绘组件。
   const lakePagePreview = (kind) => {
-    const snapshots = {modes:'page01-modes-v126.png', grade:'page-grade-v126.png', rounds:'page-preflight-rounds-v133.png', target:'page-target-v137.png', players:'page-preflight-players-v133.png', ready:'page-preflight-ready-v133.png', recognizing:'page-preflight-recognizing-v133.png', locked:'page-preflight-locked-v133.png', teams:'page-preflight-teams-v133.png'};
+    const snapshots = {modes:'page01-modes-v126.png', grade:'page-grade-v126.png', rounds:'page-preflight-rounds-v133.png', target:'page-target-v137.png', players:'page-preflight-players-v133.png', ready:'page-preflight-ready-v138.png', recognizing:'page-preflight-recognizing-v138.png', locked:'page-preflight-locked-v138.png', teams:'page-preflight-teams-v138.png'};
     return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="游戏页面状态快照" loading="lazy" decoding="async">`;
   };
   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
@@ -470,10 +470,10 @@ document.addEventListener('DOMContentLoaded', () => {
       : page.id === 'PAGE-02' ? renderStates('题量配置', [['lake-rounds','题目数量',lakePagePreview('rounds'),'游戏 v1.33 线上实际页面快照。']])
       : page.id === 'PAGE-04' ? renderStates('人数配置', [['lake-players','人数选择',lakePagePreview('players'),'游戏 v1.33 线上实际页面快照。']])
       : page.id === 'PAGE-05' ? renderStates('体感准备', [
-        ['ready-waiting','普通等待',lakePagePreview('ready'),'游戏 v1.33 线上实际画面。'],
+        ['ready-waiting','普通等待',lakePagePreview('ready'),'游戏 v1.38 线上实际画面。'],
         ['ready-recognizing','正在识别',lakePagePreview('recognizing'),'按键模拟识别，约 1 秒后自动锁定。'],
         ['ready-locked','已锁定',lakePagePreview('locked'),'全员锁定前再次按键可撤回；知识抢答全员锁定后继续原流程。'],
-        ['ready-teams','合伙分队',lakePagePreview('teams'),'游戏 v1.33 线上实际画面，红蓝两队各两人。']
+        ['ready-teams','合伙分队',lakePagePreview('teams'),'游戏 v1.38 线上实际画面，红蓝两队各两人。']
       ])
       : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.37 线上实际页面状态快照。']])
       : page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
