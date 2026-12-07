@@ -1,0 +1,38 @@
+commit 75fb3ef883788010fc08fa87000d01168829f229
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 7 21:17:39 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 7 21:17:39 2026 +0800
+
+    修正公共资源盘点映射与复核状态
+---
+ "03_\344\273\243\347\240\201/src/workbench/resource-data.js"          | 2 ++
+ .../generate-inventory.py"                                            | 4 ++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/resource-data.js" "b/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
+index ebed4c6..0efb3d2 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
+@@ -230,4 +230,6 @@ for (const resource of RESOURCES) {
+   if (revisedActionSlot || ['effect','motion'].includes(resource.category)) resource.reviewBase = '698d1bc5570532b97d03b225e3c8fd567129be61';
+   // 正式素材已核对文件与线上引用；储备不代表全面验收通过。
+   if (['SCENE-LOBBY-LAKE','SCENE-TITLE-COVER'].includes(resource.id) || resource.id.startsWith('ICON-SUBJECT-')) resource.reviewBase = '8e8a9d89024d24c460cb4f6c10b03e0294731764';
++  // 公共湖景及倒计时音效已逐项核对线上引用，复核迁移后的路径与状态。
++  if (['SCENE-LOBBY-LAKE','AUD-TIMER-LOOP'].includes(resource.id)) resource.reviewBase = '752abe1a9b5fd6a1ce03c88c36fd6853d20d9e90';
+ }
+diff --git "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/generate-inventory.py" "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/generate-inventory.py"
+index 0fa008e..24abd3b 100644
+--- "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/generate-inventory.py"
++++ "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/generate-inventory.py"
+@@ -13,8 +13,8 @@ SOURCE = '03_代码/src/workbench/resource-data.js'
+ ALLOWED_STATUSES = {'已接入', '有素材未接入', '程序表现待抽离', '缺失', '待确认', '储备'}
+ ALLOWED_CATEGORIES = {'icon', 'character', 'scene', 'audio', 'animation', 'effect', 'motion', 'expression', 'accessory', 'ui', 'question', 'recommendation', 'mode'}
+ ASSET_ROOTS = ('05_资产管理/', '03_代码/src/assets/')
+-# UI 参考图由页面总览维护，保留文件但不再作为未映射资产候选。
+-UI_REFERENCE_ROOTS = ('05_资产管理/美术/UI/', '03_代码/src/assets/ui/')
++# UI 组件及跨页面复用的角色图由页面总览管理，不另作资产候选。
++UI_REFERENCE_ROOTS = ('05_资产管理/美术/UI/', '03_代码/src/assets/ui/', '03_代码/src/assets/shared/ui/', '03_代码/src/assets/shared/characters/')
+ # 这八个文件是历史程序快照，不作为正式角色资源或待登记候选。
+ LEGACY_CHARACTER_SNAPSHOTS = {
+     f'{root}/bird-{role}.png'
