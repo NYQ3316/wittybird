@@ -1,0 +1,22 @@
+commit eb6feffbfad7d738614533623ea3922437daa33d
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 7 22:22:10 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 7 22:22:10 2026 +0800
+
+    复核题目入场动效资源状态
+---
+ "03_\344\273\243\347\240\201/src/workbench/resource-data.js" | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/resource-data.js" "b/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
+index 589e59a..2a3922a 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
+@@ -232,4 +232,6 @@ for (const resource of RESOURCES) {
+   if (['SCENE-LOBBY-LAKE','SCENE-TITLE-COVER'].includes(resource.id) || resource.id.startsWith('ICON-SUBJECT-')) resource.reviewBase = '8e8a9d89024d24c460cb4f6c10b03e0294731764';
+   // 公共湖景及倒计时音效已逐项核对线上引用，复核迁移后的路径与状态。
+   if (['SCENE-LOBBY-LAKE','AUD-TIMER-LOOP'].includes(resource.id)) resource.reviewBase = '752abe1a9b5fd6a1ce03c88c36fd6853d20d9e90';
++  // v1.36 已核对题干与答案同步入场；正式动作素材仍未交付。
++  if (resource.id === 'ANIM-QUESTION-REVEAL') resource.reviewBase = '89d78b13f3279a88a6ae3bd54bb62d688d6abf69';
+ }

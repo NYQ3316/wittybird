@@ -1,0 +1,126 @@
+commit 89d78b13f3279a88a6ae3bd54bb62d688d6abf69
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 7 22:21:32 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 7 22:21:32 2026 +0800
+
+    同步工作台至游戏 v1.36
+---
+ "03_\344\273\243\347\240\201/src/workbench/data.js" |  20 ++++++++++----------
+ .../src/workbench/index.html"                       |   4 ++--
+ .../src/workbench/previews/page07-image-v136.png"   | Bin 0 -> 177218 bytes
+ .../src/workbench/resource-data.js"                 |   4 ++--
+ 4 files changed, 14 insertions(+), 14 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/data.js" "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+index d4e2f7d..f5d1068 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+@@ -1,6 +1,6 @@
+ /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
+-const WORKBENCH_VERSION = '0.2.23';
+-const LIVE_GAME = { version: '1.19', label: '网页 PC v1.19', commit: '同版发布', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
++const WORKBENCH_VERSION = '0.2.24';
++const LIVE_GAME = { version: '1.36', label: '网页 PC v1.36', commit: 'ff588e4 代码基线', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+ const PROJECT_META = {
+   name: '跳跃答题体感游戏',
+   gameVersion: LIVE_GAME.version,
+@@ -113,7 +113,7 @@ const UI_PAGE_OVERVIEW = [
+   { id: 'PAGE-04', title: '人数选择', type: '配置页', modes: '冲顶、知识抢答', status: '已存在', preview: 'players', path: '确认起始年级 → 确认人数 → 体感准备', note: '升学固定一人，合伙固定四人，均不经过人数选择页。', source: `${UI_SOURCES.setup} §3.5` },
+   { id: 'PAGE-05', title: '体感准备', type: '独立页面', modes: '四模式共用', status: '已存在', preview: 'ready', path: '最后一个配置页 → 按键模拟识别 → 约 1 秒锁定 → 知识抢答首次选科／重开进局', note: '知识抢答恢复原有跳转；其他模式对局尚未接入。真机摄像与体感待移植。不设分队或角色选择页。', source: `${UI_SOURCES.setup} §4–7` },
+   { id: 'PAGE-06', title: '体感选科', type: '互动场景', modes: '知识抢答', status: '部分存在', preview: 'subjects', path: '知识抢答首次全员锁定 → 跳跃顶选科目 → 开场卡片 → 首题', note: '每人最多一科；无人选时随机一科，提前完成只保留已选，均为 PC 原型口径。正式路径为 G0 → G1 → G2 跳选；重复与未选满的正式规则待定。', source: `${UI_SOURCES.setup} §3.4、§7；${UI_SOURCES.animation} §2、§4` },
+-  { id: 'PAGE-07', title: '知识抢答对局', type: '游戏场景', modes: '知识抢答', status: '已存在', preview: 'game', path: '开局或换关 → 题干自动朗读并出题／作答／揭晓 → 下一题、换关或冠军表演', note: '题干栏可显示文字；配图题在题干下方预留独立大图区，按比例完整显示，不挤占计时和答案区。答案方块显示文字及可选辅助图片。题目出现后自动播一次预录题干音频，朗读计入计时，不提供重播；v1.16 有题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效，也有答题结果反馈。v1.19 已接入独立大图区、计数图、纯图选项及文字附图能力；题干朗读尚未接入。倒计时及答题音效不等同题干配音。', source: `${UI_SOURCES.quiz} §2、§6–7；${UI_SOURCES.questions} §3–4、§6–7；${UI_SOURCES.base} DROP/SETTLE` },
++  { id: 'PAGE-07', title: '知识抢答对局', type: '游戏场景', modes: '知识抢答', status: '已存在', preview: 'game', path: '开局或换关 → 出题／作答／揭晓 → 下一题、换关或冠军表演', note: '题干栏可显示文字；配图题在题干下方预留独立大图区，按比例完整显示，不挤占计时和答案区。答案方块显示文字及可选辅助图片。需求要求题目出现后自动播一次预录题干音频并计入计时，不提供重播；当前 PC 尚未接入题干朗读。题干与答案同步入场，到位后开始 6 秒计时，并有答题结果反馈。v1.19 已接入独立大图区、计数图、纯图选项及文字附图能力；题干朗读尚未接入。倒计时及答题音效不等同题干配音。', source: `${UI_SOURCES.quiz} §2、§6–7；${UI_SOURCES.questions} §3–4、§6–7；${UI_SOURCES.base} DROP/SETTLE` },
+   { id: 'PAGE-08', title: '冲顶大战对局', type: '游戏场景', modes: '答题冲顶', status: '缺失', preview: 'summit', path: '台阶答题 → 同题全员落稳后判胜 → 下一题或胜负表演', note: '含台阶、全员同屏镜头、级数、起步引导及距目标 2／1 级提示。同题多人达标并列第一，不按跳跃先后或识别速度分胜负。', source: `${UI_SOURCES.summit} §4–5、§7–9；${UI_SOURCES.end} §5.2` },
+   { id: 'PAGE-09', title: '合伙竞答对局', type: '游戏场景', modes: '合伙竞答', status: '缺失', preview: 'teams', path: '四人准备完成 → 同题统一结算 → 下一题、决胜提示或胜负表演', note: '生命、拳头、抵消、救援复活、掉落和持续决胜标识是页内状态。第 25 题起正常未撞掉的正确方块可掉落伤人；识别断流按共用稿不撞不受伤。', source: `${UI_SOURCES.teams} §5–7、§9–12；${UI_SOURCES.end} 第四节「体感断流」` },
+   { id: 'PAGE-10', title: '普通年级挑战', type: '游戏场景', modes: '升学挑战', status: '缺失', preview: 'progress', path: '年级准备 → 答题揭晓 → 下一题／升年级／考试／止步结算', note: '进度上限按年级从 10 增至 25 格，新年级进度归 0。答对 +1、答错 −1，未提交不扣；1→0 仍继续，0 格再答错才止步。', source: `${UI_SOURCES.school} §4–6、§8` },
+@@ -201,7 +201,7 @@ const REQUIREMENT_TREE = [
+     ['按年级与 7 科组织和筛选', '部分实现', '知识抢答按单一年级和已选科目筛题；题库按年级×科目组织，其他模式尚未接入。'],
+     ['题库规模、识字门禁与题面质量', '部分实现', 'v1.16 运行态 9,129 题；262 是科目×知识点去重数，不是年级×知识点数。原型有低年级识字门禁及抽题去重，但同年级全库仍测得 64 对重复题干；不得等同于全库无重复。语义质量及多正确项完整判定仍需按版本验收。'],
+     ['四模式筛题及升学阶段题源', '部分实现', '需求按各模式起始年级与科目范围筛选；升学按当前年级、全科，7 年级及以上沿用 6 年级题库。v1.16 仅能证明竞技模式年级／科目筛选，其他模式未实现。'],
+-    ['文字题题干与选项', '已实现', 'v1.16 已有文字题展示；题干先出现，约 0.5 秒后答案块按 45ms 错落弹出。电视远距离阅读字号和行宽仍待表现设计。'],
++    ['文字题题干与选项', '已实现', '题干与答案同步入场，到位后固定 6 秒作答。电视远距离阅读字号和行宽仍待表现设计。'],
+     ['题库 JSON 与题图规范 v1.0', '已实现', '已定义 7 题型、难度、图片命名与引用。Schema 和技术说明可在资源库「题库」下载。'],
+     ['存量题图整理与接入', '已实现', '正式图库初始为 30 张透明 PNG：16 张共用、14 张选项专用。已随游戏打包；原始迁移图单独归档。'],
+     ['独立题库与发布时打包', '已实现', '唯一 JSON、索引和题图随同一 Git 版本校验构建。游戏开局和重开不另请求题库，刷新才切换。'],
+@@ -215,9 +215,9 @@ const REQUIREMENT_TREE = [
+   { title: '4. 通用对局流程', items: [
+     ['初始化玩家、进入首题', '已实现'], ['抽题、答案分配及作答计时', '已实现'],
+     ['跳跃输入与有效性判断', '部分实现', '已有按键和触屏模拟'],
+-    ['答对穿盒与庆祝反馈', '待确认', '本地 v1.17 新效果尚未纳入线上版本'],
+-    ['答错撞击与鼓包反馈', '待确认', '本地 v1.17 新效果尚未纳入线上版本'],
+-    ['未撞盲盒处理', '待确认', '本地 v1.17 新效果尚未纳入线上版本'],
++    ['答对撞击反馈', '部分实现', 'PC 已有撞击后绿砖、瞬时符号和积分牌附近飘分；正式角色庆祝动作未接入。'],
++    ['答错撞击反馈', '部分实现', 'PC 已有撞击后红砖、瞬时符号和积分牌附近飘分；正式角色受击动作未接入。'],
++    ['未撞答案处理', '已实现', 'PC 原型未撞不扣分。'],
+     ['成绩展示、下一题与关卡过场', '已实现'], ['各模式结束后进入对应结果流程', '部分实现', '当前只有竞技结果流程']
+   ] },
+   { title: '5. 知识抢答（竞技模式）', items: [
+@@ -226,7 +226,7 @@ const REQUIREMENT_TREE = [
+     ['得分、连对及决胜倍率', '已实现', '答对 +10、答错 −5、不跳 0 且不清连对；连对第 3／5／8 次起 ×1.2／1.5／2；个人最后 3 次正确机会额外 ×2，不等于最后 3 题'],
+     ['开场、换关与揭晓节奏', '已实现', 'v1.16 开场约 1.2 秒、每跨 12 题换关约 2.6 秒、单题结果约 1.5 秒；真实局长待实测'],
+     ['冠军表演、小红花与同分排名', '部分实现', 'v1.16 冠军表演（最长约 4.2 秒）会合并列出同分冠军，小红花榜仍逐行编号；新版榜单同分并列尚未实现'],
+-    ['盲盒、延长揭晓及全错轮调整', '待确认', 'v1.1 复盘稿不要求改竞技规则；反馈升级、揭晓时长和全错轮首跳问题需单独确认，不拿本地 v1.17 当已上线证据']
++    ['答题反馈与全错轮', '部分实现', 'PC 已接入砖块撞击反馈及全错轮结束提示；正式角色动作和完整自然对局验收另计。']
+   ] },
+   { title: '6. 2V2 协作对战模式', items: [
+     ['四人固定分队与局前准备', '已实现', 'PC 局前固定 1P、2P 红组，3P、4P 蓝组；全员准备后停留，尚未接入对局。'],
+@@ -268,7 +268,7 @@ const REQUIREMENT_TREE = [
+     ['单人断流及恢复', '未实现', '不暂停，本题按断流未作答处理，不补算；位置显示断流及恢复，从下一题恢复参与。长期离场处理待确认']
+   ] },
+   { title: '10. 游戏资源与表现', items: [
+-    ['角色造型', '部分实现', '闹闹、皮皮、聪聪、乐乐：1024 三视图入库储备，游戏仍用程序绘制。性格与平视演出参见《角色性格与命名 v1.2》'],
++    ['角色造型', '部分实现', '局前和知识抢答对局使用公共角色 PNG；闹闹、皮皮、聪聪、乐乐的 1024 三视图原图另作储备，正式动作与表情分层尚未接入。性格与平视演出参见《角色性格与命名 v1.2》'],
+     ['身体动作与面部表情', '部分实现', '按角色性格区分演出；使用鸟类体态，确保平视可辨。身体与面部分层，动作盘点不增项'],
+     ['游戏场景与 UI', '部分实现', '已有程序表现'], ['题目图形与语音素材', '部分实现', '已有图形，题目语音待制作'],
+     ['音效与倒计时音频', '已实现']
+@@ -451,7 +451,7 @@ document.addEventListener('DOMContentLoaded', () => {
+   const questionVariants = [
+     ['question-text', '文字题', '<img class="ui-state-snapshot" src="./previews/page07-text-v131.png" alt="线上游戏文字题实际画面" loading="lazy" decoding="async">', '游戏 v1.31 线上实际对局文字题快照。'],
+     ['question-voice', '题干朗读', '', '缺失：题干朗读尚未接入。'],
+-    ['question-image', '配图题', '<img class="ui-state-snapshot" src="./previews/page07-image.png" alt="配图题实际画面" loading="lazy" decoding="async">', '已存在：游戏 v1.27 实际画面，采集时定向选取题目。'],
++    ['question-image', '图片选项题', '<img class="ui-state-snapshot" src="./previews/page07-image-v136.png" alt="线上游戏图片选项题实际画面" loading="lazy" decoding="async">', '游戏 v1.36 线上实际画面；采集时定向选取题目和轮次，非完整自然对局。'],
+     ['question-voice-image', '配音＋配图', '', '缺失：题干朗读尚未接入。'],
+     ['question-sprint', '决胜阶段', '<img class="ui-state-snapshot" src="./previews/page07-sprint-v132.png" alt="决胜阶段实际画面" loading="lazy" decoding="async">', '游戏 v1.32 线上定向进入状态的实际截图。'],
+     ['question-noanswer', '全错轮结束', '<img class="ui-state-snapshot" src="./previews/page07-noanswer-v132.png" alt="全错轮结束实际画面" loading="lazy" decoding="async">', '游戏 v1.32 线上定向进入状态的实际截图。']
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/index.html" "b/03_\344\273\243\347\240\201/src/workbench/index.html"
+index 013c071..c2064c4 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/index.html"
++++ "b/03_\344\273\243\347\240\201/src/workbench/index.html"
+@@ -79,8 +79,8 @@
+ 
+     <footer class="footer"><span>数据来源：03_代码/src/workbench/data.js</span><span>状态变更请修改数据文件并提交 Git</span></footer>
+   </main>
+-  <script src="./data.js?v=0.2.23"></script>
+-  <script src="./resource-data.js"></script>
++  <script src="./data.js?v=0.2.24"></script>
++  <script src="./resource-data.js?v=0.2.24"></script>
+   <script src="./resource-view.js"></script>
+   <script type="module" src="./bank-manager.mjs"></script>
+   <script>
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/page07-image-v136.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/page07-image-v136.png"
+new file mode 100644
+index 0000000..90bb443
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/page07-image-v136.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/resource-data.js" "b/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
+index 0efb3d2..589e59a 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
+@@ -5,7 +5,7 @@ const RESOURCE_CATEGORIES = [
+   { id: 'effect', name: '特效', description: '盲盒、命中与场景特效，不计入角色动作。' },
+   { id: 'motion', name: '其他动效', description: '过场、镜头、对象衔接和页内动效，不计入角色动作。' },
+   { id: 'expression', name: '表情', description: '角色的正常、答对及答错表情，当前由程序绘制。' },
+-  { id: 'scene', name: '场景', description: '游戏 Canvas 绘制场景；当前由代码绘制，后续可在此增加场景快照和替换版本。' },
++  { id: 'scene', name: '场景', description: '局前使用湖畔 PNG 背景；知识抢答场景含程序绘制内容，具体以各资源条目为准。' },
+   { id: 'icon', name: '图标', description: '局前科目图标；规范版题图统一登记在题库。' },
+   { id: 'audio', name: '音频', description: '倒计时音频文件与 Web Audio 程序合成音效。' },
+   { id: 'question', name: '题库', description: '历史迁移参考与技术规范；当前正式题库和图库见首页题库管理。' },
+@@ -116,7 +116,7 @@ const RESOURCES = [
+     ['Q-ANSWER-IMAGE-V119','答案图片接入','question','已接入','PC v1.19 的纯图选项已使用正式 PNG，亦支持可选文字附图；未批量补绘。'],
+     ['Q-VOICE','全题库题干预录音频','audio','缺失','需求要求全量题干音频按题目 ID 管理，新题同步录制；开启配音时缺音频题不入池。v1.16 无逐题题干音频。'],
+     ['AUD-QUESTION-VOICE','题干自动朗读','audio','缺失','题目展示后自动朗读题干一次，计入倒计时；不朗读答案、不重播。计时 MP3 与答题音效不是该资源。'],
+-    ['ANIM-QUESTION-REVEAL','题干与答案块错落展示','motion','程序表现待抽离','v1.16 已实现题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效；不计入角色动作。']
++    ['ANIM-QUESTION-REVEAL','题干下抽与答案同步入场','motion','程序表现待抽离','PC 题干下抽与答案淡入同步，到位后开始计时；不计入角色动作。']
+   ].map(([id,name,category,status,note])=>({id,name,category,status,note,source:'《题库与题目呈现需求 v1.0》及已提交 v1.16',...(category==='motion'?{group:'页内动效'}:{}),format:category==='motion'?'程序动画':'需求功能/资源',path:'../index.html',previewKind:category==='motion'?'v1.16 程序表现':'无独立预览'})),
+   ...[
+     ['MODE-2V2','合伙竞答（2v2）分队与对局状态','PC v1.18 准备页已有固定红蓝组；对局、生命、队伍能量及救援未接入。此条保留模式内资产缺口。',PLANNING_SOURCE.team],
