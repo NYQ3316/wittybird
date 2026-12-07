@@ -1,5 +1,5 @@
 /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
-const WORKBENCH_VERSION = '0.2.21';
+const WORKBENCH_VERSION = '0.2.23';
 const LIVE_GAME = { version: '1.19', label: '网页 PC v1.19', commit: '同版发布', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
@@ -367,8 +367,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
   /* 缩略图只表达页面结构，不冒充已存在的游戏截图或最终设计稿。 */
   const uiPreview = (page) => {
-    // 未获取游戏实际快照时只显示文字，不绘制结构示意图。
-    return `<p class="ui-no-snapshot">${page.status === '缺失' ? '游戏中尚无此页面' : '游戏中已有，暂无实际状态快照'}</p>`;
+    // 只挂载游戏实际画面；不存在或未经核实的页面不使用示意图冒充。
+    const snapshots = {
+      'PAGE-04': 'page04-players.png', 'PAGE-05': 'page05-ready.png',
+      'PAGE-06': 'page06-subjects.png', 'PAGE-11': 'page11-results.png',
+      'PAGE-14': 'page14-champion.png', 'PAGE-15': 'page15-transition.png'
+    };
+    const file = snapshots[page.id];
+    if (file) return `<img class="ui-page-thumb" src="./previews/${file}" alt="${page.title}的 PC 游戏实际画面" loading="lazy" decoding="async"><span class="ui-thumb-label">游戏 ${['PAGE-14','PAGE-15'].includes(page.id) ? 'v1.27' : 'v1.26'} 实际画面${['PAGE-11','PAGE-14','PAGE-15'].includes(page.id) ? ' · 测试数据／进度' : ''}</span>`;
+    const message = page.status === '缺失' ? '游戏中尚无此页面' : page.status === '部分存在' ? '页面部分存在，暂无实际快照' : page.status === '待确认' ? '页面状态待确认，暂无实际快照' : '游戏中已有，暂无实际状态快照';
+    return `<p class="ui-no-snapshot">${message}</p>`;
   };
   /* 历史结构图生成逻辑不参与展示。 */
   const unusedUiPreview = (page) => {
@@ -416,7 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   // 页面预览使用对应 HTML 状态的快照，不在工作台重绘组件。
   const lakePagePreview = (kind) => {
-    const snapshots = {modes:'page01-modes-v124.png', grade:'page03-grade-v121.png', rounds:'page02-rounds-v121.png', target:'page01-target-v121.png'};
+    const snapshots = {modes:'page01-modes-v126.png', grade:'page-grade-v126.png', rounds:'page-rounds-v126.png', target:'page-target-v126.png'};
     return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="游戏页面状态快照" loading="lazy" decoding="async">`;
   };
   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
@@ -443,7 +451,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const questionVariants = [
     ['question-text', '文字题', '<img class="ui-state-snapshot" src="./previews/page07-text-v127.png" alt="线上游戏文字题实际画面" loading="lazy" decoding="async">', '游戏 v1.27 线上实际对局文字题快照。'],
     ['question-voice', '题干朗读', '', '缺失：题干朗读尚未接入。'],
-    ['question-image', '配图题', '', '已存在：题干配图及答案辅助图已接入；暂无实际状态快照。'],
+    ['question-image', '配图题', '<img class="ui-state-snapshot" src="./previews/page07-image.png" alt="配图题实际画面" loading="lazy" decoding="async">', '已存在：游戏 v1.27 实际画面，采集时定向选取题目。'],
     ['question-voice-image', '配音＋配图', '', '缺失：题干朗读尚未接入。']
   ];
   const interruptionVariants = [
@@ -455,10 +463,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const renderUiPage = (page) => {
     const stateClass = { '已存在': 'present', '部分存在': 'partial', '缺失': 'missing', '待确认': 'unknown' }[page.status] || 'unknown';
     const extra = page.extra ? `<div class="ui-page-extra"><strong>${page.extra.title}</strong>${uiPreview(page.extra)}<div>${page.extra.note}</div></div>` : '';
-    const coverPreview = '<img class="ui-state-snapshot" src="./previews/page01-cover-v124.png" alt="游戏 v1.24 开场封面快照" loading="lazy" decoding="async">';
-    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'游戏 v1.24 开场状态快照；版本号位于登录页。'],['lake-modes','四席主界面',lakePagePreview('modes'),'游戏 v1.24 实际主界面状态快照，不显示版本号。']])
-      : page.id === 'PAGE-02' ? renderStates('题量配置', [['lake-rounds','题目数量',lakePagePreview('rounds'),'游戏 v1.21 实际页面状态快照。']])
-      : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.21 实际页面状态快照。']])
+    const coverPreview = '<img class="ui-state-snapshot" src="./previews/page01-cover-v126.png" alt="游戏 v1.26 开场封面快照" loading="lazy" decoding="async">';
+    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'游戏 v1.26 开场状态快照；版本号位于登录页。'],['lake-modes','四席主界面',lakePagePreview('modes'),'游戏 v1.26 实际主界面状态快照，不显示版本号。']])
+      : page.id === 'PAGE-02' ? renderStates('题量配置', [['lake-rounds','题目数量',lakePagePreview('rounds'),'游戏 v1.26 实际页面状态快照。']])
+      : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.26 实际页面状态快照。']])
       : page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
       : page.id === 'PAGE-07' ? renderStates('共用题面', questionVariants) + renderStates('多人识别', interruptionVariants) : '';
     const links = [
@@ -469,7 +477,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const components = UI_PAGE_COMPONENT_NOTES[page.id] ? `<div><strong>页内组件与状态：</strong>${UI_PAGE_COMPONENT_NOTES[page.id]}</div>` : '';
     const cue = UI_ANIMATION_CUES[page.id] ? `<p class="ui-page-type ui-animation-cue"><strong>角色动作：</strong>${UI_ANIMATION_CUES[page.id]}</p>` : '';
     const live = LIVE_LOBBY_UI[page.id] ? `<p class="ui-page-type"><strong>${['PAGE-01','PAGE-02','PAGE-03','PAGE-17'].includes(page.id) ? '代码变更' : LIVE_GAME.label}：</strong>${LIVE_LOBBY_UI[page.id]} <a href="${LIVE_GAME.run}">历史部署记录</a></p>` : '';
-    return `<article id="ui-${page.id}" tabindex="-1" class="ui-page-card ${stateClass}${states ? ' has-states' : ''}"><div class="ui-page-figure">${states ? states : uiPreview(page)}</div><div class="ui-page-headline"><h4>${page.title}</h4><span class="ui-page-state">${page.status}</span></div><p class="ui-page-type">${page.modes} · ${page.type}</p>${live}${cue}${links.join('')}<details class="ui-page-details"><summary>页面说明与实现依据</summary><div class="ui-page-more"><div><strong>路径：</strong>${page.path}</div><div><strong>说明：</strong>${page.note}</div>${components}<div><strong>依据：</strong>${page.source}</div>${extra}</div></details></article>`;
+    return `<article id="ui-${page.id}" tabindex="-1" class="ui-page-card ${stateClass}${states ? ' has-states' : ''}"><div class="ui-page-figure">${states ? states : uiPreview(page)}</div><div class="ui-page-headline"><h4>${page.title}</h4><span class="ui-page-state">${page.status}</span></div><p class="ui-page-type">${page.modes} · ${page.type}</p>${page.status === '部分存在' ? `<p class="ui-page-brief">${page.note}</p>` : ''}${live}${cue}${links.join('')}<details class="ui-page-details"><summary>页面说明与实现依据</summary><div class="ui-page-more"><div><strong>路径：</strong>${page.path}</div><div><strong>说明：</strong>${page.note}</div>${components}<div><strong>依据：</strong>${page.source}</div>${extra}</div></details></article>`;
   };
   const renderUiGroup = (group) => {
     const count = group.stages.reduce((total, stage) => total + stage.pages.length, 0);
@@ -477,13 +485,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const steps = group.setup ? [...group.setup.map(step), step('PAGE-19'), uiPageById.has(group.openingNext) ? step(group.openingNext) : `<span>${group.openingNext}</span>`] : [];
     const setup = steps.length ? `<div class="ui-mode-path"><strong>正式开局顺序</strong>${steps.join('<span aria-hidden="true">›</span>')}</div><div class="ui-mode-path"><strong>PC 已上线</strong><span>${group.id === 'quiz' ? '配置 → 准备 → 首次跳选科目 → 首题；重开跳过配置和选科。' : '配置 → 准备；尚未接入对局。'}</span></div>` : '';
     const stages = group.stages.map((stage) => `<section class="ui-stage"><h3>${stage.title}</h3><div class="ui-group-pages">${stage.pages.map((id) => renderUiPage(uiPageById.get(id))).join('')}</div></section>`).join('');
-    const present = group.stages.flatMap(stage => stage.pages).filter(id => uiPageById.get(id).status !== '缺失').length;
-    return `<details class="ui-page-group" data-ui-group="${group.id}" open><summary><span class="ui-group-title">${group.title}</span><span class="ui-group-count">已有 ${present} · 缺失 ${count - present}</span></summary>${setup}${stages}</details>`;
+    // 四种状态独立计数，不把部分存在或待确认算作已存在。
+    const counts = Object.fromEntries(['已存在', '部分存在', '缺失', '待确认'].map(status => [status, group.stages.flatMap(stage => stage.pages).filter(id => uiPageById.get(id).status === status).length]));
+    return `<details class="ui-page-group" data-ui-group="${group.id}" open><summary><span class="ui-group-title">${group.title}</span><span class="ui-group-count">已存在 ${counts['已存在']} · 部分存在 ${counts['部分存在']} · 缺失 ${counts['缺失']} · 待确认 ${counts['待确认']}</span></summary>${setup}${stages}</details>`;
   };
   uiPanel.innerHTML = `
     <div class="ui-page-heading"><div><span class="section-kicker">UI PAGE MAP</span><h2 id="uiPageOverviewTitle">UI 页面总览</h2><p>${UI_PAGE_OVERVIEW.length} 个页面节点；以已发布游戏为准。页内状态单独列明，不重复计入页面；仅展示游戏实际快照。</p></div>
     <div class="ui-page-counts" aria-label="界面实现状态统计">${uiCounts.map(({ status, count }) => `<span class="ui-page-count ${status === '已存在' ? 'present' : status === '部分存在' ? 'partial' : status === '缺失' ? 'missing' : 'unknown'}"><b>${count}</b>${status}</span>`).join('')}</div></div>
-    <div class="ui-page-filter" role="group" aria-label="按游戏实际状态筛选"><button type="button" data-ui-filter="all" aria-pressed="true">全部</button><button type="button" data-ui-filter="present" aria-pressed="false">游戏已有</button><button type="button" data-ui-filter="missing" aria-pressed="false">缺失</button></div>
+    <div class="ui-page-filter" role="group" aria-label="按游戏实际状态筛选"><button type="button" data-ui-filter="all" aria-pressed="true">全部</button><button type="button" data-ui-filter="present" aria-pressed="false">已存在</button><button type="button" data-ui-filter="partial" aria-pressed="false">部分存在</button><button type="button" data-ui-filter="missing" aria-pressed="false">缺失</button></div>
     <div class="ui-page-tree">${UI_PAGE_GROUPS.map(renderUiGroup).join('')}</div>
     <details class="ui-page-scope"><summary>共用题目 UI · 局前配置与对局内</summary><p>30 张正式 PNG 已随 v1.19 打包；题干配图有独立大图区，支持图片选项及文字答案附图。配音尚未接入，按钮仅展示。状态仍随所属页面，不另计节点。依据：${UI_SOURCES.questions} §3–7。</p></details>
     <details class="ui-page-scope"><summary>共用结算操作</summary><p>知识抢答已上线：默认聚焦「再来一局」，沿用配置只重做准备；「返回主界面」恢复模式焦点。其他三模式尚未接入对局与结算。</p></details>
@@ -494,7 +503,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (filter) {
       const value = filter.dataset.uiFilter;
       uiPanel.querySelectorAll('[data-ui-filter]').forEach(button => button.setAttribute('aria-pressed', String(button === filter)));
-      uiPanel.querySelectorAll('.ui-page-card').forEach(card => { card.hidden = value !== 'all' && (value === 'missing' ? !card.classList.contains('missing') : card.classList.contains('missing')); });
+      uiPanel.querySelectorAll('.ui-page-card').forEach(card => { card.hidden = value !== 'all' && !card.classList.contains(value); });
       uiPanel.querySelectorAll('.ui-stage').forEach(stage => { stage.hidden = !stage.querySelector('.ui-page-card:not([hidden])'); });
       uiPanel.querySelectorAll('.ui-page-group').forEach(group => { group.hidden = !group.querySelector('.ui-stage:not([hidden])'); });
       return;
