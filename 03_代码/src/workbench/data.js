@@ -101,7 +101,7 @@ const LIVE_LOBBY_UI = {
   'PAGE-04': '知识抢答 1～4 人、冲顶 2～4 人，均默认 4 人。',
   'PAGE-05': 'Q／R／U／P 逐人识别、再按确认；升学单人、合伙四人分组。三种新模式停在准备完成。',
   'PAGE-06': '按键跳选滚动科目砖，选中砖移出队列；可提前结束。真机、正式 G0／G2 与落位动作未接入。',
-  'PAGE-07': 'v1.27 代码接入 C1 正式题匣、答案砖和积分台；题干与答案同步入场后计时 6 秒，默认头像用于未取得拍摄头像的玩家；真实拍摄、配音及正式角色序列帧未接入，线上验收待完成。',
+  'PAGE-07': 'v1.31 对齐 C1 题匣与题纸、计时轨并补齐信息栏图标；题干与答案同步入场后计时 6 秒。真实拍摄、配音及正式角色序列帧未接入；配图题及完整对局仍待验收。',
   'PAGE-11': '知识抢答重开保留题数、年级、人数及科目，只重做准备；返回恢复模式焦点。',
   'PAGE-17': 'v1.21 代码使用正式 PNG 三段数字卡；独立选择 6／12／23 级，默认 12 级；未接冲顶对局，线上验收待完成。'
 };
@@ -441,7 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return `<div class="ui-demo-head"><span>答题中</span><span class="ui-demo-clock"><i aria-hidden="true"></i>剩余 08 秒</span>${voice ? '<span class="ui-demo-voice">正在朗读题干</span>' : ''}</div><div class="ui-demo-stem${image ? ' has-picture' : ''}"><span>${stem}</span>${image ? stemPictureExample() : ''}</div><div class="ui-demo-options">${options.map((name, i) => `<span><em>${name}</em>${image ? cue(i + 2) : ''}</span>`).join('')}</div>${playerState ? `<div class="ui-demo-players"><span>1P 作答中</span><span class="${playerState === '断流' ? 'is-paused' : 'is-recovering'}">2P ${playerState}</span><span>3P 作答中</span></div>` : ''}`;
   };
   const questionVariants = [
-    ['question-text', '文字题', '<img class="ui-state-snapshot" src="./previews/page07-text-v127.png" alt="线上游戏文字题实际画面" loading="lazy" decoding="async">', '游戏 v1.27 线上实际对局文字题快照。'],
+    ['question-text', '文字题', '<img class="ui-state-snapshot" src="./previews/page07-text-v131.png" alt="线上游戏文字题实际画面" loading="lazy" decoding="async">', '游戏 v1.31 线上实际对局文字题快照。'],
     ['question-voice', '题干朗读', '', '缺失：题干朗读尚未接入。'],
     ['question-image', '配图题', '', '已存在：题干配图及答案辅助图已接入；暂无实际状态快照。'],
     ['question-voice-image', '配音＋配图', '', '缺失：题干朗读尚未接入。']
