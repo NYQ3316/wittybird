@@ -129,7 +129,7 @@
 .lake-setup[data-kind='target'] .lake-option[aria-checked='true']{transform:none}
 /* 准备页素材按原始画布布局，状态只改变窗口与文字。 */
 .lake-ready{text-align:center;font-family:'Microsoft YaHei UI','Microsoft YaHei',sans-serif}
-#lobbyScreen .lake-ready-title{position:absolute;top:94px;left:0;right:0;margin:0;color:#03073d;font-size:58px;font-weight:900;line-height:1.25}
+#lobbyScreen .lake-ready-title{position:absolute;top:94px;left:0;right:0;margin:0;color:#03073d;font-size:58px;font-weight:900;line-height:1.25;text-shadow:none}
 .lake-ready-slots{position:absolute;top:287px;left:50%;display:flex;gap:48px;width:max-content;transform:translateX(-50%)}
 .lake-ready-player{position:relative;width:336px;height:657px;padding:0;border:0;background:none;color:#03073d;font:inherit;outline:none}
 .lake-ready-player-skin,.lake-ready-team-skin{position:absolute;inset:0;width:100%;height:100%}
@@ -142,7 +142,7 @@
 .lake-ready-footer{position:absolute;top:583px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:12px;font-size:34px;font-weight:850;line-height:50px;white-space:nowrap;color:#35556a}
 .lake-ready-player[data-state='recognizing'] .lake-ready-footer{color:#193a6d}.lake-ready-player[data-state='locked'] .lake-ready-footer{color:#205e4a}
 #lobbyScreen .lake-ready[data-layout='teams'] .lake-ready-title{top:16px;font-size:64px;line-height:70px;letter-spacing:.04em}
-.lake-ready-title-subtitle{display:block;margin-top:3px;font-size:28px;line-height:32px;letter-spacing:.06em;color:#193a6d}
+.lake-ready-title-subtitle{display:block;margin-top:3px;font-size:28px;font-weight:750;line-height:32px;letter-spacing:.06em;color:#193a6d}
 .lake-ready-team{position:absolute;top:139px;width:760px;height:836px;color:#792c34}.lake-ready-team[data-team='red']{left:108px}.lake-ready-team[data-team='blue']{left:1052px;color:#244e82}
 .lake-ready-team-heading{position:absolute;left:0;right:0;top:4px;height:65px;margin:0;display:grid;place-items:center;font-size:40px;font-weight:850;line-height:1}
 .lake-ready-team .lake-ready-slots{left:20px;top:148px;transform:none}

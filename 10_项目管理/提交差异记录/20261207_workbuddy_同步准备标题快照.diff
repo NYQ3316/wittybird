@@ -1,0 +1,55 @@
+commit 3538ece5f1c9b5298292d9d4749d672250f7fac8
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Mon Dec 7 22:37:19 2026 +0800
+
+    同步体感准备页线上快照
+---
+ "03_\344\273\243\347\240\201/src/workbench/data.js"   |   6 +++---
+ .../previews/page-preflight-locked-v138.png"          | Bin 0 -> 1176716 bytes
+ .../workbench/previews/page-preflight-ready-v138.png" | Bin 0 -> 1178573 bytes
+ .../previews/page-preflight-recognizing-v138.png"     | Bin 0 -> 1183608 bytes
+ .../workbench/previews/page-preflight-teams-v138.png" | Bin 0 -> 888820 bytes
+ 5 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/data.js" "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+index f93e27b..6a5a7c3 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
+   };
+   // 页面预览使用对应 HTML 状态的快照，不在工作台重绘组件。
+   const lakePagePreview = (kind) => {
+-    const snapshots = {modes:'page01-modes-v126.png', grade:'page-grade-v126.png', rounds:'page-preflight-rounds-v133.png', target:'page-target-v137.png', players:'page-preflight-players-v133.png', ready:'page-preflight-ready-v133.png', recognizing:'page-preflight-recognizing-v133.png', locked:'page-preflight-locked-v133.png', teams:'page-preflight-teams-v133.png'};
++    const snapshots = {modes:'page01-modes-v126.png', grade:'page-grade-v126.png', rounds:'page-preflight-rounds-v133.png', target:'page-target-v137.png', players:'page-preflight-players-v133.png', ready:'page-preflight-ready-v138.png', recognizing:'page-preflight-recognizing-v138.png', locked:'page-preflight-locked-v138.png', teams:'page-preflight-teams-v138.png'};
+     return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="游戏页面状态快照" loading="lazy" decoding="async">`;
+   };
+   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
+@@ -470,10 +470,10 @@ document.addEventListener('DOMContentLoaded', () => {
+       : page.id === 'PAGE-02' ? renderStates('题量配置', [['lake-rounds','题目数量',lakePagePreview('rounds'),'游戏 v1.33 线上实际页面快照。']])
+       : page.id === 'PAGE-04' ? renderStates('人数配置', [['lake-players','人数选择',lakePagePreview('players'),'游戏 v1.33 线上实际页面快照。']])
+       : page.id === 'PAGE-05' ? renderStates('体感准备', [
+-        ['ready-waiting','普通等待',lakePagePreview('ready'),'游戏 v1.33 线上实际画面。'],
++        ['ready-waiting','普通等待',lakePagePreview('ready'),'游戏 v1.38 线上实际画面。'],
+         ['ready-recognizing','正在识别',lakePagePreview('recognizing'),'按键模拟识别，约 1 秒后自动锁定。'],
+         ['ready-locked','已锁定',lakePagePreview('locked'),'全员锁定前再次按键可撤回；知识抢答全员锁定后继续原流程。'],
+-        ['ready-teams','合伙分队',lakePagePreview('teams'),'游戏 v1.33 线上实际画面，红蓝两队各两人。']
++        ['ready-teams','合伙分队',lakePagePreview('teams'),'游戏 v1.38 线上实际画面，红蓝两队各两人。']
+       ])
+       : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.37 线上实际页面状态快照。']])
+       : page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-locked-v138.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-locked-v138.png"
+new file mode 100644
+index 0000000..a7c2a44
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-locked-v138.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-ready-v138.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-ready-v138.png"
+new file mode 100644
+index 0000000..626e38c
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-ready-v138.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-recognizing-v138.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-recognizing-v138.png"
+new file mode 100644
+index 0000000..e888103
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-recognizing-v138.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-teams-v138.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-teams-v138.png"
+new file mode 100644
+index 0000000..a8a9044
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-teams-v138.png" differ
