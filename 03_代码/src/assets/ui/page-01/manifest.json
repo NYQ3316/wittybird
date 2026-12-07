@@ -1117,7 +1117,7 @@
         1920,
         1080
       ],
-      "sha256": "f861fd6fb5033357daac0ed05aeb2b2203759ef6cdbb439397f906f6114dce04",
+      "sha256": "ce46b39e143aba10e192b28d72bd26d4b05431844531da1c44f356369b362e32",
       "mount": {
         "anchor": "stage-top-left",
         "offsetPx": [

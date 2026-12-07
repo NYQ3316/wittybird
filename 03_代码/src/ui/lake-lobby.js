@@ -1,3 +1,11 @@
+/* 游戏资源路径以入口页面为基准，兼容站点子路径及离线目录。 */
+const GameAssets = Object.freeze({
+  lobby: file => `./assets/ui/page-01/${file}.png`,
+  character: id => `./assets/shared/characters/character-${id}.png`,
+  question: file => `./assets/shared/ui/question/${file}.png`,
+  audio: file => `./assets/shared/audio/${file}`
+});
+
 /* 湖畔局前绘制层：流程、配置和题库继续由游戏入口管理。 */
 const LakeLobby = (() => {
   'use strict';
@@ -9,16 +17,15 @@ const LakeLobby = (() => {
     ['teams','team','0 3 64 64',1596.5,35.52,[[4,249.856,312.32,-93.208,5.39,-70.756,-88.695],[2,222.208,312.32,-81.158,5.39,71.717,89.305]]]
   ];
   // 正式素材按组件和状态装配；保留真实按钮与原有流程接口。
-  const assetRoot = './assets/ui/page-01/';
-  // 角色跨页面共享，其余组件按局前界面目录引用。
-  const image = (file, cls = '') => `<img class="${cls}" src="${file.startsWith('characters/') ? './assets/shared/' : assetRoot}${file}.png" alt="" draggable="false">`;
+  const image = (file, cls = '') => `<img class="${cls}" src="${GameAssets.lobby(file)}" alt="" draggable="false">`;
+  const characterImage = (id, cls = '') => `<img class="${cls}" src="${GameAssets.character(id)}" alt="" draggable="false">`;
   const pair = (file, cls) => `<span class="lake-pair ${cls}" aria-hidden="true">${image(file+'-idle','lake-idle')}${image(file+'-focus','lake-focused')}</span>`;
   const subjectFiles = {chinese:'chinese',math:'math',science:'science',morals:'ethics',english:'english',computer:'computing',extra:'extras'};
   const setupLabels = {target:['选择目标台阶数','级'], rounds:['选择题目数量','题'], players:['选择玩家人数','人'], grade:['选择起始年级','年级']};
 
   // 四席的位置与角色构图沿用正式素材原型。
   function birdImage([id,size,full,crop,feet,dx,fx]) {
-    return `<img class="lake-bird" src="./assets/shared/characters/character-${id}.png" alt="" draggable="false" style="--size:${size}px;--full:${full}px;--crop:${crop}px;--feet:${feet}px;--dx:${dx}px;--fx:${fx}px">`;
+    return `<img class="lake-bird" src="${GameAssets.character(id)}" alt="" draggable="false" style="--size:${size}px;--full:${full}px;--crop:${crop}px;--feet:${feet}px;--dx:${dx}px;--fx:${fx}px">`;
   }
   function home(modes) {
     return `<div class="lake-stage">${image('menu/lobby-deck','lake-deck-png')}
@@ -35,7 +42,7 @@ const LakeLobby = (() => {
   // 学科从真实题库传入，仅切换显示资源，不改变新增判定。
   function gradeCard(number, grade, meta) {
     const subjects = meta.map(({id,isNew}) => `<span class="lake-subject" data-subject="${id}">${image('setup/subject-'+subjectFiles[id],'lake-subject-icon')}${isNew ? image('setup/subject-new','lake-new') : ''}</span>`).join('');
-    return `<span class="lake-grade-face">${pair('setup/grade-card','lake-grade-card')}${image('setup/grade-shadow','lake-grade-foot')}${number}${image('characters/character-3','lake-mascot')}</span>
+    return `<span class="lake-grade-face">${pair('setup/grade-card','lake-grade-card')}${image('setup/grade-shadow','lake-grade-foot')}${number}${characterImage(3,'lake-mascot')}</span>
       ${image('setup/grade-confirm','lake-ok')}${subjects ? `<span class="lake-subjects" aria-hidden="true">${image('setup/grade-subject-panel','lake-panel-img')}${subjects}</span><span hidden id="lake-subjects-${grade}">答题科目：${meta.map(({label,isNew}) => `${isNew ? '新增' : ''}${label}`).join('、')}</span>` : ''}`;
   }
   // 数字卡的左右端固定，仅中段横向伸缩。

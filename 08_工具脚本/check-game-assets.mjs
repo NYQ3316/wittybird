@@ -1,0 +1,49 @@
+// 游戏资源引用检查：静态路径按引用文件解析，动态路径执行真实生成函数。
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const src = path.join(root, '03_代码/src');
+const htmlPath = path.join(src, 'index.html');
+const cssPath = path.join(src, 'ui/lake-lobby.css');
+const jsPath = path.join(src, 'ui/lake-lobby.js');
+const html = fs.readFileSync(htmlPath, 'utf8');
+const css = fs.readFileSync(cssPath, 'utf8');
+const js = fs.readFileSync(jsPath, 'utf8');
+const errors = [];
+let checked = 0;
+
+// 仅接受站点相对路径；不把远程地址或内嵌数据当作本地资源。
+function check(source, url) {
+  if (!url || /^(?:data:|https?:|\/\/|#)/i.test(url)) return;
+  if (url.startsWith('/')) { errors.push(`禁止根绝对路径 ${url}`); return; }
+  const clean = decodeURIComponent(url.split(/[?#]/)[0]);
+  const target = path.resolve(path.dirname(source), clean);
+  if (!target.startsWith(src + path.sep) || !fs.existsSync(target) || !fs.statSync(target).isFile()) errors.push(`${path.relative(root, source)}: ${url}`);
+  checked++;
+}
+
+// 只提取静态样式及 HTML 标签，避免把脚本文本误认为真实属性。
+for (const block of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+  for (const match of block[1].matchAll(/url\(\s*['"]?([^'"\)]+)['"]?\s*\)/gi)) check(htmlPath, match[1].trim());
+}
+for (const match of css.matchAll(/url\(\s*['"]?([^'"\)]+)['"]?\s*\)/gi)) check(cssPath, match[1].trim());
+const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+for (const match of markup.matchAll(/\b(?:src|href)=["']([^"']+)["']/gi)) check(htmlPath, match[1]);
+
+// 与浏览器相同的路径对象和局前渲染函数，覆盖所有模式及配置状态。
+const sandbox = { matchMedia: () => ({ matches: false }), console };
+vm.createContext(sandbox);
+vm.runInContext(js + '\nthis.__qa = { GameAssets, LakeLobby };', sandbox);
+const { GameAssets, LakeLobby } = sandbox.__qa;
+const markupSamples = [LakeLobby.home([{name:'a'},{name:'b'},{name:'c'},{name:'d'}]),
+  ...['target','rounds','players','grade'].map(phase => LakeLobby.setup(phase, 'test', [[1,'1'],[2,'2']], () => ['chinese','math','science','morals','english','computer','extra'].map(id => ({id,label:id,isNew:true})))),
+  LakeLobby.ready(false,4), LakeLobby.ready(true,4)];
+for (const text of markupSamples) for (const match of text.matchAll(/\bsrc="([^"]+)"/g)) check(htmlPath, match[1]);
+for (let i = 1; i <= 4; i++) { check(htmlPath, GameAssets.character(i)); check(htmlPath, GameAssets.question(`quiz-avatar-${i}`)); }
+for (const name of ['quiz-mark-correct','quiz-mark-wrong','quiz-pipi-smirk']) check(htmlPath, GameAssets.question(name));
+check(htmlPath, GameAssets.audio('timer-loop.mp3'));
+if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; }
+else console.log(`游戏资源路径检查通过：${checked} 个引用与动态变体`);

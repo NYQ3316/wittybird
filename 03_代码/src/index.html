@@ -310,7 +310,7 @@ body.touch.portrait #rotateHint{display:flex}
 #rotateHint h2{font-size:23px;margin:0 0 12px}
 #rotateHint p{font-size:15px;color:#b5d4f4;margin:5px 0;line-height:1.7}
 </style>
-<link rel="stylesheet" href="./ui/lake-lobby.css">
+<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.36">
 </head>
 <body>
 <!-- 答题期间的秒表走时声使用公共音效。
@@ -384,7 +384,7 @@ body.touch.portrait #rotateHint{display:flex}
 </div>
 
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
-<script src="./ui/lake-lobby.js?v=1.26"></script>
+<script src="./ui/lake-lobby.js?v=1.36"></script>
 <script>
 /* ============================================================
    跳跃答题体感游戏 · 单文件原型
@@ -1654,7 +1654,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.35',         // 1.35 = 公共资源按用途归类并统一引用
+  VERSION: '1.36',         // 1.36 = 统一游戏资源引用与加载优化
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
@@ -2452,6 +2452,16 @@ const Lobby = {
     this.highlight();
   },
   enter() {
+    // 知识抢答配置期间准备短暂撞击反馈，避免首次撞击才请求图片。
+    if (this.mode === QUIZ_MODE && !this.feedbackImages && !this.feedbackLoading) {
+      const images = ['quiz-mark-correct','quiz-mark-wrong'].map(name => {
+        const image = new Image();
+        return { image, url:GameAssets.question(name) };
+      });
+      this.feedbackLoading = Promise.all(images.map(({image,url}) => new Promise((resolve,reject) => {
+        image.onload = resolve; image.onerror = reject; image.src = url;
+      }))).then(() => { this.feedbackImages = images; }).catch(() => {}).finally(() => { this.feedbackLoading = null; });
+    }
     // 开始配置后提前准备计时音频，不占用开场资源带宽。
     const timer = Sfx.getTimerEl();
     if (timer && timer.preload === 'none') { timer.preload = 'auto'; timer.load(); }
@@ -2810,7 +2820,7 @@ const Game = {
     $('stage').classList.add('quiz-active');
     // 进入对局时才准备角色图，避免增加登录首屏请求。
     if (!this.quizBirds) this.quizBirds = Array.from({length:4}, (_, i) => {
-      const img = new Image(); img.src = 'assets/shared/characters/character-' + (i + 1) + '.png'; return img;
+      const img = new Image(); img.src = GameAssets.character(i + 1); return img;
     });
     this.round = 0;
     this.clearIntro();       // 上一局可能停在关卡过场中途（返回菜单再开），先把暗场/关卡卡清干净
@@ -2912,7 +2922,7 @@ const Game = {
       // 对局按原型展示头像与分数；键盘映射不变。
       // 标签布局：连对标签与决胜标记都放分数行（那一行最宽裕，手机端名字行还要塞"点本列"）。
       // 两个标签都不越出卡片、也不改卡片高度 → 不会超出底部黑条（验收 4-3 要求卡上沿落在 650~720）。
-      tag.innerHTML = `<img class="scoreAvatar" src="assets/shared/ui/question/quiz-avatar-${i+1}.png" alt="">` +
+      tag.innerHTML = `<img class="scoreAvatar" src="${GameAssets.question(`quiz-avatar-${i+1}`)}" alt="">` +
         `<div class="scoreValRow"><span class="scoreVal" id="sv${i}">0</span>` +
         `<span class="sprintTag" id="sp${i}">×${CFG.FINAL_MULT}</span>` +
         `<span class="comboTag" id="cb${i}"></span></div>`;
@@ -2920,7 +2930,7 @@ const Game = {
       const avatar = tag.querySelector('.scoreAvatar');
       const captured = this.playerAvatars?.[i];
       if (typeof captured === 'string' && captured) {
-        avatar.onerror = () => { avatar.onerror = null; avatar.src = 'assets/shared/ui/question/quiz-avatar-' + (i + 1) + '.png'; };
+        avatar.onerror = () => { avatar.onerror = null; avatar.src = GameAssets.question('quiz-avatar-' + (i + 1)); };
         avatar.src = captured;
       }
       scoreLayer.appendChild(tag);
@@ -3493,7 +3503,7 @@ const Game = {
     // 撞击符号是瞬时效果，砖面颜色持续至换题。
     const mark = document.createElement('img');
     mark.className = 'quiz-impact-mark';
-    mark.src = 'assets/shared/ui/question/quiz-mark-' + (correct ? 'correct' : 'wrong') + '.png';
+    mark.src = GameAssets.question('quiz-mark-' + (correct ? 'correct' : 'wrong'));
     mark.alt = '';
     b.el.appendChild(mark);
     setTimeout(() => mark.remove(), 360);
@@ -3550,7 +3560,7 @@ const Game = {
     });
     if (!this.correctPos.length) {
       const hint = $('noCorrectHint');
-      hint.querySelector('img').src = 'assets/shared/ui/question/quiz-pipi-smirk.png';
+      hint.querySelector('img').src = GameAssets.question('quiz-pipi-smirk');
       hint.hidden = false; // 只在全错轮结束后揭示，避免提前泄题。
     }
   },

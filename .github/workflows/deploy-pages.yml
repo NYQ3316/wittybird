@@ -35,6 +35,9 @@ jobs:
       - name: 安装锁定的题库门禁依赖
         run: npm ci --no-audit --no-fund
 
+      - name: 检查游戏资源路径
+        run: npm run assets:test
+
       - name: 运行题库门禁测试
         run: npm run bank:test
 
