@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   // 页面预览使用对应 HTML 状态的快照，不在工作台重绘组件。
   const lakePagePreview = (kind) => {
-    const snapshots = {modes:'page01-modes-v126.png', grade:'page-grade-v126.png', rounds:'page-preflight-rounds-v133.png', target:'page-target-v126.png', players:'page-preflight-players-v133.png', ready:'page-preflight-ready-v133.png', recognizing:'page-preflight-recognizing-v133.png', locked:'page-preflight-locked-v133.png', teams:'page-preflight-teams-v133.png'};
+    const snapshots = {modes:'page01-modes-v126.png', grade:'page-grade-v126.png', rounds:'page-preflight-rounds-v133.png', target:'page-target-v137.png', players:'page-preflight-players-v133.png', ready:'page-preflight-ready-v133.png', recognizing:'page-preflight-recognizing-v133.png', locked:'page-preflight-locked-v133.png', teams:'page-preflight-teams-v133.png'};
     return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="游戏页面状态快照" loading="lazy" decoding="async">`;
   };
   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
@@ -475,7 +475,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ['ready-locked','已锁定',lakePagePreview('locked'),'全员锁定前再次按键可撤回；知识抢答全员锁定后继续原流程。'],
         ['ready-teams','合伙分队',lakePagePreview('teams'),'游戏 v1.33 线上实际画面，红蓝两队各两人。']
       ])
-      : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.26 实际页面状态快照。']])
+      : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.37 线上实际页面状态快照。']])
       : page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
       : page.id === 'PAGE-07' ? renderStates('共用题面', questionVariants) + renderStates('多人识别', interruptionVariants) : '';
     const links = [

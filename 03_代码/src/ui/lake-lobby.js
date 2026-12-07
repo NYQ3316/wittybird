@@ -90,7 +90,8 @@ const LakeLobby = (() => {
   // 交接焦点时从当前帧接续回弹，连按不会排队。
   function bounce(card, from, entering) {
     for (const motion of card.getAnimations()) motion.cancel();
-    const count = card.closest('.lake-count');
+    // 数字配置页焦点回弹结束后统一回到原位。
+    const count = card.closest('.lake-count, .lake-setup[data-kind="target"]');
     const to = entering && !count ? 'translateY(-11px) scale(1.018)' : 'translateY(0) scale(1)';
     card.animate(entering ? [
       {transform:from,offset:0}, {transform:'translateY(3px) scale(1.022,.93)',offset:.16},
