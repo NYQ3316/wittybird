@@ -1,0 +1,227 @@
+commit a3925b54491aac073dd8e464c77c9e53f0ea1554
+Merge: dcd0df7 2cc5f16
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 7 22:38:20 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 7 22:38:20 2026 +0800
+
+    Merge remote-tracking branch 'origin/main' into HEAD
+---
+ "03_\344\273\243\347\240\201/src/index.html"       |   4 +-
+ .../src/ui/lake-lobby.css"                         |   4 +-
+ .../src/workbench/data.js"                         |   6 +--
+ .../previews/page-preflight-locked-v138.png"       | Bin 0 -> 1176716 bytes
+ .../previews/page-preflight-ready-v138.png"        | Bin 0 -> 1178573 bytes
+ .../previews/page-preflight-recognizing-v138.png"  | Bin 0 -> 1183608 bytes
+ .../previews/page-preflight-teams-v138.png"        | Bin 0 -> 888820 bytes
+ ...7\206\345\244\207\346\240\207\351\242\230.diff" |  54 ++++++++++++++++++++
+ ...0\207\351\242\230\345\277\253\347\205\247.diff" |  55 +++++++++++++++++++++
+ 9 files changed, 116 insertions(+), 7 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 134e589..67601d7 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -310,7 +310,7 @@ body.touch.portrait #rotateHint{display:flex}
+ #rotateHint h2{font-size:23px;margin:0 0 12px}
+ #rotateHint p{font-size:15px;color:#b5d4f4;margin:5px 0;line-height:1.7}
+ </style>
+-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.37">
++<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.38">
+ </head>
+ <body>
+ <!-- 答题期间的秒表走时声使用公共音效。
+@@ -1654,7 +1654,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.37',         // 1.37 = 统一目标台阶页与数字配置页的对齐
++  VERSION: '1.38',         // 1.38 = 修复体感准备标题阴影和字重
+                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
+                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
+                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+index 112f284..4fd9112 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+@@ -129,7 +129,7 @@
+ .lake-setup[data-kind='target'] .lake-option[aria-checked='true']{transform:none}
+ /* 准备页素材按原始画布布局，状态只改变窗口与文字。 */
+ .lake-ready{text-align:center;font-family:'Microsoft YaHei UI','Microsoft YaHei',sans-serif}
+-#lobbyScreen .lake-ready-title{position:absolute;top:94px;left:0;right:0;margin:0;color:#03073d;font-size:58px;font-weight:900;line-height:1.25}
++#lobbyScreen .lake-ready-title{position:absolute;top:94px;left:0;right:0;margin:0;color:#03073d;font-size:58px;font-weight:900;line-height:1.25;text-shadow:none}
+ .lake-ready-slots{position:absolute;top:287px;left:50%;display:flex;gap:48px;width:max-content;transform:translateX(-50%)}
+ .lake-ready-player{position:relative;width:336px;height:657px;padding:0;border:0;background:none;color:#03073d;font:inherit;outline:none}
+ .lake-ready-player-skin,.lake-ready-team-skin{position:absolute;inset:0;width:100%;height:100%}
+@@ -142,7 +142,7 @@
+ .lake-ready-footer{position:absolute;top:583px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:12px;font-size:34px;font-weight:850;line-height:50px;white-space:nowrap;color:#35556a}
+ .lake-ready-player[data-state='recognizing'] .lake-ready-footer{color:#193a6d}.lake-ready-player[data-state='locked'] .lake-ready-footer{color:#205e4a}
+ #lobbyScreen .lake-ready[data-layout='teams'] .lake-ready-title{top:16px;font-size:64px;line-height:70px;letter-spacing:.04em}
+-.lake-ready-title-subtitle{display:block;margin-top:3px;font-size:28px;line-height:32px;letter-spacing:.06em;color:#193a6d}
++.lake-ready-title-subtitle{display:block;margin-top:3px;font-size:28px;font-weight:750;line-height:32px;letter-spacing:.06em;color:#193a6d}
+ .lake-ready-team{position:absolute;top:139px;width:760px;height:836px;color:#792c34}.lake-ready-team[data-team='red']{left:108px}.lake-ready-team[data-team='blue']{left:1052px;color:#244e82}
+ .lake-ready-team-heading{position:absolute;left:0;right:0;top:4px;height:65px;margin:0;display:grid;place-items:center;font-size:40px;font-weight:850;line-height:1}
+ .lake-ready-team .lake-ready-slots{left:20px;top:148px;transform:none}
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/data.js" "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+index 5c05c77..971367a 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
+   };
+   // 页面预览使用对应 HTML 状态的快照，不在工作台重绘组件。
+   const lakePagePreview = (kind) => {
+-    const snapshots = {modes:'page01-modes-v126.png', grade:'page-grade-v126.png', rounds:'page-preflight-rounds-v133.png', target:'page-target-v137.png', players:'page-preflight-players-v133.png', ready:'page-preflight-ready-v133.png', recognizing:'page-preflight-recognizing-v133.png', locked:'page-preflight-locked-v133.png', teams:'page-preflight-teams-v133.png'};
++    const snapshots = {modes:'page01-modes-v126.png', grade:'page-grade-v126.png', rounds:'page-preflight-rounds-v133.png', target:'page-target-v137.png', players:'page-preflight-players-v133.png', ready:'page-preflight-ready-v138.png', recognizing:'page-preflight-recognizing-v138.png', locked:'page-preflight-locked-v138.png', teams:'page-preflight-teams-v138.png'};
+     return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="游戏页面状态快照" loading="lazy" decoding="async">`;
+   };
+   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
+@@ -470,10 +470,10 @@ document.addEventListener('DOMContentLoaded', () => {
+       : page.id === 'PAGE-02' ? renderStates('题量配置', [['lake-rounds','题目数量',lakePagePreview('rounds'),'游戏 v1.33 线上实际页面快照。']])
+       : page.id === 'PAGE-04' ? renderStates('人数配置', [['lake-players','人数选择',lakePagePreview('players'),'游戏 v1.33 线上实际页面快照。']])
+       : page.id === 'PAGE-05' ? renderStates('体感准备', [
+-        ['ready-waiting','普通等待',lakePagePreview('ready'),'游戏 v1.33 线上实际画面。'],
++        ['ready-waiting','普通等待',lakePagePreview('ready'),'游戏 v1.38 线上实际画面。'],
+         ['ready-recognizing','正在识别',lakePagePreview('recognizing'),'按键模拟识别，约 1 秒后自动锁定。'],
+         ['ready-locked','已锁定',lakePagePreview('locked'),'全员锁定前再次按键可撤回；知识抢答全员锁定后继续原流程。'],
+-        ['ready-teams','合伙分队',lakePagePreview('teams'),'游戏 v1.33 线上实际画面，红蓝两队各两人。']
++        ['ready-teams','合伙分队',lakePagePreview('teams'),'游戏 v1.38 线上实际画面，红蓝两队各两人。']
+       ])
+       : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.37 线上实际页面状态快照。']])
+       : page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-locked-v138.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-locked-v138.png"
+new file mode 100644
+index 0000000..a7c2a44
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-locked-v138.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-ready-v138.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-ready-v138.png"
+new file mode 100644
+index 0000000..626e38c
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-ready-v138.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-recognizing-v138.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-recognizing-v138.png"
+new file mode 100644
+index 0000000..e888103
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-recognizing-v138.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-teams-v138.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-teams-v138.png"
+new file mode 100644
+index 0000000..a8a9044
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-teams-v138.png" differ
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\217\220\344\272\244\345\267\256\345\274\202\350\256\260\345\275\225/20261207_workbuddy_\344\277\256\345\244\215\344\275\223\346\204\237\345\207\206\345\244\207\346\240\207\351\242\230.diff" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\217\220\344\272\244\345\267\256\345\274\202\350\256\260\345\275\225/20261207_workbuddy_\344\277\256\345\244\215\344\275\223\346\204\237\345\207\206\345\244\207\346\240\207\351\242\230.diff"
+new file mode 100644
+index 0000000..79ce5c8
+--- /dev/null
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\217\220\344\272\244\345\267\256\345\274\202\350\256\260\345\275\225/20261207_workbuddy_\344\277\256\345\244\215\344\275\223\346\204\237\345\207\206\345\244\207\346\240\207\351\242\230.diff"
+@@ -0,0 +1,54 @@
++commit 4104fde5216aadca93e6963eebbce4b8fe119ed6
++Author: NYQ3316 <yonghengqiu8@gmail.com>
++Date:   Mon Dec 7 22:32:43 2026 +0800
++
++    修复体感准备标题样式
++---
++ "03_\344\273\243\347\240\201/src/index.html"        | 4 ++--
++ "03_\344\273\243\347\240\201/src/ui/lake-lobby.css" | 4 ++--
++ 2 files changed, 4 insertions(+), 4 deletions(-)
++
++diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
++index 134e589..67601d7 100644
++--- "a/03_\344\273\243\347\240\201/src/index.html"
+++++ "b/03_\344\273\243\347\240\201/src/index.html"
++@@ -310,7 +310,7 @@ body.touch.portrait #rotateHint{display:flex}
++ #rotateHint h2{font-size:23px;margin:0 0 12px}
++ #rotateHint p{font-size:15px;color:#b5d4f4;margin:5px 0;line-height:1.7}
++ </style>
++-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.37">
+++<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.38">
++ </head>
++ <body>
++ <!-- 答题期间的秒表走时声使用公共音效。
++@@ -1654,7 +1654,7 @@ const CFG = {
++   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
++ 
++   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
++-  VERSION: '1.37',         // 1.37 = 统一目标台阶页与数字配置页的对齐
+++  VERSION: '1.38',         // 1.38 = 修复体感准备标题阴影和字重
++                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
++                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
++                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
++diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
++index 112f284..4fd9112 100644
++--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
++@@ -129,7 +129,7 @@
++ .lake-setup[data-kind='target'] .lake-option[aria-checked='true']{transform:none}
++ /* 准备页素材按原始画布布局，状态只改变窗口与文字。 */
++ .lake-ready{text-align:center;font-family:'Microsoft YaHei UI','Microsoft YaHei',sans-serif}
++-#lobbyScreen .lake-ready-title{position:absolute;top:94px;left:0;right:0;margin:0;color:#03073d;font-size:58px;font-weight:900;line-height:1.25}
+++#lobbyScreen .lake-ready-title{position:absolute;top:94px;left:0;right:0;margin:0;color:#03073d;font-size:58px;font-weight:900;line-height:1.25;text-shadow:none}
++ .lake-ready-slots{position:absolute;top:287px;left:50%;display:flex;gap:48px;width:max-content;transform:translateX(-50%)}
++ .lake-ready-player{position:relative;width:336px;height:657px;padding:0;border:0;background:none;color:#03073d;font:inherit;outline:none}
++ .lake-ready-player-skin,.lake-ready-team-skin{position:absolute;inset:0;width:100%;height:100%}
++@@ -142,7 +142,7 @@
++ .lake-ready-footer{position:absolute;top:583px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:12px;font-size:34px;font-weight:850;line-height:50px;white-space:nowrap;color:#35556a}
++ .lake-ready-player[data-state='recognizing'] .lake-ready-footer{color:#193a6d}.lake-ready-player[data-state='locked'] .lake-ready-footer{color:#205e4a}
++ #lobbyScreen .lake-ready[data-layout='teams'] .lake-ready-title{top:16px;font-size:64px;line-height:70px;letter-spacing:.04em}
++-.lake-ready-title-subtitle{display:block;margin-top:3px;font-size:28px;line-height:32px;letter-spacing:.06em;color:#193a6d}
+++.lake-ready-title-subtitle{display:block;margin-top:3px;font-size:28px;font-weight:750;line-height:32px;letter-spacing:.06em;color:#193a6d}
++ .lake-ready-team{position:absolute;top:139px;width:760px;height:836px;color:#792c34}.lake-ready-team[data-team='red']{left:108px}.lake-ready-team[data-team='blue']{left:1052px;color:#244e82}
++ .lake-ready-team-heading{position:absolute;left:0;right:0;top:4px;height:65px;margin:0;display:grid;place-items:center;font-size:40px;font-weight:850;line-height:1}
++ .lake-ready-team .lake-ready-slots{left:20px;top:148px;transform:none}
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\217\220\344\272\244\345\267\256\345\274\202\350\256\260\345\275\225/20261207_workbuddy_\345\220\214\346\255\245\345\207\206\345\244\207\346\240\207\351\242\230\345\277\253\347\205\247.diff" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\217\220\344\272\244\345\267\256\345\274\202\350\256\260\345\275\225/20261207_workbuddy_\345\220\214\346\255\245\345\207\206\345\244\207\346\240\207\351\242\230\345\277\253\347\205\247.diff"
+new file mode 100644
+index 0000000..30b2ee7
+--- /dev/null
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\217\220\344\272\244\345\267\256\345\274\202\350\256\260\345\275\225/20261207_workbuddy_\345\220\214\346\255\245\345\207\206\345\244\207\346\240\207\351\242\230\345\277\253\347\205\247.diff"
+@@ -0,0 +1,55 @@
++commit 3538ece5f1c9b5298292d9d4749d672250f7fac8
++Author: NYQ3316 <yonghengqiu8@gmail.com>
++Date:   Mon Dec 7 22:37:19 2026 +0800
++
++    同步体感准备页线上快照
++---
++ "03_\344\273\243\347\240\201/src/workbench/data.js"   |   6 +++---
++ .../previews/page-preflight-locked-v138.png"          | Bin 0 -> 1176716 bytes
++ .../workbench/previews/page-preflight-ready-v138.png" | Bin 0 -> 1178573 bytes
++ .../previews/page-preflight-recognizing-v138.png"     | Bin 0 -> 1183608 bytes
++ .../workbench/previews/page-preflight-teams-v138.png" | Bin 0 -> 888820 bytes
++ 5 files changed, 3 insertions(+), 3 deletions(-)
++
++diff --git "a/03_\344\273\243\347\240\201/src/workbench/data.js" "b/03_\344\273\243\347\240\201/src/workbench/data.js"
++index f93e27b..6a5a7c3 100644
++--- "a/03_\344\273\243\347\240\201/src/workbench/data.js"
+++++ "b/03_\344\273\243\347\240\201/src/workbench/data.js"
++@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
++   };
++   // 页面预览使用对应 HTML 状态的快照，不在工作台重绘组件。
++   const lakePagePreview = (kind) => {
++-    const snapshots = {modes:'page01-modes-v126.png', grade:'page-grade-v126.png', rounds:'page-preflight-rounds-v133.png', target:'page-target-v137.png', players:'page-preflight-players-v133.png', ready:'page-preflight-ready-v133.png', recognizing:'page-preflight-recognizing-v133.png', locked:'page-preflight-locked-v133.png', teams:'page-preflight-teams-v133.png'};
+++    const snapshots = {modes:'page01-modes-v126.png', grade:'page-grade-v126.png', rounds:'page-preflight-rounds-v133.png', target:'page-target-v137.png', players:'page-preflight-players-v133.png', ready:'page-preflight-ready-v138.png', recognizing:'page-preflight-recognizing-v138.png', locked:'page-preflight-locked-v138.png', teams:'page-preflight-teams-v138.png'};
++     return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="游戏页面状态快照" loading="lazy" decoding="async">`;
++   };
++   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
++@@ -470,10 +470,10 @@ document.addEventListener('DOMContentLoaded', () => {
++       : page.id === 'PAGE-02' ? renderStates('题量配置', [['lake-rounds','题目数量',lakePagePreview('rounds'),'游戏 v1.33 线上实际页面快照。']])
++       : page.id === 'PAGE-04' ? renderStates('人数配置', [['lake-players','人数选择',lakePagePreview('players'),'游戏 v1.33 线上实际页面快照。']])
++       : page.id === 'PAGE-05' ? renderStates('体感准备', [
++-        ['ready-waiting','普通等待',lakePagePreview('ready'),'游戏 v1.33 线上实际画面。'],
+++        ['ready-waiting','普通等待',lakePagePreview('ready'),'游戏 v1.38 线上实际画面。'],
++         ['ready-recognizing','正在识别',lakePagePreview('recognizing'),'按键模拟识别，约 1 秒后自动锁定。'],
++         ['ready-locked','已锁定',lakePagePreview('locked'),'全员锁定前再次按键可撤回；知识抢答全员锁定后继续原流程。'],
++-        ['ready-teams','合伙分队',lakePagePreview('teams'),'游戏 v1.33 线上实际画面，红蓝两队各两人。']
+++        ['ready-teams','合伙分队',lakePagePreview('teams'),'游戏 v1.38 线上实际画面，红蓝两队各两人。']
++       ])
++       : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.37 线上实际页面状态快照。']])
++       : page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
++diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-locked-v138.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-locked-v138.png"
++new file mode 100644
++index 0000000..a7c2a44
++Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-locked-v138.png" differ
++diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-ready-v138.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-ready-v138.png"
++new file mode 100644
++index 0000000..626e38c
++Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-ready-v138.png" differ
++diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-recognizing-v138.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-recognizing-v138.png"
++new file mode 100644
++index 0000000..e888103
++Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-recognizing-v138.png" differ
++diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-teams-v138.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-teams-v138.png"
++new file mode 100644
++index 0000000..a8a9044
++Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/page-preflight-teams-v138.png" differ

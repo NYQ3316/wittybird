@@ -1,0 +1,39 @@
+commit 1f1b1aea9d930f0cf2fc825239d75ea9f1df0729
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 7 22:40:06 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 7 22:40:06 2026 +0800
+
+    对齐v138并复核已接入资源
+---
+ "03_\344\273\243\347\240\201/src/workbench/data.js"          | 2 +-
+ "03_\344\273\243\347\240\201/src/workbench/resource-data.js" | 6 ++----
+ 2 files changed, 3 insertions(+), 5 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/data.js" "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+index 971367a..bb3a97f 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+@@ -1,6 +1,6 @@
+ /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
+ const WORKBENCH_VERSION = '0.2.24';
+-const LIVE_GAME = { version: '1.37', label: '网页 PC v1.37', commit: '08db4ef 代码基线，部署状态以记录为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
++const LIVE_GAME = { version: '1.38', label: '网页 PC v1.38', commit: '2cc5f16 代码基线，部署状态以记录为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+ const PROJECT_META = {
+   name: '跳跃答题体感游戏',
+   gameVersion: LIVE_GAME.version,
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/resource-data.js" "b/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
+index d5b67b6..07cc5c7 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
+@@ -232,8 +232,6 @@ for (const resource of RESOURCES) {
+   if (['SCENE-LOBBY-LAKE','SCENE-TITLE-COVER'].includes(resource.id) || resource.id.startsWith('ICON-SUBJECT-')) resource.reviewBase = '8e8a9d89024d24c460cb4f6c10b03e0294731764';
+   // 公共湖景及倒计时音效已逐项核对线上引用，复核迁移后的路径与状态。
+   if (['SCENE-LOBBY-LAKE','AUD-TIMER-LOOP'].includes(resource.id)) resource.reviewBase = '752abe1a9b5fd6a1ce03c88c36fd6853d20d9e90';
+-  // 复核版本更新后的实际引用；其余未逐项核实的节点保持待确认。
+-  if (['SCENE-LOBBY-LAKE','AUD-TIMER-LOOP','ANIM-QUESTION-REVEAL'].includes(resource.id)) resource.reviewBase = 'eca736186e7cf1246cfffbcc13c95e9903466cc0';
+-  // 开场 Logo 和年级侧挂科目图标已核对代码引用及文件路径。
+-  if (resource.id === 'SCENE-TITLE-COVER' || resource.id.startsWith('ICON-SUBJECT-')) resource.reviewBase = 'da62b9a271d8f241981c5c8c81fda5e20db03eb0';
++  // v1.38 仅更改准备页标题及版本标识，上述已复核资源文件与用途不变。
++  if (['SCENE-LOBBY-LAKE','AUD-TIMER-LOOP','ANIM-QUESTION-REVEAL','SCENE-TITLE-COVER'].includes(resource.id) || resource.id.startsWith('ICON-SUBJECT-')) resource.reviewBase = 'a3925b54491aac073dd8e464c77c9e53f0ea1554';
+ }
