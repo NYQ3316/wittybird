@@ -125,10 +125,11 @@ const LakeLobby = (() => {
   }
 
   // 封面独占输入；持续按住用于开场的键，不会在主界面再次生效。
-  function cover(screen, coverNode, button, onFinish) {
+  function cover(screen, coverNode, button, onFinish, onStart) {
     const held = new Set();
     let phase = 'cover';
     let leaveTimer = null;
+    let generation = 0;
     const keyId = event => event.code && event.code !== 'Unidentified' ? event.code : (event.keyCode || event.key);
     const finish = () => {
       leaveTimer = null;
@@ -137,8 +138,13 @@ const LakeLobby = (() => {
       screen.inert = false;
       onFinish();
     };
-    const dismiss = () => {
+    const dismiss = async () => {
       if (phase !== 'cover') return;
+      phase = 'preparing';
+      const request = ++generation;
+      // 等主界面图片就绪后再离开封面，避免弱网切页出现空白。
+      await onStart();
+      if (request !== generation || phase !== 'preparing') return;
       phase = 'leaving';
       coverNode.dataset.leaving = '';
       if (reduced.matches) finish();
@@ -146,6 +152,7 @@ const LakeLobby = (() => {
     };
     // 仅恢复封面，不重建局前状态或清除已确认配置。
     const show = () => {
+      generation++;
       if (leaveTimer !== null) window.clearTimeout(leaveTimer);
       leaveTimer = null;
       phase = 'cover';

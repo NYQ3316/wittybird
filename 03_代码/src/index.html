@@ -276,8 +276,8 @@ body.touch.portrait #rotateHint{display:flex}
 </head>
 <body>
 <!-- 答题期间的秒表走时声：整段循环的真实音效，与 index.html 同目录。
-     预加载但不自动播放——浏览器自动播放策略要求用户交互后才可播，由 Sfx.startTimerLoop() 在作答开始时触发。 -->
-<audio id="timerSfx" src="timer-loop.mp3" loop preload="auto"></audio>
+     开场不预载，进入配置时提前加载，作答时播放。 -->
+<audio id="timerSfx" src="timer-loop.mp3" loop preload="none"></audio>
 <!-- 手机竖屏提醒：把手机横过来才能完整看到 16:9 的游戏画面 -->
 <div id="rotateHint">
   <div class="rotDevice"></div>
@@ -348,7 +348,7 @@ body.touch.portrait #rotateHint{display:flex}
 </div>
 
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
-<script src="./ui/lake-lobby.js"></script>
+<script src="./ui/lake-lobby.js?v=1.26"></script>
 <script>
 /* ============================================================
    跳跃答题体感游戏 · 单文件原型
@@ -1618,7 +1618,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.24',         // 1.24 = 版本号只显示在开场封面
+  VERSION: '1.26',         // 1.26 = 按使用时机分阶段加载资源
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
@@ -2267,7 +2267,17 @@ const Lobby = {
   init(game) {
     this.game = game;
     this.screen = $('lobbyScreen');
-    this.cover = LakeLobby.cover(this.screen,$('lakeCover'),$('lakeStart'),() => this.highlight());
+    this.cover = LakeLobby.cover(this.screen,$('lakeCover'),$('lakeStart'),() => this.highlight(), async () => {
+      // 首次开始才创建主界面；返回封面后继续使用原有状态。
+      if (this.screen.dataset.phase) return;
+      this.render();
+      const images = [...this.screen.querySelectorAll('img')];
+      await Promise.all(images.map(img => img.decode ? img.decode().catch(() => {}) :
+        (img.complete ? Promise.resolve() : new Promise(resolve => {
+          img.addEventListener('load',resolve,{once:true});
+          img.addEventListener('error',resolve,{once:true});
+        }))));
+    });
     this.screen.addEventListener('click', event => {
       const button = event.target.closest('button[data-action]');
       if (!button) return;
@@ -2282,7 +2292,6 @@ const Lobby = {
         case 'finish': this.finishSubjects(); break;
       }
     });
-    this.render();
   },
 
   // SVG/素材未交付前复用当前游戏小鸟，画在局前自己的画布，不改对局绘制。
@@ -2406,6 +2415,9 @@ const Lobby = {
     this.highlight();
   },
   enter() {
+    // 开始配置后提前准备计时音频，不占用开场资源带宽。
+    const timer = Sfx.getTimerEl();
+    if (timer && timer.preload === 'none') { timer.preload = 'auto'; timer.load(); }
     this.replay = false;
     this.page = 'setup';
     this.step = 0;
