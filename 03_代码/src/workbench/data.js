@@ -1,6 +1,6 @@
 /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
 const WORKBENCH_VERSION = '0.2.24';
-const LIVE_GAME = { version: '1.37', label: '网页 PC v1.37', commit: '08db4ef 代码基线，部署状态以记录为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+const LIVE_GAME = { version: '1.38', label: '网页 PC v1.38', commit: '2cc5f16 代码基线，部署状态以记录为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: LIVE_GAME.version,

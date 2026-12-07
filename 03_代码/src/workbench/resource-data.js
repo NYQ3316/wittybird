@@ -232,8 +232,6 @@ for (const resource of RESOURCES) {
   if (['SCENE-LOBBY-LAKE','SCENE-TITLE-COVER'].includes(resource.id) || resource.id.startsWith('ICON-SUBJECT-')) resource.reviewBase = '8e8a9d89024d24c460cb4f6c10b03e0294731764';
   // 公共湖景及倒计时音效已逐项核对线上引用，复核迁移后的路径与状态。
   if (['SCENE-LOBBY-LAKE','AUD-TIMER-LOOP'].includes(resource.id)) resource.reviewBase = '752abe1a9b5fd6a1ce03c88c36fd6853d20d9e90';
-  // 复核版本更新后的实际引用；其余未逐项核实的节点保持待确认。
-  if (['SCENE-LOBBY-LAKE','AUD-TIMER-LOOP','ANIM-QUESTION-REVEAL'].includes(resource.id)) resource.reviewBase = 'eca736186e7cf1246cfffbcc13c95e9903466cc0';
-  // 开场 Logo 和年级侧挂科目图标已核对代码引用及文件路径。
-  if (resource.id === 'SCENE-TITLE-COVER' || resource.id.startsWith('ICON-SUBJECT-')) resource.reviewBase = 'da62b9a271d8f241981c5c8c81fda5e20db03eb0';
+  // v1.38 仅更改准备页标题及版本标识，上述已复核资源文件与用途不变。
+  if (['SCENE-LOBBY-LAKE','AUD-TIMER-LOOP','ANIM-QUESTION-REVEAL','SCENE-TITLE-COVER'].includes(resource.id) || resource.id.startsWith('ICON-SUBJECT-')) resource.reviewBase = 'a3925b54491aac073dd8e464c77c9e53f0ea1554';
 }
