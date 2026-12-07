@@ -99,7 +99,7 @@ const LIVE_LOBBY_UI = {
   'PAGE-02': 'v1.33 使用正式 PNG 数字卡；12／24／36／60 题，默认 24 题。',
   'PAGE-03': 'v1.21 代码改用正式 PNG 年级卡及科目图标，最多四张完整卡片、焦点卡侧挂实际题库学科；配音未接入，线上验收待完成。',
   'PAGE-04': 'v1.33 使用正式 PNG 数字卡；知识抢答 1～4 人、冲顶 2～4 人，均默认 4 人。',
-  'PAGE-05': 'v1.33 使用正式 PNG；Q／R／U／P 按键模拟识别，约 1 秒锁定，再按撤回。全员锁定后停留准备页；真实摄像与体感未接入。',
+  'PAGE-05': 'v1.34 使用正式 PNG；Q／R／U／P 按键模拟识别，约 1 秒锁定，再按撤回。知识抢答全员锁定后首次进入选科，重开直接进入对局；其他模式尚未接入对局。真实摄像与体感未接入。',
   'PAGE-06': '按键跳选滚动科目砖，选中砖移出队列；可提前结束。真机、正式 G0／G2 与落位动作未接入。',
   'PAGE-07': 'v1.32 接入暖金决胜与全错轮结束提示；题型组件移除，题干与答案同步入场后计时 6 秒。真实拍摄、配音及正式角色序列帧未接入。',
   'PAGE-11': '知识抢答重开保留题数、年级、人数及科目，只重做准备；返回恢复模式焦点。',
@@ -111,8 +111,8 @@ const UI_PAGE_OVERVIEW = [
   { id: 'PAGE-02', title: '题目数量选择', type: '配置页', modes: '知识抢答', status: '已存在', preview: 'options', path: '确认知识抢答 → 选择题数 → 起始年级', note: '独立配置页；不设计题量不足提示或自动降档。', source: `${UI_SOURCES.setup} §3.1` },
   { id: 'PAGE-03', title: '起始年级选择', type: '配置页', modes: '四模式共用', status: '已存在', preview: 'grades', path: '进入年级配置 → 确认 → 按模式到人数选择或体感准备', note: '年级卡及科目图标使用正式 PNG，代码接入线上待验收；正式配音开关仍待做。', source: `${UI_SOURCES.setup} §3.3；${UI_SOURCES.school} §3.1；${UI_SOURCES.questions} §4` },
   { id: 'PAGE-04', title: '人数选择', type: '配置页', modes: '冲顶、知识抢答', status: '已存在', preview: 'players', path: '确认起始年级 → 确认人数 → 体感准备', note: '升学固定一人，合伙固定四人，均不经过人数选择页。', source: `${UI_SOURCES.setup} §3.5` },
-  { id: 'PAGE-05', title: '体感准备', type: '独立页面', modes: '四模式共用', status: '已存在', preview: 'ready', path: '最后一个配置页 → 按键模拟识别 → 约 1 秒锁定 → 全员锁定后停留', note: '按已确认原型流程，当前自然入口不进入选科或对局；重开也停留准备页。真机摄像与体感待移植。不设分队或角色选择页。', source: `${UI_SOURCES.setup} §4–7` },
-  { id: 'PAGE-06', title: '体感选科', type: '互动场景', modes: '知识抢答', status: '部分存在', preview: 'subjects', path: '选科代码已存在；v1.33 自然流程停留准备页，暂不能进入', note: '原有 PC 跳选与对局代码保留，但当前入口未贯通。每人最多一科；无人选时随机一科，提前完成只保留已选，均为 PC 原型口径。正式路径为 G0 → G1 → G2 跳选；重复与未选满的正式规则待定。', source: `${UI_SOURCES.setup} §3.4、§7；${UI_SOURCES.animation} §2、§4` },
+  { id: 'PAGE-05', title: '体感准备', type: '独立页面', modes: '四模式共用', status: '已存在', preview: 'ready', path: '最后一个配置页 → 按键模拟识别 → 约 1 秒锁定 → 知识抢答首次选科／重开进局', note: '知识抢答恢复原有跳转；其他模式对局尚未接入。真机摄像与体感待移植。不设分队或角色选择页。', source: `${UI_SOURCES.setup} §4–7` },
+  { id: 'PAGE-06', title: '体感选科', type: '互动场景', modes: '知识抢答', status: '部分存在', preview: 'subjects', path: '知识抢答首次全员锁定 → 跳跃顶选科目 → 开场卡片 → 首题', note: '每人最多一科；无人选时随机一科，提前完成只保留已选，均为 PC 原型口径。正式路径为 G0 → G1 → G2 跳选；重复与未选满的正式规则待定。', source: `${UI_SOURCES.setup} §3.4、§7；${UI_SOURCES.animation} §2、§4` },
   { id: 'PAGE-07', title: '知识抢答对局', type: '游戏场景', modes: '知识抢答', status: '已存在', preview: 'game', path: '开局或换关 → 题干自动朗读并出题／作答／揭晓 → 下一题、换关或冠军表演', note: '题干栏可显示文字；配图题在题干下方预留独立大图区，按比例完整显示，不挤占计时和答案区。答案方块显示文字及可选辅助图片。题目出现后自动播一次预录题干音频，朗读计入计时，不提供重播；v1.16 有题干先显示、约 0.5 秒后答案块按 45ms 错落弹出的程序动效，也有答题结果反馈。v1.19 已接入独立大图区、计数图、纯图选项及文字附图能力；题干朗读尚未接入。倒计时及答题音效不等同题干配音。', source: `${UI_SOURCES.quiz} §2、§6–7；${UI_SOURCES.questions} §3–4、§6–7；${UI_SOURCES.base} DROP/SETTLE` },
   { id: 'PAGE-08', title: '冲顶大战对局', type: '游戏场景', modes: '答题冲顶', status: '缺失', preview: 'summit', path: '台阶答题 → 同题全员落稳后判胜 → 下一题或胜负表演', note: '含台阶、全员同屏镜头、级数、起步引导及距目标 2／1 级提示。同题多人达标并列第一，不按跳跃先后或识别速度分胜负。', source: `${UI_SOURCES.summit} §4–5、§7–9；${UI_SOURCES.end} §5.2` },
   { id: 'PAGE-09', title: '合伙竞答对局', type: '游戏场景', modes: '合伙竞答', status: '缺失', preview: 'teams', path: '四人准备完成 → 同题统一结算 → 下一题、决胜提示或胜负表演', note: '生命、拳头、抵消、救援复活、掉落和持续决胜标识是页内状态。第 25 题起正常未撞掉的正确方块可掉落伤人；识别断流按共用稿不撞不受伤。', source: `${UI_SOURCES.teams} §5–7、§9–12；${UI_SOURCES.end} 第四节「体感断流」` },
@@ -193,7 +193,7 @@ const REQUIREMENT_TREE = [
     ['知识抢答体感选科', '部分实现', 'PC 已接键盘滚动跳选；每人最多一科、已选移出、无人选随机一科。正式流程、动作和真机未接入。'],
     ['其他模式默认全部科目', '未实现', '三模式不单独选科，但对局及全科筛题尚未接入。'],
     ['合伙竞答固定分队', '已实现', 'PC 准备页固定 1P／2P 红组、3P／4P 蓝组；对局未开放。'],
-    ['体感识别、准备与人数门槛', '部分实现', 'PC 以 Q／R／U／P 按键模拟，约 1 秒自动锁定，再按撤回；全员锁定后停留准备页。真机待移植。'],
+    ['体感识别、准备与人数门槛', '部分实现', 'PC 以 Q／R／U／P 按键模拟，约 1 秒自动锁定，再按撤回；知识抢答全员锁定后继续原流程。真机待移植。'],
     ['按位置自动分配不重复角色', '待确认', 'PC 原型按站位分配四色小鸟；正式配色对应关系待定。'],
     ['局前返回与已选配置保留', '已实现', '支持逐级后退并保留配置；从选科回到准备时清除当次已选科目。']
   ] },
@@ -221,7 +221,7 @@ const REQUIREMENT_TREE = [
     ['成绩展示、下一题与关卡过场', '已实现'], ['各模式结束后进入对应结果流程', '部分实现', '当前只有竞技结果流程']
   ] },
   { title: '5. 知识抢答（竞技模式）', items: [
-    ['知识抢答人数、题数及筛题配置', '部分实现', '可选择题数、年级与人数；原有选科及筛题代码保留，v1.33 自然流程停在准备页，暂不能进入选科或对局。'],
+    ['知识抢答人数、题数及筛题配置', '已实现', '独立选择题数、年级与人数；首次准备后跳选科目，配置传入对局。'],
     ['正确机会分配与单人陷阱轮', '已实现', '多人先定轮型配额并全局洗牌，再优先分给累计正确位最少者；完整合法局末机会相等，局中差最多 1。单人随机 3～6 个陷阱轮'],
     ['得分、连对及决胜倍率', '已实现', '答对 +10、答错 −5、不跳 0 且不清连对；连对第 3／5／8 次起 ×1.2／1.5／2；个人最后 3 次正确机会额外 ×2，不等于最后 3 题'],
     ['开场、换关与揭晓节奏', '已实现', 'v1.16 开场约 1.2 秒、每跨 12 题换关约 2.6 秒、单题结果约 1.5 秒；真实局长待实测'],
@@ -472,7 +472,7 @@ document.addEventListener('DOMContentLoaded', () => {
       : page.id === 'PAGE-05' ? renderStates('体感准备', [
         ['ready-waiting','普通等待',lakePagePreview('ready'),'游戏 v1.33 线上实际画面。'],
         ['ready-recognizing','正在识别',lakePagePreview('recognizing'),'按键模拟识别，约 1 秒后自动锁定。'],
-        ['ready-locked','已锁定',lakePagePreview('locked'),'再次按键可撤回；全员锁定后仍停留准备页。'],
+        ['ready-locked','已锁定',lakePagePreview('locked'),'全员锁定前再次按键可撤回；知识抢答全员锁定后继续原流程。'],
         ['ready-teams','合伙分队',lakePagePreview('teams'),'游戏 v1.33 线上实际画面，红蓝两队各两人。']
       ])
       : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.26 实际页面状态快照。']])
@@ -492,7 +492,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const count = group.stages.reduce((total, stage) => total + stage.pages.length, 0);
     const step = (id) => `<button type="button" data-ui-jump="${id}">${uiPageById.get(id).title}</button>`;
     const steps = group.setup ? [...group.setup.map(step), step('PAGE-19'), uiPageById.has(group.openingNext) ? step(group.openingNext) : `<span>${group.openingNext}</span>`] : [];
-    const setup = steps.length ? `<div class="ui-mode-path"><strong>正式开局顺序</strong>${steps.join('<span aria-hidden="true">›</span>')}</div><div class="ui-mode-path"><strong>PC 已上线</strong><span>${group.id === 'quiz' ? '配置 → 准备 → 全员锁定后停留；选科和对局代码保留，当前自然入口未贯通。重开也停留准备页。' : '配置 → 准备 → 全员锁定后停留；尚未接入对局。'}</span></div>` : '';
+    const setup = steps.length ? `<div class="ui-mode-path"><strong>正式开局顺序</strong>${steps.join('<span aria-hidden="true">›</span>')}</div><div class="ui-mode-path"><strong>PC 已上线</strong><span>${group.id === 'quiz' ? '配置 → 准备 → 全员锁定 → 首次跳选科目 → 首题；重开跳过配置和选科。' : '配置 → 准备；尚未接入对局。'}</span></div>` : '';
     const stages = group.stages.map((stage) => `<section class="ui-stage"><h3>${stage.title}</h3><div class="ui-group-pages">${stage.pages.map((id) => renderUiPage(uiPageById.get(id))).join('')}</div></section>`).join('');
     // 四种状态独立计数，不把部分存在或待确认算作已存在。
     const counts = Object.fromEntries(['已存在', '部分存在', '缺失', '待确认'].map(status => [status, group.stages.flatMap(stage => stage.pages).filter(id => uiPageById.get(id).status === status).length]));

@@ -1654,7 +1654,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.33',         // 1.33 = 接入局前人数与体感准备原型
+  VERSION: '1.34',         // 1.34 = 恢复准备完成后的知识抢答流程
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
@@ -2510,7 +2510,7 @@ const Lobby = {
     this.render();
   },
 
-  // 按原型模拟进框识别；再次按同键离框，全员锁定后停留。
+  // 按原型模拟进框识别；再次按同键离框，知识抢答全员锁定后继续原流程。
   updateReady() {
     this.screen.querySelectorAll('[data-action="ready"]').forEach(button => {
       const i = Number(button.dataset.index);
@@ -2533,6 +2533,11 @@ const Lobby = {
       this.readyTimers.delete(i);
       if (this.page !== 'setup' || this.current() !== 'ready' || !this.recognized.has(i)) return;
       this.recognized.delete(i); this.ready.add(i); this.updateReady();
+      // 仅知识抢答已有后续流程；重开复用上局配置。
+      if (this.ready.size === this.config().players && this.mode === QUIZ_MODE) {
+        if (this.replay) this.startQuiz(this.lastGame);
+        else this.beginSubjects();
+      }
     },1000);
     this.readyTimers.set(i,timer);
   },
