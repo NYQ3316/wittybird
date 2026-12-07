@@ -232,6 +232,6 @@ for (const resource of RESOURCES) {
   if (['SCENE-LOBBY-LAKE','SCENE-TITLE-COVER'].includes(resource.id) || resource.id.startsWith('ICON-SUBJECT-')) resource.reviewBase = '8e8a9d89024d24c460cb4f6c10b03e0294731764';
   // 公共湖景及倒计时音效已逐项核对线上引用，复核迁移后的路径与状态。
   if (['SCENE-LOBBY-LAKE','AUD-TIMER-LOOP'].includes(resource.id)) resource.reviewBase = '752abe1a9b5fd6a1ce03c88c36fd6853d20d9e90';
-  // v1.36 已核对题干与答案同步入场；正式动作素材仍未交付。
-  if (resource.id === 'ANIM-QUESTION-REVEAL') resource.reviewBase = '89d78b13f3279a88a6ae3bd54bb62d688d6abf69';
+  // 复核版本更新后的实际引用；其余未逐项核实的节点保持待确认。
+  if (['SCENE-LOBBY-LAKE','AUD-TIMER-LOOP','ANIM-QUESTION-REVEAL'].includes(resource.id)) resource.reviewBase = 'eca736186e7cf1246cfffbcc13c95e9903466cc0';
 }
