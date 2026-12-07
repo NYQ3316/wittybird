@@ -1,0 +1,37 @@
+commit 731490b9255f3596f442fe42b01abcd04bff275e
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 7 22:34:07 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 7 22:34:07 2026 +0800
+
+    同步v137基线并复核公共资源
+---
+ "03_\344\273\243\347\240\201/src/workbench/data.js"          | 2 +-
+ "03_\344\273\243\347\240\201/src/workbench/resource-data.js" | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/data.js" "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+index c0aed48..5c05c77 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+@@ -1,6 +1,6 @@
+ /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
+ const WORKBENCH_VERSION = '0.2.24';
+-const LIVE_GAME = { version: '1.36', label: '网页 PC v1.36', commit: 'ff588e4 代码基线', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
++const LIVE_GAME = { version: '1.37', label: '网页 PC v1.37', commit: '08db4ef 代码基线，部署状态以记录为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+ const PROJECT_META = {
+   name: '跳跃答题体感游戏',
+   gameVersion: LIVE_GAME.version,
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/resource-data.js" "b/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
+index 2a3922a..12c3cb2 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
+@@ -232,6 +232,6 @@ for (const resource of RESOURCES) {
+   if (['SCENE-LOBBY-LAKE','SCENE-TITLE-COVER'].includes(resource.id) || resource.id.startsWith('ICON-SUBJECT-')) resource.reviewBase = '8e8a9d89024d24c460cb4f6c10b03e0294731764';
+   // 公共湖景及倒计时音效已逐项核对线上引用，复核迁移后的路径与状态。
+   if (['SCENE-LOBBY-LAKE','AUD-TIMER-LOOP'].includes(resource.id)) resource.reviewBase = '752abe1a9b5fd6a1ce03c88c36fd6853d20d9e90';
+-  // v1.36 已核对题干与答案同步入场；正式动作素材仍未交付。
+-  if (resource.id === 'ANIM-QUESTION-REVEAL') resource.reviewBase = '89d78b13f3279a88a6ae3bd54bb62d688d6abf69';
++  // 复核版本更新后的实际引用；其余未逐项核实的节点保持待确认。
++  if (['SCENE-LOBBY-LAKE','AUD-TIMER-LOOP','ANIM-QUESTION-REVEAL'].includes(resource.id)) resource.reviewBase = 'eca736186e7cf1246cfffbcc13c95e9903466cc0';
+ }

@@ -1,0 +1,229 @@
+commit eca736186e7cf1246cfffbcc13c95e9903466cc0
+Merge: e17adb3 08db4ef
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 7 22:24:27 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 7 22:24:27 2026 +0800
+
+    Merge remote-tracking branch 'origin/main' into HEAD
+---
+ "03_\344\273\243\347\240\201/src/index.html"       |   6 +-
+ .../src/ui/lake-lobby.css"                         |   7 ++
+ "03_\344\273\243\347\240\201/src/ui/lake-lobby.js" |   3 +-
+ .../src/workbench/data.js"                         |   4 +-
+ .../src/workbench/previews/page-target-v137.png"   | Bin 0 -> 975532 bytes
+ ...7\260\351\230\266\345\277\253\347\205\247.diff" |  36 ++++++++++
+ ...7\260\351\230\266\345\257\271\351\275\220.diff" |  74 +++++++++++++++++++++
+ 7 files changed, 124 insertions(+), 6 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 7fe916c..134e589 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -310,7 +310,7 @@ body.touch.portrait #rotateHint{display:flex}
+ #rotateHint h2{font-size:23px;margin:0 0 12px}
+ #rotateHint p{font-size:15px;color:#b5d4f4;margin:5px 0;line-height:1.7}
+ </style>
+-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.36">
++<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.37">
+ </head>
+ <body>
+ <!-- 答题期间的秒表走时声使用公共音效。
+@@ -384,7 +384,7 @@ body.touch.portrait #rotateHint{display:flex}
+ </div>
+ 
+ <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
+-<script src="./ui/lake-lobby.js?v=1.36"></script>
++<script src="./ui/lake-lobby.js?v=1.37"></script>
+ <script>
+ /* ============================================================
+    跳跃答题体感游戏 · 单文件原型
+@@ -1654,7 +1654,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.36',         // 1.36 = 统一游戏资源引用与加载优化
++  VERSION: '1.37',         // 1.37 = 统一目标台阶页与数字配置页的对齐
+                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
+                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
+                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+index 9b277c9..112f284 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+@@ -120,6 +120,13 @@
+ .lake-count .lake-option{width:356px;height:324px;flex:0 0 356px;gap:0}
+ .lake-count .lake-option[aria-checked='true']{transform:none}
+ .lake-count-card{inset:-8px}.lake-count .lake-number{font-size:120px}
++/* 目标台阶沿用独有卡面与文案，对齐数字配置页标题、卡组和焦点底沿。 */
++.lake-setup[data-kind='target']{display:block;padding:0}
++.lake-setup[data-kind='target'] .lake-head{position:absolute;inset:131px 0 auto;gap:18px}
++#lobbyScreen .lake-setup[data-kind='target'] .lake-mode{min-height:55px;font-size:36px;letter-spacing:0}
++#lobbyScreen .lake-setup[data-kind='target'] .lake-head h1{font-size:82px;line-height:94px}
++.lake-setup[data-kind='target'] .lake-options{position:absolute;left:0;top:380px}
++.lake-setup[data-kind='target'] .lake-option[aria-checked='true']{transform:none}
+ /* 准备页素材按原始画布布局，状态只改变窗口与文字。 */
+ .lake-ready{text-align:center;font-family:'Microsoft YaHei UI','Microsoft YaHei',sans-serif}
+ #lobbyScreen .lake-ready-title{position:absolute;top:94px;left:0;right:0;margin:0;color:#03073d;font-size:58px;font-weight:900;line-height:1.25}
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+index fdfa2c8..d0c6a92 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+@@ -90,7 +90,8 @@ const LakeLobby = (() => {
+   // 交接焦点时从当前帧接续回弹，连按不会排队。
+   function bounce(card, from, entering) {
+     for (const motion of card.getAnimations()) motion.cancel();
+-    const count = card.closest('.lake-count');
++    // 数字配置页焦点回弹结束后统一回到原位。
++    const count = card.closest('.lake-count, .lake-setup[data-kind="target"]');
+     const to = entering && !count ? 'translateY(-11px) scale(1.018)' : 'translateY(0) scale(1)';
+     card.animate(entering ? [
+       {transform:from,offset:0}, {transform:'translateY(3px) scale(1.022,.93)',offset:.16},
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/data.js" "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+index f5d1068..c0aed48 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
+   };
+   // 页面预览使用对应 HTML 状态的快照，不在工作台重绘组件。
+   const lakePagePreview = (kind) => {
+-    const snapshots = {modes:'page01-modes-v126.png', grade:'page-grade-v126.png', rounds:'page-preflight-rounds-v133.png', target:'page-target-v126.png', players:'page-preflight-players-v133.png', ready:'page-preflight-ready-v133.png', recognizing:'page-preflight-recognizing-v133.png', locked:'page-preflight-locked-v133.png', teams:'page-preflight-teams-v133.png'};
++    const snapshots = {modes:'page01-modes-v126.png', grade:'page-grade-v126.png', rounds:'page-preflight-rounds-v133.png', target:'page-target-v137.png', players:'page-preflight-players-v133.png', ready:'page-preflight-ready-v133.png', recognizing:'page-preflight-recognizing-v133.png', locked:'page-preflight-locked-v133.png', teams:'page-preflight-teams-v133.png'};
+     return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="游戏页面状态快照" loading="lazy" decoding="async">`;
+   };
+   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
+@@ -475,7 +475,7 @@ document.addEventListener('DOMContentLoaded', () => {
+         ['ready-locked','已锁定',lakePagePreview('locked'),'全员锁定前再次按键可撤回；知识抢答全员锁定后继续原流程。'],
+         ['ready-teams','合伙分队',lakePagePreview('teams'),'游戏 v1.33 线上实际画面，红蓝两队各两人。']
+       ])
+-      : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.26 实际页面状态快照。']])
++      : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.37 线上实际页面状态快照。']])
+       : page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
+       : page.id === 'PAGE-07' ? renderStates('共用题面', questionVariants) + renderStates('多人识别', interruptionVariants) : '';
+     const links = [
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/page-target-v137.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/page-target-v137.png"
+new file mode 100644
+index 0000000..82926a2
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/page-target-v137.png" differ
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\217\220\344\272\244\345\267\256\345\274\202\350\256\260\345\275\225/20261207_workbuddy_\345\220\214\346\255\245\347\233\256\346\240\207\345\217\260\351\230\266\345\277\253\347\205\247.diff" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\217\220\344\272\244\345\267\256\345\274\202\350\256\260\345\275\225/20261207_workbuddy_\345\220\214\346\255\245\347\233\256\346\240\207\345\217\260\351\230\266\345\277\253\347\205\247.diff"
+new file mode 100644
+index 0000000..0eba6b2
+--- /dev/null
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\217\220\344\272\244\345\267\256\345\274\202\350\256\260\345\275\225/20261207_workbuddy_\345\220\214\346\255\245\347\233\256\346\240\207\345\217\260\351\230\266\345\277\253\347\205\247.diff"
+@@ -0,0 +1,36 @@
++commit af97b3b31352c0e601b823c7cc4051c65179b960
++Author: NYQ3316 <yonghengqiu8@gmail.com>
++Date:   Mon Dec 7 22:22:21 2026 +0800
++
++    同步目标台阶线上状态快照
++---
++ "03_\344\273\243\347\240\201/src/workbench/data.js"    |   4 ++--
++ .../src/workbench/previews/page-target-v137.png"       | Bin 0 -> 975532 bytes
++ 2 files changed, 2 insertions(+), 2 deletions(-)
++
++diff --git "a/03_\344\273\243\347\240\201/src/workbench/data.js" "b/03_\344\273\243\347\240\201/src/workbench/data.js"
++index d4e2f7d..f93e27b 100644
++--- "a/03_\344\273\243\347\240\201/src/workbench/data.js"
+++++ "b/03_\344\273\243\347\240\201/src/workbench/data.js"
++@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
++   };
++   // 页面预览使用对应 HTML 状态的快照，不在工作台重绘组件。
++   const lakePagePreview = (kind) => {
++-    const snapshots = {modes:'page01-modes-v126.png', grade:'page-grade-v126.png', rounds:'page-preflight-rounds-v133.png', target:'page-target-v126.png', players:'page-preflight-players-v133.png', ready:'page-preflight-ready-v133.png', recognizing:'page-preflight-recognizing-v133.png', locked:'page-preflight-locked-v133.png', teams:'page-preflight-teams-v133.png'};
+++    const snapshots = {modes:'page01-modes-v126.png', grade:'page-grade-v126.png', rounds:'page-preflight-rounds-v133.png', target:'page-target-v137.png', players:'page-preflight-players-v133.png', ready:'page-preflight-ready-v133.png', recognizing:'page-preflight-recognizing-v133.png', locked:'page-preflight-locked-v133.png', teams:'page-preflight-teams-v133.png'};
++     return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="游戏页面状态快照" loading="lazy" decoding="async">`;
++   };
++   /* 同一页面的各状态独立预览，保持唯一锚点以便引用和计数。 */
++@@ -475,7 +475,7 @@ document.addEventListener('DOMContentLoaded', () => {
++         ['ready-locked','已锁定',lakePagePreview('locked'),'全员锁定前再次按键可撤回；知识抢答全员锁定后继续原流程。'],
++         ['ready-teams','合伙分队',lakePagePreview('teams'),'游戏 v1.33 线上实际画面，红蓝两队各两人。']
++       ])
++-      : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.26 实际页面状态快照。']])
+++      : page.id === 'PAGE-17' ? renderStates('目标配置', [['lake-target','目标台阶数',lakePagePreview('target'),'游戏 v1.37 线上实际页面状态快照。']])
++       : page.id === 'PAGE-03' ? renderStates('局前配置', setupVariants)
++       : page.id === 'PAGE-07' ? renderStates('共用题面', questionVariants) + renderStates('多人识别', interruptionVariants) : '';
++     const links = [
++diff --git "a/03_\344\273\243\347\240\201/src/workbench/previews/page-target-v137.png" "b/03_\344\273\243\347\240\201/src/workbench/previews/page-target-v137.png"
++new file mode 100644
++index 0000000..82926a2
++Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/workbench/previews/page-target-v137.png" differ
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\217\220\344\272\244\345\267\256\345\274\202\350\256\260\345\275\225/20261207_workbuddy_\347\273\237\344\270\200\347\233\256\346\240\207\345\217\260\351\230\266\345\257\271\351\275\220.diff" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\217\220\344\272\244\345\267\256\345\274\202\350\256\260\345\275\225/20261207_workbuddy_\347\273\237\344\270\200\347\233\256\346\240\207\345\217\260\351\230\266\345\257\271\351\275\220.diff"
+new file mode 100644
+index 0000000..2649e4c
+--- /dev/null
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\217\220\344\272\244\345\267\256\345\274\202\350\256\260\345\275\225/20261207_workbuddy_\347\273\237\344\270\200\347\233\256\346\240\207\345\217\260\351\230\266\345\257\271\351\275\220.diff"
+@@ -0,0 +1,74 @@
++commit 594f5efba8abec42ae08926bcf07c9cdbbf5b664
++Author: NYQ3316 <yonghengqiu8@gmail.com>
++Date:   Mon Dec 7 22:20:15 2026 +0800
++
++    统一目标台阶配置页面对齐
++---
++ "03_\344\273\243\347\240\201/src/index.html"        | 6 +++---
++ "03_\344\273\243\347\240\201/src/ui/lake-lobby.css" | 7 +++++++
++ "03_\344\273\243\347\240\201/src/ui/lake-lobby.js"  | 3 ++-
++ 3 files changed, 12 insertions(+), 4 deletions(-)
++
++diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
++index 7fe916c..134e589 100644
++--- "a/03_\344\273\243\347\240\201/src/index.html"
+++++ "b/03_\344\273\243\347\240\201/src/index.html"
++@@ -310,7 +310,7 @@ body.touch.portrait #rotateHint{display:flex}
++ #rotateHint h2{font-size:23px;margin:0 0 12px}
++ #rotateHint p{font-size:15px;color:#b5d4f4;margin:5px 0;line-height:1.7}
++ </style>
++-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.36">
+++<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.37">
++ </head>
++ <body>
++ <!-- 答题期间的秒表走时声使用公共音效。
++@@ -384,7 +384,7 @@ body.touch.portrait #rotateHint{display:flex}
++ </div>
++ 
++ <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
++-<script src="./ui/lake-lobby.js?v=1.36"></script>
+++<script src="./ui/lake-lobby.js?v=1.37"></script>
++ <script>
++ /* ============================================================
++    跳跃答题体感游戏 · 单文件原型
++@@ -1654,7 +1654,7 @@ const CFG = {
++   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
++ 
++   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
++-  VERSION: '1.36',         // 1.36 = 统一游戏资源引用与加载优化
+++  VERSION: '1.37',         // 1.37 = 统一目标台阶页与数字配置页的对齐
++                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
++                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
++                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
++diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
++index 9b277c9..112f284 100644
++--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
++@@ -120,6 +120,13 @@
++ .lake-count .lake-option{width:356px;height:324px;flex:0 0 356px;gap:0}
++ .lake-count .lake-option[aria-checked='true']{transform:none}
++ .lake-count-card{inset:-8px}.lake-count .lake-number{font-size:120px}
+++/* 目标台阶沿用独有卡面与文案，对齐数字配置页标题、卡组和焦点底沿。 */
+++.lake-setup[data-kind='target']{display:block;padding:0}
+++.lake-setup[data-kind='target'] .lake-head{position:absolute;inset:131px 0 auto;gap:18px}
+++#lobbyScreen .lake-setup[data-kind='target'] .lake-mode{min-height:55px;font-size:36px;letter-spacing:0}
+++#lobbyScreen .lake-setup[data-kind='target'] .lake-head h1{font-size:82px;line-height:94px}
+++.lake-setup[data-kind='target'] .lake-options{position:absolute;left:0;top:380px}
+++.lake-setup[data-kind='target'] .lake-option[aria-checked='true']{transform:none}
++ /* 准备页素材按原始画布布局，状态只改变窗口与文字。 */
++ .lake-ready{text-align:center;font-family:'Microsoft YaHei UI','Microsoft YaHei',sans-serif}
++ #lobbyScreen .lake-ready-title{position:absolute;top:94px;left:0;right:0;margin:0;color:#03073d;font-size:58px;font-weight:900;line-height:1.25}
++diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
++index fdfa2c8..d0c6a92 100644
++--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
++@@ -90,7 +90,8 @@ const LakeLobby = (() => {
++   // 交接焦点时从当前帧接续回弹，连按不会排队。
++   function bounce(card, from, entering) {
++     for (const motion of card.getAnimations()) motion.cancel();
++-    const count = card.closest('.lake-count');
+++    // 数字配置页焦点回弹结束后统一回到原位。
+++    const count = card.closest('.lake-count, .lake-setup[data-kind="target"]');
++     const to = entering && !count ? 'translateY(-11px) scale(1.018)' : 'translateY(0) scale(1)';
++     card.animate(entering ? [
++       {transform:from,offset:0}, {transform:'translateY(3px) scale(1.022,.93)',offset:.16},
