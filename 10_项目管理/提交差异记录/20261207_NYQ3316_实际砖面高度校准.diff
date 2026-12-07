@@ -1,0 +1,33 @@
+commit 9ecd7f324a2ecd31d3fbadde66e7d9a33cb02481 (HEAD, origin/main, origin/HEAD)
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 7 15:55:20 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 7 15:55:20 2026 +0800
+
+    按实际砖面高度校准撞击
+---
+ 03_代码/src/index.html | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/03_代码/src/index.html b/03_代码/src/index.html
+index 119d60b..d4586f2 100644
+--- a/03_代码/src/index.html
++++ b/03_代码/src/index.html
+@@ -1641,7 +1641,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.28',         // 1.28 = 校准正式小鸟撞砖位置
++  VERSION: '1.29',         // 1.29 = 按答案砖实际高度校准撞击
+                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
+                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
+                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
+@@ -3973,7 +3973,7 @@ const Game = {
+       const sizes = [162.4,161,159.2,184.1], tops = [499.2,500,497.4,477.9];
+       const t = (now - this.jumpAt[i]) / CFG.JUMP_MS;
+       // 按各角色 PNG 的透明边界校准，使最高点接触答案砖底沿。
+-      const contactLift = [83.9578125, 85.66015625, 83.3078125, 84.8677734375];
++      const contactLift = [96.9578125, 98.66015625, 96.3078125, 97.8677734375];
+       const lift = t >= 0 && t <= 1 ? contactLift[i] * Math.sin(Math.PI * t) : 0;
+       ctx.drawImage(img, this.playerX(i) - sizes[i] / 2, tops[i] - lift, sizes[i], sizes[i]);
+       return;
