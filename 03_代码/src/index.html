@@ -23,13 +23,16 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 #stage.quiz-active #questionBar{left:0;top:0;transform:none;width:1280px;height:230px;background:none;box-shadow:none;padding:0}
 #stage.quiz-active #questionBar::before{content:'';position:absolute;left:229px;top:0;width:823px;height:60px;background:url('assets/ui/page-07/quiz-drawer.png') center/100% 100% no-repeat;z-index:2}
 #stage.quiz-active #qRound,#stage.quiz-active #qSubject,#stage.quiz-active #qType{position:absolute;top:0;height:58px;display:flex;align-items:center;justify-content:center;color:#40586b;font-weight:800;font-size:25px;z-index:3;margin:0}
-#stage.quiz-active #qRound{left:231px;width:240px}#stage.quiz-active #qSubject{left:471px;width:323px}#stage.quiz-active #qType{left:794px;width:256px}
-#stage.quiz-active #quizWindow{position:absolute;left:236px;top:54px;width:808px;height:176px;overflow:hidden}
-#stage.quiz-active #quizPaper{position:absolute;left:14px;top:0;width:781px;height:164px;background:url('assets/ui/page-07/quiz-question-panel.png') center/100% 100% no-repeat}
-#stage.quiz-active #qStem{position:absolute;left:30px;top:0;width:721px;height:148px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;color:#03073d;text-shadow:none;margin:0;min-height:0;line-height:1.1}
-#stage.quiz-active #qStem .stemIcon{width:36px;height:36px}#stage.quiz-active #qStemImage{top:70px;left:50%;width:700px;height:68px}#stage.quiz-active #quizPaper:has(#qStemImage:not([hidden])) #qStem{height:70px}
-#stage.quiz-active #timeTrack{position:absolute;left:93px;top:146px;width:610px;height:4px;border:0;margin:0;overflow:visible;background:url('assets/ui/page-07/quiz-timer-track.png') center/100% 100% no-repeat}
-#stage.quiz-active #timeTrack::before{content:'';position:absolute;left:-32px;top:-10px;width:24px;height:24px;background:url('assets/ui/page-07/quiz-clock.png') center/contain no-repeat}
+#stage.quiz-active #qRound{left:231px;width:240px}#stage.quiz-active #qSubject{left:471px;width:323px}#stage.quiz-active #qType{left:794px;width:256px;gap:17px}
+/* 按原型素材画布坐标布置分隔线和题型图标，不把透明留白当作可见边界。 */
+#stage.quiz-active #qRound::after,#stage.quiz-active #qSubject::after{content:'';position:absolute;top:14px;right:-4.67px;width:5.33px;height:28.67px;background:url('assets/ui/page-07/quiz-meta-divider.png') center/100% 100% no-repeat}
+#stage.quiz-active #qType::before{content:'';width:33.33px;height:26px;flex:none;background:url('assets/ui/page-07/quiz-type-icon.png') center/100% 100% no-repeat}
+#stage.quiz-active #quizWindow{position:absolute;left:236px;top:54.67px;width:808px;height:176px;overflow:hidden}
+#stage.quiz-active #quizPaper{position:absolute;left:13.33px;top:-13.33px;width:781.33px;height:172px;background:url('assets/ui/page-07/quiz-question-panel.png') center/100% 100% no-repeat}
+#stage.quiz-active #qStem{position:absolute;left:10.67px;top:10.67px;width:760px;height:150.67px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;color:#03073d;text-shadow:none;margin:0;min-height:0;line-height:1.1}
+#stage.quiz-active #qStem .stemIcon{width:36px;height:36px}#stage.quiz-active #qStemImage{top:80px;left:50%;width:700px;height:68px}#stage.quiz-active #quizPaper:has(#qStemImage:not([hidden])) #qStem{height:70px}
+#stage.quiz-active #timeTrack{position:absolute;left:121.33px;top:146px;width:609.33px;height:4px;border:0;margin:0;overflow:visible;background:url('assets/ui/page-07/quiz-timer-track.png') center/100% 100% no-repeat}
+#stage.quiz-active #timeTrack::before{content:'';position:absolute;left:-34.67px;top:-10px;width:24px;height:24px;background:url('assets/ui/page-07/quiz-clock.png') center/contain no-repeat}
 #stage.quiz-active #timeFill{background:url('assets/ui/page-07/quiz-timer-fill.png') left center/100% 100% no-repeat}
 #stage.quiz-active .block{background:url('assets/ui/page-07/quiz-brick-idle.png') center/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;color:#03073d;padding:16px}
 #stage.quiz-active .block::before,#stage.quiz-active .block::after{content:none}#stage.quiz-active .block.hit{background-image:url('assets/ui/page-07/quiz-brick-correct.png');animation:quiz-impact .155s linear}#stage.quiz-active .block.miss{background-image:url('assets/ui/page-07/quiz-brick-wrong.png');animation:quiz-impact .155s linear}
@@ -1641,7 +1644,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.29',         // 1.29 = 按答案砖实际高度校准撞击
+  VERSION: '1.31',         // 1.31 = 对齐 PAGE-07 正式题匣素材
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
@@ -3973,8 +3976,12 @@ const Game = {
       const sizes = [162.4,161,159.2,184.1], tops = [499.2,500,497.4,477.9];
       const t = (now - this.jumpAt[i]) / CFG.JUMP_MS;
       // 按各角色 PNG 的透明边界校准，使最高点接触答案砖底沿。
-      const contactLift = [96.9578125, 98.66015625, 96.3078125, 97.8677734375];
-      const lift = t >= 0 && t <= 1 ? contactLift[i] * Math.sin(Math.PI * t) : 0;
+      const alphaTop = [15, 18, 19, 75];
+      const brick = this.blocks[i]?.el;
+      // 答案高度随内容变化，逐帧以实际底沿计算接触高度。
+      const brickBottom = brick ? brick.offsetTop + brick.offsetHeight : 407;
+      const contactLift = tops[i] + sizes[i] * alphaTop[i] / 512 - brickBottom;
+      const lift = t >= 0 && t <= 1 ? Math.max(0, contactLift) * Math.sin(Math.PI * t) : 0;
       ctx.drawImage(img, this.playerX(i) - sizes[i] / 2, tops[i] - lift, sizes[i], sizes[i]);
       return;
     }
