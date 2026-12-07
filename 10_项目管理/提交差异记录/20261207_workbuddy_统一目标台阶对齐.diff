@@ -1,0 +1,74 @@
+commit 594f5efba8abec42ae08926bcf07c9cdbbf5b664
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Mon Dec 7 22:20:15 2026 +0800
+
+    统一目标台阶配置页面对齐
+---
+ "03_\344\273\243\347\240\201/src/index.html"        | 6 +++---
+ "03_\344\273\243\347\240\201/src/ui/lake-lobby.css" | 7 +++++++
+ "03_\344\273\243\347\240\201/src/ui/lake-lobby.js"  | 3 ++-
+ 3 files changed, 12 insertions(+), 4 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 7fe916c..134e589 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -310,7 +310,7 @@ body.touch.portrait #rotateHint{display:flex}
+ #rotateHint h2{font-size:23px;margin:0 0 12px}
+ #rotateHint p{font-size:15px;color:#b5d4f4;margin:5px 0;line-height:1.7}
+ </style>
+-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.36">
++<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.37">
+ </head>
+ <body>
+ <!-- 答题期间的秒表走时声使用公共音效。
+@@ -384,7 +384,7 @@ body.touch.portrait #rotateHint{display:flex}
+ </div>
+ 
+ <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
+-<script src="./ui/lake-lobby.js?v=1.36"></script>
++<script src="./ui/lake-lobby.js?v=1.37"></script>
+ <script>
+ /* ============================================================
+    跳跃答题体感游戏 · 单文件原型
+@@ -1654,7 +1654,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.36',         // 1.36 = 统一游戏资源引用与加载优化
++  VERSION: '1.37',         // 1.37 = 统一目标台阶页与数字配置页的对齐
+                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
+                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
+                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+index 9b277c9..112f284 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+@@ -120,6 +120,13 @@
+ .lake-count .lake-option{width:356px;height:324px;flex:0 0 356px;gap:0}
+ .lake-count .lake-option[aria-checked='true']{transform:none}
+ .lake-count-card{inset:-8px}.lake-count .lake-number{font-size:120px}
++/* 目标台阶沿用独有卡面与文案，对齐数字配置页标题、卡组和焦点底沿。 */
++.lake-setup[data-kind='target']{display:block;padding:0}
++.lake-setup[data-kind='target'] .lake-head{position:absolute;inset:131px 0 auto;gap:18px}
++#lobbyScreen .lake-setup[data-kind='target'] .lake-mode{min-height:55px;font-size:36px;letter-spacing:0}
++#lobbyScreen .lake-setup[data-kind='target'] .lake-head h1{font-size:82px;line-height:94px}
++.lake-setup[data-kind='target'] .lake-options{position:absolute;left:0;top:380px}
++.lake-setup[data-kind='target'] .lake-option[aria-checked='true']{transform:none}
+ /* 准备页素材按原始画布布局，状态只改变窗口与文字。 */
+ .lake-ready{text-align:center;font-family:'Microsoft YaHei UI','Microsoft YaHei',sans-serif}
+ #lobbyScreen .lake-ready-title{position:absolute;top:94px;left:0;right:0;margin:0;color:#03073d;font-size:58px;font-weight:900;line-height:1.25}
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+index fdfa2c8..d0c6a92 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+@@ -90,7 +90,8 @@ const LakeLobby = (() => {
+   // 交接焦点时从当前帧接续回弹，连按不会排队。
+   function bounce(card, from, entering) {
+     for (const motion of card.getAnimations()) motion.cancel();
+-    const count = card.closest('.lake-count');
++    // 数字配置页焦点回弹结束后统一回到原位。
++    const count = card.closest('.lake-count, .lake-setup[data-kind="target"]');
+     const to = entering && !count ? 'translateY(-11px) scale(1.018)' : 'translateY(0) scale(1)';
+     card.animate(entering ? [
+       {transform:from,offset:0}, {transform:'translateY(3px) scale(1.022,.93)',offset:.16},
