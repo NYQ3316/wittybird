@@ -111,3 +111,32 @@
 .lake-cover img.lake-login-art{inset:auto;width:auto;height:auto;object-fit:fill;left:calc(var(--x) * 100% / 1672);top:calc(var(--y) * 100% / 941);width:calc(var(--w) * 100% / 1672);height:calc(var(--h) * 100% / 941)}
 .lake-cover .lake-login-pressed{opacity:0}.lake-cover:has(.lake-start:active) .lake-login-pressed{opacity:1}
 .lake-start{background:none!important}.lake-start span{position:absolute;left:49.45%;top:48%;transform:translate(-50%,-50%);color:#103650;font:900 42px/1 'Microsoft YaHei UI','Microsoft Yahei',sans-serif;letter-spacing:9px;white-space:nowrap;pointer-events:none}
+/* 题数和人数共用原型的数字卡与统一锚点。 */
+.lake-setup.lake-count{inset:0;display:block;padding:0}
+.lake-count .lake-head{position:absolute;inset:131px 0 auto;gap:18px}
+#lobbyScreen .lake-count .lake-mode{min-height:55px;font-size:36px;letter-spacing:0}
+#lobbyScreen .lake-count .lake-head h1{font-size:82px;line-height:94px}
+.lake-count .lake-options{position:absolute;left:0;top:380px;display:flex;gap:52px}
+.lake-count .lake-option{width:356px;height:324px;flex:0 0 356px;gap:0}
+.lake-count .lake-option[aria-checked='true']{transform:none}
+.lake-count-card{inset:-8px}.lake-count .lake-number{font-size:120px}
+/* 准备页素材按原始画布布局，状态只改变窗口与文字。 */
+.lake-ready{text-align:center;font-family:'Microsoft YaHei UI','Microsoft YaHei',sans-serif}
+#lobbyScreen .lake-ready-title{position:absolute;top:94px;left:0;right:0;margin:0;color:#03073d;font-size:58px;font-weight:900;line-height:1.25}
+.lake-ready-slots{position:absolute;top:287px;left:50%;display:flex;gap:48px;width:max-content;transform:translateX(-50%)}
+.lake-ready-player{position:relative;width:336px;height:657px;padding:0;border:0;background:none;color:#03073d;font:inherit;outline:none}
+.lake-ready-player-skin,.lake-ready-team-skin{position:absolute;inset:0;width:100%;height:100%}
+.lake-ready-avatar,.lake-ready-window,.lake-ready-gesture{position:absolute;left:50%;transform:translateX(-50%)}
+.lake-ready-avatar{top:-72px;width:116px;height:116px}
+.lake-ready-window{top:50px;width:306px;height:510px;display:none}
+.lake-ready-player[data-state='waiting'] .lake-ready-window--waiting,.lake-ready-player[data-state='recognizing'] .lake-ready-window--recognizing,.lake-ready-player[data-state='locked'] :is(.lake-ready-window--waiting,.lake-ready-window--locked){display:block}
+.lake-ready-gesture{bottom:97px;width:184.8px;height:235.5px;object-fit:contain;object-position:center bottom;opacity:.7}
+.lake-ready-player[data-state='recognizing'] .lake-ready-gesture{opacity:1}.lake-ready-player[data-state='locked'] .lake-ready-gesture{display:none}
+.lake-ready-footer{position:absolute;top:583px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:12px;font-size:34px;font-weight:850;line-height:50px;white-space:nowrap;color:#35556a}
+.lake-ready-player[data-state='recognizing'] .lake-ready-footer{color:#193a6d}.lake-ready-player[data-state='locked'] .lake-ready-footer{color:#205e4a}
+#lobbyScreen .lake-ready[data-layout='teams'] .lake-ready-title{top:16px;font-size:64px;line-height:70px;letter-spacing:.04em}
+.lake-ready-title-subtitle{display:block;margin-top:3px;font-size:28px;line-height:32px;letter-spacing:.06em;color:#193a6d}
+.lake-ready-team{position:absolute;top:139px;width:760px;height:836px;color:#792c34}.lake-ready-team[data-team='red']{left:108px}.lake-ready-team[data-team='blue']{left:1052px;color:#244e82}
+.lake-ready-team-heading{position:absolute;left:0;right:0;top:4px;height:65px;margin:0;display:grid;place-items:center;font-size:40px;font-weight:850;line-height:1}
+.lake-ready-team .lake-ready-slots{left:20px;top:148px;transform:none}
+.lake-ready-vs,.lake-ready-vs-text{position:absolute;left:897px;top:487px;width:126px;height:112px}.lake-ready-vs-text{display:grid;place-items:center;font-size:54px;font-weight:900;color:#193a6d}

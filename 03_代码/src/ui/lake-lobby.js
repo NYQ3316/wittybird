@@ -13,7 +13,7 @@ const LakeLobby = (() => {
   const image = (file, cls = '') => `<img class="${cls}" src="${assetRoot}${file}.png" alt="" draggable="false">`;
   const pair = (file, cls) => `<span class="lake-pair ${cls}" aria-hidden="true">${image(file+'-idle','lake-idle')}${image(file+'-focus','lake-focused')}</span>`;
   const subjectFiles = {chinese:'chinese',math:'math',science:'science',morals:'ethics',english:'english',computer:'computing',extra:'extras'};
-  const setupLabels = {target:['选择目标台阶数','级'], rounds:['选择题目数量','题'], grade:['选择起始年级','年级']};
+  const setupLabels = {target:['选择目标台阶数','级'], rounds:['选择题目数量','题'], players:['选择玩家人数','人'], grade:['选择起始年级','年级']};
 
   // 四席的位置与角色构图沿用正式素材原型。
   function birdImage([id,size,full,crop,feet,dx,fx]) {
@@ -43,16 +43,24 @@ const LakeLobby = (() => {
   }
   function setup(phase, mode, options, gradeMeta) {
     const [title,unit] = setupLabels[phase];
-    return `<div class="lake-stage lake-setup" data-kind="${phase}"><header class="lake-head"><p class="lake-mode">${mode}</p><h1 id="lobbyTitle">${title}</h1></header>
+    const count = phase === 'rounds' || phase === 'players';
+    return `<div class="lake-stage lake-setup${count ? ' lake-count' : ''}" data-kind="${phase}"><header class="lake-head"><p class="lake-mode">${mode}</p><h1 id="lobbyTitle">${title}</h1></header>
       <div class="lake-options" role="radiogroup" aria-labelledby="lobbyTitle">${options.map(([value,label],i) => {
         const number = `<span class="lake-number">${value}<small>${unit}</small></span>`;
         const detail = phase === 'target' ? `<span class="lake-sub">${label}</span>` : '';
         const meta = phase === 'grade' ? gradeMeta(value) : [];
         const description = meta.length ? ` aria-describedby="lake-subjects-${value}"` : '';
-        return `<button class="lake-option" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="${value}${unit}${phase === 'target' ? ` · ${label}` : ''}"${description} data-action="option" data-index="${i}">${phase === 'grade' ? gradeCard(number,value,meta) : numberCard()+number+detail}</button>`;
+        return `<button class="lake-option" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="${value}${unit}${phase === 'target' ? ` · ${label}` : ''}"${description} data-action="option" data-index="${i}">${phase === 'grade' ? gradeCard(number,value,meta) : (count ? pair('setup/count-card','lake-count-card') : numberCard())+number+detail}</button>`;
       }).join('')}</div></div>`;
   }
 
+
+  // 准备页按原型组装；识别状态由游戏流程更新。
+  function ready(teams, count) {
+    const slots = indexes => `<div class="lake-ready-slots">${indexes.map(i => `<button type="button" class="lake-ready-player" data-action="ready" data-index="${i}" data-state="waiting" aria-label="${i+1}P 举手准备">${image('ready/ready-panel','lake-ready-player-skin')}${['waiting','recognizing','locked'].map(s => image('ready/ready-window-'+s,'lake-ready-window lake-ready-window--'+s)).join('')}${image('ready/ready-gesture-bird-'+(i+1),'lake-ready-gesture')}${image('ready/ready-avatar-'+(i+1),'lake-ready-avatar')}<span class="lake-ready-footer">${i+1}P <span class="lake-ready-dot">·</span> <span data-ready-state>举手准备</span></span></button>`).join('')}</div>`;
+    const team = (id, label, indexes) => `<section class="lake-ready-team" data-team="${id}" aria-label="${label}">${image('ready/ready-team-'+id,'lake-ready-team-skin')}<h2 class="lake-ready-team-heading">${label}</h2>${slots(indexes)}</section>`;
+    return `<div class="lake-stage lake-ready" data-layout="${teams ? 'teams' : 'normal'}"><h1 id="lobbyTitle" class="lake-ready-title">${teams ? '合伙竞答<span class="lake-ready-title-subtitle">体感准备</span>' : '体感准备'}</h1>${teams ? team('red','红队',[0,1])+team('blue','蓝队',[2,3])+image('ready/ready-versus','lake-ready-vs')+'<span class="lake-ready-vs-text">VS</span>' : slots(Array.from({length:count},(_,i)=>i))}</div>`;
+  }
 
   // 四张完整年级卡共用底沿；只为当前焦点预留挂件宽度。
   function placeGrades(group, nodes, next, previous) {
@@ -74,11 +82,12 @@ const LakeLobby = (() => {
   // 交接焦点时从当前帧接续回弹，连按不会排队。
   function bounce(card, from, entering) {
     for (const motion of card.getAnimations()) motion.cancel();
-    const to = entering ? 'translateY(-11px) scale(1.018)' : 'translateY(0) scale(1)';
+    const count = card.closest('.lake-count');
+    const to = entering && !count ? 'translateY(-11px) scale(1.018)' : 'translateY(0) scale(1)';
     card.animate(entering ? [
       {transform:from,offset:0}, {transform:'translateY(3px) scale(1.022,.93)',offset:.16},
       {transform:'translateY(-18px) scale(.99,1.045)',offset:.4}, {transform:'translateY(-8px) scale(1.02,.98)',offset:.64},
-      {transform:'translateY(-13px) scale(1.014,1.023)',offset:.82}, {transform:to,offset:1}
+      {transform:count ? 'translateY(2px) scale(1.014,.99)' : 'translateY(-13px) scale(1.014,1.023)',offset:.82}, {transform:to,offset:1}
     ] : [{transform:from},{transform:'translateY(1px) scale(1.01,.983)',offset:.62},{transform:to}],
     {duration:entering ? 350 : 195,easing:'ease-out'});
   }
@@ -189,5 +198,5 @@ const LakeLobby = (() => {
     for (const grade of grades) if (available(grade).includes(subject)) return grade;
     return null;
   }
-  return {home,setup,focus,cover,action,firstCoveredGrade};
+  return {home,setup,ready,focus,cover,action,firstCoveredGrade};
 })();

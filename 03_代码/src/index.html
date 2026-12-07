@@ -1654,7 +1654,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.32',         // 1.32 = 接入决胜与全错轮两种状态
+  VERSION: '1.33',         // 1.33 = 接入局前人数与体感准备原型
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
@@ -2272,7 +2272,7 @@ const LOBBY_MODES = [
 ];
 const QUIZ_MODE = 1;
 const LOBBY_GRADES = [1,2,3,4,5,6];
-const LAKE_STEPS = new Set(['target','rounds','grade']);
+const LAKE_STEPS = new Set(['target','rounds','grade','players']);
 const HEIGHT_TARGETS = [[6,'展翅高飞'],[12,'扶摇直上'],[23,'飞上云霄']]; // 暂定档位，仅配置，不接冲顶对局。
 // 原型节奏：一块砖经过玩家站位约一秒，连续滚动以便错过后还能再选；待实测微调。
 const SUBJECT_MOTION = { speed: 135, gap: 210, width: 140, jumpMs: 420, hitMs: 185 };
@@ -2357,11 +2357,11 @@ const Lobby = {
     const c = this.config();
     const phase = this.page === 'setup' ? this.current() : this.page;
     this.screen.dataset.phase = phase;
-    const lake = phase === 'home' || LAKE_STEPS.has(phase);
+    const lake = phase === 'home' || phase === 'ready' || LAKE_STEPS.has(phase);
     $('menu').toggleAttribute('data-lake',lake);
     this.pending = LAKE_STEPS.has(phase) ? c[phase] : null;
     if (lake) {
-      this.screen.innerHTML = phase === 'home' ? LakeLobby.home(LOBBY_MODES) :
+      this.screen.innerHTML = phase === 'home' ? LakeLobby.home(LOBBY_MODES) : phase === 'ready' ? LakeLobby.ready(m.theme === 'team',c.players) :
         LakeLobby.setup(phase,m.name,this.options(),grade => this.available(grade).map(id => ({
           id, label:SUBJECTS[id].label,
           isNew:grade > 1 && LakeLobby.firstCoveredGrade(id,LOBBY_GRADES,g => this.available(g)) === grade
@@ -2373,7 +2373,8 @@ const Lobby = {
         this.screen.removeAttribute('aria-label');
         this.screen.setAttribute('aria-labelledby','lobbyTitle');
       }
-      this.highlight();
+      if (phase === 'ready') this.updateReady();
+      else this.highlight();
       return;
     }
     this.screen.removeAttribute('aria-label');
@@ -2468,7 +2469,8 @@ const Lobby = {
     if (this.current() === 'ready') this.resetReady();
     this.render();
   },
-  resetReady() { this.recognized.clear(); this.ready.clear(); },
+  // 离开准备页时撤销尚未完成的识别计时。
+  resetReady() { for (const timer of (this.readyTimers || new Map()).values()) clearTimeout(timer); this.readyTimers = new Map(); this.recognized.clear(); this.ready.clear(); },
 
   // 再来一局仍可返回；返回结算，不经由配置或选科。
   back() {
@@ -2482,6 +2484,7 @@ const Lobby = {
       $('againBtn').focus({preventScroll:true});
       return;
     }
+    if (this.current() === 'ready') this.resetReady();
     if (this.page === 'subjects') {
       this.selection = null;
       this.page = 'setup';
@@ -2507,26 +2510,31 @@ const Lobby = {
     this.render();
   },
 
-  // PC 模拟用同一玩家键分两次完成：先识别，后确认；按住不自动连过两步。
+  // 按原型模拟进框识别；再次按同键离框，全员锁定后停留。
   updateReady() {
-    const total = this.config().players;
     this.screen.querySelectorAll('[data-action="ready"]').forEach(button => {
       const i = Number(button.dataset.index);
-      const ready = this.ready.has(i);
-      button.querySelector('[data-ready-state]').textContent = ready ? '已准备' : this.recognized.has(i) ? '已识别 · 等待确认' : '等待识别';
-      button.classList.toggle('ready',ready);
-      if (ready) this.paintBird(button.querySelector('canvas'),i,true);
+      const state = this.ready.has(i) ? 'locked' : this.recognized.has(i) ? 'recognizing' : 'waiting';
+      const label = {waiting:'举手准备',recognizing:'正在识别',locked:'已锁定'}[state];
+      button.dataset.state = state;
+      button.querySelector('[data-ready-state]').textContent = label;
+      button.setAttribute('aria-label',`${i+1}P ${label}`);
     });
-    $('lobbyStatus').textContent = this.ready.size === total && this.mode !== QUIZ_MODE
-      ? '所有玩家已准备 · 对局暂未开放' : `已识别 ${this.recognized.size}／${total} · 已准备 ${this.ready.size}／${total}`;
   },
   prepare(i) {
-    if (i < 0 || i >= this.config().players || this.ready.has(i)) return;
-    if (!this.recognized.has(i)) this.recognized.add(i); else this.ready.add(i);
-    this.updateReady();
-    if (this.ready.size !== this.config().players || this.mode !== QUIZ_MODE) return;
-    if (this.replay) this.startQuiz(this.lastGame);
-    else this.beginSubjects();
+    if (!Number.isInteger(i) || i < 0 || i >= this.config().players) return;
+    if (!this.readyTimers) this.readyTimers = new Map();
+    if (this.recognized.has(i) || this.ready.has(i)) {
+      clearTimeout(this.readyTimers.get(i)); this.readyTimers.delete(i);
+      this.recognized.delete(i); this.ready.delete(i); this.updateReady(); return;
+    }
+    this.recognized.add(i); this.updateReady();
+    const timer = setTimeout(() => {
+      this.readyTimers.delete(i);
+      if (this.page !== 'setup' || this.current() !== 'ready' || !this.recognized.has(i)) return;
+      this.recognized.delete(i); this.ready.add(i); this.updateReady();
+    },1000);
+    this.readyTimers.set(i,timer);
   },
 
   // 科目砖与鸟的位置用未缩放的舞台坐标；移动、绘制、碰撞共用同一组坐标。
@@ -2618,6 +2626,18 @@ const Lobby = {
   // 局前按键在菜单态消费，避免最后一个准备键或结束选科的空格落入答题阶段。
   key(event) {
     if (this.cover.handle(event)) return;
+    if (this.page === 'setup' && this.current() === 'ready') {
+      const action = LakeLobby.action(event);
+      const player = CFG.BODY_KEYS.indexOf((event.key || '').toLowerCase());
+      if (action || player >= 0) event.preventDefault();
+      if (event.repeat) return;
+      if (action === 'back') this.back();
+      else if (action === 'confirm') {
+        const next = Array.from({length:this.config().players},(_,i)=>i).find(i => !this.recognized.has(i) && !this.ready.has(i));
+        if (next !== undefined) this.prepare(next);
+      } else if (player >= 0) this.prepare(player);
+      return;
+    }
     if (this.page === 'home' || (this.page === 'setup' && LAKE_STEPS.has(this.current()))) {
       const action = LakeLobby.action(event);
       if (!action) return;
