@@ -1,0 +1,151 @@
+﻿commit 965aac08088be78aa0fb676a85ad24c2fa5f1ab0
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 7 13:42:01 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 7 13:42:01 2026 +0800
+
+    鏁寸悊宸ヤ綔鍙扮晫闈㈢洏鐐逛笌缂哄け鐘舵€?---
+ .../src/workbench/data.js"                         | 50 +++++++++++++++-------
+ .../src/workbench/index.html"                      |  2 +-
+ 2 files changed, 35 insertions(+), 17 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/data.js" "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+index f584d81..a09efdf 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+@@ -1,5 +1,5 @@
+ /* 宸ヤ綔鍙版暟鎹細鎵€鏈変簨椤归殢浠撳簱鐗堟湰绠＄悊锛屼慨鏀瑰悗鎻愪氦鍗冲彲鍚屾缁欏崗浣滆€呫€?*/
+-const WORKBENCH_VERSION = '0.2.20';
++const WORKBENCH_VERSION = '0.2.21';
+ const LIVE_GAME = { version: '1.19', label: '缃戦〉 PC v1.19', commit: '鍚岀増鍙戝竷', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+ const PROJECT_META = {
+   name: '璺宠穬绛旈浣撴劅娓告垙',
+@@ -123,7 +123,7 @@ const UI_PAGE_OVERVIEW = [
+   { id: 'PAGE-15', title: '鎹㈠叧杩囧満', type: '瀵瑰眬涓繃鍦?, modes: '鐭ヨ瘑鎶㈢瓟', status: '宸插瓨鍦?, preview: 'transition', path: '鍋氬畬姣忕粍 12 棰樹笖浠嶆湁鍚庣画棰?鈫?鎹㈠満鏅笌鍏冲崱鏍囬 鈫?缁х画绛旈', note: '鍘熷瀷涓虹害 2.6 绉掔殑鎹㈠叧琛ㄧ幇锛涗笌寮€鍦哄彲鍏辩敤绋嬪簭妯℃澘锛屼笉绛夊悓浜庡叾浠栨ā寮忕殑闃舵鎻愮ず銆?, source: `${UI_SOURCES.quiz} 搂6锛?{UI_SOURCES.base} #roundCard / LEVEL_INTRO_MS` },
+   { id: 'PAGE-17', title: '鑳滃埄鏁伴噺閫夋嫨', type: '閰嶇疆椤?, modes: '绛旈鍐查《', status: '宸插瓨鍦?, preview: 'options3', path: '纭绛旈鍐查《 鈫?閫夋嫨鐩爣鍙伴樁鏁?鈫?璧峰骞寸骇', note: '鐩爣妗ｄ綅宸插彲閫夛紱灞€闀垮強妗ｄ綅鏁板€煎緟璇曠帺锛屽啿椤跺灞€鏈紑鏀俱€?, source: `${UI_SOURCES.setup} 搂3.2` },
+   { id: 'PAGE-18', title: '鍐查《澶ф垬缁撶畻 路 绾ф暟姒?, type: '缁撴灉椤?, modes: '绛旈鍐查《', status: '缂哄け', preview: 'summitResult', path: '鑳滆礋琛ㄦ紨 鈫?娣″叆绾ф暟姒?鈫?鎸夊師閰嶇疆閲嶆柊浣撴劅鍑嗗鎴栬繑鍥?, note: '杈炬爣鑰呭悓涓虹涓€锛屽叾浣欐寜鏈€缁堢骇鏁版帓鍚嶏紝鍚岀骇骞跺垪銆傛樉绀哄悕娆°€佺骇鏁般€佺瓟瀵癸紡绛旈敊娆℃暟銆佺洰鏍囩骇鏁板拰瀹屾垚棰樻暟銆?, source: `${UI_SOURCES.end} 搂2銆伮?銆伮?.2` },
+-  { id: 'PAGE-19', title: '鍏辩敤寮€鍦烘紨鍑?, type: '鍏ュ満杩囧満', modes: '鍥涙ā寮忓叡鐢?, status: '閮ㄥ垎瀛樺湪', preview: 'opening', path: '鎵€鏈夊眬鍓嶉厤缃畬鎴?鈫?杩涘叆鍦烘櫙 鈫?G0 鎵撴嫑鍛?鈫?G1 寰呮満 鈫?浣撴劅閫夌锛忛棰橈紡鍏ュ鎴栧勾绾у噯澶?, note: '鍚啀鏉ヤ竴灞€鍙婂崌瀛﹀崟浜猴紱鐭紨鍑轰笉璺宠繃銆倂1.16 鍙湁鐭ヨ瘑鎶㈢瓟绾?1.2 绉掔殑 roundCard 寮€鍦哄崱鐗囷紝涓嶆槸 G0 瑙掕壊鍔ㄤ綔銆傚紑鍦鸿妭鐐瑰叡鐢紝涓嶅彟澧為〉闈€?, source: `${UI_SOURCES.animation} 搂2銆伮?锛?{UI_SOURCES.base} #roundCard / OPENING_INTRO_MS` },
++  { id: 'PAGE-19', title: '鍏辩敤寮€鍦烘紨鍑?, type: '鍏ュ満杩囧満', modes: '鍥涙ā寮忓叡鐢?, status: '缂哄け', preview: 'opening', path: '鎵€鏈夊眬鍓嶉厤缃畬鎴?鈫?杩涘叆鍦烘櫙 鈫?G0 鎵撴嫑鍛?鈫?G1 寰呮満 鈫?浣撴劅閫夌锛忛棰橈紡鍏ュ鎴栧勾绾у噯澶?, note: '鍚啀鏉ヤ竴灞€鍙婂崌瀛﹀崟浜猴紱鐭紨鍑轰笉璺宠繃銆倂1.16 鍙湁鐭ヨ瘑鎶㈢瓟绾?1.2 绉掔殑 roundCard 寮€鍦哄崱鐗囷紝涓嶆槸 G0 瑙掕壊鍔ㄤ綔銆傚紑鍦鸿妭鐐瑰叡鐢紝涓嶅彟澧為〉闈€?, source: `${UI_SOURCES.animation} 搂2銆伮?锛?{UI_SOURCES.base} #roundCard / OPENING_INTRO_MS` },
+   { id: 'PAGE-20', title: '鍏ュ锛忛娆¤鍒欐彁绀?, type: '娴佺▼鎻愮ず', modes: '鍗囧鎸戞垬', status: '缂哄け', preview: 'opening', path: '棣栨浣撴劅鍑嗗瀹屾垚 鈫?璇诲叆瀛﹁鍒?鈫?棣栦釜骞寸骇鍑嗗', note: '璇存槑宸﹀彸绉诲姩銆佽烦璺冩彁浜ゃ€佽繘搴﹀彉鍖栧拰 0 鏍肩瓟閿欓璇併€傚彧鍦ㄩ娆″叆瀛︼紝涓嶆槸姣忕骇鐨勭洰鏍囨彁绀猴紱涓よ€呭彲鍏辩敤鐗堝紡锛屾槸鍚﹀悓灞忓緟瀹氥€?, source: `${UI_SOURCES.school} 搂2銆伮?.2銆伮?` },
+   { id: 'PAGE-21', title: '骞寸骇寮€濮嬶紡鏈骇鐩爣', type: '娴佺▼鎻愮ず', modes: '鍗囧鎸戞垬', status: '缂哄け', preview: 'level', path: '棣栨杩涘叆鎴栧崌鍏ヤ笅涓€骞寸骇 鈫?灞曠ず鐩爣 鈫?鍑虹 1 棰?, note: '鏄剧ず褰撳墠骞寸骇銆佺洰鏍囥€佽捣濮嬭繘搴︼紱杩囧満鏃堕暱鍜岀‘璁ゆ柟寮忓緟瀹氥€?, source: `${UI_SOURCES.school} 搂4銆伮?` },
+   { id: 'PAGE-22', title: '鍗囧琛ㄦ紨 路 鍗囧鍔ㄧ敾涓庢垚缁╁崟', type: '鏅嬬骇杩囧満', modes: '鍗囧鎸戞垬', status: '缂哄け', preview: 'promotion', path: '闈炶€冭瘯骞寸骇杈炬爣 鈫?鏈€鍚庝竴棰樻彮鏅?鈫?鍗囧琛ㄦ紨 鈫?涓嬩竴骞寸骇鍑嗗', note: '绐佸嚭瀹屾垚骞寸骇鍙婂嵆灏嗚繘鍏ョ殑鏂板勾绾э紝灞曠ず杞婚噺鎴愮哗鍗曘€傚師鍥惧彟鏈夈€岃€冭瘯閫氳繃 鈫?鍗囧鍔ㄧ敾 鈫?缁х画銆嶇殑杩炵嚎锛涗笓椤圭鏅€氬勾绾ч噰鐢ㄦ湰杩囧満锛岃€冭瘯閫氳繃鍚庣殑鍘诲悜鍗曠嫭寰呯‘璁ゃ€?, source: `${UI_SOURCES.flow}銆屽崌瀛﹀姩鐢汇€嶏紱${UI_SOURCES.school} 搂2銆伮?銆伮?` },
+@@ -351,6 +351,7 @@ document.addEventListener('DOMContentLoaded', () => {
+     .ui-page-card{display:block;padding:9px;min-width:0;overflow-wrap:anywhere}.ui-page-figure{margin:0}.ui-page-figure .ui-page-thumb{width:100%;height:auto;aspect-ratio:16/9;max-height:280px;object-fit:contain}.ui-page-headline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin:8px 0 3px}.ui-page-headline h4{margin:0;font-size:14px}.ui-page-details>summary{color:#426aa2;font-size:12px;line-height:1.5;padding:4px 0}.ui-page-details>summary::before{content:'鈥?';color:#4774ad}.ui-page-details[open]>summary::before{content:'鈱?'}.ui-page-type{font-size:11px;color:#586b82}.ui-page-card .ui-variant-link{display:block;width:max-content;max-width:100%;text-align:left}.ui-page-extra{margin-top:7px}.ui-page-extra .ui-page-thumb{width:min(100%,200px);height:auto}.ui-page-card [hidden]{display:none}
+     @media(max-width:760px){.ui-group-pages{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}.ui-page-figure .ui-page-thumb{max-height:230px}}
+     .ui-state-section + .ui-state-section{margin-top:14px}.ui-state-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:6px 0;color:#365677;font-size:13px}.ui-state-heading span{font-size:11px;color:#586b82}.ui-state-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ui-page-card.has-states{grid-column:1/-1;display:flex;flex-direction:column;align-items:stretch;gap:0}.ui-page-card.has-states .ui-page-headline{order:-2;margin-top:0}.ui-page-card.has-states .ui-page-type{order:-1;margin:0 0 4px}.ui-state-card{min-width:0;margin:0;padding:8px;border:1px solid #dce7f2;border-radius:9px;background:#f8fbff;scroll-margin-block:16px}.ui-state-card:focus,.ui-page-card:focus{outline:2px solid #2d72e8;outline-offset:2px}.ui-state-card>figcaption{color:#244e80;font-size:13px;font-weight:800}.ui-state-card .ui-demo{margin:5px 0 0}.ui-state-card p{margin:5px 0 0;color:#456280;font-size:11px;line-height:1.45}.ui-demo-stem.has-picture{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:7px}.ui-demo-stem-picture{display:block;width:100%;height:auto;aspect-ratio:400/188}.ui-demo-answer-cue{display:inline-block;color:#255974;font-size:9px;white-space:nowrap}
++    .ui-page-filter{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.ui-page-filter button{padding:8px 14px;border:1px solid #b8cbe0;border-radius:8px;background:#fff;color:#244e80;cursor:pointer}.ui-page-filter button[aria-pressed="true"]{background:#244e80;color:#fff}.ui-page-group[hidden],.ui-stage[hidden],.ui-page-card[hidden]{display:none}.ui-no-snapshot{margin:8px 0;color:#586b82;font-size:12px}
+     .ui-state-snapshot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+     @media(max-width:700px){.ui-state-grid{grid-template-columns:minmax(0,1fr)}}
+     @media(max-width:380px){.ui-demo-grades{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@@ -366,6 +367,11 @@ document.addEventListener('DOMContentLoaded', () => {
+   }));
+   /* 缂╃暐鍥惧彧琛ㄨ揪椤甸潰缁撴瀯锛屼笉鍐掑厖宸插瓨鍦ㄧ殑娓告垙鎴浘鎴栨渶缁堣璁＄銆?*/
+   const uiPreview = (page) => {
++    // 鏈幏鍙栨父鎴忓疄闄呭揩鐓ф椂鍙樉绀烘枃瀛楋紝涓嶇粯鍒剁粨鏋勭ず鎰忓浘銆?+    return `<p class="ui-no-snapshot">${page.status === '缂哄け' ? '娓告垙涓皻鏃犳椤甸潰' : '娓告垙涓凡鏈夛紝鏆傛棤瀹為檯鐘舵€佸揩鐓?}</p>`;
++  };
++  /* 鍘嗗彶缁撴瀯鍥剧敓鎴愰€昏緫涓嶅弬涓庡睍绀恒€?*/
++  const unusedUiPreview = (page) => {
+     const rectangle = (x, y, width, height, fill, rx = 4) => `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${rx}" fill="${fill}"/>`;
+     const label = (x, y, text, fill = '#31547d') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="${fill}">${text}</text>`;
+     const star = (x, y) => `<path d="M0-11 3-4 11-4 5 1 7 9 0 5-7 9-5 1-11-4-3-4Z" transform="translate(${x} ${y})" fill="#ad7925"/>`;
+@@ -414,7 +420,7 @@ document.addEventListener('DOMContentLoaded', () => {
+     return `<img class="ui-state-snapshot" src="./previews/${snapshots[kind]}" alt="娓告垙椤甸潰鐘舵€佸揩鐓? loading="lazy" decoding="async">`;
+   };
+   /* 鍚屼竴椤甸潰鐨勫悇鐘舵€佺嫭绔嬮瑙堬紝淇濇寔鍞竴閿氱偣浠ヤ究寮曠敤鍜岃鏁般€?*/
+-  const renderStates = (title, states) => `<section class="ui-state-section" aria-label="${title}"><div class="ui-state-heading"><strong>${title}</strong><span>${states.length} 涓姸鎬?/span></div><div class="ui-state-grid">${states.map(([id, name, body, caption]) => `<figure class="ui-state-card" id="ui-state-${id}" tabindex="-1"><figcaption>${name}</figcaption><div class="ui-demo">${body}</div><p>${caption}</p></figure>`).join('')}</div></section>`;
++  const renderStates = (title, states) => `<section class="ui-state-section" aria-label="${title}"><div class="ui-state-heading"><strong>${title}</strong><span>${states.length} 涓姸鎬?/span></div><div class="ui-state-grid">${states.map(([id, name, body, caption]) => `<figure class="ui-state-card" id="ui-state-${id}" tabindex="-1"><figcaption>${name}</figcaption>${body ? `<div class="ui-demo">${body}</div>` : ''}<p>${caption}</p></figure>`).join('')}</div></section>`;
+   const setupExample = (grade, voice) => {
+     // PC 褰撳墠鍙湁鐒︾偣骞寸骇鍙虫寕瀛︾锛涚ず鎰忎笉浠ｈ〃瀹為檯棰樺簱瑕嗙洊銆?     const cards = [1, 2, 3, 4].map((n) => `<span${grade === n ? ' class="selected"' : ''}>${n}${grade === n ? '<small>鈼?鈼?鉁?/small>' : ''}</span>`).join('');
+@@ -422,9 +428,9 @@ document.addEventListener('DOMContentLoaded', () => {
+     return `<div class="ui-demo-head"><span>璧峰骞寸骇</span><span>鍥涙ā寮忓叡鐢?/span></div><div class="ui-demo-grades" style="grid-template-columns:repeat(4,minmax(0,1fr))">${cards}</div>${planned}`;
+   };
+   const setupVariants = [
+-    ['voice-on', '1鈥? 骞寸骇榛樿寮€', setupExample(2, true), '姝ｅ紡闇€姹傦細浠讳綍骞寸骇鍧囧彲鎵嬪姩淇敼锛屼粎鍦ㄥ眬鍓嶅垏鎹€?],
+-    ['voice-off', '3 骞寸骇璧烽粯璁ゅ叧', setupExample(3, false), '姝ｅ紡闇€姹傦細閰嶉煶璁剧疆鍙鏈眬鐢熸晥銆?],
+-    ['voice-placeholder', 'PC 褰撳墠骞寸骇椤?, lakePagePreview('grade'), '娓告垙 v1.21 瀹為檯骞寸骇椤甸潰鐘舵€佸揩鐓э紱瀛︾鎸夐搴撹鐩栨樉绀恒€?]
++    ['voice-placeholder', '褰撳墠骞寸骇椤?, lakePagePreview('grade'), '娓告垙瀹為檯骞寸骇椤甸潰蹇収锛涘绉戞寜棰樺簱瑕嗙洊鏄剧ず銆?],
++    ['voice-on', '1鈥? 骞寸骇閰嶉煶榛樿寮€', '', '缂哄け锛氶鐩厤闊冲紑鍏冲皻鏈帴鍏ャ€?],
++    ['voice-off', '3 骞寸骇璧烽厤闊抽粯璁ゅ叧', '', '缂哄け锛氶鐩厤闊冲紑鍏冲皻鏈帴鍏ャ€?]
+   ];
+   /* 棰樺共澶у浘鎵胯浇浣滅瓟淇℃伅锛涚敾闈笌閫夐」鍒嗗尯銆?*/
+   const stemPictureExample = () => `<svg class="ui-demo-stem-picture" viewBox="0 0 400 188" role="img" aria-label="绀烘剰鍥撅細涓夊彧骞舵帓鐨勫皬楦?><rect width="400" height="188" rx="12" fill="#e3f3f7"/><path d="M0 140Q110 112 200 145T400 138V188H0Z" fill="#c5e7c5"/>${[76, 190, 304].map((x, i) => `<g transform="translate(${x} 96)"><ellipse rx="36" ry="29" fill="${['#efb655','#79c5b0','#83aee4'][i]}"/><path d="M-11 21v13m18-13v13" stroke="#956238" stroke-width="5" stroke-linecap="round"/><circle cx="12" cy="-13" r="20" fill="${['#efb655','#79c5b0','#83aee4'][i]}"/><circle cx="20" cy="-16" r="3.5" fill="#243e58"/><path d="m30-14 14 7-14 6Z" fill="#e0893f"/><path d="M-23 3Q-5-8 7 4Q-4 19-23 3Z" fill="#fff" fill-opacity=".36"/></g>`).join('')}</svg>`;
+@@ -435,14 +441,14 @@ document.addEventListener('DOMContentLoaded', () => {
+     return `<div class="ui-demo-head"><span>绛旈涓?/span><span class="ui-demo-clock"><i aria-hidden="true"></i>鍓╀綑 08 绉?/span>${voice ? '<span class="ui-demo-voice">姝ｅ湪鏈楄棰樺共</span>' : ''}</div><div class="ui-demo-stem${image ? ' has-picture' : ''}"><span>${stem}</span>${image ? stemPictureExample() : ''}</div><div class="ui-demo-options">${options.map((name, i) => `<span><em>${name}</em>${image ? cue(i + 2) : ''}</span>`).join('')}</div>${playerState ? `<div class="ui-demo-players"><span>1P 浣滅瓟涓?/span><span class="${playerState === '鏂祦' ? 'is-paused' : 'is-recovering'}">2P ${playerState}</span><span>3P 浣滅瓟涓?/span></div>` : ''}`;
+   };
+   const questionVariants = [
+-    ['question-text', '鏂囧瓧棰?, questionExample(), '棰樺共涓庣瓟妗堝潎浠ユ枃瀛楀睍绀恒€?],
+-    ['question-voice', '棰樺共鏈楄', questionExample({ voice: true }), '浠呰棰樺共涓€娆★紱鍊掕鏃剁户缁€?],
+-    ['question-image', '閰嶅浘棰?, questionExample({ image: true }), '棰樺共鐙珛澶у浘锛岀瓟妗堣緟鍔╁浘涓庢枃瀛楀悓鏄俱€?],
+-    ['question-voice-image', '閰嶉煶锛嬮厤鍥?, questionExample({ image: true, voice: true }), '鏈楄涓嶆尋鍗犲浘鐗囧尯锛岀瓟妗堝尯鐙珛銆?]
++    ['question-text', '鏂囧瓧棰?, '', '宸插瓨鍦細娓告垙鏀寔鏂囧瓧棰橈紱鏆傛棤瀹為檯鐘舵€佸揩鐓с€?],
++    ['question-voice', '棰樺共鏈楄', '', '缂哄け锛氶骞叉湕璇诲皻鏈帴鍏ャ€?],
++    ['question-image', '閰嶅浘棰?, '', '宸插瓨鍦細棰樺共閰嶅浘鍙婄瓟妗堣緟鍔╁浘宸叉帴鍏ワ紱鏆傛棤瀹為檯鐘舵€佸揩鐓с€?],
++    ['question-voice-image', '閰嶉煶锛嬮厤鍥?, '', '缂哄け锛氶骞叉湕璇诲皻鏈帴鍏ャ€?]
+   ];
+   const interruptionVariants = [
+-    ['player-dropout', '鍗曚汉鏂祦', questionExample({ playerState: '鏂祦' }), '瀵瑰眬涓嶅仠锛屾湰棰樿鐜╁鎸夋湭浣滅瓟澶勭悊銆?],
+-    ['player-recovered', '璇嗗埆鎭㈠', questionExample({ playerState: '宸叉仮澶?路 涓嬮鍔犲叆' }), '鏈涓嶈ˉ绠楋紝涓嬩竴棰樻仮澶嶅弬涓庛€?]
++    ['player-dropout', '鍗曚汉鏂祦', '', '缂哄け锛氱湡瀹炶瘑鍒柇娴佺姸鎬佸皻鏈帴鍏ャ€?],
++    ['player-recovered', '璇嗗埆鎭㈠', '', '缂哄け锛氱湡瀹炶瘑鍒仮澶嶇姸鎬佸皻鏈帴鍏ャ€?]
+   ];
+   const uiPageById = new Map(UI_PAGE_OVERVIEW.map((page) => [page.id, page]));
+   /* 澶嶇敤鑺傜偣鍙粠鍚勬ā寮忓眬鍓嶈矾寰勭洿鎺ヨ烦鍒板師鍗＄墖锛岄伩鍏嶇粺璁′笌璇存槑閲嶅銆?*/
+@@ -463,7 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
+     const components = UI_PAGE_COMPONENT_NOTES[page.id] ? `<div><strong>椤靛唴缁勪欢涓庣姸鎬侊細</strong>${UI_PAGE_COMPONENT_NOTES[page.id]}</div>` : '';
+     const cue = UI_ANIMATION_CUES[page.id] ? `<p class="ui-page-type ui-animation-cue"><strong>瑙掕壊鍔ㄤ綔锛?/strong>${UI_ANIMATION_CUES[page.id]}</p>` : '';
+     const live = LIVE_LOBBY_UI[page.id] ? `<p class="ui-page-type"><strong>${['PAGE-01','PAGE-02','PAGE-03','PAGE-17'].includes(page.id) ? '浠ｇ爜鍙樻洿' : LIVE_GAME.label}锛?/strong>${LIVE_LOBBY_UI[page.id]} <a href="${LIVE_GAME.run}">鍘嗗彶閮ㄧ讲璁板綍</a></p>` : '';
+-    return `<article id="ui-${page.id}" tabindex="-1" class="ui-page-card ${stateClass}${states ? ' has-states' : ''}"><div class="ui-page-figure">${states ? `<span class="ui-thumb-label">宸ヤ綔鍙板竷灞€绀烘剰 路 闈炴垚鍝佽璁?/span>${states}` : uiPreview(page)}</div><div class="ui-page-headline"><h4>${page.title}</h4><span class="ui-page-state">${page.status}</span></div><p class="ui-page-type">${page.modes} 路 ${page.type}</p>${live}${cue}${links.join('')}<details class="ui-page-details"><summary>椤甸潰璇存槑涓庡疄鐜颁緷鎹?/summary><div class="ui-page-more"><div><strong>璺緞锛?/strong>${page.path}</div><div><strong>璇存槑锛?/strong>${page.note}</div>${components}<div><strong>渚濇嵁锛?/strong>${page.source}</div>${extra}</div></details></article>`;
++    return `<article id="ui-${page.id}" tabindex="-1" class="ui-page-card ${stateClass}${states ? ' has-states' : ''}"><div class="ui-page-figure">${states ? states : uiPreview(page)}</div><div class="ui-page-headline"><h4>${page.title}</h4><span class="ui-page-state">${page.status}</span></div><p class="ui-page-type">${page.modes} 路 ${page.type}</p>${live}${cue}${links.join('')}<details class="ui-page-details"><summary>椤甸潰璇存槑涓庡疄鐜颁緷鎹?/summary><div class="ui-page-more"><div><strong>璺緞锛?/strong>${page.path}</div><div><strong>璇存槑锛?/strong>${page.note}</div>${components}<div><strong>渚濇嵁锛?/strong>${page.source}</div>${extra}</div></details></article>`;
+   };
+   const renderUiGroup = (group) => {
+     const count = group.stages.reduce((total, stage) => total + stage.pages.length, 0);
+@@ -471,21 +477,33 @@ document.addEventListener('DOMContentLoaded', () => {
+     const steps = group.setup ? [...group.setup.map(step), step('PAGE-19'), uiPageById.has(group.openingNext) ? step(group.openingNext) : `<span>${group.openingNext}</span>`] : [];
+     const setup = steps.length ? `<div class="ui-mode-path"><strong>姝ｅ紡寮€灞€椤哄簭</strong>${steps.join('<span aria-hidden="true">鈥?/span>')}</div><div class="ui-mode-path"><strong>PC 宸蹭笂绾?/strong><span>${group.id === 'quiz' ? '閰嶇疆 鈫?鍑嗗 鈫?棣栨璺抽€夌鐩?鈫?棣栭锛涢噸寮€璺宠繃閰嶇疆鍜岄€夌銆? : '閰嶇疆 鈫?鍑嗗锛涘皻鏈帴鍏ュ灞€銆?}</span></div>` : '';
+     const stages = group.stages.map((stage) => `<section class="ui-stage"><h3>${stage.title}</h3><div class="ui-group-pages">${stage.pages.map((id) => renderUiPage(uiPageById.get(id))).join('')}</div></section>`).join('');
+-    return `<details class="ui-page-group" data-ui-group="${group.id}" open><summary><span class="ui-group-title">${group.title}</span><span class="ui-group-count">${count} 椤?/span></summary>${setup}${stages}</details>`;
++    const present = group.stages.flatMap(stage => stage.pages).filter(id => uiPageById.get(id).status !== '缂哄け').length;
++    return `<details class="ui-page-group" data-ui-group="${group.id}" open><summary><span class="ui-group-title">${group.title}</span><span class="ui-group-count">宸叉湁 ${present} 路 缂哄け ${count - present}</span></summary>${setup}${stages}</details>`;
+   };
+   uiPanel.innerHTML = `
+-    <div class="ui-page-heading"><div><span class="section-kicker">UI PAGE MAP</span><h2 id="uiPageOverviewTitle">UI 椤甸潰鎬昏</h2><p>${UI_PAGE_OVERVIEW.length} 涓?UI 鑺傜偣 路 ${setupVariants.length + questionVariants.length + interruptionVariants.length} 涓崟鍒楃姸鎬侀瑙堬紙涓嶈鍏ヨ妭鐐癸級路 瀵圭収 ${LIVE_GAME.label}锛?{LIVE_GAME.commit}锛?/p></div>
++    <div class="ui-page-heading"><div><span class="section-kicker">UI PAGE MAP</span><h2 id="uiPageOverviewTitle">UI 椤甸潰鎬昏</h2><p>${UI_PAGE_OVERVIEW.length} 涓〉闈㈣妭鐐癸紱浠ュ凡鍙戝竷娓告垙涓哄噯銆傞〉鍐呯姸鎬佸崟鐙垪鏄庯紝涓嶉噸澶嶈鍏ラ〉闈紱浠呭睍绀烘父鎴忓疄闄呭揩鐓с€?/p></div>
+     <div class="ui-page-counts" aria-label="鐣岄潰瀹炵幇鐘舵€佺粺璁?>${uiCounts.map(({ status, count }) => `<span class="ui-page-count ${status === '宸插瓨鍦? ? 'present' : status === '閮ㄥ垎瀛樺湪' ? 'partial' : status === '缂哄け' ? 'missing' : 'unknown'}"><b>${count}</b>${status}</span>`).join('')}</div></div>
++    <div class="ui-page-filter" role="group" aria-label="鎸夋父鎴忓疄闄呯姸鎬佺瓫閫?><button type="button" data-ui-filter="all" aria-pressed="true">鍏ㄩ儴</button><button type="button" data-ui-filter="present" aria-pressed="false">娓告垙宸叉湁</button><button type="button" data-ui-filter="missing" aria-pressed="false">缂哄け</button></div>
+     <div class="ui-page-tree">${UI_PAGE_GROUPS.map(renderUiGroup).join('')}</div>
+     <details class="ui-page-scope"><summary>鍏辩敤棰樼洰 UI 路 灞€鍓嶉厤缃笌瀵瑰眬鍐?/summary><p>30 寮犳寮?PNG 宸查殢 v1.19 鎵撳寘锛涢骞查厤鍥炬湁鐙珛澶у浘鍖猴紝鏀寔鍥剧墖閫夐」鍙婃枃瀛楃瓟妗堥檮鍥俱€傞厤闊冲皻鏈帴鍏ワ紝鎸夐挳浠呭睍绀恒€傜姸鎬佷粛闅忔墍灞為〉闈紝涓嶅彟璁¤妭鐐广€備緷鎹細${UI_SOURCES.questions} 搂3鈥?銆?/p></details>
+     <details class="ui-page-scope"><summary>鍏辩敤缁撶畻鎿嶄綔</summary><p>鐭ヨ瘑鎶㈢瓟宸蹭笂绾匡細榛樿鑱氱劍銆屽啀鏉ヤ竴灞€銆嶏紝娌跨敤閰嶇疆鍙噸鍋氬噯澶囷紱銆岃繑鍥炰富鐣岄潰銆嶆仮澶嶆ā寮忕劍鐐广€傚叾浠栦笁妯″紡灏氭湭鎺ュ叆瀵瑰眬涓庣粨绠椼€?/p></details>
+     <details class="ui-page-scope"><summary>瑙勫垯寰呯‘璁わ紙涓嶅奖鍝嶇晫闈㈢洏鐐癸級</summary><ul><li><strong>鍗囧鑰冭瘯锛?/strong>涓撻」绋?搂7.1 鍐欓敊棰樹笉璁″凡绛旀暟锛屄?.2 琛ㄦ牸鏈夌瓟閿欏凡绛旀暟 +1锛涖€岄敊婊?3 绔嬪嵆缁撴潫銆嶄笌銆?4 棰樹笖閿?鈮? 鍙瘯涓氥€嶇殑浜ょ晫涔熷緟瀹氥€?/li><li><strong>姣曚笟鍚庡幓鍚戯細</strong>娴佺▼鍥炬湁銆岃€冭瘯閫氳繃 鈫?鍗囧鍔ㄧ敾 鈫?缁х画銆嶇殑杩炵嚎锛屼笓椤圭鍐欏娈垫瘯涓氳〃婕斿悗缁撶畻銆?锛?锛?2 骞寸骇姣曚笟鍚庢槸缁撶畻杩樻槸缁崌寰呯‘璁ゃ€?/li><li><strong>姣曚笟鏄惁涔熸挱棰佽瘉锛?/strong>鍏辩敤绋?搂5.4 鏄庡垪姝㈡銆佽€冭瘯澶辫触鍦ㄧ粨绠楅〉鍐呴璇侊紝搂6 琛ㄦ牸鍙﹀垪銆屽娈垫瘯涓氬叡鐢ㄦ祦绋嬨€嶃€傛瘯涓氳〃婕斿彲纭鍦ㄥ灞€鍐咃紝姣曚笟鍚庢槸鍚﹁繕鎾粨绠楅〉鍐呴璇佹湭瀹氥€?/li><li><strong>寮傚父缁撶畻锛?/strong>鍗囧鎴愮哗瀛楁淇濈暀銆屽紓甯镐腑鏂€嶏紝浣嗕腑閫旈€€鍑恒€佸叏鍛樻柇娴佹槑纭綔搴燂紝涓嶇粨绠楋紱鍏朵粬寮傚父鏄惁杩涚粨鏋滈〉鏈畾銆?/li><li><strong>骞冲彴涓庢彁绀哄舰寮忥細</strong>鏆傚仠鎸夐敭銆佸叏鍛樻柇娴佺瓑寰呬笂闄愩€侀暱鏃堕棿鍗曚汉鏂祦鐨勫鐞嗐€佸悎浼欏喅鑳滃墠鎻愮ず鐨勫睍绀哄舰寮忓緟瀹氥€?/li></ul></details>
+-    <details class="ui-page-scope"><summary>缁熻鍙ｅ緞涓庤祫鏂欒寖鍥?/summary><ul><li>椤甸潰銆佷簰鍔ㄥ満鏅€佺嫭绔嬭繃鍦恒€佽鐩栧眰鍜屽崟娆℃祦绋嬫彁绀洪兘鍒椾负鑺傜偣锛涘叡浜晫闈㈠彧璁′竴娆°€傞〉鍐呴璇併€侀骞层€佽鏃躲€佺瓟妗堝潡銆佽鑹插姩浣溿€佹晳鎻村拰鍗曚汉鏂祦涓嶅彟璁°€備腑鏂綔搴熴€佹í灞忔彁绀轰笉绾冲叆椤甸潰鐩樼偣銆?/li><li>灞€鍓嶅拰缁撶畻浠ュ悇鑷渶姹傜涓哄噯锛屽洓浠芥ā寮忕琛ュ厖鐜╂硶銆傚綋鍓嶄笉澧炶鍒嗛槦銆佽鑹查€夋嫨銆佽缃垨甯姪椤点€?/li><li>瀹炵幇鐘舵€佸鐓?${LIVE_GAME.label}锛?{LIVE_GAME.commit}锛夛紝涓嶄唬琛ㄧ湡鏈洪獙鏀讹紱缂╃暐鍥句负缁撴瀯绀烘剰銆?/li></ul></details>`;
++    <details class="ui-page-scope"><summary>缁熻鍙ｅ緞涓庤祫鏂欒寖鍥?/summary><ul><li>椤甸潰銆佷簰鍔ㄥ満鏅€佺嫭绔嬭繃鍦恒€佽鐩栧眰鍜屽崟娆℃祦绋嬫彁绀洪兘鍒椾负鑺傜偣锛涘叡浜晫闈㈠彧璁′竴娆°€傞〉鍐呴璇併€侀骞层€佽鏃躲€佺瓟妗堝潡銆佽鑹插姩浣溿€佹晳鎻村拰鍗曚汉鏂祦涓嶅彟璁°€備腑鏂綔搴熴€佹í灞忔彁绀轰笉绾冲叆椤甸潰鐩樼偣銆?/li><li>灞€鍓嶅拰缁撶畻浠ュ悇鑷渶姹傜涓哄噯锛屽洓浠芥ā寮忕琛ュ厖鐜╂硶銆傚綋鍓嶄笉澧炶鍒嗛槦銆佽鑹查€夋嫨銆佽缃垨甯姪椤点€?/li><li>瀹炵幇鐘舵€佷互褰撳墠绾夸笂缃戦〉娓告垙涓哄噯锛屼笉浠ｈ〃鐪熸満楠屾敹锛涙棤鐪熷疄蹇収鏃跺彧鏄剧ず鏂囧瓧锛屼笉浣跨敤绀烘剰鍥俱€?/li></ul></details>`;
+   uiPanel.addEventListener('click', (event) => {
++    const filter = event.target.closest('[data-ui-filter]');
++    if (filter) {
++      const value = filter.dataset.uiFilter;
++      uiPanel.querySelectorAll('[data-ui-filter]').forEach(button => button.setAttribute('aria-pressed', String(button === filter)));
++      uiPanel.querySelectorAll('.ui-page-card').forEach(card => { card.hidden = value !== 'all' && (value === 'missing' ? !card.classList.contains('missing') : card.classList.contains('missing')); });
++      uiPanel.querySelectorAll('.ui-stage').forEach(stage => { stage.hidden = !stage.querySelector('.ui-page-card:not([hidden])'); });
++      uiPanel.querySelectorAll('.ui-page-group').forEach(group => { group.hidden = !group.querySelector('.ui-stage:not([hidden])'); });
++      return;
++    }
+     const jump = event.target.closest('[data-ui-jump]');
+     if (!jump) return;
+     const target = uiPanel.querySelector(`#ui-${jump.dataset.uiJump}`);
+     if (!target) return;
++    if (target.hidden) uiPanel.querySelector('[data-ui-filter="all"]').click();
+     target.closest('.ui-page-group').open = true;
+     const destination = jump.dataset.uiState ? target.querySelector(`#ui-state-${jump.dataset.uiState}`) || target : target;
+     destination.focus({ preventScroll: true });
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/index.html" "b/03_\344\273\243\347\240\201/src/workbench/index.html"
+index e160b9f..4d71d08 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/index.html"
++++ "b/03_\344\273\243\347\240\201/src/workbench/index.html"
+@@ -79,7 +79,7 @@
+ 
+     <footer class="footer"><span>鏁版嵁鏉ユ簮锛?3_浠ｇ爜/src/workbench/data.js</span><span>鐘舵€佸彉鏇磋淇敼鏁版嵁鏂囦欢骞舵彁浜?Git</span></footer>
+   </main>
+-  <script src="./data.js?v=0.2.21"></script>
++  <script src="./data.js?v=0.2.22"></script>
+   <script src="./resource-data.js"></script>
+   <script src="./resource-view.js"></script>
+   <script type="module" src="./bank-manager.mjs"></script>
