@@ -1,0 +1,544 @@
+commit c7346c85105e2b6d5dfa86f22cb27d2c5be5fb9b
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 7 15:41:06 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 7 15:41:06 2026 +0800
+
+    接入知识抢答正式题面
+---
+ 03_代码/src/assets/ui/page-07/quiz-avatar-1.png    | Bin 0 -> 9848 bytes
+ 03_代码/src/assets/ui/page-07/quiz-avatar-2.png    | Bin 0 -> 9710 bytes
+ 03_代码/src/assets/ui/page-07/quiz-avatar-3.png    | Bin 0 -> 9603 bytes
+ 03_代码/src/assets/ui/page-07/quiz-avatar-4.png    | Bin 0 -> 9565 bytes
+ .../src/assets/ui/page-07/quiz-brick-correct.png   | Bin 0 -> 21161 bytes
+ 03_代码/src/assets/ui/page-07/quiz-brick-idle.png  | Bin 0 -> 18465 bytes
+ 03_代码/src/assets/ui/page-07/quiz-brick-wrong.png | Bin 0 -> 23524 bytes
+ 03_代码/src/assets/ui/page-07/quiz-choice-boat.png | Bin 0 -> 3087 bytes
+ 03_代码/src/assets/ui/page-07/quiz-choice-cat.png  | Bin 0 -> 10489 bytes
+ .../src/assets/ui/page-07/quiz-choice-flower.png   | Bin 0 -> 12104 bytes
+ 03_代码/src/assets/ui/page-07/quiz-choice-tree.png | Bin 0 -> 3861 bytes
+ 03_代码/src/assets/ui/page-07/quiz-clock.png       | Bin 0 -> 1841 bytes
+ 03_代码/src/assets/ui/page-07/quiz-drawer.png      | Bin 0 -> 3974 bytes
+ .../src/assets/ui/page-07/quiz-focus-answer.png    | Bin 0 -> 7186 bytes
+ .../src/assets/ui/page-07/quiz-focus-drawer.png    | Bin 0 -> 3770 bytes
+ .../src/assets/ui/page-07/quiz-mark-correct.png    | Bin 0 -> 12788 bytes
+ 03_代码/src/assets/ui/page-07/quiz-mark-wrong.png  | Bin 0 -> 3187 bytes
+ .../src/assets/ui/page-07/quiz-meta-divider.png    | Bin 0 -> 157 bytes
+ .../src/assets/ui/page-07/quiz-question-panel.png  | Bin 0 -> 35287 bytes
+ 03_代码/src/assets/ui/page-07/quiz-score-deck.png  | Bin 0 -> 18705 bytes
+ 03_代码/src/assets/ui/page-07/quiz-score-plate.png | Bin 0 -> 9304 bytes
+ .../src/assets/ui/page-07/quiz-ticks-correct.png   | Bin 0 -> 1036 bytes
+ 03_代码/src/assets/ui/page-07/quiz-ticks-wrong.png | Bin 0 -> 1142 bytes
+ 03_代码/src/assets/ui/page-07/quiz-timer-fill.png  | Bin 0 -> 380 bytes
+ 03_代码/src/assets/ui/page-07/quiz-timer-track.png | Bin 0 -> 368 bytes
+ 03_代码/src/assets/ui/page-07/quiz-type-icon.png   | Bin 0 -> 1504 bytes
+ 03_代码/src/index.html                             | 182 ++++++++++++++-------
+ 03_代码/src/workbench/data.js                      |   4 +-
+ 28 files changed, 127 insertions(+), 59 deletions(-)
+
+diff --git a/03_代码/src/assets/ui/page-07/quiz-avatar-1.png b/03_代码/src/assets/ui/page-07/quiz-avatar-1.png
+new file mode 100644
+index 0000000..4b9396d
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-avatar-1.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-avatar-2.png b/03_代码/src/assets/ui/page-07/quiz-avatar-2.png
+new file mode 100644
+index 0000000..e523b54
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-avatar-2.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-avatar-3.png b/03_代码/src/assets/ui/page-07/quiz-avatar-3.png
+new file mode 100644
+index 0000000..8359a17
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-avatar-3.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-avatar-4.png b/03_代码/src/assets/ui/page-07/quiz-avatar-4.png
+new file mode 100644
+index 0000000..8df82a6
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-avatar-4.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-brick-correct.png b/03_代码/src/assets/ui/page-07/quiz-brick-correct.png
+new file mode 100644
+index 0000000..8f99819
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-brick-correct.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-brick-idle.png b/03_代码/src/assets/ui/page-07/quiz-brick-idle.png
+new file mode 100644
+index 0000000..94d0d9b
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-brick-idle.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-brick-wrong.png b/03_代码/src/assets/ui/page-07/quiz-brick-wrong.png
+new file mode 100644
+index 0000000..b65a25c
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-brick-wrong.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-choice-boat.png b/03_代码/src/assets/ui/page-07/quiz-choice-boat.png
+new file mode 100644
+index 0000000..150ec58
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-choice-boat.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-choice-cat.png b/03_代码/src/assets/ui/page-07/quiz-choice-cat.png
+new file mode 100644
+index 0000000..17308e8
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-choice-cat.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-choice-flower.png b/03_代码/src/assets/ui/page-07/quiz-choice-flower.png
+new file mode 100644
+index 0000000..1293a5e
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-choice-flower.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-choice-tree.png b/03_代码/src/assets/ui/page-07/quiz-choice-tree.png
+new file mode 100644
+index 0000000..3526ac8
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-choice-tree.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-clock.png b/03_代码/src/assets/ui/page-07/quiz-clock.png
+new file mode 100644
+index 0000000..18e30c1
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-clock.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-drawer.png b/03_代码/src/assets/ui/page-07/quiz-drawer.png
+new file mode 100644
+index 0000000..6ad51a9
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-drawer.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-focus-answer.png b/03_代码/src/assets/ui/page-07/quiz-focus-answer.png
+new file mode 100644
+index 0000000..1a49a8f
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-focus-answer.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-focus-drawer.png b/03_代码/src/assets/ui/page-07/quiz-focus-drawer.png
+new file mode 100644
+index 0000000..188b30b
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-focus-drawer.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-mark-correct.png b/03_代码/src/assets/ui/page-07/quiz-mark-correct.png
+new file mode 100644
+index 0000000..42e6f87
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-mark-correct.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-mark-wrong.png b/03_代码/src/assets/ui/page-07/quiz-mark-wrong.png
+new file mode 100644
+index 0000000..f947a7a
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-mark-wrong.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-meta-divider.png b/03_代码/src/assets/ui/page-07/quiz-meta-divider.png
+new file mode 100644
+index 0000000..a2eab7d
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-meta-divider.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-question-panel.png b/03_代码/src/assets/ui/page-07/quiz-question-panel.png
+new file mode 100644
+index 0000000..b4a29ce
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-question-panel.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-score-deck.png b/03_代码/src/assets/ui/page-07/quiz-score-deck.png
+new file mode 100644
+index 0000000..4f52821
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-score-deck.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-score-plate.png b/03_代码/src/assets/ui/page-07/quiz-score-plate.png
+new file mode 100644
+index 0000000..f82f188
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-score-plate.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-ticks-correct.png b/03_代码/src/assets/ui/page-07/quiz-ticks-correct.png
+new file mode 100644
+index 0000000..a82b826
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-ticks-correct.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-ticks-wrong.png b/03_代码/src/assets/ui/page-07/quiz-ticks-wrong.png
+new file mode 100644
+index 0000000..df007a3
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-ticks-wrong.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-timer-fill.png b/03_代码/src/assets/ui/page-07/quiz-timer-fill.png
+new file mode 100644
+index 0000000..ef3d8b5
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-timer-fill.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-timer-track.png b/03_代码/src/assets/ui/page-07/quiz-timer-track.png
+new file mode 100644
+index 0000000..21361cb
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-timer-track.png differ
+diff --git a/03_代码/src/assets/ui/page-07/quiz-type-icon.png b/03_代码/src/assets/ui/page-07/quiz-type-icon.png
+new file mode 100644
+index 0000000..414b245
+Binary files /dev/null and b/03_代码/src/assets/ui/page-07/quiz-type-icon.png differ
+diff --git a/03_代码/src/index.html b/03_代码/src/index.html
+index d298c5b..aeaf94b 100644
+--- a/03_代码/src/index.html
++++ b/03_代码/src/index.html
+@@ -19,6 +19,32 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，
+ #scene{position:absolute;left:0;top:0;width:1280px;height:720px}
+ #ui{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none}
+ 
++/* PAGE-07：正式题匣与计分组件，图片仅在进入对局后启用。 */
++#stage.quiz-active #questionBar{left:0;top:0;transform:none;width:1280px;height:230px;background:none;box-shadow:none;padding:0}
++#stage.quiz-active #questionBar::before{content:'';position:absolute;left:229px;top:0;width:823px;height:60px;background:url('assets/ui/page-07/quiz-drawer.png') center/100% 100% no-repeat;z-index:2}
++#stage.quiz-active #qRound,#stage.quiz-active #qSubject,#stage.quiz-active #qType{position:absolute;top:0;height:58px;display:flex;align-items:center;justify-content:center;color:#40586b;font-weight:800;font-size:25px;z-index:3;margin:0}
++#stage.quiz-active #qRound{left:231px;width:240px}#stage.quiz-active #qSubject{left:471px;width:323px}#stage.quiz-active #qType{left:794px;width:256px}
++#stage.quiz-active #quizWindow{position:absolute;left:236px;top:54px;width:808px;height:176px;overflow:hidden}
++#stage.quiz-active #quizPaper{position:absolute;left:14px;top:0;width:781px;height:164px;background:url('assets/ui/page-07/quiz-question-panel.png') center/100% 100% no-repeat}
++#stage.quiz-active #qStem{position:absolute;left:30px;top:0;width:721px;height:148px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;color:#03073d;text-shadow:none;margin:0;min-height:0;line-height:1.1}
++#stage.quiz-active #qStem .stemIcon{width:36px;height:36px}#stage.quiz-active #qStemImage{top:70px;left:50%;width:700px;height:68px}#stage.quiz-active #quizPaper:has(#qStemImage:not([hidden])) #qStem{height:70px}
++#stage.quiz-active #timeTrack{position:absolute;left:93px;top:146px;width:610px;height:4px;border:0;margin:0;overflow:visible;background:url('assets/ui/page-07/quiz-timer-track.png') center/100% 100% no-repeat}
++#stage.quiz-active #timeTrack::before{content:'';position:absolute;left:-32px;top:-10px;width:24px;height:24px;background:url('assets/ui/page-07/quiz-clock.png') center/contain no-repeat}
++#stage.quiz-active #timeFill{background:url('assets/ui/page-07/quiz-timer-fill.png') left center/100% 100% no-repeat}
++#stage.quiz-active .block{background:url('assets/ui/page-07/quiz-brick-idle.png') center/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;color:#03073d;padding:16px}
++#stage.quiz-active .block::before,#stage.quiz-active .block::after{content:none}#stage.quiz-active .block.hit{background-image:url('assets/ui/page-07/quiz-brick-correct.png');animation:quiz-impact .155s linear}#stage.quiz-active .block.miss{background-image:url('assets/ui/page-07/quiz-brick-wrong.png');animation:quiz-impact .155s linear}
++@keyframes quiz-impact{0%,100%{transform:translateX(-50%) translateY(0)}25%{transform:translateX(-50%) translateY(-6px)}60%{transform:translateX(-50%) translateY(0)}}
++#stage.quiz-active .quiz-impact-mark{position:absolute;left:50%;top:50%;width:84px;height:84px;transform:translate(-50%,-50%);object-fit:contain;pointer-events:none;animation:quiz-mark .36s linear both}
++@keyframes quiz-mark{0%,64%{opacity:1}100%{opacity:0}}
++#stage.quiz-active #bottomBar{height:104px;border:0;border-radius:0;background:url('assets/ui/page-07/quiz-score-deck.png') center/100% 100% no-repeat}
++#stage.quiz-active .scoreTag{top:636px;width:201px;height:59px;border:0;border-radius:0;box-shadow:none;padding:4px 8px;display:flex;align-items:center;background:url('assets/ui/page-07/quiz-score-plate.png') center/100% 100% no-repeat}
++#stage.quiz-active .scoreAvatar{width:51px;height:51px;object-fit:contain;flex:none}#stage.quiz-active .scoreValRow{flex:1;justify-content:center}#stage.quiz-active .scoreVal{font-size:60px;line-height:1}
++
++#stage.quiz-active #quizPaper.entering,#stage.quiz-active #timeTrack.entering{animation:quiz-drawer-enter .36s cubic-bezier(.2,.72,.22,1) both}
++#stage.quiz-active .block.entering{animation:quiz-answer-enter .36s ease both}
++@keyframes quiz-drawer-enter{from{transform:translateY(-180px)}to{transform:translateY(0)}}
++@keyframes quiz-answer-enter{from{opacity:0;transform:translateX(-50%)}to{opacity:1;transform:translateX(-50%)}}
++@media(prefers-reduced-motion:reduce){#stage.quiz-active #quizPaper.entering,#stage.quiz-active #timeTrack.entering,#stage.quiz-active .block.entering{animation-duration:0.001ms}}
+ /* 题目栏 */
+ #questionBar{position:absolute;left:50%;top:24px;transform:translateX(-50%);width:1080px;text-align:center}
+ #qRound{font-size:18px;color:#0c447c;font-weight:500;letter-spacing:1px}
+@@ -291,11 +317,8 @@ body.touch.portrait #rotateHint{display:flex}
+   <div id="flash"></div>
+   <div id="ui">
+     <div id="questionBar">
+-      <div id="qRound">第 1 / 12 轮</div>
+-      <div id="qStem">1 + 1 = ?</div>
+-      <div id="qSubject">数学 · 加法</div>
+-      <div id="timeTrack"><div id="timeFill"></div></div>
+-      <div id="qStemImage" hidden></div>
++      <div id="qRound"></div><div id="qSubject"></div><div id="qType"></div>
++      <div id="quizWindow"><div id="quizPaper"><div id="qStem"></div><div id="qStemImage" hidden></div></div><div id="timeTrack"><div id="timeFill"></div></div></div>
+     </div>
+     <div id="blocks"></div>
+     <!-- 1.1 关卡过场：只有"进关"才停 2.6s（暗场 + 关卡名 + 新地点 + 一句过场话），普通轮直接切题 -->
+@@ -1602,7 +1625,7 @@ const CFG = {
+   // 长局重复题的"安全间隔"：题池小于轮数时（如计算机 4-6 仅 52 题打 60 轮）必然要重现，
+   // 抽尽后只保留最近这么多条已用题干，保证同一道题至少隔 12 轮（一关）才可能再次出现。
+   REPEAT_GAP: 12,
+-  HOVER_TOP: 300,          // 答案方块静止悬停高度 y（画面中部；方块不再下落）
++  HOVER_TOP: 284,          // 与原型答案砖同高
+   BIRD_BASE_Y: 680,        // 小鸟静止时身体中心 y：身体下半沉入底部黑条（上沿 y=650）被遮住，只露头与上半身（半身隐藏感）
+   JUMP_LIFT: 180,          // 跳跃峰值：baseY 升到 500，头骨顶 y≈392 顶入中部方块（300~410）约 18px，全身跃出黑条上方
+   JUMP_MS: 700,            // 一次拍翅跳跃动画时长
+@@ -1618,7 +1641,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.26',         // 1.26 = 按使用时机分阶段加载资源
++  VERSION: '1.27',         // 1.27 = 知识抢答正式界面接入进行中
+                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
+                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
+                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
+@@ -2011,7 +2034,7 @@ function normStemText(s) {
+ 
+ /* 题干自适应：题干必须单行不换行（CSS white-space:nowrap），按可用宽度 1040px
+    从 46px 逐级缩字号，保证最长的题干（如 36 字英文填空）也能完整显示在一行内。 */
+-function fitStemText(el, text, maxW = 1040) {
++function fitStemText(el, text, maxW = 700) {
+   const str = normStemText(text);
+   let size = 46;
+   for (; size >= 22; size--) {
+@@ -2643,7 +2666,7 @@ const Game = {
+ 
+   /* ---------- 初始化主界面与局前状态机 ---------- */
+   init() {
+-    $('qRound').textContent = ''; this.renderStem(null); $('qSubject').textContent = '';
++    $('qRound').textContent = ''; this.renderStem(null); $('qSubject').textContent = ''; $('qType').textContent = '';
+     $('timeTrack').classList.add('hidden');
+     $('verTag').textContent = 'v' + CFG.VERSION;
+     document.title = '跳跃答题 v' + CFG.VERSION;
+@@ -2746,6 +2769,11 @@ const Game = {
+   /* ---------- 开始新的一局 ---------- */
+   start(P) {
+     this.P = P;
++    $('stage').classList.add('quiz-active');
++    // 进入对局时才准备角色图，避免增加登录首屏请求。
++    if (!this.quizBirds) this.quizBirds = Array.from({length:4}, (_, i) => {
++      const img = new Image(); img.src = 'assets/ui/page-01/characters/character-' + (i + 1) + '.png'; return img;
++    });
+     this.round = 0;
+     this.clearIntro();       // 上一局可能停在关卡过场中途（返回菜单再开），先把暗场/关卡卡清干净
+     this.clearFinale();      // 1.2 同理：上一局的冠军表演不能带进新一局
+@@ -2843,13 +2871,20 @@ const Game = {
+       const tag = document.createElement('div');
+       tag.className = 'scoreTag'; tag.style.left = x + 'px';
+       // 输入提示：手机写"点本列"（整列任意位置都能跳），桌面写对应按键
+-      const hint = IS_MOBILE ? '点本列' : CFG.BODY_KEYS[i].toUpperCase() + ' 键';
++      // 对局按原型展示头像与分数；键盘映射不变。
+       // 标签布局：连对标签与决胜标记都放分数行（那一行最宽裕，手机端名字行还要塞"点本列"）。
+       // 两个标签都不越出卡片、也不改卡片高度 → 不会超出底部黑条（验收 4-3 要求卡上沿落在 650~720）。
+-      tag.innerHTML = `<div class="scoreName">玩家${i+1}<span class="scoreKey">${hint}</span></div>` +
++      tag.innerHTML = `<img class="scoreAvatar" src="assets/ui/page-07/quiz-avatar-${i+1}.png" alt="">` +
+         `<div class="scoreValRow"><span class="scoreVal" id="sv${i}">0</span>` +
+         `<span class="sprintTag" id="sp${i}">×${CFG.FINAL_MULT}</span>` +
+         `<span class="comboTag" id="cb${i}"></span></div>`;
++    // 可用真实头像时优先使用；不存在或加载失败时回退到随包默认头像。
++      const avatar = tag.querySelector('.scoreAvatar');
++      const captured = this.playerAvatars?.[i];
++      if (typeof captured === 'string' && captured) {
++        avatar.onerror = () => { avatar.onerror = null; avatar.src = 'assets/ui/page-07/quiz-avatar-' + (i + 1) + '.png'; };
++        avatar.src = captured;
++      }
+       scoreLayer.appendChild(tag);
+       // 按键标签已合并进分数卡，不再单独在动物下方显示提示行
+     }
+@@ -2921,11 +2956,11 @@ const Game = {
+     }
+     const tail = document.createElement('span');
+     tail.className = 'stemTail';
+-    const maxW = 1040 - (pic.n + (b?.n || 0)) * 54 - (b ? 96 : 0) - 24;
++    const maxW = 700 - (pic.n + (b?.n || 0)) * 38 - (b ? 60 : 0) - 24;
+     FIT_CANVAS.font = '700 22px sans-serif';
+     const stacked = FIT_CANVAS.measureText(normStemText(q.stem)).width > maxW;
+     el.classList.toggle('stemStacked', stacked);
+-    fitStemText(tail, q.stem, stacked ? 1040 : maxW);
++    fitStemText(tail, q.stem, stacked ? 700 : maxW);
+     el.appendChild(tail);
+   },
+ 
+@@ -3145,8 +3180,8 @@ const Game = {
+     // 「多选」只在题目本身有多答案时标（multi 两正确项 / feature 全对轮）。
+     // 原来写的是 c>1（本轮正确位数>1），但 3 人局"2 对 1 错"、4 人局"2 对 2 错"的 c 本来就是 2，
+     // 单答案题也会被标成「多选」——等于把"本轮有两个正确方块"写在标题上，泄漏答案数量。
+-    const multiTag = (this.q.type === 'multi' || this.q.type === 'feature') ? ' · 多选' : '';
+-    $('qSubject').textContent = this.q.grade + ' 年级 · ' + this.q.subjectLabel + ' · ' + this.q.knowledge + multiTag;
++    $('qSubject').textContent = this.q.grade + ' 年级 · ' + this.q.subjectLabel;
++    $('qType').textContent = ({multi:'多选题', feature:'多选题', image:'看图题', fill:'填空题', pinyin:'拼音题'})[this.q.type] || '单选题';
+     // 题目一出现即作答：立即显示进度条并归位满格，update() 下一帧就开始递减；无读题暂停
+     $('timeTrack').classList.remove('hidden');
+     $('timeFill').style.width = '100%';
+@@ -3200,10 +3235,9 @@ const Game = {
+         : (wrongList.length >= wrongN ? wrongList[wi++] : wrongPick));
+     }
+     const vals = displayed.map(entry => entry.val);
+-    // 图片资源 ID 不计作阅读量；两组计数图仍各按每张图折算 2 字。
+-    const picTotal = this.q.pic ? this.q.pic.n + (this.q.pic.b ? this.q.pic.b.n : 0) : 0;
+-    this.answerMs = answerWindowFor(this.q.stem, imageOnly ? [] : vals, picTotal * 2);
+-    const bsize = imageOnly ? {w: 176, h: 110} : blockSizeFor(vals, this.P);
++    this.answerMs = 6000; // 知识抢答每题固定 6 秒
++    const bsize = imageOnly ? {w: 205, h: 123} : blockSizeFor(vals, this.P);
++    bsize.w = Math.max(205, bsize.w); bsize.h = Math.max(123, bsize.h);
+     this.blockW = bsize.w; this.blockH = bsize.h;
+     this.blocks = [];
+     blocksEl.textContent = '';
+@@ -3255,19 +3289,12 @@ const Game = {
+     // 场景按关卡推进：12 轮局恒为第 1 个，24 轮 2 个，60 轮 5 个轮换
+     const targetScene = Math.floor(this.round / CFG.LEVEL_SIZE) % SCENES.length;
+ 
+-    // ---- 普通轮：不设转场，题干就位即开始作答 ----
++    if (isLevel || isOpening) $('quizWindow').style.visibility = 'hidden';
++    // ---- 普通轮：题面与答案同步入场 ----
+     if (!isLevel && !isOpening) {
+       this.clearIntro();                 // 顺手清掉上一关可能残留的卡 / 暗场 / 题干淡出
+       this.sceneIndex = targetScene;     // 同一关内不会变
+-      this.state = 'DROP';
+-      this.dropStart = performance.now();
+-      this.revealAt = this.dropStart + CFG.ANSWER_DELAY;
+-      this.revealed = false;
+-      this.lastTick = 0;
+-      this.answered = Array(this.P).fill(false);
+-      $('timeTrack').classList.remove('hidden');
+-      $('timeFill').style.width = '100%';
+-      Sfx.startTimerLoop();   // 作答开始 → 走时声从头循环
++      this.beginQuestionReveal();
+       return;
+     }
+ 
+@@ -3276,6 +3303,7 @@ const Game = {
+     const sc = SCENES[targetScene];
+     const card = $('roundCard'), mask = $('rcMask');
+     this.clearIntro();                   // 先全清（含上一关的定时器），下面重新挂
++    $('quizWindow').style.visibility = 'hidden';
+     void card.offsetWidth;               // 强制重排：连续关卡轮（验收会连跳）也能重播动画
+ 
+     $('levelBanner').textContent = '第 ' + levelNo + ' 关';
+@@ -3317,17 +3345,33 @@ const Game = {
+       this.introDim = false;
+       // 期间若已离开本局（返回菜单 / 结算），不要把它硬拉回作答态
+       if (this.state !== 'INTRO') return;
++      this.beginQuestionReveal();
++    }, dur);
++  },
++
++  // 题纸下抽与答案淡入同拍，全部出现后再开放输入及计时。
++  beginQuestionReveal() {
++    clearTimeout(this._revealTimer);
++    const id = this._revealId = (this._revealId || 0) + 1;
++    this.state = 'REVEAL';
++    $('quizWindow').style.visibility = '';
++    this.revealed = true;
++    this.answered = Array(this.P).fill(false);
++    $('timeTrack').classList.remove('hidden');
++    $('timeFill').style.width = '100%';
++    const nodes = [$('quizPaper'), $('timeTrack'), ...this.blocks.map(b => b.el)];
++    nodes.forEach(el => { el.classList.remove('entering', 'pending', 'pop'); });
++    void $('quizPaper').offsetWidth;
++    nodes.forEach(el => el.classList.add('entering'));
++    const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 360;
++    this._revealTimer = setTimeout(() => {
++      if (this._revealId !== id || this.state !== 'REVEAL') return;
++      nodes.forEach(el => el.classList.remove('entering'));
+       this.state = 'DROP';
+       this.dropStart = performance.now();
+-      // 过场已经"停"够了，方块尽快出来（普通轮仍留 0.5s 读题）
+-      this.revealAt = this.dropStart + 320;
+-      this.revealed = false;
+       this.lastTick = 0;
+-      this.answered = Array(this.P).fill(false);
+-      $('timeTrack').classList.remove('hidden');
+-      $('timeFill').style.width = '100%';
+-      Sfx.startTimerLoop();   // 转场结束、作答开始 → 走时声从头循环
+-    }, dur);
++      Sfx.startTimerLoop();
++    }, duration);
+   },
+ 
+   /* ---------- 答案方块弹出 ----------
+@@ -3354,14 +3398,17 @@ const Game = {
+     this.answered[idx] = true;
+     this.jumpAt[idx] = tJump;
+     Sfx.jump();
+-    // 跳即顶到：直接按头顶方块的对错判定，与跳跃时刻无关
++    // 接受动作后等待接触砖块；到时前的动作仍可在结算阶段完成。
+     const b = this.blocks[idx];
+     b.cleared = true;
+-    this.applyAnswer(idx, b.isCorrect);
+-    // 若本轮所有正确答案都已被选出（每个正确位都被顶到），立即结束本轮进入下一轮，
+-    // 不必空等作答窗口走完；错误位玩家是否作答不影响此判断。
+-    const allCorrectTaken = this.correctPos.every(p => this.blocks[p].cleared);
+-    if (allCorrectTaken) this.settle();
++    b.impactDone = false;
++    const round = this.round;
++    setTimeout(() => {
++      if (this.round !== round || !['DROP', 'SETTLE'].includes(this.state) || this.blocks[idx] !== b) return;
++      b.impactDone = true;
++      this.applyAnswer(idx, b.isCorrect);
++      if (this.state === 'DROP' && this.correctPos.length && this.correctPos.every(p => this.blocks[p].impactDone)) this.settle();
++    }, CFG.JUMP_MS * 0.49);
+   },
+ 
+   /* ---------- 应用答题结果：计分 + 强化音画反馈 ----------
+@@ -3404,26 +3451,35 @@ const Game = {
+     b.delta = delta;                         // 保存真实得分，结算时连同答案一起展示
+     b.el.classList.remove('pop');
+     b.el.classList.add(correct ? 'hit' : 'miss');
++    // 撞击符号是瞬时效果，砖面颜色持续至换题。
++    const mark = document.createElement('img');
++    mark.className = 'quiz-impact-mark';
++    mark.src = 'assets/ui/page-07/quiz-mark-' + (correct ? 'correct' : 'wrong') + '.png';
++    mark.alt = '';
++    b.el.appendChild(mark);
++    setTimeout(() => mark.remove(), 360);
+     // 只有开盒才喷出彩纸；撞错保留硬盒，不播放庆祝粒子
+-    if (correct) this.spawnParticles(this.playerX(idx), CFG.HOVER_TOP, true, this.combo[idx] >= 3);
++    // 原型不叠加彩纸，保留砖面及瞬时判定符号。
+ 
+     // 飘字
+     const ft = document.createElement('div');
+     ft.className = 'floatTxt ' + (correct ? 'good' : 'bad') + (correct && (cm > 1 || sm > 1) ? ' combo' : '');
+     ft.style.left = (this.playerX(idx) - 40) + 'px';
+-    ft.style.top = (CFG.HOVER_TOP - 20) + 'px';   // 飘字浮在方块上方，避开上方分数卡
++    ft.style.top = '594px';   // 飘分靠近该玩家的积分牌
+     ft.textContent = (delta > 0 ? '+' : '') + delta;
+-    floatLayer.appendChild(ft);
+-    setTimeout(() => ft.remove(), 1000);
+-
+-    // 音效 + 全屏反馈
++    // 积分飘字略晚于撞击，避免与判定符号同时抢视线。
++    setTimeout(() => {
++      if (this.blocks[idx] !== b || !['DROP', 'SETTLE'].includes(this.state)) return;
++      floatLayer.appendChild(ft);
++      setTimeout(() => ft.remove(), 1000);
++    }, 120);
++
++    // 音效保留，画面反馈集中在对应的答案砖和积分牌。
+     if (correct) {
+       Sfx.right();
+-      if (cm > 1 || sm > 1) Sfx.combo(this.combo[idx]);   // 连对/决胜再多一层升调叠音
+-      const fl = $('flash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on');
++      if (cm > 1 || sm > 1) Sfx.combo(this.combo[idx]);
+     } else {
+       Sfx.wrong();
+-      const st = $('stage'); st.classList.remove('shake'); void st.offsetWidth; st.classList.add('shake');
+     }
+   },
+ 
+@@ -3450,9 +3506,7 @@ const Game = {
+     if (!this.revealed) this.revealAnswers();
+     this.blocks.forEach((b, i) => {
+       b.el.classList.remove('pending');
+-      b.el.classList.toggle('answer-wrong', !b.isCorrect);
+-      const score = b.cleared ? ((b.delta > 0 ? '+' : '') + b.delta + ' 分') : '未跳 · 0 分';
+-      b.el.dataset.result = (b.isCorrect ? '正确' : '错误') + ' · ' + score;
++      // 未跳的答案保持原色，不揭示对错，也不扣分。
+       if (!b.cleared) this.moods[i] = 'idle';
+     });
+     if (!this.correctPos.length) $('qSubject').textContent += ' · 本轮没有正确答案';
+@@ -3460,6 +3514,7 @@ const Game = {
+ 
+   /* ---------- 本局结束：排名结算 ---------- */
+   finish() {
++    $('stage').classList.remove('quiz-active');
+     this.state = 'RESULT';
+     Sfx.stopTimerLoop();   // 整局结束兜底停走时声（正常已在 settle 停过）
+     console.log('[公平性自测] 各玩家实际获得正确次数:', this.correctGot.join(','));
+@@ -3481,7 +3536,7 @@ const Game = {
+     $('result').style.display = 'flex';
+     // 结算时清掉场上的答案块/分数卡/题目栏，避免透出来和小红花排名叠在一起
+     blocksEl.innerHTML = ''; scoreLayer.innerHTML = ''; floatLayer.innerHTML = '';
+-    $('qRound').textContent = ''; this.renderStem(null); $('qSubject').textContent = '';
++    $('qRound').textContent = ''; this.renderStem(null); $('qSubject').textContent = ''; $('qType').textContent = '';
+     $('timeTrack').classList.add('hidden');
+     // 1.1：清掉关卡卡/暗场与题目栏金色，否则结算页会残留"第 N 关"或金色底
+     this.clearIntro();
+@@ -3714,6 +3769,8 @@ const Game = {
+      结算、返回菜单、开局重来时都要调：转场是三个 setTimeout 驱动的，
+      不及时清会出现在结算页上压着一张"第 N 关"卡、或者下一局开局带着上一局的暗场。 */
+   clearIntro() {
++    clearTimeout(this._revealTimer);
++    this._revealId = (this._revealId || 0) + 1;
+     clearTimeout(this._rcTimer);
+     clearTimeout(this._rcOutTimer);
+     clearTimeout(this._sceneTimer);
+@@ -3721,12 +3778,14 @@ const Game = {
+     $('rcMask').classList.remove('on', 'level');
+     $('levelBanner').classList.remove('on');
+     $('questionBar').classList.remove('intro');
++    $('quizWindow').style.visibility = '';
+     this.introDim = false;
+   },
+ 
+   /* ---------- 返回菜单 ---------- */
+   toMenu() {
+     this.state = 'MENU';
++    $('stage').classList.remove('quiz-active');
+     Sfx.stopTimerLoop();   // 中途回菜单 → 停走时声（作答阶段可能仍在响）
+     // 1.2：表演进行中直接回菜单（点了"返回选人"或调试），先把表演层与定时器清干净
+     this.clearFinale();
+@@ -3734,7 +3793,7 @@ const Game = {
+     $('menu').style.display = 'flex';
+     blocksEl.innerHTML = ''; scoreLayer.innerHTML = ''; keyLayer.innerHTML = ''; floatLayer.innerHTML = '';
+     this.particles = [];
+-    $('qRound').textContent = ''; this.renderStem(null); $('qSubject').textContent = '';   // 清空题目栏，避免菜单透出上一局题目
++    $('qRound').textContent = ''; this.renderStem(null); $('qSubject').textContent = ''; $('qType').textContent = '';   // 清空题目栏，避免菜单透出上一局题目
+     $('timeTrack').classList.add('hidden');
+     // 1.1：回菜单时清掉关卡卡/暗场与题目栏金色，避免下一局开局带着上一局的收尾状态
+     this.clearIntro();
+@@ -3908,6 +3967,15 @@ const Game = {
+      ovr（可选）：{lift, flap, mood} 覆盖值。冠军表演用它把同一只鸟画在舞台中央、
+      锁定开心表情、持续拍翅 —— 造型/配色/表情只维护这一处，不另画一只"冠军鸟"。 */
+   drawAnimal(i, now, ovr) {
++    // 对局优先使用正式角色；冠军表演继续沿用原有绘制。
++    const img = this.quizBirds?.[i];
++    if (!ovr && img?.complete && img.naturalWidth) {
++      const sizes = [162.4,161,159.2,184.1], tops = [499.2,500,497.4,477.9];
++      const t = (now - this.jumpAt[i]) / CFG.JUMP_MS;
++      const lift = t >= 0 && t <= 1 ? 98 * Math.sin(Math.PI * t) : 0;
++      ctx.drawImage(img, this.playerX(i) - sizes[i] / 2, tops[i] - lift, sizes[i], sizes[i]);
++      return;
++    }
+     const c = ctx, x = this.playerX(i);
+     // 起跳动画：JUMP_MS 内简谐上跳再落下；峰值 JUMP_LIFT 足以顶入中部悬停方块
+     const t = (now - this.jumpAt[i]) / CFG.JUMP_MS;
+diff --git a/03_代码/src/workbench/data.js b/03_代码/src/workbench/data.js
+index a09efdf..f8bdc51 100644
+--- a/03_代码/src/workbench/data.js
++++ b/03_代码/src/workbench/data.js
+@@ -88,7 +88,7 @@ const UI_ANIMATION_CUES = {
+ const UI_PAGE_COMPONENT_NOTES = {
+   'PAGE-01': '选中入口底框抬高，切换时旧入口复位；从首个配置环节返回时恢复原焦点。主界面支持返回开场封面并保留配置。',
+   'PAGE-02': '局前选项区分未选中、聚焦、已确认三种状态，其他配置页复用。',
+-  'PAGE-07': '题目栏、计时条、答案盲盒、玩家计分卡、底部操作提示和答题飘字均随对局页维护。',
++  'PAGE-07': 'C1 题匣、计时细轨、答案砖、玩家头像积分牌与撞击飘分随对局页维护。',
+   'PAGE-09': '在原位置显示队伍标识、救援进度与门槛，区分在场、待救援和下一题待回归。待救援者不生成可作答方块；决胜阶段保留标识，并区分掉落与进攻伤害。',
+   'PAGE-10': '共享选答状态：初始无选择、移动后高亮、跳跃锁定并揭示；毕业考试同样复用。'
+ };
+@@ -101,7 +101,7 @@ const LIVE_LOBBY_UI = {
+   'PAGE-04': '知识抢答 1～4 人、冲顶 2～4 人，均默认 4 人。',
+   'PAGE-05': 'Q／R／U／P 逐人识别、再按确认；升学单人、合伙四人分组。三种新模式停在准备完成。',
+   'PAGE-06': '按键跳选滚动科目砖，选中砖移出队列；可提前结束。真机、正式 G0／G2 与落位动作未接入。',
+-  'PAGE-07': '正式题图随网页打包，配图题使用独立大图区；配音与正式角色帧动作未接入。',
++  'PAGE-07': 'v1.27 代码接入 C1 正式题匣、答案砖和积分台；题干与答案同步入场后计时 6 秒，默认头像用于未取得拍摄头像的玩家；真实拍摄、配音及正式角色序列帧未接入，线上验收待完成。',
+   'PAGE-11': '知识抢答重开保留题数、年级、人数及科目，只重做准备；返回恢复模式焦点。',
+   'PAGE-17': 'v1.21 代码使用正式 PNG 三段数字卡；独立选择 6／12／23 级，默认 12 级；未接冲顶对局，线上验收待完成。'
+ };
