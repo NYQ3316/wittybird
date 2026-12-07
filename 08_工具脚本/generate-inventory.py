@@ -13,8 +13,8 @@ SOURCE = '03_代码/src/workbench/resource-data.js'
 ALLOWED_STATUSES = {'已接入', '有素材未接入', '程序表现待抽离', '缺失', '待确认', '储备'}
 ALLOWED_CATEGORIES = {'icon', 'character', 'scene', 'audio', 'animation', 'effect', 'motion', 'expression', 'accessory', 'ui', 'question', 'recommendation', 'mode'}
 ASSET_ROOTS = ('05_资产管理/', '03_代码/src/assets/')
-# UI 参考图由页面总览维护，保留文件但不再作为未映射资产候选。
-UI_REFERENCE_ROOTS = ('05_资产管理/美术/UI/', '03_代码/src/assets/ui/')
+# UI 组件及跨页面复用的角色图由页面总览管理，不另作资产候选。
+UI_REFERENCE_ROOTS = ('05_资产管理/美术/UI/', '03_代码/src/assets/ui/', '03_代码/src/assets/shared/ui/', '03_代码/src/assets/shared/characters/')
 # 这八个文件是历史程序快照，不作为正式角色资源或待登记候选。
 LEGACY_CHARACTER_SNAPSHOTS = {
     f'{root}/bird-{role}.png'

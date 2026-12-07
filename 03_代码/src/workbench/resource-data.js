@@ -230,4 +230,6 @@ for (const resource of RESOURCES) {
   if (revisedActionSlot || ['effect','motion'].includes(resource.category)) resource.reviewBase = '698d1bc5570532b97d03b225e3c8fd567129be61';
   // 正式素材已核对文件与线上引用；储备不代表全面验收通过。
   if (['SCENE-LOBBY-LAKE','SCENE-TITLE-COVER'].includes(resource.id) || resource.id.startsWith('ICON-SUBJECT-')) resource.reviewBase = '8e8a9d89024d24c460cb4f6c10b03e0294731764';
+  // 公共湖景及倒计时音效已逐项核对线上引用，复核迁移后的路径与状态。
+  if (['SCENE-LOBBY-LAKE','AUD-TIMER-LOOP'].includes(resource.id)) resource.reviewBase = '752abe1a9b5fd6a1ce03c88c36fd6853d20d9e90';
 }
