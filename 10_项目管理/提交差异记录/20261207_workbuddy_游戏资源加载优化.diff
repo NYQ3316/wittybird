@@ -1,0 +1,275 @@
+commit a6e50f3d1ecc18be402831ded46ed3ae568700f7
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 7 21:38:43 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 7 21:38:43 2026 +0800
+
+    优化游戏资源路径与分阶段加载
+---
+ .github/workflows/deploy-pages.yml                 |   3 ++
+ .../assets/shared/backgrounds/lake-day-stage.png"  | Bin 3604255 -> 3294946 bytes
+ .../src/assets/ui/page-01/manifest.json"           |   2 +-
+ "03_\344\273\243\347\240\201/src/index.html"       |  26 +++++++----
+ .../src/ui/lake-lobby.css"                         |   4 +-
+ "03_\344\273\243\347\240\201/src/ui/lake-lobby.js" |  17 ++++---
+ .../check-game-assets.mjs"                         |  49 +++++++++++++++++++++
+ package.json                                       |   1 +
+ 8 files changed, 86 insertions(+), 16 deletions(-)
+
+diff --git a/.github/workflows/deploy-pages.yml b/.github/workflows/deploy-pages.yml
+index fbef6f4..cc7f55e 100644
+--- a/.github/workflows/deploy-pages.yml
++++ b/.github/workflows/deploy-pages.yml
+@@ -35,6 +35,9 @@ jobs:
+       - name: 安装锁定的题库门禁依赖
+         run: npm ci --no-audit --no-fund
+ 
++      - name: 检查游戏资源路径
++        run: npm run assets:test
++
+       - name: 运行题库门禁测试
+         run: npm run bank:test
+ 
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-day-stage.png" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-day-stage.png"
+index 86ec2a1..0aacda6 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-day-stage.png" and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-day-stage.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-01/manifest.json" "b/03_\344\273\243\347\240\201/src/assets/ui/page-01/manifest.json"
+index 26915e3..539252d 100644
+--- "a/03_\344\273\243\347\240\201/src/assets/ui/page-01/manifest.json"
++++ "b/03_\344\273\243\347\240\201/src/assets/ui/page-01/manifest.json"
+@@ -1117,7 +1117,7 @@
+         1920,
+         1080
+       ],
+-      "sha256": "f861fd6fb5033357daac0ed05aeb2b2203759ef6cdbb439397f906f6114dce04",
++      "sha256": "ce46b39e143aba10e192b28d72bd26d4b05431844531da1c44f356369b362e32",
+       "mount": {
+         "anchor": "stage-top-left",
+         "offsetPx": [
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 524fade..7fe916c 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -310,7 +310,7 @@ body.touch.portrait #rotateHint{display:flex}
+ #rotateHint h2{font-size:23px;margin:0 0 12px}
+ #rotateHint p{font-size:15px;color:#b5d4f4;margin:5px 0;line-height:1.7}
+ </style>
+-<link rel="stylesheet" href="./ui/lake-lobby.css">
++<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.36">
+ </head>
+ <body>
+ <!-- 答题期间的秒表走时声使用公共音效。
+@@ -384,7 +384,7 @@ body.touch.portrait #rotateHint{display:flex}
+ </div>
+ 
+ <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
+-<script src="./ui/lake-lobby.js?v=1.26"></script>
++<script src="./ui/lake-lobby.js?v=1.36"></script>
+ <script>
+ /* ============================================================
+    跳跃答题体感游戏 · 单文件原型
+@@ -1654,7 +1654,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.35',         // 1.35 = 公共资源按用途归类并统一引用
++  VERSION: '1.36',         // 1.36 = 统一游戏资源引用与加载优化
+                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
+                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
+                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
+@@ -2452,6 +2452,16 @@ const Lobby = {
+     this.highlight();
+   },
+   enter() {
++    // 知识抢答配置期间准备短暂撞击反馈，避免首次撞击才请求图片。
++    if (this.mode === QUIZ_MODE && !this.feedbackImages && !this.feedbackLoading) {
++      const images = ['quiz-mark-correct','quiz-mark-wrong'].map(name => {
++        const image = new Image();
++        return { image, url:GameAssets.question(name) };
++      });
++      this.feedbackLoading = Promise.all(images.map(({image,url}) => new Promise((resolve,reject) => {
++        image.onload = resolve; image.onerror = reject; image.src = url;
++      }))).then(() => { this.feedbackImages = images; }).catch(() => {}).finally(() => { this.feedbackLoading = null; });
++    }
+     // 开始配置后提前准备计时音频，不占用开场资源带宽。
+     const timer = Sfx.getTimerEl();
+     if (timer && timer.preload === 'none') { timer.preload = 'auto'; timer.load(); }
+@@ -2810,7 +2820,7 @@ const Game = {
+     $('stage').classList.add('quiz-active');
+     // 进入对局时才准备角色图，避免增加登录首屏请求。
+     if (!this.quizBirds) this.quizBirds = Array.from({length:4}, (_, i) => {
+-      const img = new Image(); img.src = 'assets/shared/characters/character-' + (i + 1) + '.png'; return img;
++      const img = new Image(); img.src = GameAssets.character(i + 1); return img;
+     });
+     this.round = 0;
+     this.clearIntro();       // 上一局可能停在关卡过场中途（返回菜单再开），先把暗场/关卡卡清干净
+@@ -2912,7 +2922,7 @@ const Game = {
+       // 对局按原型展示头像与分数；键盘映射不变。
+       // 标签布局：连对标签与决胜标记都放分数行（那一行最宽裕，手机端名字行还要塞"点本列"）。
+       // 两个标签都不越出卡片、也不改卡片高度 → 不会超出底部黑条（验收 4-3 要求卡上沿落在 650~720）。
+-      tag.innerHTML = `<img class="scoreAvatar" src="assets/shared/ui/question/quiz-avatar-${i+1}.png" alt="">` +
++      tag.innerHTML = `<img class="scoreAvatar" src="${GameAssets.question(`quiz-avatar-${i+1}`)}" alt="">` +
+         `<div class="scoreValRow"><span class="scoreVal" id="sv${i}">0</span>` +
+         `<span class="sprintTag" id="sp${i}">×${CFG.FINAL_MULT}</span>` +
+         `<span class="comboTag" id="cb${i}"></span></div>`;
+@@ -2920,7 +2930,7 @@ const Game = {
+       const avatar = tag.querySelector('.scoreAvatar');
+       const captured = this.playerAvatars?.[i];
+       if (typeof captured === 'string' && captured) {
+-        avatar.onerror = () => { avatar.onerror = null; avatar.src = 'assets/shared/ui/question/quiz-avatar-' + (i + 1) + '.png'; };
++        avatar.onerror = () => { avatar.onerror = null; avatar.src = GameAssets.question('quiz-avatar-' + (i + 1)); };
+         avatar.src = captured;
+       }
+       scoreLayer.appendChild(tag);
+@@ -3493,7 +3503,7 @@ const Game = {
+     // 撞击符号是瞬时效果，砖面颜色持续至换题。
+     const mark = document.createElement('img');
+     mark.className = 'quiz-impact-mark';
+-    mark.src = 'assets/shared/ui/question/quiz-mark-' + (correct ? 'correct' : 'wrong') + '.png';
++    mark.src = GameAssets.question('quiz-mark-' + (correct ? 'correct' : 'wrong'));
+     mark.alt = '';
+     b.el.appendChild(mark);
+     setTimeout(() => mark.remove(), 360);
+@@ -3550,7 +3560,7 @@ const Game = {
+     });
+     if (!this.correctPos.length) {
+       const hint = $('noCorrectHint');
+-      hint.querySelector('img').src = 'assets/shared/ui/question/quiz-pipi-smirk.png';
++      hint.querySelector('img').src = GameAssets.question('quiz-pipi-smirk');
+       hint.hidden = false; // 只在全错轮结束后揭示，避免提前泄题。
+     }
+   },
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+index c19e9f4..9b277c9 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+@@ -74,7 +74,7 @@
+ @media(prefers-reduced-motion:reduce){.lake-stage *, .lake-cover{transition:none!important}.lake-option[aria-checked='true']{transform:none}}
+ 
+ /* 正式 PNG 图层：真实按钮接收输入，图片仅负责呈现。 */
+-#menu[data-lake]{background-image:url('../assets/shared/backgrounds/lake-day-stage.png')}
++#menu[data-lake]{background-image:url('../assets/shared/backgrounds/lake-day-stage.png?v=1.36')}
+ .lake-stage img{pointer-events:none;max-width:none}
+ .lake-deck-png{position:absolute;left:75px;top:812px;width:1770px;height:198px}
+ .lake-deck-highlight{position:absolute;left:150px;top:902px;width:1620px;height:10px;z-index:3}
+@@ -107,7 +107,7 @@
+ .lake-subject{width:68px;height:68px;border:0;border-radius:0;background:none}
+ .lake-subject-icon{position:absolute;inset:0;width:68px;height:68px}.lake-new{position:absolute;left:46px;top:-4px;width:28px;height:28px}
+ /* 开场图层按 1672×941 原画坐标映射至 1920×1080。 */
+-.lake-cover{background:center/cover no-repeat url('../assets/shared/backgrounds/lake-day-stage.png')}
++.lake-cover{background:center/cover no-repeat url('../assets/shared/backgrounds/lake-day-stage.png?v=1.36')}
+ .lake-cover img.lake-login-art{inset:auto;width:auto;height:auto;object-fit:fill;left:calc(var(--x) * 100% / 1672);top:calc(var(--y) * 100% / 941);width:calc(var(--w) * 100% / 1672);height:calc(var(--h) * 100% / 941)}
+ .lake-cover .lake-login-pressed{opacity:0}.lake-cover:has(.lake-start:active) .lake-login-pressed{opacity:1}
+ .lake-start{background:none!important}.lake-start span{position:absolute;left:49.45%;top:48%;transform:translate(-50%,-50%);color:#103650;font:900 42px/1 'Microsoft YaHei UI','Microsoft Yahei',sans-serif;letter-spacing:9px;white-space:nowrap;pointer-events:none}
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+index 0b7ffbf..fdfa2c8 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+@@ -1,3 +1,11 @@
++/* 游戏资源路径以入口页面为基准，兼容站点子路径及离线目录。 */
++const GameAssets = Object.freeze({
++  lobby: file => `./assets/ui/page-01/${file}.png`,
++  character: id => `./assets/shared/characters/character-${id}.png`,
++  question: file => `./assets/shared/ui/question/${file}.png`,
++  audio: file => `./assets/shared/audio/${file}`
++});
++
+ /* 湖畔局前绘制层：流程、配置和题库继续由游戏入口管理。 */
+ const LakeLobby = (() => {
+   'use strict';
+@@ -9,16 +17,15 @@ const LakeLobby = (() => {
+     ['teams','team','0 3 64 64',1596.5,35.52,[[4,249.856,312.32,-93.208,5.39,-70.756,-88.695],[2,222.208,312.32,-81.158,5.39,71.717,89.305]]]
+   ];
+   // 正式素材按组件和状态装配；保留真实按钮与原有流程接口。
+-  const assetRoot = './assets/ui/page-01/';
+-  // 角色跨页面共享，其余组件按局前界面目录引用。
+-  const image = (file, cls = '') => `<img class="${cls}" src="${file.startsWith('characters/') ? './assets/shared/' : assetRoot}${file}.png" alt="" draggable="false">`;
++  const image = (file, cls = '') => `<img class="${cls}" src="${GameAssets.lobby(file)}" alt="" draggable="false">`;
++  const characterImage = (id, cls = '') => `<img class="${cls}" src="${GameAssets.character(id)}" alt="" draggable="false">`;
+   const pair = (file, cls) => `<span class="lake-pair ${cls}" aria-hidden="true">${image(file+'-idle','lake-idle')}${image(file+'-focus','lake-focused')}</span>`;
+   const subjectFiles = {chinese:'chinese',math:'math',science:'science',morals:'ethics',english:'english',computer:'computing',extra:'extras'};
+   const setupLabels = {target:['选择目标台阶数','级'], rounds:['选择题目数量','题'], players:['选择玩家人数','人'], grade:['选择起始年级','年级']};
+ 
+   // 四席的位置与角色构图沿用正式素材原型。
+   function birdImage([id,size,full,crop,feet,dx,fx]) {
+-    return `<img class="lake-bird" src="./assets/shared/characters/character-${id}.png" alt="" draggable="false" style="--size:${size}px;--full:${full}px;--crop:${crop}px;--feet:${feet}px;--dx:${dx}px;--fx:${fx}px">`;
++    return `<img class="lake-bird" src="${GameAssets.character(id)}" alt="" draggable="false" style="--size:${size}px;--full:${full}px;--crop:${crop}px;--feet:${feet}px;--dx:${dx}px;--fx:${fx}px">`;
+   }
+   function home(modes) {
+     return `<div class="lake-stage">${image('menu/lobby-deck','lake-deck-png')}
+@@ -35,7 +42,7 @@ const LakeLobby = (() => {
+   // 学科从真实题库传入，仅切换显示资源，不改变新增判定。
+   function gradeCard(number, grade, meta) {
+     const subjects = meta.map(({id,isNew}) => `<span class="lake-subject" data-subject="${id}">${image('setup/subject-'+subjectFiles[id],'lake-subject-icon')}${isNew ? image('setup/subject-new','lake-new') : ''}</span>`).join('');
+-    return `<span class="lake-grade-face">${pair('setup/grade-card','lake-grade-card')}${image('setup/grade-shadow','lake-grade-foot')}${number}${image('characters/character-3','lake-mascot')}</span>
++    return `<span class="lake-grade-face">${pair('setup/grade-card','lake-grade-card')}${image('setup/grade-shadow','lake-grade-foot')}${number}${characterImage(3,'lake-mascot')}</span>
+       ${image('setup/grade-confirm','lake-ok')}${subjects ? `<span class="lake-subjects" aria-hidden="true">${image('setup/grade-subject-panel','lake-panel-img')}${subjects}</span><span hidden id="lake-subjects-${grade}">答题科目：${meta.map(({label,isNew}) => `${isNew ? '新增' : ''}${label}`).join('、')}</span>` : ''}`;
+   }
+   // 数字卡的左右端固定，仅中段横向伸缩。
+diff --git "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/check-game-assets.mjs" "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/check-game-assets.mjs"
+new file mode 100644
+index 0000000..a2de91b
+--- /dev/null
++++ "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/check-game-assets.mjs"
+@@ -0,0 +1,49 @@
++// 游戏资源引用检查：静态路径按引用文件解析，动态路径执行真实生成函数。
++import fs from 'node:fs';
++import path from 'node:path';
++import vm from 'node:vm';
++import { fileURLToPath } from 'node:url';
++
++const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
++const src = path.join(root, '03_代码/src');
++const htmlPath = path.join(src, 'index.html');
++const cssPath = path.join(src, 'ui/lake-lobby.css');
++const jsPath = path.join(src, 'ui/lake-lobby.js');
++const html = fs.readFileSync(htmlPath, 'utf8');
++const css = fs.readFileSync(cssPath, 'utf8');
++const js = fs.readFileSync(jsPath, 'utf8');
++const errors = [];
++let checked = 0;
++
++// 仅接受站点相对路径；不把远程地址或内嵌数据当作本地资源。
++function check(source, url) {
++  if (!url || /^(?:data:|https?:|\/\/|#)/i.test(url)) return;
++  if (url.startsWith('/')) { errors.push(`禁止根绝对路径 ${url}`); return; }
++  const clean = decodeURIComponent(url.split(/[?#]/)[0]);
++  const target = path.resolve(path.dirname(source), clean);
++  if (!target.startsWith(src + path.sep) || !fs.existsSync(target) || !fs.statSync(target).isFile()) errors.push(`${path.relative(root, source)}: ${url}`);
++  checked++;
++}
++
++// 只提取静态样式及 HTML 标签，避免把脚本文本误认为真实属性。
++for (const block of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
++  for (const match of block[1].matchAll(/url\(\s*['"]?([^'"\)]+)['"]?\s*\)/gi)) check(htmlPath, match[1].trim());
++}
++for (const match of css.matchAll(/url\(\s*['"]?([^'"\)]+)['"]?\s*\)/gi)) check(cssPath, match[1].trim());
++const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
++for (const match of markup.matchAll(/\b(?:src|href)=["']([^"']+)["']/gi)) check(htmlPath, match[1]);
++
++// 与浏览器相同的路径对象和局前渲染函数，覆盖所有模式及配置状态。
++const sandbox = { matchMedia: () => ({ matches: false }), console };
++vm.createContext(sandbox);
++vm.runInContext(js + '\nthis.__qa = { GameAssets, LakeLobby };', sandbox);
++const { GameAssets, LakeLobby } = sandbox.__qa;
++const markupSamples = [LakeLobby.home([{name:'a'},{name:'b'},{name:'c'},{name:'d'}]),
++  ...['target','rounds','players','grade'].map(phase => LakeLobby.setup(phase, 'test', [[1,'1'],[2,'2']], () => ['chinese','math','science','morals','english','computer','extra'].map(id => ({id,label:id,isNew:true})))),
++  LakeLobby.ready(false,4), LakeLobby.ready(true,4)];
++for (const text of markupSamples) for (const match of text.matchAll(/\bsrc="([^"]+)"/g)) check(htmlPath, match[1]);
++for (let i = 1; i <= 4; i++) { check(htmlPath, GameAssets.character(i)); check(htmlPath, GameAssets.question(`quiz-avatar-${i}`)); }
++for (const name of ['quiz-mark-correct','quiz-mark-wrong','quiz-pipi-smirk']) check(htmlPath, GameAssets.question(name));
++check(htmlPath, GameAssets.audio('timer-loop.mp3'));
++if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; }
++else console.log(`游戏资源路径检查通过：${checked} 个引用与动态变体`);
+diff --git a/package.json b/package.json
+index 6bbb2c9..3e0305e 100644
+--- a/package.json
++++ b/package.json
+@@ -3,6 +3,7 @@
+   "version": "1.0.0",
+   "private": true,
+   "scripts": {
++    "assets:test": "node 08_工具脚本/check-game-assets.mjs",
+     "bank:build": "node 08_工具脚本/stage-game-bank.mjs",
+     "bank:validate": "node 08_工具脚本/stage-game-bank.mjs --validate-only",
+     "bank:test": "node --test 06_测试/验收脚本/bank-build.test.mjs 06_测试/验收脚本/bank-publish-status.test.mjs"
