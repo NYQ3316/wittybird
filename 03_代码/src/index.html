@@ -34,6 +34,15 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 #stage.quiz-active #timeTrack{position:absolute;left:121.33px;top:146px;width:609.33px;height:4px;border:0;margin:0;overflow:visible;background:url('assets/ui/page-07/quiz-timer-track.png') center/100% 100% no-repeat}
 #stage.quiz-active #timeTrack::before{content:'';position:absolute;left:-34.67px;top:-10px;width:24px;height:24px;background:url('assets/ui/page-07/quiz-clock.png') center/contain no-repeat}
 #stage.quiz-active #timeFill{background:url('assets/ui/page-07/quiz-timer-fill.png') left center/100% 100% no-repeat}
+/* 决胜题匣及全错轮结算提示均使用已确认的独立 PNG 素材。 */
+#stage.quiz-active #qType,#stage.quiz-active #qSubject::after{display:none}
+#stage.quiz-active #questionBar.sprint::before{background-image:url('assets/ui/page-07/quiz-drawer-sprint.png')}
+#stage.quiz-active #questionBar.sprint #quizPaper{background-image:url('assets/ui/page-07/quiz-question-panel-sprint.png')}
+#stage.quiz-active #questionBar.sprint #qRound{padding-left:82px;box-sizing:border-box;font-size:22px;white-space:nowrap}
+#stage.quiz-active #questionBar.sprint #qRound::before{content:'';position:absolute;left:2px;top:13px;width:82.67px;height:32px;background:url('assets/ui/page-07/quiz-decisive-badge.png') center/contain no-repeat}
+#stage.quiz-active #noCorrectHint{position:absolute;top:216px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;color:#103b70;font-size:41px;line-height:1.2;font-weight:900;z-index:4}
+#stage.quiz-active #noCorrectHint[hidden]{display:none}
+#stage.quiz-active #noCorrectHint img{width:40px;height:48px;object-fit:contain}
 #stage.quiz-active .block{background:url('assets/ui/page-07/quiz-brick-idle.png') center/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;color:#03073d;padding:16px}
 #stage.quiz-active .block::before,#stage.quiz-active .block::after{content:none}#stage.quiz-active .block.hit{background-image:url('assets/ui/page-07/quiz-brick-correct.png');animation:quiz-impact .155s linear}#stage.quiz-active .block.miss{background-image:url('assets/ui/page-07/quiz-brick-wrong.png');animation:quiz-impact .155s linear}
 @keyframes quiz-impact{0%,100%{transform:translateX(-50%) translateY(0)}25%{transform:translateX(-50%) translateY(-6px)}60%{transform:translateX(-50%) translateY(0)}}
@@ -322,6 +331,7 @@ body.touch.portrait #rotateHint{display:flex}
     <div id="questionBar">
       <div id="qRound"></div><div id="qSubject"></div><div id="qType"></div>
       <div id="quizWindow"><div id="quizPaper"><div id="qStem"></div><div id="qStemImage" hidden></div></div><div id="timeTrack"><div id="timeFill"></div></div></div>
+      <div id="noCorrectHint" hidden><img alt=""><span>本轮没有正确答案</span></div>
     </div>
     <div id="blocks"></div>
     <!-- 1.1 关卡过场：只有"进关"才停 2.6s（暗场 + 关卡名 + 新地点 + 一句过场话），普通轮直接切题 -->
@@ -1644,7 +1654,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.31',         // 1.31 = 对齐 PAGE-07 正式题匣素材
+  VERSION: '1.32',         // 1.32 = 接入决胜与全错轮两种状态
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
@@ -3177,8 +3187,9 @@ const Game = {
     // 两者刻意分开：题栏全屏共享，没法为每人显示不同的倍率窗口。
     const sprintFrom = this.rounds - Math.max(1, Math.round(this.rounds * CFG.SPRINT_RATIO));
     const inSprint = this.round >= sprintFrom;
+    $('noCorrectHint').hidden = true; // 换题清除上轮全错提示。
     $('questionBar').classList.toggle('sprint', inSprint);
-    $('qRound').textContent = (inSprint ? '决胜 · ' : '') + `第 ${this.round+1} / ${this.rounds} 轮`;
+    $('qRound').textContent = `第 ${this.round+1} / ${this.rounds} 轮`;
     this.renderStem();   // 题干单行自适应；看图题在这里把图形排到题干左边
     // 「多选」只在题目本身有多答案时标（multi 两正确项 / feature 全对轮）。
     // 原来写的是 c>1（本轮正确位数>1），但 3 人局"2 对 1 错"、4 人局"2 对 2 错"的 c 本来就是 2，
@@ -3512,7 +3523,11 @@ const Game = {
       // 未跳的答案保持原色，不揭示对错，也不扣分。
       if (!b.cleared) this.moods[i] = 'idle';
     });
-    if (!this.correctPos.length) $('qSubject').textContent += ' · 本轮没有正确答案';
+    if (!this.correctPos.length) {
+      const hint = $('noCorrectHint');
+      hint.querySelector('img').src = 'assets/ui/page-07/quiz-pipi-smirk.png';
+      hint.hidden = false; // 只在全错轮结束后揭示，避免提前泄题。
+    }
   },
 
   /* ---------- 本局结束：排名结算 ---------- */
