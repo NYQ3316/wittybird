@@ -33,6 +33,23 @@ function start(){if(!ready||!validate())return;playback={mode:$('mode').value,el
 // 仅显示当前动作，完整预览显示对应起跳和下落；隐藏不清除参数。
 function showSelectedActions(){const mode=$('mode').value,visible=mode==='success'||mode==='fail'?[mode+'-up',mode+'-down']:[mode];document.querySelectorAll('[data-action-group]').forEach(box=>{box.hidden=!visible.includes(box.dataset.actionGroup)})}
 $('play').onclick=start;$('replay').onclick=start;$('pause').onclick=()=>{if(!ready||!validate())return;playback.running=!playback.running;playback.last=0};$('retry').onclick=load;$('mode').onchange=()=>{playback={mode:$('mode').value,elapsed:0,running:false,last:0};showSelectedActions()};
-document.querySelectorAll('input').forEach(el=>el.addEventListener('input',validate));$('copy').onclick=async()=>{if(!validate())return;try{await navigator.clipboard.writeText($('output').value);$('copyStatus').textContent='已复制全部参数，可粘贴给我。'}catch(e){$('output').focus();$('output').select();$('copyStatus').textContent='自动复制不可用，请复制下方已选中的文本。'}};
+// 单动作起跳高度与终点共享位移；暂停时编辑坐标直接预览对应端点。
+function handleParameterInput(event){
+  const input=event.target,mode=playback.mode,kind=mode==='success-up'?'success':mode==='fail-up'?'fail':null;
+  const valid=el=>el&&el.value.trim()!==''&&Number.isFinite(Number(el.value))&&Number(el.value)>=Number(el.min)&&Number(el.value)<=Number(el.max);
+  if(kind){
+    const height=document.querySelector(`[data-key="${kind}Height"]`),start=document.querySelector(`[data-action="${mode}"][data-field="startY"]`),end=document.querySelector(`[data-action="${mode}"][data-field="endY"]`);
+    if(input===height&&valid(height)&&valid(start)){const value=Number(start.value)-Number(height.value);if(value>=Number(end.min)&&value<=Number(end.max))end.value=String(Number(value.toFixed(4)))}
+    if((input===start||input===end)&&valid(start)&&valid(end)){const value=Number(start.value)-Number(end.value);if(value>=Number(height.min)&&value<=Number(height.max))height.value=String(Number(value.toFixed(4)))}
+  }
+  if(!playback.running&&valid(input)&&definitions[mode]){
+    const field=input.dataset.action===mode?input.dataset.field:'';
+    const endEdited=field==='endX'||field==='endY'||(kind&&input.dataset.key===kind+'Height');
+    if(field==='startX'||field==='startY'){playback.elapsed=0;playback.last=0}
+    else if(endEdited){const rate=document.querySelector(`[data-action="${mode}"][data-field="rate"]`);if(valid(rate)){playback.elapsed=definitions[mode][1]*1000/12/Number(rate.value);playback.last=0}}
+  }
+  validate();
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',handleParameterInput));$('copy').onclick=async()=>{if(!validate())return;try{await navigator.clipboard.writeText($('output').value);$('copyStatus').textContent='已复制全部参数，可粘贴给我。'}catch(e){$('output').focus();$('output').select();$('copyStatus').textContent='自动复制不可用，请复制下方已选中的文本。'}};
 showSelectedActions();validate();load();requestAnimationFrame(tick);
 </script></body></html>
