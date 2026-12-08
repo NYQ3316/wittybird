@@ -1644,7 +1644,8 @@ const CFG = {
   BIRD_BASE_Y: 680,        // 小鸟静止时身体中心 y：身体下半沉入底部黑条（上沿 y=650）被遮住，只露头与上半身（半身隐藏感）
   JUMP_LIFT: 180,          // 跳跃峰值：baseY 升到 500，头骨顶 y≈392 顶入中部方块（300~410）约 18px，全身跃出黑条上方
   JUMP_MS: 700,            // 旧版冠军表演动画时长
-  IMPACT_MS: 450,          // 到砖时刻独立配置，供后续按素材接触位置调整
+  IMPACT_MS: 450,          // 原默认撞砖时间
+  BIRD_IMPACT: {success:300, fail:450}, // 答对、答错独立撞砖时间
   ANSWER_MS: 6000,         // 作答窗口基准时长：题目一出现即开始走进度条，玩家在窗口内跳即判定（跳的早晚不影响命中）
   ANSWER_DELAY: 500,       // 答案方块比题干晚 0.5s 出现（题干先出现，方块随后弹出）
   ANSWER_MS_MAX: 10000,    // 阅读量修正的封顶时长：题干+答案合计最长的那批给到 10 秒，再长也不往上加
@@ -1657,7 +1658,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.42',         // 1.42 = 调整登场动作缩放与位置
+  VERSION: '1.43',         // 1.43 = 更新角色动作调试参数
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
@@ -3498,7 +3499,7 @@ const Game = {
       b.impactDone = true;
       this.applyAnswer(idx, b.isCorrect);
       if (this.state === 'DROP' && this.correctPos.length && this.correctPos.every(p => this.blocks[p].impactDone)) this.settle();
-    }, CFG.IMPACT_MS);
+    }, b.isCorrect ? CFG.BIRD_IMPACT.success : CFG.BIRD_IMPACT.fail);
   },
 
   /* ---------- 应用答题结果：计分 + 强化音画反馈 ----------
@@ -3940,7 +3941,7 @@ const Game = {
         const landing = t < timeline.jumpStart ? 0 : t < timeline.jumpEnd ? (hop < .4 ? 0 : 45.6 * (hop - .4) / .6) : 45.6;
         // 登场动作使用调试确认的缩放和底部中心坐标；其余动作保留原位。
         const entering = t >= start && t < start + 3000;
-        const birdSize = entering ? 162.4 * 1.05 : 162.4;
+        const birdSize = entering ? 162.4 * 1.08 : 162.4;
         img.style.width = `${birdSize}px`;
         img.style.height = `${birdSize}px`;
         img.style.transform = `translate(${this.playerX(i) - birdSize / 2 + x}px, ${entering ? 609.6 - birdSize : 453.6 - hopLift + landing}px)`;
@@ -4110,25 +4111,29 @@ const Game = {
     if (!ovr && ['REVEAL', 'DROP', 'SETTLE', 'INTRO'].includes(this.state)) {
       const answered = !!this.answered?.[i] && this.jumpAt[i] >= 0;
       const correct = !!this.blocks[i]?.isCorrect;
-      let action = 'idle', elapsed = now, lift = 0;
+      let action = 'idle', elapsed = now, bottom = 661.6, scale = 1;
       if (answered) {
         const jumping = Math.max(0, now - this.jumpAt[i]);
-        const brick = this.blocks[i]?.el;
-        const bottom = brick ? brick.offsetTop + brick.offsetHeight : 407;
-        // 按撞击帧透明留白校准身体顶部，避免角色尚未触砖就出现反馈。
-        const contactInset = (correct ? 7 : 3) * 162.4 / 256;
-        const height = Math.max(0, 499.2 + contactInset - bottom);
-        lift = height * Math.min(1, jumping / CFG.IMPACT_MS);
+        const start = correct ? 662.6 : 678.6;
+        const peak = correct ? 345.96 : 540.5;
+        const riseTime = correct ? 500 : 300;
         action = correct ? 'success-up' : 'fail-up';
         elapsed = jumping;
+        bottom = start + (peak - start) * Math.min(1, jumping / riseTime);
+        scale = correct ? 1.04 : 1;
         if (this.state === 'SETTLE' && this.fallAt != null && now >= this.fallAt) {
           action = correct ? 'success-down' : 'fail-down';
           elapsed = now - this.fallAt;
-          lift = height * Math.max(0, 1 - elapsed / 2000);
+          const end = correct ? 662.6 : 661.6;
+          const fallTime = correct ? 500 : 250;
+          // 下落从起跳终点连续开始；动画继续播放至末帧。
+          bottom = peak + (end - peak) * Math.min(1, elapsed / fallTime);
+          scale = correct ? 1.04 : 1.19;
         }
       }
       const image = BirdSequences.frame(action, elapsed, action === 'idle', i);
-      ctx.drawImage(image, this.playerX(i) - 81.2, 499.2 - lift, 162.4, 162.4);
+      const size = 162.4 * scale;
+      ctx.drawImage(image, this.playerX(i) - size / 2, bottom - size, size, size);
       return;
     }
     const img = this.quizBirds?.[i];

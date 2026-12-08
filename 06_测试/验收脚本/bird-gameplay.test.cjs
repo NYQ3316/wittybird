@@ -15,7 +15,7 @@ function method(name) {
 function create() {
   let now = 10000; const timers = [];
   const element = {classList:{remove(){}}, querySelector(){return {};}, hidden:true};
-  const context = {performance:{now:()=>now}, CFG:{IMPACT_MS:450}, Sfx:{jump(){},stopTimerLoop(){}}, setTimeout:(fn,ms)=>timers.push({fn,ms}), $:()=>element, GameAssets:{question:()=>''}, BirdSequences:{settleAt:(end,ends)=>Math.max(end+3000,...ends)}};
+  const context = {performance:{now:()=>now}, CFG:{IMPACT_MS:450,BIRD_IMPACT:{success:300,fail:450}}, Sfx:{jump(){},stopTimerLoop(){}}, setTimeout:(fn,ms)=>timers.push({fn,ms}), $:()=>element, GameAssets:{question:()=>''}, BirdSequences:{settleAt:(end,ends)=>Math.max(end+3000,...ends)}};
   const methods = vm.runInNewContext(`({${method('onJump')},${method('settle')}})`, context);
   const blocks = [true,false,true].map(isCorrect=>({isCorrect,el:{classList:{remove(){}}}}));
   const calls=[];
@@ -24,15 +24,27 @@ function create() {
 }
 test('最后时刻起跳在到时后仍完成撞击计分',()=>{
   const h=create(),g=h.game; h.setNow(15900); g.onJump(1,15900); h.setNow(16000); g.settle();
-  assert.equal(g.fallAt,19000); assert.equal(g.fallEnd,21000); h.timers[0].fn();
+  assert.equal(h.timers[0].ms,450); assert.equal(g.fallAt,19000); assert.equal(g.fallEnd,21000); h.timers[0].fn();
   assert.deepEqual(h.calls,[[1,false]]); assert.equal(g.blocks[1].impactDone,true);
   g.onJump(1,16001); assert.equal(h.timers.length,1);
 });
 test('正确位全部撞击后提前结束，迟起跳表演与阅读并行',()=>{
   const h=create(),g=h.game; g.onJump(0,10000); g.onJump(2,11000);
-  h.setNow(11450); h.timers[0].fn(); assert.equal(g.state,'DROP'); h.timers[1].fn();
-  assert.equal(g.state,'SETTLE'); assert.equal(g.fallAt,14450); assert.equal(g.fallEnd,16450);
+  assert.equal(h.timers[0].ms,300); assert.equal(h.timers[1].ms,300);
+  h.setNow(11300); h.timers[0].fn(); assert.equal(g.state,'DROP'); h.timers[1].fn();
+  assert.equal(g.state,'SETTLE'); assert.equal(g.fallAt,14300); assert.equal(g.fallEnd,16300);
 });
+test('角色按独立坐标与时间完成起跳和下落',()=>{
+  const frames=[], draws=[];
+  const context={BirdSequences:{frame:(...args)=>{frames.push(args);return {};}},ctx:{drawImage:(...args)=>draws.push(args)}};
+  const draw=vm.runInNewContext(`({${method('drawAnimal')}}).drawAnimal`,context);
+  const game={state:'DROP',answered:[true],jumpAt:[1000],blocks:[{isCorrect:true}],playerX:()=>640};
+  const check=(now,action,bottom,scale)=>{draw.call(game,0,now);const args=draws.pop(),size=162.4*scale;assert.equal(frames.pop()[0],action);assert.ok(Math.abs(args[2]+size-bottom)<1e-7);assert.ok(Math.abs(args[3]-size)<1e-7);};
+  check(1500,'success-up',345.96,1.04);check(2500,'success-up',345.96,1.04);
+  game.state='SETTLE';game.fallAt=3000;check(3000,'success-down',345.96,1.04);check(3500,'success-down',662.6,1.04);
+  game.blocks[0].isCorrect=false;game.state='DROP';check(1300,'fail-up',540.5,1);game.state='SETTLE';check(3000,'fail-down',540.5,1.19);check(3250,'fail-down',661.6,1.19);
+});
+
 test('无人起跳时不等待下落，有迟起跳则等待表演',()=>{
   const h=create(),g=h.game; g.settle(); assert.equal(g.fallAt,13000); assert.equal(g.fallEnd,13000);
   const h2=create(),g2=h2.game; g2.answered[0]=true; g2.jumpAt[0]=12000; h2.setNow(10500); g2.settle(); assert.equal(g2.fallAt,14000); assert.equal(g2.fallEnd,16000);
