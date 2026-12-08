@@ -1,0 +1,34 @@
+﻿commit eb82e8db933f4359739062d8178f72b6e1633a7a
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Tue Dec 8 21:38:40 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Tue Dec 8 21:38:40 2026 +0800
+
+    搴旂敤瑙掕壊鐧诲満璋冭瘯鍙傛暟
+---
+ "03_\344\273\243\347\240\201/src/index.html" | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index e6d48c9..2ed137e 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1657,7 +1657,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 涓繙璺濈鎸夐敭锛堥敭鐩樹笂鎺掑垎鍥涘尯锛?-4P 瀵瑰簲 Q/R/U/P锛? 
+   /* ---------- 1.1 鏂板锛氳繛瀵瑰姞鎴?/ 鍐宠儨杞?/ 鍒嗗叧 ---------- */
+-  VERSION: '1.41',         // 1.41 = 鏇存柊闂归椆鑳滃埄璺宠穬搴忓垪
++  VERSION: '1.42',         // 1.42 = 璋冩暣鐧诲満鍔ㄤ綔缂╂斁涓庝綅缃?                            // 1.4 = 闀垮眬閲嶅/浣庡辜姣旇緝棰樹慨澶嶏紱1.5 = 骞叉壈椤硅涔夊垎姹?+ 鍙屾纭疆鏀瑰绛旀棰?                            // 1.6 = 绉戝瀹舵寜鍥界睄鍒嗘睜锛?.7 = 鑻辫棰樿ˉ绉戠洰閿氱偣锛堢函涓枃棰樺共鐪嬩笉鍑鸿€冭嫳璇級
+                            // 1.8 = 4 浜哄眬琛ラ綈"3 瀵?1 閿?妗ｄ綅锛?/2/3/4 瀵瑰洓绉嶅垎甯冮綈澶囷級
+@@ -3938,7 +3938,12 @@ const Game = {
+         if (img.src !== frame.src) img.src = frame.src;
+         const hopLift = t >= timeline.jumpStart && t < timeline.jumpEnd ? Math.sin(Math.PI * hop) * 35 : 0;
+         const landing = t < timeline.jumpStart ? 0 : t < timeline.jumpEnd ? (hop < .4 ? 0 : 45.6 * (hop - .4) / .6) : 45.6;
+-        img.style.transform = `translate(${this.playerX(i) - 81.2 + x}px, ${453.6 - hopLift + landing}px)`;
++        // 鐧诲満鍔ㄤ綔浣跨敤璋冭瘯纭鐨勭缉鏀惧拰搴曢儴涓績鍧愭爣锛涘叾浣欏姩浣滀繚鐣欏師浣嶃€?+        const entering = t >= start && t < start + 3000;
++        const birdSize = entering ? 162.4 * 1.05 : 162.4;
++        img.style.width = `${birdSize}px`;
++        img.style.height = `${birdSize}px`;
++        img.style.transform = `translate(${this.playerX(i) - birdSize / 2 + x}px, ${entering ? 609.6 - birdSize : 453.6 - hopLift + landing}px)`;
+       });
+       if (t >= timeline.jumpEnd) $('questionBar').style.visibility = '';
+       if (t >= timeline.revealAt) {
