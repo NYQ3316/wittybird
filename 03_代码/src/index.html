@@ -1657,7 +1657,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.40',         // 1.40 = 入局衔接与闹闹序列帧
+  VERSION: '1.41',         // 1.41 = 更新闹闹胜利跳跃序列
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
@@ -3591,7 +3591,7 @@ const Game = {
   settle() {
     this.state = 'SETTLE';
     this.phaseStart = performance.now();
-    const jumpEnds = this.jumpAt.flatMap((at, i) => this.answered[i] ? [at + (this.blocks[i].isCorrect ? 3000 : 2000)] : []);
+    const jumpEnds = this.jumpAt.flatMap((at, i) => this.answered[i] ? [at + 2000] : []);
     this.fallAt = BirdSequences.settleAt(this.phaseStart, jumpEnds);
     this.fallEnd = this.fallAt + (jumpEnds.length ? 2000 : 0);
     Sfx.stopTimerLoop();   // 作答窗口结束 → 停走时声

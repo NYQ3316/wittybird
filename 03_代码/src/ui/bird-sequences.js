@@ -2,7 +2,7 @@
 const BirdSequences = (() => {
   const definitions = {
     idle: [12, 1, 3], entrance: [36, 1, 3],
-    'success-up': [36, 1, 3], 'fail-up': [24, 0, 4],
+    'success-up': [24, 0, 4], 'fail-up': [24, 0, 4],
     'success-down': [24, 0, 4], 'fail-down': [24, 0, 4]
   };
   // 各角色按动作配置；未交付的动作使用闹闹，未来可逐项替换。
