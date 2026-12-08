@@ -1,0 +1,39 @@
+﻿commit b9a9db6bd5a90fa981c8e90b1af1bb3dc0fac88b
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Tue Dec 8 20:58:46 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Tue Dec 8 20:58:46 2026 +0800
+
+    淇鍗曞姩浣滅粓鐐瑰拰楂樺害瀹炴椂棰勮
+---
+ "03_\344\273\243\347\240\201/src/bird-debug.html" | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/bird-debug.html" "b/03_\344\273\243\347\240\201/src/bird-debug.html"
+index 7b67352..1f60b06 100644
+--- "a/03_\344\273\243\347\240\201/src/bird-debug.html"
++++ "b/03_\344\273\243\347\240\201/src/bird-debug.html"
+@@ -33,6 +33,23 @@ function start(){if(!ready||!validate())return;playback={mode:$('mode').value,el
+ // 浠呮樉绀哄綋鍓嶅姩浣滐紝瀹屾暣棰勮鏄剧ず瀵瑰簲璧疯烦鍜屼笅钀斤紱闅愯棌涓嶆竻闄ゅ弬鏁般€? function showSelectedActions(){const mode=$('mode').value,visible=mode==='success'||mode==='fail'?[mode+'-up',mode+'-down']:[mode];document.querySelectorAll('[data-action-group]').forEach(box=>{box.hidden=!visible.includes(box.dataset.actionGroup)})}
+ $('play').onclick=start;$('replay').onclick=start;$('pause').onclick=()=>{if(!ready||!validate())return;playback.running=!playback.running;playback.last=0};$('retry').onclick=load;$('mode').onchange=()=>{playback={mode:$('mode').value,elapsed:0,running:false,last:0};showSelectedActions()};
+-document.querySelectorAll('input').forEach(el=>el.addEventListener('input',validate));$('copy').onclick=async()=>{if(!validate())return;try{await navigator.clipboard.writeText($('output').value);$('copyStatus').textContent='宸插鍒跺叏閮ㄥ弬鏁帮紝鍙矘璐寸粰鎴戙€?}catch(e){$('output').focus();$('output').select();$('copyStatus').textContent='鑷姩澶嶅埗涓嶅彲鐢紝璇峰鍒朵笅鏂瑰凡閫変腑鐨勬枃鏈€?}};
++// 鍗曞姩浣滆捣璺抽珮搴︿笌缁堢偣鍏变韩浣嶇Щ锛涙殏鍋滄椂缂栬緫鍧愭爣鐩存帴棰勮瀵瑰簲绔偣銆?+function handleParameterInput(event){
++  const input=event.target,mode=playback.mode,kind=mode==='success-up'?'success':mode==='fail-up'?'fail':null;
++  const valid=el=>el&&el.value.trim()!==''&&Number.isFinite(Number(el.value))&&Number(el.value)>=Number(el.min)&&Number(el.value)<=Number(el.max);
++  if(kind){
++    const height=document.querySelector(`[data-key="${kind}Height"]`),start=document.querySelector(`[data-action="${mode}"][data-field="startY"]`),end=document.querySelector(`[data-action="${mode}"][data-field="endY"]`);
++    if(input===height&&valid(height)&&valid(start)){const value=Number(start.value)-Number(height.value);if(value>=Number(end.min)&&value<=Number(end.max))end.value=String(Number(value.toFixed(4)))}
++    if((input===start||input===end)&&valid(start)&&valid(end)){const value=Number(start.value)-Number(end.value);if(value>=Number(height.min)&&value<=Number(height.max))height.value=String(Number(value.toFixed(4)))}
++  }
++  if(!playback.running&&valid(input)&&definitions[mode]){
++    const field=input.dataset.action===mode?input.dataset.field:'';
++    const endEdited=field==='endX'||field==='endY'||(kind&&input.dataset.key===kind+'Height');
++    if(field==='startX'||field==='startY'){playback.elapsed=0;playback.last=0}
++    else if(endEdited){const rate=document.querySelector(`[data-action="${mode}"][data-field="rate"]`);if(valid(rate)){playback.elapsed=definitions[mode][1]*1000/12/Number(rate.value);playback.last=0}}
++  }
++  validate();
++}
++document.querySelectorAll('input').forEach(el=>el.addEventListener('input',handleParameterInput));$('copy').onclick=async()=>{if(!validate())return;try{await navigator.clipboard.writeText($('output').value);$('copyStatus').textContent='宸插鍒跺叏閮ㄥ弬鏁帮紝鍙矘璐寸粰鎴戙€?}catch(e){$('output').focus();$('output').select();$('copyStatus').textContent='鑷姩澶嶅埗涓嶅彲鐢紝璇峰鍒朵笅鏂瑰凡閫変腑鐨勬枃鏈€?}};
+ showSelectedActions();validate();load();requestAnimationFrame(tick);
+ </script></body></html>
+\ No newline at end of file
