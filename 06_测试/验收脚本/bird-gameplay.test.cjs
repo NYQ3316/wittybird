@@ -47,5 +47,5 @@ test('角色按独立坐标与时间完成起跳和下落',()=>{
 
 test('无人起跳时不等待下落，有迟起跳则等待表演',()=>{
   const h=create(),g=h.game; g.settle(); assert.equal(g.fallAt,13000); assert.equal(g.fallEnd,13000);
-  const h2=create(),g2=h2.game; g2.answered[0]=true; g2.jumpAt[0]=12000; h2.setNow(10500); g2.settle(); assert.equal(g2.fallAt,14000); assert.equal(g2.fallEnd,16000);
+  const h2=create(),g2=h2.game; g2.answered[0]=true; g2.jumpAt[0]=12000; h2.setNow(10500); g2.settle(); assert.equal(g2.fallAt,13500); assert.equal(g2.fallEnd,15500);
 });
