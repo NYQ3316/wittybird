@@ -1,0 +1,20 @@
+﻿commit 2b6d45ce11e0c2df0db7730c4e4eab24308ff31d
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Tue Dec 8 21:03:28 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Tue Dec 8 21:03:28 2026 +0800
+
+    璋冩暣鍔ㄤ綔璋冭瘯绛旀鐮栧眰绾?---
+ "03_\344\273\243\347\240\201/src/bird-debug.html" | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/bird-debug.html" "b/03_\344\273\243\347\240\201/src/bird-debug.html"
+index 1f60b06..2f11f48 100644
+--- "a/03_\344\273\243\347\240\201/src/bird-debug.html"
++++ "b/03_\344\273\243\347\240\201/src/bird-debug.html"
+@@ -26,7 +26,7 @@ function loadImage(url){return new Promise((resolve,reject)=>{const im=new Image
+ // 鍚屾椂鍔犺浇姝ｅ紡搴忓垪鍜屾寮忓満鏅浘锛屽姞杞藉け璐ュ彲閲嶈瘯銆? async function load(){ready=false;validate();$('status').textContent='姝ｅ湪鍔犺浇瑙掕壊涓庡満鏅祫婧愨€︹€?;try{const items=await Promise.all([BirdSequences.load(),loadImage('./assets/shared/ui/question/quiz-brick-idle.png'),loadImage('./assets/shared/ui/question/quiz-score-deck.png')]);brick=items[1];deck=items[2];ready=true;validate()}catch(e){$('status').textContent='鍔犺浇澶辫触锛?+e.message+'锛涜鐐瑰嚮閲嶈瘯鍔犺浇銆?}}
+ // 鎵€鏈夊姩浣滀娇鐢ㄧ粺涓€搴曢儴涓績閿氱偣锛岀缉鏀惧彧鏀瑰彉鐢婚潰澶у皬銆?-function draw(p){ctx.clearRect(0,0,1280,720);ctx.fillStyle='#a9d7ed';ctx.fillRect(0,0,1280,720);ctx.fillStyle='#b7d7bb';ctx.fillRect(0,620,1280,100);if(brick)ctx.drawImage(brick,537.5,p.brick-123,205,123);if(!ready)return;const s=pose(p,playback.mode,playback.elapsed),a=p.actions[s.action],size=162.4*a.scale,frameTime=s.time*a.rate,img=BirdSequences.frame(s.action,frameTime,s.loop,0);ctx.drawImage(img,(s.x??640)-size/2,(s.y??(499.2+162.4-s.lift))-size,size,size);if(deck)ctx.drawImage(deck,385,610,510,110);if(s.impact){ctx.font='bold 28px sans-serif';ctx.fillStyle=playback.mode==='success'?'#176a38':'#b02626';ctx.fillText(playback.mode==='success'?'鎾炵爾 鉁?:'鎾炵爾 脳',750,p.brick+35)}const count=definitions[s.action][1],index=Math.floor(frameTime*12/1000),frame=s.loop?index%count:Math.min(index,count-1);let text=`${definitions[s.action][0]} 路 绗?${frame+1}/${count} 甯?路 ${Math.round(playback.elapsed)} ms`;if(s.at!==undefined){const kind=playback.mode;text+=` 路 涓婂崌 ${(p[kind+'Height']*1000/p[kind+'Rise']).toFixed(1)} px/s 路 涓嬭惤 ${(p[kind+'Height']*1000/p[kind+'Fall']).toFixed(1)} px/s 路 涓嬭惤寮€濮?${Math.round(s.at)} ms`}if(s.done){playback.running=false;text+=' 路 宸插畬鎴?}$('info').textContent=text}
++function draw(p){ctx.clearRect(0,0,1280,720);ctx.fillStyle='#a9d7ed';ctx.fillRect(0,0,1280,720);ctx.fillStyle='#b7d7bb';ctx.fillRect(0,620,1280,100);if(!ready)return;const s=pose(p,playback.mode,playback.elapsed),a=p.actions[s.action],size=162.4*a.scale,frameTime=s.time*a.rate,img=BirdSequences.frame(s.action,frameTime,s.loop,0);ctx.drawImage(img,(s.x??640)-size/2,(s.y??(499.2+162.4-s.lift))-size,size,size);if(brick)ctx.drawImage(brick,537.5,p.brick-123,205,123);if(deck)ctx.drawImage(deck,385,610,510,110);if(s.impact){ctx.font='bold 28px sans-serif';ctx.fillStyle=playback.mode==='success'?'#176a38':'#b02626';ctx.fillText(playback.mode==='success'?'鎾炵爾 鉁?:'鎾炵爾 脳',750,p.brick+35)}const count=definitions[s.action][1],index=Math.floor(frameTime*12/1000),frame=s.loop?index%count:Math.min(index,count-1);let text=`${definitions[s.action][0]} 路 绗?${frame+1}/${count} 甯?路 ${Math.round(playback.elapsed)} ms`;if(s.at!==undefined){const kind=playback.mode;text+=` 路 涓婂崌 ${(p[kind+'Height']*1000/p[kind+'Rise']).toFixed(1)} px/s 路 涓嬭惤 ${(p[kind+'Height']*1000/p[kind+'Fall']).toFixed(1)} px/s 路 涓嬭惤寮€濮?${Math.round(s.at)} ms`}if(s.done){playback.running=false;text+=' 路 宸插畬鎴?}$('info').textContent=text}
+ // 鍞竴鍔ㄧ敾寰幆锛氭殏鍋滄椂涓嶇疮鍔犳椂闂达紝缁х画淇濈暀杩涘害銆? function tick(now){if(playback.running){if(playback.last)playback.elapsed+=now-playback.last;playback.last=now}else playback.last=0;const p=validate();if(ready&&p)draw(p);$('pause').textContent=playback.running?'鏆傚仠':'缁х画';requestAnimationFrame(tick)}
+ function start(){if(!ready||!validate())return;playback={mode:$('mode').value,elapsed:0,running:true,last:0}}
