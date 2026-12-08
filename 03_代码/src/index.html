@@ -386,6 +386,7 @@ body.touch.portrait #rotateHint{display:flex}
 
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
 <script src="./ui/lake-lobby.js?v=1.37"></script>
+<script src="./ui/bird-sequences.js?v=1.40"></script>
 <script>
 /* ============================================================
    跳跃答题体感游戏 · 单文件原型
@@ -1642,7 +1643,8 @@ const CFG = {
   HOVER_TOP: 284,          // 与原型答案砖同高
   BIRD_BASE_Y: 680,        // 小鸟静止时身体中心 y：身体下半沉入底部黑条（上沿 y=650）被遮住，只露头与上半身（半身隐藏感）
   JUMP_LIFT: 180,          // 跳跃峰值：baseY 升到 500，头骨顶 y≈392 顶入中部方块（300~410）约 18px，全身跃出黑条上方
-  JUMP_MS: 700,            // 一次拍翅跳跃动画时长
+  JUMP_MS: 700,            // 旧版冠军表演动画时长
+  IMPACT_MS: 450,          // 到砖时刻独立配置，供后续按素材接触位置调整
   ANSWER_MS: 6000,         // 作答窗口基准时长：题目一出现即开始走进度条，玩家在窗口内跳即判定（跳的早晚不影响命中）
   ANSWER_DELAY: 500,       // 答案方块比题干晚 0.5s 出现（题干先出现，方块随后弹出）
   ANSWER_MS_MAX: 10000,    // 阅读量修正的封顶时长：题干+答案合计最长的那批给到 10 秒，再长也不往上加
@@ -1655,7 +1657,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.39',         // 1.39 = 题目信息栏双栏均分
+  VERSION: '1.40',         // 1.40 = 入局衔接与闹闹序列帧
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
@@ -2816,7 +2818,20 @@ const Game = {
   },
 
   /* ---------- 开始新的一局 ---------- */
-  start(P) {
+  async start(P) {
+    // 素材全部就绪后再启动时间轴，避免登场缺帧或提前计时。
+    const startId = this._startId = (this._startId || 0) + 1;
+    this.state = 'LOADING';
+    try { await BirdSequences.load(); }
+    catch (error) {
+      if (this._startId === startId) {
+        console.error(error);
+        this.toMenu();
+        alert('角色动作加载失败，请检查网络后重新开始。');
+      }
+      return;
+    }
+    if (this._startId !== startId || this.state !== 'LOADING') return;
     this.P = P;
     $('stage').classList.add('quiz-active');
     // 进入对局时才准备角色图，避免增加登录首屏请求。
@@ -3290,6 +3305,10 @@ const Game = {
     bsize.w = Math.max(205, bsize.w); bsize.h = Math.max(123, bsize.h);
     this.blockW = bsize.w; this.blockH = bsize.h;
     this.blocks = [];
+    // 关卡过场发生在展题之前，先清除上一题的跳跃状态。
+    this.answered = Array(this.P).fill(false);
+    this.jumpAt = Array(this.P).fill(-9999);
+    this.fallAt = null;
     blocksEl.textContent = '';
     for (let i = 0; i < this.P; i++) {
       const isCorrect = this.correctPos.includes(i);
@@ -3339,6 +3358,25 @@ const Game = {
     // 场景按关卡推进：12 轮局恒为第 1 个，24 轮 2 个，60 轮 5 个轮换
     const targetScene = Math.floor(this.round / CFG.LEVEL_SIZE) % SCENES.length;
 
+    if (isOpening) {
+      this.clearIntro();
+      this.openingTimeline = BirdSequences.opening(this.P);
+      this.openingStart = performance.now();
+      this.state = 'OPENING';
+      $('questionBar').style.visibility = 'hidden';
+      $('quizWindow').style.visibility = 'hidden';
+      this.openingLayer = document.createElement('div');
+      Object.assign(this.openingLayer.style, {position:'absolute', inset:'0', pointerEvents:'none', zIndex:'2'});
+      $('ui').appendChild(this.openingLayer);
+      this.openingBirds = Array.from({length:this.P}, () => {
+        const img = document.createElement('img');
+        img.alt = ''; img.draggable = false;
+        Object.assign(img.style, {position:'absolute', left:'0', top:'0', width:'162.4px', height:'162.4px'});
+        this.openingLayer.appendChild(img);
+        return img;
+      });
+      return;
+    }
     if (isLevel || isOpening) $('quizWindow').style.visibility = 'hidden';
     // ---- 普通轮：题面与答案同步入场 ----
     if (!isLevel && !isOpening) {
@@ -3407,6 +3445,8 @@ const Game = {
     $('quizWindow').style.visibility = '';
     this.revealed = true;
     this.answered = Array(this.P).fill(false);
+    this.jumpAt = Array(this.P).fill(-9999);
+    this.fallAt = null;
     $('timeTrack').classList.remove('hidden');
     $('timeFill').style.width = '100%';
     const nodes = [$('quizPaper'), $('timeTrack'), ...this.blocks.map(b => b.el)];
@@ -3458,7 +3498,7 @@ const Game = {
       b.impactDone = true;
       this.applyAnswer(idx, b.isCorrect);
       if (this.state === 'DROP' && this.correctPos.length && this.correctPos.every(p => this.blocks[p].impactDone)) this.settle();
-    }, CFG.JUMP_MS * 0.49);
+    }, CFG.IMPACT_MS);
   },
 
   /* ---------- 应用答题结果：计分 + 强化音画反馈 ----------
@@ -3551,6 +3591,9 @@ const Game = {
   settle() {
     this.state = 'SETTLE';
     this.phaseStart = performance.now();
+    const jumpEnds = this.jumpAt.flatMap((at, i) => this.answered[i] ? [at + (this.blocks[i].isCorrect ? 3000 : 2000)] : []);
+    this.fallAt = BirdSequences.settleAt(this.phaseStart, jumpEnds);
+    this.fallEnd = this.fallAt + (jumpEnds.length ? 2000 : 0);
     Sfx.stopTimerLoop();   // 作答窗口结束 → 停走时声
     // 即使抢答发生在出现延迟前，也要让所有答案可见，再统一揭示结果。
     if (!this.revealed) this.revealAnswers();
@@ -3833,11 +3876,19 @@ const Game = {
     $('levelBanner').classList.remove('on');
     $('questionBar').classList.remove('intro');
     $('quizWindow').style.visibility = '';
+    $('questionBar').style.visibility = '';
+    $('bottomBar').style.transform = '';
+    $('bottomBar').style.zIndex = '';
+    scoreLayer.style.zIndex = '';
+    scoreLayer.style.transform = '';
+    if (this.openingLayer) this.openingLayer.remove();
+    this.openingLayer = null;
     this.introDim = false;
   },
 
   /* ---------- 返回菜单 ---------- */
   toMenu() {
+    this._startId = (this._startId || 0) + 1;
     this.state = 'MENU';
     $('stage').classList.remove('quiz-active');
     Sfx.stopTimerLoop();   // 中途回菜单 → 停走时声（作答阶段可能仍在响）
@@ -3867,8 +3918,37 @@ const Game = {
 
   /* ---------- 状态更新：阶段切换 + 作答倒计时（方块全程静止悬停） ---------- */
   update(now) {
-    if (this.state === 'DROP') {
-      // 题干已出现满 0.5s → 答案方块弹出；进度条从题干出现那一刻就在走，不因方块延迟而暂停
+    if (this.state === 'OPENING') {
+      const t = now - this.openingStart, timeline = this.openingTimeline;
+      const progress = Math.max(0, Math.min(1, (t - timeline.rollStart) / 3000));
+      const smooth = progress * progress * (3 - 2 * progress);
+      const x = -66.67 * (1 - smooth);
+      $('bottomBar').style.transform = `translateX(${x}px)`;
+      scoreLayer.style.transform = `translateX(${x}px)`;
+      // 齐跳腾空后切换到计分台后方，落位不改变正式对局层级。
+      const hop = Math.max(0, Math.min(1, (t - timeline.jumpStart) / 450));
+      this.openingLayer.style.zIndex = t >= timeline.jumpStart && hop >= .35 ? '0' : '2';
+      $('bottomBar').style.zIndex = '1';
+      scoreLayer.style.zIndex = '3';
+      this.openingBirds.forEach((img, i) => {
+        const start = timeline.entranceStarts[i];
+        const frame = t >= start && t < start + 3000
+          ? BirdSequences.frame('entrance', t - start, false, i)
+          : BirdSequences.frame('idle', now, true, i);
+        if (img.src !== frame.src) img.src = frame.src;
+        const hopLift = t >= timeline.jumpStart && t < timeline.jumpEnd ? Math.sin(Math.PI * hop) * 35 : 0;
+        const landing = t < timeline.jumpStart ? 0 : t < timeline.jumpEnd ? (hop < .4 ? 0 : 45.6 * (hop - .4) / .6) : 45.6;
+        img.style.transform = `translate(${this.playerX(i) - 81.2 + x}px, ${453.6 - hopLift + landing}px)`;
+      });
+      if (t >= timeline.jumpEnd) $('questionBar').style.visibility = '';
+      if (t >= timeline.revealAt) {
+        this.clearIntro();
+        $('bottomBar').style.zIndex = '';
+        scoreLayer.style.zIndex = '';
+        this.beginQuestionReveal();
+      }
+    } else if (this.state === 'DROP') {
+      // 仅在作答阶段更新倒计时。
       if (!this.revealed && now >= this.revealAt) this.revealAnswers();
       // 作答窗口倒计时：题目一出现就开始走进度条；方块不移动，跳的早晚都不影响命中
       // 窗口长度按本轮"阅读量"取（answerMs = 题干 + 答案字数），读得越慢的题给的时间越多
@@ -3879,7 +3959,7 @@ const Game = {
       // 作答窗口结束 → 本轮结算（无论玩家是否跳过）
       if (elapsed >= win) this.settle();
     } else if (this.state === 'SETTLE') {
-      if (now - this.phaseStart >= CFG.SETTLE_MS) {
+      if (now >= this.fallEnd) {
         this.round++;
         this.nextRound();
       }
@@ -3996,7 +4076,7 @@ const Game = {
     }
 
     // 玩家动物。关卡过场期间淡出再淡入：像"镜头摇到别处"，而不是四只小鸟在暗场里当幽灵
-    if (this.state !== 'MENU') {
+    if (this.state !== 'MENU' && this.state !== 'OPENING' && this.state !== 'LOADING') {
       const a = this.animalAlpha(now);
       if (a > 0.01) {
         c.globalAlpha = a;
@@ -4021,7 +4101,31 @@ const Game = {
      ovr（可选）：{lift, flap, mood} 覆盖值。冠军表演用它把同一只鸟画在舞台中央、
      锁定开心表情、持续拍翅 —— 造型/配色/表情只维护这一处，不另画一只"冠军鸟"。 */
   drawAnimal(i, now, ovr) {
-    // 对局优先使用正式角色；冠军表演继续沿用原有绘制。
+    // 闹闹作为尚未交付角色的临时回退，序列与位移分别控制。
+    if (!ovr && ['REVEAL', 'DROP', 'SETTLE', 'INTRO'].includes(this.state)) {
+      const answered = !!this.answered?.[i] && this.jumpAt[i] >= 0;
+      const correct = !!this.blocks[i]?.isCorrect;
+      let action = 'idle', elapsed = now, lift = 0;
+      if (answered) {
+        const jumping = Math.max(0, now - this.jumpAt[i]);
+        const brick = this.blocks[i]?.el;
+        const bottom = brick ? brick.offsetTop + brick.offsetHeight : 407;
+        // 按撞击帧透明留白校准身体顶部，避免角色尚未触砖就出现反馈。
+        const contactInset = (correct ? 7 : 3) * 162.4 / 256;
+        const height = Math.max(0, 499.2 + contactInset - bottom);
+        lift = height * Math.min(1, jumping / CFG.IMPACT_MS);
+        action = correct ? 'success-up' : 'fail-up';
+        elapsed = jumping;
+        if (this.state === 'SETTLE' && this.fallAt != null && now >= this.fallAt) {
+          action = correct ? 'success-down' : 'fail-down';
+          elapsed = now - this.fallAt;
+          lift = height * Math.max(0, 1 - elapsed / 2000);
+        }
+      }
+      const image = BirdSequences.frame(action, elapsed, action === 'idle', i);
+      ctx.drawImage(image, this.playerX(i) - 81.2, 499.2 - lift, 162.4, 162.4);
+      return;
+    }
     const img = this.quizBirds?.[i];
     if (!ovr && img?.complete && img.naturalWidth) {
       const sizes = [162.4,161,159.2,184.1], tops = [499.2,500,497.4,477.9];

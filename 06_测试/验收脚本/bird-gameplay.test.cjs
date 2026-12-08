@@ -1,0 +1,40 @@
+'use strict';
+// 针对真实游戏对象方法，验证撞击与统一下落状态边界。
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const source = fs.readFileSync(path.resolve(__dirname, '../../03_代码/src/index.html'), 'utf8');
+function method(name) {
+  const start = source.indexOf(`  ${name}(`);
+  const end = source.indexOf('\n  },', start);
+  if (start < 0 || end < 0) throw Error(`未找到方法 ${name}`);
+  return source.slice(start, end + 4);
+}
+function create() {
+  let now = 10000; const timers = [];
+  const element = {classList:{remove(){}}, querySelector(){return {};}, hidden:true};
+  const context = {performance:{now:()=>now}, CFG:{IMPACT_MS:450}, Sfx:{jump(){},stopTimerLoop(){}}, setTimeout:(fn,ms)=>timers.push({fn,ms}), $:()=>element, GameAssets:{question:()=>''}, BirdSequences:{settleAt:(end,ends)=>Math.max(end+3000,...ends)}};
+  const methods = vm.runInNewContext(`({${method('onJump')},${method('settle')}})`, context);
+  const blocks = [true,false,true].map(isCorrect=>({isCorrect,el:{classList:{remove(){}}}}));
+  const calls=[];
+  const game = {...methods, P:3, state:'DROP', round:0, answered:[false,false,false], jumpAt:[-9999,-9999,-9999], blocks, correctPos:[0,2], moods:['idle','idle','idle'], revealed:true, applyAnswer:(i,c)=>calls.push([i,c])};
+  return {game,timers,calls,setNow:n=>{now=n;}};
+}
+test('最后时刻起跳在到时后仍完成撞击计分',()=>{
+  const h=create(),g=h.game; h.setNow(15900); g.onJump(1,15900); h.setNow(16000); g.settle();
+  assert.equal(g.fallAt,19000); assert.equal(g.fallEnd,21000); h.timers[0].fn();
+  assert.deepEqual(h.calls,[[1,false]]); assert.equal(g.blocks[1].impactDone,true);
+  g.onJump(1,16001); assert.equal(h.timers.length,1);
+});
+test('正确位全部撞击后提前结束，迟起跳表演与阅读并行',()=>{
+  const h=create(),g=h.game; g.onJump(0,10000); g.onJump(2,11000);
+  h.setNow(11450); h.timers[0].fn(); assert.equal(g.state,'DROP'); h.timers[1].fn();
+  assert.equal(g.state,'SETTLE'); assert.equal(g.fallAt,14450); assert.equal(g.fallEnd,16450);
+});
+test('无人起跳时不等待下落，有迟起跳则等待表演',()=>{
+  const h=create(),g=h.game; g.settle(); assert.equal(g.fallAt,13000); assert.equal(g.fallEnd,13000);
+  const h2=create(),g2=h2.game; g2.answered[0]=true; g2.jumpAt[0]=12000; g2.settle();
+  assert.equal(g2.fallAt,15000); assert.equal(g2.fallEnd,17000);
+});
