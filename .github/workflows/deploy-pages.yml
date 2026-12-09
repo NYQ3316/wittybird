@@ -44,6 +44,9 @@ jobs:
       - name: 运行题库门禁测试
         run: npm run bank:test
 
+      - name: 运行资源盘点回归测试
+        run: python3 06_测试/验收脚本/inventory-test.py
+
       - name: 创建独立的 Pages 构建目录
         run: cp -a '03_代码/src' .pages-site
 

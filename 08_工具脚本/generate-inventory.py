@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """从 Git 提交中的工作台资源节点生成状态盘点和有限范围历史摘要。"""
 import json
+import difflib
+import re
 import os
 import posixpath
 from datetime import datetime, timezone
@@ -22,6 +24,180 @@ LEGACY_CHARACTER_SNAPSHOTS = {
     for role in ('yellow', 'teal', 'blue', 'purple')
 }
 CODE_BACKED_CATEGORIES = {'icon', 'character', 'animation', 'effect', 'motion', 'expression', 'accessory', 'scene', 'ui', 'audio', 'question'}
+# 细分规则只用于本次修复之后的提交，不重算此前历史结论。
+GRANULAR_BASELINE = '96855824b0596bad6275fdb52fec25efe7fce376'
+GAME_INDEX = '03_代码/src/index.html'
+LAKE_CODE = {'03_代码/src/ui/lake-lobby.js', '03_代码/src/ui/lake-lobby.css'}
+
+
+def metadata_only_change(old, new):
+    """只识别经过审查的题目信息栏局部样式及版本号；其他变化一律回退。"""
+    if not isinstance(old, str) or not isinstance(new, str):
+        return False
+    version = re.compile(r"^\s*VERSION:\s*'[0-9]+\.[0-9]+',\s*//[^\r\n]*$")
+    selector = re.compile(r'#stage\.quiz-active\s+(?:#questionBar\.sprint\s+)?#(?:qRound|qSubject|qType)(?:::before|::after)?')
+    props = {'left', 'right', 'width', 'padding-left', 'box-sizing', 'font-size',
+             'white-space', 'gap', 'position', 'flex', 'top', 'height'}
+    comment = '/* 题目信息分成等宽双栏，轮次和年级科目分别居中。 */'
+
+    def inspect(text):
+        lines = text.splitlines(keepends=True)
+        opens = [i for i, line in enumerate(lines) if re.fullmatch(r'\s*<style>\s*', line)]
+        closes = [i for i, line in enumerate(lines) if re.fullmatch(r'\s*</style>\s*', line)]
+        configs = [i for i, line in enumerate(lines) if re.fullmatch(r'\s*const CFG = \{\s*', line)]
+        versions = [i for i, line in enumerate(lines) if version.fullmatch(line.rstrip('\r\n'))]
+        if len(opens) != 1 or len(closes) != 1 or opens[0] >= closes[0] or len(configs) != 1 or len(versions) != 1:
+            return None
+        # 版本行所在位置之前不能出现 CFG 对象的结束符；异常结构直接回退。
+        if versions[0] <= configs[0] or any('}' in line or '{' in line for line in lines[configs[0] + 1:versions[0]]):
+            return None
+        return lines, opens[0], closes[0], versions[0]
+
+    def css_line(line):
+        pos = 0
+        count = 0
+        while pos < len(line):
+            match = re.match(r'\s*([^{}]+)\{([^{}]*)\}', line[pos:])
+            if not match:
+                return not line[pos:].strip() and count > 0
+            selectors, body = match.groups()
+            if not all(selector.fullmatch(s.strip()) for s in selectors.split(',')):
+                return False
+            for declaration in body.split(';'):
+                if not declaration.strip():
+                    continue
+                if ':' not in declaration:
+                    return False
+                prop, value = (part.strip() for part in declaration.split(':', 1))
+                if prop == 'content':
+                    if value != "''":
+                        return False
+                elif prop == 'background':
+                    if value not in {"url('assets/shared/ui/question/quiz-meta-divider.png') center/100% 100% no-repeat",
+                                     "url('assets/shared/ui/question/quiz-decisive-badge.png') center/contain no-repeat"}:
+                        return False
+                elif prop not in props or not value or not re.fullmatch(r'[\w\s.#%+(),-]+', value):
+                    return False
+            count += 1
+            pos += match.end()
+        return count > 0
+
+    a, b = inspect(old), inspect(new)
+    if a is None or b is None:
+        return False
+
+    def allowed(line, index, info):
+        stripped = line.strip()
+        if index == info[3]:
+            return bool(version.fullmatch(line.rstrip('\r\n')))
+        if not info[1] < index < info[2]:
+            return False
+        return not stripped or stripped == comment or css_line(stripped)
+
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a[0], b[0], autojunk=False).get_opcodes():
+        if tag != 'equal' and (any(not allowed(a[0][i], i, a) for i in range(i1, i2)) or
+                               any(not allowed(b[0][j], j, b) for j in range(j1, j2))):
+            return False
+    return True
+
+
+SFX_IDS = {'right': 'AUD-SFX-CORRECT', 'wrong': 'AUD-SFX-WRONG', 'jump': 'AUD-SFX-JUMP',
+           'combo': 'AUD-SFX-COMBO', 'win': 'AUD-SFX-WIN', 'level': 'AUD-SFX-LEVEL',
+           'finale': 'AUD-SFX-FINALE'}
+
+
+def sfx_method_changes(old, new):
+    """仅在完整页面差异局限于已识别音效方法时返回受影响 ID，否则回退。"""
+    def spans(text):
+        anchor = 'const Sfx = {'
+        if text.count(anchor) != 1:
+            return None
+        start = text.index(anchor) + len(anchor)
+        end = text.find('\n};', start)
+        if end < 0:
+            return None
+        section = text[start:end]
+        found = {}
+        for match in re.finditer(r'(?m)^  (right|wrong|jump|combo|win|level|finale)\s*\([^(){}]*\)\s*\{', section):
+            name = match.group(1)
+            if name in found:
+                return None
+            position = match.end()
+            depth = 1
+            quote = None
+            while position < len(section) and depth:
+                char = section[position]
+                nxt = section[position:position + 2]
+                if quote:
+                    if char == '\\':
+                        position += 2
+                        continue
+                    if char == quote:
+                        quote = None
+                    elif char in '\r\n':
+                        return None
+                elif nxt == '//':
+                    stop = section.find('\n', position + 2)
+                    if stop < 0:
+                        return None
+                    position = stop
+                    continue
+                elif nxt == '/*':
+                    stop = section.find('*/', position + 2)
+                    if stop < 0:
+                        return None
+                    position = stop + 2
+                    continue
+                elif char in "'\"":
+                    quote = char
+                elif char in '`/':
+                    return None
+                elif char == '{':
+                    depth += 1
+                elif char == '}':
+                    depth -= 1
+                position += 1
+            if depth or quote:
+                return None
+            found[name] = (start + match.start(), start + position)
+        if set(found) != set(SFX_IDS):
+            return None
+        ordered = sorted(found.values())
+        if any(a[1] > b[0] for a, b in zip(ordered, ordered[1:])):
+            return None
+        return found
+
+    if not isinstance(old, str) or not isinstance(new, str):
+        return None
+    before, after = spans(old), spans(new)
+    if before is None or after is None:
+        return None
+
+    def mask(text, locations):
+        for name, (begin, end) in sorted(locations.items(), key=lambda entry: entry[1][0], reverse=True):
+            text = text[:begin] + '__SFX_' + name + '__' + text[end:]
+        return text
+
+    if mask(old, before) != mask(new, after):
+        return None
+    # 只允许既有方法内调整数字参数；增删语句、引入副作用等代码改动需全部回退。
+    def shape(text):
+        return re.sub(r'(?<![\w.])(?:\d+(?:\.\d+)?|\.\d+)(?![\w.])', '<number>', text)
+    for name in SFX_IDS:
+        old_method, new_method = old[slice(*before[name])], new[slice(*after[name])]
+        if old_method != new_method and shape(old_method) != shape(new_method):
+            return None
+    return {SFX_IDS[name] for name in SFX_IDS if old[slice(*before[name])] != new[slice(*after[name])]}
+
+
+def fine_code_dependencies(item):
+    """保留局前依赖，并追踪已调用闹闹序列的代码。"""
+    paths = set()
+    if item.get('id') in {'SCENE-LOBBY-LAKE', 'SCENE-TITLE-COVER', 'MOTION-LAKE-SETUP', 'MOTION-LAKE-COVER'} or item.get('id', '').startswith('ICON-SUBJECT-'):
+        paths.update(LAKE_CODE)
+    if item.get('role') == 'yellow' and item.get('actionCode') in {'G0', 'G1', 'G2', 'G6', 'G7'}:
+        paths.add('03_代码/src/ui/bird-sequences.js')
+    return paths
 
 
 def git(*args):
@@ -106,8 +282,18 @@ def normalize_category(category):
     return {'SCENES[]': 'scene', 'B9ORDER / birdDraw()': 'character'}.get(category, category)
 
 
-def node_changes(commit, parent, old_nodes, nodes, prior):
+def node_changes(commit, parent, old_nodes, nodes, prior, granular=False):
     changed_paths = set(git('diff', '--name-only', '-z', '--no-renames', parent, commit, '--').decode('utf-8').split('\0')) if parent else set()
+    metadata_only = False
+    sfx_changes = None
+    if granular and GAME_INDEX in changed_paths:
+        try:
+            old_html = git('show', f'{parent}:{GAME_INDEX}').decode('utf-8')
+            new_html = git('show', f'{commit}:{GAME_INDEX}').decode('utf-8')
+            metadata_only = metadata_only_change(old_html, new_html)
+            sfx_changes = sfx_method_changes(old_html, new_html)
+        except (subprocess.CalledProcessError, UnicodeDecodeError):
+            pass
     changes = []
     effective = dict(prior)
     for item_id in sorted(set(old_nodes) | set(nodes)):
@@ -124,8 +310,18 @@ def node_changes(commit, parent, old_nodes, nodes, prior):
             effective[item_id] = status if status in ALLOWED_STATUSES else '待确认'
             changes.append({'id': item_id, 'category': category, 'reason': '资源节点新增，采用节点声明状态；不等于独立验收结论'})
             continue
-        touched = sorted(dependency_changes(dependencies(item) | dependencies(old),
-                                            directory_dependencies(item) | directory_dependencies(old), changed_paths))
+        touched = dependency_changes(dependencies(item) | dependencies(old),
+                                     directory_dependencies(item) | directory_dependencies(old), changed_paths)
+        if granular:
+            # 这些条目使用局前渲染；漏跟踪共享 JS/CSS 会误判为未变化。
+            touched.update(changed_paths & (fine_code_dependencies(item) | fine_code_dependencies(old)))
+            # 已核实的题目信息栏元数据样式不影响其他资源；题目呈现条目仍需复核。
+            if metadata_only and item_id not in {'ANIM-QUESTION-REVEAL', 'Q-STEM-PNG-RUNTIME-V119', 'Q-ANSWER-IMAGE-V119'}:
+                touched.discard(GAME_INDEX)
+            # 单个合成音效方法变化不波及其他资源；共享函数或调用点变更则保持保守。
+            if sfx_changes is not None and item_id not in sfx_changes:
+                touched.discard(GAME_INDEX)
+        touched = sorted(touched)
         old_definition = {key: value for key, value in old.items() if key not in ('status', 'reviewBase')}
         new_definition = {key: value for key, value in item.items() if key not in ('status', 'reviewBase')}
         review_changed = old.get('reviewBase') != item.get('reviewBase')
@@ -182,6 +378,8 @@ def main():
     effective = {item_id: item.get('status') if item.get('status') in ALLOWED_STATUSES else '待确认'
                  for item_id, item in first_nodes.items()}
     history = []
+    # 如果基线不在第一父链上，始终沿用旧规则，不猜测历史起点。
+    baseline_index = next((i for i, commit in enumerate(commits) if commit.startswith(GRANULAR_BASELINE)), None)
     for index, commit in enumerate(commits[1:], start=1):
         nodes = nodes_by_commit.get(commit)
         parent = commits[index - 1]
@@ -193,7 +391,8 @@ def main():
                             'message': git('show', '-s', '--format=%s', commit).decode('utf-8', errors='replace').strip(),
                             'summary': '此提交缺少资源节点数据，无法比较', 'changes': [], 'available': False})
             continue
-        changes, updates = node_changes(commit, parent, old_nodes, nodes, effective)
+        changes, updates = node_changes(commit, parent, old_nodes, nodes, effective,
+                                        granular=baseline_index is not None and index > baseline_index)
         old_candidates = asset_candidates(parent, old_nodes)
         new_candidates = asset_candidates(commit, nodes)
         changed_paths = set(git('diff', '--name-only', '-z', '--no-renames', parent, commit, '--').decode('utf-8').split('\0'))
