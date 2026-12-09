@@ -1,0 +1,189 @@
+commit 0255ce8d6d18a75d00c36bb556993458d87ab39f
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Wed Dec 9 16:35:06 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Wed Dec 9 16:35:06 2026 +0800
+
+    同步工作台至游戏 v1.48
+
+ .../src/workbench/data.js"                         | 22 ++++++++++--------
+ .../src/workbench/resource-data.js"                | 27 ++++++++++++++++++++--
+ .../src/workbench/resource-view.js"                |  6 ++---
+ ...217\260\344\272\244\346\216\245\350\241\250.md" | 11 +++++++++
+ 4 files changed, 51 insertions(+), 15 deletions(-)
+commit 0255ce8d6d18a75d00c36bb556993458d87ab39f
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Wed Dec 9 16:35:06 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Wed Dec 9 16:35:06 2026 +0800
+
+    同步工作台至游戏 v1.48
+
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/data.js" "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+index 4dfb329..922add0 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+@@ -1,6 +1,6 @@
+ /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
+-const WORKBENCH_VERSION = '0.2.24';
+-const LIVE_GAME = { version: '1.38', label: '网页 PC v1.38', commit: '2cc5f16 代码基线，部署状态以记录为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
++const WORKBENCH_VERSION = '0.2.25';
++const LIVE_GAME = { version: '1.48', label: '网页 PC v1.48', commit: '537928d 代码基线，部署状态以记录为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+ const PROJECT_META = {
+   name: '跳跃答题体感游戏',
+   gameVersion: LIVE_GAME.version,
+@@ -9,7 +9,7 @@ const PROJECT_META = {
+   gameEntry: '../index.html',
+   liveEntry: 'https://nyq3316.github.io/wittybird/',
+   workbenchEntry: './',
+-  updatedAt: '2026-12-04'
++  updatedAt: '2026-12-09'
+ };
+ 
+ /* 状态颜色和排序统一由工作台渲染，数据文件只描述事实。 */
+@@ -101,7 +101,8 @@ const LIVE_LOBBY_UI = {
+   'PAGE-04': 'v1.33 使用正式 PNG 数字卡；知识抢答 1～4 人、冲顶 2～4 人，均默认 4 人。',
+   'PAGE-05': 'v1.34 使用正式 PNG；Q／R／U／P 按键模拟识别，约 1 秒锁定，再按撤回。知识抢答全员锁定后首次进入选科，重开直接进入对局；其他模式尚未接入对局。真实摄像与体感未接入。',
+   'PAGE-06': '按键跳选滚动科目砖，选中砖移出队列；可提前结束。真机、正式 G0／G2 与落位动作未接入。',
+-  'PAGE-07': 'v1.32 接入暖金决胜与全错轮结束提示；题型组件移除，题干与答案同步入场后计时 6 秒。真实拍摄、配音及正式角色序列帧未接入。',
++  'PAGE-07': 'v1.47 知识抢答调用闹闹待机及答对、答错起跳与下落序列；其他角色未交付的动作回退闹闹。题干与答案同步入场后计时 6 秒，真实拍摄和题干配音未接入；线上动态验收待核。',
++  'PAGE-19': '知识抢答入局使用闹闹登场及待机序列，其余模式尚未接入对局；代码基线不等于线上验收。',
+   'PAGE-11': '知识抢答重开保留题数、年级、人数及科目，只重做准备；返回恢复模式焦点。',
+   'PAGE-17': 'v1.21 代码使用正式 PNG 三段数字卡；独立选择 6／12／23 级，默认 12 级；未接冲顶对局，线上验收待完成。'
+ };
+@@ -123,7 +124,7 @@ const UI_PAGE_OVERVIEW = [
+   { id: 'PAGE-15', title: '换关过场', type: '对局中过场', modes: '知识抢答', status: '已存在', preview: 'transition', path: '做完每组 12 题且仍有后续题 → 换场景与关卡标题 → 继续答题', note: '原型为约 2.6 秒的换关表现；与开场可共用程序模板，不等同于其他模式的阶段提示。', source: `${UI_SOURCES.quiz} §6；${UI_SOURCES.base} #roundCard / LEVEL_INTRO_MS` },
+   { id: 'PAGE-17', title: '胜利数量选择', type: '配置页', modes: '答题冲顶', status: '已存在', preview: 'options3', path: '确认答题冲顶 → 选择目标台阶数 → 起始年级', note: '目标档位已可选；局长及档位数值待试玩，冲顶对局未开放。', source: `${UI_SOURCES.setup} §3.2` },
+   { id: 'PAGE-18', title: '冲顶大战结算 · 级数榜', type: '结果页', modes: '答题冲顶', status: '缺失', preview: 'summitResult', path: '胜负表演 → 淡入级数榜 → 按原配置重新体感准备或返回', note: '达标者同为第一，其余按最终级数排名，同级并列。显示名次、级数、答对／答错次数、目标级数和完成题数。', source: `${UI_SOURCES.end} §2、§3、§5.2` },
+-  { id: 'PAGE-19', title: '共用开场演出', type: '入场过场', modes: '四模式共用', status: '缺失', preview: 'opening', path: '所有局前配置完成 → 进入场景 → G0 打招呼 → G1 待机 → 体感选科／首题／入学或年级准备', note: '含再来一局及升学单人；短演出不跳过。v1.16 只有知识抢答约 1.2 秒的 roundCard 开场卡片，不是 G0 角色动作。开场节点共用，不另增页面。', source: `${UI_SOURCES.animation} §2、§4；${UI_SOURCES.base} #roundCard / OPENING_INTRO_MS` },
++  { id: 'PAGE-19', title: '共用开场演出', type: '入场过场', modes: '四模式共用', status: '部分存在', preview: 'opening', path: '所有局前配置完成 → 进入场景 → 开场演出 → 体感选科／首题／入学或年级准备', note: '需求为四模式共用，含重开与单人；v1.47 知识抢答代码有闹闹登场、待机及入场衔接，其余模式对局尚未接入。素材调用不等于全部需求与线上动态验收完成。开场节点不另增页面。', source: `${UI_SOURCES.animation} §2、§4；v1.47 ui/bird-sequences.js / OPENING` },
+   { id: 'PAGE-20', title: '入学／首次规则提示', type: '流程提示', modes: '升学挑战', status: '缺失', preview: 'opening', path: '首次体感准备完成 → 读入学规则 → 首个年级准备', note: '说明左右移动、跳跃提交、进度变化和 0 格答错颁证。只在首次入学，不是每级的目标提示；两者可共用版式，是否同屏待定。', source: `${UI_SOURCES.school} §2、§3.2、§8` },
+   { id: 'PAGE-21', title: '年级开始／本级目标', type: '流程提示', modes: '升学挑战', status: '缺失', preview: 'level', path: '首次进入或升入下一年级 → 展示目标 → 出第 1 题', note: '显示当前年级、目标、起始进度；过场时长和确认方式待定。', source: `${UI_SOURCES.school} §4、§8` },
+   { id: 'PAGE-22', title: '升学表演 · 升学动画与成绩单', type: '晋级过场', modes: '升学挑战', status: '缺失', preview: 'promotion', path: '非考试年级达标 → 最后一题揭晓 → 升学表演 → 下一年级准备', note: '突出完成年级及即将进入的新年级，展示轻量成绩单。原图另有「考试通过 → 升学动画 → 继续」的连线；专项稿普通年级采用本过场，考试通过后的去向单独待确认。', source: `${UI_SOURCES.flow}「升学动画」；${UI_SOURCES.school} §2、§4、§8` },
+@@ -215,8 +216,8 @@ const REQUIREMENT_TREE = [
+   { title: '4. 通用对局流程', items: [
+     ['初始化玩家、进入首题', '已实现'], ['抽题、答案分配及作答计时', '已实现'],
+     ['跳跃输入与有效性判断', '部分实现', '已有按键和触屏模拟'],
+-    ['答对撞击反馈', '部分实现', 'PC 已有撞击后绿砖、瞬时符号和积分牌附近飘分；正式角色庆祝动作未接入。'],
+-    ['答错撞击反馈', '部分实现', 'PC 已有撞击后红砖、瞬时符号和积分牌附近飘分；正式角色受击动作未接入。'],
++    ['答对撞击反馈', '部分实现', '知识抢答代码使用闹闹答对起跳、下落序列，配合绿砖、瞬时符号和积分反馈；其他角色动作及线上动态验收待核。'],
++    ['答错撞击反馈', '部分实现', '知识抢答代码使用闹闹答错起跳、下落序列，配合红砖、瞬时符号和积分反馈；其他角色动作及线上动态验收待核。'],
+     ['未撞答案处理', '已实现', 'PC 原型未撞不扣分。'],
+     ['成绩展示、下一题与关卡过场', '已实现'], ['各模式结束后进入对应结果流程', '部分实现', '当前只有竞技结果流程']
+   ] },
+@@ -224,9 +225,10 @@ const REQUIREMENT_TREE = [
+     ['知识抢答人数、题数及筛题配置', '已实现', '独立选择题数、年级与人数；首次准备后跳选科目，配置传入对局。'],
+     ['正确机会分配与单人陷阱轮', '已实现', '多人先定轮型配额并全局洗牌，再优先分给累计正确位最少者；完整合法局末机会相等，局中差最多 1。单人随机 3～6 个陷阱轮'],
+     ['得分、连对及决胜倍率', '已实现', '答对 +10、答错 −5、不跳 0 且不清连对；连对第 3／5／8 次起 ×1.2／1.5／2；个人最后 3 次正确机会额外 ×2，不等于最后 3 题'],
+-    ['开场、换关与揭晓节奏', '已实现', 'v1.16 开场约 1.2 秒、每跨 12 题换关约 2.6 秒、单题结果约 1.5 秒；真实局长待实测'],
++    ['开场、换关与揭晓节奏', '部分实现', 'v1.47 知识抢答入局使用闹闹登场与待机；结果阅读至少 3 秒与起跳等待并行，已答玩家统一下落并等待下落完成。换关及线上动态表现待核。'],
+     ['冠军表演、小红花与同分排名', '部分实现', 'v1.16 冠军表演（最长约 4.2 秒）会合并列出同分冠军，小红花榜仍逐行编号；新版榜单同分并列尚未实现'],
+-    ['答题反馈与全错轮', '部分实现', 'PC 已接入砖块撞击反馈及全错轮结束提示；正式角色动作和完整自然对局验收另计。']
++    ['答题反馈与全错轮', '部分实现', '知识抢答代码调用闹闹答对／答错起跳及下落序列，各 6 帧、12 fps、500 ms；位移独立计时。答错上升 335 ms、下落 250 ms，起落锚点不同为已确认配置；撞砖 300 ms。其他角色回退闹闹，完整自然对局验收另计。'],
++    ['角色动作调试', '部分实现', 'bird-debug.html 为独立开发调试工具，支持动作、坐标、缩放、独立位移、逐帧与参数复制；不计玩家页面。默认动作坐标、缩放和位移时长已与 v1.47 游戏代码核对一致；完整动态预览待线上验收。']
+   ] },
+   { title: '6. 2V2 协作对战模式', items: [
+     ['四人固定分队与局前准备', '已实现', 'PC 局前固定 1P、2P 红组，3P、4P 蓝组；全员准备后停留，尚未接入对局。'],
+@@ -268,7 +270,7 @@ const REQUIREMENT_TREE = [
+     ['单人断流及恢复', '未实现', '不暂停，本题按断流未作答处理，不补算；位置显示断流及恢复，从下一题恢复参与。长期离场处理待确认']
+   ] },
+   { title: '10. 游戏资源与表现', items: [
+-    ['角色造型', '部分实现', '局前和知识抢答对局使用公共角色 PNG；闹闹、皮皮、聪聪、乐乐的 1024 三视图原图另作储备，正式动作与表情分层尚未接入。性格与平视演出参见《角色性格与命名 v1.2》'],
++    ['角色造型', '部分实现', 'v1.47 知识抢答代码使用闹闹序列；其他玩家未交付动作回退闹闹，不能视为各色动作已接入。四角色 1024 三视图原图另作储备，身体与表情独立分层尚未接入。'],
+     ['身体动作与面部表情', '部分实现', '按角色性格区分演出；使用鸟类体态，确保平视可辨。身体与面部分层，动作盘点不增项'],
+     ['游戏场景与 UI', '部分实现', '已有程序表现'], ['题目图形与语音素材', '部分实现', '已有图形，题目语音待制作'],
+     ['音效与倒计时音频', '已实现']
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/resource-data.js" "b/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
+index 07cc5c7..055816f 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/resource-data.js"
+@@ -37,8 +37,8 @@ const CHARACTER_ANIMATIONS = [
+   { code:'G1', name:'待机', scope:'四模式＋主界面', trigger:'开场后、等待出题或判定时循环。', legacy:'IDLE', note:'v1.16 程序参考：呼吸与轻晃。' },
+   { code:'G2', name:'上跳·轻跳', scope:'四模式', trigger:'短距离上跳作答；知识抢答顶选科目也复用。只做上跳，触块由特效表现。', legacy:'JUMP', note:'线上 PC v1.18 已有答题跳跃和程序跳选科目；正式 G2 未接入。' },
+   { code:'G3', name:'上跳·飞升', scope:'仅答题冲顶', trigger:'低处玩家扑腾飞向答案，最长 3 秒。', id:'ANIM-HEIGHT-FLY-HIT', note:'与 G2 分开制作；循环与收尾结构待定，撞击由特效表现。' },
+-  { code:'G4', name:'答对表演', scope:'四模式', trigger:'答对揭晓时播，配合穿盒与彩纸。', legacy:'CORRECT', note:'v1.16 的表情、星星等程序反馈只作节奏参考，不是正式身体动画。' },
+-  { code:'G5', name:'答错·受击表演', scope:'四模式', trigger:'撞错盲盒；合伙竞答 T1（拳头或掉落方块命中）也复用。', legacy:'WRONG', note:'v1.16 有静态受击姿势及表情，不是正式身体动画。T1 仅用特效区分伤害来源。' },
++  { code:'G4', name:'答对表演', scope:'四模式', trigger:'答对揭晓时播，配合穿盒与彩纸。', legacy:'CORRECT', note:'知识抢答已有闹闹答对起跳与下落序列，登记于 G2／G6；不据此认定独立 G4 表演已完成。' },
++  { code:'G5', name:'答错·受击表演', scope:'四模式', trigger:'撞错盲盒；合伙竞答 T1（拳头或掉落方块命中）也复用。', legacy:'WRONG', note:'知识抢答已有闹闹答错起跳与下落序列，登记于 G2／G7；不据此认定独立 G5 或合伙竞答 T1 已完成。' },
+   { code:'G6', name:'下落·答对', scope:'四模式', trigger:'答对表演后欢快下落，按模式规则落位；冲顶落稳上一级。', id:'ANIM-HEIGHT-RISE-LAND', note:'与 G7 分开制作；不改变各模式的得分与进度规则。' },
+   { code:'G7', name:'下落·答错', scope:'四模式', trigger:'受击后以不同姿态下落；冲顶降一级或按规则原位落稳。', id:'ANIM-HEIGHT-FALL-LAND', note:'未撞者保持原位，不另立动作。' },
+   { code:'M1', name:'入口选中', scope:'主界面', trigger:'选中模式入口时播放；四入口复用，与待机区分。', id:'ANIM-MENU-SELECT', note:'PC v1.18 有底框抬高与程序小鸟选中反馈；正式 M1 动作仍缺失，底框归 UI 页面总览。' },
+@@ -224,6 +224,29 @@ for (const resource of RESOURCES) {
+   if (resource.type === '正式角色三视图' && ['CHAR-BIRD-YELLOW','CHAR-BIRD-TEAL','CHAR-BIRD-BLUE','CHAR-BIRD-PURPLE'].includes(resource.id)) resource.reviewBase = 'ed640e531c968d8d19dcdc51d2116298507cddf7';
+ }
+ 
++// 闹闹运行序列按已有动作制作位登记；代表帧不等于完整动作验收。
++const NAONAO_SEQUENCE_INFO = {
++  G0: [['登场 · 36 帧', 'entrance/frame_001.png']],
++  G1: [['待机 · 12 帧', 'idle-12/frame_0000.png']],
++  G2: [['答对起跳 · 6 帧', 'success-up-6/frame_0000.png'], ['答错起跳 · 6 帧', 'fail-up-6/frame_0000.png']],
++  G6: [['答对下落 · 6 帧', 'success-down-6/frame_0000.png']],
++  G7: [['答错下落 · 6 帧', 'fail-down-6/frame_0000.png']]
++};
++for (const resource of RESOURCES) {
++  const frames = resource.role === 'yellow' && NAONAO_SEQUENCE_INFO[resource.actionCode];
++  if (!frames) continue;
++  resource.previews = frames.map(([label, file]) => ({label, path:`../assets/characters/naonao-sequences/${file}`}));
++  // 跟踪整组序列帧，而不仅仅跟踪卡片里的首帧。
++  const root = '../assets/characters/naonao-sequences/';
++  resource.path = root + frames[0][1].split('/')[0] + '/';
++  if (frames.length > 1) resource.archivePath = root + frames[1][1].split('/')[0] + '/';
++  resource.previewKind = '序列代表帧';
++  resource.status = '待确认';
++  resource.planningGap = false;
++  resource.format = 'PNG 序列帧 · 12 fps';
++  resource.note = `截至 v1.48 知识抢答代码调用闹闹序列，12 fps；预览为代表帧，线上动态验收待核。${resource.actionCode === 'G0' ? '登场不等同于完整打招呼需求。' : ''}其他角色未交付动作回退闹闹，不代表其正式动作已接入。`;
++}
++
+ // 仅复核本次调整定义的旧节点；状态和关联文件不变。
+ for (const resource of RESOURCES) {
+   const revisedActionSlot = resource.category === 'animation' && resource.role === 'yellow' && !!resource.actionCode && !['G1','G2','G4','G5'].includes(resource.actionCode);
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/resource-view.js" "b/03_\344\273\243\347\240\201/src/workbench/resource-view.js"
+index 5628d1e..e76daff 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/resource-view.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/resource-view.js"
+@@ -55,7 +55,7 @@
+   };
+   const previewMarkup = (item, snapshot, snapshotKind) => {
+     // 正式三视图共用已有的逐图放大交互，不落入程序快照分支。
+-    if (item.type === '正式角色三视图' && Array.isArray(item.previews)) {
++    if ((item.type === '正式角色三视图' || item.previewKind === '序列代表帧') && Array.isArray(item.previews)) {
+       const buttons = item.previews.map(({ label, path }) => {
+         const title = escapeHtml(`${item.name} · ${label}`);
+         const image = escapeHtml(path);
+@@ -76,14 +76,14 @@
+     const [snapshot, snapshotKind] = programPreview(item);
+     const status = statusOf(item);
+     const declared = declaredStatusOf(item);
+-    const note = status === '程序表现待抽离' ? '程序表现 · 非独立正式素材' : status === '缺失' ? '基线未发现对应实现或正式素材' : '';
++    const note = item.previewKind === '序列代表帧' ? '序列已被代码调用；盘点状态及线上动态验收待核。' : status === '程序表现待抽离' ? '程序表现 · 非独立正式素材' : status === '缺失' ? '基线未发现对应实现或正式素材' : '';
+     const preview = previewMarkup(item, snapshot, snapshotKind);
+     const itemNote = /^FACE-(YELLOW|TEAL|BLUE|PURPLE)-SAD$/.test(item.id) ? '答错表情及头顶鼓包由代码绘制；当前无单独表情文件。基于 v1.16，后续变化需复核。' : item.note;
+     const hasInventoryRecord = inventoryRecords.has(item.id);
+     const statusNote = item.planningGap ? `策划缺口（${RESOURCE_GAME_BASE}人工声明）：${declared}。`
+       : hasInventoryRecord && status !== declared ? `${RESOURCE_GAME_BASE}人工声明：${declared}。` : '';
+     const statusClass = allowedStatuses.indexOf(status);
+-    const previewNote = item.type === '正式角色三视图' ? '' : item.previewKind === '正式素材' ? '正式素材 · 点击放大 · 接入验收状态以盘点为准' : item.actionCode === 'G2' && item.role === 'blue' && item.preview ? '蓝鸟 12 帧试样 · 点击放大 · 非正式素材' : snapshotKind ? `程序${snapshotKind} · 非正式素材` : preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
++    const previewNote = item.previewKind === '序列代表帧' ? '闹闹序列代表帧 · 非完整动画预览 · 线上验收待核' : item.type === '正式角色三视图' ? '' : item.previewKind === '正式素材' ? '正式素材 · 点击放大 · 接入验收状态以盘点为准' : item.actionCode === 'G2' && item.role === 'blue' && item.preview ? '蓝鸟 12 帧试样 · 点击放大 · 非正式素材' : snapshotKind ? `程序${snapshotKind} · 非正式素材` : preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
+     const heading = `<div class="resource-card-heading"><h3>${escapeHtml(item.name)}</h3><span class="resource-status status-${statusClass}">${escapeHtml(status)}</span>${changedIds.has(item.id) ? '<span class="resource-changed">本次有变化</span>' : ''}</div>`;
+     const profile = CHARACTER_PROFILES[item.role];
+     const isCharacterCard = item.category === 'character' && profile;
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index b2f40f2..c5b649e 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -29,3 +29,14 @@
+ | 需求 | 修改 | 四种答题起跳／下落动作均为 500 ms 表演；位移时长与动画独立，结果阅读与起跳等待并行，下落统一开始，等待已答玩家的下落完成。依据 `90d99e6`、`7bf9877`。 |
+ 
+ 验收边界：以上为 Git 差异与已有自动测试结果，未重新做工作台内容核对或线上动态视觉验收；工作台维护状态待其处理，不得标为已完成。
++
++## 工作台同步进展｜v1.47
++
++| 模块 | 变更 | 核对与处理情况 |
++| --- | --- | --- |
++| 需求 | 修改 | 已按游戏代码更新知识抢答角色动作、结果阅读及统一下落说明；参数和调试页默认值经角色回归测试核对。 |
++| UI | 修改 | PAGE-19 标为部分存在，PAGE-07 更新角色调用说明；已在线观察入场与首题，工作台状态快照尚未更新。 |
++| UI | 修改 | 动作调试页归开发工具，不计玩家页面；完整动态预览待验收。 |
++| 资产 | 修改 | 在原有动作条目登记闹闹 6 帧起跳与下落、12 帧待机及 36 帧登场的代表帧与序列路径；未将其他角色回退当作正式接入。资源盘点状态及线上动态验收待核。 |
++
++工作台已按 v1.48 更新待机序列路径；PAGE-19／PAGE-07 状态快照与资源盘点复核仍待完成，线上工作台展示以实际部署结果为准。现有资源依赖细分修复另行处理。
