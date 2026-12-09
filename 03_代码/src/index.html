@@ -1658,7 +1658,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.50',         // 1.50 = 同步登场坐标及调试待机循环
+  VERSION: '1.51',         // 1.51 = 组队竞答更名及知识抢答人数调整
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
@@ -2270,9 +2270,9 @@ const Fair = {
 /* 局前路径：配置按模式独立保存，准备和首次选科状态不带入下一次准备。 */
 const LOBBY_MODES = [
   { name: '答题冲顶', steps: ['target','grade','players','ready'], minPlayers: 2, theme: 'height' },
-  { name: '知识抢答', steps: ['rounds','grade','players','ready'], minPlayers: 1, theme: 'quiz' },
+  { name: '知识抢答', steps: ['rounds','grade','players','ready'], minPlayers: 2, theme: 'quiz' },
   { name: '升学挑战', steps: ['grade','ready'], fixedPlayers: 1, theme: 'school' },
-  { name: '合伙竞答', steps: ['grade','ready'], fixedPlayers: 4, theme: 'team' }
+  { name: '组队竞答', steps: ['grade','ready'], fixedPlayers: 4, theme: 'team' }
 ];
 const QUIZ_MODE = 1;
 const LOBBY_GRADES = [1,2,3,4,5,6];

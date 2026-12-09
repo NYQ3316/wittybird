@@ -124,6 +124,17 @@ test('待机循环及逐帧尾帧检查不影响单次动作',()=>{
   actions.idle.rate=2;const s=api.singlePose(p,'idle',1100);assert.equal(Math.floor(s.time*actions.idle.rate*12/1000)%12,2);
 });
 
+test('知识抢答仅列出2至4人，组队竞答保留固定四人',()=>{
+  const modes=source.match(/const LOBBY_MODES = \[[\s\S]*?\n\];/)[0];
+  const api=vm.runInNewContext(`${modes}\n({modes:LOBBY_MODES,options:({${method('options')}}).options})`);
+  const quiz={mode:1,current:()=> 'players'};
+  assert.deepEqual(Array.from(api.options.call(quiz),x=>x[0]),[2,3,4]);
+  assert.equal(api.modes[3].name,'组队竞答');assert.equal(api.modes[3].fixedPlayers,4);
+  assert.equal(api.modes[0].minPlayers,2);assert.equal(api.modes[2].fixedPlayers,1);
+  const lobby=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
+  assert.match(lobby,/组队竞答<span class="lake-ready-title-subtitle">/);assert.doesNotMatch(lobby,/合伙竞答/);
+});
+
 test('调试底栏与正式底栏底部及高度一致',()=>{
   const debug=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/bird-debug.html'),'utf8');
   const css=source.match(/#stage\.quiz-active #bottomBar\{height:(\d+)px/);const deck=debug.match(/ctx\.drawImage\(deck,385,(\d+),510,(\d+)\)/);
