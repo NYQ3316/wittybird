@@ -1,0 +1,120 @@
+﻿commit 42b48bf5b29248f16953583c9c3e52ee2e9d3cd1
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Wed Dec 9 14:11:50 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Wed Dec 9 14:11:50 2026 +0800
+
+    鍚屾閿欒鍔ㄤ綔璋冭瘯鍙傛暟
+---
+ "03_\344\273\243\347\240\201/src/bird-debug.html"  |  4 ++--
+ "03_\344\273\243\347\240\201/src/index.html"       | 19 +++++++++---------
+ .../bird-gameplay.test.cjs"                        | 23 +++++++++++++++++++---
+ 3 files changed, 32 insertions(+), 14 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/bird-debug.html" "b/03_\344\273\243\347\240\201/src/bird-debug.html"
+index fbedb38..1fe962d 100644
+--- "a/03_\344\273\243\347\240\201/src/bird-debug.html"
++++ "b/03_\344\273\243\347\240\201/src/bird-debug.html"
+@@ -6,13 +6,13 @@
+ <script src="./ui/bird-sequences.js"></script><script>
+ 'use strict';
+ const definitions={'idle':['寰呮満',12],'entrance':['鐧诲満',36],'success-up':['姝ｇ‘璧疯烦',6],'fail-up':['閿欒璧疯烦',6],'success-down':['姝ｇ‘涓嬭惤',6],'fail-down':['閿欒涓嬭惤',6]};
+-const base={end:6000,brick:407,successRise:500,successHeight:316.64,successImpact:300,successFall:500,failRise:300,failHeight:138.1,failImpact:450,failFall:250};
++const base={end:6000,brick:407,successRise:500,successHeight:316.64,successImpact:300,successFall:500,failRise:335,failHeight:135.1,failImpact:300,failFall:250};
+ const specs=[['鍦烘櫙涓庤鏃?,[['end','绛旈缁撴潫鏃堕棿锛坢s锛?,0,120000],['brick','鍙傝€冪爾搴曪紙px锛?,1,720]]],['绛斿',[['successRise','涓婂崌鏃堕棿锛坢s锛?,1,30000],['successHeight','涓婂崌楂樺害锛坧x锛?,0,720],['successImpact','鎾炵爾鏃堕棿锛坢s锛?,0,30000],['successFall','涓嬭惤鏃堕棿锛坢s锛?,1,30000]]],['绛旈敊',[['failRise','涓婂崌鏃堕棿锛坢s锛?,1,30000],['failHeight','涓婂崌楂樺害锛坧x锛?,0,720],['failImpact','鎾炵爾鏃堕棿锛坢s锛?,0,30000],['failFall','涓嬭惤鏃堕棿锛坢s锛?,1,30000]]]];
+ const $=id=>document.getElementById(id);const canvas=$('stage'),ctx=canvas.getContext('2d');
+ // 杈撳叆椤逛娇鐢ㄥ悓涓€浠芥暟鎹鍙栵紝绌哄€煎拰闈炴硶鏁板€肩姝㈡挱鏀惧強澶嶅埗銆? for(const [title,fields] of specs){const box=document.createElement('fieldset');box.innerHTML='<legend>'+title+'</legend>'+fields.map(([key,label,min,max])=>`<label>${label}<input type="number" data-key="${key}" min="${min}" max="${max}" step="any" value="${base[key]}"></label>`).join('');$('movement').append(box)}
+ // 鍚勫崟鍔ㄤ綔鍒濆浣嶇疆涓庢湯灏句綅缃寜鐜版湁璺宠穬楂樺害缁欏嚭榛樿鍙傝€冦€?-function singleDefaults(id){const poses={idle:[661.6,661.6,1],entrance:[609.6,609.6,1.08],'success-up':[662.6,345.96,1.04],'fail-up':[678.6,540.5,1],'success-down':[345.96,662.6,1.04],'fail-down':[540.5,661.6,1.19]};const [startY,endY,scale]=poses[id];return {startX:640,startY,endX:640,endY,scale,rate:1}}
++function singleDefaults(id){const poses={idle:[661.6,661.6,1],entrance:[609.6,609.6,1.08],'success-up':[662.6,345.96,1.04],'fail-up':[675.6,540.5,1.33],'success-down':[345.96,662.6,1.04],'fail-down':[563.5,663.6,1.24]};const [startY,endY,scale]=poses[id];return {startX:640,startY,endX:640,endY,scale,rate:1}}
+ // 鍥涗釜璺宠穬鍔ㄤ綔鎸夌嫭绔嬩綅绉绘椂闀跨Щ鍔紱鍏朵粬鍔ㄤ綔娌跨敤鍘熻〃婕旀椂闀裤€? function singleDuration(p,id){const keys={'success-up':'successRise','success-down':'successFall','fail-up':'failRise','fail-down':'failFall'};return keys[id]?p[keys[id]]:definitions[id][1]*1000/12/p.actions[id].rate}
+ // 鍔ㄧ敾鍜屼綅绉诲垎鍒鏃讹紝鍏堝畬鎴愮殑涓€鏂逛繚鎸侊紝鍏ㄩ儴瀹屾垚鎵嶅仠姝€?diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 32ad30d..5981760 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1645,7 +1645,7 @@ const CFG = {
+   JUMP_LIFT: 180,          // 璺宠穬宄板€硷細baseY 鍗囧埌 500锛屽ご楠ㄩ《 y鈮?92 椤跺叆涓儴鏂瑰潡锛?00~410锛夌害 18px锛屽叏韬穬鍑洪粦鏉′笂鏂?   JUMP_MS: 700,            // 鏃х増鍐犲啗琛ㄦ紨鍔ㄧ敾鏃堕暱
+   IMPACT_MS: 450,          // 鍘熼粯璁ゆ挒鐮栨椂闂?-  BIRD_IMPACT: {success:300, fail:450}, // 绛斿銆佺瓟閿欑嫭绔嬫挒鐮栨椂闂?+  BIRD_IMPACT: {success:300, fail:300}, // 绛斿銆佺瓟閿欑嫭绔嬫挒鐮栨椂闂?   ANSWER_MS: 6000,         // 浣滅瓟绐楀彛鍩哄噯鏃堕暱锛氶鐩竴鍑虹幇鍗冲紑濮嬭蛋杩涘害鏉★紝鐜╁鍦ㄧ獥鍙ｅ唴璺冲嵆鍒ゅ畾锛堣烦鐨勬棭鏅氫笉褰卞搷鍛戒腑锛?   ANSWER_DELAY: 500,       // 绛旀鏂瑰潡姣旈骞叉櫄 0.5s 鍑虹幇锛堥骞插厛鍑虹幇锛屾柟鍧楅殢鍚庡脊鍑猴級
+   ANSWER_MS_MAX: 10000,    // 闃呰閲忎慨姝ｇ殑灏侀《鏃堕暱锛氶骞?绛旀鍚堣鏈€闀跨殑閭ｆ壒缁欏埌 10 绉掞紝鍐嶉暱涔熶笉寰€涓婂姞
+@@ -1658,7 +1658,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 涓繙璺濈鎸夐敭锛堥敭鐩樹笂鎺掑垎鍥涘尯锛?-4P 瀵瑰簲 Q/R/U/P锛? 
+   /* ---------- 1.1 鏂板锛氳繛瀵瑰姞鎴?/ 鍐宠儨杞?/ 鍒嗗叧 ---------- */
+-  VERSION: '1.46',         // 1.46 = 澶辫触璧疯烦涓庝笅钀芥洿鏂颁负鍏抚
++  VERSION: '1.47',         // 1.47 = 鍚屾閿欒鍔ㄤ綔鍙傛暟
+                            // 1.4 = 闀垮眬閲嶅/浣庡辜姣旇緝棰樹慨澶嶏紱1.5 = 骞叉壈椤硅涔夊垎姹?+ 鍙屾纭疆鏀瑰绛旀棰?                            // 1.6 = 绉戝瀹舵寜鍥界睄鍒嗘睜锛?.7 = 鑻辫棰樿ˉ绉戠洰閿氱偣锛堢函涓枃棰樺共鐪嬩笉鍑鸿€冭嫳璇級
+                            // 1.8 = 4 浜哄眬琛ラ綈"3 瀵?1 閿?妗ｄ綅锛?/2/3/4 瀵瑰洓绉嶅垎甯冮綈澶囷級
+@@ -4115,21 +4115,22 @@ const Game = {
+       let action = 'idle', elapsed = now, bottom = 661.6, scale = 1;
+       if (answered) {
+         const jumping = Math.max(0, now - this.jumpAt[i]);
+-        const start = correct ? 662.6 : 678.6;
++        const start = correct ? 662.6 : 675.6;
+         const peak = correct ? 345.96 : 540.5;
+-        const riseTime = correct ? 500 : 300;
++        const riseTime = correct ? 500 : 335;
+         action = correct ? 'success-up' : 'fail-up';
+         elapsed = jumping;
+         bottom = start + (peak - start) * Math.min(1, jumping / riseTime);
+-        scale = correct ? 1.04 : 1;
++        scale = correct ? 1.04 : 1.33;
+         if (this.state === 'SETTLE' && this.fallAt != null && now >= this.fallAt) {
+           action = correct ? 'success-down' : 'fail-down';
+           elapsed = now - this.fallAt;
+-          const end = correct ? 662.6 : 661.6;
++          const fallStart = correct ? 345.96 : 563.5;
++          const end = correct ? 662.6 : 663.6;
+           const fallTime = correct ? 500 : 250;
+-          // 涓嬭惤浠庤捣璺崇粓鐐硅繛缁紑濮嬶紱鍔ㄧ敾缁х画鎾斁鑷虫湯甯с€?-          bottom = peak + (end - peak) * Math.min(1, elapsed / fallTime);
+-          scale = correct ? 1.04 : 1.19;
++          // 涓嬭惤璧风偣鍗曠嫭閰嶇疆锛屽厑璁镐笉鍚岀礌鏉愮缉鏀句笅鐨勯敋鐐瑰樊寮傘€?+          bottom = fallStart + (end - fallStart) * Math.min(1, elapsed / fallTime);
++          scale = correct ? 1.04 : 1.24;
+         }
+       }
+       const image = BirdSequences.frame(action, elapsed, action === 'idle', i);
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index 1b35252..19b5cc8 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -15,7 +15,7 @@ function method(name) {
+ function create() {
+   let now = 10000; const timers = [];
+   const element = {classList:{remove(){}}, querySelector(){return {};}, hidden:true};
+-  const context = {performance:{now:()=>now}, CFG:{IMPACT_MS:450,BIRD_IMPACT:{success:300,fail:450}}, Sfx:{jump(){},stopTimerLoop(){}}, setTimeout:(fn,ms)=>timers.push({fn,ms}), $:()=>element, GameAssets:{question:()=>''}, BirdSequences:{settleAt:(end,ends)=>Math.max(end+3000,...ends)}};
++  const context = {performance:{now:()=>now}, CFG:{IMPACT_MS:450,BIRD_IMPACT:{success:300,fail:300}}, Sfx:{jump(){},stopTimerLoop(){}}, setTimeout:(fn,ms)=>timers.push({fn,ms}), $:()=>element, GameAssets:{question:()=>''}, BirdSequences:{settleAt:(end,ends)=>Math.max(end+3000,...ends)}};
+   const methods = vm.runInNewContext(`({${method('onJump')},${method('settle')}})`, context);
+   const blocks = [true,false,true].map(isCorrect=>({isCorrect,el:{classList:{remove(){}}}}));
+   const calls=[];
+@@ -24,7 +24,7 @@ function create() {
+ }
+ test('鏈€鍚庢椂鍒昏捣璺冲湪鍒版椂鍚庝粛瀹屾垚鎾炲嚮璁″垎',()=>{
+   const h=create(),g=h.game; h.setNow(15900); g.onJump(1,15900); h.setNow(16000); g.settle();
+-  assert.equal(h.timers[0].ms,450); assert.equal(g.fallAt,19000); assert.equal(g.fallEnd,19500); h.timers[0].fn();
++  assert.equal(h.timers[0].ms,300); assert.equal(g.fallAt,19000); assert.equal(g.fallEnd,19500); h.timers[0].fn();
+   assert.deepEqual(h.calls,[[1,false]]); assert.equal(g.blocks[1].impactDone,true);
+   g.onJump(1,16001); assert.equal(h.timers.length,1);
+ });
+@@ -42,7 +42,24 @@ test('瑙掕壊鎸夌嫭绔嬪潗鏍囦笌鏃堕棿瀹屾垚璧疯烦鍜屼笅钀?,()=>{
+   const check=(now,action,bottom,scale)=>{draw.call(game,0,now);const args=draws.pop(),size=162.4*scale;assert.equal(frames.pop()[0],action);assert.ok(Math.abs(args[2]+size-bottom)<1e-7);assert.ok(Math.abs(args[3]-size)<1e-7);};
+   check(1500,'success-up',345.96,1.04);check(2500,'success-up',345.96,1.04);
+   game.state='SETTLE';game.fallAt=3000;check(3000,'success-down',345.96,1.04);check(3500,'success-down',662.6,1.04);
+-  game.blocks[0].isCorrect=false;game.state='DROP';check(1300,'fail-up',540.5,1);game.state='SETTLE';check(3000,'fail-down',540.5,1.19);check(3250,'fail-down',661.6,1.19);
++  game.blocks[0].isCorrect=false;game.state='DROP';check(1000,'fail-up',675.6,1.33);check(1335,'fail-up',540.5,1.33);game.state='SETTLE';check(3000,'fail-down',563.5,1.24);check(3250,'fail-down',663.6,1.24);
++});
++
++test('閿欒鎾炵爾浣跨敤姝ｅ紡閰嶇疆鐨?00ms',()=>{
++  assert.match(source,/BIRD_IMPACT:\s*\{success:300,\s*fail:300\}/);
++});
++
++test('璋冭瘯椤甸粯璁ゅ弬鏁板拰瀹屾暣棰勮浣跨敤宸茬‘璁ょ殑澶辫触鍔ㄤ綔',()=>{
++  const debug=fs.readFileSync(path.resolve(__dirname,'../../03_浠ｇ爜/src/bird-debug.html'),'utf8');
++  const base=debug.match(/^const base=.*$/m)[0];
++  const defs=debug.match(/^const definitions=.*$/m)[0];
++  const functions=['singleDefaults','singleDuration','singlePose','pose'].map(name=>debug.match(new RegExp('^function '+name+'\\([^\\n]+','m'))[0]).join('\n');
++  const api=vm.runInNewContext(`${defs}\n${base}\n${functions}\n({base,singleDefaults,pose})`);
++  assert.equal(api.base.failRise,335); assert.equal(api.base.failHeight,135.1); assert.equal(api.base.failImpact,300); assert.equal(api.base.failFall,250);
++  const actions={}; for(const id of ['fail-up','fail-down']) actions[id]=api.singleDefaults(id);
++  assert.equal(actions['fail-up'].startY,675.6); assert.equal(actions['fail-up'].endY,540.5); assert.equal(actions['fail-up'].scale,1.33);
++  assert.equal(actions['fail-down'].startY,563.5); assert.equal(actions['fail-down'].endY,663.6); assert.equal(actions['fail-down'].scale,1.24);
++  const p={...api.base,actions}; assert.equal(api.pose(p,'fail',335).y,540.5); assert.equal(api.pose(p,'fail',9000).y,563.5); assert.equal(api.pose(p,'fail',9250).y,663.6);
+ });
+ 
+ test('缁熶竴涓嬭惤鎸夊凡浣滅瓟瑙掕壊涓渶闀垮姩浣滅瓑寰?,()=>{
