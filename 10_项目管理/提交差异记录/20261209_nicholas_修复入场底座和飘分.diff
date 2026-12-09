@@ -1,0 +1,153 @@
+commit 8fcfe1e8e12ce09256bb499c56d7c10d9f38dfcb
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Wed Dec 9 18:01:48 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Wed Dec 9 18:01:48 2026 +0800
+
+    修复入场首帧、调试底座和飘分表现
+---
+ "03_\344\273\243\347\240\201/src/bird-debug.html"  |  2 +-
+ "03_\344\273\243\347\240\201/src/index.html"       | 20 ++++++++-----
+ .../bird-gameplay.test.cjs"                        | 34 ++++++++++++++++++++++
+ ...217\260\344\272\244\346\216\245\350\241\250.md" | 10 +++++++
+ 4 files changed, 58 insertions(+), 8 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/bird-debug.html" "b/03_\344\273\243\347\240\201/src/bird-debug.html"
+index 1fe962d..33b6cac 100644
+--- "a/03_\344\273\243\347\240\201/src/bird-debug.html"
++++ "b/03_\344\273\243\347\240\201/src/bird-debug.html"
+@@ -28,7 +28,7 @@ function loadImage(url){return new Promise((resolve,reject)=>{const im=new Image
+ // 同时加载正式序列和正式场景图，加载失败可重试。
+ async function load(){ready=false;validate();$('status').textContent='正在加载角色与场景资源……';try{const items=await Promise.all([BirdSequences.load(),loadImage('./assets/shared/ui/question/quiz-brick-idle.png'),loadImage('./assets/shared/ui/question/quiz-score-deck.png')]);brick=items[1];deck=items[2];ready=true;validate()}catch(e){$('status').textContent='加载失败：'+e.message+'；请点击重试加载。'}}
+ // 所有动作使用统一底部中心锚点，缩放只改变画面大小。
+-function draw(p){ctx.clearRect(0,0,1280,720);ctx.fillStyle='#a9d7ed';ctx.fillRect(0,0,1280,720);ctx.fillStyle='#b7d7bb';ctx.fillRect(0,620,1280,100);if(!ready)return;const s=pose(p,playback.mode,playback.showLastFrame?Math.max(playback.elapsed,singleDuration(p,playback.mode)):playback.elapsed),a=p.actions[s.action],size=162.4*a.scale,frameTime=playback.frameIndex!=null?(playback.frameIndex+0.001)*1000/12:playback.showLastFrame?definitions[s.action][1]*1000/12:s.time*a.rate,img=BirdSequences.frame(s.action,frameTime,s.loop,0);ctx.drawImage(img,(s.x??640)-size/2,(s.y??(499.2+162.4-s.lift))-size,size,size);if(brick)ctx.drawImage(brick,537.5,p.brick-123,205,123);if(deck)ctx.drawImage(deck,385,610,510,110);if(s.impact){ctx.font='bold 28px sans-serif';ctx.fillStyle=playback.mode==='success'?'#176a38':'#b02626';ctx.fillText(playback.mode==='success'?'撞砖 ✓':'撞砖 ×',750,p.brick+35)}const count=definitions[s.action][1],index=Math.floor(frameTime*12/1000),frame=s.loop?index%count:Math.min(index,count-1);let text=`${definitions[s.action][0]} · 第 ${frame+1}/${count} 帧 · ${Math.round(playback.elapsed)} ms`;if(s.x!==undefined){const distance=Math.hypot(a.endX-a.startX,a.endY-a.startY);text+=` · 位移速度 ${(distance*1000/singleDuration(p,s.action)).toFixed(1)} px/s`;}if(s.at!==undefined){const kind=playback.mode;text+=` · 上升 ${(p[kind+'Height']*1000/p[kind+'Rise']).toFixed(1)} px/s · 下落 ${(p[kind+'Height']*1000/p[kind+'Fall']).toFixed(1)} px/s · 下落开始 ${Math.round(s.at)} ms`}if(s.done){playback.running=false;text+=' · 已完成'}$('info').textContent=text}
++function draw(p){ctx.clearRect(0,0,1280,720);ctx.fillStyle='#a9d7ed';ctx.fillRect(0,0,1280,720);ctx.fillStyle='#b7d7bb';ctx.fillRect(0,620,1280,100);if(!ready)return;const s=pose(p,playback.mode,playback.showLastFrame?Math.max(playback.elapsed,singleDuration(p,playback.mode)):playback.elapsed),a=p.actions[s.action],size=162.4*a.scale,frameTime=playback.frameIndex!=null?(playback.frameIndex+0.001)*1000/12:playback.showLastFrame?definitions[s.action][1]*1000/12:s.time*a.rate,img=BirdSequences.frame(s.action,frameTime,s.loop,0);ctx.drawImage(img,(s.x??640)-size/2,(s.y??(499.2+162.4-s.lift))-size,size,size);if(brick)ctx.drawImage(brick,537.5,p.brick-123,205,123);if(deck)ctx.drawImage(deck,385,616,510,104);if(s.impact){ctx.font='bold 28px sans-serif';ctx.fillStyle=playback.mode==='success'?'#176a38':'#b02626';ctx.fillText(playback.mode==='success'?'撞砖 ✓':'撞砖 ×',750,p.brick+35)}const count=definitions[s.action][1],index=Math.floor(frameTime*12/1000),frame=s.loop?index%count:Math.min(index,count-1);let text=`${definitions[s.action][0]} · 第 ${frame+1}/${count} 帧 · ${Math.round(playback.elapsed)} ms`;if(s.x!==undefined){const distance=Math.hypot(a.endX-a.startX,a.endY-a.startY);text+=` · 位移速度 ${(distance*1000/singleDuration(p,s.action)).toFixed(1)} px/s`;}if(s.at!==undefined){const kind=playback.mode;text+=` · 上升 ${(p[kind+'Height']*1000/p[kind+'Rise']).toFixed(1)} px/s · 下落 ${(p[kind+'Height']*1000/p[kind+'Fall']).toFixed(1)} px/s · 下落开始 ${Math.round(s.at)} ms`}if(s.done){playback.running=false;text+=' · 已完成'}$('info').textContent=text}
+ // 唯一动画循环：暂停时不累加时间，继续保留进度。
+ function tick(now){if(playback.running){if(playback.last)playback.elapsed+=now-playback.last;playback.last=now}else playback.last=0;const p=validate();if(ready&&p)draw(p);$('pause').textContent=playback.running?'暂停':'继续';requestAnimationFrame(tick)}
+ function start(){if(!ready||!validate())return;playback={mode:$('mode').value,elapsed:0,running:true,last:0}}
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 4843701..4553f6f 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -194,7 +194,7 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，
+   border:1px solid rgba(142,197,168,.45);border-radius:10px;padding:2px 9px;letter-spacing:1px}
+ 
+ /* 反馈飘字 */
+-.floatTxt{position:absolute;font-size:44px;font-weight:700;pointer-events:none;animation:floatUp 1s ease-out forwards;text-shadow:0 2px 0 #fff}
++.floatTxt{position:absolute;font-size:44px;font-weight:700;pointer-events:none;white-space:nowrap;animation:floatUp 2s ease-out forwards;text-shadow:0 2px 0 #fff}
+ .floatTxt.good{color:#0f6e56}
+ .floatTxt.bad{color:#a32d2d}
+ /* 1.1 连对/决胜加成：飘字更大更亮，一眼看出"这次不是普通的 10 分" */
+@@ -1658,7 +1658,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.48',         // 1.48 = 替换待机动画
++  VERSION: '1.49',         // 1.49 = 入场首帧、调试底座及飘分修正
+                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
+                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
+                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
+@@ -3555,14 +3555,19 @@ const Game = {
+     // 飘字
+     const ft = document.createElement('div');
+     ft.className = 'floatTxt ' + (correct ? 'good' : 'bad') + (correct && (cm > 1 || sm > 1) ? ' combo' : '');
+-    ft.style.left = (this.playerX(idx) - 40) + 'px';
+     ft.style.top = '594px';   // 飘分靠近该玩家的积分牌
+     ft.textContent = (delta > 0 ? '+' : '') + delta;
+     // 积分飘字略晚于撞击，避免与判定符号同时抢视线。
+     setTimeout(() => {
+       if (this.blocks[idx] !== b || !['DROP', 'SETTLE'].includes(this.state)) return;
+       floatLayer.appendChild(ft);
+-      setTimeout(() => ft.remove(), 1000);
++      // 按逻辑像素测宽，不受舞台缩放影响；随机选侧并远离角色中心。
++      const width = ft.offsetWidth;
++      const direction = Math.random() < .5 ? -1 : 1;
++      const offset = 105 + Math.random() * 15;
++      const left = this.playerX(idx) + direction * offset - width / 2;
++      ft.style.left = Math.max(width * .1, Math.min(CFG.W - width * 1.1, left)) + 'px';
++      setTimeout(() => ft.remove(), 2000);
+     }, 120);
+ 
+     // 音效保留，画面反馈集中在对应的答案砖和积分牌。
+@@ -3934,14 +3939,15 @@ const Game = {
+       scoreLayer.style.zIndex = '3';
+       this.openingBirds.forEach((img, i) => {
+         const start = timeline.entranceStarts[i];
+-        const frame = t >= start && t < start + 3000
+-          ? BirdSequences.frame('entrance', t - start, false, i)
++        // 登场前固定首帧，沿用登场坐标与缩放，避免开播瞬间跳位。
++        const entering = t < start + 3000;
++        const frame = entering
++          ? BirdSequences.frame('entrance', Math.max(0, t - start), false, i)
+           : BirdSequences.frame('idle', now, true, i);
+         if (img.src !== frame.src) img.src = frame.src;
+         const hopLift = t >= timeline.jumpStart && t < timeline.jumpEnd ? Math.sin(Math.PI * hop) * 35 : 0;
+         const landing = t < timeline.jumpStart ? 0 : t < timeline.jumpEnd ? (hop < .4 ? 0 : 45.6 * (hop - .4) / .6) : 45.6;
+         // 登场动作使用调试确认的缩放和底部中心坐标；其余动作保留原位。
+-        const entering = t >= start && t < start + 3000;
+         const birdSize = entering ? 162.4 * 1.08 : 162.4;
+         img.style.width = `${birdSize}px`;
+         img.style.height = `${birdSize}px`;
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index 19b5cc8..d9ca0e6 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -76,3 +76,37 @@ test('无人起跳时不等待下落，有迟起跳则等待表演',()=>{
+   // 迟到的失败动作在结果阅读结束后仍需播满 500ms。
+   const h3=create(),g3=h3.game; g3.answered[1]=true; g3.jumpAt[1]=12900; g3.settle(); assert.equal(g3.fallAt,13400); assert.equal(g3.fallEnd,13900);
+ });
++
++test('开场在各自登场前定格首帧并保持登场坐标',()=>{
++  const frames=[], elements={};
++  const element=id=>elements[id] ||= {style:{}};
++  const context={Math,$:element,scoreLayer:{style:{}},BirdSequences:{frame:(...a)=>{frames.push(a);return {src:a.join(':')}}}};
++  const update=vm.runInNewContext(`({${method('update')}}).update`,context);
++  const bird={style:{},src:''};
++  const game={state:'OPENING',openingStart:0,openingTimeline:{rollStart:-4000,jumpStart:10000,jumpEnd:10450,revealAt:11000,entranceStarts:[1000]},openingLayer:{style:{}},openingBirds:[bird],playerX:()=>640};
++  update.call(game,999);assert.deepEqual(frames.pop(),['entrance',0,false,0]);const before=bird.style.transform;assert.equal(bird.style.width,`${162.4*1.08}px`);
++  update.call(game,1000);assert.deepEqual(frames.pop(),['entrance',0,false,0]);assert.equal(bird.style.transform,before);
++  update.call(game,3999);assert.deepEqual(frames.pop(),['entrance',2999,false,0]);
++  update.call(game,4000);assert.deepEqual(frames.pop(),['idle',4000,true,0]);assert.equal(bird.style.width,'162.4px');
++});
++
++test('答题飘分向两侧偏移，显示两秒并保留颜色',()=>{
++  assert.match(source,/animation:floatUp 2s ease-out forwards/);
++  for(const random of [0,0.999]) for(const correct of [true,false]) {
++    const timers=[],created=[],layer={appendChild(e){created.push(e)}};
++    const sv={parentElement:{classList:{toggle(){}}}};
++    const context={Math:Object.assign(Object.create(Math),{random:()=>random}),CFG:{W:1280,SCORE_RIGHT:10,SCORE_WRONG:-5,FINAL_MULT:2},performance:{now:()=>0},$:id=>id.startsWith('sv')?sv:null,GameAssets:{question:()=>''},Sfx:{right(){},wrong(){},combo(){}},floatLayer:layer,document:{createElement:()=>({style:{},offsetWidth:70,remove(){this.removed=true}})},setTimeout:(fn,ms)=>timers.push({fn,ms})};
++    const apply=vm.runInNewContext(`({${method('applyAnswer')}}).applyAnswer`,context);
++    const block={el:{classList:{remove(){},add(){}},appendChild(){}}};
++    const game={blocks:[block],combo:[0],correctGot:[0],scores:[0],moods:[],iconAt:[],iconMood:[],state:'DROP',playerX:()=>640,comboMult:()=>1,isSprint:()=>false};
++    apply.call(game,0,correct);timers.find(t=>t.ms===120).fn();const ft=created[0], center=Number.parseFloat(ft.style.left)+35;
++    assert.ok(random===0?center<=535:center>=745);assert.equal(ft.className,`floatTxt ${correct?'good':'bad'}`);assert.equal(ft.textContent,correct?'+10':'-5');
++    const removal=timers.find(t=>t.ms===2000);assert.ok(removal);removal.fn();assert.equal(ft.removed,true);
++  }
++});
++
++test('调试底栏与正式底栏底部及高度一致',()=>{
++  const debug=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/bird-debug.html'),'utf8');
++  const css=source.match(/#stage\.quiz-active #bottomBar\{height:(\d+)px/);const deck=debug.match(/ctx\.drawImage\(deck,385,(\d+),510,(\d+)\)/);
++  assert.ok(css&&deck);assert.equal(Number(deck[2]),Number(css[1]));assert.equal(Number(deck[1])+Number(deck[2]),720);
++});
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index 7fe353c..faa8d94 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -19,6 +19,16 @@
+ | 资源盘点 | 已上线局部依赖细分，历史状态未批量改写 | 完善其余依赖细分及回归，依据证据逐项复核待确认资源 |
+ 
+ 
++## 待工作台核对｜v1.49 入场、调试及飘分
++
++状态：待工作台核对；依据本版本游戏、调试页及测试实际差异，工作台未自动同步。
++
++| 模块 | 变更 | 内容 |
++| --- | --- | --- |
++| 需求 | 修改 | PAGE-19 各玩家登场开始前定格登场动画首帧，使用登场坐标与缩放；动作结束后保留原待机流程。PAGE-07 答题飘分显示 2 秒，并在玩家左右随机偏移。 |
++| UI | 修改 | 核对 PAGE-19 入场等待及 PAGE-07 飘分表现；需要更新快照时使用游戏实际状态，不新增页面。动作调试页底座高度及底沿与游戏一致，不作为玩家页面计数。 |
++| 资产 | 无变化 | 未替换素材或新增动画资源，不增加资源条目。 |
++
+ ## 待工作台核对｜v1.48 待机资源
+ 
+ 状态：待工作台核对；依据 v1.48 待机资源及 `ui/bird-sequences.js` 实际变更，工作台未自动同步。
