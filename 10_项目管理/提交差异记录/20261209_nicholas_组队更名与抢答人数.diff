@@ -1,0 +1,95 @@
+commit b500b9b4e7944b35bb2bb4745991891da23f0292
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Wed Dec 9 18:41:04 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Wed Dec 9 18:41:04 2026 +0800
+
+    调整组队竞答名称和知识抢答人数
+---
+ "03_\344\273\243\347\240\201/src/index.html"                  |  6 +++---
+ "03_\344\273\243\347\240\201/src/ui/lake-lobby.js"            |  2 +-
+ .../bird-gameplay.test.cjs"                                   | 11 +++++++++++
+ ...75\234\345\217\260\344\272\244\346\216\245\350\241\250.md" | 10 ++++++++++
+ 4 files changed, 25 insertions(+), 4 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index deeed57..32c7964 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1658,7 +1658,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.50',         // 1.50 = 同步登场坐标及调试待机循环
++  VERSION: '1.51',         // 1.51 = 组队竞答更名及知识抢答人数调整
+                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
+                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
+                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
+@@ -2270,9 +2270,9 @@ const Fair = {
+ /* 局前路径：配置按模式独立保存，准备和首次选科状态不带入下一次准备。 */
+ const LOBBY_MODES = [
+   { name: '答题冲顶', steps: ['target','grade','players','ready'], minPlayers: 2, theme: 'height' },
+-  { name: '知识抢答', steps: ['rounds','grade','players','ready'], minPlayers: 1, theme: 'quiz' },
++  { name: '知识抢答', steps: ['rounds','grade','players','ready'], minPlayers: 2, theme: 'quiz' },
+   { name: '升学挑战', steps: ['grade','ready'], fixedPlayers: 1, theme: 'school' },
+-  { name: '合伙竞答', steps: ['grade','ready'], fixedPlayers: 4, theme: 'team' }
++  { name: '组队竞答', steps: ['grade','ready'], fixedPlayers: 4, theme: 'team' }
+ ];
+ const QUIZ_MODE = 1;
+ const LOBBY_GRADES = [1,2,3,4,5,6];
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+index d0c6a92..ecc4310 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+@@ -67,7 +67,7 @@ const LakeLobby = (() => {
+   function ready(teams, count) {
+     const slots = indexes => `<div class="lake-ready-slots">${indexes.map(i => `<button type="button" class="lake-ready-player" data-action="ready" data-index="${i}" data-state="waiting" aria-label="${i+1}P 举手准备">${image('ready/ready-panel','lake-ready-player-skin')}${['waiting','recognizing','locked'].map(s => image('ready/ready-window-'+s,'lake-ready-window lake-ready-window--'+s)).join('')}${image('ready/ready-gesture-bird-'+(i+1),'lake-ready-gesture')}${image('ready/ready-avatar-'+(i+1),'lake-ready-avatar')}<span class="lake-ready-footer">${i+1}P <span class="lake-ready-dot">·</span> <span data-ready-state>举手准备</span></span></button>`).join('')}</div>`;
+     const team = (id, label, indexes) => `<section class="lake-ready-team" data-team="${id}" aria-label="${label}">${image('ready/ready-team-'+id,'lake-ready-team-skin')}<h2 class="lake-ready-team-heading">${label}</h2>${slots(indexes)}</section>`;
+-    return `<div class="lake-stage lake-ready" data-layout="${teams ? 'teams' : 'normal'}"><h1 id="lobbyTitle" class="lake-ready-title">${teams ? '合伙竞答<span class="lake-ready-title-subtitle">体感准备</span>' : '体感准备'}</h1>${teams ? team('red','红队',[0,1])+team('blue','蓝队',[2,3])+image('ready/ready-versus','lake-ready-vs')+'<span class="lake-ready-vs-text">VS</span>' : slots(Array.from({length:count},(_,i)=>i))}</div>`;
++    return `<div class="lake-stage lake-ready" data-layout="${teams ? 'teams' : 'normal'}"><h1 id="lobbyTitle" class="lake-ready-title">${teams ? '组队竞答<span class="lake-ready-title-subtitle">体感准备</span>' : '体感准备'}</h1>${teams ? team('red','红队',[0,1])+team('blue','蓝队',[2,3])+image('ready/ready-versus','lake-ready-vs')+'<span class="lake-ready-vs-text">VS</span>' : slots(Array.from({length:count},(_,i)=>i))}</div>`;
+   }
+ 
+   // 四张完整年级卡共用底沿；只为当前焦点预留挂件宽度。
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index 2d3eda0..bcfc2b7 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -124,6 +124,17 @@ test('待机循环及逐帧尾帧检查不影响单次动作',()=>{
+   actions.idle.rate=2;const s=api.singlePose(p,'idle',1100);assert.equal(Math.floor(s.time*actions.idle.rate*12/1000)%12,2);
+ });
+ 
++test('知识抢答仅列出2至4人，组队竞答保留固定四人',()=>{
++  const modes=source.match(/const LOBBY_MODES = \[[\s\S]*?\n\];/)[0];
++  const api=vm.runInNewContext(`${modes}\n({modes:LOBBY_MODES,options:({${method('options')}}).options})`);
++  const quiz={mode:1,current:()=> 'players'};
++  assert.deepEqual(Array.from(api.options.call(quiz),x=>x[0]),[2,3,4]);
++  assert.equal(api.modes[3].name,'组队竞答');assert.equal(api.modes[3].fixedPlayers,4);
++  assert.equal(api.modes[0].minPlayers,2);assert.equal(api.modes[2].fixedPlayers,1);
++  const lobby=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
++  assert.match(lobby,/组队竞答<span class="lake-ready-title-subtitle">/);assert.doesNotMatch(lobby,/合伙竞答/);
++});
++
+ test('调试底栏与正式底栏底部及高度一致',()=>{
+   const debug=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/bird-debug.html'),'utf8');
+   const css=source.match(/#stage\.quiz-active #bottomBar\{height:(\d+)px/);const deck=debug.match(/ctx\.drawImage\(deck,385,(\d+),510,(\d+)\)/);
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index 9d80be3..022af09 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -19,6 +19,16 @@
+ | 资源盘点 | 已上线局部依赖细分，历史状态未批量改写 | 完善其余依赖细分及回归，依据证据逐项复核待确认资源 |
+ 
+ 
++## 待工作台核对｜v1.51 模式名称与人数
++
++状态：待工作台维护；本次仅更新游戏及本交接表，工作台未自动同步。
++
++| 模块 | 变更 | 内容 |
++| --- | --- | --- |
++| 需求 | 修改 | 「合伙竞答」更名为「组队竞答」，保留固定 4 人、红蓝分队及原玩法；知识抢答人数由 1～4 人改为 2～4 人，默认仍为 4 人。请同步工作台需求树及相关模式说明，移除单人作为当前可选规则的描述。 |
++| UI | 修改 | PAGE-01 模式入口和组队准备页使用新名称；PAGE-04 知识抢答只显示 2、3、4 人。请核对工作台页面总览、模式流程、相关标题及实际状态快照，不新增页面。 |
++| 资产 | 修改 | 核对动画、特效、音频和资源依赖中旧模式名称并更名，不新增或重复统计资源；素材文件未变。 |
++
+ ## 待工作台核对｜v1.50 登场参数与调试循环
+ 
+ 状态：待工作台核对；工作台不会自动读取本表。
