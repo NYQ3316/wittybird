@@ -24,7 +24,7 @@ function create() {
 }
 test('最后时刻起跳在到时后仍完成撞击计分',()=>{
   const h=create(),g=h.game; h.setNow(15900); g.onJump(1,15900); h.setNow(16000); g.settle();
-  assert.equal(h.timers[0].ms,450); assert.equal(g.fallAt,19000); assert.equal(g.fallEnd,21000); h.timers[0].fn();
+  assert.equal(h.timers[0].ms,450); assert.equal(g.fallAt,19000); assert.equal(g.fallEnd,19500); h.timers[0].fn();
   assert.deepEqual(h.calls,[[1,false]]); assert.equal(g.blocks[1].impactDone,true);
   g.onJump(1,16001); assert.equal(h.timers.length,1);
 });
@@ -46,8 +46,8 @@ test('角色按独立坐标与时间完成起跳和下落',()=>{
 });
 
 test('统一下落按已作答角色中最长动作等待',()=>{
-  // 未作答的错误选项不应增加等待；混合作答必须等待错误下落。
-  for (const [answered, expected] of [[[true,false,false],500],[[false,true,false],2000],[[true,true,false],2000],[[false,false,false],0]]) {
+  // 所有已答角色均等待 500ms，无人作答不等待下落。
+  for (const [answered, expected] of [[[true,false,false],500],[[false,true,false],500],[[true,true,false],500],[[false,false,false],0]]) {
     const h=create(),g=h.game; g.answered=answered; g.settle();
     assert.equal(g.fallEnd-g.fallAt,expected);
   }
@@ -56,4 +56,6 @@ test('统一下落按已作答角色中最长动作等待',()=>{
 test('无人起跳时不等待下落，有迟起跳则等待表演',()=>{
   const h=create(),g=h.game; g.settle(); assert.equal(g.fallAt,13000); assert.equal(g.fallEnd,13000);
   const h2=create(),g2=h2.game; g2.answered[0]=true; g2.jumpAt[0]=12000; h2.setNow(10500); g2.settle(); assert.equal(g2.fallAt,13500); assert.equal(g2.fallEnd,14000);
+  // 迟到的失败动作在结果阅读结束后仍需播满 500ms。
+  const h3=create(),g3=h3.game; g3.answered[1]=true; g3.jumpAt[1]=12900; g3.settle(); assert.equal(g3.fallAt,13400); assert.equal(g3.fallEnd,13900);
 });
