@@ -1,0 +1,228 @@
+﻿commit 537928dcc45d6d36f3568ccd460e84748b1cb3f3
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Wed Dec 9 16:17:46 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Wed Dec 9 16:17:46 2026 +0800
+
+    鏇挎崲闂归椆寰呮満鍔ㄧ敾
+---
+ .../characters/naonao-sequences/idle-12/frame_0000.png" | Bin 0 -> 47863 bytes
+ .../characters/naonao-sequences/idle-12/frame_0001.png" | Bin 0 -> 48087 bytes
+ .../characters/naonao-sequences/idle-12/frame_0002.png" | Bin 0 -> 48377 bytes
+ .../characters/naonao-sequences/idle-12/frame_0003.png" | Bin 0 -> 47977 bytes
+ .../characters/naonao-sequences/idle-12/frame_0004.png" | Bin 0 -> 47621 bytes
+ .../characters/naonao-sequences/idle-12/frame_0005.png" | Bin 0 -> 46690 bytes
+ .../characters/naonao-sequences/idle-12/frame_0006.png" | Bin 0 -> 46659 bytes
+ .../characters/naonao-sequences/idle-12/frame_0007.png" | Bin 0 -> 46612 bytes
+ .../characters/naonao-sequences/idle-12/frame_0008.png" | Bin 0 -> 47946 bytes
+ .../characters/naonao-sequences/idle-12/frame_0009.png" | Bin 0 -> 48045 bytes
+ .../characters/naonao-sequences/idle-12/frame_0010.png" | Bin 0 -> 48018 bytes
+ .../characters/naonao-sequences/idle-12/frame_0011.png" | Bin 0 -> 48517 bytes
+ .../characters/naonao-sequences/idle/frame_001.png"     | Bin 51219 -> 0 bytes
+ .../characters/naonao-sequences/idle/frame_002.png"     | Bin 50714 -> 0 bytes
+ .../characters/naonao-sequences/idle/frame_003.png"     | Bin 50805 -> 0 bytes
+ .../characters/naonao-sequences/idle/frame_004.png"     | Bin 50777 -> 0 bytes
+ .../characters/naonao-sequences/idle/frame_005.png"     | Bin 51088 -> 0 bytes
+ .../characters/naonao-sequences/idle/frame_006.png"     | Bin 51118 -> 0 bytes
+ .../characters/naonao-sequences/idle/frame_007.png"     | Bin 50987 -> 0 bytes
+ .../characters/naonao-sequences/idle/frame_008.png"     | Bin 50811 -> 0 bytes
+ .../characters/naonao-sequences/idle/frame_009.png"     | Bin 50862 -> 0 bytes
+ .../characters/naonao-sequences/idle/frame_010.png"     | Bin 50989 -> 0 bytes
+ .../characters/naonao-sequences/idle/frame_011.png"     | Bin 51176 -> 0 bytes
+ .../characters/naonao-sequences/idle/frame_012.png"     | Bin 51459 -> 0 bytes
+ "03_\344\273\243\347\240\201/src/index.html"            |   2 +-
+ "03_\344\273\243\347\240\201/src/ui/bird-sequences.js"  |   4 ++--
+ .../bird-sequences.test.cjs"                            |  15 ++++++++-------
+ ...\345\217\260\344\272\244\346\216\245\350\241\250.md" |  10 ++++++++++
+ 28 files changed, 21 insertions(+), 10 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0000.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0000.png"
+new file mode 100644
+index 0000000..70942ef
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0000.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0001.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0001.png"
+new file mode 100644
+index 0000000..b9f1939
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0001.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0002.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0002.png"
+new file mode 100644
+index 0000000..ef42c80
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0002.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0003.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0003.png"
+new file mode 100644
+index 0000000..b5ab086
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0003.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0004.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0004.png"
+new file mode 100644
+index 0000000..c462b92
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0004.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0005.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0005.png"
+new file mode 100644
+index 0000000..993112a
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0005.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0006.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0006.png"
+new file mode 100644
+index 0000000..30b02d7
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0006.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0007.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0007.png"
+new file mode 100644
+index 0000000..b2bf31c
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0007.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0008.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0008.png"
+new file mode 100644
+index 0000000..cd293bc
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0008.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0009.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0009.png"
+new file mode 100644
+index 0000000..641003d
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0009.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0010.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0010.png"
+new file mode 100644
+index 0000000..8e65391
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0010.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0011.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0011.png"
+new file mode 100644
+index 0000000..1130474
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle-12/frame_0011.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_001.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_001.png"
+deleted file mode 100644
+index 6c7275e..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_001.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_002.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_002.png"
+deleted file mode 100644
+index eaadf50..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_002.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_003.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_003.png"
+deleted file mode 100644
+index 5a1bfa7..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_003.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_004.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_004.png"
+deleted file mode 100644
+index ea258a0..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_004.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_005.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_005.png"
+deleted file mode 100644
+index c46f9d9..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_005.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_006.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_006.png"
+deleted file mode 100644
+index 56f5575..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_006.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_007.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_007.png"
+deleted file mode 100644
+index 90f488f..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_007.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_008.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_008.png"
+deleted file mode 100644
+index 995b8eb..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_008.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_009.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_009.png"
+deleted file mode 100644
+index e7f04c9..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_009.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_010.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_010.png"
+deleted file mode 100644
+index 41f60d7..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_010.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_011.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_011.png"
+deleted file mode 100644
+index a8ce86b..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_011.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_012.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_012.png"
+deleted file mode 100644
+index 3e5fd85..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/idle/frame_012.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 5981760..4843701 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1658,7 +1658,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 涓繙璺濈鎸夐敭锛堥敭鐩樹笂鎺掑垎鍥涘尯锛?-4P 瀵瑰簲 Q/R/U/P锛? 
+   /* ---------- 1.1 鏂板锛氳繛瀵瑰姞鎴?/ 鍐宠儨杞?/ 鍒嗗叧 ---------- */
+-  VERSION: '1.47',         // 1.47 = 鍚屾閿欒鍔ㄤ綔鍙傛暟
++  VERSION: '1.48',         // 1.48 = 鏇挎崲寰呮満鍔ㄧ敾
+                            // 1.4 = 闀垮眬閲嶅/浣庡辜姣旇緝棰樹慨澶嶏紱1.5 = 骞叉壈椤硅涔夊垎姹?+ 鍙屾纭疆鏀瑰绛旀棰?                            // 1.6 = 绉戝瀹舵寜鍥界睄鍒嗘睜锛?.7 = 鑻辫棰樿ˉ绉戠洰閿氱偣锛堢函涓枃棰樺共鐪嬩笉鍑鸿€冭嫳璇級
+                            // 1.8 = 4 浜哄眬琛ラ綈"3 瀵?1 閿?妗ｄ綅锛?/2/3/4 瀵瑰洓绉嶅垎甯冮綈澶囷級
+diff --git "a/03_\344\273\243\347\240\201/src/ui/bird-sequences.js" "b/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
+index 6ec2bc8..d857edc 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
+@@ -1,7 +1,7 @@
+ // 姝ｅ紡瑙掕壊搴忓垪鎸夐渶鍔犺浇锛屽洓浣嶇帺瀹跺叡鐢ㄥ悓涓€浠借祫婧愩€? const BirdSequences = (() => {
+   const definitions = {
+-    idle: [12, 1, 3], entrance: [36, 1, 3],
++    idle: [12, 0, 4], entrance: [36, 1, 3],
+     'success-up': [6, 0, 4], 'fail-up': [6, 0, 4],
+     'success-down': [6, 0, 4], 'fail-down': [6, 0, 4]
+   };
+@@ -14,7 +14,7 @@ const BirdSequences = (() => {
+   function path(name, index, playerIndex = 0) {
+     const [, first, digits] = definitions[name];
+     const directory = roleActions[playerIndex]?.[name] || fallbackDirectory;
+-    const actionDirectory = name.endsWith('-up') || name.endsWith('-down') ? name + '-6' : name;
++    const actionDirectory = name === 'idle' ? 'idle-12' : name.endsWith('-up') || name.endsWith('-down') ? name + '-6' : name;
+     return `assets/characters/${directory}/${actionDirectory}/frame_${String(first + index).padStart(digits, '0')}.png`;
+   }
+   function load() {
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs"
+index 305b871..9e41242 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs"
+@@ -7,7 +7,7 @@ const path = require('node:path');
+ const vm = require('node:vm');
+ const root = path.resolve(__dirname, '../../03_浠ｇ爜/src');
+ const source = fs.readFileSync(path.join(root, 'ui/bird-sequences.js'), 'utf8');
+-const specs = {idle:[12,1,3], entrance:[36,1,3], 'success-up':[6,0,4], 'fail-up':[6,0,4], 'success-down':[6,0,4], 'fail-down':[6,0,4]};
++const specs = {idle:[12,0,4], entrance:[36,1,3], 'success-up':[6,0,4], 'fail-up':[6,0,4], 'success-down':[6,0,4], 'fail-down':[6,0,4]};
+ function harness(fail) {
+   const attempts = new Map(); let active = 0, max = 0;
+   class Image {
+@@ -25,7 +25,7 @@ function harness(fail) {
+ test('72 寮犳寮忓簭鍒楀抚瀛樺湪', () => {
+   let total = 0;
+   for (const [name, [count, first, digits]] of Object.entries(specs)) for (let i=0;i<count;i++) {
+-    const file = path.join(root, 'assets/characters/naonao-sequences', name.endsWith('-up') || name.endsWith('-down') ? name + '-6' : name, `frame_${String(first+i).padStart(digits,'0')}.png`);
++    const file = path.join(root, 'assets/characters/naonao-sequences', name === 'idle' ? 'idle-12' : name.endsWith('-up') || name.endsWith('-down') ? name + '-6' : name, `frame_${String(first+i).padStart(digits,'0')}.png`);
+     assert.ok(fs.existsSync(file), file); total++;
+   }
+   assert.equal(total, 72);
+@@ -44,14 +44,15 @@ test('鎸変汉鏁拌绠楀叆灞€鏃堕棿锛岀粨鏋滈槄璇讳笌鍔ㄤ綔骞惰', () => {
+   assert.equal(api.settleAt(1000,[3000]),4000);
+ });
+ test('鍔犺浇鍏变韩缂撳瓨锛屽け璐ュ彲閲嶈瘯锛屾渶澶氬苟鍙戝叓寮狅紝12fps 瀹氭牸鍙婂惊鐜?, async () => {
+-  const fail='assets/characters/naonao-sequences/idle/frame_001.png';
++  const fail='assets/characters/naonao-sequences/idle-12/frame_0000.png';
+   const h=harness(fail); await assert.rejects(h.api.load()); await h.api.load();
+   assert.equal(h.attempts.size,72); assert.equal(h.attempts.get(fail),2); assert.ok(h.max()<=8);
+   for (let i=0;i<4;i++) assert.equal(h.api.frame('idle',0,false,i).src, fail);
+-  assert.match(h.api.frame('idle',0).src,/frame_001\.png$/);
+-  assert.match(h.api.frame('idle',84).src,/frame_002\.png$/);
+-  assert.match(h.api.frame('idle',1000).src,/frame_012\.png$/);
+-  assert.match(h.api.frame('idle',1000,true).src,/frame_001\.png$/);
++  assert.match(h.api.frame('idle',0).src,/frame_0000\.png$/);
++  assert.match(h.api.frame('idle',84).src,/frame_0001\.png$/);
++  assert.match(h.api.frame('idle',999,true).src,/frame_0011\.png$/);
++  assert.match(h.api.frame('idle',1000,true).src,/frame_0000\.png$/);
++  assert.match(h.api.frame('idle',1000).src,/frame_0011\.png$/);
+   assert.match(h.api.frame('success-up',0).src,/frame_0000\.png$/);
+   assert.match(h.api.frame('success-up',500).src,/frame_0005\.png$/);
+   assert.match(h.api.frame('success-down',0).src,/success-down-6\/frame_0000\.png$/);
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index abf3642..b2f40f2 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -4,6 +4,16 @@
+ 
+ 缁存姢瑙勫垯锛氭寜瀹為檯褰卞搷鍒嗗埆璁板綍闇€姹傘€乁I銆佽祫浜э紱鍐欐槑娓告垙鐗堟湰銆佹彁浜ゅ強鏍搁獙鑼冨洿銆傛湭鍙樺寲鐨勬ā鍧楁敞鏄庢棤闇€璋冩暣锛屼笉鍒堕€犻〉闈㈡垨閲嶅璁℃暟銆傝祫浜с€屽凡鎺ュ叆銆嶉』浠ユ父鎴忓疄闄呰皟鐢ㄥ強楠屾敹涓哄噯锛涘伐浣滃彴棰勮涓嶇瓑浜庢帴鍏ャ€俇I 蹇収纭渶鏇存柊鏃朵娇鐢ㄦ父鎴忓搴旂姸鎬佺殑瀹為檯蹇収銆傝〃涓姸鎬佺敱宸ヤ綔鍙扮淮鎶ゆ柟澶勭悊鍚庢洿鏂般€? 
++## 寰呭伐浣滃彴鏍稿锝渧1.48 寰呮満璧勬簮
++
++鐘舵€侊細寰呭伐浣滃彴鏍稿锛涗緷鎹?v1.48 寰呮満璧勬簮鍙?`ui/bird-sequences.js` 瀹為檯鍙樻洿锛屽伐浣滃彴鏈嚜鍔ㄥ悓姝ャ€?+
++| 妯″潡 | 鍙樻洿 | 鍐呭 |
++| --- | --- | --- |
++| 璧勪骇 | 淇敼 | 闂归椆寰呮満鏇挎崲涓?`naonao-sequences/idle-12/` 鐨?12 甯э紝12 fps锛屽惊鐜懆鏈?1 绉掞紱绱犳潗鐩綍鍚嶆爣娉?13 甯т絾瀹為檯 12 甯э紝鐢ㄦ埛纭鎸夊疄闄?12 甯ф帴鍏ャ€傚師 `idle/` 浠庡綋鍓嶅伐绋嬬Щ闄ゃ€傛牳瀵瑰姩鐢绘潯鐩拰棰勮锛屼笉澧炲姞閲嶅鍔ㄤ綔锛涘叾浠栬鑹叉湭浜や粯鍔ㄤ綔浠嶅洖閫€闂归椆銆?|
++| UI | 淇敼 | PAGE-19銆丳AGE-07 鐨勫緟鏈鸿鑹插瑙傚彂鐢熷彉鍖栵紱璇峰鐓ф父鎴忓疄闄呯姸鎬侊紝纭湁鍙樺寲鏃舵洿鏂板搴斿揩鐓э紝涓嶆柊澧為〉闈€?|
++| 闇€姹?| 鏃犲彉鍖?| 寰呮満璧勬簮鏇挎崲涓嶆敼鍙樻父鎴忚鍒欍€佸姩浣滃畾浣嶆垨璋冭瘯鍙傛暟銆?|
++
+ ## 寰呭伐浣滃彴鏍稿锝滄埅鑷?v1.47
+ 
+ 鑼冨洿锛氬伐浣滃彴婧愮爜鏈€杩戜竴娆℃洿鏂版彁浜?`9add772` 涔嬪悗鑷虫父鎴忎唬鐮佹彁浜?`42b48bf`锛涗緷鎹鑼冨洿鍐呮父鎴忋€佽皟璇曢〉涓庤祫婧愮殑鎻愪氦宸紓鏁寸悊锛屼笉浠ｈ〃宸叉牳瀹炵嚎涓婂伐浣滃彴鐨勫綋鍓嶅睍绀恒€傜姸鎬佸潎涓恒€屽緟宸ヤ綔鍙版牳瀵广€嶃€?
