@@ -1,0 +1,132 @@
+commit 56a6d1e88b7cd0b70cb3c3936ecaace62e2edd12
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Wed Dec 9 18:20:40 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Wed Dec 9 18:20:40 2026 +0800
+
+    同步登场坐标并支持待机循环
+---
+ "03_\344\273\243\347\240\201/src/bird-debug.html"   | 10 +++++-----
+ "03_\344\273\243\347\240\201/src/index.html"        |  4 ++--
+ .../bird-gameplay.test.cjs"                         | 21 ++++++++++++++++++++-
+ ...\217\260\344\272\244\346\216\245\350\241\250.md" | 10 ++++++++++
+ 4 files changed, 37 insertions(+), 8 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/bird-debug.html" "b/03_\344\273\243\347\240\201/src/bird-debug.html"
+index 33b6cac..ae2ad38 100644
+--- "a/03_\344\273\243\347\240\201/src/bird-debug.html"
++++ "b/03_\344\273\243\347\240\201/src/bird-debug.html"
+@@ -12,11 +12,11 @@ const $=id=>document.getElementById(id);const canvas=$('stage'),ctx=canvas.getCo
+ // 输入项使用同一份数据读取，空值和非法数值禁止播放及复制。
+ for(const [title,fields] of specs){const box=document.createElement('fieldset');box.innerHTML='<legend>'+title+'</legend>'+fields.map(([key,label,min,max])=>`<label>${label}<input type="number" data-key="${key}" min="${min}" max="${max}" step="any" value="${base[key]}"></label>`).join('');$('movement').append(box)}
+ // 各单动作初始位置与末尾位置按现有跳跃高度给出默认参考。
+-function singleDefaults(id){const poses={idle:[661.6,661.6,1],entrance:[609.6,609.6,1.08],'success-up':[662.6,345.96,1.04],'fail-up':[675.6,540.5,1.33],'success-down':[345.96,662.6,1.04],'fail-down':[563.5,663.6,1.24]};const [startY,endY,scale]=poses[id];return {startX:640,startY,endX:640,endY,scale,rate:1}}
++function singleDefaults(id){const poses={idle:[661.6,661.6,1],entrance:[616,616,1.08],'success-up':[662.6,345.96,1.04],'fail-up':[675.6,540.5,1.33],'success-down':[345.96,662.6,1.04],'fail-down':[563.5,663.6,1.24]};const [startY,endY,scale]=poses[id];return {startX:640,startY,endX:640,endY,scale,rate:1}}
+ // 四个跳跃动作按独立位移时长移动；其他动作沿用原表演时长。
+ function singleDuration(p,id){const keys={'success-up':'successRise','success-down':'successFall','fail-up':'failRise','fail-down':'failFall'};return keys[id]?p[keys[id]]:definitions[id][1]*1000/12/p.actions[id].rate}
+-// 动画和位移分别计时，先完成的一方保持，全部完成才停止。
+-function singlePose(p,id,t){const a=p.actions[id],duration=singleDuration(p,id),animation=definitions[id][1]*1000/12/a.rate,time=Math.max(0,Math.min(t,animation)),progress=Math.max(0,Math.min(t/duration,1));return {action:id,time,lift:0,impact:false,done:t>=duration&&t>=animation,loop:false,x:a.startX+(a.endX-a.startX)*progress,y:a.startY+(a.endY-a.startY)*progress}}
++// 动画和位移分别计时；待机循环播放，位移完成后保持终点。
++function singlePose(p,id,t){const a=p.actions[id],duration=singleDuration(p,id),animation=definitions[id][1]*1000/12/a.rate,loop=id==='idle',time=Math.max(0,loop?t:Math.min(t,animation)),progress=Math.max(0,Math.min(t/duration,1));return {action:id,time,lift:0,impact:false,done:!loop&&t>=duration&&t>=animation,loop,x:a.startX+(a.endX-a.startX)*progress,y:a.startY+(a.endY-a.startY)*progress}}
+ for(const [id,[name,count]] of Object.entries(definitions)){const box=document.createElement('fieldset'),d=singleDefaults(id);box.dataset.actionGroup=id;box.innerHTML=`<legend>${name} · ${count} 帧</legend><label>缩放系数<input type="number" data-action="${id}" data-field="scale" min="0.1" max="5" step="0.05" value="${d.scale}"></label><label>播放倍率<input type="number" data-action="${id}" data-field="rate" min="0.1" max="5" step="0.05" value="1"></label><label>起点 X（px，已锁定）<input type="number" data-action="${id}" data-field="startX" min="-1280" max="2560" step="any" value="${d.startX}" readonly aria-label="起点 X（已锁定）"></label><label>起点 Y（px）<input type="number" data-action="${id}" data-field="startY" min="-720" max="1440" step="any" value="${d.startY}"></label><label>终点 X（px，已锁定）<input type="number" data-action="${id}" data-field="endX" min="-1280" max="2560" step="any" value="${d.endX}" readonly aria-label="终点 X（已锁定）"></label><label>终点 Y（px）<input type="number" data-action="${id}" data-field="endY" min="-720" max="1440" step="any" value="${d.endY}"></label>`;$('actions').append(box)}
+ let ready=false,brick=null,deck=null,playback={mode:'idle',elapsed:0,running:false,last:0},lastValid=null;
+ function parameters(){const p={actions:{}};let errors=[];for(const [,fields] of specs)for(const [key,label,min,max] of fields){const el=document.querySelector(`[data-key="${key}"]`),n=Number(el.value);if(el.value.trim()===''||!Number.isFinite(n)||n<min||n>max)errors.push(label+'范围：'+min+'～'+max);p[key]=n}for(const id of Object.keys(definitions)){p.actions[id]={};for(const field of ['scale','rate','startX','startY','endX','endY']){const el=document.querySelector(`[data-action="${id}"][data-field="${field}"]`),n=Number(el.value),min=Number(el.min),max=Number(el.max);if(el.value.trim()===''||!Number.isFinite(n)||n<min||n>max)errors.push(definitions[id][0]+' '+field+' 范围：'+min+'～'+max);p.actions[id][field]=n}}return {p,errors}}
+@@ -28,14 +28,14 @@ function loadImage(url){return new Promise((resolve,reject)=>{const im=new Image
+ // 同时加载正式序列和正式场景图，加载失败可重试。
+ async function load(){ready=false;validate();$('status').textContent='正在加载角色与场景资源……';try{const items=await Promise.all([BirdSequences.load(),loadImage('./assets/shared/ui/question/quiz-brick-idle.png'),loadImage('./assets/shared/ui/question/quiz-score-deck.png')]);brick=items[1];deck=items[2];ready=true;validate()}catch(e){$('status').textContent='加载失败：'+e.message+'；请点击重试加载。'}}
+ // 所有动作使用统一底部中心锚点，缩放只改变画面大小。
+-function draw(p){ctx.clearRect(0,0,1280,720);ctx.fillStyle='#a9d7ed';ctx.fillRect(0,0,1280,720);ctx.fillStyle='#b7d7bb';ctx.fillRect(0,620,1280,100);if(!ready)return;const s=pose(p,playback.mode,playback.showLastFrame?Math.max(playback.elapsed,singleDuration(p,playback.mode)):playback.elapsed),a=p.actions[s.action],size=162.4*a.scale,frameTime=playback.frameIndex!=null?(playback.frameIndex+0.001)*1000/12:playback.showLastFrame?definitions[s.action][1]*1000/12:s.time*a.rate,img=BirdSequences.frame(s.action,frameTime,s.loop,0);ctx.drawImage(img,(s.x??640)-size/2,(s.y??(499.2+162.4-s.lift))-size,size,size);if(brick)ctx.drawImage(brick,537.5,p.brick-123,205,123);if(deck)ctx.drawImage(deck,385,616,510,104);if(s.impact){ctx.font='bold 28px sans-serif';ctx.fillStyle=playback.mode==='success'?'#176a38':'#b02626';ctx.fillText(playback.mode==='success'?'撞砖 ✓':'撞砖 ×',750,p.brick+35)}const count=definitions[s.action][1],index=Math.floor(frameTime*12/1000),frame=s.loop?index%count:Math.min(index,count-1);let text=`${definitions[s.action][0]} · 第 ${frame+1}/${count} 帧 · ${Math.round(playback.elapsed)} ms`;if(s.x!==undefined){const distance=Math.hypot(a.endX-a.startX,a.endY-a.startY);text+=` · 位移速度 ${(distance*1000/singleDuration(p,s.action)).toFixed(1)} px/s`;}if(s.at!==undefined){const kind=playback.mode;text+=` · 上升 ${(p[kind+'Height']*1000/p[kind+'Rise']).toFixed(1)} px/s · 下落 ${(p[kind+'Height']*1000/p[kind+'Fall']).toFixed(1)} px/s · 下落开始 ${Math.round(s.at)} ms`}if(s.done){playback.running=false;text+=' · 已完成'}$('info').textContent=text}
++function draw(p){ctx.clearRect(0,0,1280,720);ctx.fillStyle='#a9d7ed';ctx.fillRect(0,0,1280,720);ctx.fillStyle='#b7d7bb';ctx.fillRect(0,620,1280,100);if(!ready)return;const s=pose(p,playback.mode,playback.showLastFrame?Math.max(playback.elapsed,singleDuration(p,playback.mode)):playback.elapsed),a=p.actions[s.action],size=162.4*a.scale,frameTime=playback.frameIndex!=null?(playback.frameIndex+0.001)*1000/12:playback.showLastFrame?(definitions[s.action][1]-0.999)*1000/12:s.time*a.rate,img=BirdSequences.frame(s.action,frameTime,s.loop,0);ctx.drawImage(img,(s.x??640)-size/2,(s.y??(499.2+162.4-s.lift))-size,size,size);if(brick)ctx.drawImage(brick,537.5,p.brick-123,205,123);if(deck)ctx.drawImage(deck,385,616,510,104);if(s.impact){ctx.font='bold 28px sans-serif';ctx.fillStyle=playback.mode==='success'?'#176a38':'#b02626';ctx.fillText(playback.mode==='success'?'撞砖 ✓':'撞砖 ×',750,p.brick+35)}const count=definitions[s.action][1],index=Math.floor(frameTime*12/1000),frame=s.loop?index%count:Math.min(index,count-1);let text=`${definitions[s.action][0]} · 第 ${frame+1}/${count} 帧 · ${Math.round(playback.elapsed)} ms`;if(s.x!==undefined){const distance=Math.hypot(a.endX-a.startX,a.endY-a.startY);text+=` · 位移速度 ${(distance*1000/singleDuration(p,s.action)).toFixed(1)} px/s`;}if(s.at!==undefined){const kind=playback.mode;text+=` · 上升 ${(p[kind+'Height']*1000/p[kind+'Rise']).toFixed(1)} px/s · 下落 ${(p[kind+'Height']*1000/p[kind+'Fall']).toFixed(1)} px/s · 下落开始 ${Math.round(s.at)} ms`}if(s.done){playback.running=false;text+=' · 已完成'}$('info').textContent=text}
+ // 唯一动画循环：暂停时不累加时间，继续保留进度。
+ function tick(now){if(playback.running){if(playback.last)playback.elapsed+=now-playback.last;playback.last=now}else playback.last=0;const p=validate();if(ready&&p)draw(p);$('pause').textContent=playback.running?'暂停':'继续';requestAnimationFrame(tick)}
+ function start(){if(!ready||!validate())return;playback={mode:$('mode').value,elapsed:0,running:true,last:0}}
+ // 单动作可定位到首尾帧，倍率只改变动作时长，不会自动播放。
+ function seekFrame(edge){const mode=playback.mode,p=validate();if(!ready||!p||!definitions[mode])return;playback.elapsed=edge==='end'?(definitions[mode][1]-1)*1000/(12*p.actions[mode].rate):0;playback.showLastFrame=edge==='end';playback.frameIndex=null;playback.running=false;playback.last=0}
+ // 逐帧按实际播放倍率计算帧起始时刻，位置到终点后保持不变。
+-function stepFrame(direction){const mode=playback.mode,p=validate();if(!ready||!p||!definitions[mode])return;const count=definitions[mode][1],rate=p.actions[mode].rate,current=playback.frameIndex!=null?playback.frameIndex:playback.showLastFrame?count-1:Math.min(count-1,Math.floor(playback.elapsed*rate*12/1000));playback.frameIndex=Math.max(0,Math.min(count-1,current+direction));playback.elapsed=playback.frameIndex*1000/(12*rate);playback.showLastFrame=false;playback.running=false;playback.last=0}
++function stepFrame(direction){const mode=playback.mode,p=validate();if(!ready||!p||!definitions[mode])return;const count=definitions[mode][1],rate=p.actions[mode].rate,current=playback.frameIndex!=null?playback.frameIndex:playback.showLastFrame?count-1:mode==='idle'?Math.floor(playback.elapsed*rate*12/1000)%count:Math.min(count-1,Math.floor(playback.elapsed*rate*12/1000));playback.frameIndex=Math.max(0,Math.min(count-1,current+direction));playback.elapsed=playback.frameIndex*1000/(12*rate);playback.showLastFrame=false;playback.running=false;playback.last=0}
+ $('prevFrame').onclick=()=>stepFrame(-1);$('nextFrame').onclick=()=>stepFrame(1);
+ $('firstFrame').onclick=()=>seekFrame('start');$('lastFrame').onclick=()=>seekFrame('end');
+ // 仅显示当前动作，完整预览显示对应起跳和下落；隐藏不清除参数。
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 4553f6f..deeed57 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1658,7 +1658,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.49',         // 1.49 = 入场首帧、调试底座及飘分修正
++  VERSION: '1.50',         // 1.50 = 同步登场坐标及调试待机循环
+                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
+                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
+                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
+@@ -3951,7 +3951,7 @@ const Game = {
+         const birdSize = entering ? 162.4 * 1.08 : 162.4;
+         img.style.width = `${birdSize}px`;
+         img.style.height = `${birdSize}px`;
+-        img.style.transform = `translate(${this.playerX(i) - birdSize / 2 + x}px, ${entering ? 609.6 - birdSize : 453.6 - hopLift + landing}px)`;
++        img.style.transform = `translate(${this.playerX(i) - birdSize / 2 + x}px, ${entering ? 616 - birdSize : 453.6 - hopLift + landing}px)`;
+       });
+       if (t >= timeline.jumpEnd) $('questionBar').style.visibility = '';
+       if (t >= timeline.revealAt) {
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index d9ca0e6..2d3eda0 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -84,7 +84,8 @@ test('开场在各自登场前定格首帧并保持登场坐标',()=>{
+   const update=vm.runInNewContext(`({${method('update')}}).update`,context);
+   const bird={style:{},src:''};
+   const game={state:'OPENING',openingStart:0,openingTimeline:{rollStart:-4000,jumpStart:10000,jumpEnd:10450,revealAt:11000,entranceStarts:[1000]},openingLayer:{style:{}},openingBirds:[bird],playerX:()=>640};
+-  update.call(game,999);assert.deepEqual(frames.pop(),['entrance',0,false,0]);const before=bird.style.transform;assert.equal(bird.style.width,`${162.4*1.08}px`);
++  update.call(game,999);assert.deepEqual(frames.pop(),['entrance',0,false,0]);const before=bird.style.transform;assert.equal(bird.style.width,`${162.4*1.08}px`);assert.ok(before.endsWith(`, ${616-162.4*1.08}px)`));
++  const debug=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/bird-debug.html'),'utf8');const defaults=debug.match(/^function singleDefaults\([^\n]+/m)[0];const entrance=vm.runInNewContext(`${defaults}\nsingleDefaults('entrance')`);assert.equal(entrance.startY,616);assert.equal(entrance.endY,616);assert.equal(entrance.scale,1.08);
+   update.call(game,1000);assert.deepEqual(frames.pop(),['entrance',0,false,0]);assert.equal(bird.style.transform,before);
+   update.call(game,3999);assert.deepEqual(frames.pop(),['entrance',2999,false,0]);
+   update.call(game,4000);assert.deepEqual(frames.pop(),['idle',4000,true,0]);assert.equal(bird.style.width,'162.4px');
+@@ -105,6 +106,24 @@ test('答题飘分向两侧偏移，显示两秒并保留颜色',()=>{
+   }
+ });
+ 
++test('待机循环及逐帧尾帧检查不影响单次动作',()=>{
++  const debug=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/bird-debug.html'),'utf8');
++  const line=name=>debug.match(new RegExp('^function '+name+'\\([^\\n]+','m'))[0];
++  const defs=debug.match(/^const definitions=.*$/m)[0], base=debug.match(/^const base=.*$/m)[0];
++  const code=[defs,base,...['singleDefaults','singleDuration','singlePose','pose','draw','stepFrame'].map(line)].join('\n');
++  const frames=[],nodes={info:{},mode:{value:'idle'}};
++  const context={Math,ready:true,brick:null,deck:null,playback:{mode:'idle',elapsed:0,running:true,last:0},ctx:{clearRect(){},fillRect(){},drawImage(){}},BirdSequences:{frame:(...args)=>{frames.push(args);return {}}},$:id=>nodes[id],validate:()=>context.params};
++  const api=vm.runInNewContext(`${code}\n({singleDefaults,singlePose,draw,stepFrame,definitions})`,context);
++  const actions={};for(const id of Object.keys(api.definitions))actions[id]=api.singleDefaults(id);
++  const p=context.params={...vm.runInNewContext(base+'\nbase'),actions};
++  for(const t of [999,1000,2250]){const s=api.singlePose(p,'idle',t);assert.equal(s.loop,true);assert.equal(s.done,false);assert.equal(s.time,t);}
++  assert.equal(api.singlePose(p,'success-up',500).done,true);assert.equal(api.singlePose(p,'entrance',3000).done,true);
++  context.playback.elapsed=1250;api.draw(p);assert.equal(frames.pop()[1],1250);assert.equal(context.playback.running,true);
++  api.stepFrame(1);assert.equal(context.playback.frameIndex,4);assert.equal(context.playback.running,false);
++  context.playback.showLastFrame=true;context.playback.frameIndex=null;api.draw(p);const last=frames.pop();assert.equal(last[2],true);assert.equal(Math.floor(last[1]*12/1000),11);
++  actions.idle.rate=2;const s=api.singlePose(p,'idle',1100);assert.equal(Math.floor(s.time*actions.idle.rate*12/1000)%12,2);
++});
++
+ test('调试底栏与正式底栏底部及高度一致',()=>{
+   const debug=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/bird-debug.html'),'utf8');
+   const css=source.match(/#stage\.quiz-active #bottomBar\{height:(\d+)px/);const deck=debug.match(/ctx\.drawImage\(deck,385,(\d+),510,(\d+)\)/);
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index faa8d94..9d80be3 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -19,6 +19,16 @@
+ | 资源盘点 | 已上线局部依赖细分，历史状态未批量改写 | 完善其余依赖细分及回归，依据证据逐项复核待确认资源 |
+ 
+ 
++## 待工作台核对｜v1.50 登场参数与调试循环
++
++状态：待工作台核对；工作台不会自动读取本表。
++
++| 模块 | 变更 | 内容 |
++| --- | --- | --- |
++| 需求 | 修改 | 用户确认登场动作底部中心 Y 起点与终点均为 616，缩放 1.08，36 帧、12 fps；游戏入场前定帧与登场期间均使用该坐标，调试页默认参数同步。 |
++| UI | 修改 | 动作调试页待机支持循环播放，暂停、逐帧与首尾帧保留；单次动作仍播放完成后停止。PAGE-19 登场位置调整，必要时使用游戏实际状态快照更新，不新增页面。 |
++| 资产 | 无变化 | 未替换素材，不新增动画资源。 |
++
+ ## 待工作台核对｜v1.49 入场、调试及飘分
+ 
+ 状态：待工作台核对；依据本版本游戏、调试页及测试实际差异，工作台未自动同步。
