@@ -37,8 +37,8 @@ const CHARACTER_ANIMATIONS = [
   { code:'G1', name:'待机', scope:'四模式＋主界面', trigger:'开场后、等待出题或判定时循环。', legacy:'IDLE', note:'v1.16 程序参考：呼吸与轻晃。' },
   { code:'G2', name:'上跳·轻跳', scope:'四模式', trigger:'短距离上跳作答；知识抢答顶选科目也复用。只做上跳，触块由特效表现。', legacy:'JUMP', note:'线上 PC v1.18 已有答题跳跃和程序跳选科目；正式 G2 未接入。' },
   { code:'G3', name:'上跳·飞升', scope:'仅答题冲顶', trigger:'低处玩家扑腾飞向答案，最长 3 秒。', id:'ANIM-HEIGHT-FLY-HIT', note:'与 G2 分开制作；循环与收尾结构待定，撞击由特效表现。' },
-  { code:'G4', name:'答对表演', scope:'四模式', trigger:'答对揭晓时播，配合穿盒与彩纸。', legacy:'CORRECT', note:'v1.16 的表情、星星等程序反馈只作节奏参考，不是正式身体动画。' },
-  { code:'G5', name:'答错·受击表演', scope:'四模式', trigger:'撞错盲盒；合伙竞答 T1（拳头或掉落方块命中）也复用。', legacy:'WRONG', note:'v1.16 有静态受击姿势及表情，不是正式身体动画。T1 仅用特效区分伤害来源。' },
+  { code:'G4', name:'答对表演', scope:'四模式', trigger:'答对揭晓时播，配合穿盒与彩纸。', legacy:'CORRECT', note:'知识抢答已有闹闹答对起跳与下落序列，登记于 G2／G6；不据此认定独立 G4 表演已完成。' },
+  { code:'G5', name:'答错·受击表演', scope:'四模式', trigger:'撞错盲盒；合伙竞答 T1（拳头或掉落方块命中）也复用。', legacy:'WRONG', note:'知识抢答已有闹闹答错起跳与下落序列，登记于 G2／G7；不据此认定独立 G5 或合伙竞答 T1 已完成。' },
   { code:'G6', name:'下落·答对', scope:'四模式', trigger:'答对表演后欢快下落，按模式规则落位；冲顶落稳上一级。', id:'ANIM-HEIGHT-RISE-LAND', note:'与 G7 分开制作；不改变各模式的得分与进度规则。' },
   { code:'G7', name:'下落·答错', scope:'四模式', trigger:'受击后以不同姿态下落；冲顶降一级或按规则原位落稳。', id:'ANIM-HEIGHT-FALL-LAND', note:'未撞者保持原位，不另立动作。' },
   { code:'M1', name:'入口选中', scope:'主界面', trigger:'选中模式入口时播放；四入口复用，与待机区分。', id:'ANIM-MENU-SELECT', note:'PC v1.18 有底框抬高与程序小鸟选中反馈；正式 M1 动作仍缺失，底框归 UI 页面总览。' },
@@ -222,6 +222,29 @@ for (const resource of RESOURCES) {
   if (resource.id.startsWith('Q-PNG-')) resource.reviewBase = '61359196716836f80dd93247b436fbb9caa6aaf6';
   // 高清三视图已逐张核对；储备只表示正式素材已入库，未被游戏调用。
   if (resource.type === '正式角色三视图' && ['CHAR-BIRD-YELLOW','CHAR-BIRD-TEAL','CHAR-BIRD-BLUE','CHAR-BIRD-PURPLE'].includes(resource.id)) resource.reviewBase = 'ed640e531c968d8d19dcdc51d2116298507cddf7';
+}
+
+// 闹闹运行序列按已有动作制作位登记；代表帧不等于完整动作验收。
+const NAONAO_SEQUENCE_INFO = {
+  G0: [['登场 · 36 帧', 'entrance/frame_001.png']],
+  G1: [['待机 · 12 帧', 'idle-12/frame_0000.png']],
+  G2: [['答对起跳 · 6 帧', 'success-up-6/frame_0000.png'], ['答错起跳 · 6 帧', 'fail-up-6/frame_0000.png']],
+  G6: [['答对下落 · 6 帧', 'success-down-6/frame_0000.png']],
+  G7: [['答错下落 · 6 帧', 'fail-down-6/frame_0000.png']]
+};
+for (const resource of RESOURCES) {
+  const frames = resource.role === 'yellow' && NAONAO_SEQUENCE_INFO[resource.actionCode];
+  if (!frames) continue;
+  resource.previews = frames.map(([label, file]) => ({label, path:`../assets/characters/naonao-sequences/${file}`}));
+  // 跟踪整组序列帧，而不仅仅跟踪卡片里的首帧。
+  const root = '../assets/characters/naonao-sequences/';
+  resource.path = root + frames[0][1].split('/')[0] + '/';
+  if (frames.length > 1) resource.archivePath = root + frames[1][1].split('/')[0] + '/';
+  resource.previewKind = '序列代表帧';
+  resource.status = '待确认';
+  resource.planningGap = false;
+  resource.format = 'PNG 序列帧 · 12 fps';
+  resource.note = `截至 v1.48 知识抢答代码调用闹闹序列，12 fps；预览为代表帧，线上动态验收待核。${resource.actionCode === 'G0' ? '登场不等同于完整打招呼需求。' : ''}其他角色未交付动作回退闹闹，不代表其正式动作已接入。`;
 }
 
 // 仅复核本次调整定义的旧节点；状态和关联文件不变。

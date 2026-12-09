@@ -55,7 +55,7 @@
   };
   const previewMarkup = (item, snapshot, snapshotKind) => {
     // 正式三视图共用已有的逐图放大交互，不落入程序快照分支。
-    if (item.type === '正式角色三视图' && Array.isArray(item.previews)) {
+    if ((item.type === '正式角色三视图' || item.previewKind === '序列代表帧') && Array.isArray(item.previews)) {
       const buttons = item.previews.map(({ label, path }) => {
         const title = escapeHtml(`${item.name} · ${label}`);
         const image = escapeHtml(path);
@@ -76,14 +76,14 @@
     const [snapshot, snapshotKind] = programPreview(item);
     const status = statusOf(item);
     const declared = declaredStatusOf(item);
-    const note = status === '程序表现待抽离' ? '程序表现 · 非独立正式素材' : status === '缺失' ? '基线未发现对应实现或正式素材' : '';
+    const note = item.previewKind === '序列代表帧' ? '序列已被代码调用；盘点状态及线上动态验收待核。' : status === '程序表现待抽离' ? '程序表现 · 非独立正式素材' : status === '缺失' ? '基线未发现对应实现或正式素材' : '';
     const preview = previewMarkup(item, snapshot, snapshotKind);
     const itemNote = /^FACE-(YELLOW|TEAL|BLUE|PURPLE)-SAD$/.test(item.id) ? '答错表情及头顶鼓包由代码绘制；当前无单独表情文件。基于 v1.16，后续变化需复核。' : item.note;
     const hasInventoryRecord = inventoryRecords.has(item.id);
     const statusNote = item.planningGap ? `策划缺口（${RESOURCE_GAME_BASE}人工声明）：${declared}。`
       : hasInventoryRecord && status !== declared ? `${RESOURCE_GAME_BASE}人工声明：${declared}。` : '';
     const statusClass = allowedStatuses.indexOf(status);
-    const previewNote = item.type === '正式角色三视图' ? '' : item.previewKind === '正式素材' ? '正式素材 · 点击放大 · 接入验收状态以盘点为准' : item.actionCode === 'G2' && item.role === 'blue' && item.preview ? '蓝鸟 12 帧试样 · 点击放大 · 非正式素材' : snapshotKind ? `程序${snapshotKind} · 非正式素材` : preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
+    const previewNote = item.previewKind === '序列代表帧' ? '闹闹序列代表帧 · 非完整动画预览 · 线上验收待核' : item.type === '正式角色三视图' ? '' : item.previewKind === '正式素材' ? '正式素材 · 点击放大 · 接入验收状态以盘点为准' : item.actionCode === 'G2' && item.role === 'blue' && item.preview ? '蓝鸟 12 帧试样 · 点击放大 · 非正式素材' : snapshotKind ? `程序${snapshotKind} · 非正式素材` : preview && item.category === 'icon' ? '图标副本 · 非正式素材' : preview && ['character','scene','expression'].includes(item.category) ? '程序快照 · 非正式素材' : '';
     const heading = `<div class="resource-card-heading"><h3>${escapeHtml(item.name)}</h3><span class="resource-status status-${statusClass}">${escapeHtml(status)}</span>${changedIds.has(item.id) ? '<span class="resource-changed">本次有变化</span>' : ''}</div>`;
     const profile = CHARACTER_PROFILES[item.role];
     const isCharacterCard = item.category === 'character' && profile;
