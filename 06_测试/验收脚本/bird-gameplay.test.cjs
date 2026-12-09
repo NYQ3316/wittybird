@@ -84,7 +84,8 @@ test('开场在各自登场前定格首帧并保持登场坐标',()=>{
   const update=vm.runInNewContext(`({${method('update')}}).update`,context);
   const bird={style:{},src:''};
   const game={state:'OPENING',openingStart:0,openingTimeline:{rollStart:-4000,jumpStart:10000,jumpEnd:10450,revealAt:11000,entranceStarts:[1000]},openingLayer:{style:{}},openingBirds:[bird],playerX:()=>640};
-  update.call(game,999);assert.deepEqual(frames.pop(),['entrance',0,false,0]);const before=bird.style.transform;assert.equal(bird.style.width,`${162.4*1.08}px`);
+  update.call(game,999);assert.deepEqual(frames.pop(),['entrance',0,false,0]);const before=bird.style.transform;assert.equal(bird.style.width,`${162.4*1.08}px`);assert.ok(before.endsWith(`, ${616-162.4*1.08}px)`));
+  const debug=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/bird-debug.html'),'utf8');const defaults=debug.match(/^function singleDefaults\([^\n]+/m)[0];const entrance=vm.runInNewContext(`${defaults}\nsingleDefaults('entrance')`);assert.equal(entrance.startY,616);assert.equal(entrance.endY,616);assert.equal(entrance.scale,1.08);
   update.call(game,1000);assert.deepEqual(frames.pop(),['entrance',0,false,0]);assert.equal(bird.style.transform,before);
   update.call(game,3999);assert.deepEqual(frames.pop(),['entrance',2999,false,0]);
   update.call(game,4000);assert.deepEqual(frames.pop(),['idle',4000,true,0]);assert.equal(bird.style.width,'162.4px');
@@ -103,6 +104,24 @@ test('答题飘分向两侧偏移，显示两秒并保留颜色',()=>{
     assert.ok(random===0?center<=535:center>=745);assert.equal(ft.className,`floatTxt ${correct?'good':'bad'}`);assert.equal(ft.textContent,correct?'+10':'-5');
     const removal=timers.find(t=>t.ms===2000);assert.ok(removal);removal.fn();assert.equal(ft.removed,true);
   }
+});
+
+test('待机循环及逐帧尾帧检查不影响单次动作',()=>{
+  const debug=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/bird-debug.html'),'utf8');
+  const line=name=>debug.match(new RegExp('^function '+name+'\\([^\\n]+','m'))[0];
+  const defs=debug.match(/^const definitions=.*$/m)[0], base=debug.match(/^const base=.*$/m)[0];
+  const code=[defs,base,...['singleDefaults','singleDuration','singlePose','pose','draw','stepFrame'].map(line)].join('\n');
+  const frames=[],nodes={info:{},mode:{value:'idle'}};
+  const context={Math,ready:true,brick:null,deck:null,playback:{mode:'idle',elapsed:0,running:true,last:0},ctx:{clearRect(){},fillRect(){},drawImage(){}},BirdSequences:{frame:(...args)=>{frames.push(args);return {}}},$:id=>nodes[id],validate:()=>context.params};
+  const api=vm.runInNewContext(`${code}\n({singleDefaults,singlePose,draw,stepFrame,definitions})`,context);
+  const actions={};for(const id of Object.keys(api.definitions))actions[id]=api.singleDefaults(id);
+  const p=context.params={...vm.runInNewContext(base+'\nbase'),actions};
+  for(const t of [999,1000,2250]){const s=api.singlePose(p,'idle',t);assert.equal(s.loop,true);assert.equal(s.done,false);assert.equal(s.time,t);}
+  assert.equal(api.singlePose(p,'success-up',500).done,true);assert.equal(api.singlePose(p,'entrance',3000).done,true);
+  context.playback.elapsed=1250;api.draw(p);assert.equal(frames.pop()[1],1250);assert.equal(context.playback.running,true);
+  api.stepFrame(1);assert.equal(context.playback.frameIndex,4);assert.equal(context.playback.running,false);
+  context.playback.showLastFrame=true;context.playback.frameIndex=null;api.draw(p);const last=frames.pop();assert.equal(last[2],true);assert.equal(Math.floor(last[1]*12/1000),11);
+  actions.idle.rate=2;const s=api.singlePose(p,'idle',1100);assert.equal(Math.floor(s.time*actions.idle.rate*12/1000)%12,2);
 });
 
 test('调试底栏与正式底栏底部及高度一致',()=>{

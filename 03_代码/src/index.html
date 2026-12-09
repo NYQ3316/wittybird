@@ -1658,7 +1658,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.49',         // 1.49 = 入场首帧、调试底座及飘分修正
+  VERSION: '1.50',         // 1.50 = 同步登场坐标及调试待机循环
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
@@ -3951,7 +3951,7 @@ const Game = {
         const birdSize = entering ? 162.4 * 1.08 : 162.4;
         img.style.width = `${birdSize}px`;
         img.style.height = `${birdSize}px`;
-        img.style.transform = `translate(${this.playerX(i) - birdSize / 2 + x}px, ${entering ? 609.6 - birdSize : 453.6 - hopLift + landing}px)`;
+        img.style.transform = `translate(${this.playerX(i) - birdSize / 2 + x}px, ${entering ? 616 - birdSize : 453.6 - hopLift + landing}px)`;
       });
       if (t >= timeline.jumpEnd) $('questionBar').style.visibility = '';
       if (t >= timeline.revealAt) {
