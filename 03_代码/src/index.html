@@ -194,7 +194,7 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
   border:1px solid rgba(142,197,168,.45);border-radius:10px;padding:2px 9px;letter-spacing:1px}
 
 /* 反馈飘字 */
-.floatTxt{position:absolute;font-size:44px;font-weight:700;pointer-events:none;animation:floatUp 1s ease-out forwards;text-shadow:0 2px 0 #fff}
+.floatTxt{position:absolute;font-size:44px;font-weight:700;pointer-events:none;white-space:nowrap;animation:floatUp 2s ease-out forwards;text-shadow:0 2px 0 #fff}
 .floatTxt.good{color:#0f6e56}
 .floatTxt.bad{color:#a32d2d}
 /* 1.1 连对/决胜加成：飘字更大更亮，一眼看出"这次不是普通的 10 分" */
@@ -1658,7 +1658,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.48',         // 1.48 = 替换待机动画
+  VERSION: '1.49',         // 1.49 = 入场首帧、调试底座及飘分修正
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
@@ -3555,14 +3555,19 @@ const Game = {
     // 飘字
     const ft = document.createElement('div');
     ft.className = 'floatTxt ' + (correct ? 'good' : 'bad') + (correct && (cm > 1 || sm > 1) ? ' combo' : '');
-    ft.style.left = (this.playerX(idx) - 40) + 'px';
     ft.style.top = '594px';   // 飘分靠近该玩家的积分牌
     ft.textContent = (delta > 0 ? '+' : '') + delta;
     // 积分飘字略晚于撞击，避免与判定符号同时抢视线。
     setTimeout(() => {
       if (this.blocks[idx] !== b || !['DROP', 'SETTLE'].includes(this.state)) return;
       floatLayer.appendChild(ft);
-      setTimeout(() => ft.remove(), 1000);
+      // 按逻辑像素测宽，不受舞台缩放影响；随机选侧并远离角色中心。
+      const width = ft.offsetWidth;
+      const direction = Math.random() < .5 ? -1 : 1;
+      const offset = 105 + Math.random() * 15;
+      const left = this.playerX(idx) + direction * offset - width / 2;
+      ft.style.left = Math.max(width * .1, Math.min(CFG.W - width * 1.1, left)) + 'px';
+      setTimeout(() => ft.remove(), 2000);
     }, 120);
 
     // 音效保留，画面反馈集中在对应的答案砖和积分牌。
@@ -3934,14 +3939,15 @@ const Game = {
       scoreLayer.style.zIndex = '3';
       this.openingBirds.forEach((img, i) => {
         const start = timeline.entranceStarts[i];
-        const frame = t >= start && t < start + 3000
-          ? BirdSequences.frame('entrance', t - start, false, i)
+        // 登场前固定首帧，沿用登场坐标与缩放，避免开播瞬间跳位。
+        const entering = t < start + 3000;
+        const frame = entering
+          ? BirdSequences.frame('entrance', Math.max(0, t - start), false, i)
           : BirdSequences.frame('idle', now, true, i);
         if (img.src !== frame.src) img.src = frame.src;
         const hopLift = t >= timeline.jumpStart && t < timeline.jumpEnd ? Math.sin(Math.PI * hop) * 35 : 0;
         const landing = t < timeline.jumpStart ? 0 : t < timeline.jumpEnd ? (hop < .4 ? 0 : 45.6 * (hop - .4) / .6) : 45.6;
         // 登场动作使用调试确认的缩放和底部中心坐标；其余动作保留原位。
-        const entering = t >= start && t < start + 3000;
         const birdSize = entering ? 162.4 * 1.08 : 162.4;
         img.style.width = `${birdSize}px`;
         img.style.height = `${birdSize}px`;

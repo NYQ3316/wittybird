@@ -76,3 +76,37 @@ test('无人起跳时不等待下落，有迟起跳则等待表演',()=>{
   // 迟到的失败动作在结果阅读结束后仍需播满 500ms。
   const h3=create(),g3=h3.game; g3.answered[1]=true; g3.jumpAt[1]=12900; g3.settle(); assert.equal(g3.fallAt,13400); assert.equal(g3.fallEnd,13900);
 });
+
+test('开场在各自登场前定格首帧并保持登场坐标',()=>{
+  const frames=[], elements={};
+  const element=id=>elements[id] ||= {style:{}};
+  const context={Math,$:element,scoreLayer:{style:{}},BirdSequences:{frame:(...a)=>{frames.push(a);return {src:a.join(':')}}}};
+  const update=vm.runInNewContext(`({${method('update')}}).update`,context);
+  const bird={style:{},src:''};
+  const game={state:'OPENING',openingStart:0,openingTimeline:{rollStart:-4000,jumpStart:10000,jumpEnd:10450,revealAt:11000,entranceStarts:[1000]},openingLayer:{style:{}},openingBirds:[bird],playerX:()=>640};
+  update.call(game,999);assert.deepEqual(frames.pop(),['entrance',0,false,0]);const before=bird.style.transform;assert.equal(bird.style.width,`${162.4*1.08}px`);
+  update.call(game,1000);assert.deepEqual(frames.pop(),['entrance',0,false,0]);assert.equal(bird.style.transform,before);
+  update.call(game,3999);assert.deepEqual(frames.pop(),['entrance',2999,false,0]);
+  update.call(game,4000);assert.deepEqual(frames.pop(),['idle',4000,true,0]);assert.equal(bird.style.width,'162.4px');
+});
+
+test('答题飘分向两侧偏移，显示两秒并保留颜色',()=>{
+  assert.match(source,/animation:floatUp 2s ease-out forwards/);
+  for(const random of [0,0.999]) for(const correct of [true,false]) {
+    const timers=[],created=[],layer={appendChild(e){created.push(e)}};
+    const sv={parentElement:{classList:{toggle(){}}}};
+    const context={Math:Object.assign(Object.create(Math),{random:()=>random}),CFG:{W:1280,SCORE_RIGHT:10,SCORE_WRONG:-5,FINAL_MULT:2},performance:{now:()=>0},$:id=>id.startsWith('sv')?sv:null,GameAssets:{question:()=>''},Sfx:{right(){},wrong(){},combo(){}},floatLayer:layer,document:{createElement:()=>({style:{},offsetWidth:70,remove(){this.removed=true}})},setTimeout:(fn,ms)=>timers.push({fn,ms})};
+    const apply=vm.runInNewContext(`({${method('applyAnswer')}}).applyAnswer`,context);
+    const block={el:{classList:{remove(){},add(){}},appendChild(){}}};
+    const game={blocks:[block],combo:[0],correctGot:[0],scores:[0],moods:[],iconAt:[],iconMood:[],state:'DROP',playerX:()=>640,comboMult:()=>1,isSprint:()=>false};
+    apply.call(game,0,correct);timers.find(t=>t.ms===120).fn();const ft=created[0], center=Number.parseFloat(ft.style.left)+35;
+    assert.ok(random===0?center<=535:center>=745);assert.equal(ft.className,`floatTxt ${correct?'good':'bad'}`);assert.equal(ft.textContent,correct?'+10':'-5');
+    const removal=timers.find(t=>t.ms===2000);assert.ok(removal);removal.fn();assert.equal(ft.removed,true);
+  }
+});
+
+test('调试底栏与正式底栏底部及高度一致',()=>{
+  const debug=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/bird-debug.html'),'utf8');
+  const css=source.match(/#stage\.quiz-active #bottomBar\{height:(\d+)px/);const deck=debug.match(/ctx\.drawImage\(deck,385,(\d+),510,(\d+)\)/);
+  assert.ok(css&&deck);assert.equal(Number(deck[2]),Number(css[1]));assert.equal(Number(deck[1])+Number(deck[2]),720);
+});
