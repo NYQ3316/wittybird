@@ -7,7 +7,7 @@
     "bird:test": "node --test 06_测试/验收脚本/bird-sequences.test.cjs 06_测试/验收脚本/bird-gameplay.test.cjs",
     "bank:build": "node 08_工具脚本/stage-game-bank.mjs",
     "bank:validate": "node 08_工具脚本/stage-game-bank.mjs --validate-only",
-    "bank:test": "node --test 06_测试/验收脚本/bank-build.test.mjs 06_测试/验收脚本/bank-publish-status.test.mjs"
+    "bank:test": "node --test 06_测试/验收脚本/bank-build.test.mjs 06_测试/验收脚本/bank-publish-status.test.mjs 06_测试/验收脚本/bank-draft-store.test.mjs 06_测试/验收脚本/bank-draft-api.test.mjs"
   },
   "engines": { "node": ">=22" },
   "dependencies": {

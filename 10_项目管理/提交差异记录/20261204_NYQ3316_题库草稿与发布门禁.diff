@@ -1,0 +1,400 @@
+commit 81214dedd546d08e04bb9b562f5a4bee288357fe
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Fri Dec 4 14:51:59 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Fri Dec 4 14:51:59 2026 +0800
+
+    澧炲姞棰樺簱鑽夌鎸佷箙鍖栦笌鎸囧畾淇鏋勫缓闂ㄧ
+---
+ 01_闇€姹?绛栧垝妗?棰樺簱涓庨鐩憟鐜伴渶姹俖v1.0.md  |  23 ++--
+ 06_娴嬭瘯/楠屾敹鑴氭湰/bank-draft-store.test.mjs |  96 +++++++++++++++++
+ 08_宸ュ叿鑴氭湰/bank-draft-store.mjs           | 168 +++++++++++++++++++++++++++++
+ 08_宸ュ叿鑴氭湰/stage-game-bank.mjs            |  17 +--
+ package.json                               |   2 +-
+ 5 files changed, 288 insertions(+), 18 deletions(-)
+
+diff --git a/01_闇€姹?绛栧垝妗?棰樺簱涓庨鐩憟鐜伴渶姹俖v1.0.md b/01_闇€姹?绛栧垝妗?棰樺簱涓庨鐩憟鐜伴渶姹俖v1.0.md
+index de5d4f4..e0b1e81 100644
+--- a/01_闇€姹?绛栧垝妗?棰樺簱涓庨鐩憟鐜伴渶姹俖v1.0.md
++++ b/01_闇€姹?绛栧垝妗?棰樺簱涓庨鐩憟鐜伴渶姹俖v1.0.md
+@@ -15,6 +15,13 @@
+ | 浣庡勾绾ч搴?| 1锝? 骞寸骇涓虹嫭绔嬮噸寤洪搴擄細棰樺共涓庨€夐」鍙楄瘑瀛楄〃闂ㄧ绾︽潫锛堜竴骞寸骇 748 瀛椼€佷簩骞寸骇绱 1417 瀛楋級锛岃秴绾插瓧鏁撮涓嬬嚎 |
+ | 棰橀潰璐ㄩ噺 | 鍚屽勾绾ч骞蹭笉閲嶅锛涘共鎵伴」涓庢纭瓟妗堣涔変笉鍐茬獊銆佷笉閲嶅锛涘姝ｇ‘绛旀棰樻墍鏈夋纭」鍧囧垽瀵癸紝銆岄€夊嚭鍏ㄩ儴姝ｇ‘绛旀銆嶇被棰樹笉鍏ユ睜 |
+ 
++### 2.1 棰樺簱涓庨鍥剧殑缁存姢鍜屽彂甯?+
++- `question-bank.json` 鏄敮涓€棰樺簱婧愩€傚伐浣滃彴棣栭〉璁剧嫭绔嬨€岄搴撶鐞嗐€嶏紝鍙浛鎹?JSON銆佷笂浼犳垨鍒犻櫎棰樺浘锛涗笉灞曞紑閫愰鍐呭銆傞搴撳彧寮曠敤棰樺浘 ID锛岄鍥炬寜棰樺共銆侀€夐」銆佸叡鐢ㄥ垎缁勶紝涓嶈兘鍒犻櫎浠嶈鍊欓€夐搴撳紩鐢ㄧ殑鍥俱€?+- 淇濆瓨鍙洿鏂板叡浜緟鍙戝竷鐗堛€傛湁棰樺簱绠＄悊鏉冮檺鐨勫伐浣滃彴鎴愬憳鍧囧彲淇濆瓨鍜屾墜鍔ㄥ彂甯冿紝涓嶅彟璁惧彂鐗堟潈闄愶紝涓嶅紑鍖垮悕鍐欏叆銆傚彂甯冨墠瀹屾暣鏍￠獙鎸囧畾淇锛涘父瑙?Git 鎻愪氦鍜屾帹閫佷笉鍙戝竷宸ヤ綔鍙拌崏绋裤€?+- 棰樺簱鎴栧浘搴撳彉鏇村悗鏄剧ず銆屾湭鍙戝竷銆嶏紱鍙湁宸ヤ綔鍙版牳瀹炲師绔欐父鎴忓疄闄呬娇鐢ㄥ悓涓€淇鎵嶆樉绀恒€屽凡鍙戝竷銆嶏紝鏃犳硶鏍稿疄鍒欐樉绀恒€屽緟鏍稿疄銆嶃€?+- 娓告垙闅忓師 GitHub Pages 鏋勫缓甯﹀叆鍚屼竴淇鐨勯搴撲笌棰樺浘銆傚凡鎵撳紑鐨勫灞€涓嶅垏鎹紱鍒锋柊鎴栭噸鏂版墦寮€鍚庢墠浣跨敤鏂板彂甯冪増锛涗笉鍦ㄦ墦寮€銆佸紑灞€銆侀噸寮€鏃堕澶栬姹傛垨妫€鏌ラ搴撴洿鏂般€?+
+ ## 涓夈€侀鐩被鍨嬩笌灞曠ず
+ 
+ ### 3.1 鏂囧瓧棰?@@ -28,7 +35,7 @@
+ | 棰樺共閰嶅浘 | 棰樺共鍙惡甯﹂厤鍥撅紝灞曠ず浜庨骞插尯 |
+ | 鍥剧墖瀛樺偍 | 棰樺浘涓?*澶栫疆鍥剧墖鏂囦欢**锛圥NG/JPG锛夛紝棰樺簱鏁版嵁鍙瓨鍥剧墖寮曠敤锛涗笉鍐嶆柊澧炲唴鑱?SVG 棰樺浘 |
+ | 瀛橀噺杩佺Щ | 鐜版湁 30 涓唴鑱?SVG 鍥炬爣杞崲涓?PNG 澶栫疆鏂囦欢锛屼笌鏂板鍥剧墖棰樼粺涓€绠＄悊 |
+-| 灞曠ず瑕佹眰 | 鍥剧墖娓呮櫚銆佷富浣撶獊鍑猴紝閫傞厤棰樺共鍖哄昂瀵革紱鍔犺浇澶辫触鎸夌 6 鑺傝祫婧愬紓甯稿鐞?|
++| 灞曠ず瑕佹眰 | 鍥剧墖娓呮櫚銆佷富浣撶獊鍑猴紱棰樺共閰嶅浘浣跨敤鐙珛澶у浘鍖猴紝涓嶆尋鍦ㄩ骞叉枃瀛楄鍐?|
+ 
+ ### 3.3 绛旀杈呭姪鍥剧墖
+ 
+@@ -71,7 +78,7 @@
+ | 妯″紡 | 棰樻簮瑕佹眰 |
+ |---|---|
+ | 鐭ヨ瘑鎶㈢瓟 | 鎸夋墍閫夊勾绾?+ 閫夌缁撴灉鎶介锛涢鐩暟閲忔寜灞€鍓嶉厤缃紙12/24/36/60锛?|
+-| 绛旈鍐查《 | 鎸夋墍閫夊勾绾ф娊棰橈紙鍏ㄩ儴绉戠洰锛夛紱澶氫汉绛旀閮ㄧ讲瀵瑰共鎵伴」鏁伴噺鏈夐澶栬姹傦紝瑙佹ā寮忕 |
++| 鍐查《澶ф垬 | 鎸夋墍閫夊勾绾ф娊棰橈紙鍏ㄩ儴绉戠洰锛夛紱澶氫汉绛旀閮ㄧ讲瀵瑰共鎵伴」鏁伴噺鏈夐澶栬姹傦紝瑙佹ā寮忕 |
+ | 鍚堜紮绔炵瓟 | 鎸夋墍閫夊勾绾ф娊棰橈紙鍏ㄩ儴绉戠洰锛夛紱4 浜虹瓟妗堥儴缃蹭笌闃叉硠棰樿姹傝妯″紡绋?|
+ | 鍗囧鎸戞垬 | 鎸夊綋鍓嶆寫鎴樺勾绾ф娊棰橈紙鍏ㄩ儴绉戠洰锛夛紱7 骞寸骇鍙婁互涓婃部鐢?6 骞寸骇棰樺簱 |
+ 
+@@ -79,12 +86,8 @@
+ 
+ ## 鍏€佽祫婧愬紓甯稿鐞? 
+-| 寮傚父 | 澶勭悊 |
+-|---|---|
+-| 鎵€閫夎寖鍥存棤棰樻垨棰樼洰涓嶈冻 | 涓嶈兘鎮勬倓杩涘叆瀵瑰眬锛涢厤缃〉鎻愮ず褰撳墠鑼冨洿鍙帺鎬э紙濡傛棤棰樺勾绾т笉鍙€夈€侀閲忚繃灏戞彁绀猴級锛屽叿浣撴枃妗堝湪琛ㄧ幇璁捐闃舵纭畾 |
+-| 寮€鍚厤闊充絾鎵€閫夎寖鍥存湁棰樻棤闊抽 | 璇ラ儴鍒嗛鐩笉鍏ユ娊棰樻睜锛涜嫢鍓╀綑棰樼洰涓嶈冻涓€灞€锛屾彁绀虹帺瀹跺叧闂厤闊虫垨璋冩暣鑼冨洿 |
+-| 鍥剧墖鍔犺浇澶辫触 | 棰樼洰鏂囧瓧淇℃伅姝ｅ父灞曠ず锛屽浘鐗囧尯鍩熸樉绀哄崰浣嶈〃鐜帮紱涓嶉樆濉炰綔绛旀祦绋?|
+-| 闊抽鎾斁澶辫触 | 璺宠繃鎾斁锛岄鐩枃瀛楁甯稿睍绀猴紱涓嶉樆濉炰綔绛旀祦绋?|
++- 鍦?QA锛忓彂甯冨墠妫€鏌ュ勾绾х鐩鐩栥€佽繍琛屾墍闇€鎶介姹犮€佹墍鏈夊凡寮曠敤鍥剧墖鐨勬牸寮忓強瑙ｇ爜銆傞鍥句笉鍙敤鏃堕樆姝㈠彂甯冿紝涓嶅湪瀵瑰眬鍐呭鍔犲崰浣嶆垨璺宠繃鐘舵€併€?+- 棰樺共閰嶉煶鎺ュ叆鍚庯紝鍦?QA 闃舵楠岃瘉寮曠敤鍜屾挱鏀撅紱寮€鍚厤闊冲彧鎶芥湁闊抽鐨勯锛岃鐩栦笉杈炬爣涓嶆斁琛屻€傜帺瀹朵晶涓嶅璧勬簮寮傚父鎴栭閲忎笉瓒虫彁绀恒€? 
+ ## 涓冦€佺晫闈笌琛ㄧ幇闇€姹? 
+@@ -94,7 +97,6 @@
+ | 绛旀閫夐」灞曠ず | 姣忛 2锝? 椤?| 鏂囧瓧 + 鍙€夎緟鍔╁浘鐗囷紱闅忓悇妯″紡绛旀鏂瑰潡褰㈠紡鍛堢幇 |
+ | 閰嶉煶寮€鍏?| 1 椤?| 灞€鍓嶉厤缃幆鑺傦紱灞曠ず褰撳墠寮€/鍏崇姸鎬佷笌榛樿鍊硷紙1锝? 骞寸骇榛樿寮€锛?|
+ | 棰樺共闊抽鎾斁 | 1 绫?| 棰樼洰灞曠ず鍚庤嚜鍔ㄦ挱鏀句竴閬嶏紱鏃犻噸鎾帶浠?|
+-| 璧勬簮鍗犱綅 | 2 绫?| 鍥剧墖鍔犺浇澶辫触銆侀煶棰戞挱鏀惧け璐ョ殑鍗犱綅鎴栬烦杩囪〃鐜?|
+ 
+ 浠ヤ笂鏄晫闈㈠姛鑳介渶姹傛暟閲忥紝涓嶇瓑鍚屼簬鏂板缇庢湳鎴栭煶棰戣祫浜ф暟閲忥紱闊抽璧勪骇鎸夐搴撳叏閲忓綍鍒讹紝瑙勬ā瑙?4.3銆? 
+@@ -102,5 +104,4 @@
+ 
+ - 棰樺簱瑙勬ā銆佽瘑瀛楄〃闂ㄧ銆佷綆骞寸骇涓撻」鏁版嵁渚濇嵁銆婇搴撲笌瑙勫垯璇存槑_v1.19.md銆嬨€? - 灞€鍓嶉厤缃腑鐨勫勾绾с€佺鐩€夋嫨瑙勫垯瑙併€婂紑灞€閰嶇疆涓庡噯澶囬渶姹俖v1.0銆嬶紱鍚勬ā寮忔娊棰樼壒娈婅鍒欒鍚勬ā寮忚璁＄銆?-- 闊抽褰曞埗銆佸浘鐗囧缃寲灞炲唴瀹圭敓浜т笌宸ョ▼瀹炵幇宸ヤ綔锛屾湰鏂囧畾涔夐渶姹備笌瑙勫垯锛屼笉浠ｈ〃宸插畬鎴愩€?-- 棰樺簱鍥剧墖澶栫疆鍖栬縼绉伙紙30 涓?SVG 鈫?PNG锛変笌鍏ㄩ噺棰樺共闊抽褰曞埗涓哄緟鎵ц浜嬮」銆?+- 鍥剧墖瑙勮寖鍖栥€侀搴撶鐞嗐€侀鍥炬父鎴忔帴鍏ヤ笌闊抽褰曞埗鍒嗗埆鏍稿锛涘巻鍙插浘搴撳凡鏁寸悊涓?30 寮?PNG锛屼笉浠ユ暣鐞嗘垨宸ヤ綔鍙伴瑙堝垽瀹氭父鎴忔帴鍏ワ紝瀹為檯鎺ュ叆浠ュ師绔欓獙鏀朵负鍑嗐€傚叏閲忛骞查煶棰戝綍鍒跺皻鏈畬鎴愩€?diff --git a/06_娴嬭瘯/楠屾敹鑴氭湰/bank-draft-store.test.mjs b/06_娴嬭瘯/楠屾敹鑴氭湰/bank-draft-store.test.mjs
+new file mode 100644
+index 0000000..07a44a0
+--- /dev/null
++++ b/06_娴嬭瘯/楠屾敹鑴氭湰/bank-draft-store.test.mjs
+@@ -0,0 +1,96 @@
++import assert from 'node:assert/strict';
++import { access, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
++import { tmpdir } from 'node:os';
++import path from 'node:path';
++import { test } from 'node:test';
++import sharp from 'sharp';
++import { createDraftStore } from '../../08_宸ュ叿鑴氭湰/bank-draft-store.mjs';
++import { defaults, stageGameBank, validateBankFiles } from '../../08_宸ュ叿鑴氭湰/stage-game-bank.mjs';
++
++// 浣跨敤姝ｅ紡棰樺簱鍜岃В鐮佸櫒锛屼笉浠ュ亣鏍￠獙鍣ㄦ垨鍋囨枃浠朵唬鏇垮浘搴撻棬绂併€?+const baseline = (await validateBankFiles()).summary;
++const png = await sharp({ create: { width: 2, height: 2, channels: 3, background: '#31aeff' } }).png().toBuffer();
++const picture = { id: 'stem-release-test', extension: 'png', bytes: png };
++const bankBytes = await readFile(defaults.bank);
++
++async function fixture(t) {
++  const root = await mkdtemp(path.join(tmpdir(), 'wittybird-private-draft-'));
++  t.after(() => rm(root, { recursive: true, force: true }));
++  const open = () => createDraftStore({ root });
++  return { root, open, store: open() };
++}
++
++await test('姝ｅ紡鍩虹嚎淇濇寔瀛楄妭锛屼繚瀛樺彲璺ㄥ疄渚嬭鍥烇紝娣诲姞鍙婂垹闄ゆ湭寮曠敤鍥惧潎鍙鏍?, async t => {
++  const { open, store } = await fixture(t);
++  assert.deepEqual(await store.getHead(), baseline);
++  const start = await store.getSnapshot(baseline.revision);
++  assert.deepEqual(await readFile(start.bank), bankBytes);
++  const saved = await store.save({ baseRevision: baseline.revision, uploads: [picture] });
++  assert.equal(saved.imageCount, 31);
++  assert.notEqual(saved.revision, baseline.revision);
++  assert.deepEqual(await open().getHead(), saved);
++  const reverted = await open().save({ baseRevision: saved.revision, deletions: [picture.id] });
++  assert.deepEqual(reverted, baseline);
++  assert.deepEqual((await open().getSnapshot(saved.revision)).summary, saved);
++});
++
++await test('涓や釜瀹炰緥鐢ㄥ悓涓€鍩虹嚎骞跺彂淇濆瓨锛屽彧鏈変竴浠借繘灞曞埌鍏变韩鎸囬拡', async t => {
++  const { open, store } = await fixture(t);
++  await store.getHead();
++  const attempts = await Promise.allSettled([store, open()].map((instance, index) =>
++    instance.save({ baseRevision: baseline.revision, uploads: [{ ...picture, id: `${picture.id}-${index}` }] })));
++  const winner = attempts.filter(x => x.status === 'fulfilled');
++  const loser = attempts.filter(x => x.status === 'rejected');
++  assert.equal(winner.length, 1);
++  assert.equal(loser.length, 1);
++  assert.equal(loser[0].reason.status, 409);
++  assert.deepEqual(await open().getHead(), winner[0].value);
++});
++
++await test('闈炴硶鎴栫粨鏋勯敊璇殑 JSON銆佸潖鍥俱€佽寮曠敤鍥惧垹闄ゅ潎涓嶈鐩栨棫鑽夌', async t => {
++  const { store } = await fixture(t);
++  await store.getHead();
++  const cases = [
++    [{ bank: Buffer.from('{without-json') }, /鑽夌鏈€氳繃/],
++    [{ bank: Buffer.from('{}') }, /棰樺簱 Schema 鏍￠獙澶辫触/],
++    [{ uploads: [{ ...picture, bytes: png.subarray(0, -1) }] }, /棰樺浘鏃犳硶瀹屾暣瑙ｇ爜锛歴tem-release-test/],
++    [{ deletions: [baseline.images[0].id] }, /寮曠敤鏈櫥璁伴鍥?],
++  ];
++  for (const [change, expected] of cases) {
++    await assert.rejects(store.save({ baseRevision: baseline.revision, ...change }), error => error.status === 422 && expected.test(error.message));
++    assert.deepEqual(await store.getHead(), baseline);
++  }
++  await assert.rejects(store.save({ baseRevision: baseline.revision, uploads: [{ ...picture, id: '../invalid' }] }), { status: 400 });
++});
++
++await test('鑽夌鎸囬拡鎹熷潖鏃跺け璐ュ叧闂紝涓嶄互鍙戝竷鍩虹嚎鍋峰伔閲嶇疆', async t => {
++  const { root, open, store } = await fixture(t);
++  await store.getHead();
++  await writeFile(path.join(root, 'HEAD'), 'damaged\n');
++  await assert.rejects(open().getHead(), { status: 500 });
++  assert.equal(await readFile(path.join(root, 'HEAD'), 'utf8'), 'damaged\n');
++  await rm(path.join(root, 'HEAD'));
++  await assert.rejects(open().getHead(), error => error.status === 500 && /鎸囬拡涓㈠け/.test(error.message));
++  await assert.rejects(access(path.join(root, 'HEAD')), { code: 'ENOENT' });
++});
++
++await test('鍙戝竷鎸囧畾涓嶅彲鍙樹慨璁紱涓嶅尮閰嶆椂瀹屽叏涓嶅啓浜х墿锛屾洿鏂拌崏绋夸笉褰卞搷鏈鏋勫缓', async t => {
++  const { root, store } = await fixture(t);
++  await store.getHead();
++  const original = JSON.parse(bankBytes.toString('utf8'));
++  original.bankVersion = '2026-12-04.2';
++  const saved = await store.save({ baseRevision: baseline.revision, bank: Buffer.from(JSON.stringify(original)), uploads: [picture] });
++  const snapshot = await store.getSnapshot(saved.revision);
++  const updated = await store.save({ baseRevision: saved.revision, deletions: [picture.id] });
++  const output = path.join(root, 'dist', 'index.html');
++  const summary = path.join(root, 'dist', 'workbench', 'bank-summary.json');
++  const input = { ...snapshot, output, summary, publishImages: true };
++  await assert.rejects(stageGameBank({ ...input, expectedRevision: updated.revision }), /鍙戝竷淇涓嶅尮閰?);
++  await assert.rejects(access(path.join(root, 'dist')), { code: 'ENOENT' });
++  const built = await stageGameBank({ ...input, expectedRevision: saved.revision });
++  assert.equal(built.revision, saved.revision);
++  assert.equal(built.bankVersion, '2026-12-04.2');
++  assert.match(await readFile(output, 'utf8'), new RegExp(`name="wittybird-bank-revision" content="${saved.revision}"`));
++  assert.deepEqual(await readFile(path.join(path.dirname(summary), 'question-bank/runtime/stem/stem-release-test.png')), png);
++  assert.equal((await store.getHead()).revision, updated.revision);
++});
+diff --git a/08_宸ュ叿鑴氭湰/bank-draft-store.mjs b/08_宸ュ叿鑴氭湰/bank-draft-store.mjs
+new file mode 100644
+index 0000000..c354c89
+--- /dev/null
++++ b/08_宸ュ叿鑴氭湰/bank-draft-store.mjs
+@@ -0,0 +1,168 @@
++import { randomUUID } from 'node:crypto';
++import { lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
++import path from 'node:path';
++import { defaults, validateBankFiles } from './stage-game-bank.mjs';
++
++const MAX_BANK = 8 * 1024 * 1024;
++const MAX_IMAGE = 4 * 1024 * 1024;
++const MAX_UPLOAD = 32 * 1024 * 1024;
++const MAX_CHANGES = 16;
++const MAX_GALLERY = 64 * 1024 * 1024;
++const REVISION = /^[a-f0-9]{64}$/;
++const IMAGE_ID = /^(stem|option|shared)-[a-z0-9]+(?:-[a-z0-9]+)*$/;
++const EXTENSIONS = new Set(['png', 'jpg', 'jpeg']);
++const queues = new Map();
++
++export class DraftStoreError extends Error {
++  constructor(status, message, options) {
++    super(message, options);
++    this.name = 'DraftStoreError';
++    this.status = status;
++  }
++}
++
++function check(condition, status, message) {
++  if (!condition) throw new DraftStoreError(status, message);
++}
++
++function validId(id) {
++  return typeof id === 'string' && id.length <= 64 && IMAGE_ID.test(id);
++}
++
++function snapshotPaths(root) {
++  return {
++    bank: path.join(root, 'question-bank.json'),
++    imageIndex: path.join(root, 'question-image-index.json'),
++    imageRoot: path.join(root, 'images'),
++  };
++}
++
++// 璇锋眰鍙厑璁告惡甯﹀彈闄愮殑鍘熷瀛楄妭鍜岃鑼冨寲鐨勫浘鐗?ID锛涗笉鎺ュ彈璋冪敤鏂规彁渚涜矾寰勩€?+function normalizeChange({ baseRevision, bank = null, uploads = [], deletions = [] }) {
++  check(typeof baseRevision === 'string' && REVISION.test(baseRevision), 400, '鑽夌鍩虹嚎淇鍙锋棤鏁?);
++  check(bank === null || Buffer.isBuffer(bank), 400, '棰樺簱蹇呴』鏄?JSON 鏂囦欢鐨勫師濮嬪瓧鑺?);
++  check(bank === null || bank.length <= MAX_BANK, 413, '棰樺簱瓒呰繃 8 MiB');
++  check(Array.isArray(uploads) && Array.isArray(deletions), 400, '棰樺浘鍙樻洿蹇呴』鏄暟缁?);
++  check(uploads.length + deletions.length <= MAX_CHANGES, 413, '鍗曟鏈€澶氬彉鏇?16 寮犻鍥?);
++  const touched = new Set();
++  const mark = id => {
++    check(validId(id), 400, '棰樺浘 ID 鏃犳晥');
++    check(!touched.has(id), 400, `棰樺浘 ID 鍦ㄦ湰娆″彉鏇翠腑閲嶅锛?{id}`);
++    touched.add(id);
++  };
++  let size = 0;
++  const updated = uploads.map(entry => {
++    const { id, extension, bytes } = entry ?? {};
++    mark(id);
++    check(EXTENSIONS.has(extension) && Buffer.isBuffer(bytes) && bytes.length > 0, 400, '棰樺浘闇€涓?PNG/JPG 鍘熷鏂囦欢');
++    check(bytes.length <= MAX_IMAGE, 413, `棰樺浘瓒呰繃 4 MiB锛?{id}`);
++    size += bytes.length;
++    check(size <= MAX_UPLOAD, 413, '鍗曟涓婁紶棰樺浘鎬诲ぇ灏忚秴杩?32 MiB');
++    return { id, file: `${id.split('-')[0]}/${id}.${extension}`, bytes: Buffer.from(bytes) };
++  });
++  deletions.forEach(mark);
++  return { baseRevision, bank: bank && Buffer.from(bank), updated, deletions: [...deletions] };
++}
++
++// 绉佹湁鎸佷箙鐩樹笂鐨勫崟杩涚▼瀛樺偍銆備笂灞傚繀椤婚壌鏉冿紱涓嶅緱浣滀负闈欐€佹枃浠剁洰褰曟垨澶氳繘绋嬪叡浜啓鐩綍銆?+export function createDraftStore({ root, seed = defaults } = {}) {
++  if (!root) throw new TypeError('蹇呴』鎸囧畾绉佹湁鑽夌鐩綍');
++  const storage = path.resolve(root);
++  const snapshots = path.join(storage, 'snapshots');
++  const head = path.join(storage, 'HEAD');
++  const schema = seed.schema ?? defaults.schema;
++
++  // 鍚屼竴杩涚▼鐨勫涓疄渚嬩篃鍏辩敤闃熷垪锛屽熀绾垮垽鏂笌鎸囬拡鏇挎崲涓嶈兘浜ゅ弶鎵ц銆?+  const locked = operation => {
++    const result = (queues.get(storage) ?? Promise.resolve()).then(operation);
++    const next = result.catch(() => {});
++    queues.set(storage, next);
++    void next.then(() => { if (queues.get(storage) === next) queues.delete(storage); });
++    return result;
++  };
++
++  async function writeCandidate({ bank, images }, userChange) {
++    check(bank.length <= MAX_BANK, 413, '棰樺簱瓒呰繃 8 MiB');
++    check([...images.values()].reduce((size, item) => size + item.bytes.length, 0) <= MAX_GALLERY, 413, '鍥惧簱鎬诲ぇ灏忚秴杩?64 MiB');
++    const temporary = await mkdtemp(path.join(storage, '.snapshot-'));
++    const files = snapshotPaths(temporary);
++    try {
++      await mkdir(files.imageRoot);
++      const assets = [...images].map(([id, { file }]) => ({ id, file })).sort((a, b) => a.id < b.id ? -1 : 1);
++      await writeFile(files.bank, bank, { mode: 0o600 });
++      await writeFile(files.imageIndex, JSON.stringify({ schemaVersion: 1, assets }) + '\n', { mode: 0o600 });
++      for (const { file, bytes } of images.values()) {
++        const destination = path.join(files.imageRoot, file);
++        await mkdir(path.dirname(destination), { recursive: true, mode: 0o700 });
++        await writeFile(destination, bytes, { flag: 'wx', mode: 0o600 });
++      }
++      let summary;
++      try { ({ summary } = await validateBankFiles({ ...files, schema })); }
++      catch (cause) {
++        // 浠呮妸鏍￠獙鍣ㄨ嚜鏈夌殑棰樼洰涓庡浘鍙蜂俊鎭紶缁欏凡閴存潈鐣岄潰锛涗笉杩斿洖鍐呴儴璺緞鎴栧紓甯稿爢鏍堛€?+        const safe = /^(?:棰樺簱 Schema 鏍￠獙澶辫触锛殀棰樺簱璇箟鏍￠獙澶辫触锛殀棰樺簱鐗堟湰鏃ユ湡鏃犳晥锛?/.test(cause.message);
++        const image = /^棰樺浘鏃犳硶瀹屾暣瑙ｇ爜锛?[a-z0-9-]+) 鈫?/.exec(cause.message)?.[1];
++        if (userChange && !cause.code) throw new DraftStoreError(422, safe ? cause.message : image ? `棰樺浘鏃犳硶瀹屾暣瑙ｇ爜锛?{image}` : '鑽夌鏈€氳繃棰樺簱鎴栭鍥炬牎楠?, { cause });
++        throw cause;
++      }
++      await writeFile(path.join(temporary, 'summary.json'), JSON.stringify(summary) + '\n', { mode: 0o600 });
++      const target = path.join(snapshots, summary.revision);
++      const previous = await lstat(target).catch(error => { if (error.code !== 'ENOENT') throw error; });
++      if (previous) {
++        check(previous.isDirectory(), 500, '鍏变韩鑽夌蹇収鐩綍寮傚父');
++        const existing = await validateBankFiles({ ...snapshotPaths(target), schema });
++        check(existing.summary.revision === summary.revision, 500, '鍏变韩鑽夌蹇収鍐呭涓庝慨璁笉绗?);
++      } else await rename(temporary, target);
++      const marker = `${head}.${randomUUID()}.tmp`;
++      try {
++        await writeFile(marker, summary.revision + '\n', { flag: 'wx', mode: 0o600 });
++        await rename(marker, head);
++      } finally { await rm(marker, { force: true }); }
++      return summary;
++    } finally { await rm(temporary, { recursive: true, force: true }); }
++  }
++
++  async function getSnapshot(revision) {
++    check(typeof revision === 'string' && REVISION.test(revision), 400, '鑽夌淇鍙锋棤鏁?);
++    const directory = path.join(snapshots, revision);
++    const existing = await lstat(directory).catch(error => { if (error.code !== 'ENOENT') throw error; });
++    check(existing, 404, '鑽夌蹇収涓嶅瓨鍦?);
++    check(existing.isDirectory(), 500, '鍏变韩鑽夌蹇収鐩綍寮傚父');
++    const summary = JSON.parse(await readFile(path.join(directory, 'summary.json'), 'utf8'));
++    check(summary.revision === revision, 500, '鍏变韩鑽夌鎽樿涓庝慨璁笉绗?);
++    return { ...snapshotPaths(directory), summary };
++  }
++
++  async function readHead() {
++    const revision = await readFile(head, 'utf8').catch(error => { if (error.code !== 'ENOENT') throw error; });
++    if (revision !== undefined) {
++      const id = revision.trim();
++      check(REVISION.test(id), 500, '鍏变韩鑽夌鎸囬拡鏃犳晥锛屾湭閲嶇疆鑽夌');
++      return (await getSnapshot(id)).summary;
++    }
++    // 浠呴娆″垵濮嬪寲銆備繚鐣欐寮?JSON 鐨勫瓧鑺傦紝涓嶉噸鏂版牸寮忓寲鑷翠娇鍒濆淇鍙樺寲銆?+    await mkdir(snapshots, { recursive: true, mode: 0o700 });
++    // 濡傛灉鏇炬垚鍔熷啓鍏ュ揩鐓т絾 HEAD 涓㈠け锛屼笉鑳介潤榛樺洖閫€鍒版寮忕瀛愩€?+    check((await readdir(snapshots)).length === 0, 500, '鍏变韩鑽夌鎸囬拡涓㈠け锛屾湭閲嶇疆鑽夌');
++    const { images } = await validateBankFiles({ ...seed, schema });
++    return writeCandidate({ bank: await readFile(seed.bank), images }, false);
++  }
++
++  async function save(change) {
++    const { baseRevision, bank, updated, deletions } = normalizeChange(change);
++    return locked(async () => {
++      const current = await readHead();
++      check(current.revision === baseRevision, 409, '鍏变韩鑽夌宸叉洿鏂帮紝璇烽噸鏂拌鍙栧悗淇濆瓨');
++      if (bank === null && !updated.length && !deletions.length) return current;
++      const snapshot = await getSnapshot(current.revision);
++      const { images, summary } = await validateBankFiles({ ...snapshot, schema });
++      check(summary.revision === baseRevision, 500, '鍏变韩鑽夌鍐呭涓庡熀绾夸慨璁笉绗?);
++      for (const id of deletions) check(images.delete(id), 422, `寰呭垹闄ら鍥句笉瀛樺湪锛?{id}`);
++      for (const { id, file, bytes } of updated) images.set(id, { file, bytes });
++      // 寮曠敤妫€鏌ヤ娇鐢ㄥ悓鏃舵浛鎹㈠悗鐨?JSON锛涘彧鏈夊畬鏁村€欓€夐€氳繃闂ㄧ鎵嶆浛鎹㈠叡浜寚閽堛€?+      return writeCandidate({ bank: bank ?? await readFile(snapshot.bank), images }, true);
++    });
++  }
++
++  return { getHead: () => locked(readHead), getSnapshot, save };
++}
+diff --git a/08_宸ュ叿鑴氭湰/stage-game-bank.mjs b/08_宸ュ叿鑴氭湰/stage-game-bank.mjs
+index aab1b79..b33260d 100644
+--- a/08_宸ュ叿鑴氭湰/stage-game-bank.mjs
++++ b/08_宸ュ叿鑴氭湰/stage-game-bank.mjs
+@@ -300,13 +300,18 @@ async function writeCheckedOutputs(outputs) {
+   }
+ }
+ 
+-export async function stageGameBank({ template = defaults.template, output = defaults.output, summary: summaryPath = defaults.summary, publishImages = false, ...input } = {}) {
++export async function stageGameBank({ template = defaults.template, output = defaults.output, summary: summaryPath = defaults.summary, publishImages = false, expectedRevision, ...input } = {}) {
++  // 鎵嬪姩鍙戝竷鍙兘鏋勫缓宸叉槑纭寚瀹氱殑鍐呭锛屽け閰嶆椂杩炲浘搴撲骇鐗╅兘涓嶈兘钀界洏銆?+  require(expectedRevision === undefined || (typeof expectedRevision === 'string' && /^[a-f0-9]{64}$/.test(expectedRevision)),
++    '鎸囧畾鍙戝竷淇鍙峰繀椤绘槸 64 浣嶅皬鍐欏崄鍏繘鍒?);
+   const destinations = [output, summaryPath].map(value => path.resolve(value));
+   const sourcePaths = [template, input.bank ?? defaults.bank, input.schema ?? defaults.schema, input.imageIndex ?? defaults.imageIndex]
+     .map(value => path.resolve(value));
+   require(destinations.every(value => !sourcePaths.includes(value)) && destinations[0] !== destinations[1],
+     '鏋勫缓杈撳嚭涓庢憳瑕佷笉鍙鐩栨簮鏂囦欢鎴栧郊姝よ鐩?);
+   const validated = await validateBankFiles(input);
++  require(expectedRevision === undefined || validated.summary.revision === expectedRevision,
++    `鍙戝竷淇涓嶅尮閰嶏細鎸囧畾 ${expectedRevision}锛屾牎楠屽緱鍒?${validated.summary.revision}`);
+   const html = renderGameHtml(await readFile(template, 'utf8'), validated);
+   const outputs = [];
+   if (publishImages) {
+@@ -330,17 +335,17 @@ async function main() {
+     'validate-only': { type: 'boolean' }, bank: { type: 'string' }, schema: { type: 'string' },
+     'image-index': { type: 'string' }, 'image-root': { type: 'string' },
+     template: { type: 'string' }, output: { type: 'string' }, summary: { type: 'string' },
+-    'publish-images': { type: 'boolean' }, help: { type: 'boolean' },
++    'publish-images': { type: 'boolean' }, 'expected-revision': { type: 'string' }, help: { type: 'boolean' },
+   } });
+   if (values.help) {
+-    console.log('鐢ㄦ硶锛歯ode 08_宸ュ叿鑴氭湰/stage-game-bank.mjs [--validate-only] [--bank PATH] [--schema PATH] [--image-index PATH] [--image-root PATH] [--template PATH] [--output PATH] [--summary PATH] [--publish-images]');
++    console.log('鐢ㄦ硶锛歯ode 08_宸ュ叿鑴氭湰/stage-game-bank.mjs [--validate-only] [--bank PATH] [--schema PATH] [--image-index PATH] [--image-root PATH] [--template PATH] [--output PATH] [--summary PATH] [--publish-images] [--expected-revision SHA256]');
+     return;
+   }
+   const input = { bank: values.bank, schema: values.schema, imageIndex: values['image-index'], imageRoot: values['image-root'] };
+   let summary;
+   if (values['validate-only']) {
+-    require(!values.template && !values.output && !values['publish-images'],
+-      '--validate-only 涓嶆帴鍙?--template銆?-output 鎴?--publish-images');
++    require(!values.template && !values.output && !values['publish-images'] && values['expected-revision'] === undefined,
++      '--validate-only 涓嶆帴鍙?--template銆?-output銆?-publish-images 鎴?--expected-revision');
+     ({ summary } = await validateBankFiles(input));
+     if (values.summary) {
+       require(![input.bank ?? defaults.bank, input.schema ?? defaults.schema, input.imageIndex ?? defaults.imageIndex, defaults.template]
+@@ -348,7 +353,7 @@ async function main() {
+       await writeCheckedOutputs([[values.summary, JSON.stringify(summary, null, 2) + '\n']]);
+     }
+   } else {
+-    summary = await stageGameBank({ ...input, template: values.template, output: values.output, summary: values.summary, publishImages: values['publish-images'] });
++    summary = await stageGameBank({ ...input, template: values.template, output: values.output, summary: values.summary, publishImages: values['publish-images'], expectedRevision: values['expected-revision'] });
+   }
+   console.log(JSON.stringify(summary));
+ }
+diff --git a/package.json b/package.json
+index 6bbb2c9..5fa6d6d 100644
+--- a/package.json
++++ b/package.json
+@@ -5,7 +5,7 @@
+   "scripts": {
+     "bank:build": "node 08_宸ュ叿鑴氭湰/stage-game-bank.mjs",
+     "bank:validate": "node 08_宸ュ叿鑴氭湰/stage-game-bank.mjs --validate-only",
+-    "bank:test": "node --test 06_娴嬭瘯/楠屾敹鑴氭湰/bank-build.test.mjs 06_娴嬭瘯/楠屾敹鑴氭湰/bank-publish-status.test.mjs"
++    "bank:test": "node --test 06_娴嬭瘯/楠屾敹鑴氭湰/bank-build.test.mjs 06_娴嬭瘯/楠屾敹鑴氭湰/bank-publish-status.test.mjs 06_娴嬭瘯/楠屾敹鑴氭湰/bank-draft-store.test.mjs"
+   },
+   "engines": { "node": ">=22" },
+   "dependencies": {
