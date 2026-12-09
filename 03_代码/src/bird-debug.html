@@ -6,13 +6,13 @@
 <script src="./ui/bird-sequences.js"></script><script>
 'use strict';
 const definitions={'idle':['待机',12],'entrance':['登场',36],'success-up':['正确起跳',6],'fail-up':['错误起跳',6],'success-down':['正确下落',6],'fail-down':['错误下落',6]};
-const base={end:6000,brick:407,successRise:500,successHeight:316.64,successImpact:300,successFall:500,failRise:300,failHeight:138.1,failImpact:450,failFall:250};
+const base={end:6000,brick:407,successRise:500,successHeight:316.64,successImpact:300,successFall:500,failRise:335,failHeight:135.1,failImpact:300,failFall:250};
 const specs=[['场景与计时',[['end','答题结束时间（ms）',0,120000],['brick','参考砖底（px）',1,720]]],['答对',[['successRise','上升时间（ms）',1,30000],['successHeight','上升高度（px）',0,720],['successImpact','撞砖时间（ms）',0,30000],['successFall','下落时间（ms）',1,30000]]],['答错',[['failRise','上升时间（ms）',1,30000],['failHeight','上升高度（px）',0,720],['failImpact','撞砖时间（ms）',0,30000],['failFall','下落时间（ms）',1,30000]]]];
 const $=id=>document.getElementById(id);const canvas=$('stage'),ctx=canvas.getContext('2d');
 // 输入项使用同一份数据读取，空值和非法数值禁止播放及复制。
 for(const [title,fields] of specs){const box=document.createElement('fieldset');box.innerHTML='<legend>'+title+'</legend>'+fields.map(([key,label,min,max])=>`<label>${label}<input type="number" data-key="${key}" min="${min}" max="${max}" step="any" value="${base[key]}"></label>`).join('');$('movement').append(box)}
 // 各单动作初始位置与末尾位置按现有跳跃高度给出默认参考。
-function singleDefaults(id){const poses={idle:[661.6,661.6,1],entrance:[609.6,609.6,1.08],'success-up':[662.6,345.96,1.04],'fail-up':[678.6,540.5,1],'success-down':[345.96,662.6,1.04],'fail-down':[540.5,661.6,1.19]};const [startY,endY,scale]=poses[id];return {startX:640,startY,endX:640,endY,scale,rate:1}}
+function singleDefaults(id){const poses={idle:[661.6,661.6,1],entrance:[609.6,609.6,1.08],'success-up':[662.6,345.96,1.04],'fail-up':[675.6,540.5,1.33],'success-down':[345.96,662.6,1.04],'fail-down':[563.5,663.6,1.24]};const [startY,endY,scale]=poses[id];return {startX:640,startY,endX:640,endY,scale,rate:1}}
 // 四个跳跃动作按独立位移时长移动；其他动作沿用原表演时长。
 function singleDuration(p,id){const keys={'success-up':'successRise','success-down':'successFall','fail-up':'failRise','fail-down':'failFall'};return keys[id]?p[keys[id]]:definitions[id][1]*1000/12/p.actions[id].rate}
 // 动画和位移分别计时，先完成的一方保持，全部完成才停止。

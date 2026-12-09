@@ -1645,7 +1645,7 @@ const CFG = {
   JUMP_LIFT: 180,          // 跳跃峰值：baseY 升到 500，头骨顶 y≈392 顶入中部方块（300~410）约 18px，全身跃出黑条上方
   JUMP_MS: 700,            // 旧版冠军表演动画时长
   IMPACT_MS: 450,          // 原默认撞砖时间
-  BIRD_IMPACT: {success:300, fail:450}, // 答对、答错独立撞砖时间
+  BIRD_IMPACT: {success:300, fail:300}, // 答对、答错独立撞砖时间
   ANSWER_MS: 6000,         // 作答窗口基准时长：题目一出现即开始走进度条，玩家在窗口内跳即判定（跳的早晚不影响命中）
   ANSWER_DELAY: 500,       // 答案方块比题干晚 0.5s 出现（题干先出现，方块随后弹出）
   ANSWER_MS_MAX: 10000,    // 阅读量修正的封顶时长：题干+答案合计最长的那批给到 10 秒，再长也不往上加
@@ -1658,7 +1658,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.46',         // 1.46 = 失败起跳与下落更新为六帧
+  VERSION: '1.47',         // 1.47 = 同步错误动作参数
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
@@ -4115,21 +4115,22 @@ const Game = {
       let action = 'idle', elapsed = now, bottom = 661.6, scale = 1;
       if (answered) {
         const jumping = Math.max(0, now - this.jumpAt[i]);
-        const start = correct ? 662.6 : 678.6;
+        const start = correct ? 662.6 : 675.6;
         const peak = correct ? 345.96 : 540.5;
-        const riseTime = correct ? 500 : 300;
+        const riseTime = correct ? 500 : 335;
         action = correct ? 'success-up' : 'fail-up';
         elapsed = jumping;
         bottom = start + (peak - start) * Math.min(1, jumping / riseTime);
-        scale = correct ? 1.04 : 1;
+        scale = correct ? 1.04 : 1.33;
         if (this.state === 'SETTLE' && this.fallAt != null && now >= this.fallAt) {
           action = correct ? 'success-down' : 'fail-down';
           elapsed = now - this.fallAt;
-          const end = correct ? 662.6 : 661.6;
+          const fallStart = correct ? 345.96 : 563.5;
+          const end = correct ? 662.6 : 663.6;
           const fallTime = correct ? 500 : 250;
-          // 下落从起跳终点连续开始；动画继续播放至末帧。
-          bottom = peak + (end - peak) * Math.min(1, elapsed / fallTime);
-          scale = correct ? 1.04 : 1.19;
+          // 下落起点单独配置，允许不同素材缩放下的锚点差异。
+          bottom = fallStart + (end - fallStart) * Math.min(1, elapsed / fallTime);
+          scale = correct ? 1.04 : 1.24;
         }
       }
       const image = BirdSequences.frame(action, elapsed, action === 'idle', i);

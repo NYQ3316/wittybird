@@ -15,7 +15,7 @@ function method(name) {
 function create() {
   let now = 10000; const timers = [];
   const element = {classList:{remove(){}}, querySelector(){return {};}, hidden:true};
-  const context = {performance:{now:()=>now}, CFG:{IMPACT_MS:450,BIRD_IMPACT:{success:300,fail:450}}, Sfx:{jump(){},stopTimerLoop(){}}, setTimeout:(fn,ms)=>timers.push({fn,ms}), $:()=>element, GameAssets:{question:()=>''}, BirdSequences:{settleAt:(end,ends)=>Math.max(end+3000,...ends)}};
+  const context = {performance:{now:()=>now}, CFG:{IMPACT_MS:450,BIRD_IMPACT:{success:300,fail:300}}, Sfx:{jump(){},stopTimerLoop(){}}, setTimeout:(fn,ms)=>timers.push({fn,ms}), $:()=>element, GameAssets:{question:()=>''}, BirdSequences:{settleAt:(end,ends)=>Math.max(end+3000,...ends)}};
   const methods = vm.runInNewContext(`({${method('onJump')},${method('settle')}})`, context);
   const blocks = [true,false,true].map(isCorrect=>({isCorrect,el:{classList:{remove(){}}}}));
   const calls=[];
@@ -24,7 +24,7 @@ function create() {
 }
 test('最后时刻起跳在到时后仍完成撞击计分',()=>{
   const h=create(),g=h.game; h.setNow(15900); g.onJump(1,15900); h.setNow(16000); g.settle();
-  assert.equal(h.timers[0].ms,450); assert.equal(g.fallAt,19000); assert.equal(g.fallEnd,19500); h.timers[0].fn();
+  assert.equal(h.timers[0].ms,300); assert.equal(g.fallAt,19000); assert.equal(g.fallEnd,19500); h.timers[0].fn();
   assert.deepEqual(h.calls,[[1,false]]); assert.equal(g.blocks[1].impactDone,true);
   g.onJump(1,16001); assert.equal(h.timers.length,1);
 });
@@ -42,7 +42,24 @@ test('角色按独立坐标与时间完成起跳和下落',()=>{
   const check=(now,action,bottom,scale)=>{draw.call(game,0,now);const args=draws.pop(),size=162.4*scale;assert.equal(frames.pop()[0],action);assert.ok(Math.abs(args[2]+size-bottom)<1e-7);assert.ok(Math.abs(args[3]-size)<1e-7);};
   check(1500,'success-up',345.96,1.04);check(2500,'success-up',345.96,1.04);
   game.state='SETTLE';game.fallAt=3000;check(3000,'success-down',345.96,1.04);check(3500,'success-down',662.6,1.04);
-  game.blocks[0].isCorrect=false;game.state='DROP';check(1300,'fail-up',540.5,1);game.state='SETTLE';check(3000,'fail-down',540.5,1.19);check(3250,'fail-down',661.6,1.19);
+  game.blocks[0].isCorrect=false;game.state='DROP';check(1000,'fail-up',675.6,1.33);check(1335,'fail-up',540.5,1.33);game.state='SETTLE';check(3000,'fail-down',563.5,1.24);check(3250,'fail-down',663.6,1.24);
+});
+
+test('错误撞砖使用正式配置的300ms',()=>{
+  assert.match(source,/BIRD_IMPACT:\s*\{success:300,\s*fail:300\}/);
+});
+
+test('调试页默认参数和完整预览使用已确认的失败动作',()=>{
+  const debug=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/bird-debug.html'),'utf8');
+  const base=debug.match(/^const base=.*$/m)[0];
+  const defs=debug.match(/^const definitions=.*$/m)[0];
+  const functions=['singleDefaults','singleDuration','singlePose','pose'].map(name=>debug.match(new RegExp('^function '+name+'\\([^\\n]+','m'))[0]).join('\n');
+  const api=vm.runInNewContext(`${defs}\n${base}\n${functions}\n({base,singleDefaults,pose})`);
+  assert.equal(api.base.failRise,335); assert.equal(api.base.failHeight,135.1); assert.equal(api.base.failImpact,300); assert.equal(api.base.failFall,250);
+  const actions={}; for(const id of ['fail-up','fail-down']) actions[id]=api.singleDefaults(id);
+  assert.equal(actions['fail-up'].startY,675.6); assert.equal(actions['fail-up'].endY,540.5); assert.equal(actions['fail-up'].scale,1.33);
+  assert.equal(actions['fail-down'].startY,563.5); assert.equal(actions['fail-down'].endY,663.6); assert.equal(actions['fail-down'].scale,1.24);
+  const p={...api.base,actions}; assert.equal(api.pose(p,'fail',335).y,540.5); assert.equal(api.pose(p,'fail',9000).y,563.5); assert.equal(api.pose(p,'fail',9250).y,663.6);
 });
 
 test('统一下落按已作答角色中最长动作等待',()=>{
