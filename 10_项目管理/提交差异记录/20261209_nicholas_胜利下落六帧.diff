@@ -1,0 +1,294 @@
+﻿commit 53db7f46c6ef700d16896b826b2b4bedfb2c71d0
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Wed Dec 9 10:08:04 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Wed Dec 9 10:08:04 2026 +0800
+
+    鏇存柊鑳滃埄涓嬭惤鍏抚鍔ㄤ綔
+---
+ .../naonao-sequences/success-down-6/frame_0000.png"     | Bin 0 -> 49828 bytes
+ .../naonao-sequences/success-down-6/frame_0001.png"     | Bin 0 -> 51603 bytes
+ .../naonao-sequences/success-down-6/frame_0002.png"     | Bin 0 -> 51575 bytes
+ .../naonao-sequences/success-down-6/frame_0003.png"     | Bin 0 -> 51175 bytes
+ .../naonao-sequences/success-down-6/frame_0004.png"     | Bin 0 -> 49445 bytes
+ .../naonao-sequences/success-down-6/frame_0005.png"     | Bin 0 -> 48941 bytes
+ .../naonao-sequences/success-down/frame_0000.png"       | Bin 49737 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0001.png"       | Bin 49598 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0002.png"       | Bin 49662 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0003.png"       | Bin 49969 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0004.png"       | Bin 50180 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0005.png"       | Bin 50126 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0006.png"       | Bin 50392 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0007.png"       | Bin 50468 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0008.png"       | Bin 50504 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0009.png"       | Bin 50520 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0010.png"       | Bin 50838 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0011.png"       | Bin 50937 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0012.png"       | Bin 50941 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0013.png"       | Bin 50122 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0014.png"       | Bin 50376 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0015.png"       | Bin 49714 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0016.png"       | Bin 49340 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0017.png"       | Bin 49093 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0018.png"       | Bin 48248 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0019.png"       | Bin 48328 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0020.png"       | Bin 48697 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0021.png"       | Bin 48814 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0022.png"       | Bin 48791 -> 0 bytes
+ .../naonao-sequences/success-down/frame_0023.png"       | Bin 49017 -> 0 bytes
+ "03_\344\273\243\347\240\201/src/bird-debug.html"       |   2 +-
+ "03_\344\273\243\347\240\201/src/index.html"            |   5 +++--
+ "03_\344\273\243\347\240\201/src/ui/bird-sequences.js"  |   4 ++--
+ .../bird-gameplay.test.cjs"                             |  12 ++++++++++--
+ .../bird-sequences.test.cjs"                            |  14 +++++++++-----
+ 35 files changed, 25 insertions(+), 12 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0000.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0000.png"
+new file mode 100644
+index 0000000..fe6bb32
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0000.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0001.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0001.png"
+new file mode 100644
+index 0000000..65254a6
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0001.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0002.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0002.png"
+new file mode 100644
+index 0000000..6e89b09
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0002.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0003.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0003.png"
+new file mode 100644
+index 0000000..57ad47f
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0003.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0004.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0004.png"
+new file mode 100644
+index 0000000..b19bb77
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0004.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0005.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0005.png"
+new file mode 100644
+index 0000000..a974f1d
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down-6/frame_0005.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0000.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0000.png"
+deleted file mode 100644
+index 2ee128a..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0000.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0001.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0001.png"
+deleted file mode 100644
+index 6f989ce..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0001.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0002.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0002.png"
+deleted file mode 100644
+index 390091e..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0002.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0003.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0003.png"
+deleted file mode 100644
+index 33223a4..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0003.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0004.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0004.png"
+deleted file mode 100644
+index 4f4886b..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0004.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0005.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0005.png"
+deleted file mode 100644
+index a3c751d..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0005.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0006.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0006.png"
+deleted file mode 100644
+index 90650cd..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0006.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0007.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0007.png"
+deleted file mode 100644
+index 405a60a..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0007.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0008.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0008.png"
+deleted file mode 100644
+index 22dd80d..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0008.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0009.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0009.png"
+deleted file mode 100644
+index a4b0e22..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0009.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0010.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0010.png"
+deleted file mode 100644
+index 11ea1d8..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0010.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0011.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0011.png"
+deleted file mode 100644
+index 35888f5..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0011.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0012.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0012.png"
+deleted file mode 100644
+index 42066a2..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0012.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0013.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0013.png"
+deleted file mode 100644
+index bee44fa..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0013.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0014.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0014.png"
+deleted file mode 100644
+index 30df3e0..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0014.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0015.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0015.png"
+deleted file mode 100644
+index 68a72ac..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0015.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0016.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0016.png"
+deleted file mode 100644
+index 6bcfd6c..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0016.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0017.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0017.png"
+deleted file mode 100644
+index 683747c..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0017.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0018.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0018.png"
+deleted file mode 100644
+index 1d9bc98..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0018.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0019.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0019.png"
+deleted file mode 100644
+index 1bf2347..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0019.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0020.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0020.png"
+deleted file mode 100644
+index 6b95f49..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0020.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0021.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0021.png"
+deleted file mode 100644
+index 4d46b2a..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0021.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0022.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0022.png"
+deleted file mode 100644
+index 5297f6c..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0022.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0023.png" "b/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0023.png"
+deleted file mode 100644
+index a68642e..0000000
+Binary files "a/03_\344\273\243\347\240\201/src/assets/characters/naonao-sequences/success-down/frame_0023.png" and /dev/null differ
+diff --git "a/03_\344\273\243\347\240\201/src/bird-debug.html" "b/03_\344\273\243\347\240\201/src/bird-debug.html"
+index 58baf59..db25798 100644
+--- "a/03_\344\273\243\347\240\201/src/bird-debug.html"
++++ "b/03_\344\273\243\347\240\201/src/bird-debug.html"
+@@ -5,7 +5,7 @@
+ <body><main><h1>闂归椆鍔ㄤ綔璋冭瘯</h1><p>鐙珛璋冭瘯锛屼笉浼氳嚜鍔ㄤ慨鏀规寮忔父鎴忋€傞瑙堝鐢ㄦ寮忚鑹层€佺瓟妗堢爾涓庤鍒嗗彴锛涘満鏅负绀烘剰锛屽疄闄呴鐩爾搴曚細闅忓唴瀹瑰彉鍖栥€傚昂瀵稿拰浣嶇Щ鍧囦负 1280脳720 閫昏緫鍍忕礌銆?/p><div class="layout"><section class="controls"><div class="panel"><canvas class="stage" id="stage" width="1280" height="720"></canvas><p id="info">绛夊緟璧勬簮鍔犺浇</p><p class="hint">涓婂崌锛忎笅钀芥椂闂存帶鍒朵綅绉婚€熷害锛涘抚鎾斁鍊嶇巼鍙帶鍒跺姩浣滆〃婕斻€傝鑹叉寜搴曢儴涓績瀹氫綅锛涙挒鐮栨椂闂村崟鐙帶鍒跺弽棣堛€?/p><div class="row"><select id="mode"><option value="success">瀹屾暣棰勮锛氱瓟瀵?/option><option value="fail">瀹屾暣棰勮锛氱瓟閿?/option><option value="idle">鍗曞姩浣滐細寰呮満</option><option value="entrance">鍗曞姩浣滐細鐧诲満</option><option value="success-up">鍗曞姩浣滐細姝ｇ‘璧疯烦</option><option value="fail-up">鍗曞姩浣滐細閿欒璧疯烦</option><option value="success-down">鍗曞姩浣滐細姝ｇ‘涓嬭惤</option><option value="fail-down">鍗曞姩浣滐細閿欒涓嬭惤</option></select><button id="play">鎾斁</button><button id="pause">鏆傚仠</button><button id="replay">閲嶆挱</button><button id="firstFrame">棣栧抚锛忚捣鐐?/button><button id="prevFrame">涓婁竴甯?/button><button id="nextFrame">涓嬩竴甯?/button><button id="lastFrame">灏惧抚锛忕粓鐐?/button><button id="retry">閲嶈瘯鍔犺浇</button></div><div id="status" class="status" role="status"></div></div><div class="panel"><h2>澶嶅埗璋冭瘯鍙傛暟</h2><button id="copy">澶嶅埗鍏ㄩ儴鍙傛暟</button><p id="copyStatus" class="hint">涔熷彲鐩存帴閫変腑涓嬫柟鏂囨湰澶嶅埗锛岀矘璐寸粰鎴戙€?/p><textarea id="output" readonly aria-label="鍏ㄩ儴璋冭瘯鍙傛暟"></textarea></div></section><section><div class="panel"><h2>浣嶇Щ涓庡畬鏁撮瑙堝弬鏁?/h2><p class="hint">绛斿銆佺瓟閿欑殑涓婂崌鏃堕棿涓庝笅钀芥椂闂村垎鍒帶鍒跺搴斿崟鍔ㄤ綔鐨勪綅绉伙紱鎾斁鍊嶇巼鍙帶鍒跺姩浣滃抚锛涗綅绉诲拰鍔ㄧ敾鍚勮嚜瀹屾垚锛屽叏閮ㄧ粨鏉熷悗鍋滄銆傚畬鏁撮瑙堜粠鎺ユ敹璧疯烦鎸囦护寮€濮嬭鏃讹紝绛旈缁撴潫鍚?3 绉掗槄璇绘椂闂翠笌璧疯烦琛ㄦ紨骞惰锛屽彇杈冩櫄鏃堕棿涓嬭惤銆傞粯璁ゅ弬鏁颁笌宸茬‘璁ょ殑娓告垙鍔ㄤ綔涓€鑷达紱棰勮浣跨敤鍔ㄤ綔璧风粓鐐瑰潗鏍囥€?/p><div id="movement" class="grid"></div></div><div class="panel"><h2>鍚勫姩浣滃弬鏁?/h2><p class="hint">鍘熼€?12 甯э紡绉掋€傚€嶇巼 1 涓哄師閫燂紱缂╂斁 1 涓烘寮忔父鎴忓綋鍓嶈鑹茬粯鍒跺昂瀵?162.4 px銆傚崟鍔ㄤ綔鐨勮捣缁堢偣浠ヨ鑹插簳閮ㄤ腑蹇冧负閿氱偣锛屽乏涓婅涓?(0, 0)锛孹 鍚戝彸銆乊 鍚戜笅锛涘洓涓烦璺冨姩浣滄寜鍚勮嚜涓婂崌锛忎笅钀芥椂闂村寑閫熺Щ鍔紝浣嶇Щ缁撴潫鍚庡姩浣滅户缁挱鏀撅紱鍔ㄤ綔鍏堟挱瀹屽垯淇濇寔鏈抚鐩村埌浣嶇Щ缁撴潫锛涙挱鏀惧€嶇巼鍙奖鍝嶈〃婕斿抚銆傞灏惧抚鎸夐挳浠嶅彲鍗曠嫭妫€鏌ラ甯ц捣鐐瑰拰灏惧抚缁堢偣銆?/p><div id="actions" class="grid"></div></div></section></div></main>
+ <script src="./ui/bird-sequences.js"></script><script>
+ 'use strict';
+-const definitions={'idle':['寰呮満',12],'entrance':['鐧诲満',36],'success-up':['姝ｇ‘璧疯烦',6],'fail-up':['閿欒璧疯烦',24],'success-down':['姝ｇ‘涓嬭惤',24],'fail-down':['閿欒涓嬭惤',24]};
++const definitions={'idle':['寰呮満',12],'entrance':['鐧诲満',36],'success-up':['姝ｇ‘璧疯烦',6],'fail-up':['閿欒璧疯烦',24],'success-down':['姝ｇ‘涓嬭惤',6],'fail-down':['閿欒涓嬭惤',24]};
+ const base={end:6000,brick:407,successRise:500,successHeight:316.64,successImpact:300,successFall:500,failRise:300,failHeight:138.1,failImpact:450,failFall:250};
+ const specs=[['鍦烘櫙涓庤鏃?,[['end','绛旈缁撴潫鏃堕棿锛坢s锛?,0,120000],['brick','鍙傝€冪爾搴曪紙px锛?,1,720]]],['绛斿',[['successRise','涓婂崌鏃堕棿锛坢s锛?,1,30000],['successHeight','涓婂崌楂樺害锛坧x锛?,0,720],['successImpact','鎾炵爾鏃堕棿锛坢s锛?,0,30000],['successFall','涓嬭惤鏃堕棿锛坢s锛?,1,30000]]],['绛旈敊',[['failRise','涓婂崌鏃堕棿锛坢s锛?,1,30000],['failHeight','涓婂崌楂樺害锛坧x锛?,0,720],['failImpact','鎾炵爾鏃堕棿锛坢s锛?,0,30000],['failFall','涓嬭惤鏃堕棿锛坢s锛?,1,30000]]]];
+ const $=id=>document.getElementById(id);const canvas=$('stage'),ctx=canvas.getContext('2d');
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index c2f7f5e..583059f 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1658,7 +1658,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 涓繙璺濈鎸夐敭锛堥敭鐩樹笂鎺掑垎鍥涘尯锛?-4P 瀵瑰簲 Q/R/U/P锛? 
+   /* ---------- 1.1 鏂板锛氳繛瀵瑰姞鎴?/ 鍐宠儨杞?/ 鍒嗗叧 ---------- */
+-  VERSION: '1.44',         // 1.44 = 鑳滃埄璧疯烦鏇存柊涓哄叚甯?+  VERSION: '1.45',         // 1.45 = 鑳滃埄涓嬭惤鏇存柊涓哄叚甯?                            // 1.4 = 闀垮眬閲嶅/浣庡辜姣旇緝棰樹慨澶嶏紱1.5 = 骞叉壈椤硅涔夊垎姹?+ 鍙屾纭疆鏀瑰绛旀棰?                            // 1.6 = 绉戝瀹舵寜鍥界睄鍒嗘睜锛?.7 = 鑻辫棰樿ˉ绉戠洰閿氱偣锛堢函涓枃棰樺共鐪嬩笉鍑鸿€冭嫳璇級
+                            // 1.8 = 4 浜哄眬琛ラ綈"3 瀵?1 閿?妗ｄ綅锛?/2/3/4 瀵瑰洓绉嶅垎甯冮綈澶囷級
+@@ -3595,7 +3595,8 @@ const Game = {
+     // 绛斿鍏抚涓?500ms锛岀瓟閿欎簩鍗佸洓甯т负 2000ms锛涚瓑寰呮墍鏈夊凡璧疯烦鍔ㄤ綔瀹屾垚銆?     const jumpEnds = this.jumpAt.flatMap((at, i) => this.answered[i] ? [at + (this.blocks[i]?.isCorrect ? 500 : 2000)] : []);
+     this.fallAt = BirdSequences.settleAt(this.phaseStart, jumpEnds);
+-    this.fallEnd = this.fallAt + (jumpEnds.length ? 2000 : 0);
++    // 绛夋墍鏈夊凡浣滅瓟鐜╁鐨勪笅钀藉畬鎴愶細绛斿 500ms锛岀瓟閿?2000ms銆?+    this.fallEnd = this.fallAt + Math.max(0, ...this.answered.map((answered, i) => answered ? (this.blocks[i]?.isCorrect ? 500 : 2000) : 0));
+     Sfx.stopTimerLoop();   // 浣滅瓟绐楀彛缁撴潫 鈫?鍋滆蛋鏃跺０
+     // 鍗充娇鎶㈢瓟鍙戠敓鍦ㄥ嚭鐜板欢杩熷墠锛屼篃瑕佽鎵€鏈夌瓟妗堝彲瑙侊紝鍐嶇粺涓€鎻ず缁撴灉銆?     if (!this.revealed) this.revealAnswers();
+diff --git "a/03_\344\273\243\347\240\201/src/ui/bird-sequences.js" "b/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
+index ffc06d7..7165530 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
+@@ -3,7 +3,7 @@ const BirdSequences = (() => {
+   const definitions = {
+     idle: [12, 1, 3], entrance: [36, 1, 3],
+     'success-up': [6, 0, 4], 'fail-up': [24, 0, 4],
+-    'success-down': [24, 0, 4], 'fail-down': [24, 0, 4]
++    'success-down': [6, 0, 4], 'fail-down': [24, 0, 4]
+   };
+   // 鍚勮鑹叉寜鍔ㄤ綔閰嶇疆锛涙湭浜や粯鐨勫姩浣滀娇鐢ㄩ椆闂癸紝鏈潵鍙€愰」鏇挎崲銆?   const roleActions = [{}, {}, {}, {}];
+@@ -14,7 +14,7 @@ const BirdSequences = (() => {
+   function path(name, index, playerIndex = 0) {
+     const [, first, digits] = definitions[name];
+     const directory = roleActions[playerIndex]?.[name] || fallbackDirectory;
+-    const actionDirectory = name === 'success-up' ? 'success-up-6' : name;
++    const actionDirectory = name === 'success-up' || name === 'success-down' ? name + '-6' : name;
+     return `assets/characters/${directory}/${actionDirectory}/frame_${String(first + index).padStart(digits, '0')}.png`;
+   }
+   function load() {
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index f6762bc..4aff536 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -32,7 +32,7 @@ test('姝ｇ‘浣嶅叏閮ㄦ挒鍑诲悗鎻愬墠缁撴潫锛岃繜璧疯烦琛ㄦ紨涓庨槄璇诲苟琛?,()=
+   const h=create(),g=h.game; g.onJump(0,10000); g.onJump(2,11000);
+   assert.equal(h.timers[0].ms,300); assert.equal(h.timers[1].ms,300);
+   h.setNow(11300); h.timers[0].fn(); assert.equal(g.state,'DROP'); h.timers[1].fn();
+-  assert.equal(g.state,'SETTLE'); assert.equal(g.fallAt,14300); assert.equal(g.fallEnd,16300);
++  assert.equal(g.state,'SETTLE'); assert.equal(g.fallAt,14300); assert.equal(g.fallEnd,14800);
+ });
+ test('瑙掕壊鎸夌嫭绔嬪潗鏍囦笌鏃堕棿瀹屾垚璧疯烦鍜屼笅钀?,()=>{
+   const frames=[], draws=[];
+@@ -45,7 +45,15 @@ test('瑙掕壊鎸夌嫭绔嬪潗鏍囦笌鏃堕棿瀹屾垚璧疯烦鍜屼笅钀?,()=>{
+   game.blocks[0].isCorrect=false;game.state='DROP';check(1300,'fail-up',540.5,1);game.state='SETTLE';check(3000,'fail-down',540.5,1.19);check(3250,'fail-down',661.6,1.19);
+ });
+ 
++test('缁熶竴涓嬭惤鎸夊凡浣滅瓟瑙掕壊涓渶闀垮姩浣滅瓑寰?,()=>{
++  // 鏈綔绛旂殑閿欒閫夐」涓嶅簲澧炲姞绛夊緟锛涙贩鍚堜綔绛斿繀椤荤瓑寰呴敊璇笅钀姐€?+  for (const [answered, expected] of [[[true,false,false],500],[[false,true,false],2000],[[true,true,false],2000],[[false,false,false],0]]) {
++    const h=create(),g=h.game; g.answered=answered; g.settle();
++    assert.equal(g.fallEnd-g.fallAt,expected);
++  }
++});
++
+ test('鏃犱汉璧疯烦鏃朵笉绛夊緟涓嬭惤锛屾湁杩熻捣璺冲垯绛夊緟琛ㄦ紨',()=>{
+   const h=create(),g=h.game; g.settle(); assert.equal(g.fallAt,13000); assert.equal(g.fallEnd,13000);
+-  const h2=create(),g2=h2.game; g2.answered[0]=true; g2.jumpAt[0]=12000; h2.setNow(10500); g2.settle(); assert.equal(g2.fallAt,13500); assert.equal(g2.fallEnd,15500);
++  const h2=create(),g2=h2.game; g2.answered[0]=true; g2.jumpAt[0]=12000; h2.setNow(10500); g2.settle(); assert.equal(g2.fallAt,13500); assert.equal(g2.fallEnd,14000);
+ });
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs"
+index 4ce0fe2..17ccbce 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs"
+@@ -7,7 +7,7 @@ const path = require('node:path');
+ const vm = require('node:vm');
+ const root = path.resolve(__dirname, '../../03_浠ｇ爜/src');
+ const source = fs.readFileSync(path.join(root, 'ui/bird-sequences.js'), 'utf8');
+-const specs = {idle:[12,1,3], entrance:[36,1,3], 'success-up':[6,0,4], 'fail-up':[24,0,4], 'success-down':[24,0,4], 'fail-down':[24,0,4]};
++const specs = {idle:[12,1,3], entrance:[36,1,3], 'success-up':[6,0,4], 'fail-up':[24,0,4], 'success-down':[6,0,4], 'fail-down':[24,0,4]};
+ function harness(fail) {
+   const attempts = new Map(); let active = 0, max = 0;
+   class Image {
+@@ -22,13 +22,13 @@ function harness(fail) {
+   vm.runInContext(source, context);
+   return {api:vm.runInContext('BirdSequences', context), attempts, max:()=>max};
+ }
+-test('126 寮犳寮忓簭鍒楀抚瀛樺湪', () => {
++test('108 寮犳寮忓簭鍒楀抚瀛樺湪', () => {
+   let total = 0;
+   for (const [name, [count, first, digits]] of Object.entries(specs)) for (let i=0;i<count;i++) {
+-    const file = path.join(root, 'assets/characters/naonao-sequences', name === 'success-up' ? 'success-up-6' : name, `frame_${String(first+i).padStart(digits,'0')}.png`);
++    const file = path.join(root, 'assets/characters/naonao-sequences', name === 'success-up' || name === 'success-down' ? name + '-6' : name, `frame_${String(first+i).padStart(digits,'0')}.png`);
+     assert.ok(fs.existsSync(file), file); total++;
+   }
+-  assert.equal(total, 126);
++  assert.equal(total, 108);
+ });
+ test('鎸変汉鏁拌绠楀叆灞€鏃堕棿锛岀粨鏋滈槄璇讳笌鍔ㄤ綔骞惰', () => {
+   const {api} = harness();
+@@ -46,7 +46,7 @@ test('鎸変汉鏁拌绠楀叆灞€鏃堕棿锛岀粨鏋滈槄璇讳笌鍔ㄤ綔骞惰', () => {
+ test('鍔犺浇鍏变韩缂撳瓨锛屽け璐ュ彲閲嶈瘯锛屾渶澶氬苟鍙戝叓寮狅紝12fps 瀹氭牸鍙婂惊鐜?, async () => {
+   const fail='assets/characters/naonao-sequences/idle/frame_001.png';
+   const h=harness(fail); await assert.rejects(h.api.load()); await h.api.load();
+-  assert.equal(h.attempts.size,126); assert.equal(h.attempts.get(fail),2); assert.ok(h.max()<=8);
++  assert.equal(h.attempts.size,108); assert.equal(h.attempts.get(fail),2); assert.ok(h.max()<=8);
+   for (let i=0;i<4;i++) assert.equal(h.api.frame('idle',0,false,i).src, fail);
+   assert.match(h.api.frame('idle',0).src,/frame_001\.png$/);
+   assert.match(h.api.frame('idle',84).src,/frame_002\.png$/);
+@@ -54,6 +54,10 @@ test('鍔犺浇鍏变韩缂撳瓨锛屽け璐ュ彲閲嶈瘯锛屾渶澶氬苟鍙戝叓寮狅紝12fps 瀹氭牸
+   assert.match(h.api.frame('idle',1000,true).src,/frame_001\.png$/);
+   assert.match(h.api.frame('success-up',0).src,/frame_0000\.png$/);
+   assert.match(h.api.frame('success-up',500).src,/frame_0005\.png$/);
++  assert.match(h.api.frame('success-down',0).src,/success-down-6\/frame_0000\.png$/);
++  assert.match(h.api.frame('success-down',417).src,/frame_0005\.png$/);
++  assert.match(h.api.frame('success-down',500).src,/frame_0005\.png$/);
++  assert.match(h.api.frame('success-down',2000).src,/frame_0005\.png$/);
+   assert.match(h.api.frame('fail-up',0).src,/frame_0000\.png$/);
+   assert.match(h.api.frame('fail-up',2000).src,/frame_0023\.png$/);
+   assert.throws(()=>h.api.frame('missing',0));
