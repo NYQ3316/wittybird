@@ -13,6 +13,8 @@ import { defaults } from '../../08_工具脚本/stage-game-bank.mjs';
 
 const origin = 'https://nyq3316.github.io';
 const jsonBytes = await readFile(defaults.bank);
+// 题数随正式题库版本变化，断言从题库字节动态解析，避免硬编码随每次更新失效。
+const expectedQuestionCount = JSON.parse(jsonBytes.toString('utf8')).questions.length;
 const picture = await sharp({create:{width:2,height:2,channels:3,background:'#68a8f9'}}).png().toBuffer();
 const imageId = 'stem-http-test';
 
@@ -59,7 +61,7 @@ await test('两个独立授权会话读同一草稿；JSON 原始字节和私有
   const bytes = Buffer.concat([jsonBytes, Buffer.from('\n ')]);
   const saved = await first.save({ baseRevision: before.revision, bank: new Blob([bytes]), uploads: [{ id: imageId, file: new File([picture], `${imageId}.png`, { type: 'image/png' }) }], deletions: [] });
   assert.notEqual(saved.revision, before.revision);
-  assert.equal(saved.questionCount, 9129);
+  assert.equal(saved.questionCount, expectedQuestionCount);
   assert.equal(saved.active, null);
   assert.deepEqual(await second.read(), saved);
   assert.deepEqual(await readFile((await store.getSnapshot(saved.revision)).bank), bytes);
