@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "bankVersion": "2026-12-10.1",
+  "bankVersion": "2026-12-10.2",
   "questions": [
     {
       "id": 1,
@@ -236229,20 +236229,17 @@
       "id": 9169,
       "grade": 1,
       "subject": "chinese",
-      "knowledge": "加一笔变字",
-      "type": "feature",
-      "stem": "「日」加一笔能组成什么字？",
+      "knowledge": "笔画笔顺",
+      "type": "single",
+      "stem": "下面什么字是一笔？",
       "correct": [
-        "目",
-        "白",
-        "田",
-        "电"
+        "一"
       ],
       "wrong": [
-        "月",
-        "口",
-        "中",
-        "云"
+        "二",
+        "三",
+        "十",
+        "口"
       ],
       "difficulty": null,
       "legacy": {
@@ -236254,17 +236251,22 @@
       "id": 9170,
       "grade": 1,
       "subject": "chinese",
-      "knowledge": "加一笔变字",
-      "type": "single",
-      "stem": "「口」加一笔能组成什么字？",
+      "knowledge": "笔画笔顺",
+      "type": "feature",
+      "stem": "下面什么字是二画？",
       "correct": [
-        "日"
+        "二",
+        "人",
+        "儿",
+        "八",
+        "十",
+        "力"
       ],
       "wrong": [
-        "月",
-        "田",
-        "白",
-        "目"
+        "大",
+        "天",
+        "口",
+        "日"
       ],
       "difficulty": null,
       "legacy": {
@@ -236276,17 +236278,22 @@
       "id": 9171,
       "grade": 1,
       "subject": "chinese",
-      "knowledge": "加一笔变字",
-      "type": "single",
-      "stem": "「了」加一笔能组成什么字？",
+      "knowledge": "笔画笔顺",
+      "type": "feature",
+      "stem": "下面什么字是三笔？",
       "correct": [
-        "子"
+        "三",
+        "上",
+        "下",
+        "口",
+        "大",
+        "小"
       ],
       "wrong": [
-        "入",
-        "八",
-        "个",
-        "大"
+        "日",
+        "目",
+        "二",
+        "田"
       ],
       "difficulty": null,
       "legacy": {
@@ -236298,17 +236305,22 @@
       "id": 9172,
       "grade": 1,
       "subject": "chinese",
-      "knowledge": "加一笔变字",
-      "type": "multi",
-      "stem": "「木」加一笔能组成什么字？",
+      "knowledge": "笔画笔顺",
+      "type": "feature",
+      "stem": "下面什么字是四画？",
       "correct": [
-        "禾",
-        "本"
+        "中",
+        "五",
+        "六",
+        "天",
+        "日",
+        "木"
       ],
       "wrong": [
-        "来",
-        "天",
-        "米"
+        "口",
+        "目",
+        "田",
+        "三"
       ],
       "difficulty": null,
       "legacy": {
@@ -236320,17 +236332,22 @@
       "id": 9173,
       "grade": 1,
       "subject": "chinese",
-      "knowledge": "加一笔变字",
-      "type": "single",
-      "stem": "「月」加一笔能组成什么字？",
+      "knowledge": "笔画笔顺",
+      "type": "feature",
+      "stem": "下面什么字是五笔？",
       "correct": [
-        "用"
+        "东",
+        "主",
+        "出",
+        "生",
+        "田",
+        "白"
       ],
       "wrong": [
         "日",
-        "目",
-        "白",
-        "角"
+        "口",
+        "天",
+        "木"
       ],
       "difficulty": null,
       "legacy": {
@@ -236342,17 +236359,22 @@
       "id": 9174,
       "grade": 1,
       "subject": "chinese",
-      "knowledge": "加一笔变字",
-      "type": "multi",
-      "stem": "「人」加一笔能组成什么字？",
+      "knowledge": "笔画笔顺",
+      "type": "feature",
+      "stem": "下面什么字是六画？",
       "correct": [
-        "个",
-        "大"
+        "会",
+        "早",
+        "妈",
+        "有",
+        "米",
+        "竹"
       ],
       "wrong": [
-        "入",
-        "八",
-        "九"
+        "目",
+        "花",
+        "足",
+        "我"
       ],
       "difficulty": null,
       "legacy": {
@@ -236364,17 +236386,22 @@
       "id": 9175,
       "grade": 1,
       "subject": "chinese",
-      "knowledge": "加一笔变字",
-      "type": "multi",
-      "stem": "「大」加一笔能组成什么字？",
+      "knowledge": "笔画笔顺",
+      "type": "feature",
+      "stem": "下面什么字是七笔？",
       "correct": [
-        "太",
-        "天"
+        "你",
+        "坐",
+        "我",
+        "来",
+        "花",
+        "足"
       ],
       "wrong": [
-        "木",
-        "人",
-        "小"
+        "会",
+        "早",
+        "妈",
+        "有"
       ],
       "difficulty": null,
       "legacy": {
@@ -236386,17 +236413,22 @@
       "id": 9176,
       "grade": 1,
       "subject": "chinese",
-      "knowledge": "加一笔变字",
-      "type": "single",
-      "stem": "「一」加一笔能组成什么字？",
+      "knowledge": "笔画笔顺",
+      "type": "feature",
+      "stem": "下面什么字是八画？",
       "correct": [
-        "七"
+        "京",
+        "兔",
+        "和",
+        "林",
+        "果",
+        "鱼"
       ],
       "wrong": [
-        "人",
-        "八",
-        "九",
-        "口"
+        "你",
+        "坐",
+        "来",
+        "花"
       ],
       "difficulty": null,
       "legacy": {
@@ -236408,17 +236440,22 @@
       "id": 9177,
       "grade": 1,
       "subject": "chinese",
-      "knowledge": "加一笔变字",
-      "type": "single",
-      "stem": "「云」加一笔能组成什么字？",
+      "knowledge": "笔画笔顺",
+      "type": "feature",
+      "stem": "下面什么字是九笔？",
       "correct": [
-        "去"
+        "星",
+        "春",
+        "是",
+        "看",
+        "美",
+        "语"
       ],
       "wrong": [
-        "二",
-        "三",
-        "五",
-        "六"
+        "京",
+        "兔",
+        "和",
+        "林"
       ],
       "difficulty": null,
       "legacy": {
@@ -236432,7 +236469,7 @@
       "subject": "chinese",
       "knowledge": "加一笔变字",
       "type": "feature",
-      "stem": "「日」加一笔是哪个字？",
+      "stem": "「日」加一笔能组成什么字？",
       "correct": [
         "目",
         "白",
@@ -236456,19 +236493,16 @@
       "grade": 1,
       "subject": "chinese",
       "knowledge": "加一笔变字",
-      "type": "feature",
-      "stem": "「日」加一笔，能组成什么字？",
+      "type": "single",
+      "stem": "「口」加一笔能组成什么字？",
       "correct": [
-        "目",
-        "白",
-        "田",
-        "电"
+        "日"
       ],
       "wrong": [
         "月",
-        "口",
-        "中",
-        "云"
+        "田",
+        "白",
+        "目"
       ],
       "difficulty": null,
       "legacy": {
@@ -236481,8 +236515,118 @@
       "grade": 1,
       "subject": "chinese",
       "knowledge": "加一笔变字",
+      "type": "single",
+      "stem": "「了」加一笔能组成什么字？",
+      "correct": [
+        "子"
+      ],
+      "wrong": [
+        "入",
+        "八",
+        "个",
+        "大"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9181,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "加一笔变字",
       "type": "multi",
-      "stem": "「人」加一笔是哪个字？",
+      "stem": "「木」加一笔能组成什么字？",
+      "correct": [
+        "禾",
+        "本"
+      ],
+      "wrong": [
+        "来",
+        "天",
+        "米"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9182,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "加一笔变字",
+      "type": "single",
+      "stem": "「月」加一笔能组成什么字？",
+      "correct": [
+        "用"
+      ],
+      "wrong": [
+        "日",
+        "目",
+        "白",
+        "角"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9183,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "加一笔变字",
+      "type": "multi",
+      "stem": "「大」加一笔能组成什么字？",
+      "correct": [
+        "太",
+        "天"
+      ],
+      "wrong": [
+        "木",
+        "人",
+        "小"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9184,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "加一笔变字",
+      "type": "single",
+      "stem": "「云」加一笔能组成什么字？",
+      "correct": [
+        "去"
+      ],
+      "wrong": [
+        "二",
+        "三",
+        "五",
+        "六"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9185,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "加一笔变字",
+      "type": "multi",
+      "stem": "「人」加一笔是什么字？",
       "correct": [
         "个",
         "大"
@@ -236499,12 +236643,12 @@
       }
     },
     {
-      "id": 9181,
+      "id": 9186,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "加一笔变字",
       "type": "feature",
-      "stem": "「十」加一笔是哪个字？",
+      "stem": "「十」加一笔是什么字？",
       "correct": [
         "土",
         "士",
@@ -236524,12 +236668,63 @@
       }
     },
     {
-      "id": 9182,
+      "id": 9187,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "加一笔变字",
+      "type": "feature",
+      "stem": "「一」加一笔能组成什么字？",
+      "correct": [
+        "二",
+        "十",
+        "七",
+        "丁"
+      ],
+      "wrong": [
+        "人",
+        "八",
+        "九",
+        "了"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9188,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "加一笔变字",
+      "type": "feature",
+      "stem": "「二」加一笔能组成什么字？",
+      "correct": [
+        "三",
+        "土",
+        "干",
+        "工",
+        "士"
+      ],
+      "wrong": [
+        "上",
+        "下",
+        "万",
+        "千"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9189,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "减一笔变字",
       "type": "single",
-      "stem": "「目」少一笔是哪个字？",
+      "stem": "「目」少一笔是什么字？",
       "correct": [
         "日"
       ],
@@ -236546,12 +236741,12 @@
       }
     },
     {
-      "id": 9183,
+      "id": 9190,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "减一笔变字",
       "type": "single",
-      "stem": "「田」少一笔是哪个字？",
+      "stem": "「田」少一笔是什么字？",
       "correct": [
         "日"
       ],
@@ -236568,12 +236763,12 @@
       }
     },
     {
-      "id": 9184,
+      "id": 9191,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "减一笔变字",
       "type": "single",
-      "stem": "「白」少一笔是哪个字？",
+      "stem": "「白」少一笔是什么字？",
       "correct": [
         "日"
       ],
@@ -236590,12 +236785,12 @@
       }
     },
     {
-      "id": 9185,
+      "id": 9192,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "减一笔变字",
       "type": "single",
-      "stem": "「天」少一笔是哪个字？",
+      "stem": "「天」少一笔是什么字？",
       "correct": [
         "大"
       ],
@@ -236612,12 +236807,12 @@
       }
     },
     {
-      "id": 9186,
+      "id": 9193,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "减一笔变字",
       "type": "single",
-      "stem": "「禾」少一笔是哪个字？",
+      "stem": "「禾」少一笔是什么字？",
       "correct": [
         "木"
       ],
@@ -236634,12 +236829,12 @@
       }
     },
     {
-      "id": 9187,
+      "id": 9194,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "减一笔变字",
       "type": "single",
-      "stem": "「本」少一笔是哪个字？",
+      "stem": "「本」少一笔是什么字？",
       "correct": [
         "木"
       ],
@@ -236656,12 +236851,12 @@
       }
     },
     {
-      "id": 9188,
+      "id": 9195,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "减一笔变字",
       "type": "single",
-      "stem": "「去」少一笔是哪个字？",
+      "stem": "「去」少一笔是什么字？",
       "correct": [
         "云"
       ],
@@ -236678,12 +236873,12 @@
       }
     },
     {
-      "id": 9189,
+      "id": 9196,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "减一笔变字",
       "type": "single",
-      "stem": "「生」少一笔是哪个字？",
+      "stem": "「生」少一笔是什么字？",
       "correct": [
         "牛"
       ],
@@ -236700,12 +236895,12 @@
       }
     },
     {
-      "id": 9190,
+      "id": 9197,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "减一笔变字",
       "type": "single",
-      "stem": "「中」少一笔是哪个字？",
+      "stem": "「中」少一笔是什么字？",
       "correct": [
         "口"
       ],
@@ -236722,12 +236917,12 @@
       }
     },
     {
-      "id": 9191,
+      "id": 9198,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "减一笔变字",
       "type": "multi",
-      "stem": "「土」少一笔是哪个字？",
+      "stem": "「土」少一笔是什么字？",
       "correct": [
         "十",
         "二"
@@ -236744,12 +236939,113 @@
       }
     },
     {
-      "id": 9192,
+      "id": 9199,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "减一笔变字",
+      "type": "feature",
+      "stem": "下面什么字少一笔是「一」？",
+      "correct": [
+        "二",
+        "十",
+        "七",
+        "丁"
+      ],
+      "wrong": [
+        "人",
+        "八",
+        "九",
+        "了"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9200,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "减一笔变字",
+      "type": "feature",
+      "stem": "下面什么字少一笔是「二」？",
+      "correct": [
+        "三",
+        "土",
+        "干",
+        "工",
+        "士"
+      ],
+      "wrong": [
+        "上",
+        "下",
+        "万",
+        "千"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9201,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "减一笔变字",
+      "type": "feature",
+      "stem": "下面什么字少一笔是「十」？",
+      "correct": [
+        "土",
+        "士",
+        "干",
+        "千"
+      ],
+      "wrong": [
+        "三",
+        "上",
+        "大",
+        "下"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9202,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "减一笔变字",
+      "type": "feature",
+      "stem": "下面什么字少一笔是「日」？",
+      "correct": [
+        "目",
+        "白",
+        "田",
+        "电"
+      ],
+      "wrong": [
+        "石",
+        "禾",
+        "立",
+        "生"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9203,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
       "type": "single",
-      "stem": "哪个字念 mā？",
+      "stem": "什么字念 mā？",
       "correct": [
         "妈"
       ],
@@ -236766,12 +237062,12 @@
       }
     },
     {
-      "id": 9193,
+      "id": 9204,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
       "type": "single",
-      "stem": "哪个字念 bà？",
+      "stem": "什么字念 bà？",
       "correct": [
         "爸"
       ],
@@ -236788,362 +237084,12 @@
       }
     },
     {
-      "id": 9194,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "识字与写字",
-      "type": "single",
-      "stem": "圆圆的太阳，是哪个字？",
-      "correct": [
-        "日"
-      ],
-      "wrong": [
-        "目",
-        "田",
-        "月",
-        "口"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9195,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "识字与写字",
-      "type": "single",
-      "stem": "弯弯的月亮，是哪个字？",
-      "correct": [
-        "月"
-      ],
-      "wrong": [
-        "用",
-        "目",
-        "云",
-        "日"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9196,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "识字与写字",
-      "type": "single",
-      "stem": "白白的，这是什么字？",
-      "correct": [
-        "云"
-      ],
-      "wrong": [
-        "去",
-        "雨",
-        "白",
-        "山"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      },
-      "pic": {
-        "assetId": "shared-cloud",
-        "n": 1
-      }
-    },
-    {
-      "id": 9197,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "识字与写字",
-      "type": "single",
-      "stem": "高高的，这是什么字？",
-      "correct": [
-        "木"
-      ],
-      "wrong": [
-        "禾",
-        "本",
-        "竹",
-        "草"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      },
-      "pic": {
-        "assetId": "shared-tree",
-        "n": 1
-      }
-    },
-    {
-      "id": 9198,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "识字与写字",
-      "type": "single",
-      "stem": "会飞的，这是什么字？",
-      "correct": [
-        "鸟"
-      ],
-      "wrong": [
-        "乌",
-        "鱼",
-        "马",
-        "羊"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      },
-      "pic": {
-        "assetId": "shared-bird",
-        "n": 1
-      }
-    },
-    {
-      "id": 9199,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "识字与写字",
-      "type": "single",
-      "stem": "水里游，这是什么字？",
-      "correct": [
-        "鱼"
-      ],
-      "wrong": [
-        "角",
-        "鸟",
-        "虫",
-        "马"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      },
-      "pic": {
-        "assetId": "shared-fish",
-        "n": 1
-      }
-    },
-    {
-      "id": 9200,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "识字与写字",
-      "type": "single",
-      "stem": "耳朵长，这是什么字？",
-      "correct": [
-        "兔"
-      ],
-      "wrong": [
-        "马",
-        "羊",
-        "牛",
-        "鸡"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      },
-      "pic": {
-        "assetId": "shared-rabbit",
-        "n": 1
-      }
-    },
-    {
-      "id": 9201,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "识字与写字",
-      "type": "single",
-      "stem": "下雨用，这是什么字？",
-      "correct": [
-        "伞"
-      ],
-      "wrong": [
-        "半",
-        "平",
-        "雨",
-        "衣"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      },
-      "pic": {
-        "assetId": "shared-umbrella",
-        "n": 1
-      }
-    },
-    {
-      "id": 9202,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "识字与写字",
-      "type": "single",
-      "stem": "路上跑的 chē，是哪个字？",
-      "correct": [
-        "车"
-      ],
-      "wrong": [
-        "东",
-        "门",
-        "木",
-        "房"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9203,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "拼音辨析",
-      "type": "pinyin",
-      "stem": "「妈」念什么？",
-      "correct": [
-        "mā"
-      ],
-      "wrong": [
-        "má",
-        "mǎ",
-        "mà"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9204,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "拼音辨析",
-      "type": "pinyin",
-      "stem": "「爸」念什么？",
-      "correct": [
-        "bà"
-      ],
-      "wrong": [
-        "bā",
-        "bá",
-        "bǎ"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
       "id": 9205,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "拼音辨析",
-      "type": "pinyin",
-      "stem": "「日」念什么？",
-      "correct": [
-        "rì"
-      ],
-      "wrong": [
-        "lí",
-        "lì",
-        "rí"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9206,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "拼音辨析",
-      "type": "pinyin",
-      "stem": "「水」念什么？",
-      "correct": [
-        "shuǐ"
-      ],
-      "wrong": [
-        "shuí",
-        "shuì",
-        "suǐ"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9207,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "汉语拼音",
-      "type": "single",
-      "stem": "念 mā ma，是哪个词？",
-      "correct": [
-        "妈妈"
-      ],
-      "wrong": [
-        "马马",
-        "吗吗",
-        "蚂蚂",
-        "爸马"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9208,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "汉语拼音",
-      "type": "single",
-      "stem": "念 bà ba，是哪个词？",
-      "correct": [
-        "爸爸"
-      ],
-      "wrong": [
-        "八八",
-        "巴巴",
-        "把把",
-        "妈把"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9209,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
       "type": "feature",
-      "stem": "哪个字念 zuò？",
+      "stem": "什么字念 zuò？",
       "correct": [
         "作",
         "做",
@@ -237163,7 +237109,7 @@
       }
     },
     {
-      "id": 9210,
+      "id": 9206,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
@@ -237185,12 +237131,12 @@
       }
     },
     {
-      "id": 9211,
+      "id": 9207,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
       "type": "feature",
-      "stem": "哪个字念 gōng？",
+      "stem": "什么字念 gōng？",
       "correct": [
         "公",
         "工",
@@ -237209,12 +237155,12 @@
       }
     },
     {
-      "id": 9212,
+      "id": 9208,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
       "type": "feature",
-      "stem": "哪个字念 jīng？",
+      "stem": "什么字念 jīng？",
       "correct": [
         "京",
         "晶",
@@ -237233,12 +237179,12 @@
       }
     },
     {
-      "id": 9213,
+      "id": 9209,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
       "type": "feature",
-      "stem": "哪个字念 shí？",
+      "stem": "什么字念 shí？",
       "correct": [
         "什",
         "十",
@@ -237259,668 +237205,12 @@
       }
     },
     {
-      "id": 9214,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "古诗文积累",
-      "type": "single",
-      "stem": "「床前明月光」的下一句是？",
-      "correct": [
-        "疑是地上霜"
-      ],
-      "wrong": [
-        "举头望明月",
-        "春去花还在",
-        "江南可采莲",
-        "低头思故乡"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9215,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "古诗文积累",
-      "type": "single",
-      "stem": "「疑是地上霜」的下一句是？",
-      "correct": [
-        "举头望明月"
-      ],
-      "wrong": [
-        "床前明月光",
-        "低头思故乡",
-        "近听水无声",
-        "春去花还在"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9216,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "古诗文积累",
-      "type": "single",
-      "stem": "「远看山有色」的下一句是？",
-      "correct": [
-        "近听水无声"
-      ],
-      "wrong": [
-        "春去花还在",
-        "疑是地上霜",
-        "鱼戏莲叶间",
-        "举头望明月"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9217,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "古诗文积累",
-      "type": "single",
-      "stem": "「举头望明月」的下一句是？",
-      "correct": [
-        "低头思故乡"
-      ],
-      "wrong": [
-        "疑是地上霜",
-        "春去花还在",
-        "江南可采莲",
-        "床前明月光"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9218,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "古诗文积累",
-      "type": "single",
-      "stem": "「床前明月光，疑是地上（ ）」，（ ）是什么字？",
-      "correct": [
-        "霜"
-      ],
-      "wrong": [
-        "水",
-        "花",
-        "山",
-        "云"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9219,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "古诗文积累",
-      "type": "single",
-      "stem": "「举头望明月，低头思（ ）乡」，（ ）是哪个字？",
-      "correct": [
-        "故"
-      ],
-      "wrong": [
-        "乡",
-        "家",
-        "月",
-        "他"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9220,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "古诗文积累",
-      "type": "single",
-      "stem": "「远看山有色，近听水无（ ）」，（ ）是什么字？",
-      "correct": [
-        "声"
-      ],
-      "wrong": [
-        "天",
-        "云",
-        "雨",
-        "风"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9221,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "古诗文积累",
-      "type": "single",
-      "stem": "「夜来风雨声，花落知多（ ）」，（ ）是哪个字？",
-      "correct": [
-        "少"
-      ],
-      "wrong": [
-        "多",
-        "人",
-        "天",
-        "大"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9222,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "古诗文积累",
-      "type": "single",
-      "stem": "「床前明月光」出自哪首诗？",
-      "correct": [
-        "《静夜思》"
-      ],
-      "wrong": [
-        "《画》",
-        "《江南》",
-        "《小池》",
-        "《风》"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9223,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "古诗文积累",
-      "type": "single",
-      "stem": "「远看山有色」出自哪首诗？",
-      "correct": [
-        "《画》"
-      ],
-      "wrong": [
-        "《江南》",
-        "《风》",
-        "《静夜思》",
-        "《小池》"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9224,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "古诗文积累",
-      "type": "single",
-      "stem": "「小荷才露尖尖角」出自哪首诗？",
-      "correct": [
-        "《小池》"
-      ],
-      "wrong": [
-        "《池上》",
-        "《画》",
-        "《风》",
-        "《江南》"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9225,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "古诗文积累",
-      "type": "single",
-      "stem": "「鱼戏莲叶间」出自哪首诗？",
-      "correct": [
-        "《江南》"
-      ],
-      "wrong": [
-        "《画》",
-        "《风》",
-        "《池上》",
-        "《小池》"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9226,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "笔画笔顺",
-      "type": "single",
-      "stem": "下面哪个字是一笔？",
-      "correct": [
-        "一"
-      ],
-      "wrong": [
-        "二",
-        "三",
-        "十",
-        "口"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9227,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "笔画笔顺",
-      "type": "single",
-      "stem": "下面哪个字是二笔？",
-      "correct": [
-        "人"
-      ],
-      "wrong": [
-        "大",
-        "天",
-        "口",
-        "日"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9228,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "笔画笔顺",
-      "type": "single",
-      "stem": "下面哪个字是三画？",
-      "correct": [
-        "口"
-      ],
-      "wrong": [
-        "日",
-        "目",
-        "二",
-        "十"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9229,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "笔画笔顺",
-      "type": "single",
-      "stem": "下面哪个字是四笔？",
-      "correct": [
-        "日"
-      ],
-      "wrong": [
-        "目",
-        "口",
-        "田",
-        "小"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9230,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "笔画笔顺",
-      "type": "single",
-      "stem": "下面哪个字是五画？",
-      "correct": [
-        "目"
-      ],
-      "wrong": [
-        "日",
-        "口",
-        "天",
-        "木"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9231,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "笔画笔顺",
-      "type": "single",
-      "stem": "下面哪个字是六笔？",
-      "correct": [
-        "有"
-      ],
-      "wrong": [
-        "友",
-        "右",
-        "大",
-        "田"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9232,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "笔画笔顺",
-      "type": "single",
-      "stem": "下面哪个字是七画？",
-      "correct": [
-        "来"
-      ],
-      "wrong": [
-        "米",
-        "天",
-        "木",
-        "白"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9233,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "笔画笔顺",
-      "type": "single",
-      "stem": "下面哪个字是八笔？",
-      "correct": [
-        "林"
-      ],
-      "wrong": [
-        "木",
-        "本",
-        "森",
-        "早"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9234,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "笔画笔顺",
-      "type": "feature",
-      "stem": "下面哪些字是二画？",
-      "correct": [
-        "二",
-        "人",
-        "儿",
-        "八",
-        "十",
-        "力"
-      ],
-      "wrong": [
-        "大",
-        "天",
-        "口",
-        "日"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9235,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "笔画笔顺",
-      "type": "feature",
-      "stem": "下面哪些字是三笔？",
-      "correct": [
-        "三",
-        "上",
-        "下",
-        "口",
-        "大",
-        "小"
-      ],
-      "wrong": [
-        "日",
-        "目",
-        "二",
-        "田"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9236,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "笔画笔顺",
-      "type": "feature",
-      "stem": "下面哪些字是四画？",
-      "correct": [
-        "中",
-        "五",
-        "六",
-        "天",
-        "日",
-        "木"
-      ],
-      "wrong": [
-        "口",
-        "目",
-        "田",
-        "三"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9237,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "笔画笔顺",
-      "type": "feature",
-      "stem": "下面哪些字是五笔？",
-      "correct": [
-        "东",
-        "主",
-        "出",
-        "生",
-        "田",
-        "白"
-      ],
-      "wrong": [
-        "日",
-        "口",
-        "天",
-        "木"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9238,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "笔画笔顺",
-      "type": "feature",
-      "stem": "下面哪些字是六画？",
-      "correct": [
-        "会",
-        "早",
-        "妈",
-        "有",
-        "米",
-        "竹"
-      ],
-      "wrong": [
-        "目",
-        "花",
-        "足",
-        "我"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9239,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "笔画笔顺",
-      "type": "feature",
-      "stem": "下面哪些字是七笔？",
-      "correct": [
-        "你",
-        "坐",
-        "我",
-        "来",
-        "花",
-        "足"
-      ],
-      "wrong": [
-        "会",
-        "早",
-        "妈",
-        "有"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9240,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "笔画笔顺",
-      "type": "feature",
-      "stem": "下面哪些字是八画？",
-      "correct": [
-        "京",
-        "兔",
-        "和",
-        "林",
-        "果",
-        "鱼"
-      ],
-      "wrong": [
-        "你",
-        "坐",
-        "来",
-        "花"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9241,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "笔画笔顺",
-      "type": "feature",
-      "stem": "下面哪些字是九笔？",
-      "correct": [
-        "星",
-        "春",
-        "是",
-        "看",
-        "美",
-        "语"
-      ],
-      "wrong": [
-        "京",
-        "兔",
-        "和",
-        "林"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9242,
+      "id": 9210,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
       "type": "single",
-      "stem": "下面哪个字念 yī？",
+      "stem": "下面什么字念 yī？",
       "correct": [
         "医"
       ],
@@ -237937,12 +237227,12 @@
       }
     },
     {
-      "id": 9243,
+      "id": 9211,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
       "type": "single",
-      "stem": "下面哪个字念 dōng？",
+      "stem": "下面什么字念 dōng？",
       "correct": [
         "冬"
       ],
@@ -237959,34 +237249,12 @@
       }
     },
     {
-      "id": 9244,
+      "id": 9212,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
       "type": "single",
-      "stem": "念 shū 的是哪个字？",
-      "correct": [
-        "叔"
-      ],
-      "wrong": [
-        "树",
-        "数",
-        "暑",
-        "哥"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9245,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "同音字",
-      "type": "single",
-      "stem": "下面哪个字念 jīn？",
+      "stem": "下面什么字念 jīn？",
       "correct": [
         "金"
       ],
@@ -238003,34 +237271,12 @@
       }
     },
     {
-      "id": 9246,
+      "id": 9213,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
       "type": "single",
-      "stem": "下面哪个字念 xìng？",
-      "correct": [
-        "姓"
-      ],
-      "wrong": [
-        "星",
-        "行",
-        "兴",
-        "名"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9247,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "同音字",
-      "type": "single",
-      "stem": "念 yòu 的是哪个字？",
+      "stem": "念 yòu 的是什么字？",
       "correct": [
         "右"
       ],
@@ -238047,12 +237293,12 @@
       }
     },
     {
-      "id": 9248,
+      "id": 9214,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
       "type": "single",
-      "stem": "下面哪个字念 qì？",
+      "stem": "下面什么字念 qì？",
       "correct": [
         "气"
       ],
@@ -238069,12 +237315,12 @@
       }
     },
     {
-      "id": 9249,
+      "id": 9215,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
       "type": "single",
-      "stem": "念 shēng 的是哪个字？",
+      "stem": "念 shēng 的是什么字？",
       "correct": [
         "生"
       ],
@@ -238091,12 +237337,12 @@
       }
     },
     {
-      "id": 9250,
+      "id": 9216,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
       "type": "single",
-      "stem": "下面哪个字念 chén？",
+      "stem": "下面什么字念 chén？",
       "correct": [
         "晨"
       ],
@@ -238113,12 +237359,12 @@
       }
     },
     {
-      "id": 9251,
+      "id": 9217,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
       "type": "single",
-      "stem": "下面哪个字念 qīng？",
+      "stem": "下面什么字念 qīng？",
       "correct": [
         "清"
       ],
@@ -238135,100 +237381,12 @@
       }
     },
     {
-      "id": 9252,
+      "id": 9218,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
       "type": "single",
-      "stem": "下面哪个字念 jīng？",
-      "correct": [
-        "晶"
-      ],
-      "wrong": [
-        "静",
-        "井",
-        "清",
-        "星"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9253,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "同音字",
-      "type": "single",
-      "stem": "下面哪个字念 gōng？",
-      "correct": [
-        "公"
-      ],
-      "wrong": [
-        "共",
-        "空",
-        "红",
-        "分"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9254,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "同音字",
-      "type": "single",
-      "stem": "下面哪个字念 zuò？",
-      "correct": [
-        "座"
-      ],
-      "wrong": [
-        "昨",
-        "左",
-        "怎",
-        "床"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9255,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "同音字",
-      "type": "single",
-      "stem": "下面哪个字念 zhī？",
-      "correct": [
-        "支"
-      ],
-      "wrong": [
-        "纸",
-        "直",
-        "治",
-        "文"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9256,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "同音字",
-      "type": "single",
-      "stem": "下面哪个字念 xī？",
+      "stem": "下面什么字念 xī？",
       "correct": [
         "夕"
       ],
@@ -238245,1297 +237403,7 @@
       }
     },
     {
-      "id": 9257,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "同音字",
-      "type": "single",
-      "stem": "念 shì 的是哪个字？",
-      "correct": [
-        "事"
-      ],
-      "wrong": [
-        "十",
-        "时",
-        "石",
-        "车"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9258,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "加一笔变字",
-      "type": "feature",
-      "stem": "「一」加一笔能组成哪些字？",
-      "correct": [
-        "二",
-        "十",
-        "七",
-        "丁"
-      ],
-      "wrong": [
-        "人",
-        "八",
-        "九",
-        "了"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9259,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "减一笔变字",
-      "type": "feature",
-      "stem": "下面哪些字少一笔是「一」？",
-      "correct": [
-        "二",
-        "十",
-        "七",
-        "丁"
-      ],
-      "wrong": [
-        "人",
-        "八",
-        "九",
-        "了"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9260,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "加一笔变字",
-      "type": "feature",
-      "stem": "「二」加一笔能组成哪些字？",
-      "correct": [
-        "三",
-        "土",
-        "干",
-        "工",
-        "士"
-      ],
-      "wrong": [
-        "上",
-        "下",
-        "万",
-        "千"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9261,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "减一笔变字",
-      "type": "feature",
-      "stem": "下面哪些字少一笔是「二」？",
-      "correct": [
-        "三",
-        "土",
-        "干",
-        "工",
-        "士"
-      ],
-      "wrong": [
-        "上",
-        "下",
-        "万",
-        "千"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9262,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "加一笔变字",
-      "type": "feature",
-      "stem": "「十」加一笔能组成哪些字？",
-      "correct": [
-        "土",
-        "士",
-        "干",
-        "千"
-      ],
-      "wrong": [
-        "三",
-        "上",
-        "大",
-        "下"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9263,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "减一笔变字",
-      "type": "feature",
-      "stem": "下面哪些字少一笔是「十」？",
-      "correct": [
-        "土",
-        "士",
-        "干",
-        "千"
-      ],
-      "wrong": [
-        "三",
-        "上",
-        "大",
-        "下"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9264,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "减一笔变字",
-      "type": "feature",
-      "stem": "下面哪些字少一笔是「日」？",
-      "correct": [
-        "目",
-        "白",
-        "田",
-        "电"
-      ],
-      "wrong": [
-        "石",
-        "禾",
-        "立",
-        "生"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9265,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "反义词",
-      "type": "single",
-      "stem": "和「白」意思相反的字是哪个？",
-      "correct": [
-        "黑"
-      ],
-      "wrong": [
-        "红",
-        "黄",
-        "蓝",
-        "绿"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9266,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "反义词",
-      "type": "single",
-      "stem": "和「小」意思相反的字是哪个？",
-      "correct": [
-        "大"
-      ],
-      "wrong": [
-        "下",
-        "少",
-        "短",
-        "高"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9267,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "反义词",
-      "type": "single",
-      "stem": "和「短」意思相反的字是哪个？",
-      "correct": [
-        "长"
-      ],
-      "wrong": [
-        "大",
-        "小",
-        "多",
-        "高"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9268,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "反义词",
-      "type": "single",
-      "stem": "和「下」意思相反的字是哪个？",
-      "correct": [
-        "上"
-      ],
-      "wrong": [
-        "小",
-        "右",
-        "后",
-        "前"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9269,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "反义词",
-      "type": "single",
-      "stem": "和「晚」意思相反的字是哪个？",
-      "correct": [
-        "早"
-      ],
-      "wrong": [
-        "今",
-        "明",
-        "后",
-        "昨"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9270,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "反义词",
-      "type": "single",
-      "stem": "和「少」意思相反的字是哪个？",
-      "correct": [
-        "多"
-      ],
-      "wrong": [
-        "小",
-        "短",
-        "下",
-        "长"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9271,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "反义词",
-      "type": "single",
-      "stem": "和「近」意思相反的字是哪个？",
-      "correct": [
-        "远"
-      ],
-      "wrong": [
-        "前",
-        "后",
-        "里",
-        "外"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9272,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "反义词",
-      "type": "single",
-      "stem": "和「去」意思相反的字是哪个？",
-      "correct": [
-        "来"
-      ],
-      "wrong": [
-        "关",
-        "无",
-        "下",
-        "上"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9273,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "反义词",
-      "type": "single",
-      "stem": "和「低」意思相反的字是哪个？",
-      "correct": [
-        "高"
-      ],
-      "wrong": [
-        "大",
-        "小",
-        "长",
-        "短"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9274,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "反义词",
-      "type": "single",
-      "stem": "和「关」意思相反的字是哪个？",
-      "correct": [
-        "开"
-      ],
-      "wrong": [
-        "去",
-        "无",
-        "下",
-        "上"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9275,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "反义词",
-      "type": "single",
-      "stem": "和「有」意思相反的字是哪个？",
-      "correct": [
-        "无"
-      ],
-      "wrong": [
-        "多",
-        "来",
-        "上",
-        "少"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9276,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "反义词",
-      "type": "single",
-      "stem": "和「无」意思相反的字是哪个？",
-      "correct": [
-        "有"
-      ],
-      "wrong": [
-        "少",
-        "去",
-        "下",
-        "多"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9277,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "反义词",
-      "type": "single",
-      "stem": "和「左」意思相反的字是哪个？",
-      "correct": [
-        "右"
-      ],
-      "wrong": [
-        "上",
-        "前",
-        "大",
-        "后"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9278,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "反义词",
-      "type": "single",
-      "stem": "和「右」意思相反的字是哪个？",
-      "correct": [
-        "左"
-      ],
-      "wrong": [
-        "下",
-        "后",
-        "小",
-        "前"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9279,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "反义词",
-      "type": "single",
-      "stem": "和「弯」意思相反的字是哪个？",
-      "correct": [
-        "直"
-      ],
-      "wrong": [
-        "长",
-        "短",
-        "大",
-        "高"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9280,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "反义词",
-      "type": "single",
-      "stem": "和「后」意思相反的字是哪个？",
-      "correct": [
-        "前"
-      ],
-      "wrong": [
-        "右",
-        "西",
-        "下",
-        "左"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9281,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "汉语拼音",
-      "type": "pinyin",
-      "stem": "「长」在「长大」里念什么？",
-      "correct": [
-        "zhǎng"
-      ],
-      "wrong": [
-        "cháng",
-        "zhāng",
-        "zhàng"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9282,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "汉语拼音",
-      "type": "pinyin",
-      "stem": "「长」在「长短」里念什么？",
-      "correct": [
-        "cháng"
-      ],
-      "wrong": [
-        "zhǎng",
-        "chāng",
-        "chàng"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9283,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "汉语拼音",
-      "type": "pinyin",
-      "stem": "「乐」在「快乐」里念什么？",
-      "correct": [
-        "lè"
-      ],
-      "wrong": [
-        "yuè",
-        "lào",
-        "yào"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9284,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "汉语拼音",
-      "type": "pinyin",
-      "stem": "「兴」在「高兴」里念什么？",
-      "correct": [
-        "xìng"
-      ],
-      "wrong": [
-        "xīng",
-        "xíng",
-        "xīn"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9285,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "汉语拼音",
-      "type": "pinyin",
-      "stem": "「地」在「大地」里念什么？",
-      "correct": [
-        "dì"
-      ],
-      "wrong": [
-        "de",
-        "dí",
-        "dī"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9286,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "汉语拼音",
-      "type": "pinyin",
-      "stem": "「数」在「数学」里念什么？",
-      "correct": [
-        "shù"
-      ],
-      "wrong": [
-        "shǔ",
-        "sù",
-        "shū"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9287,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "汉语拼音",
-      "type": "pinyin",
-      "stem": "「行」在「行走」里念什么？",
-      "correct": [
-        "xíng"
-      ],
-      "wrong": [
-        "háng",
-        "xìng",
-        "xīng"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9288,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "汉语拼音",
-      "type": "pinyin",
-      "stem": "「觉」在「睡觉」里念什么？",
-      "correct": [
-        "jiào"
-      ],
-      "wrong": [
-        "jué",
-        "jiǎo",
-        "jiāo"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9289,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "汉语拼音",
-      "type": "pinyin",
-      "stem": "「觉」在「觉得」里念什么？",
-      "correct": [
-        "jué"
-      ],
-      "wrong": [
-        "jiào",
-        "jié",
-        "juē"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9290,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "汉语拼音",
-      "type": "pinyin",
-      "stem": "「种」在「种子」里念什么？",
-      "correct": [
-        "zhǒng"
-      ],
-      "wrong": [
-        "zhòng",
-        "zhōng",
-        "chóng"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9291,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "汉语拼音",
-      "type": "pinyin",
-      "stem": "「种」在「种树」里念什么？",
-      "correct": [
-        "zhòng"
-      ],
-      "wrong": [
-        "zhǒng",
-        "zhōng",
-        "chóng"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9292,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "量词搭配",
-      "type": "single",
-      "stem": "一（ ）牛，用哪个字？",
-      "correct": [
-        "头"
-      ],
-      "wrong": [
-        "个",
-        "只",
-        "条",
-        "棵"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9293,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "量词搭配",
-      "type": "single",
-      "stem": "一（ ）树，用哪个字？",
-      "correct": [
-        "棵"
-      ],
-      "wrong": [
-        "个",
-        "只",
-        "头",
-        "条"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9294,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "量词搭配",
-      "type": "single",
-      "stem": "一（ ）石，用哪个字？",
-      "correct": [
-        "块"
-      ],
-      "wrong": [
-        "个",
-        "只",
-        "片",
-        "头"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9295,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "量词搭配",
-      "type": "single",
-      "stem": "一（ ）羊，用哪个字？",
-      "correct": [
-        "只"
-      ],
-      "wrong": [
-        "头",
-        "条",
-        "个",
-        "块"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9296,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "量词搭配",
-      "type": "single",
-      "stem": "一（ ）井，用哪个字？",
-      "correct": [
-        "口"
-      ],
-      "wrong": [
-        "个",
-        "只",
-        "头",
-        "棵"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9297,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "量词搭配",
-      "type": "single",
-      "stem": "一（ ）叶，用哪个字？",
-      "correct": [
-        "片"
-      ],
-      "wrong": [
-        "个",
-        "只",
-        "头",
-        "块"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9298,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "量词搭配",
-      "type": "single",
-      "stem": "一（ ）房，用哪个字？",
-      "correct": [
-        "间"
-      ],
-      "wrong": [
-        "个",
-        "只",
-        "座",
-        "头"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9299,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "近义词",
-      "type": "single",
-      "stem": "和「笑」意思近的词是哪个？",
-      "correct": [
-        "乐"
-      ],
-      "wrong": [
-        "说",
-        "看",
-        "走",
-        "跑"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9300,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "近义词",
-      "type": "single",
-      "stem": "和「喜爱」意思近的词是哪个？",
-      "correct": [
-        "喜欢"
-      ],
-      "wrong": [
-        "长大",
-        "长短",
-        "多少",
-        "难过"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9301,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "近义词",
-      "type": "single",
-      "stem": "和「好看」意思近的词是哪个？",
-      "correct": [
-        "美"
-      ],
-      "wrong": [
-        "大小",
-        "多少",
-        "来去",
-        "难"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9302,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "近义词",
-      "type": "single",
-      "stem": "和「许多」意思近的词是哪个？",
-      "correct": [
-        "很多"
-      ],
-      "wrong": [
-        "大小",
-        "长短",
-        "开关",
-        "一点"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9303,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "近义词",
-      "type": "single",
-      "stem": "和「喜欢」意思近的词是哪个？",
-      "correct": [
-        "喜爱"
-      ],
-      "wrong": [
-        "长大",
-        "多少",
-        "开关",
-        "生气"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9304,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "近义词",
-      "type": "single",
-      "stem": "和「开心」意思近的词是哪个？",
-      "correct": [
-        "欢喜"
-      ],
-      "wrong": [
-        "生气",
-        "大小",
-        "多少",
-        "难过"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9305,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "词语积累",
-      "type": "single",
-      "stem": "亮（ ）的星星，用哪个词？",
-      "correct": [
-        "晶晶"
-      ],
-      "wrong": [
-        "花花",
-        "通通",
-        "闪闪",
-        "白白"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9306,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "词语积累",
-      "type": "single",
-      "stem": "红（ ）的太阳，用哪个词？",
-      "correct": [
-        "通通"
-      ],
-      "wrong": [
-        "晶晶",
-        "花花",
-        "闪闪",
-        "白白"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9307,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "词语积累",
-      "type": "single",
-      "stem": "白（ ）的米饭，用哪个词？",
-      "correct": [
-        "花花"
-      ],
-      "wrong": [
-        "晶晶",
-        "通通",
-        "闪闪",
-        "红红"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9308,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "词语积累",
-      "type": "single",
-      "stem": "（ ）的月儿，用哪个词？",
-      "correct": [
-        "弯弯"
-      ],
-      "wrong": [
-        "晶晶",
-        "花花",
-        "通通",
-        "蓝蓝"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9309,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "词语积累",
-      "type": "single",
-      "stem": "什么东西是弯弯的？",
-      "correct": [
-        "月儿"
-      ],
-      "wrong": [
-        "太阳",
-        "大山",
-        "石头",
-        "房子"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9310,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "词语积累",
-      "type": "single",
-      "stem": "什么东西是闪闪的？",
-      "correct": [
-        "星星"
-      ],
-      "wrong": [
-        "月儿",
-        "白云",
-        "红花",
-        "太阳"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9311,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "词语积累",
-      "type": "single",
-      "stem": "什么东西是蓝蓝的？",
-      "correct": [
-        "天"
-      ],
-      "wrong": [
-        "花",
-        "草",
-        "山",
-        "树"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9312,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "词语积累",
-      "type": "single",
-      "stem": "什么东西是红红的？",
-      "correct": [
-        "花"
-      ],
-      "wrong": [
-        "云",
-        "天",
-        "山",
-        "草"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9313,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "词语积累",
-      "type": "single",
-      "stem": "白白的是什么？",
-      "correct": [
-        "云"
-      ],
-      "wrong": [
-        "日",
-        "月",
-        "山",
-        "水"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9314,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "同音字",
-      "type": "feature",
-      "stem": "下面哪些字念 zuò？",
-      "correct": [
-        "作",
-        "做",
-        "坐",
-        "座"
-      ],
-      "wrong": [
-        "昨",
-        "左",
-        "早"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9315,
+      "id": 9219,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
@@ -239557,82 +237425,12 @@
       }
     },
     {
-      "id": 9316,
+      "id": 9220,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
       "type": "feature",
-      "stem": "下面哪些字念 jīng？",
-      "correct": [
-        "京",
-        "晶",
-        "睛",
-        "经"
-      ],
-      "wrong": [
-        "静",
-        "井",
-        "晴"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9317,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "同音字",
-      "type": "feature",
-      "stem": "下面哪些字念 gōng？",
-      "correct": [
-        "公",
-        "工",
-        "弓",
-        "攻"
-      ],
-      "wrong": [
-        "共",
-        "空",
-        "红"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9318,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "同音字",
-      "type": "single",
-      "stem": "下面哪个字念 yòu？",
-      "correct": [
-        "又"
-      ],
-      "wrong": [
-        "友",
-        "有",
-        "用",
-        "左"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9319,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "同音字",
-      "type": "feature",
-      "stem": "下面哪些字念 zhī？",
+      "stem": "下面什么字念 zhī？",
       "correct": [
         "之",
         "只",
@@ -239652,7 +237450,7 @@
       }
     },
     {
-      "id": 9320,
+      "id": 9221,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
@@ -239673,12 +237471,12 @@
       }
     },
     {
-      "id": 9321,
+      "id": 9222,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
       "type": "feature",
-      "stem": "下面哪些字念 xìng？",
+      "stem": "下面什么字念 xìng？",
       "correct": [
         "兴",
         "姓",
@@ -239697,31 +237495,7 @@
       }
     },
     {
-      "id": 9322,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "同音字",
-      "type": "feature",
-      "stem": "下面哪些字念 shí？",
-      "correct": [
-        "十",
-        "时",
-        "石",
-        "食"
-      ],
-      "wrong": [
-        "事",
-        "是",
-        "诗"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9323,
+      "id": 9223,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "同音字",
@@ -239742,7 +237516,291 @@
       }
     },
     {
-      "id": 9324,
+      "id": 9224,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "识字与写字",
+      "type": "single",
+      "stem": "圆圆的太阳，是什么字？",
+      "correct": [
+        "日"
+      ],
+      "wrong": [
+        "目",
+        "田",
+        "月",
+        "口"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9225,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "识字与写字",
+      "type": "single",
+      "stem": "弯弯的月亮，是什么字？",
+      "correct": [
+        "月"
+      ],
+      "wrong": [
+        "用",
+        "目",
+        "云",
+        "日"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9226,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "识字与写字",
+      "type": "single",
+      "stem": "什么东西是白白的？",
+      "correct": [
+        "云"
+      ],
+      "wrong": [
+        "去",
+        "雨",
+        "白",
+        "山"
+      ],
+      "difficulty": null,
+      "pic": {
+        "assetId": "shared-cloud",
+        "n": 1
+      },
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9227,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "识字与写字",
+      "type": "single",
+      "stem": "什么东西是高高的？",
+      "correct": [
+        "木"
+      ],
+      "wrong": [
+        "禾",
+        "本",
+        "竹",
+        "草"
+      ],
+      "difficulty": null,
+      "pic": {
+        "assetId": "shared-tree",
+        "n": 1
+      },
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9228,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "识字与写字",
+      "type": "single",
+      "stem": "什么东西会飞？",
+      "correct": [
+        "鸟"
+      ],
+      "wrong": [
+        "乌",
+        "鱼",
+        "马",
+        "羊"
+      ],
+      "difficulty": null,
+      "pic": {
+        "assetId": "shared-bird",
+        "n": 1
+      },
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9229,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "识字与写字",
+      "type": "single",
+      "stem": "什么东西在水里游？",
+      "correct": [
+        "鱼"
+      ],
+      "wrong": [
+        "角",
+        "鸟",
+        "虫",
+        "马"
+      ],
+      "difficulty": null,
+      "pic": {
+        "assetId": "shared-fish",
+        "n": 1
+      },
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9230,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "识字与写字",
+      "type": "single",
+      "stem": "什么东西耳朵长？",
+      "correct": [
+        "兔"
+      ],
+      "wrong": [
+        "马",
+        "羊",
+        "牛",
+        "鸡"
+      ],
+      "difficulty": null,
+      "pic": {
+        "assetId": "shared-rabbit",
+        "n": 1
+      },
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9231,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "识字与写字",
+      "type": "single",
+      "stem": "下雨天用什么？",
+      "correct": [
+        "伞"
+      ],
+      "wrong": [
+        "半",
+        "平",
+        "雨",
+        "衣"
+      ],
+      "difficulty": null,
+      "pic": {
+        "assetId": "shared-umbrella",
+        "n": 1
+      },
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9232,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "拼音辨析",
+      "type": "pinyin",
+      "stem": "「妈」念什么？",
+      "correct": [
+        "mā"
+      ],
+      "wrong": [
+        "má",
+        "mǎ",
+        "mà"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9233,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "拼音辨析",
+      "type": "pinyin",
+      "stem": "「爸」念什么？",
+      "correct": [
+        "bà"
+      ],
+      "wrong": [
+        "bā",
+        "bá",
+        "bǎ"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9234,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "拼音辨析",
+      "type": "pinyin",
+      "stem": "「日」念什么？",
+      "correct": [
+        "rì"
+      ],
+      "wrong": [
+        "lí",
+        "lì",
+        "rí"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9235,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "拼音辨析",
+      "type": "pinyin",
+      "stem": "「水」念什么？",
+      "correct": [
+        "shuǐ"
+      ],
+      "wrong": [
+        "shuí",
+        "shuì",
+        "suǐ"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9236,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -239763,7 +237821,7 @@
       }
     },
     {
-      "id": 9325,
+      "id": 9237,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -239784,7 +237842,7 @@
       }
     },
     {
-      "id": 9326,
+      "id": 9238,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -239805,7 +237863,7 @@
       }
     },
     {
-      "id": 9327,
+      "id": 9239,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -239826,7 +237884,7 @@
       }
     },
     {
-      "id": 9328,
+      "id": 9240,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -239847,7 +237905,7 @@
       }
     },
     {
-      "id": 9329,
+      "id": 9241,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -239868,7 +237926,7 @@
       }
     },
     {
-      "id": 9330,
+      "id": 9242,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -239889,7 +237947,7 @@
       }
     },
     {
-      "id": 9331,
+      "id": 9243,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -239910,7 +237968,7 @@
       }
     },
     {
-      "id": 9332,
+      "id": 9244,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -239931,7 +237989,7 @@
       }
     },
     {
-      "id": 9333,
+      "id": 9245,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -239952,7 +238010,7 @@
       }
     },
     {
-      "id": 9334,
+      "id": 9246,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -239973,7 +238031,7 @@
       }
     },
     {
-      "id": 9335,
+      "id": 9247,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -239994,7 +238052,7 @@
       }
     },
     {
-      "id": 9336,
+      "id": 9248,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -240015,7 +238073,7 @@
       }
     },
     {
-      "id": 9337,
+      "id": 9249,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -240036,7 +238094,7 @@
       }
     },
     {
-      "id": 9338,
+      "id": 9250,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -240057,7 +238115,7 @@
       }
     },
     {
-      "id": 9339,
+      "id": 9251,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -240078,7 +238136,7 @@
       }
     },
     {
-      "id": 9340,
+      "id": 9252,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -240099,7 +238157,7 @@
       }
     },
     {
-      "id": 9341,
+      "id": 9253,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -240120,7 +238178,7 @@
       }
     },
     {
-      "id": 9342,
+      "id": 9254,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -240141,7 +238199,7 @@
       }
     },
     {
-      "id": 9343,
+      "id": 9255,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -240162,7 +238220,7 @@
       }
     },
     {
-      "id": 9344,
+      "id": 9256,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -240183,7 +238241,7 @@
       }
     },
     {
-      "id": 9345,
+      "id": 9257,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -240204,7 +238262,7 @@
       }
     },
     {
-      "id": 9346,
+      "id": 9258,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -240225,7 +238283,7 @@
       }
     },
     {
-      "id": 9347,
+      "id": 9259,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -240246,7 +238304,7 @@
       }
     },
     {
-      "id": 9348,
+      "id": 9260,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -240267,7 +238325,7 @@
       }
     },
     {
-      "id": 9349,
+      "id": 9261,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -240288,7 +238346,7 @@
       }
     },
     {
-      "id": 9350,
+      "id": 9262,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -240309,7 +238367,7 @@
       }
     },
     {
-      "id": 9351,
+      "id": 9263,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -240330,12 +238388,12 @@
       }
     },
     {
-      "id": 9352,
+      "id": 9264,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 shān？",
+      "stem": "下面什么字念 shān？",
       "correct": [
         "山"
       ],
@@ -240352,12 +238410,12 @@
       }
     },
     {
-      "id": 9353,
+      "id": 9265,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 sān？",
+      "stem": "下面什么字念 sān？",
       "correct": [
         "三"
       ],
@@ -240374,12 +238432,12 @@
       }
     },
     {
-      "id": 9354,
+      "id": 9266,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 sì？",
+      "stem": "下面什么字念 sì？",
       "correct": [
         "四"
       ],
@@ -240396,56 +238454,12 @@
       }
     },
     {
-      "id": 9355,
+      "id": 9267,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 shí？",
-      "correct": [
-        "十"
-      ],
-      "wrong": [
-        "四",
-        "是",
-        "事",
-        "千"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9356,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "拼音辨析",
-      "type": "single",
-      "stem": "下面哪个字念 shì？",
-      "correct": [
-        "是"
-      ],
-      "wrong": [
-        "四",
-        "十",
-        "什",
-        "时"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9357,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "拼音辨析",
-      "type": "single",
-      "stem": "下面哪个字念 shū？",
+      "stem": "下面什么字念 shū？",
       "correct": [
         "书"
       ],
@@ -240462,12 +238476,12 @@
       }
     },
     {
-      "id": 9358,
+      "id": 9268,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 chī？",
+      "stem": "下面什么字念 chī？",
       "correct": [
         "吃"
       ],
@@ -240484,12 +238498,12 @@
       }
     },
     {
-      "id": 9359,
+      "id": 9269,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 cǎo？",
+      "stem": "下面什么字念 cǎo？",
       "correct": [
         "草"
       ],
@@ -240506,12 +238520,12 @@
       }
     },
     {
-      "id": 9360,
+      "id": 9270,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 chū？",
+      "stem": "下面什么字念 chū？",
       "correct": [
         "出"
       ],
@@ -240528,12 +238542,12 @@
       }
     },
     {
-      "id": 9361,
+      "id": 9271,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 zhōng？",
+      "stem": "下面什么字念 zhōng？",
       "correct": [
         "中"
       ],
@@ -240550,34 +238564,12 @@
       }
     },
     {
-      "id": 9362,
+      "id": 9272,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 shēng？",
-      "correct": [
-        "生"
-      ],
-      "wrong": [
-        "身",
-        "什",
-        "森",
-        "牛"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "batch": "1.22",
-        "lowPure": true
-      }
-    },
-    {
-      "id": 9363,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "拼音辨析",
-      "type": "single",
-      "stem": "下面哪个字念 shēn？",
+      "stem": "下面什么字念 shēn？",
       "correct": [
         "身"
       ],
@@ -240594,12 +238586,12 @@
       }
     },
     {
-      "id": 9364,
+      "id": 9273,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 xīng？",
+      "stem": "下面什么字念 xīng？",
       "correct": [
         "星"
       ],
@@ -240616,12 +238608,12 @@
       }
     },
     {
-      "id": 9365,
+      "id": 9274,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 xīn？",
+      "stem": "下面什么字念 xīn？",
       "correct": [
         "心"
       ],
@@ -240638,12 +238630,12 @@
       }
     },
     {
-      "id": 9366,
+      "id": 9275,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 lín？",
+      "stem": "下面什么字念 lín？",
       "correct": [
         "林"
       ],
@@ -240660,12 +238652,12 @@
       }
     },
     {
-      "id": 9367,
+      "id": 9276,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 líng？",
+      "stem": "下面什么字念 líng？",
       "correct": [
         "铃"
       ],
@@ -240682,12 +238674,12 @@
       }
     },
     {
-      "id": 9368,
+      "id": 9277,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 nǐ？",
+      "stem": "下面什么字念 nǐ？",
       "correct": [
         "你"
       ],
@@ -240704,12 +238696,12 @@
       }
     },
     {
-      "id": 9369,
+      "id": 9278,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 lǐ？",
+      "stem": "下面什么字念 lǐ？",
       "correct": [
         "李"
       ],
@@ -240726,12 +238718,12 @@
       }
     },
     {
-      "id": 9370,
+      "id": 9279,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 lán？",
+      "stem": "下面什么字念 lán？",
       "correct": [
         "蓝"
       ],
@@ -240748,12 +238740,12 @@
       }
     },
     {
-      "id": 9371,
+      "id": 9280,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 nán？",
+      "stem": "下面什么字念 nán？",
       "correct": [
         "男"
       ],
@@ -240770,12 +238762,12 @@
       }
     },
     {
-      "id": 9372,
+      "id": 9281,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 niú？",
+      "stem": "下面什么字念 niú？",
       "correct": [
         "牛"
       ],
@@ -240792,12 +238784,12 @@
       }
     },
     {
-      "id": 9373,
+      "id": 9282,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 liú？",
+      "stem": "下面什么字念 liú？",
       "correct": [
         "流"
       ],
@@ -240814,12 +238806,12 @@
       }
     },
     {
-      "id": 9374,
+      "id": 9283,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 nǎi？",
+      "stem": "下面什么字念 nǎi？",
       "correct": [
         "奶"
       ],
@@ -240836,12 +238828,12 @@
       }
     },
     {
-      "id": 9375,
+      "id": 9284,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "single",
-      "stem": "下面哪个字念 lái？",
+      "stem": "下面什么字念 lái？",
       "correct": [
         "来"
       ],
@@ -240858,7 +238850,7 @@
       }
     },
     {
-      "id": 9376,
+      "id": 9285,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -240880,12 +238872,12 @@
       }
     },
     {
-      "id": 9377,
+      "id": 9286,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "feature",
-      "stem": "下面哪些字念 shì？",
+      "stem": "下面什么字念 shì？",
       "correct": [
         "事",
         "士",
@@ -240904,12 +238896,12 @@
       }
     },
     {
-      "id": 9378,
+      "id": 9287,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "feature",
-      "stem": "下面哪些字念 hé？",
+      "stem": "下面什么字念 hé？",
       "correct": [
         "河",
         "禾",
@@ -240928,12 +238920,12 @@
       }
     },
     {
-      "id": 9379,
+      "id": 9288,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "feature",
-      "stem": "下面哪些字念 xiàng？",
+      "stem": "下面什么字念 xiàng？",
       "correct": [
         "像",
         "向",
@@ -240952,12 +238944,12 @@
       }
     },
     {
-      "id": 9380,
+      "id": 9289,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "feature",
-      "stem": "下面哪些字念 jī？",
+      "stem": "下面什么字念 jī？",
       "correct": [
         "机",
         "鸡",
@@ -240976,12 +238968,12 @@
       }
     },
     {
-      "id": 9381,
+      "id": 9290,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
       "type": "feature",
-      "stem": "下面哪些字念 jiào？",
+      "stem": "下面什么字念 jiào？",
       "correct": [
         "叫",
         "教",
@@ -241000,7 +238992,7 @@
       }
     },
     {
-      "id": 9382,
+      "id": 9291,
       "grade": 1,
       "subject": "chinese",
       "knowledge": "拼音辨析",
@@ -241013,6 +239005,1315 @@
         "yù",
         "yú",
         "yū"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9292,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "汉语拼音",
+      "type": "pinyin",
+      "stem": "「长」在「长大」里念什么？",
+      "correct": [
+        "zhǎng"
+      ],
+      "wrong": [
+        "cháng",
+        "zhāng",
+        "zhàng"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9293,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "汉语拼音",
+      "type": "pinyin",
+      "stem": "「长」在「长短」里念什么？",
+      "correct": [
+        "cháng"
+      ],
+      "wrong": [
+        "zhǎng",
+        "chāng",
+        "chàng"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9294,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "汉语拼音",
+      "type": "pinyin",
+      "stem": "「乐」在「快乐」里念什么？",
+      "correct": [
+        "lè"
+      ],
+      "wrong": [
+        "yuè",
+        "lào",
+        "yào"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9295,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "汉语拼音",
+      "type": "pinyin",
+      "stem": "「兴」在「高兴」里念什么？",
+      "correct": [
+        "xìng"
+      ],
+      "wrong": [
+        "xīng",
+        "xíng",
+        "xīn"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9296,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "汉语拼音",
+      "type": "pinyin",
+      "stem": "「地」在「大地」里念什么？",
+      "correct": [
+        "dì"
+      ],
+      "wrong": [
+        "de",
+        "dí",
+        "dī"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9297,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "汉语拼音",
+      "type": "pinyin",
+      "stem": "「数」在「数学」里念什么？",
+      "correct": [
+        "shù"
+      ],
+      "wrong": [
+        "shǔ",
+        "sù",
+        "shū"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9298,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "汉语拼音",
+      "type": "pinyin",
+      "stem": "「行」在「行走」里念什么？",
+      "correct": [
+        "xíng"
+      ],
+      "wrong": [
+        "háng",
+        "xìng",
+        "xīng"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9299,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "汉语拼音",
+      "type": "pinyin",
+      "stem": "「觉」在「睡觉」里念什么？",
+      "correct": [
+        "jiào"
+      ],
+      "wrong": [
+        "jué",
+        "jiǎo",
+        "jiāo"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9300,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "汉语拼音",
+      "type": "pinyin",
+      "stem": "「觉」在「觉得」里念什么？",
+      "correct": [
+        "jué"
+      ],
+      "wrong": [
+        "jiào",
+        "jié",
+        "juē"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9301,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "汉语拼音",
+      "type": "pinyin",
+      "stem": "「种」在「种子」里念什么？",
+      "correct": [
+        "zhǒng"
+      ],
+      "wrong": [
+        "zhòng",
+        "zhōng",
+        "chóng"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9302,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "汉语拼音",
+      "type": "pinyin",
+      "stem": "「种」在「种树」里念什么？",
+      "correct": [
+        "zhòng"
+      ],
+      "wrong": [
+        "zhǒng",
+        "zhōng",
+        "chóng"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9303,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "single",
+      "stem": "「床前明月光」的下一句是？",
+      "correct": [
+        "疑是地上霜"
+      ],
+      "wrong": [
+        "举头望明月",
+        "春去花还在",
+        "江南可采莲",
+        "低头思故乡"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9304,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "single",
+      "stem": "「疑是地上霜」的下一句是？",
+      "correct": [
+        "举头望明月"
+      ],
+      "wrong": [
+        "床前明月光",
+        "低头思故乡",
+        "近听水无声",
+        "春去花还在"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9305,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "single",
+      "stem": "「远看山有色」的下一句是？",
+      "correct": [
+        "近听水无声"
+      ],
+      "wrong": [
+        "春去花还在",
+        "疑是地上霜",
+        "鱼戏莲叶间",
+        "举头望明月"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9306,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "single",
+      "stem": "「举头望明月」的下一句是？",
+      "correct": [
+        "低头思故乡"
+      ],
+      "wrong": [
+        "疑是地上霜",
+        "春去花还在",
+        "江南可采莲",
+        "床前明月光"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9307,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "single",
+      "stem": "「床前明月光，疑是地上（ ）」，（ ）是什么字？",
+      "correct": [
+        "霜"
+      ],
+      "wrong": [
+        "水",
+        "花",
+        "山",
+        "云"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9308,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "single",
+      "stem": "「举头望明月，低头思（ ）乡」，（ ）是什么字？",
+      "correct": [
+        "故"
+      ],
+      "wrong": [
+        "乡",
+        "家",
+        "月",
+        "他"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9309,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "single",
+      "stem": "「远看山有色，近听水无（ ）」，（ ）是什么字？",
+      "correct": [
+        "声"
+      ],
+      "wrong": [
+        "天",
+        "云",
+        "雨",
+        "风"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9310,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "single",
+      "stem": "「夜来风雨声，花落知多（ ）」，（ ）是什么字？",
+      "correct": [
+        "少"
+      ],
+      "wrong": [
+        "多",
+        "人",
+        "天",
+        "大"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9311,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "single",
+      "stem": "「床前明月光」出自什么诗？",
+      "correct": [
+        "《静夜思》"
+      ],
+      "wrong": [
+        "《画》",
+        "《江南》",
+        "《小池》",
+        "《风》"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9312,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "single",
+      "stem": "「远看山有色」出自什么诗？",
+      "correct": [
+        "《画》"
+      ],
+      "wrong": [
+        "《江南》",
+        "《风》",
+        "《静夜思》",
+        "《小池》"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9313,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "single",
+      "stem": "「小荷才露尖尖角」出自什么诗？",
+      "correct": [
+        "《小池》"
+      ],
+      "wrong": [
+        "《池上》",
+        "《画》",
+        "《风》",
+        "《江南》"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9314,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "single",
+      "stem": "「鱼戏莲叶间」出自什么诗？",
+      "correct": [
+        "《江南》"
+      ],
+      "wrong": [
+        "《画》",
+        "《风》",
+        "《池上》",
+        "《小池》"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9315,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "single",
+      "stem": "和「白」意思相反的字是什么？",
+      "correct": [
+        "黑"
+      ],
+      "wrong": [
+        "红",
+        "黄",
+        "蓝",
+        "绿"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9316,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "single",
+      "stem": "和「小」意思相反的字是什么？",
+      "correct": [
+        "大"
+      ],
+      "wrong": [
+        "下",
+        "少",
+        "短",
+        "高"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9317,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "single",
+      "stem": "和「短」意思相反的字是什么？",
+      "correct": [
+        "长"
+      ],
+      "wrong": [
+        "大",
+        "小",
+        "多",
+        "高"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9318,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "single",
+      "stem": "和「下」意思相反的字是什么？",
+      "correct": [
+        "上"
+      ],
+      "wrong": [
+        "小",
+        "右",
+        "后",
+        "前"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9319,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "single",
+      "stem": "和「晚」意思相反的字是什么？",
+      "correct": [
+        "早"
+      ],
+      "wrong": [
+        "今",
+        "明",
+        "后",
+        "昨"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9320,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "single",
+      "stem": "和「少」意思相反的字是什么？",
+      "correct": [
+        "多"
+      ],
+      "wrong": [
+        "小",
+        "短",
+        "下",
+        "长"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9321,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "single",
+      "stem": "和「近」意思相反的字是什么？",
+      "correct": [
+        "远"
+      ],
+      "wrong": [
+        "前",
+        "后",
+        "里",
+        "外"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9322,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "single",
+      "stem": "和「去」意思相反的字是什么？",
+      "correct": [
+        "来"
+      ],
+      "wrong": [
+        "关",
+        "无",
+        "下",
+        "上"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9323,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "single",
+      "stem": "和「低」意思相反的字是什么？",
+      "correct": [
+        "高"
+      ],
+      "wrong": [
+        "大",
+        "小",
+        "长",
+        "短"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9324,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "single",
+      "stem": "和「关」意思相反的字是什么？",
+      "correct": [
+        "开"
+      ],
+      "wrong": [
+        "去",
+        "无",
+        "下",
+        "上"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9325,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "single",
+      "stem": "和「有」意思相反的字是什么？",
+      "correct": [
+        "无"
+      ],
+      "wrong": [
+        "多",
+        "来",
+        "上",
+        "少"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9326,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "single",
+      "stem": "和「无」意思相反的字是什么？",
+      "correct": [
+        "有"
+      ],
+      "wrong": [
+        "少",
+        "去",
+        "下",
+        "多"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9327,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "single",
+      "stem": "和「左」意思相反的字是什么？",
+      "correct": [
+        "右"
+      ],
+      "wrong": [
+        "上",
+        "前",
+        "大",
+        "后"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9328,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "single",
+      "stem": "和「右」意思相反的字是什么？",
+      "correct": [
+        "左"
+      ],
+      "wrong": [
+        "下",
+        "后",
+        "小",
+        "前"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9329,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "single",
+      "stem": "和「弯」意思相反的字是什么？",
+      "correct": [
+        "直"
+      ],
+      "wrong": [
+        "长",
+        "短",
+        "大",
+        "高"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9330,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "single",
+      "stem": "和「后」意思相反的字是什么？",
+      "correct": [
+        "前"
+      ],
+      "wrong": [
+        "右",
+        "西",
+        "下",
+        "左"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9331,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "量词搭配",
+      "type": "single",
+      "stem": "一（ ）牛，用什么字？",
+      "correct": [
+        "头"
+      ],
+      "wrong": [
+        "个",
+        "只",
+        "条",
+        "棵"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9332,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "量词搭配",
+      "type": "single",
+      "stem": "一（ ）树，用什么字？",
+      "correct": [
+        "棵"
+      ],
+      "wrong": [
+        "个",
+        "只",
+        "头",
+        "条"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9333,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "量词搭配",
+      "type": "single",
+      "stem": "一（ ）石，用什么字？",
+      "correct": [
+        "块"
+      ],
+      "wrong": [
+        "个",
+        "只",
+        "片",
+        "头"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9334,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "量词搭配",
+      "type": "single",
+      "stem": "一（ ）羊，用什么字？",
+      "correct": [
+        "只"
+      ],
+      "wrong": [
+        "头",
+        "条",
+        "个",
+        "块"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9335,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "量词搭配",
+      "type": "single",
+      "stem": "一（ ）井，用什么字？",
+      "correct": [
+        "口"
+      ],
+      "wrong": [
+        "个",
+        "只",
+        "头",
+        "棵"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9336,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "量词搭配",
+      "type": "single",
+      "stem": "一（ ）叶，用什么字？",
+      "correct": [
+        "片"
+      ],
+      "wrong": [
+        "个",
+        "只",
+        "头",
+        "块"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9337,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "量词搭配",
+      "type": "single",
+      "stem": "一（ ）房，用什么字？",
+      "correct": [
+        "间"
+      ],
+      "wrong": [
+        "个",
+        "只",
+        "座",
+        "头"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9338,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "近义词",
+      "type": "single",
+      "stem": "和「笑」意思近的词是什么？",
+      "correct": [
+        "乐"
+      ],
+      "wrong": [
+        "说",
+        "看",
+        "走",
+        "跑"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9339,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "近义词",
+      "type": "single",
+      "stem": "和「喜爱」意思近的词是什么？",
+      "correct": [
+        "喜欢"
+      ],
+      "wrong": [
+        "长大",
+        "长短",
+        "多少",
+        "难过"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9340,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "近义词",
+      "type": "single",
+      "stem": "和「好看」意思近的词是什么？",
+      "correct": [
+        "美"
+      ],
+      "wrong": [
+        "大小",
+        "多少",
+        "来去",
+        "难"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9341,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "近义词",
+      "type": "single",
+      "stem": "和「许多」意思近的词是什么？",
+      "correct": [
+        "很多"
+      ],
+      "wrong": [
+        "大小",
+        "长短",
+        "开关",
+        "一点"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9342,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "近义词",
+      "type": "single",
+      "stem": "和「喜欢」意思近的词是什么？",
+      "correct": [
+        "喜爱"
+      ],
+      "wrong": [
+        "长大",
+        "多少",
+        "开关",
+        "生气"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9343,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "近义词",
+      "type": "single",
+      "stem": "和「开心」意思近的词是什么？",
+      "correct": [
+        "欢喜"
+      ],
+      "wrong": [
+        "生气",
+        "大小",
+        "多少",
+        "难过"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9344,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "词语积累",
+      "type": "single",
+      "stem": "亮（ ）的星星，用什么词？",
+      "correct": [
+        "晶晶"
+      ],
+      "wrong": [
+        "花花",
+        "通通",
+        "闪闪",
+        "白白"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9345,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "词语积累",
+      "type": "single",
+      "stem": "红（ ）的太阳，用什么词？",
+      "correct": [
+        "通通"
+      ],
+      "wrong": [
+        "晶晶",
+        "花花",
+        "闪闪",
+        "白白"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9346,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "词语积累",
+      "type": "single",
+      "stem": "白（ ）的米饭，用什么词？",
+      "correct": [
+        "花花"
+      ],
+      "wrong": [
+        "晶晶",
+        "通通",
+        "闪闪",
+        "红红"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9347,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "词语积累",
+      "type": "single",
+      "stem": "（ ）的月儿，用什么词？",
+      "correct": [
+        "弯弯"
+      ],
+      "wrong": [
+        "晶晶",
+        "花花",
+        "通通",
+        "蓝蓝"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9348,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "词语积累",
+      "type": "single",
+      "stem": "什么东西是弯弯的？",
+      "correct": [
+        "月儿"
+      ],
+      "wrong": [
+        "太阳",
+        "大山",
+        "石头",
+        "房子"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9349,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "词语积累",
+      "type": "single",
+      "stem": "什么东西是闪闪的？",
+      "correct": [
+        "星星"
+      ],
+      "wrong": [
+        "月儿",
+        "白云",
+        "红花",
+        "太阳"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9350,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "词语积累",
+      "type": "single",
+      "stem": "什么东西是蓝蓝的？",
+      "correct": [
+        "天"
+      ],
+      "wrong": [
+        "花",
+        "草",
+        "山",
+        "树"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "batch": "1.22",
+        "lowPure": true
+      }
+    },
+    {
+      "id": 9351,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "词语积累",
+      "type": "single",
+      "stem": "什么东西是红红的？",
+      "correct": [
+        "花"
+      ],
+      "wrong": [
+        "云",
+        "天",
+        "山",
+        "草"
       ],
       "difficulty": null,
       "legacy": {
