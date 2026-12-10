@@ -1666,7 +1666,8 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.52',         // 1.52 = 游戏实时文字统一思源黑体
+  VERSION: '1.53',         // 1.53 = 题干显示题库 ID，支持配置关闭
+  SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
@@ -3021,9 +3022,18 @@ const Game = {
       if (img) { area.appendChild(img); area.hidden = false; }
     }
     const pic = q?.pic;
-    if (!pic || !BANK_IMAGES.has(pic.assetId)) { fitStemText(el, q?.stem); return; }
+    // 编号只参与展示和测宽，不改动题库题干、语音或抽题去重依据。
+    const prefix = CFG.SHOW_QUESTION_ID && q?.id != null ? `Q${q.id} ` : '';
+    const displayStem = prefix + (q?.stem ?? '');
+    if (!pic || !BANK_IMAGES.has(pic.assetId)) { fitStemText(el, displayStem); return; }
 
     el.textContent = '';
+    if (prefix) {
+      const id = document.createElement('span');
+      id.className = 'stemId';
+      id.textContent = prefix;
+      el.appendChild(id);
+    }
     const appendGroup = group => {
       const pics = document.createElement('span');
       pics.className = 'stemPics';
@@ -3041,8 +3051,9 @@ const Game = {
     }
     const tail = document.createElement('span');
     tail.className = 'stemTail';
-    const maxW = 700 - (pic.n + (b?.n || 0)) * 38 - (b ? 60 : 0) - 24;
     setFitFont(22);
+    const idWidth = FIT_CANVAS.measureText(prefix).width;
+    const maxW = 700 - (pic.n + (b?.n || 0)) * 38 - (b ? 60 : 0) - 24 - idWidth;
     const stacked = FIT_CANVAS.measureText(normStemText(q.stem)).width > maxW;
     el.classList.toggle('stemStacked', stacked);
     fitStemText(tail, q.stem, stacked ? 700 : maxW);

@@ -22,6 +22,18 @@ function create() {
   const game = {...methods, P:3, state:'DROP', round:0, answered:[false,false,false], jumpAt:[-9999,-9999,-9999], blocks, correctPos:[0,2], moods:['idle','idle','idle'], revealed:true, applyAnswer:(i,c)=>calls.push([i,c])};
   return {game,timers,calls,setNow:n=>{now=n;}};
 }
+test('题干编号开关覆盖文字题和数图题且不修改原题',()=>{
+  const make=()=>({children:[],textContent:'',hidden:false,classList:{remove(){},toggle(){}},appendChild(child){this.children.push(child);}});
+  const el=make(),area=make(),cfg={SHOW_QUESTION_ID:true};
+  const context={CFG:cfg,$:id=>id==='qStem'?el:area,BANK_IMAGES:new Set(['apple']),document:{createElement:make},makeBankImage:()=>make(),fitStemText:(target,text)=>{target.textContent=text;},setFitFont(){},FIT_CANVAS:{measureText:s=>({width:s.length*10})},normStemText:s=>s};
+  const render=vm.runInNewContext(`({${method('renderStem')}}).renderStem`,context);
+  const text={id:123,stem:'题目？'};render(text);assert.equal(el.textContent,'Q123 题目？');assert.equal(text.stem,'题目？');
+  cfg.SHOW_QUESTION_ID=false;render(text);assert.equal(el.textContent,'题目？');
+  cfg.SHOW_QUESTION_ID=true;el.children=[];render({id:456,stem:'几个？',pic:{assetId:'apple',n:2}});assert.equal(el.children[0].textContent,'Q456 ');
+  cfg.SHOW_QUESTION_ID=false;el.children=[];render({id:456,stem:'几个？',pic:{assetId:'apple',n:2}});assert.notEqual(el.children[0].textContent,'Q456 ');
+  assert.match(source,/SHOW_QUESTION_ID:\s*true/);
+});
+
 test('最后时刻起跳在到时后仍完成撞击计分',()=>{
   const h=create(),g=h.game; h.setNow(15900); g.onJump(1,15900); h.setNow(16000); g.settle();
   assert.equal(h.timers[0].ms,300); assert.equal(g.fallAt,19000); assert.equal(g.fallEnd,19500); h.timers[0].fn();
