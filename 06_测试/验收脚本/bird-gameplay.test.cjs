@@ -27,11 +27,14 @@ test('题干编号开关覆盖文字题和数图题且不修改原题',()=>{
   const el=make(),area=make(),cfg={SHOW_QUESTION_ID:true};
   const context={CFG:cfg,$:id=>id==='qStem'?el:area,BANK_IMAGES:new Set(['apple']),document:{createElement:make},makeBankImage:()=>make(),fitStemText:(target,text)=>{target.textContent=text;},setFitFont(){},FIT_CANVAS:{measureText:s=>({width:s.length*10})},normStemText:s=>s};
   const render=vm.runInNewContext(`({${method('renderStem')}}).renderStem`,context);
-  const text={id:123,stem:'题目？'};render(text);assert.equal(el.textContent,'Q123 题目？');assert.equal(text.stem,'题目？');
-  cfg.SHOW_QUESTION_ID=false;render(text);assert.equal(el.textContent,'题目？');
+  const text={id:123,stem:'题目？'};render(text);assert.equal(el.children[0].textContent,'Q123 ');assert.equal(el.children[1].textContent,'题目？');assert.equal(text.stem,'题目？');
+  cfg.SHOW_QUESTION_ID=false;el.children=[];render(text);assert.equal(el.children[0].textContent,'题目？');
   cfg.SHOW_QUESTION_ID=true;el.children=[];render({id:456,stem:'几个？',pic:{assetId:'apple',n:2}});assert.equal(el.children[0].textContent,'Q456 ');
   cfg.SHOW_QUESTION_ID=false;el.children=[];render({id:456,stem:'几个？',pic:{assetId:'apple',n:2}});assert.notEqual(el.children[0].textContent,'Q456 ');
   assert.match(source,/SHOW_QUESTION_ID:\s*true/);
+  assert.match(source,/#qStem \.stemId\{font-size:20px/);
+  assert.ok(source.indexOf('<div id="questionBar">') < source.indexOf('<canvas id="birdLayer"'));
+  assert.ok(source.indexOf('<canvas id="birdLayer"') < source.indexOf('<div id="blocks">'));
 });
 
 test('最后时刻起跳在到时后仍完成撞击计分',()=>{

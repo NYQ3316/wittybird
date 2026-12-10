@@ -24,6 +24,7 @@ html,body{margin:0;height:100%;background:#0b1a2e;overflow:hidden;font-family:va
 body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，避免手机地址栏收放导致画面跳动 */
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center}
 #scene{position:absolute;left:0;top:0;width:1280px;height:720px}
+#birdLayer{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none}
 #ui{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none}
 
 /* PAGE-07：正式题匣与计分组件，图片仅在进入对局后启用。 */
@@ -70,6 +71,7 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 #qRound{font-size:18px;color:#0c447c;font-weight:500;letter-spacing:1px}
 #qStem{font-size:46px;color:#042c53;font-weight:700;margin-top:6px;text-shadow:0 2px 0 #fff;min-height:60px;white-space:nowrap} /* 题干一律单行，字号由 fitStemText 自适应 */
 /* 数图：通常与题干并排，两组数量较多时把题干放到下一行，始终显示每个图形。 */
+#qStem .stemId{font-size:20px;line-height:1;white-space:pre;flex:none;vertical-align:middle}
 #qStem .stemPics{display:inline-block;vertical-align:middle;margin-right:12px}
 #qStem .stemIcon{display:inline-block;width:52px;height:52px;object-fit:contain;vertical-align:middle;margin-right:2px}
 #qStem .stemTail{display:inline-block;vertical-align:middle}
@@ -342,6 +344,7 @@ body.touch.portrait #rotateHint{display:flex}
       <div id="quizWindow"><div id="quizPaper"><div id="qStem"></div><div id="qStemImage" hidden></div></div><div id="timeTrack"><div id="timeFill"></div></div></div>
       <div id="noCorrectHint" hidden><img alt=""><span>本轮没有正确答案</span></div>
     </div>
+    <canvas id="birdLayer" width="1280" height="720"></canvas>
     <div id="blocks"></div>
     <!-- 1.1 关卡过场：只有"进关"才停 2.6s（暗场 + 关卡名 + 新地点 + 一句过场话），普通轮直接切题 -->
     <div id="rcMask"></div>
@@ -1666,7 +1669,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.53',         // 1.53 = 题干显示题库 ID，支持配置关闭
+  VERSION: '1.54',         // 1.54 = 调整角色层级及题号固定字号
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
@@ -1739,7 +1742,9 @@ const SCENES = [
 
 /* ---------- DOM 引用 ---------- */
 const $ = id => document.getElementById(id);
-const scene = $('scene'), ctx = scene.getContext('2d');
+const scene = $('scene');
+let ctx = scene.getContext('2d');
+const birdCtx = $('birdLayer').getContext('2d');
 const blocksEl = $('blocks'), scoreLayer = $('scoreLayer'), keyLayer = $('keyLayer'), floatLayer = $('floatLayer');
 
 /* ---------- 自适应缩放 ---------- */
@@ -3024,15 +3029,21 @@ const Game = {
     const pic = q?.pic;
     // 编号只参与展示和测宽，不改动题库题干、语音或抽题去重依据。
     const prefix = CFG.SHOW_QUESTION_ID && q?.id != null ? `Q${q.id} ` : '';
-    const displayStem = prefix + (q?.stem ?? '');
-    if (!pic || !BANK_IMAGES.has(pic.assetId)) { fitStemText(el, displayStem); return; }
-
+    const displayStem = q?.stem ?? '';
+    setFitFont(20);
+    const idWidth = FIT_CANVAS.measureText(prefix).width;
     el.textContent = '';
     if (prefix) {
       const id = document.createElement('span');
       id.className = 'stemId';
       id.textContent = prefix;
       el.appendChild(id);
+    }
+    if (!pic || !BANK_IMAGES.has(pic.assetId)) {
+      const text = document.createElement('span');
+      fitStemText(text, displayStem, 700 - idWidth);
+      el.appendChild(text);
+      return;
     }
     const appendGroup = group => {
       const pics = document.createElement('span');
@@ -3052,7 +3063,6 @@ const Game = {
     const tail = document.createElement('span');
     tail.className = 'stemTail';
     setFitFont(22);
-    const idWidth = FIT_CANVAS.measureText(prefix).width;
     const maxW = 700 - (pic.n + (b?.n || 0)) * 38 - (b ? 60 : 0) - 24 - idWidth;
     const stacked = FIT_CANVAS.measureText(normStemText(q.stem)).width > maxW;
     el.classList.toggle('stemStacked', stacked);
@@ -4012,6 +4022,8 @@ const Game = {
 
   /* ---------- 绘制背景与动物（Canvas） ---------- */
   renderScene(now) {
+    // 独立透明角色层夹在题板与答案之间；结算等状态仍使用原场景画布。
+    birdCtx.clearRect(0, 0, CFG.W, CFG.H);
     const c = ctx;
     // 1.2 冠军表演期间接管整个画面：结算页此时是 dimmed（透明但占位），看到的正是这一层
     if (this.finale) { this.drawFinale(now); return; }
@@ -4123,9 +4135,15 @@ const Game = {
     if (this.state !== 'MENU' && this.state !== 'OPENING' && this.state !== 'LOADING') {
       const a = this.animalAlpha(now);
       if (a > 0.01) {
-        c.globalAlpha = a;
-        for (let i=0;i<this.P;i++) this.drawAnimal(i, now);
-        c.globalAlpha = 1;
+        const previous = ctx;
+        ctx = birdCtx;
+        try {
+          birdCtx.globalAlpha = a;
+          for (let i=0;i<this.P;i++) this.drawAnimal(i, now);
+        } finally {
+          birdCtx.globalAlpha = 1;
+          ctx = previous;
+        }
       }
     }
   },
