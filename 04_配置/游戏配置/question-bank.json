@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "bankVersion": "2026-12-10.6",
+  "bankVersion": "2026-12-10.7",
   "questions": [
     {
       "id": 1,
@@ -205097,7 +205097,7 @@
         "小鱼",
         "鸭子",
         "青蛙",
-        "小船"
+        "乌龟"
       ],
       "wrong": [
         "小鸟",
@@ -205305,27 +205305,6 @@
         "打",
         "明",
         "花"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "lowPure": true
-      }
-    },
-    {
-      "id": 7633,
-      "grade": 1,
-      "subject": "chinese",
-      "knowledge": "排队问题",
-      "type": "single",
-      "stem": "小朋友排队，小明从前面数是第 5 个，从后面数是第 4 个，一共几人？",
-      "correct": [
-        "8"
-      ],
-      "wrong": [
-        "7",
-        "9",
-        "10",
-        "5"
       ],
       "difficulty": null,
       "legacy": {
@@ -240035,6 +240014,1206 @@
       "legacy": {
         "batch": "1.22",
         "lowPure": true
+      }
+    },
+    {
+      "id": 9352,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么不是水果？",
+      "correct": [
+        "白菜"
+      ],
+      "wrong": [
+        "苹果",
+        "西瓜",
+        "香蕉",
+        "梨"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9353,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么不是动物？",
+      "correct": [
+        "石头"
+      ],
+      "wrong": [
+        "小猫",
+        "小狗",
+        "小鱼",
+        "小鸟"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9354,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么不是颜色？",
+      "correct": [
+        "桌子"
+      ],
+      "wrong": [
+        "红色",
+        "黄色",
+        "白色",
+        "黑色"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9355,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么不是学习用的？",
+      "correct": [
+        "苹果"
+      ],
+      "wrong": [
+        "铅笔",
+        "书包",
+        "本子",
+        "尺子"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9356,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么不是在水里的？",
+      "correct": [
+        "小鸟"
+      ],
+      "wrong": [
+        "小鱼",
+        "鸭子",
+        "青蛙",
+        "小船"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9357,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么不是在天上？",
+      "correct": [
+        "石头"
+      ],
+      "wrong": [
+        "太阳",
+        "月亮",
+        "白云",
+        "星星"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9358,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "动物本领",
+      "type": "single",
+      "stem": "小鸟的本领是什么？",
+      "correct": [
+        "会飞"
+      ],
+      "wrong": [
+        "会游",
+        "会跑",
+        "会爬",
+        "会跳"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9359,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "动物本领",
+      "type": "single",
+      "stem": "小鱼的本领是什么？",
+      "correct": [
+        "会游"
+      ],
+      "wrong": [
+        "会飞",
+        "会跑",
+        "会爬",
+        "会跳"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9360,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "动物本领",
+      "type": "single",
+      "stem": "小马的本领是什么？",
+      "correct": [
+        "会跑"
+      ],
+      "wrong": [
+        "会飞",
+        "会游",
+        "会爬",
+        "会吐丝"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9361,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "动物本领",
+      "type": "single",
+      "stem": "兔子有什么本领？",
+      "correct": [
+        "会跳"
+      ],
+      "wrong": [
+        "会飞",
+        "会游",
+        "会织网",
+        "会吐丝"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9362,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "动物本领",
+      "type": "single",
+      "stem": "蜘蛛有什么本领？",
+      "correct": [
+        "会织网"
+      ],
+      "wrong": [
+        "会飞",
+        "会游",
+        "会吃草",
+        "会打鸣"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9363,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "动物本领",
+      "type": "single",
+      "stem": "公鸡有什么本领？",
+      "correct": [
+        "会打鸣"
+      ],
+      "wrong": [
+        "会游",
+        "会织网",
+        "会吐丝",
+        "会耕田"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9364,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "multi",
+      "stem": "和「高」意思相反的字是什么？",
+      "correct": [
+        "低",
+        "矮"
+      ],
+      "wrong": [
+        "宽",
+        "深",
+        "远",
+        "近"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9365,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "multi",
+      "stem": "和「开」意思相反的字是什么？",
+      "correct": [
+        "关",
+        "合"
+      ],
+      "wrong": [
+        "走",
+        "来",
+        "上",
+        "多"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9366,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "multi",
+      "stem": "下面什么字意思相反？",
+      "correct": [
+        "大",
+        "小"
+      ],
+      "wrong": [
+        "红",
+        "黄",
+        "桌",
+        "草"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9367,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "multi",
+      "stem": "《静夜思》里写到了什么？",
+      "correct": [
+        "明月",
+        "故乡"
+      ],
+      "wrong": [
+        "太阳",
+        "大树",
+        "小河",
+        "花朵"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9368,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "multi",
+      "stem": "《咏鹅》里写到了什么？",
+      "correct": [
+        "白毛",
+        "红掌"
+      ],
+      "wrong": [
+        "黄牛",
+        "大树",
+        "石头",
+        "白云"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9369,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "multi",
+      "stem": "《春晓》里写到了什么？",
+      "correct": [
+        "小鸟",
+        "花"
+      ],
+      "wrong": [
+        "雪",
+        "太阳",
+        "大树",
+        "石头"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9370,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "合字成词",
+      "type": "multi",
+      "stem": "下面什么字是由两个相同的字合成的？",
+      "correct": [
+        "林",
+        "从"
+      ],
+      "wrong": [
+        "明",
+        "好",
+        "早",
+        "星"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9371,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "合字成词",
+      "type": "multi",
+      "stem": "下面什么字是由两个不同的字合成的？",
+      "correct": [
+        "明",
+        "好"
+      ],
+      "wrong": [
+        "林",
+        "从",
+        "日",
+        "木"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9372,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "合字成词",
+      "type": "multi",
+      "stem": "下面什么字里有「人」？",
+      "correct": [
+        "从",
+        "众"
+      ],
+      "wrong": [
+        "木",
+        "水",
+        "山",
+        "花"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9373,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "形状与颜色",
+      "type": "single",
+      "stem": "皮球是什么形状的？",
+      "correct": [
+        "圆形"
+      ],
+      "wrong": [
+        "方形",
+        "三角形",
+        "长方形",
+        "星形"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9374,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "形状与颜色",
+      "type": "single",
+      "stem": "太阳是什么形状的？",
+      "correct": [
+        "圆形"
+      ],
+      "wrong": [
+        "方形",
+        "三角形",
+        "长方形",
+        "星形"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9375,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "形状与颜色",
+      "type": "single",
+      "stem": "书本是什么形状的？",
+      "correct": [
+        "长方形"
+      ],
+      "wrong": [
+        "圆形",
+        "三角形",
+        "星形",
+        "正方形"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9376,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "形状与颜色",
+      "type": "single",
+      "stem": "国旗是什么颜色的？",
+      "correct": [
+        "红色"
+      ],
+      "wrong": [
+        "绿色",
+        "蓝色",
+        "黑色",
+        "白色"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9377,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "形状与颜色",
+      "type": "single",
+      "stem": "小草是什么颜色的？",
+      "correct": [
+        "绿色"
+      ],
+      "wrong": [
+        "红色",
+        "蓝色",
+        "黑色",
+        "白色"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9378,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "形状与颜色",
+      "type": "single",
+      "stem": "白云是什么颜色的？",
+      "correct": [
+        "白色"
+      ],
+      "wrong": [
+        "红色",
+        "绿色",
+        "蓝色",
+        "黑色"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9379,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "形状与颜色",
+      "type": "multi",
+      "stem": "下面什么东西是长的？",
+      "correct": [
+        "铅笔",
+        "尺子"
+      ],
+      "wrong": [
+        "皮球",
+        "太阳",
+        "月亮",
+        "苹果"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9380,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "形状与颜色",
+      "type": "multi",
+      "stem": "下面什么东西是绿色的？",
+      "correct": [
+        "小草",
+        "树叶"
+      ],
+      "wrong": [
+        "太阳",
+        "苹果",
+        "白云",
+        "石头"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9381,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "标点符号",
+      "type": "multi",
+      "stem": "下面什么句子后面写句号？",
+      "correct": [
+        "我爱上学",
+        "天亮了"
+      ],
+      "wrong": [
+        "你几岁",
+        "你叫什么",
+        "真好看啊",
+        "这是书吗"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9382,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "标点符号",
+      "type": "multi",
+      "stem": "下面什么句子后面写问号？",
+      "correct": [
+        "你几岁",
+        "你叫什么"
+      ],
+      "wrong": [
+        "我爱上学",
+        "天亮了",
+        "真好看啊",
+        "我吃过饭"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9383,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "标点符号",
+      "type": "multi",
+      "stem": "下面什么句子后面写感叹号？",
+      "correct": [
+        "真好看啊",
+        "真棒"
+      ],
+      "wrong": [
+        "我爱上学",
+        "天亮了",
+        "你几岁",
+        "这是书"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9384,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "生活分类",
+      "type": "single",
+      "stem": "下面什么可以坐？",
+      "correct": [
+        "椅子"
+      ],
+      "wrong": [
+        "苹果",
+        "书本",
+        "铅笔",
+        "帽子"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9385,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "生活分类",
+      "type": "single",
+      "stem": "下面什么可以写字？",
+      "correct": [
+        "铅笔"
+      ],
+      "wrong": [
+        "苹果",
+        "帽子",
+        "饭碗",
+        "衣服"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9386,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "生活分类",
+      "type": "single",
+      "stem": "下面什么可以喝？",
+      "correct": [
+        "牛奶"
+      ],
+      "wrong": [
+        "米饭",
+        "铅笔",
+        "石头",
+        "书本"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9387,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "生活分类",
+      "type": "single",
+      "stem": "下面什么可以戴在头上？",
+      "correct": [
+        "帽子"
+      ],
+      "wrong": [
+        "鞋子",
+        "书包",
+        "铅笔",
+        "苹果"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9388,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "生活分类",
+      "type": "single",
+      "stem": "下面什么可以背？",
+      "correct": [
+        "书包"
+      ],
+      "wrong": [
+        "铅笔",
+        "苹果",
+        "帽子",
+        "米饭"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9389,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "生活分类",
+      "type": "single",
+      "stem": "下面什么东西能吃？",
+      "correct": [
+        "面包"
+      ],
+      "wrong": [
+        "石头",
+        "书本",
+        "铅笔",
+        "衣服"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9390,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "生活分类",
+      "type": "multi",
+      "stem": "下面什么可以穿？",
+      "correct": [
+        "衣服",
+        "鞋子"
+      ],
+      "wrong": [
+        "苹果",
+        "石头",
+        "书本",
+        "桌子"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9391,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "识字与写字",
+      "type": "multi",
+      "stem": "下面什么字和「水」有关？",
+      "correct": [
+        "河",
+        "海"
+      ],
+      "wrong": [
+        "木",
+        "山",
+        "花",
+        "草"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9392,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "识字与写字",
+      "type": "multi",
+      "stem": "下面什么字和「口」有关？",
+      "correct": [
+        "吃",
+        "叫"
+      ],
+      "wrong": [
+        "木",
+        "山",
+        "花",
+        "水"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9393,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "识字与写字",
+      "type": "multi",
+      "stem": "下面什么字和「手」有关？",
+      "correct": [
+        "打",
+        "拍"
+      ],
+      "wrong": [
+        "木",
+        "山",
+        "花",
+        "水"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9394,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "词语积累",
+      "type": "multi",
+      "stem": "下面什么词可以用来形容太阳？",
+      "correct": [
+        "红红",
+        "圆圆"
+      ],
+      "wrong": [
+        "方方",
+        "扁扁",
+        "尖尖",
+        "弯弯"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9395,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "词语积累",
+      "type": "multi",
+      "stem": "下面什么词可以用来形容月亮？",
+      "correct": [
+        "弯弯",
+        "圆圆"
+      ],
+      "wrong": [
+        "方方",
+        "扁扁",
+        "尖尖",
+        "直直"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9396,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "词语积累",
+      "type": "multi",
+      "stem": "下面什么词可以用来形容星星？",
+      "correct": [
+        "闪闪",
+        "亮亮"
+      ],
+      "wrong": [
+        "方方",
+        "扁扁",
+        "沉沉",
+        "重重"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9397,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "近义词",
+      "type": "multi",
+      "stem": "和「高兴」意思近的词是什么？",
+      "correct": [
+        "开心",
+        "快乐"
+      ],
+      "wrong": [
+        "难过",
+        "生气",
+        "着急",
+        "伤心"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9398,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "近义词",
+      "type": "multi",
+      "stem": "和「漂亮」意思近的词是什么？",
+      "correct": [
+        "好看",
+        "美丽"
+      ],
+      "wrong": [
+        "难看",
+        "高大",
+        "干净",
+        "明亮"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9399,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "近义词",
+      "type": "multi",
+      "stem": "和「很多」意思近的词是什么？",
+      "correct": [
+        "许多",
+        "好多"
+      ],
+      "wrong": [
+        "很少",
+        "一点",
+        "一个",
+        "一些"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9400,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "量词搭配",
+      "type": "multi",
+      "stem": "下面什么词前面可以用「一条」？",
+      "correct": [
+        "鱼",
+        "河"
+      ],
+      "wrong": [
+        "牛",
+        "树",
+        "花",
+        "山"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9401,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "量词搭配",
+      "type": "multi",
+      "stem": "下面什么词前面可以用「一只」？",
+      "correct": [
+        "鸟",
+        "鸡"
+      ],
+      "wrong": [
+        "牛",
+        "马",
+        "树",
+        "花"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9402,
+      "grade": 1,
+      "subject": "chinese",
+      "knowledge": "量词搭配",
+      "type": "multi",
+      "stem": "下面什么词前面可以用「一棵」？",
+      "correct": [
+        "树",
+        "草"
+      ],
+      "wrong": [
+        "鱼",
+        "牛",
+        "马",
+        "鸟"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
       }
     }
   ]
