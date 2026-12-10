@@ -19,9 +19,26 @@ function create() {
   const methods = vm.runInNewContext(`({${method('onJump')},${method('settle')}})`, context);
   const blocks = [true,false,true].map(isCorrect=>({isCorrect,el:{classList:{remove(){}}}}));
   const calls=[];
-  const game = {...methods, P:3, state:'DROP', round:0, answered:[false,false,false], jumpAt:[-9999,-9999,-9999], blocks, correctPos:[0,2], moods:['idle','idle','idle'], revealed:true, applyAnswer:(i,c)=>calls.push([i,c])};
+  const game = {...methods, gameNow:()=>now, gameTimeout:(fn,ms)=>timers.push({fn,ms}), P:3, state:'DROP', round:0, answered:[false,false,false], jumpAt:[-9999,-9999,-9999], blocks, correctPos:[0,2], moods:['idle','idle','idle'], revealed:true, applyAnswer:(i,c)=>calls.push([i,c])};
   return {game,timers,calls,setNow:n=>{now=n;}};
 }
+test('暂停冻结局内定时器和时钟，恢复剩余时间，退出取消旧回调',()=>{
+  let now=1000, next=0; const queue=new Map(), nodes={};
+  const audio={paused:false,pause(){this.paused=true},play(){this.paused=false;return Promise.resolve()}};
+  const anim={playState:'running',pause(){this.playState='paused'},play(){this.playState='running'},cancel(){this.playState='idle'}};
+  const el=id=>nodes[id] ||= {hidden:true,focus(){},getAnimations:()=>[anim]};
+  const context={performance:{now:()=>now},setTimeout:(fn,ms)=>{const id=++next;queue.set(id,{fn,ms});return id},clearTimeout:id=>queue.delete(id),$:el,Sfx:{getTimerEl:()=>audio,ac:null}};
+  const names=['gameNow','gameTimeout','armGameTimer','clearGameTimer','clearGameTimers','pauseGame','resumeGame','discardPause'];
+  const methods=vm.runInNewContext(`({${names.map(method).join(',')}})`,context);
+  const g={...methods,paused:false,pauseOffset:0,gameTimers:new Set(),state:'DROP'};
+  let hits=0;g.gameTimeout(()=>hits++,300);now=1100;g.pauseGame();assert.equal(queue.size,0);assert.equal(g.gameNow(),1100);assert.equal(audio.paused,true);assert.equal(anim.playState,'paused');
+  now=5100;g.resumeGame();assert.equal(g.gameNow(),1100);assert.equal([...queue.values()][0].ms,200);assert.equal(audio.paused,false);
+  now=5150;g.pauseGame();now=6150;g.resumeGame();assert.equal([...queue.values()][0].ms,150);
+  const [timerId, timer]=[...queue.entries()][0];queue.delete(timerId);timer.fn();assert.equal(hits,1);
+  g.gameTimeout(()=>hits++,100);g.pauseGame();g.discardPause();assert.equal(queue.size,0);assert.equal(g.gameTimers.size,0);assert.equal(hits,1);
+  for(const state of ['MENU','RESULT','LOADING']){g.state=state;g.pauseGame();assert.equal(g.paused,false)}
+});
+
 test('题干编号开关覆盖文字题和数图题且不修改原题',()=>{
   const make=()=>({children:[],textContent:'',hidden:false,classList:{remove(){},toggle(){}},appendChild(child){this.children.push(child);}});
   const el=make(),area=make(),cfg={SHOW_QUESTION_ID:true};
@@ -130,7 +147,7 @@ test('答题飘分向两侧偏移，显示两秒并保留颜色',()=>{
     const context={Math:Object.assign(Object.create(Math),{random:()=>random}),CFG:{W:1280,SCORE_RIGHT:10,SCORE_WRONG:-5,FINAL_MULT:2},performance:{now:()=>0},$:id=>id.startsWith('sv')?sv:null,GameAssets:{question:()=>''},Sfx:{right(){},wrong(){},combo(){}},floatLayer:layer,document:{createElement:()=>({style:{},offsetWidth:70,remove(){this.removed=true}})},setTimeout:(fn,ms)=>timers.push({fn,ms})};
     const apply=vm.runInNewContext(`({${method('applyAnswer')}}).applyAnswer`,context);
     const block={el:{classList:{remove(){},add(){}},appendChild(){}}};
-    const game={blocks:[block],combo:[0],correctGot:[0],scores:[0],moods:[],iconAt:[],iconMood:[],state:'DROP',playerX:()=>640,comboMult:()=>1,isSprint:()=>false};
+    const game={gameNow:()=>0,gameTimeout:(fn,ms)=>timers.push({fn,ms}),blocks:[block],combo:[0],correctGot:[0],scores:[0],moods:[],iconAt:[],iconMood:[],state:'DROP',playerX:()=>640,comboMult:()=>1,isSprint:()=>false};
     apply.call(game,0,correct);timers.find(t=>t.ms===120).fn();const ft=created[0], center=Number.parseFloat(ft.style.left)+35;
     assert.ok(random===0?center<=535:center>=745);assert.equal(ft.className,`floatTxt ${correct?'good':'bad'}`);assert.equal(ft.textContent,correct?'+10':'-5');
     const removal=timers.find(t=>t.ms===2000);assert.ok(removal);removal.fn();assert.equal(ft.removed,true);

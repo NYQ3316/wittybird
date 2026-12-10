@@ -319,6 +319,12 @@ body.touch.portrait #rotateHint{display:flex}
 @keyframes rotHint{0%,45%{transform:rotate(0)}65%,100%{transform:rotate(-90deg)}}
 #rotateHint h2{font-size:23px;margin:0 0 12px}
 #rotateHint p{font-size:15px;color:#b5d4f4;margin:5px 0;line-height:1.7}
+#pauseMenu{position:absolute;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(8,25,35,.72)}
+#pauseMenu[hidden]{display:none}
+#pauseMenu .pause-panel{display:flex;flex-direction:column;gap:18px;align-items:center;padding:36px 60px;border-radius:24px;background:#fff8e8;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+#pauseMenu h2{margin:0 0 8px;color:#385b54;font-size:34px}
+#pauseMenu button{min-width:240px;padding:12px 28px;border:3px solid transparent;border-radius:14px;background:#e4eee7;color:#254a42;font-family:inherit;font-size:25px;font-weight:700;cursor:pointer}
+#pauseMenu button:focus{outline:none;border-color:#df9a32;background:#fff0bf}
 </style>
 <link rel="stylesheet" href="./assets/fonts/core.css">
 <link rel="stylesheet" href="./ui/lake-lobby.css?v=1.52">
@@ -377,6 +383,13 @@ body.touch.portrait #rotateHint{display:flex}
     </section>
   </div>
 
+  <!-- 仅局内暂停时显示；不增加常驻暂停入口。 -->
+  <div id="pauseMenu" hidden role="dialog" aria-modal="true" aria-label="游戏暂停">
+    <div class="pause-panel"><h2>游戏暂停</h2>
+      <button id="pauseResume" type="button">回到游戏</button>
+      <button id="pauseExit" type="button">退出游戏</button>
+    </div>
+  </div>
   <div id="result" class="overlay" style="display:none">
     <h1>本局结束</h1>
     <div id="rankList"></div>
@@ -1669,7 +1682,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.55',         // 1.55 = 对局复用正式湖畔背景
+  VERSION: '1.60',         // 1.60 = 增加局内暂停
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
@@ -2754,6 +2767,85 @@ const Game = {
   confetti: [],           // 1.2 表演用的彩带
   usedQ: new Set(),       // 已用题干文本（不是 id！参数化生成会让不同 id 的题干相同，按 id 去重挡不住重复）
   raf: 0,
+  paused: false,
+  pauseOffset: 0,
+  gameTimers: new Set(),
+
+  // 局内逻辑时钟扣除暂停时间，局前和结算仍使用真实时钟。
+  gameNow() {
+    return (this.paused ? this.pauseStarted : performance.now()) - this.pauseOffset;
+  },
+  // 所有局内延时统一管理，暂停保留剩余时间，退出整局取消。
+  gameTimeout(callback, delay) {
+    const timer = {callback, remaining:Math.max(0, delay), id:null, due:0};
+    this.gameTimers.add(timer);
+    this.armGameTimer(timer);
+    return timer;
+  },
+  armGameTimer(timer) {
+    if (this.paused || !this.gameTimers.has(timer)) return;
+    timer.due = performance.now() + timer.remaining;
+    timer.id = setTimeout(() => {
+      if (!this.gameTimers.delete(timer)) return;
+      timer.callback();
+    }, timer.remaining);
+  },
+  clearGameTimer(timer) {
+    if (!timer) return;
+    clearTimeout(timer.id);
+    this.gameTimers.delete(timer);
+  },
+  clearGameTimers() {
+    for (const timer of this.gameTimers) this.clearGameTimer(timer);
+  },
+  pauseGame() {
+    if (this.paused || !['OPENING','INTRO','REVEAL','DROP','SETTLE'].includes(this.state)) return;
+    this.pauseStarted = performance.now();
+    this.paused = true;
+    for (const timer of this.gameTimers) {
+      timer.remaining = Math.max(0, timer.due - this.pauseStarted);
+      clearTimeout(timer.id);
+    }
+    // 暂停已有运行中动画及过渡，不改变原本已暂停的动画。
+    this.pausedAnimations = $('stage').getAnimations({subtree:true}).filter(a => a.playState === 'running');
+    this.pausedAnimations.forEach(a => a.pause());
+    const audio = Sfx.getTimerEl();
+    this.resumeTimerAudio = !!audio && !audio.paused;
+    if (this.resumeTimerAudio) audio.pause();
+    this.resumeAudioContext = Sfx.ac && Sfx.ac.state === 'running';
+    if (this.resumeAudioContext && Sfx.ac) Sfx.ac.suspend().catch(() => {});
+    $('pauseMenu').hidden = false;
+    $('pauseResume').focus({preventScroll:true});
+  },
+  resumeGame() {
+    if (!this.paused) return;
+    this.pauseOffset += performance.now() - this.pauseStarted;
+    this.paused = false;
+    $('pauseMenu').hidden = true;
+    for (const animation of this.pausedAnimations || []) animation.play();
+    this.pausedAnimations = [];
+    for (const timer of this.gameTimers) this.armGameTimer(timer);
+    if (this.resumeAudioContext && Sfx.ac) Sfx.ac.resume().catch(() => {});
+    if (this.resumeTimerAudio) {
+      const p = Sfx.getTimerEl().play();
+      if (p && p.catch) p.catch(() => {});
+    }
+    this.resumeAudioContext = this.resumeTimerAudio = false;
+  },
+  // 离局取消旧回调及已冻结动画，不恢复旧局音效。
+  discardPause() {
+    this.clearGameTimers();
+    for (const animation of this.pausedAnimations || []) animation.cancel();
+    this.pausedAnimations = [];
+    this.paused = false;
+    this.pauseOffset = 0;
+    $('pauseMenu').hidden = true;
+    if (this.resumeAudioContext && Sfx.ac) {
+      Sfx.ac.close().catch(() => {});
+      Sfx.ac = null;
+    }
+    this.resumeAudioContext = this.resumeTimerAudio = false;
+  },
 
   /* ---------- 初始化主界面与局前状态机 ---------- */
   init() {
@@ -2764,11 +2856,30 @@ const Game = {
     Lobby.init(this);
     $('againBtn').onclick = () => Lobby.replayGame();
     $('backBtn').onclick = () => this.toMenu();
+    $('pauseResume').onclick = () => this.resumeGame();
+    $('pauseExit').onclick = () => this.toMenu();
     // 1.2 冠军表演：点任意处提前跳过（不点也会在 4.2s 后自动落幕）
     $('finale').onclick = () => this.skipFinale();
     // 键盘输入监听：四角按键对应四个玩家（桌面端仍可用）
     window.addEventListener('keydown', e => {
       if (this.state === 'MENU') { Lobby.key(e); return; }
+      if (this.paused) {
+        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          $(document.activeElement === $('pauseResume') ? 'pauseExit' : 'pauseResume').focus({preventScroll:true});
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          if (!e.repeat) (document.activeElement === $('pauseExit') ? this.toMenu() : this.resumeGame());
+        } else {
+          e.preventDefault();
+        }
+        return;
+      }
+      if (e.key === 'Escape' && ['OPENING','INTRO','REVEAL','DROP','SETTLE'].includes(this.state)) {
+        e.preventDefault();
+        if (!e.repeat) this.pauseGame();
+        return;
+      }
       // 1.2 冠军表演期间任意键都能提前结束（体感盒子上"跳跃"同样映射成按键）
       if (this.finale) {
         if (!e.repeat) this.skipFinale();
@@ -2784,7 +2895,7 @@ const Game = {
       const idx = CFG.BODY_KEYS.indexOf(k);
       if (idx >= 0 && idx < this.P && this.state === 'DROP') {
         e.preventDefault();
-        this.onJump(idx, performance.now());
+        this.onJump(idx, this.gameNow());
       }
     });
     /* 触屏/鼠标点击输入：点"自己那一列"的任意位置 = 该玩家跳跃（手机）
@@ -2822,13 +2933,13 @@ const Game = {
        strip=false（鼠标）：仍按小鸟身体判定，避免桌面端点空白处误触。
      判定方式：把屏幕点击坐标换算回 1280x720 逻辑坐标，再看落在哪一列/哪只小鸟身上。 */
   tryTapJump(cx, cy, strip) {
-    if (this.state !== 'DROP') return false;          // 只有作答阶段接受跳跃
+    if (this.paused || this.state !== 'DROP') return false;
     const rect = $('stage').getBoundingClientRect();
     const s = rect.width / CFG.W;                     // 当前等比缩放系数
     if (!s) return false;
     const lx = (cx - rect.left) / s;                  // 屏幕坐标 → 逻辑坐标
     const ly = (cy - rect.top) / s;
-    const now = performance.now();
+    const now = this.gameNow();
 
     // 触屏：先按"列"判定，命中即跳，不再看纵向位置
     if (strip) {
@@ -2872,6 +2983,8 @@ const Game = {
       return;
     }
     if (this._startId !== startId || this.state !== 'LOADING') return;
+    this.clearGameTimers();
+    this.pauseOffset = 0;
     this.P = P;
     $('stage').classList.add('quiz-active');
     // 进入对局时才准备角色图，避免增加登录首屏请求。
@@ -3416,7 +3529,7 @@ const Game = {
     if (isOpening) {
       this.clearIntro();
       this.openingTimeline = BirdSequences.opening(this.P);
-      this.openingStart = performance.now();
+      this.openingStart = this.gameNow();
       this.state = 'OPENING';
       $('questionBar').style.visibility = 'hidden';
       $('quizWindow').style.visibility = 'hidden';
@@ -3456,7 +3569,7 @@ const Game = {
     card.classList.add('on');
 
     // 换场压在暗场最暗那一刻拨过去，避免看到背景硬切
-    this._sceneTimer = setTimeout(() => {
+    this._sceneTimer = this.gameTimeout(() => {
       if (this.state === 'INTRO') this.sceneIndex = targetScene;
     }, Math.min(620, dur * 0.28));
 
@@ -3468,19 +3581,19 @@ const Game = {
 
     this.state = 'INTRO';
     this.introDim = true;                      // 交给 renderScene：过场期间小鸟淡出再淡入
-    this.introStart = performance.now();
+    this.introStart = this.gameNow();
     this.introDur = dur;
     $('timeTrack').classList.add('hidden');   // 过场期间不显示倒计时，避免"条在走但我不能跳"的错觉
     $('timeFill').style.width = '100%';
 
     // 结束前 320ms 起淡出卡片与暗场，让画面先回到背景，随后方块才弹出
-    this._rcOutTimer = setTimeout(() => {
+    this._rcOutTimer = this.gameTimeout(() => {
       card.classList.add('out');
       mask.classList.remove('on');
       $('questionBar').classList.remove('intro');   // 暗场退的同时题干淡回来
     }, Math.max(0, dur - 320));
 
-    this._rcTimer = setTimeout(() => {
+    this._rcTimer = this.gameTimeout(() => {
       card.classList.remove('on', 'out', 'level');
       mask.classList.remove('on', 'level');
       $('levelBanner').classList.remove('on');
@@ -3494,7 +3607,7 @@ const Game = {
 
   // 题纸下抽与答案淡入同拍，全部出现后再开放输入及计时。
   beginQuestionReveal() {
-    clearTimeout(this._revealTimer);
+    this.clearGameTimer(this._revealTimer);
     const id = this._revealId = (this._revealId || 0) + 1;
     this.state = 'REVEAL';
     $('quizWindow').style.visibility = '';
@@ -3509,11 +3622,11 @@ const Game = {
     void $('quizPaper').offsetWidth;
     nodes.forEach(el => el.classList.add('entering'));
     const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 360;
-    this._revealTimer = setTimeout(() => {
+    this._revealTimer = this.gameTimeout(() => {
       if (this._revealId !== id || this.state !== 'REVEAL') return;
       nodes.forEach(el => el.classList.remove('entering'));
       this.state = 'DROP';
-      this.dropStart = performance.now();
+      this.dropStart = this.gameNow();
       this.lastTick = 0;
       Sfx.startTimerLoop();
     }, duration);
@@ -3537,7 +3650,7 @@ const Game = {
      这样摄像头 33ms 解析延迟 + 数十毫秒判定延迟都不会影响游戏结果，
      唯一的约束是一次跳跃只判一次（防连跳刷分）。 */
   onJump(idx, tJump) {
-    if (this.answered[idx]) return;          // 一次跳跃只判一次，防连跳刷分
+    if (this.paused || this.state !== 'DROP' || this.answered[idx]) return;
     // 抢在 0.5s 内就点：立刻让答案现身，保证玩家能看到自己顶的是哪个答案
     if (!this.revealed) this.revealAnswers();
     this.answered[idx] = true;
@@ -3548,7 +3661,7 @@ const Game = {
     b.cleared = true;
     b.impactDone = false;
     const round = this.round;
-    setTimeout(() => {
+    this.gameTimeout(() => {
       if (this.round !== round || !['DROP', 'SETTLE'].includes(this.state) || this.blocks[idx] !== b) return;
       b.impactDone = true;
       this.applyAnswer(idx, b.isCorrect);
@@ -3577,7 +3690,7 @@ const Game = {
     sv.className = 'scoreVal ' + (correct ? 'up' : 'down');
     this.moods[idx] = correct ? 'happy' : 'sad';
     // 头顶符号独立计时：只记录出现时刻，1 秒后造型层自动不再画（表情本身不受影响）
-    this.iconAt[idx] = performance.now();
+    this.iconAt[idx] = this.gameNow();
     this.iconMood[idx] = correct ? 'happy' : 'sad';
     // 连对标签与分数卡描金：连对 ≥3 次才亮（<3 次不显示，避免一局里频繁闪）
     const cb = $('cb' + idx);
@@ -3602,7 +3715,7 @@ const Game = {
     mark.src = GameAssets.question('quiz-mark-' + (correct ? 'correct' : 'wrong'));
     mark.alt = '';
     b.el.appendChild(mark);
-    setTimeout(() => mark.remove(), 360);
+    this.gameTimeout(() => mark.remove(), 360);
     // 只有开盒才喷出彩纸；撞错保留硬盒，不播放庆祝粒子
     // 原型不叠加彩纸，保留砖面及瞬时判定符号。
 
@@ -3612,7 +3725,7 @@ const Game = {
     ft.style.top = '594px';   // 飘分靠近该玩家的积分牌
     ft.textContent = (delta > 0 ? '+' : '') + delta;
     // 积分飘字略晚于撞击，避免与判定符号同时抢视线。
-    setTimeout(() => {
+    this.gameTimeout(() => {
       if (this.blocks[idx] !== b || !['DROP', 'SETTLE'].includes(this.state)) return;
       floatLayer.appendChild(ft);
       // 按逻辑像素测宽，不受舞台缩放影响；随机选侧并远离角色中心。
@@ -3621,7 +3734,7 @@ const Game = {
       const offset = 105 + Math.random() * 15;
       const left = this.playerX(idx) + direction * offset - width / 2;
       ft.style.left = Math.max(width * .1, Math.min(CFG.W - width * 1.1, left)) + 'px';
-      setTimeout(() => ft.remove(), 2000);
+      this.gameTimeout(() => ft.remove(), 2000);
     }, 120);
 
     // 音效保留，画面反馈集中在对应的答案砖和积分牌。
@@ -3650,7 +3763,7 @@ const Game = {
   /* ---------- 结算展示 → 下一轮 ---------- */
   settle() {
     this.state = 'SETTLE';
-    this.phaseStart = performance.now();
+    this.phaseStart = this.gameNow();
     // 四种起跳与下落均为六帧、500ms；等待所有已作答角色完成。
     const jumpEnds = this.jumpAt.flatMap((at, i) => this.answered[i] ? [at + 500] : []);
     this.fallAt = BirdSequences.settleAt(this.phaseStart, jumpEnds);
@@ -3927,11 +4040,11 @@ const Game = {
      结算、返回菜单、开局重来时都要调：转场是三个 setTimeout 驱动的，
      不及时清会出现在结算页上压着一张"第 N 关"卡、或者下一局开局带着上一局的暗场。 */
   clearIntro() {
-    clearTimeout(this._revealTimer);
+    this.clearGameTimer(this._revealTimer);
     this._revealId = (this._revealId || 0) + 1;
-    clearTimeout(this._rcTimer);
-    clearTimeout(this._rcOutTimer);
-    clearTimeout(this._sceneTimer);
+    this.clearGameTimer(this._rcTimer);
+    this.clearGameTimer(this._rcOutTimer);
+    this.clearGameTimer(this._sceneTimer);
     $('roundCard').classList.remove('on', 'out', 'level');
     $('rcMask').classList.remove('on', 'level');
     $('levelBanner').classList.remove('on');
@@ -3949,6 +4062,7 @@ const Game = {
 
   /* ---------- 返回菜单 ---------- */
   toMenu() {
+    this.discardPause();
     this._startId = (this._startId || 0) + 1;
     this.state = 'MENU';
     $('stage').classList.remove('quiz-active');
@@ -3970,7 +4084,8 @@ const Game = {
   /* ---------- 主渲染循环（rAF） ---------- */
   drawLoop() {
     requestAnimationFrame(() => this.drawLoop());
-    const now = performance.now();
+    if (this.paused) return;
+    const now = ['OPENING','INTRO','REVEAL','DROP','SETTLE'].includes(this.state) ? this.gameNow() : performance.now();
     if (this.state === 'MENU') Lobby.tick(now);
     this.update(now);
     this.renderScene(now);
