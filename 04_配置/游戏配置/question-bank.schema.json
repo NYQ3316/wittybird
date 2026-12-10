@@ -55,7 +55,8 @@
         "poolKey": { "type": ["string", "null"] },
         "poolWords": { "type": ["array", "null"], "items": { "$ref": "#/$defs/nonBlank" } },
         "lowPure": { "type": "boolean" },
-        "rev": { "type": "boolean" }
+        "rev": { "type": "boolean" },
+        "noAllWrong": { "type": "boolean" }
       }
     },
     "question": {

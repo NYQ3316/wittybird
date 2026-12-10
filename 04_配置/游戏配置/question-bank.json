@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-10.18",
+ "bankVersion": "2026-12-10.19",
  "questions": [
   {
    "id": 101001001,
@@ -8706,7 +8706,10 @@
     "3 个",
     "4 个"
    ],
-   "difficulty": null
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
+   }
   },
   {
    "id": 101020002,
@@ -8724,7 +8727,10 @@
     "4 个",
     "5 个"
    ],
-   "difficulty": null
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
+   }
   },
   {
    "id": 101020003,
@@ -8742,7 +8748,10 @@
     "4 个",
     "5 个"
    ],
-   "difficulty": null
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
+   }
   },
   {
    "id": 101020004,
@@ -8760,7 +8769,10 @@
     "3 个",
     "4 个"
    ],
-   "difficulty": null
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
+   }
   },
   {
    "id": 101020005,
@@ -8778,7 +8790,10 @@
     "3 个",
     "4 个"
    ],
-   "difficulty": null
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
+   }
   },
   {
    "id": 101020006,
@@ -8796,7 +8811,10 @@
     "4 个",
     "5 个"
    ],
-   "difficulty": null
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
+   }
   },
   {
    "id": 107001001,
@@ -31631,6 +31649,132 @@
    "difficulty": null,
    "legacy": {
     "lowPure": true
+   }
+  },
+  {
+   "id": 201015001,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「我的铅笔不见了，我找不道了。」这句话里有几个错字？",
+   "correct": [
+    "1 个"
+   ],
+   "wrong": [
+    "0 个",
+    "2 个",
+    "3 个",
+    "4 个"
+   ],
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
+   }
+  },
+  {
+   "id": 201015002,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「小明坐在坐位上读书。」这句话里有几个错字？",
+   "correct": [
+    "1 个"
+   ],
+   "wrong": [
+    "0 个",
+    "2 个",
+    "3 个",
+    "4 个"
+   ],
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
+   }
+  },
+  {
+   "id": 201015003,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「下雨了，我赶进把衣朋收回家。」这句话里有几个错字？",
+   "correct": [
+    "2 个"
+   ],
+   "wrong": [
+    "0 个",
+    "1 个",
+    "3 个",
+    "4 个"
+   ],
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
+   }
+  },
+  {
+   "id": 201015004,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「我们的教室里很干静，桌字上有很多书。」这句话里有几个错字？",
+   "correct": [
+    "2 个"
+   ],
+   "wrong": [
+    "0 个",
+    "1 个",
+    "3 个",
+    "4 个"
+   ],
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
+   }
+  },
+  {
+   "id": 201015005,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「他己把我门的书弄坏了，我很生汽。」这句话里有几个错字？",
+   "correct": [
+    "3 个"
+   ],
+   "wrong": [
+    "1 个",
+    "2 个",
+    "4 个",
+    "5 个"
+   ],
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
+   }
+  },
+  {
+   "id": 201015006,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「我门明天在去公园完吧。」这句话里有几个错字？",
+   "correct": [
+    "3 个"
+   ],
+   "wrong": [
+    "1 个",
+    "2 个",
+    "4 个",
+    "5 个"
+   ],
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
    }
   },
   {
@@ -61704,6 +61848,132 @@
     "subTag": null,
     "poolKey": null,
     "poolWords": null
+   }
+  },
+  {
+   "id": 301029001,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「他兴高彩烈地跑进教室。」这句话里有几个错字？",
+   "correct": [
+    "1 个"
+   ],
+   "wrong": [
+    "0 个",
+    "2 个",
+    "3 个",
+    "4 个"
+   ],
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
+   }
+  },
+  {
+   "id": 301029002,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「我每天都按是完成作业。」这句话里有几个错字？",
+   "correct": [
+    "1 个"
+   ],
+   "wrong": [
+    "0 个",
+    "2 个",
+    "3 个",
+    "4 个"
+   ],
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
+   }
+  },
+  {
+   "id": 301029003,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「同学们在操场上尽情的奔跑，欢生笑语传遍校园。」这句话里有几个错字？",
+   "correct": [
+    "2 个"
+   ],
+   "wrong": [
+    "0 个",
+    "1 个",
+    "3 个",
+    "4 个"
+   ],
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
+   }
+  },
+  {
+   "id": 301029004,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「他学习很用工，每次考试的很好。」这句话里有几个错字？",
+   "correct": [
+    "2 个"
+   ],
+   "wrong": [
+    "0 个",
+    "1 个",
+    "3 个",
+    "4 个"
+   ],
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
+   }
+  },
+  {
+   "id": 301029005,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「小明以经把课文背熟了，他兴高彩烈地跑回家像妈妈报喜。」这句话里有几个错字？",
+   "correct": [
+    "3 个"
+   ],
+   "wrong": [
+    "1 个",
+    "2 个",
+    "4 个",
+    "5 个"
+   ],
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
+   }
+  },
+  {
+   "id": 301029006,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「老师表杨了他，因为他这次考式很好，同学门都为他高兴。」这句话里有几个错字？",
+   "correct": [
+    "3 个"
+   ],
+   "wrong": [
+    "1 个",
+    "2 个",
+    "4 个",
+    "5 个"
+   ],
+   "difficulty": null,
+   "legacy": {
+    "noAllWrong": true
    }
   },
   {

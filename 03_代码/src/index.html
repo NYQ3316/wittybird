@@ -3182,7 +3182,9 @@ const Game = {
     // ② multi 题会让题栏标出「多选」，容易被误解成"这轮有多个正确项"；
     // ③ fill（填空，题干带"（　）"）/ image（图形块）/ pinyin（拼音选项）在全错轮里
     //    要么读感别扭、要么答案位全是图形，统一排除，保持"四个文字选项各取一个干扰项"的干净结构。
-    if (c === 0) ok = q => baseOk(q) && q.type === 'single';
+    //  ④ noAllWrong（答案本身是数量的题，如找错字）：干扰项只能是相邻数字，天然凑不出
+    //    P 个互不相同的结构；且「0 个」这类选项在全错轮里语义上说不通，显式排除。
+    if (c === 0) ok = q => baseOk(q) && q.type === 'single' && !q.legacy?.noAllWrong;
     const pick = () => Filter.poolForC(c).filter(q => ok(q));
     // 放宽池：全量题（含 feature 多答案题）。c=1 时 poolForC(1) 刻意排除了 feature 题（留给全对轮），
     // 但 feature 题本身在单正确位轮完全合法——只显示 correct[0]，填块机制与 multi 题一样。

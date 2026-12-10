@@ -151,9 +151,11 @@ function questionSemantics(bank, entries) {
     }
 
     // 对齐 Game.drawQuestion 和 Game.nextRound；长局允许按最早用过顺序放回，不锁定题量。
+    // noAllWrong：答案本身是「数量」的题（如找错字）干扰项只有相邻数字，凑不出互不相同的全错结构，
+    //   显式排除在全错池外，避免这些题被全错轮抽到后屏幕出现重复文本。
     const c1 = q.correct.length === 1 || q.type === 'multi';
     if (c1 && q.type !== 'feature' && wrong.size >= 3) stats.standard++;
-    if (q.type === 'single' && wrong.size >= 4) stats.allWrong++;
+    if (q.type === 'single' && wrong.size >= 4 && !q.legacy?.noAllWrong) stats.allWrong++;
     if (q.type === 'feature' && correct.size >= 4 && wrong.size >= 2) stats.feature++;
     if (c1 && q.legacy?.poolKey?.startsWith('rev_') && wrong.size >= 3) stats.reverse++;
     if (c1 && q.knowledge === '关联词搭配' && wrong.size >= 3) stats.conjunction++;
