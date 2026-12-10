@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-10.12",
+ "bankVersion": "2026-12-10.13",
  "questions": [
   {
    "id": 1,
@@ -241672,7 +241672,7 @@
    "subject": "math",
    "knowledge": "数的大小比较",
    "type": "single",
-   "stem": "12 和 9，什么数大？",
+   "stem": "比 9 大的数是什么？",
    "correct": [
     "12"
    ],
