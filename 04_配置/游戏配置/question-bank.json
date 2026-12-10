@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-10.11",
+ "bankVersion": "2026-12-10.12",
  "questions": [
   {
    "id": 1,
@@ -227930,10 +227930,10 @@
     "收好玩具"
    ],
    "wrong": [
-    "让别人帮忙",
-    "乱扔垃圾",
-    "打人",
-    "大声吵闹"
+    "搬很重的箱子",
+    "烧一壶开水",
+    "一个人过马路",
+    "独自坐公交车"
    ],
    "difficulty": null,
    "legacy": {
@@ -240569,29 +240569,6 @@
     "三角形",
     "星形",
     "正方形"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 9376,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "形状与颜色",
-   "type": "single",
-   "stem": "中国国旗是什么颜色的？",
-   "correct": [
-    "红色"
-   ],
-   "wrong": [
-    "绿色",
-    "蓝色",
-    "黑色",
-    "白色"
    ],
    "difficulty": null,
    "legacy": {
@@ -261605,6 +261582,29 @@
     "打开看看有多少钱",
     "和同学一起分掉",
     "扔在角落里不管"
+   ],
+   "difficulty": null,
+   "legacy": {
+    "subTag": null,
+    "poolKey": null,
+    "poolWords": null
+   }
+  },
+  {
+   "id": 10268,
+   "grade": 1,
+   "subject": "chinese",
+   "knowledge": "形状与颜色",
+   "type": "single",
+   "stem": "香蕉是什么颜色的？",
+   "correct": [
+    "黄色"
+   ],
+   "wrong": [
+    "红色",
+    "绿色",
+    "蓝色",
+    "黑色"
    ],
    "difficulty": null,
    "legacy": {
