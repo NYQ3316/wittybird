@@ -253136,6 +253136,2709 @@
         "poolKey": null,
         "poolWords": null
       }
+    },
+    {
+      "id": 9908,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "单位分类",
+      "type": "single",
+      "stem": "米是什么单位？",
+      "correct": [
+        "长度单位"
+      ],
+      "wrong": [
+        "时间单位",
+        "质量单位",
+        "面积单位",
+        "货币单位"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9909,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "单位分类",
+      "type": "single",
+      "stem": "千克是什么单位？",
+      "correct": [
+        "质量单位"
+      ],
+      "wrong": [
+        "长度单位",
+        "时间单位",
+        "面积单位",
+        "货币单位"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9910,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "单位分类",
+      "type": "single",
+      "stem": "小时是什么单位？",
+      "correct": [
+        "时间单位"
+      ],
+      "wrong": [
+        "长度单位",
+        "质量单位",
+        "面积单位",
+        "货币单位"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9911,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "单位分类",
+      "type": "single",
+      "stem": "元是什么单位？",
+      "correct": [
+        "货币单位"
+      ],
+      "wrong": [
+        "长度单位",
+        "质量单位",
+        "时间单位",
+        "面积单位"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9912,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "单位分类",
+      "type": "single",
+      "stem": "平方米是什么单位？",
+      "correct": [
+        "面积单位"
+      ],
+      "wrong": [
+        "长度单位",
+        "质量单位",
+        "时间单位",
+        "货币单位"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9913,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "单位分类",
+      "type": "single",
+      "stem": "吨是什么单位？",
+      "correct": [
+        "质量单位"
+      ],
+      "wrong": [
+        "长度单位",
+        "时间单位",
+        "面积单位",
+        "货币单位"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9914,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "单双数",
+      "type": "single",
+      "stem": "17 是什么数？",
+      "correct": [
+        "单数"
+      ],
+      "wrong": [
+        "双数",
+        "整十数",
+        "分数",
+        "小数"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9915,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "单双数",
+      "type": "single",
+      "stem": "24 是什么数？",
+      "correct": [
+        "双数"
+      ],
+      "wrong": [
+        "单数",
+        "整十数",
+        "分数",
+        "小数"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9916,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "单双数",
+      "type": "single",
+      "stem": "下面什么数是单数又比 30 大？",
+      "correct": [
+        "31"
+      ],
+      "wrong": [
+        "28",
+        "30",
+        "32",
+        "26"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9917,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "单双数",
+      "type": "single",
+      "stem": "下面什么数是双数又比 40 小？",
+      "correct": [
+        "38"
+      ],
+      "wrong": [
+        "39",
+        "41",
+        "43",
+        "45"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9918,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "单双数",
+      "type": "single",
+      "stem": "10 以内的单数一共有几个？",
+      "correct": [
+        "5 个"
+      ],
+      "wrong": [
+        "4 个",
+        "6 个",
+        "3 个",
+        "7 个"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9919,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "单双数",
+      "type": "single",
+      "stem": "两个单数相加，和是什么数？",
+      "correct": [
+        "双数"
+      ],
+      "wrong": [
+        "单数",
+        "质数",
+        "分数",
+        "小数"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9920,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "单双数",
+      "type": "multi",
+      "stem": "下面什么数比 50 大又是双数？",
+      "correct": [
+        "52",
+        "56"
+      ],
+      "wrong": [
+        "49",
+        "51",
+        "53",
+        "47"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9921,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "因数与倍数",
+      "type": "single",
+      "stem": "下面什么数是 6 的倍数？",
+      "correct": [
+        "18"
+      ],
+      "wrong": [
+        "15",
+        "16",
+        "20",
+        "22"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9922,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "因数与倍数",
+      "type": "single",
+      "stem": "下面什么数是 4 的因数？",
+      "correct": [
+        "2"
+      ],
+      "wrong": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9923,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "因数与倍数",
+      "type": "single",
+      "stem": "9 的因数一共有几个？",
+      "correct": [
+        "3 个"
+      ],
+      "wrong": [
+        "2 个",
+        "4 个",
+        "5 个",
+        "6 个"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9924,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "因数与倍数",
+      "type": "single",
+      "stem": "下面什么数既是 2 的倍数又是 3 的倍数？",
+      "correct": [
+        "12"
+      ],
+      "wrong": [
+        "8",
+        "9",
+        "14",
+        "15"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9925,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "因数与倍数",
+      "type": "single",
+      "stem": "一个数最小的因数是什么？",
+      "correct": [
+        "1"
+      ],
+      "wrong": [
+        "0",
+        "2",
+        "它本身",
+        "10"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9926,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "因数与倍数",
+      "type": "single",
+      "stem": "下面什么数只有 1 和它本身两个因数？",
+      "correct": [
+        "11"
+      ],
+      "wrong": [
+        "9",
+        "15",
+        "21",
+        "25"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9927,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "因数与倍数",
+      "type": "multi",
+      "stem": "下面什么数能被 2 整除？",
+      "correct": [
+        "14",
+        "26"
+      ],
+      "wrong": [
+        "15",
+        "21",
+        "33",
+        "45"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9928,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "图形分类",
+      "type": "single",
+      "stem": "正方形属于什么图形？",
+      "correct": [
+        "平面图形"
+      ],
+      "wrong": [
+        "立体图形",
+        "运算符号",
+        "计量单位",
+        "数字"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9929,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "图形分类",
+      "type": "single",
+      "stem": "正方体属于什么图形？",
+      "correct": [
+        "立体图形"
+      ],
+      "wrong": [
+        "平面图形",
+        "运算符号",
+        "计量单位",
+        "数字"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9930,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "图形分类",
+      "type": "single",
+      "stem": "下面什么图形有 3 条边？",
+      "correct": [
+        "三角形"
+      ],
+      "wrong": [
+        "正方形",
+        "长方形",
+        "圆",
+        "五边形"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9931,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "图形分类",
+      "type": "single",
+      "stem": "下面什么图形的边是一条曲线？",
+      "correct": [
+        "圆"
+      ],
+      "wrong": [
+        "三角形",
+        "正方形",
+        "长方形",
+        "五边形"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9932,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "图形分类",
+      "type": "single",
+      "stem": "下面什么图形有 6 条边？",
+      "correct": [
+        "六边形"
+      ],
+      "wrong": [
+        "三角形",
+        "正方形",
+        "五边形",
+        "圆"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9933,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "图形分类",
+      "type": "single",
+      "stem": "球属于什么图形？",
+      "correct": [
+        "立体图形"
+      ],
+      "wrong": [
+        "平面图形",
+        "角",
+        "线段",
+        "数字"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9934,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "图形分类",
+      "type": "multi",
+      "stem": "下面什么图形有四条边？",
+      "correct": [
+        "正方形",
+        "长方形"
+      ],
+      "wrong": [
+        "三角形",
+        "圆",
+        "五边形",
+        "六边形"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9935,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数学符号",
+      "type": "single",
+      "stem": "「+」是什么符号？",
+      "correct": [
+        "加号"
+      ],
+      "wrong": [
+        "减号",
+        "乘号",
+        "除号",
+        "等号"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9936,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数学符号",
+      "type": "single",
+      "stem": "「-」是什么符号？",
+      "correct": [
+        "减号"
+      ],
+      "wrong": [
+        "加号",
+        "乘号",
+        "除号",
+        "等号"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9937,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数学符号",
+      "type": "single",
+      "stem": "「×」是什么符号？",
+      "correct": [
+        "乘号"
+      ],
+      "wrong": [
+        "加号",
+        "减号",
+        "除号",
+        "等号"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9938,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数学符号",
+      "type": "single",
+      "stem": "「÷」是什么符号？",
+      "correct": [
+        "除号"
+      ],
+      "wrong": [
+        "加号",
+        "减号",
+        "乘号",
+        "等号"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9939,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数学符号",
+      "type": "single",
+      "stem": "「=」是什么符号？",
+      "correct": [
+        "等号"
+      ],
+      "wrong": [
+        "加号",
+        "减号",
+        "乘号",
+        "除号"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9940,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数学符号",
+      "type": "single",
+      "stem": "「>」表示什么意思？",
+      "correct": [
+        "大于"
+      ],
+      "wrong": [
+        "小于",
+        "等于",
+        "约等于",
+        "不等于"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9941,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数学符号",
+      "type": "multi",
+      "stem": "下面什么符号表示两个数的大小关系？",
+      "correct": [
+        ">",
+        "<"
+      ],
+      "wrong": [
+        "+",
+        "-",
+        "×",
+        "÷"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9942,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数的大小比较",
+      "type": "single",
+      "stem": "3850 和 3805 相比，什么数大？",
+      "correct": [
+        "3850"
+      ],
+      "wrong": [
+        "3805",
+        "3800",
+        "3801",
+        "3804"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9943,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数的大小比较",
+      "type": "single",
+      "stem": "6200 和 6020 相比，什么数小？",
+      "correct": [
+        "6020"
+      ],
+      "wrong": [
+        "6200",
+        "6100",
+        "6210",
+        "6199"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9944,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数的大小比较",
+      "type": "single",
+      "stem": "下面几个四位数里，什么数最大？",
+      "correct": [
+        "7400"
+      ],
+      "wrong": [
+        "7040",
+        "7004",
+        "4700",
+        "4070"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9945,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数的大小比较",
+      "type": "single",
+      "stem": "下面几个四位数里，什么数最小？",
+      "correct": [
+        "3080"
+      ],
+      "wrong": [
+        "3800",
+        "8300",
+        "8030",
+        "3088"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9946,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数的大小比较",
+      "type": "single",
+      "stem": "比 5000 大 1 的数是什么？",
+      "correct": [
+        "5001"
+      ],
+      "wrong": [
+        "4999",
+        "5000",
+        "4990",
+        "5010"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9947,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数的大小比较",
+      "type": "single",
+      "stem": "比 8000 小 1 的数是什么？",
+      "correct": [
+        "7999"
+      ],
+      "wrong": [
+        "8001",
+        "8000",
+        "7990",
+        "7989"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9948,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数的认识",
+      "type": "single",
+      "stem": "3600 里面有几个百？",
+      "correct": [
+        "36 个"
+      ],
+      "wrong": [
+        "3 个",
+        "6 个",
+        "360 个",
+        "3600 个"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9949,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数的认识",
+      "type": "single",
+      "stem": "5 个千、2 个百、7 个一组成的数是什么？",
+      "correct": [
+        "5207"
+      ],
+      "wrong": [
+        "5270",
+        "5720",
+        "5027",
+        "2570"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9950,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数的认识",
+      "type": "single",
+      "stem": "3050 里面有几个千？",
+      "correct": [
+        "3 个"
+      ],
+      "wrong": [
+        "5 个",
+        "30 个",
+        "305 个",
+        "50 个"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9951,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数的认识",
+      "type": "single",
+      "stem": "一个四位数最高位是什么位？",
+      "correct": [
+        "千位"
+      ],
+      "wrong": [
+        "百位",
+        "十位",
+        "个位",
+        "万位"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9952,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数的认识",
+      "type": "single",
+      "stem": "9999 后面一个数是什么？",
+      "correct": [
+        "10000"
+      ],
+      "wrong": [
+        "9998",
+        "1000",
+        "9990",
+        "10001"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9953,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数的认识",
+      "type": "single",
+      "stem": "2600 百位上的数字是什么？",
+      "correct": [
+        "6"
+      ],
+      "wrong": [
+        "2",
+        "0",
+        "26",
+        "260"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9954,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数的认识",
+      "type": "multi",
+      "stem": "下面什么数是四位数？",
+      "correct": [
+        "1234",
+        "5678"
+      ],
+      "wrong": [
+        "999",
+        "12",
+        "345",
+        "10000"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9955,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数的认识",
+      "type": "multi",
+      "stem": "下面什么数里面有 5 个百？",
+      "correct": [
+        "1500",
+        "2500"
+      ],
+      "wrong": [
+        "1050",
+        "5000",
+        "150",
+        "5050"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9956,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "整十数",
+      "type": "single",
+      "stem": "下面什么数末尾有一个 0？",
+      "correct": [
+        "70"
+      ],
+      "wrong": [
+        "71",
+        "17",
+        "7",
+        "77"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9957,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "整十数",
+      "type": "single",
+      "stem": "50 是由几个十组成的？",
+      "correct": [
+        "5 个"
+      ],
+      "wrong": [
+        "50 个",
+        "10 个",
+        "4 个",
+        "6 个"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9958,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "整十数",
+      "type": "single",
+      "stem": "下面什么数不是整十数？",
+      "correct": [
+        "45"
+      ],
+      "wrong": [
+        "40",
+        "50",
+        "60",
+        "70"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9959,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "整十数",
+      "type": "single",
+      "stem": "8 个十是多少？",
+      "correct": [
+        "80"
+      ],
+      "wrong": [
+        "8",
+        "18",
+        "88",
+        "800"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9960,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "整十数",
+      "type": "single",
+      "stem": "整十数的个位数字是什么？",
+      "correct": [
+        "0"
+      ],
+      "wrong": [
+        "1",
+        "5",
+        "9",
+        "2"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9961,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "整十数",
+      "type": "single",
+      "stem": "最大的两位整十数是什么？",
+      "correct": [
+        "90"
+      ],
+      "wrong": [
+        "99",
+        "91",
+        "100",
+        "80"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9962,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "整十数",
+      "type": "multi",
+      "stem": "下面什么数比 50 大的整十数？",
+      "correct": [
+        "60",
+        "80"
+      ],
+      "wrong": [
+        "40",
+        "45",
+        "30",
+        "20"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9963,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "算式分类",
+      "type": "single",
+      "stem": "「15 + 8」属于什么算式？",
+      "correct": [
+        "加法算式"
+      ],
+      "wrong": [
+        "减法算式",
+        "乘法算式",
+        "除法算式",
+        "混合算式"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9964,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "算式分类",
+      "type": "single",
+      "stem": "「36 - 9」属于什么算式？",
+      "correct": [
+        "减法算式"
+      ],
+      "wrong": [
+        "加法算式",
+        "乘法算式",
+        "除法算式",
+        "混合算式"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9965,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "算式分类",
+      "type": "single",
+      "stem": "「7 × 6」属于什么算式？",
+      "correct": [
+        "乘法算式"
+      ],
+      "wrong": [
+        "加法算式",
+        "减法算式",
+        "除法算式",
+        "混合算式"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9966,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "算式分类",
+      "type": "single",
+      "stem": "「48 ÷ 8」属于什么算式？",
+      "correct": [
+        "除法算式"
+      ],
+      "wrong": [
+        "加法算式",
+        "减法算式",
+        "乘法算式",
+        "混合算式"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9967,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "算式分类",
+      "type": "single",
+      "stem": "算式「9 × 4」的结果是什么？",
+      "correct": [
+        "36"
+      ],
+      "wrong": [
+        "13",
+        "32",
+        "40",
+        "45"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9968,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "算式分类",
+      "type": "single",
+      "stem": "算式「56 ÷ 7」的结果是什么？",
+      "correct": [
+        "8"
+      ],
+      "wrong": [
+        "6",
+        "7",
+        "9",
+        "63"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9969,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "轴对称",
+      "type": "single",
+      "stem": "下面什么图形没有对称轴？",
+      "correct": [
+        "平行四边形"
+      ],
+      "wrong": [
+        "正方形",
+        "长方形",
+        "圆形",
+        "等腰三角形"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9970,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "轴对称",
+      "type": "single",
+      "stem": "等边三角形有几条对称轴？",
+      "correct": [
+        "3 条"
+      ],
+      "wrong": [
+        "1 条",
+        "2 条",
+        "4 条",
+        "无数条"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9971,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "轴对称",
+      "type": "single",
+      "stem": "字母「A」有几条对称轴？",
+      "correct": [
+        "1 条"
+      ],
+      "wrong": [
+        "2 条",
+        "3 条",
+        "4 条",
+        "0 条"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9972,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "轴对称",
+      "type": "multi",
+      "stem": "下面什么图形至少有 2 条对称轴？",
+      "correct": [
+        "正方形",
+        "长方形"
+      ],
+      "wrong": [
+        "等腰三角形",
+        "平行四边形",
+        "直角梯形",
+        "一般三角形"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9973,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "轴对称",
+      "type": "multi",
+      "stem": "下面什么图形是轴对称图形？",
+      "correct": [
+        "等腰三角形",
+        "圆"
+      ],
+      "wrong": [
+        "平行四边形",
+        "直角梯形",
+        "一般四边形",
+        "不等边三角形"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9974,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "轴对称",
+      "type": "multi",
+      "stem": "下面什么图形对折后两边不能完全重合？",
+      "correct": [
+        "平行四边形",
+        "直角梯形"
+      ],
+      "wrong": [
+        "正方形",
+        "长方形",
+        "圆",
+        "等腰三角形"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9975,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "一位数除法",
+      "type": "multi",
+      "stem": "下面什么算式的商是 6？",
+      "correct": [
+        "48÷8",
+        "54÷9"
+      ],
+      "wrong": [
+        "36÷9",
+        "40÷8",
+        "63÷9",
+        "24÷6"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9976,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "一位数除法",
+      "type": "multi",
+      "stem": "下面什么除法的商是 9？",
+      "correct": [
+        "45÷5",
+        "72÷8"
+      ],
+      "wrong": [
+        "48÷6",
+        "56÷7",
+        "64÷8",
+        "36÷6"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9977,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "一位数除法",
+      "type": "multi",
+      "stem": "下面什么算式的结果是 8？",
+      "correct": [
+        "32÷4",
+        "56÷7"
+      ],
+      "wrong": [
+        "36÷6",
+        "45÷9",
+        "54÷6",
+        "42÷6"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9978,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "万以内数与加减",
+      "type": "multi",
+      "stem": "下面什么算式的结果是 1000？",
+      "correct": [
+        "600+400",
+        "1200-200"
+      ],
+      "wrong": [
+        "500+600",
+        "800+300",
+        "1500-400",
+        "900+200"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9979,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "万以内数与加减",
+      "type": "multi",
+      "stem": "下面什么算式的结果比 5000 大？",
+      "correct": [
+        "3000+2500",
+        "7000-1500"
+      ],
+      "wrong": [
+        "2000+2500",
+        "6000-2000",
+        "1000+3000",
+        "4000-1000"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9980,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "万以内数与加减",
+      "type": "multi",
+      "stem": "下面什么算式的结果是 300？",
+      "correct": [
+        "500-200",
+        "100+200"
+      ],
+      "wrong": [
+        "600-400",
+        "400-50",
+        "200+50",
+        "800-600"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9981,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "两位数乘一位数",
+      "type": "multi",
+      "stem": "下面什么算式的结果是 48？",
+      "correct": [
+        "12×4",
+        "24×2"
+      ],
+      "wrong": [
+        "15×3",
+        "16×4",
+        "20×2",
+        "13×4"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9982,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "两位数乘一位数",
+      "type": "multi",
+      "stem": "下面什么算式的结果是 96？",
+      "correct": [
+        "12×8",
+        "32×3"
+      ],
+      "wrong": [
+        "15×6",
+        "20×5",
+        "18×4",
+        "25×4"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9983,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "两位数乘一位数",
+      "type": "multi",
+      "stem": "下面什么算式的结果比 100 大？",
+      "correct": [
+        "30×4",
+        "25×5"
+      ],
+      "wrong": [
+        "20×4",
+        "15×6",
+        "12×7",
+        "18×5"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9984,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "乘法口诀",
+      "type": "multi",
+      "stem": "下面什么乘法算式的积是 12？",
+      "correct": [
+        "3×4",
+        "2×6"
+      ],
+      "wrong": [
+        "2×5",
+        "3×3",
+        "4×4",
+        "5×3"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9985,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "乘法口诀",
+      "type": "multi",
+      "stem": "下面什么算式的结果是 20？",
+      "correct": [
+        "4×5",
+        "2×10"
+      ],
+      "wrong": [
+        "3×6",
+        "4×4",
+        "5×3",
+        "6×4"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9986,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "乘法口诀",
+      "type": "multi",
+      "stem": "下面什么算式的结果是 16？",
+      "correct": [
+        "2×8",
+        "4×4"
+      ],
+      "wrong": [
+        "3×5",
+        "4×5",
+        "2×7",
+        "3×6"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9987,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "倍的认识",
+      "type": "multi",
+      "stem": "下面什么数是 4 的倍数？",
+      "correct": [
+        "8",
+        "12"
+      ],
+      "wrong": [
+        "10",
+        "14",
+        "18",
+        "6"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9988,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "倍的认识",
+      "type": "multi",
+      "stem": "下面什么数是 7 的倍数？",
+      "correct": [
+        "14",
+        "21"
+      ],
+      "wrong": [
+        "12",
+        "16",
+        "20",
+        "24"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9989,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "倍的认识",
+      "type": "multi",
+      "stem": "下面什么算式可以用来求「6 的 3 倍」？",
+      "correct": [
+        "6×3",
+        "3×6"
+      ],
+      "wrong": [
+        "6+3",
+        "6-3",
+        "6÷3",
+        "3÷6"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9990,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "分数初步认识",
+      "type": "multi",
+      "stem": "下面什么分数小于 1？",
+      "correct": [
+        "1/2",
+        "3/5"
+      ],
+      "wrong": [
+        "2/2",
+        "5/3",
+        "4/4",
+        "7/2"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9991,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "分数初步认识",
+      "type": "multi",
+      "stem": "下面什么分数的分母是 5？",
+      "correct": [
+        "1/5",
+        "3/5"
+      ],
+      "wrong": [
+        "5/1",
+        "5/3",
+        "1/3",
+        "2/7"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9992,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "分数初步认识",
+      "type": "multi",
+      "stem": "下面什么分数等于 1？",
+      "correct": [
+        "2/2",
+        "4/4"
+      ],
+      "wrong": [
+        "1/2",
+        "3/4",
+        "2/3",
+        "5/6"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9993,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "周长",
+      "type": "multi",
+      "stem": "下面什么算式能算出长 5 厘米、宽 3 厘米的长方形的周长？",
+      "correct": [
+        "(5+3)×2",
+        "5+3+5+3"
+      ],
+      "wrong": [
+        "5×3",
+        "5×5",
+        "3×3",
+        "(5+3)×4"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9994,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "周长",
+      "type": "multi",
+      "stem": "下面什么算式的得数是 20 厘米？",
+      "correct": [
+        "5×4",
+        "(4+6)×2"
+      ],
+      "wrong": [
+        "6×4",
+        "(2+8)×3",
+        "3×3",
+        "(1+5)×3"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9995,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "周长",
+      "type": "multi",
+      "stem": "下面什么图形的周长公式里要乘 2？",
+      "correct": [
+        "长方形",
+        "正方形"
+      ],
+      "wrong": [
+        "三角形",
+        "圆",
+        "五边形",
+        "六边形"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9996,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "图形认识",
+      "type": "multi",
+      "stem": "下面什么图形有直角？",
+      "correct": [
+        "正方形",
+        "长方形"
+      ],
+      "wrong": [
+        "圆",
+        "五边形",
+        "六边形",
+        "扇形"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9997,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "图形认识",
+      "type": "multi",
+      "stem": "下面什么图形的边是直的？",
+      "correct": [
+        "三角形",
+        "正方形"
+      ],
+      "wrong": [
+        "圆",
+        "椭圆",
+        "圆环",
+        "扇形"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9998,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "图形认识",
+      "type": "multi",
+      "stem": "下面什么图形的四条边都相等？",
+      "correct": [
+        "正方形",
+        "菱形"
+      ],
+      "wrong": [
+        "长方形",
+        "梯形",
+        "三角形",
+        "五边形"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9999,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "小数初步认识",
+      "type": "multi",
+      "stem": "下面什么小数大于 1？",
+      "correct": [
+        "1.2",
+        "3.5"
+      ],
+      "wrong": [
+        "0.5",
+        "0.8",
+        "0.1",
+        "0.9"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10000,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "小数初步认识",
+      "type": "multi",
+      "stem": "下面什么小数小于 1？",
+      "correct": [
+        "0.3",
+        "0.7"
+      ],
+      "wrong": [
+        "1.0",
+        "1.5",
+        "2.4",
+        "3.1"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10001,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "小数初步认识",
+      "type": "multi",
+      "stem": "下面什么小数表示几角？",
+      "correct": [
+        "0.2",
+        "0.8"
+      ],
+      "wrong": [
+        "1.2",
+        "2.5",
+        "1.0",
+        "3.4"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10002,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数的组成",
+      "type": "multi",
+      "stem": "下面什么数是整百数？",
+      "correct": [
+        "300",
+        "500"
+      ],
+      "wrong": [
+        "350",
+        "305",
+        "53",
+        "35"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10003,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数的组成",
+      "type": "multi",
+      "stem": "下面什么数的千位上是 2？",
+      "correct": [
+        "2000",
+        "2500"
+      ],
+      "wrong": [
+        "1200",
+        "300",
+        "20",
+        "200"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10004,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "数的组成",
+      "type": "multi",
+      "stem": "下面什么数的个位上是 0？",
+      "correct": [
+        "340",
+        "560"
+      ],
+      "wrong": [
+        "345",
+        "567",
+        "123",
+        "789"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10005,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "时间与年月日",
+      "type": "multi",
+      "stem": "下面什么月份有 30 天？",
+      "correct": [
+        "4 月",
+        "6 月"
+      ],
+      "wrong": [
+        "1 月",
+        "3 月",
+        "5 月",
+        "7 月"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10006,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "时间与年月日",
+      "type": "multi",
+      "stem": "下面什么时间单位比一天长？",
+      "correct": [
+        "一周",
+        "一个月"
+      ],
+      "wrong": [
+        "一小时",
+        "一分钟",
+        "一秒",
+        "一刻钟"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10007,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "时间与年月日",
+      "type": "multi",
+      "stem": "下面什么时间换算是对的？",
+      "correct": [
+        "1 时 = 60 分",
+        "1 分 = 60 秒"
+      ],
+      "wrong": [
+        "1 时 = 100 分",
+        "1 分 = 100 秒",
+        "1 时 = 24 分",
+        "1 天 = 12 时"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10008,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "月份认识",
+      "type": "multi",
+      "stem": "下面什么月份属于春季？",
+      "correct": [
+        "3 月",
+        "5 月"
+      ],
+      "wrong": [
+        "7 月",
+        "9 月",
+        "11 月",
+        "12 月"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10009,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "月份认识",
+      "type": "multi",
+      "stem": "下面什么月份属于秋季？",
+      "correct": [
+        "9 月",
+        "10 月"
+      ],
+      "wrong": [
+        "1 月",
+        "3 月",
+        "5 月",
+        "7 月"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10010,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "月份认识",
+      "type": "multi",
+      "stem": "下面什么月份属于冬季？",
+      "correct": [
+        "12 月",
+        "1 月"
+      ],
+      "wrong": [
+        "3 月",
+        "5 月",
+        "7 月",
+        "9 月"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10011,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "相邻数",
+      "type": "multi",
+      "stem": "下面什么数是 20 的相邻数？",
+      "correct": [
+        "19",
+        "21"
+      ],
+      "wrong": [
+        "18",
+        "22",
+        "20",
+        "30"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10012,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "相邻数",
+      "type": "multi",
+      "stem": "下面什么数是 45 的相邻数？",
+      "correct": [
+        "44",
+        "46"
+      ],
+      "wrong": [
+        "43",
+        "47",
+        "45",
+        "50"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10013,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "相邻数",
+      "type": "multi",
+      "stem": "下面什么数是 100 的相邻数？",
+      "correct": [
+        "99",
+        "101"
+      ],
+      "wrong": [
+        "98",
+        "102",
+        "100",
+        "110"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10014,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "质量单位",
+      "type": "multi",
+      "stem": "下面什么物品的质量大约用「克」来量？",
+      "correct": [
+        "鸡蛋",
+        "邮票"
+      ],
+      "wrong": [
+        "大象",
+        "汽车",
+        "一袋大米",
+        "冰箱"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10015,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "质量单位",
+      "type": "multi",
+      "stem": "下面什么物品的质量大约用「千克」来量？",
+      "correct": [
+        "一袋大米",
+        "一只鸡"
+      ],
+      "wrong": [
+        "一枚硬币",
+        "一张纸",
+        "一粒米",
+        "一根羽毛"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10016,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "质量单位",
+      "type": "multi",
+      "stem": "下面什么物品的质量大约用「吨」来量？",
+      "correct": [
+        "卡车",
+        "大象"
+      ],
+      "wrong": [
+        "鸡蛋",
+        "苹果",
+        "铅笔",
+        "一本书"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10017,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "长度单位",
+      "type": "multi",
+      "stem": "下面什么长度单位比米小？",
+      "correct": [
+        "厘米",
+        "毫米"
+      ],
+      "wrong": [
+        "千米",
+        "公里",
+        "里",
+        "英里"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10018,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "长度单位",
+      "type": "multi",
+      "stem": "下面什么长度单位比米大？",
+      "correct": [
+        "千米",
+        "公里"
+      ],
+      "wrong": [
+        "厘米",
+        "毫米",
+        "分米",
+        "微米"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10019,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "长度单位",
+      "type": "multi",
+      "stem": "下面什么物体的长度大约用「厘米」来量？",
+      "correct": [
+        "铅笔",
+        "橡皮"
+      ],
+      "wrong": [
+        "教室",
+        "操场",
+        "公路",
+        "大桥"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10020,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "面积",
+      "type": "multi",
+      "stem": "下面什么算式能算出长 6 米、宽 4 米的长方形的面积？",
+      "correct": [
+        "6×4",
+        "4×6"
+      ],
+      "wrong": [
+        "6+4",
+        "(6+4)×2",
+        "6-4",
+        "6÷4"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10021,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "面积",
+      "type": "multi",
+      "stem": "下面什么算式的得数是 36 平方米？",
+      "correct": [
+        "9×4",
+        "6×6"
+      ],
+      "wrong": [
+        "8×5",
+        "7×6",
+        "10×3",
+        "5×5"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10022,
+      "grade": 3,
+      "subject": "math",
+      "knowledge": "面积",
+      "type": "multi",
+      "stem": "下面什么面积单位比平方米小？",
+      "correct": [
+        "平方分米",
+        "平方厘米"
+      ],
+      "wrong": [
+        "平方千米",
+        "公顷",
+        "亩",
+        "平方公里"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
     }
   ]
 }
