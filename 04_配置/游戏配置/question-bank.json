@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "bankVersion": "2026-12-10.7",
+  "bankVersion": "2026-12-10.8",
   "questions": [
     {
       "id": 1,
@@ -244184,6 +244184,4279 @@
         "右脚",
         "眼睛",
         "耳朵"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9529,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "偏旁部首",
+      "type": "multi",
+      "stem": "下面什么字的偏旁是「扌」？",
+      "correct": [
+        "打",
+        "拍"
+      ],
+      "wrong": [
+        "江",
+        "晴",
+        "说",
+        "跑"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9530,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "偏旁部首",
+      "type": "multi",
+      "stem": "下面什么字的偏旁是「艹」？",
+      "correct": [
+        "花",
+        "草"
+      ],
+      "wrong": [
+        "树",
+        "河",
+        "脸",
+        "铜"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9531,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "偏旁部首",
+      "type": "multi",
+      "stem": "下面什么字的偏旁是「亻」？",
+      "correct": [
+        "他",
+        "们"
+      ],
+      "wrong": [
+        "江",
+        "晴",
+        "花",
+        "跑"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9532,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么不是蔬菜？",
+      "correct": [
+        "苹果"
+      ],
+      "wrong": [
+        "白菜",
+        "萝卜",
+        "黄瓜",
+        "茄子"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9533,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么不是文具？",
+      "correct": [
+        "水杯"
+      ],
+      "wrong": [
+        "铅笔",
+        "尺子",
+        "橡皮",
+        "本子"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9534,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么不能在水中生活？",
+      "correct": [
+        "小鸟"
+      ],
+      "wrong": [
+        "小鱼",
+        "鸭子",
+        "青蛙",
+        "水草"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9535,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么不能在天上飞？",
+      "correct": [
+        "石头"
+      ],
+      "wrong": [
+        "小鸟",
+        "飞机",
+        "蝴蝶",
+        "风筝"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9536,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么不是圆形？",
+      "correct": [
+        "书本"
+      ],
+      "wrong": [
+        "太阳",
+        "月亮",
+        "皮球",
+        "盘子"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9537,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么不是树？",
+      "correct": [
+        "小草"
+      ],
+      "wrong": [
+        "杨树",
+        "松树",
+        "柳树",
+        "枫树"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9538,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "动物分类",
+      "type": "single",
+      "stem": "下面什么动物生活在水里？",
+      "correct": [
+        "小鱼"
+      ],
+      "wrong": [
+        "小猫",
+        "小狗",
+        "小马",
+        "小鸡"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9539,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "动物分类",
+      "type": "single",
+      "stem": "下面什么动物会汪汪叫？",
+      "correct": [
+        "小狗"
+      ],
+      "wrong": [
+        "小猫",
+        "小鸡",
+        "小鸭",
+        "小羊"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9540,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "动物分类",
+      "type": "single",
+      "stem": "下面什么动物最爱吃鱼？",
+      "correct": [
+        "小猫"
+      ],
+      "wrong": [
+        "小羊",
+        "小马",
+        "小牛",
+        "小兔"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9541,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "动物分类",
+      "type": "single",
+      "stem": "下面什么动物的鼻子很长？",
+      "correct": [
+        "大象"
+      ],
+      "wrong": [
+        "小猫",
+        "小兔",
+        "小马",
+        "小鸡"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9542,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "动物分类",
+      "type": "single",
+      "stem": "下面什么动物身上有黑白花纹？",
+      "correct": [
+        "熊猫"
+      ],
+      "wrong": [
+        "小猫",
+        "小狗",
+        "小马",
+        "小鸡"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9543,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "动物分类",
+      "type": "single",
+      "stem": "下面什么动物会吐丝？",
+      "correct": [
+        "蚕"
+      ],
+      "wrong": [
+        "小猫",
+        "小狗",
+        "小马",
+        "小鸡"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9544,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "动物分类",
+      "type": "multi",
+      "stem": "下面什么动物有硬硬的壳？",
+      "correct": [
+        "乌龟",
+        "蜗牛"
+      ],
+      "wrong": [
+        "小猫",
+        "小狗",
+        "小马",
+        "小鱼"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9545,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "动物分类",
+      "type": "multi",
+      "stem": "下面什么动物会跑？",
+      "correct": [
+        "小马",
+        "小狗"
+      ],
+      "wrong": [
+        "小鱼",
+        "小鸟",
+        "蝴蝶",
+        "鸭子"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9546,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "multi",
+      "stem": "和「新」意思相反的字是什么？",
+      "correct": [
+        "旧",
+        "老"
+      ],
+      "wrong": [
+        "大",
+        "多",
+        "好",
+        "高"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9547,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "multi",
+      "stem": "和「冷」意思相反的字是什么？",
+      "correct": [
+        "热",
+        "暖"
+      ],
+      "wrong": [
+        "凉",
+        "寒",
+        "冰",
+        "冻"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9548,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "multi",
+      "stem": "和「里」意思相反的字是什么？",
+      "correct": [
+        "外",
+        "表"
+      ],
+      "wrong": [
+        "中",
+        "内",
+        "边",
+        "旁"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9549,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "multi",
+      "stem": "下面什么诗写到了月亮？",
+      "correct": [
+        "静夜思",
+        "古朗月行"
+      ],
+      "wrong": [
+        "登鹳雀楼",
+        "春晓",
+        "咏鹅",
+        "悯农"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9550,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "multi",
+      "stem": "下面什么诗写到了太阳？",
+      "correct": [
+        "登鹳雀楼",
+        "悯农"
+      ],
+      "wrong": [
+        "静夜思",
+        "春晓",
+        "咏鹅",
+        "江南"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9551,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "multi",
+      "stem": "下面什么诗写到了水？",
+      "correct": [
+        "咏鹅",
+        "江南"
+      ],
+      "wrong": [
+        "静夜思",
+        "春晓",
+        "悯农",
+        "村居"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9552,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "形近字",
+      "type": "single",
+      "stem": "下面什么字和「白」长得很像？",
+      "correct": [
+        "自"
+      ],
+      "wrong": [
+        "木",
+        "水",
+        "山",
+        "火"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9553,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "形近字",
+      "type": "single",
+      "stem": "下面什么字和「田」长得很像？",
+      "correct": [
+        "由"
+      ],
+      "wrong": [
+        "日",
+        "月",
+        "水",
+        "火"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9554,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "形近字",
+      "type": "single",
+      "stem": "下面什么字和「人」长得很像？",
+      "correct": [
+        "入"
+      ],
+      "wrong": [
+        "山",
+        "水",
+        "火",
+        "土"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9555,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "形近字",
+      "type": "single",
+      "stem": "下面什么字和「干」长得很像？",
+      "correct": [
+        "千"
+      ],
+      "wrong": [
+        "万",
+        "土",
+        "石",
+        "木"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9556,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "形近字",
+      "type": "single",
+      "stem": "下面什么字和「刀」长得很像？",
+      "correct": [
+        "力"
+      ],
+      "wrong": [
+        "人",
+        "大",
+        "小",
+        "水"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9557,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "形近字",
+      "type": "multi",
+      "stem": "下面什么字加一笔能变成「大」？",
+      "correct": [
+        "天",
+        "太"
+      ],
+      "wrong": [
+        "小",
+        "人",
+        "水",
+        "火"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9558,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "形近字",
+      "type": "multi",
+      "stem": "下面什么字加一笔能变成「日」？",
+      "correct": [
+        "目",
+        "白"
+      ],
+      "wrong": [
+        "月",
+        "田",
+        "木",
+        "水"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9559,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "形近字",
+      "type": "multi",
+      "stem": "下面什么字加一笔能变成「木」？",
+      "correct": [
+        "本",
+        "术"
+      ],
+      "wrong": [
+        "水",
+        "火",
+        "山",
+        "石"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9560,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "标点符号",
+      "type": "multi",
+      "stem": "下面什么句子的语气是在提问？",
+      "correct": [
+        "你几岁",
+        "你叫什么"
+      ],
+      "wrong": [
+        "今天下雨了",
+        "我爱上学",
+        "真好看啊",
+        "小明在看书"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9561,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "标点符号",
+      "type": "multi",
+      "stem": "下面什么句子的语气是在赞叹？",
+      "correct": [
+        "真好看啊",
+        "真棒"
+      ],
+      "wrong": [
+        "今天下雨了",
+        "我爱上学",
+        "你几岁",
+        "这是书"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9562,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "标点符号",
+      "type": "multi",
+      "stem": "下面什么句子在告诉别人一件事？",
+      "correct": [
+        "今天下雨了",
+        "小明在看书"
+      ],
+      "wrong": [
+        "你几岁",
+        "你叫什么",
+        "真好看啊",
+        "真棒"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9563,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "生活分类",
+      "type": "single",
+      "stem": "下面什么可以扫地？",
+      "correct": [
+        "扫把"
+      ],
+      "wrong": [
+        "饭碗",
+        "铅笔",
+        "帽子",
+        "书本"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9564,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "生活分类",
+      "type": "single",
+      "stem": "下面什么可以擦脸？",
+      "correct": [
+        "毛巾"
+      ],
+      "wrong": [
+        "铅笔",
+        "书本",
+        "石头",
+        "饭碗"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9565,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "生活分类",
+      "type": "single",
+      "stem": "下面什么可以用来钉钉子？",
+      "correct": [
+        "锤子"
+      ],
+      "wrong": [
+        "毛巾",
+        "书本",
+        "苹果",
+        "帽子"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9566,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "生活分类",
+      "type": "single",
+      "stem": "下面什么可以剪东西？",
+      "correct": [
+        "剪刀"
+      ],
+      "wrong": [
+        "筷子",
+        "毛巾",
+        "书本",
+        "帽子"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9567,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "生活分类",
+      "type": "single",
+      "stem": "下面什么可以盖房子？",
+      "correct": [
+        "砖头"
+      ],
+      "wrong": [
+        "苹果",
+        "毛巾",
+        "铅笔",
+        "帽子"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9568,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "生活分类",
+      "type": "single",
+      "stem": "下面什么可以照出人影？",
+      "correct": [
+        "镜子"
+      ],
+      "wrong": [
+        "书本",
+        "铅笔",
+        "石头",
+        "毛巾"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9569,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "生活分类",
+      "type": "multi",
+      "stem": "下面什么可以放在书包里？",
+      "correct": [
+        "铅笔",
+        "课本"
+      ],
+      "wrong": [
+        "桌子",
+        "床",
+        "冰箱",
+        "自行车"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9570,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "生活分类",
+      "type": "multi",
+      "stem": "下面什么可以用来洗手？",
+      "correct": [
+        "肥皂",
+        "毛巾"
+      ],
+      "wrong": [
+        "铅笔",
+        "书本",
+        "石头",
+        "帽子"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9571,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "笔画笔顺",
+      "type": "multi",
+      "stem": "下面什么字一共有 3 画？",
+      "correct": [
+        "大",
+        "马"
+      ],
+      "wrong": [
+        "木",
+        "水",
+        "日",
+        "月"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9572,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "笔画笔顺",
+      "type": "multi",
+      "stem": "下面什么字一共有 4 画？",
+      "correct": [
+        "水",
+        "牛"
+      ],
+      "wrong": [
+        "大",
+        "马",
+        "山",
+        "小"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9573,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "笔画笔顺",
+      "type": "multi",
+      "stem": "下面什么字一共有 5 画？",
+      "correct": [
+        "目",
+        "鸟"
+      ],
+      "wrong": [
+        "水",
+        "木",
+        "日",
+        "月"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9574,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "识字与写字",
+      "type": "multi",
+      "stem": "下面什么字表示「又一次」？",
+      "correct": [
+        "又",
+        "再"
+      ],
+      "wrong": [
+        "在",
+        "坐",
+        "做",
+        "蓝"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9575,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "识字与写字",
+      "type": "multi",
+      "stem": "下面什么字和「蓝」读音相同？",
+      "correct": [
+        "篮",
+        "兰"
+      ],
+      "wrong": [
+        "绿",
+        "青",
+        "红",
+        "白"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9576,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "识字与写字",
+      "type": "multi",
+      "stem": "下面什么字的读音是「yuán」？",
+      "correct": [
+        "园",
+        "圆"
+      ],
+      "wrong": [
+        "方",
+        "角",
+        "大",
+        "多"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9577,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "近义词",
+      "type": "multi",
+      "stem": "和「马上」意思近的词是什么？",
+      "correct": [
+        "立刻",
+        "赶紧"
+      ],
+      "wrong": [
+        "慢慢",
+        "很久",
+        "以后",
+        "从前"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9578,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "近义词",
+      "type": "multi",
+      "stem": "和「干净」意思近的词是什么？",
+      "correct": [
+        "清洁",
+        "整洁"
+      ],
+      "wrong": [
+        "脏乱",
+        "混乱",
+        "高大",
+        "明亮"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9579,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "近义词",
+      "type": "multi",
+      "stem": "和「帮助」意思近的词是什么？",
+      "correct": [
+        "帮忙",
+        "协助"
+      ],
+      "wrong": [
+        "打扰",
+        "阻止",
+        "要求",
+        "批评"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9580,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "量词搭配",
+      "type": "multi",
+      "stem": "下面什么词前面可以用「一匹」？",
+      "correct": [
+        "马",
+        "布"
+      ],
+      "wrong": [
+        "牛",
+        "鱼",
+        "花",
+        "树"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9581,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "量词搭配",
+      "type": "multi",
+      "stem": "下面什么词前面可以用「一把」？",
+      "correct": [
+        "伞",
+        "刀"
+      ],
+      "wrong": [
+        "牛",
+        "马",
+        "山",
+        "树"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9582,
+      "grade": 2,
+      "subject": "chinese",
+      "knowledge": "量词搭配",
+      "type": "multi",
+      "stem": "下面什么词前面可以用「一张」？",
+      "correct": [
+        "纸",
+        "桌子"
+      ],
+      "wrong": [
+        "牛",
+        "马",
+        "花",
+        "树"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9583,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "100以内减法",
+      "type": "multi",
+      "stem": "下面什么减法算式的结果是 30？",
+      "correct": [
+        "50-20",
+        "60-30"
+      ],
+      "wrong": [
+        "40-5",
+        "70-45",
+        "55-20",
+        "80-55"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9584,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "100以内减法",
+      "type": "multi",
+      "stem": "下面什么减法算式的结果是 15？",
+      "correct": [
+        "25-10",
+        "20-5"
+      ],
+      "wrong": [
+        "30-20",
+        "18-5",
+        "24-8",
+        "40-30"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9585,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "100以内减法",
+      "type": "multi",
+      "stem": "下面什么减法算式的结果是 40？",
+      "correct": [
+        "70-30",
+        "90-50"
+      ],
+      "wrong": [
+        "50-20",
+        "60-30",
+        "45-10",
+        "80-30"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9586,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "100以内加法",
+      "type": "multi",
+      "stem": "下面什么加法算式的结果是 50？",
+      "correct": [
+        "20+30",
+        "15+35"
+      ],
+      "wrong": [
+        "10+30",
+        "25+20",
+        "40+15",
+        "18+22"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9587,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "100以内加法",
+      "type": "multi",
+      "stem": "下面什么加法算式的结果是 70？",
+      "correct": [
+        "35+35",
+        "40+30"
+      ],
+      "wrong": [
+        "25+35",
+        "50+15",
+        "20+45",
+        "30+30"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9588,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "100以内加法",
+      "type": "multi",
+      "stem": "下面什么加法算式的结果是 100？",
+      "correct": [
+        "50+50",
+        "60+40"
+      ],
+      "wrong": [
+        "40+50",
+        "70+20",
+        "80+15",
+        "30+60"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9589,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "乘除法应用题",
+      "type": "multi",
+      "stem": "下面什么题目要用乘法算？",
+      "correct": [
+        "每盒 5 支笔，3 盒一共几支",
+        "一排 7 人，4 排一共几人"
+      ],
+      "wrong": [
+        "有 12 支笔，用了 5 支，还剩几支",
+        "15 支笔平均分给 5 人，每人几支",
+        "8 支笔比 5 支笔多几支",
+        "18 支笔每 6 支装一盒，能装几盒"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9590,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "乘除法应用题",
+      "type": "multi",
+      "stem": "下面什么题目要用除法算？",
+      "correct": [
+        "18 支笔每 6 支装一盒，能装几盒",
+        "15 支笔平均分给 5 人，每人几支"
+      ],
+      "wrong": [
+        "每盒 5 支笔，3 盒一共几支",
+        "有 12 支笔，用了 5 支，还剩几支",
+        "8 支笔比 5 支笔多几支",
+        "一排 7 人，4 排一共几人"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9591,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "乘除法应用题",
+      "type": "multi",
+      "stem": "下面什么题目要用减法算？",
+      "correct": [
+        "有 12 支笔，用了 5 支，还剩几支",
+        "8 支笔比 5 支笔多几支"
+      ],
+      "wrong": [
+        "每盒 5 支笔，3 盒一共几支",
+        "15 支笔平均分给 5 人，每人几支",
+        "18 支笔每 6 支装一盒，能装几盒",
+        "一排 7 人，4 排一共几人"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9592,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "单数与双数",
+      "type": "single",
+      "stem": "7 是什么数？",
+      "correct": [
+        "单数"
+      ],
+      "wrong": [
+        "双数",
+        "整十数",
+        "小数",
+        "分数"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9593,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "单数与双数",
+      "type": "single",
+      "stem": "16 是什么数？",
+      "correct": [
+        "双数"
+      ],
+      "wrong": [
+        "单数",
+        "整十数",
+        "小数",
+        "分数"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9594,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "单数与双数",
+      "type": "single",
+      "stem": "30 是什么数？",
+      "correct": [
+        "双数"
+      ],
+      "wrong": [
+        "单数",
+        "一位数",
+        "小数",
+        "分数"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9595,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "单数与双数",
+      "type": "single",
+      "stem": "27 是什么数？",
+      "correct": [
+        "单数"
+      ],
+      "wrong": [
+        "双数",
+        "一位数",
+        "小数",
+        "分数"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9596,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "单数与双数",
+      "type": "single",
+      "stem": "下面什么数比 20 大又是双数？",
+      "correct": [
+        "22"
+      ],
+      "wrong": [
+        "19",
+        "21",
+        "18",
+        "17"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9597,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "单数与双数",
+      "type": "single",
+      "stem": "下面什么数比 15 小又是单数？",
+      "correct": [
+        "13"
+      ],
+      "wrong": [
+        "16",
+        "17",
+        "18",
+        "20"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9598,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "单数与双数",
+      "type": "multi",
+      "stem": "下面什么数比 10 大又是单数？",
+      "correct": [
+        "11",
+        "13"
+      ],
+      "wrong": [
+        "8",
+        "12",
+        "14",
+        "16"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9599,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "数的大小比较",
+      "type": "single",
+      "stem": "45 和 54 相比，什么数大？",
+      "correct": [
+        "54"
+      ],
+      "wrong": [
+        "45",
+        "50",
+        "49",
+        "53"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9600,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "数的大小比较",
+      "type": "single",
+      "stem": "38 和 83 相比，什么数小？",
+      "correct": [
+        "38"
+      ],
+      "wrong": [
+        "83",
+        "80",
+        "82",
+        "78"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9601,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "数的大小比较",
+      "type": "single",
+      "stem": "下面什么数最大？",
+      "correct": [
+        "76"
+      ],
+      "wrong": [
+        "67",
+        "66",
+        "70",
+        "61"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9602,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "数的大小比较",
+      "type": "single",
+      "stem": "下面什么数最小？",
+      "correct": [
+        "29"
+      ],
+      "wrong": [
+        "92",
+        "90",
+        "88",
+        "45"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9603,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "数的大小比较",
+      "type": "single",
+      "stem": "比 50 大 1 的数是什么？",
+      "correct": [
+        "51"
+      ],
+      "wrong": [
+        "49",
+        "50",
+        "48",
+        "40"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9604,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "数的大小比较",
+      "type": "single",
+      "stem": "比 60 小 1 的数是什么？",
+      "correct": [
+        "59"
+      ],
+      "wrong": [
+        "60",
+        "61",
+        "70",
+        "80"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9605,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "数的大小比较",
+      "type": "multi",
+      "stem": "下面什么数比 45 大？",
+      "correct": [
+        "52",
+        "60"
+      ],
+      "wrong": [
+        "38",
+        "39",
+        "12",
+        "29"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9606,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "数的大小比较",
+      "type": "multi",
+      "stem": "下面什么数比 70 小？",
+      "correct": [
+        "65",
+        "58"
+      ],
+      "wrong": [
+        "71",
+        "80",
+        "95",
+        "100"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9607,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "数的大小比较",
+      "type": "multi",
+      "stem": "下面什么数在 30 和 50 之间？",
+      "correct": [
+        "35",
+        "48"
+      ],
+      "wrong": [
+        "25",
+        "29",
+        "55",
+        "60"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9608,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "数的认识",
+      "type": "single",
+      "stem": "35 里面有几个十和几个一？",
+      "correct": [
+        "3 个十和 5 个一"
+      ],
+      "wrong": [
+        "5 个十和 3 个一",
+        "3 个十和 3 个一",
+        "2 个十和 5 个一",
+        "5 个十和 5 个一"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9609,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "数的认识",
+      "type": "single",
+      "stem": "60 里面有几个十？",
+      "correct": [
+        "6 个十"
+      ],
+      "wrong": [
+        "5 个十",
+        "7 个十",
+        "60 个十",
+        "10 个十"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9610,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "数的认识",
+      "type": "single",
+      "stem": "由 4 个十和 7 个一组成的数是什么？",
+      "correct": [
+        "47"
+      ],
+      "wrong": [
+        "74",
+        "44",
+        "77",
+        "40"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9611,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "数的认识",
+      "type": "single",
+      "stem": "8 个十是什么数？",
+      "correct": [
+        "80"
+      ],
+      "wrong": [
+        "8",
+        "18",
+        "88",
+        "800"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9612,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "数的认识",
+      "type": "single",
+      "stem": "100 里面有几个十？",
+      "correct": [
+        "10 个十"
+      ],
+      "wrong": [
+        "1 个十",
+        "100 个十",
+        "9 个十",
+        "20 个十"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9613,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "数的认识",
+      "type": "single",
+      "stem": "一个数从右边起，第二位是什么位？",
+      "correct": [
+        "十位"
+      ],
+      "wrong": [
+        "个位",
+        "百位",
+        "千位",
+        "万位"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9614,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "数的认识",
+      "type": "multi",
+      "stem": "下面什么数里面有 3 个十？",
+      "correct": [
+        "30",
+        "35"
+      ],
+      "wrong": [
+        "3",
+        "13",
+        "53",
+        "23"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9615,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "数的认识",
+      "type": "multi",
+      "stem": "下面什么数的个位是 0？",
+      "correct": [
+        "40",
+        "70"
+      ],
+      "wrong": [
+        "45",
+        "7",
+        "34",
+        "99"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9616,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "看图列式",
+      "type": "multi",
+      "stem": "下面什么算式表示把 8 个苹果平均分成 2 堆？",
+      "correct": [
+        "8÷2=4",
+        "2×4=8"
+      ],
+      "wrong": [
+        "8+2=10",
+        "8-2=6",
+        "8×2=16",
+        "8÷4=2"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9617,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "看图列式",
+      "type": "multi",
+      "stem": "下面什么算式表示把 12 个气球平均分成 3 份？",
+      "correct": [
+        "12÷3=4",
+        "3×4=12"
+      ],
+      "wrong": [
+        "12+3=15",
+        "12-3=9",
+        "12÷4=3",
+        "12×3=36"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9618,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "看图列式",
+      "type": "multi",
+      "stem": "下面什么算式表示 4 个 5 相加？",
+      "correct": [
+        "5×4",
+        "4×5"
+      ],
+      "wrong": [
+        "5+4",
+        "5-4",
+        "5÷4",
+        "4+4"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9619,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "算式与结果",
+      "type": "single",
+      "stem": "什么算式等于 20？",
+      "correct": [
+        "10+10"
+      ],
+      "wrong": [
+        "10+5",
+        "15+6",
+        "9+9",
+        "7+8"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9620,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "算式与结果",
+      "type": "single",
+      "stem": "什么算式等于 50？",
+      "correct": [
+        "25+25"
+      ],
+      "wrong": [
+        "20+25",
+        "30+15",
+        "40+5",
+        "35+20"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9621,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "算式与结果",
+      "type": "single",
+      "stem": "什么算式等于 18？",
+      "correct": [
+        "9+9"
+      ],
+      "wrong": [
+        "8+8",
+        "7+9",
+        "10+5",
+        "6+9"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9622,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "算式与结果",
+      "type": "single",
+      "stem": "什么算式等于 8？",
+      "correct": [
+        "16÷2"
+      ],
+      "wrong": [
+        "12÷2",
+        "18÷3",
+        "20÷4",
+        "14÷2"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9623,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "算式与结果",
+      "type": "single",
+      "stem": "什么算式等于 6？",
+      "correct": [
+        "24÷4"
+      ],
+      "wrong": [
+        "20÷4",
+        "18÷2",
+        "16÷4",
+        "12÷4"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9624,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "算式与结果",
+      "type": "single",
+      "stem": "什么算式等于 9？",
+      "correct": [
+        "3×3"
+      ],
+      "wrong": [
+        "2×4",
+        "4×4",
+        "2×5",
+        "3×4"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9625,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "表内乘法",
+      "type": "multi",
+      "stem": "下面什么乘法算式的结果是 24？",
+      "correct": [
+        "4×6",
+        "3×8"
+      ],
+      "wrong": [
+        "3×6",
+        "5×5",
+        "4×5",
+        "2×9"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9626,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "表内乘法",
+      "type": "multi",
+      "stem": "下面什么乘法算式的结果是 18？",
+      "correct": [
+        "3×6",
+        "2×9"
+      ],
+      "wrong": [
+        "4×5",
+        "5×5",
+        "6×6",
+        "3×8"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9627,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "表内乘法",
+      "type": "multi",
+      "stem": "下面什么乘法算式的结果是 36？",
+      "correct": [
+        "6×6",
+        "4×9"
+      ],
+      "wrong": [
+        "5×7",
+        "8×4",
+        "6×5",
+        "7×4"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9628,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "表内除法",
+      "type": "multi",
+      "stem": "下面什么除法算式的结果是 4？",
+      "correct": [
+        "24÷6",
+        "16÷4"
+      ],
+      "wrong": [
+        "18÷3",
+        "15÷3",
+        "35÷7",
+        "28÷4"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9629,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "表内除法",
+      "type": "multi",
+      "stem": "下面什么除法算式的结果是 7？",
+      "correct": [
+        "42÷6",
+        "63÷9"
+      ],
+      "wrong": [
+        "48÷8",
+        "36÷6",
+        "54÷9",
+        "40÷8"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9630,
+      "grade": 2,
+      "subject": "math",
+      "knowledge": "表内除法",
+      "type": "multi",
+      "stem": "下面什么除法算式的结果是 9？",
+      "correct": [
+        "45÷5",
+        "72÷8"
+      ],
+      "wrong": [
+        "48÷6",
+        "56÷7",
+        "64÷8",
+        "36÷6"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9631,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "光与影",
+      "type": "multi",
+      "stem": "下面什么物体能反光？",
+      "correct": [
+        "镜子",
+        "水面"
+      ],
+      "wrong": [
+        "泥土",
+        "石头",
+        "棉花",
+        "海绵"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9632,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "光与影",
+      "type": "multi",
+      "stem": "下面什么放在灯前会出现影子？",
+      "correct": [
+        "手",
+        "书本"
+      ],
+      "wrong": [
+        "空气",
+        "风",
+        "光",
+        "声音"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9633,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "光与影",
+      "type": "multi",
+      "stem": "下面什么现象和光有关？",
+      "correct": [
+        "影子",
+        "彩虹"
+      ],
+      "wrong": [
+        "声音",
+        "气味",
+        "风",
+        "温度"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9634,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "动物",
+      "type": "multi",
+      "stem": "下面什么动物用四条腿走路？",
+      "correct": [
+        "小猫",
+        "小狗"
+      ],
+      "wrong": [
+        "小鸟",
+        "小鱼",
+        "蝴蝶",
+        "蛇"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9635,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "动物",
+      "type": "multi",
+      "stem": "下面什么动物的宝宝是蛋里孵出来的？",
+      "correct": [
+        "鸡",
+        "鸭子"
+      ],
+      "wrong": [
+        "小猫",
+        "小狗",
+        "小马",
+        "小牛"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9636,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "动物",
+      "type": "multi",
+      "stem": "下面什么动物身上长毛？",
+      "correct": [
+        "小猫",
+        "小兔"
+      ],
+      "wrong": [
+        "小鱼",
+        "小鸟",
+        "蝴蝶",
+        "青蛙"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9637,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "天气与季节",
+      "type": "multi",
+      "stem": "下面什么现象出现在冬天？",
+      "correct": [
+        "下雪",
+        "结冰"
+      ],
+      "wrong": [
+        "荷花开了",
+        "蝉在叫",
+        "柳树发芽",
+        "燕子飞来"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9638,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "天气与季节",
+      "type": "multi",
+      "stem": "下面什么现象出现在春天？",
+      "correct": [
+        "柳树发芽",
+        "燕子飞来"
+      ],
+      "wrong": [
+        "下大雪",
+        "水结冰",
+        "蝉在叫",
+        "荷花开了"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9639,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "天气与季节",
+      "type": "multi",
+      "stem": "下面什么天气出门要带伞？",
+      "correct": [
+        "下雨",
+        "下雪"
+      ],
+      "wrong": [
+        "晴天",
+        "刮小风",
+        "天上少云",
+        "出太阳"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9640,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "植物",
+      "type": "single",
+      "stem": "植物一般用什么把自己固定在土里？",
+      "correct": [
+        "根"
+      ],
+      "wrong": [
+        "叶子",
+        "花",
+        "果实",
+        "种子"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9641,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "植物",
+      "type": "single",
+      "stem": "树叶一般长在植物的什么部位？",
+      "correct": [
+        "茎上"
+      ],
+      "wrong": [
+        "根上",
+        "土里",
+        "花里",
+        "果里"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9642,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "植物",
+      "type": "multi",
+      "stem": "下面什么植物长在土里？",
+      "correct": [
+        "萝卜",
+        "土豆"
+      ],
+      "wrong": [
+        "苹果",
+        "西瓜",
+        "葡萄",
+        "香蕉"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9643,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "植物",
+      "type": "multi",
+      "stem": "下面什么树冬天叶子还是绿的？",
+      "correct": [
+        "松树",
+        "柏树"
+      ],
+      "wrong": [
+        "杨树",
+        "柳树",
+        "枫树",
+        "桃树"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9644,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "植物",
+      "type": "multi",
+      "stem": "下面什么条件是植物生长少不了的？",
+      "correct": [
+        "阳光",
+        "水"
+      ],
+      "wrong": [
+        "黑暗",
+        "石头",
+        "塑料",
+        "铁钉"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9645,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "水与空气",
+      "type": "multi",
+      "stem": "下面什么能溶解在水里？",
+      "correct": [
+        "糖",
+        "盐"
+      ],
+      "wrong": [
+        "石头",
+        "沙子",
+        "木头",
+        "铁钉"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9646,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "水与空气",
+      "type": "multi",
+      "stem": "下面什么形状会随容器改变？",
+      "correct": [
+        "水",
+        "空气"
+      ],
+      "wrong": [
+        "石头",
+        "木头",
+        "铁块",
+        "玻璃"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9647,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "水与空气",
+      "type": "multi",
+      "stem": "下面什么能让水变热？",
+      "correct": [
+        "太阳晒",
+        "用火烧"
+      ],
+      "wrong": [
+        "放进冰箱",
+        "加冰块",
+        "吹冷风",
+        "放阴凉处"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9648,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "科学常识",
+      "type": "single",
+      "stem": "下面什么是哺乳动物？",
+      "correct": [
+        "小猫"
+      ],
+      "wrong": [
+        "小鸟",
+        "小鱼",
+        "青蛙",
+        "蝴蝶"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9649,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "科学常识",
+      "type": "single",
+      "stem": "下面什么是昆虫？",
+      "correct": [
+        "蚂蚁"
+      ],
+      "wrong": [
+        "蜘蛛",
+        "小猫",
+        "小鸟",
+        "小鱼"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9650,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "科学常识",
+      "type": "single",
+      "stem": "下面什么动物会冬眠？",
+      "correct": [
+        "青蛙"
+      ],
+      "wrong": [
+        "小狗",
+        "小猫",
+        "小鸡",
+        "小马"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9651,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "科学常识",
+      "type": "single",
+      "stem": "下面什么动物用鳃呼吸？",
+      "correct": [
+        "小鱼"
+      ],
+      "wrong": [
+        "小猫",
+        "小鸟",
+        "青蛙",
+        "蝴蝶"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9652,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "身体与健康",
+      "type": "single",
+      "stem": "人体呼吸用什么器官？",
+      "correct": [
+        "肺"
+      ],
+      "wrong": [
+        "胃",
+        "心脏",
+        "肠",
+        "肝"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9653,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "身体与健康",
+      "type": "single",
+      "stem": "我们用什么器官看东西？",
+      "correct": [
+        "眼睛"
+      ],
+      "wrong": [
+        "耳朵",
+        "鼻子",
+        "嘴巴",
+        "手"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9654,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "身体与健康",
+      "type": "single",
+      "stem": "一天刷几次牙比较好？",
+      "correct": [
+        "两次"
+      ],
+      "wrong": [
+        "一次",
+        "三天一次",
+        "从不刷",
+        "一周一次"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9655,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "身体与健康",
+      "type": "multi",
+      "stem": "下面什么习惯对身体好？",
+      "correct": [
+        "早睡早起",
+        "饭前洗手"
+      ],
+      "wrong": [
+        "挑食",
+        "躺着看书",
+        "长时间看电视",
+        "不刷牙"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9656,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "身体与健康",
+      "type": "multi",
+      "stem": "下面什么食物对身体有好处？",
+      "correct": [
+        "蔬菜",
+        "水果"
+      ],
+      "wrong": [
+        "辣条",
+        "汽水",
+        "糖果",
+        "油炸食品"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9657,
+      "grade": 2,
+      "subject": "science",
+      "knowledge": "身体与健康",
+      "type": "multi",
+      "stem": "下面什么行为会伤害眼睛？",
+      "correct": [
+        "躺着看书",
+        "长时间看手机"
+      ],
+      "wrong": [
+        "做眼保健操",
+        "远眺绿树",
+        "坐正看书",
+        "按时休息"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9658,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "与人相处",
+      "type": "multi",
+      "stem": "同学摔倒了，下面什么做法是对的？",
+      "correct": [
+        "扶他起来",
+        "告诉老师"
+      ],
+      "wrong": [
+        "笑他",
+        "走开不管",
+        "推他一把",
+        "假装没看见"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9659,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "与人相处",
+      "type": "multi",
+      "stem": "和同学一起玩玩具时，下面什么做法是对的？",
+      "correct": [
+        "轮流玩",
+        "一起商量怎么玩"
+      ],
+      "wrong": [
+        "自己抢过来",
+        "藏起来不给别人",
+        "推别人",
+        "把玩具扔了"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9660,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "与人相处",
+      "type": "multi",
+      "stem": "下面什么做法是尊重别人？",
+      "correct": [
+        "认真听别人说话",
+        "用礼貌的话请人帮忙"
+      ],
+      "wrong": [
+        "打断别人说话",
+        "给别人起外号",
+        "随便翻别人的书包",
+        "背后说人坏话"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9661,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "习惯养成",
+      "type": "multi",
+      "stem": "下面什么学习习惯是好的？",
+      "correct": [
+        "按时完成作业",
+        "上课认真听讲"
+      ],
+      "wrong": [
+        "抄别人的作业",
+        "上课走神",
+        "作业拖到明天",
+        "上课随便说话"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9662,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "习惯养成",
+      "type": "multi",
+      "stem": "下面什么生活习惯是好的？",
+      "correct": [
+        "早睡早起",
+        "饭前洗手"
+      ],
+      "wrong": [
+        "熬夜看电视",
+        "挑食",
+        "不刷牙",
+        "长时间玩手机"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9663,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "习惯养成",
+      "type": "multi",
+      "stem": "下面什么做法能让身体更健康？",
+      "correct": [
+        "每天锻炼",
+        "按时睡觉"
+      ],
+      "wrong": [
+        "一直坐着不动",
+        "只吃零食",
+        "不喝水",
+        "熬夜写作业"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9664,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "公共规则",
+      "type": "multi",
+      "stem": "在公园里，下面什么做法是对的？",
+      "correct": [
+        "把垃圾扔进垃圾桶",
+        "爱护花草"
+      ],
+      "wrong": [
+        "摘花",
+        "踩草坪",
+        "乱扔纸屑",
+        "在长椅上乱刻"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9665,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "公共规则",
+      "type": "multi",
+      "stem": "乘坐地铁时，下面什么做法是对的？",
+      "correct": [
+        "排队候车",
+        "先下后上"
+      ],
+      "wrong": [
+        "插队",
+        "挤着上车",
+        "在车厢里大声打电话",
+        "把脚放在座位上"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9666,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "公共规则",
+      "type": "multi",
+      "stem": "在教室里，下面什么做法是对的？",
+      "correct": [
+        "保持地面干净",
+        "用完的东西放回原处"
+      ],
+      "wrong": [
+        "在墙上乱画",
+        "把纸屑扔在地上",
+        "追跑打闹",
+        "随便翻别人的东西"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9667,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "安全自护",
+      "type": "multi",
+      "stem": "下面什么做法能保护自己？",
+      "correct": [
+        "不跟陌生人走",
+        "记住家长的电话"
+      ],
+      "wrong": [
+        "吃陌生人给的东西",
+        "一个人去河边玩",
+        "玩打火机",
+        "在马路上追跑"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9668,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "安全自护",
+      "type": "multi",
+      "stem": "遇到火灾时，下面什么做法是对的？",
+      "correct": [
+        "用湿毛巾捂住口鼻",
+        "赶快离开并呼救"
+      ],
+      "wrong": [
+        "躲进柜子里",
+        "坐电梯下楼",
+        "回去拿玩具",
+        "在原地等着不动"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9669,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "家庭生活",
+      "type": "single",
+      "stem": "在家里，下面什么做法是体贴家人的？",
+      "correct": [
+        "帮妈妈摆碗筷"
+      ],
+      "wrong": [
+        "把玩具扔一地",
+        "让妈妈替自己背书包",
+        "吃饭时大喊大叫",
+        "什么都不做只等吃"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9670,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "家庭生活",
+      "type": "multi",
+      "stem": "下面什么家务是小朋友能做的？",
+      "correct": [
+        "擦桌子",
+        "整理自己的书包"
+      ],
+      "wrong": [
+        "修电器",
+        "搬大柜子",
+        "开煤气做饭",
+        "爬高擦窗户"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9671,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "家庭生活",
+      "type": "multi",
+      "stem": "下面什么做法能帮家人减轻负担？",
+      "correct": [
+        "自己的事自己做",
+        "主动帮忙扫地"
+      ],
+      "wrong": [
+        "衣服乱扔",
+        "吃完饭就走开",
+        "让家人喂饭",
+        "把书包丢给妈妈"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9672,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "家庭生活",
+      "type": "multi",
+      "stem": "和家人相处时，下面什么做法是对的？",
+      "correct": [
+        "有好吃的先想到家人",
+        "出门告诉家人一声"
+      ],
+      "wrong": [
+        "对家人大喊大叫",
+        "不答应就不吃饭",
+        "把家人的东西藏起来",
+        "一生气就摔东西"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9673,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "爱国常识",
+      "type": "single",
+      "stem": "五星红旗的底色是什么颜色？",
+      "correct": [
+        "红色"
+      ],
+      "wrong": [
+        "黄色",
+        "蓝色",
+        "绿色",
+        "白色"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9674,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "爱国常识",
+      "type": "single",
+      "stem": "国庆节是几月几日？",
+      "correct": [
+        "十月一日"
+      ],
+      "wrong": [
+        "五月一日",
+        "六月一日",
+        "一月一日",
+        "八月一日"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9675,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "爱国常识",
+      "type": "multi",
+      "stem": "下面什么属于我国的标志？",
+      "correct": [
+        "国旗",
+        "国徽"
+      ],
+      "wrong": [
+        "校旗",
+        "队旗",
+        "广告牌",
+        "路标"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9676,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "爱国常识",
+      "type": "multi",
+      "stem": "关于我国，下面什么说法是对的？",
+      "correct": [
+        "首都是北京",
+        "国宝是大熊猫"
+      ],
+      "wrong": [
+        "首都是上海",
+        "国宝是老虎",
+        "有三十个民族",
+        "国歌是《歌唱祖国》"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9677,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "爱国常识",
+      "type": "multi",
+      "stem": "下面什么节日是我国的传统节日？",
+      "correct": [
+        "春节",
+        "中秋节"
+      ],
+      "wrong": [
+        "圣诞节",
+        "万圣节",
+        "愚人节",
+        "复活节"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9678,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "礼貌用语",
+      "type": "single",
+      "stem": "别人帮你做事，你要说什么？",
+      "correct": [
+        "谢谢"
+      ],
+      "wrong": [
+        "对不起",
+        "再见",
+        "你好",
+        "请"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9679,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "礼貌用语",
+      "type": "single",
+      "stem": "你不小心撞到别人，要说什么？",
+      "correct": [
+        "对不起"
+      ],
+      "wrong": [
+        "谢谢",
+        "你好",
+        "再见",
+        "请"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9680,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "礼貌用语",
+      "type": "single",
+      "stem": "你想请别人帮忙，要先说什么？",
+      "correct": [
+        "请"
+      ],
+      "wrong": [
+        "谢谢",
+        "对不起",
+        "再见",
+        "喂"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9681,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "礼貌用语",
+      "type": "single",
+      "stem": "见到老师，你要说什么？",
+      "correct": [
+        "老师好"
+      ],
+      "wrong": [
+        "谢谢",
+        "对不起",
+        "再见",
+        "不知道"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9682,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "礼貌用语",
+      "type": "single",
+      "stem": "和别人分开时，你要说什么？",
+      "correct": [
+        "再见"
+      ],
+      "wrong": [
+        "谢谢",
+        "对不起",
+        "你好",
+        "请"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9683,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "礼貌用语",
+      "type": "single",
+      "stem": "别人对你说「谢谢」，你可以说什么？",
+      "correct": [
+        "不客气"
+      ],
+      "wrong": [
+        "对不起",
+        "再见",
+        "你好",
+        "请"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9684,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "礼貌用语",
+      "type": "multi",
+      "stem": "下面什么话是礼貌用语？",
+      "correct": [
+        "请",
+        "不客气"
+      ],
+      "wrong": [
+        "走开",
+        "烦人",
+        "闭嘴",
+        "笨死了"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9685,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "礼貌用语",
+      "type": "multi",
+      "stem": "得到别人帮助后，可以说下面什么话？",
+      "correct": [
+        "谢谢你",
+        "太感谢了"
+      ],
+      "wrong": [
+        "不用你管",
+        "走开",
+        "快点吧",
+        "别烦我"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9686,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "行为判断",
+      "type": "single",
+      "stem": "同学摔倒了，谁的做法是对的？",
+      "correct": [
+        "把他扶起来"
+      ],
+      "wrong": [
+        "在旁边笑",
+        "假装没看见",
+        "推他一下",
+        "叫他快起来别挡路"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9687,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "行为判断",
+      "type": "single",
+      "stem": "过马路时，谁的做法是对的？",
+      "correct": [
+        "等绿灯亮再走"
+      ],
+      "wrong": [
+        "红灯时快点跑过去",
+        "边走边看手机",
+        "在马路上追跑",
+        "翻越护栏"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9688,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "行为判断",
+      "type": "single",
+      "stem": "在图书馆里，谁的做法是对的？",
+      "correct": [
+        "安静地看书"
+      ],
+      "wrong": [
+        "大声说话",
+        "边吃零食边看书",
+        "把书乱放",
+        "跑来跑去"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9689,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "行为判断",
+      "type": "single",
+      "stem": "吃饭的时候，谁的做法是对的？",
+      "correct": [
+        "不挑食不剩饭"
+      ],
+      "wrong": [
+        "只吃喜欢的菜",
+        "边吃边玩",
+        "把饭菜倒掉",
+        "含着饭说话"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9690,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "行为判断",
+      "type": "single",
+      "stem": "值日的时候，谁的做法是对的？",
+      "correct": [
+        "认真打扫完再走"
+      ],
+      "wrong": [
+        "偷偷跑掉",
+        "随便扫两下",
+        "让别人帮自己做",
+        "把垃圾扫到座位下"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9691,
+      "grade": 2,
+      "subject": "morals",
+      "knowledge": "行为判断",
+      "type": "single",
+      "stem": "看到水龙头没关，谁的做法是对的？",
+      "correct": [
+        "把它关好"
+      ],
+      "wrong": [
+        "不管它",
+        "玩一下水",
+        "开着更方便",
+        "叫别人来关"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9692,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "动物",
+      "type": "multi",
+      "stem": "下面什么动物是鸟？",
+      "correct": [
+        "鸽子",
+        "企鹅"
+      ],
+      "wrong": [
+        "蝙蝠",
+        "蝴蝶",
+        "蜻蜓",
+        "蚂蚁"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9693,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "动物",
+      "type": "multi",
+      "stem": "下面什么动物的脚很多？",
+      "correct": [
+        "蜘蛛",
+        "蜈蚣"
+      ],
+      "wrong": [
+        "小狗",
+        "小猫",
+        "小鸡",
+        "小鱼"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9694,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "动物",
+      "type": "multi",
+      "stem": "下面什么动物身上有条纹？",
+      "correct": [
+        "斑马",
+        "老虎"
+      ],
+      "wrong": [
+        "小狗",
+        "小猫",
+        "企鹅",
+        "熊猫"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9695,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "国家常识",
+      "type": "multi",
+      "stem": "下面什么城市在我国？",
+      "correct": [
+        "北京",
+        "上海"
+      ],
+      "wrong": [
+        "东京",
+        "巴黎",
+        "纽约",
+        "伦敦"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9696,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "国家常识",
+      "type": "multi",
+      "stem": "下面什么名胜在我国？",
+      "correct": [
+        "长城",
+        "故宫"
+      ],
+      "wrong": [
+        "金字塔",
+        "埃菲尔铁塔",
+        "自由女神像",
+        "富士山"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9697,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "国家常识",
+      "type": "multi",
+      "stem": "下面什么在我国境内？",
+      "correct": [
+        "长江",
+        "黄河"
+      ],
+      "wrong": [
+        "尼罗河",
+        "亚马逊河",
+        "富士山",
+        "泰晤士河"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9698,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "时间与数量",
+      "type": "multi",
+      "stem": "下面什么是一天里的时段？",
+      "correct": [
+        "上午",
+        "下午"
+      ],
+      "wrong": [
+        "春天",
+        "夏天",
+        "星期一",
+        "这个周末"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9699,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "时间与数量",
+      "type": "multi",
+      "stem": "下面什么月份有 31 天？",
+      "correct": [
+        "1 月",
+        "3 月"
+      ],
+      "wrong": [
+        "2 月",
+        "4 月",
+        "6 月",
+        "9 月"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9700,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "时间与数量",
+      "type": "multi",
+      "stem": "下面什么时间单位比一小时短？",
+      "correct": [
+        "一分钟",
+        "一秒"
+      ],
+      "wrong": [
+        "一天",
+        "一周",
+        "一个月",
+        "一年"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9701,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "生活常识",
+      "type": "multi",
+      "stem": "下面什么做法能保证安全？",
+      "correct": [
+        "过马路走人行道",
+        "着火时走楼梯"
+      ],
+      "wrong": [
+        "玩插座",
+        "在马路上追跑",
+        "打雷时躲在大树下",
+        "玩打火机"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9702,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "生活常识",
+      "type": "multi",
+      "stem": "遇到危险时，下面什么做法是对的？",
+      "correct": [
+        "大声呼救",
+        "找大人帮忙"
+      ],
+      "wrong": [
+        "自己乱跑",
+        "躲起来不出声",
+        "和坏人硬拼",
+        "什么都不做"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9703,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "生活常识",
+      "type": "multi",
+      "stem": "下面什么食物要少吃？",
+      "correct": [
+        "糖果",
+        "油炸食品"
+      ],
+      "wrong": [
+        "蔬菜",
+        "水果",
+        "米饭",
+        "鸡蛋"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9704,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "科学常识",
+      "type": "multi",
+      "stem": "下面什么放进水里会沉下去？",
+      "correct": [
+        "石头",
+        "铁钉"
+      ],
+      "wrong": [
+        "木块",
+        "纸片",
+        "乒乓球",
+        "树叶"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9705,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "科学常识",
+      "type": "multi",
+      "stem": "下面什么需要阳光才能长好？",
+      "correct": [
+        "小草",
+        "小树"
+      ],
+      "wrong": [
+        "石头",
+        "铁钉",
+        "玻璃",
+        "塑料"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9706,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "科学常识",
+      "type": "multi",
+      "stem": "下面什么可以被磁铁吸住？",
+      "correct": [
+        "铁钉",
+        "回形针"
+      ],
+      "wrong": [
+        "木头",
+        "塑料",
+        "纸片",
+        "玻璃"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9707,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "自然现象",
+      "type": "multi",
+      "stem": "下面什么现象和风有关？",
+      "correct": [
+        "树摇动",
+        "风车转"
+      ],
+      "wrong": [
+        "影子变长",
+        "水结冰",
+        "花开了",
+        "彩虹出现"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9708,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "自然现象",
+      "type": "multi",
+      "stem": "下面什么现象是水变成的？",
+      "correct": [
+        "雨",
+        "雪"
+      ],
+      "wrong": [
+        "风",
+        "雷声",
+        "闪电",
+        "沙尘"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9709,
+      "grade": 2,
+      "subject": "extra",
+      "knowledge": "自然现象",
+      "type": "multi",
+      "stem": "下面什么现象和太阳有关？",
+      "correct": [
+        "白天",
+        "影子"
+      ],
+      "wrong": [
+        "夜晚的星星",
+        "下雨",
+        "刮风",
+        "下雪"
       ],
       "difficulty": null,
       "legacy": {
