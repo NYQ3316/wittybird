@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-10.17",
+ "bankVersion": "2026-12-10.18",
  "questions": [
   {
    "id": 101001001,
@@ -8689,6 +8689,114 @@
    "legacy": {
     "lowPure": true
    }
+  },
+  {
+   "id": 101020001,
+   "grade": 1,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「我有一千只小乌。」这句话里有几个错字？",
+   "correct": [
+    "1 个"
+   ],
+   "wrong": [
+    "0 个",
+    "2 个",
+    "3 个",
+    "4 个"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 101020002,
+   "grade": 1,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「天上的白去很美，我看了很开新。」这句话里有几个错字？",
+   "correct": [
+    "2 个"
+   ],
+   "wrong": [
+    "1 个",
+    "3 个",
+    "4 个",
+    "5 个"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 101020003,
+   "grade": 1,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「今天大阳很好，我己经在写子。」这句话里有几个错字？",
+   "correct": [
+    "3 个"
+   ],
+   "wrong": [
+    "1 个",
+    "2 个",
+    "4 个",
+    "5 个"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 101020004,
+   "grade": 1,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「小明近步很大。」这句话里有几个错字？",
+   "correct": [
+    "1 个"
+   ],
+   "wrong": [
+    "0 个",
+    "2 个",
+    "3 个",
+    "4 个"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 101020005,
+   "grade": 1,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「我知到他是一个好入。」这句话里有几个错字？",
+   "correct": [
+    "2 个"
+   ],
+   "wrong": [
+    "0 个",
+    "1 个",
+    "3 个",
+    "4 个"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 101020006,
+   "grade": 1,
+   "subject": "chinese",
+   "knowledge": "找错字",
+   "type": "single",
+   "stem": "「我门的教是很干净，我每目读书。」这句话里有几个错字？",
+   "correct": [
+    "3 个"
+   ],
+   "wrong": [
+    "1 个",
+    "2 个",
+    "4 个",
+    "5 个"
+   ],
+   "difficulty": null
   },
   {
    "id": 107001001,
