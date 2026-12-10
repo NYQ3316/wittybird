@@ -15,7 +15,7 @@ function method(name) {
 function create() {
   let now = 10000; const timers = [];
   const element = {classList:{remove(){}}, querySelector(){return {};}, hidden:true};
-  const context = {performance:{now:()=>now}, CFG:{IMPACT_MS:450,BIRD_IMPACT:{success:300,fail:300}}, Sfx:{jump(){},stopTimerLoop(){}}, setTimeout:(fn,ms)=>timers.push({fn,ms}), $:()=>element, GameAssets:{question:()=>''}, BirdSequences:{settleAt:(end,ends)=>Math.max(end+3000,...ends)}};
+  const context = {performance:{now:()=>now}, QUIZ_MODE:1, CFG:{ANSWER_MS:6000,IMPACT_MS:450,BIRD_IMPACT:{success:300,fail:300}}, Sfx:{jump(){},stopTimerLoop(){}}, setTimeout:(fn,ms)=>timers.push({fn,ms}), $:()=>element, GameAssets:{question:()=>''}, BirdSequences:{settleAt:(end,ends)=>Math.max(end+3000,...ends)}};
   const methods = vm.runInNewContext(`({${method('onJump')},${method('settle')}})`, context);
   const blocks = [true,false,true].map(isCorrect=>({isCorrect,el:{classList:{remove(){}}}}));
   const calls=[];
@@ -82,6 +82,32 @@ test('正确位全部撞击后提前结束，迟起跳表演与阅读并行',()=
   h.setNow(11300); h.timers[0].fn(); assert.equal(g.state,'DROP'); h.timers[1].fn();
   assert.equal(g.state,'SETTLE'); assert.equal(g.fallAt,14300); assert.equal(g.fallEnd,14800);
 });
+test('知识抢答正确位置全部撞击后等待，新的作答重置，重复输入无效',()=>{
+  const h=create(),g=h.game; g.gameMode=1;g.dropStart=10000;
+  g.onJump(0,10000);g.onJump(2,11000);h.setNow(11300);
+  h.timers[0].fn();assert.equal(g.answerWaitUntil,undefined);h.timers[1].fn();
+  assert.equal(g.state,'DROP');assert.equal(g.answerWaitUntil,13300);
+  h.setNow(12000);g.onJump(1,12000);assert.equal(g.answerWaitUntil,14000);
+  h.setNow(12500);g.onJump(1,12500);assert.equal(g.answerWaitUntil,14000);
+  h.setNow(14000);g.onJump(1,14000);assert.equal(g.state,'SETTLE');
+});
+test('知识抢答原倒计时优先且全错轮不启动等待',()=>{
+  const h=create(),g=h.game;g.gameMode=1;g.dropStart=10000;g.correctPos=[];
+  h.setNow(15000);g.onJump(1,15000);h.setNow(15300);h.timers[0].fn();
+  assert.equal(g.answerWaitUntil,undefined);assert.equal(g.state,'DROP');
+  h.setNow(16000);g.onJump(0,16000);assert.equal(g.state,'SETTLE');assert.equal(g.answered[0],false);
+});
+
+test('等待截止由帧更新触发，暂停期间局内时间冻结',()=>{
+  let wall=10000;const nodes={};
+  const context={QUIZ_MODE:1,CFG:{ANSWER_MS:6000},performance:{now:()=>wall},$:id=>nodes[id]||=( {style:{}} )};
+  const methods=vm.runInNewContext(`({${method('update')},${method('gameNow')}})`,context);
+  const g={...methods,state:'DROP',gameMode:1,dropStart:10000,answerWaitUntil:12000,revealed:true,paused:false,pauseOffset:0,settle(){this.state='SETTLE'}};
+  wall=11000;g.paused=true;g.pauseStarted=wall;wall=15000;g.update(g.gameNow());assert.equal(g.state,'DROP');
+  g.pauseOffset=4000;g.paused=false;wall=15999;g.update(g.gameNow());assert.equal(g.state,'DROP');
+  wall=16000;g.update(g.gameNow());assert.equal(g.state,'SETTLE');
+});
+
 test('角色按独立坐标与时间完成起跳和下落',()=>{
   const frames=[], draws=[];
   const context={BirdSequences:{frame:(...args)=>{frames.push(args);return {};}},ctx:{drawImage:(...args)=>draws.push(args)}};

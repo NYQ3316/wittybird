@@ -1682,7 +1682,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.60',         // 1.60 = 增加局内暂停
+  VERSION: '1.61',         // 1.61 = 知识抢答正确位置完成后的等待规则
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
@@ -2691,7 +2691,7 @@ const Lobby = {
     this.game.selRounds = config.rounds;
     Sfx.init();
     lockLandscape();
-    this.game.start(config.players);
+    this.game.start(config.players, QUIZ_MODE);
   },
 
   // 局前按键在菜单态消费，避免最后一个准备键或结束选科的空格落入答题阶段。
@@ -2969,7 +2969,10 @@ const Game = {
   },
 
   /* ---------- 开始新的一局 ---------- */
-  async start(P) {
+  async start(P, mode) {
+    // 本局模式在加载前固定，避免局前状态变动影响作答规则。
+    this.gameMode = mode;
+    this.answerWaitUntil = null;
     // 素材全部就绪后再启动时间轴，避免登场缺帧或提前计时。
     const startId = this._startId = (this._startId || 0) + 1;
     this.state = 'LOADING';
@@ -3613,6 +3616,8 @@ const Game = {
     $('quizWindow').style.visibility = '';
     this.revealed = true;
     this.answered = Array(this.P).fill(false);
+    // 每题独立计算等待截止，不能继承上一题的时间。
+    this.answerWaitUntil = null;
     this.jumpAt = Array(this.P).fill(-9999);
     this.fallAt = null;
     $('timeTrack').classList.remove('hidden');
@@ -3650,7 +3655,17 @@ const Game = {
      这样摄像头 33ms 解析延迟 + 数十毫秒判定延迟都不会影响游戏结果，
      唯一的约束是一次跳跃只判一次（防连跳刷分）。 */
   onJump(idx, tJump) {
-    if (this.paused || this.state !== 'DROP' || this.answered[idx]) return;
+    if (this.paused || this.state !== 'DROP') return;
+    // 帧更新可能晚于输入事件；先按局内时间关闭已到期的作答窗口。
+    if (this.gameMode === QUIZ_MODE &&
+        (tJump - this.dropStart >= (this.answerMs || CFG.ANSWER_MS) ||
+         (this.answerWaitUntil != null && tJump >= this.answerWaitUntil))) {
+      this.settle();
+      return;
+    }
+    if (this.answered[idx]) return;
+    // 等待期间只有新的有效作答才能从输入时刻重置两秒。
+    if (this.gameMode === QUIZ_MODE && this.answerWaitUntil != null) this.answerWaitUntil = tJump + 2000;
     // 抢在 0.5s 内就点：立刻让答案现身，保证玩家能看到自己顶的是哪个答案
     if (!this.revealed) this.revealAnswers();
     this.answered[idx] = true;
@@ -3665,7 +3680,12 @@ const Game = {
       if (this.round !== round || !['DROP', 'SETTLE'].includes(this.state) || this.blocks[idx] !== b) return;
       b.impactDone = true;
       this.applyAnswer(idx, b.isCorrect);
-      if (this.state === 'DROP' && this.correctPos.length && this.correctPos.every(p => this.blocks[p].impactDone)) this.settle();
+      if (this.state === 'DROP' && this.correctPos.length && this.correctPos.every(p => this.blocks[p].impactDone)) {
+        // 仅首次全部撞击时开启等待，后续撞击不覆盖新作答的截止时间。
+        if (this.gameMode === QUIZ_MODE) {
+          if (this.answerWaitUntil == null) this.answerWaitUntil = this.gameNow() + 2000;
+        } else this.settle();
+      }
     }, b.isCorrect ? CFG.BIRD_IMPACT.success : CFG.BIRD_IMPACT.fail);
   },
 
@@ -4139,7 +4159,7 @@ const Game = {
       $('timeFill').style.width = Math.max(0, 100 - elapsed / win * 100) + '%';
       // 倒计时走时声已改为 timer-loop.mp3 整段循环（在作答开始时启动），不再逐秒合成滴答
       // 作答窗口结束 → 本轮结算（无论玩家是否跳过）
-      if (elapsed >= win) this.settle();
+      if (elapsed >= win || (this.gameMode === QUIZ_MODE && this.answerWaitUntil != null && now >= this.answerWaitUntil)) this.settle();
     } else if (this.state === 'SETTLE') {
       if (now >= this.fallEnd) {
         this.round++;
