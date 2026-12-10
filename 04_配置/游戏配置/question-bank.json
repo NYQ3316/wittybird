@@ -248464,6 +248464,4678 @@
         "poolKey": null,
         "poolWords": null
       }
+    },
+    {
+      "id": 9710,
+      "grade": 3,
+      "subject": "extra",
+      "knowledge": "世界知识",
+      "type": "single",
+      "stem": "世界上最深的海沟叫什么？",
+      "correct": [
+        "马里亚纳海沟"
+      ],
+      "wrong": [
+        "日本海沟",
+        "秘鲁海沟",
+        "波多黎各海沟",
+        "爪哇海沟"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9711,
+      "grade": 3,
+      "subject": "extra",
+      "knowledge": "人体健康",
+      "type": "single",
+      "stem": "人体最大的器官是什么？",
+      "correct": [
+        "皮肤"
+      ],
+      "wrong": [
+        "心脏",
+        "肝脏",
+        "大脑",
+        "肺"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9712,
+      "grade": 3,
+      "subject": "extra",
+      "knowledge": "体育艺术",
+      "type": "single",
+      "stem": "标准钢琴有多少个琴键？",
+      "correct": [
+        "88 个"
+      ],
+      "wrong": [
+        "66 个",
+        "76 个",
+        "98 个",
+        "108 个"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9713,
+      "grade": 3,
+      "subject": "extra",
+      "knowledge": "动物植物",
+      "type": "single",
+      "stem": "向日葵的花盘会朝着什么转动？",
+      "correct": [
+        "太阳"
+      ],
+      "wrong": [
+        "月亮",
+        "北极星",
+        "大树",
+        "河流"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9714,
+      "grade": 3,
+      "subject": "extra",
+      "knowledge": "社会常识",
+      "type": "single",
+      "stem": "我国的植树节是几月几日？",
+      "correct": [
+        "3 月 12 日"
+      ],
+      "wrong": [
+        "4 月 5 日",
+        "5 月 1 日",
+        "6 月 5 日",
+        "9 月 10 日"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9715,
+      "grade": 3,
+      "subject": "extra",
+      "knowledge": "文学",
+      "type": "multi",
+      "stem": "下列什么人物出自《西游记》？",
+      "correct": [
+        "孙悟空",
+        "猪八戒"
+      ],
+      "wrong": [
+        "林黛玉",
+        "武松",
+        "鲁智深",
+        "诸葛亮"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9716,
+      "grade": 3,
+      "subject": "extra",
+      "knowledge": "文学",
+      "type": "multi",
+      "stem": "下列什么作品是安徒生写的？",
+      "correct": [
+        "丑小鸭",
+        "卖火柴的小女孩"
+      ],
+      "wrong": [
+        "白雪公主",
+        "小红帽",
+        "灰姑娘",
+        "青蛙王子"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9717,
+      "grade": 3,
+      "subject": "extra",
+      "knowledge": "文学",
+      "type": "multi",
+      "stem": "下列什么属于我国四大名著？",
+      "correct": [
+        "红楼梦",
+        "水浒传"
+      ],
+      "wrong": [
+        "聊斋志异",
+        "儒林外史",
+        "封神演义",
+        "镜花缘"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9718,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "动作与天气",
+      "type": "single",
+      "stem": "「飞」的英文单词是什么？",
+      "correct": [
+        "fly"
+      ],
+      "wrong": [
+        "swim",
+        "run",
+        "jump",
+        "walk"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9719,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "动作与天气",
+      "type": "single",
+      "stem": "「走」的英文单词是什么？",
+      "correct": [
+        "walk"
+      ],
+      "wrong": [
+        "fly",
+        "run",
+        "jump",
+        "swim"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9720,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "动作与天气",
+      "type": "single",
+      "stem": "「下雨」的英文单词是什么？",
+      "correct": [
+        "rain"
+      ],
+      "wrong": [
+        "snow",
+        "wind",
+        "cloud",
+        "sun"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9721,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "动作与天气",
+      "type": "single",
+      "stem": "「雪」的英文单词是什么？",
+      "correct": [
+        "snow"
+      ],
+      "wrong": [
+        "rain",
+        "wind",
+        "cloud",
+        "sun"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9722,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "动作与天气",
+      "type": "single",
+      "stem": "「风」的英文单词是什么？",
+      "correct": [
+        "wind"
+      ],
+      "wrong": [
+        "rain",
+        "snow",
+        "cloud",
+        "sun"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9723,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "动作与天气",
+      "type": "single",
+      "stem": "「云」的英文单词是什么？",
+      "correct": [
+        "cloud"
+      ],
+      "wrong": [
+        "rain",
+        "snow",
+        "wind",
+        "sun"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9724,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "学科与物品",
+      "type": "single",
+      "stem": "「数学」的英文单词是什么？",
+      "correct": [
+        "Math"
+      ],
+      "wrong": [
+        "Chinese",
+        "English",
+        "Music",
+        "Art"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9725,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "学科与物品",
+      "type": "single",
+      "stem": "「音乐」的英文单词是什么？",
+      "correct": [
+        "Music"
+      ],
+      "wrong": [
+        "Math",
+        "Chinese",
+        "English",
+        "Art"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9726,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "学科与物品",
+      "type": "single",
+      "stem": "「美术」的英文单词是什么？",
+      "correct": [
+        "Art"
+      ],
+      "wrong": [
+        "Music",
+        "Math",
+        "English",
+        "Chinese"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9727,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "学科与物品",
+      "type": "single",
+      "stem": "「桌子」的英文单词是什么？",
+      "correct": [
+        "desk"
+      ],
+      "wrong": [
+        "chair",
+        "door",
+        "window",
+        "bed"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9728,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "学科与物品",
+      "type": "single",
+      "stem": "「窗户」的英文单词是什么？",
+      "correct": [
+        "window"
+      ],
+      "wrong": [
+        "door",
+        "desk",
+        "chair",
+        "bed"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9729,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "学科与物品",
+      "type": "single",
+      "stem": "「门」的英文单词是什么？",
+      "correct": [
+        "door"
+      ],
+      "wrong": [
+        "window",
+        "desk",
+        "chair",
+        "bed"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9730,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "词汇分类",
+      "type": "single",
+      "stem": "apple 属于什么类？",
+      "correct": [
+        "水果"
+      ],
+      "wrong": [
+        "动物",
+        "颜色",
+        "文具",
+        "天气"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9731,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "词汇分类",
+      "type": "single",
+      "stem": "cat 属于什么类？",
+      "correct": [
+        "动物"
+      ],
+      "wrong": [
+        "水果",
+        "颜色",
+        "文具",
+        "天气"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9732,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "词汇分类",
+      "type": "single",
+      "stem": "red 属于什么类？",
+      "correct": [
+        "颜色"
+      ],
+      "wrong": [
+        "水果",
+        "动物",
+        "文具",
+        "天气"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9733,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "词汇分类",
+      "type": "single",
+      "stem": "pen 属于什么类？",
+      "correct": [
+        "文具"
+      ],
+      "wrong": [
+        "水果",
+        "动物",
+        "颜色",
+        "天气"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9734,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "词汇分类",
+      "type": "single",
+      "stem": "sunny 属于什么类？",
+      "correct": [
+        "天气"
+      ],
+      "wrong": [
+        "水果",
+        "动物",
+        "颜色",
+        "文具"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9735,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "词汇分类",
+      "type": "single",
+      "stem": "teacher 属于什么类？",
+      "correct": [
+        "人物"
+      ],
+      "wrong": [
+        "水果",
+        "动物",
+        "颜色",
+        "天气"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9736,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "身体与家庭",
+      "type": "single",
+      "stem": "「脸」的英文单词是什么？",
+      "correct": [
+        "face"
+      ],
+      "wrong": [
+        "hand",
+        "foot",
+        "arm",
+        "leg"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9737,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "身体与家庭",
+      "type": "single",
+      "stem": "「手指」的英文单词是什么？",
+      "correct": [
+        "finger"
+      ],
+      "wrong": [
+        "face",
+        "foot",
+        "arm",
+        "leg"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9738,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "身体与家庭",
+      "type": "single",
+      "stem": "「牙齿」的英文单词是什么？",
+      "correct": [
+        "tooth"
+      ],
+      "wrong": [
+        "face",
+        "finger",
+        "arm",
+        "leg"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9739,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "身体与家庭",
+      "type": "single",
+      "stem": "「儿子」的英文单词是什么？",
+      "correct": [
+        "son"
+      ],
+      "wrong": [
+        "daughter",
+        "mother",
+        "father",
+        "sister"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9740,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "身体与家庭",
+      "type": "single",
+      "stem": "「女儿」的英文单词是什么？",
+      "correct": [
+        "daughter"
+      ],
+      "wrong": [
+        "son",
+        "mother",
+        "father",
+        "brother"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9741,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "身体与家庭",
+      "type": "single",
+      "stem": "「家」的英文单词是什么？",
+      "correct": [
+        "home"
+      ],
+      "wrong": [
+        "son",
+        "daughter",
+        "face",
+        "finger"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9742,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "介词与副词填空",
+      "type": "multi",
+      "stem": "下面什么句子的空白处应该填 in？",
+      "correct": [
+        "The cat is ___ the box.",
+        "I was born ___ May."
+      ],
+      "wrong": [
+        "The book is ___ the desk.",
+        "The ball is ___ the chair.",
+        "I go to school ___ Monday.",
+        "We have lunch ___ noon."
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9743,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "介词与副词填空",
+      "type": "multi",
+      "stem": "下面什么句子的空白处应该填 on？",
+      "correct": [
+        "The book is ___ the desk.",
+        "I go to school ___ Monday."
+      ],
+      "wrong": [
+        "The cat is ___ the box.",
+        "The ball is ___ the chair.",
+        "We have lunch ___ noon.",
+        "I get up ___ seven."
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9744,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "介词与副词填空",
+      "type": "multi",
+      "stem": "下面什么句子的空白处应该填 at？",
+      "correct": [
+        "We have lunch ___ noon.",
+        "I get up ___ seven."
+      ],
+      "wrong": [
+        "The cat is ___ the box.",
+        "The book is ___ the desk.",
+        "The ball is ___ the chair.",
+        "I go to school ___ Monday."
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9745,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "介词与方位",
+      "type": "multi",
+      "stem": "下面什么英文短语表示位置？",
+      "correct": [
+        "on the desk",
+        "under the chair"
+      ],
+      "wrong": [
+        "go to school",
+        "have lunch",
+        "good morning",
+        "thank you"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9746,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "介词与方位",
+      "type": "multi",
+      "stem": "下面什么英文短语里有表示「里面」的介词？",
+      "correct": [
+        "in the bag",
+        "in the box"
+      ],
+      "wrong": [
+        "on the desk",
+        "under the chair",
+        "at school",
+        "near the door"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9747,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "介词与方位",
+      "type": "multi",
+      "stem": "下面什么英文短语表示「在……上面」或「在……里面」？",
+      "correct": [
+        "on the desk",
+        "in the bag"
+      ],
+      "wrong": [
+        "under the chair",
+        "at school",
+        "goodbye",
+        "thank you"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9748,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "代词与be动词",
+      "type": "multi",
+      "stem": "下面什么英文代词表示「我」或「我们」？",
+      "correct": [
+        "I",
+        "we"
+      ],
+      "wrong": [
+        "you",
+        "he",
+        "she",
+        "they"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9749,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "代词与be动词",
+      "type": "multi",
+      "stem": "下面什么英文代词后面要跟 are？",
+      "correct": [
+        "we",
+        "they"
+      ],
+      "wrong": [
+        "I",
+        "he",
+        "she",
+        "it"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9750,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "代词与be动词",
+      "type": "multi",
+      "stem": "下面什么英文代词后面要跟 is？",
+      "correct": [
+        "he",
+        "she"
+      ],
+      "wrong": [
+        "I",
+        "we",
+        "they",
+        "you"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9751,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "冠词用法",
+      "type": "multi",
+      "stem": "下面什么单词前面要用 an？",
+      "correct": [
+        "apple",
+        "orange"
+      ],
+      "wrong": [
+        "pen",
+        "book",
+        "cat",
+        "dog"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9752,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "冠词用法",
+      "type": "multi",
+      "stem": "下面什么单词前面要用 a？",
+      "correct": [
+        "pen",
+        "book"
+      ],
+      "wrong": [
+        "apple",
+        "orange",
+        "egg",
+        "elephant"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9753,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "冠词用法",
+      "type": "multi",
+      "stem": "下面什么单词以元音字母开头？",
+      "correct": [
+        "apple",
+        "egg"
+      ],
+      "wrong": [
+        "pen",
+        "book",
+        "cat",
+        "dog"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9754,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "动作词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示用嘴完成的动作？",
+      "correct": [
+        "eat",
+        "drink"
+      ],
+      "wrong": [
+        "run",
+        "jump",
+        "swim",
+        "sleep"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9755,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "动作词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示移动身体的动作？",
+      "correct": [
+        "run",
+        "jump"
+      ],
+      "wrong": [
+        "eat",
+        "drink",
+        "sleep",
+        "read"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9756,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "动作词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示学习时会做的动作？",
+      "correct": [
+        "read",
+        "write"
+      ],
+      "wrong": [
+        "run",
+        "jump",
+        "swim",
+        "sleep"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9757,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "动物词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示会飞的动物？",
+      "correct": [
+        "bird",
+        "duck"
+      ],
+      "wrong": [
+        "cat",
+        "dog",
+        "pig",
+        "cow"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9758,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "动物词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示生活在水里的动物？",
+      "correct": [
+        "fish",
+        "duck"
+      ],
+      "wrong": [
+        "cat",
+        "dog",
+        "tiger",
+        "horse"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9759,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "动物词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示体型较大的动物？",
+      "correct": [
+        "tiger",
+        "horse"
+      ],
+      "wrong": [
+        "cat",
+        "duck",
+        "bird",
+        "fish"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9760,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "名词复数",
+      "type": "multi",
+      "stem": "下面什么单词变复数时直接加 s？",
+      "correct": [
+        "book",
+        "cat"
+      ],
+      "wrong": [
+        "box",
+        "bus",
+        "baby",
+        "dish"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9761,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "名词复数",
+      "type": "multi",
+      "stem": "下面什么单词变复数时词尾加 es？",
+      "correct": [
+        "box",
+        "bus"
+      ],
+      "wrong": [
+        "book",
+        "cat",
+        "apple",
+        "pen"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9762,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "名词复数",
+      "type": "multi",
+      "stem": "下面什么单词变复数时要把 y 改成 ies？",
+      "correct": [
+        "baby",
+        "city"
+      ],
+      "wrong": [
+        "book",
+        "cat",
+        "box",
+        "bus"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9763,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "天气词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示天气冷？",
+      "correct": [
+        "cold",
+        "cool"
+      ],
+      "wrong": [
+        "hot",
+        "warm",
+        "sunny",
+        "rainy"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9764,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "天气词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示天气热？",
+      "correct": [
+        "hot",
+        "warm"
+      ],
+      "wrong": [
+        "cold",
+        "cool",
+        "snowy",
+        "windy"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9765,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "天气词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示天上有云或正在下雨？",
+      "correct": [
+        "cloudy",
+        "rainy"
+      ],
+      "wrong": [
+        "sunny",
+        "hot",
+        "cold",
+        "windy"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9766,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "字母与语音",
+      "type": "multi",
+      "stem": "下面什么字母是元音字母？",
+      "correct": [
+        "A",
+        "E"
+      ],
+      "wrong": [
+        "B",
+        "C",
+        "D",
+        "F"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9767,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "字母与语音",
+      "type": "multi",
+      "stem": "下面什么字母排在字母表的前三个？",
+      "correct": [
+        "A",
+        "B"
+      ],
+      "wrong": [
+        "F",
+        "G",
+        "H",
+        "Z"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9768,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "字母与语音",
+      "type": "multi",
+      "stem": "下面什么单词以不发音的字母 e 结尾？",
+      "correct": [
+        "cake",
+        "rice"
+      ],
+      "wrong": [
+        "cat",
+        "book",
+        "pen",
+        "bag"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9769,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "家庭词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示男性家庭成员？",
+      "correct": [
+        "father",
+        "brother"
+      ],
+      "wrong": [
+        "mother",
+        "sister",
+        "aunt",
+        "baby"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9770,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "家庭词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示女性家庭成员？",
+      "correct": [
+        "mother",
+        "sister"
+      ],
+      "wrong": [
+        "father",
+        "brother",
+        "uncle",
+        "cousin"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9771,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "家庭词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示长辈？",
+      "correct": [
+        "grandpa",
+        "grandma"
+      ],
+      "wrong": [
+        "brother",
+        "sister",
+        "cousin",
+        "baby"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9772,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "拼写",
+      "type": "multi",
+      "stem": "下面什么单词的拼写里有字母 a？",
+      "correct": [
+        "apple",
+        "banana"
+      ],
+      "wrong": [
+        "book",
+        "milk",
+        "dog",
+        "red"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9773,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "拼写",
+      "type": "multi",
+      "stem": "下面什么单词的拼写里有连续两个相同的字母？",
+      "correct": [
+        "apple",
+        "book"
+      ],
+      "wrong": [
+        "cat",
+        "dog",
+        "milk",
+        "red"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9774,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "拼写",
+      "type": "multi",
+      "stem": "下面什么单词正好由四个字母组成？",
+      "correct": [
+        "book",
+        "milk"
+      ],
+      "wrong": [
+        "cat",
+        "dog",
+        "apple",
+        "banana"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9775,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "文具词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示写字用的工具？",
+      "correct": [
+        "pen",
+        "pencil"
+      ],
+      "wrong": [
+        "ruler",
+        "bag",
+        "eraser",
+        "glue"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9776,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "文具词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示画画会用到的东西？",
+      "correct": [
+        "crayon",
+        "paper"
+      ],
+      "wrong": [
+        "bag",
+        "glue",
+        "ruler",
+        "eraser"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9777,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "文具词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示可以写字的本子和纸？",
+      "correct": [
+        "notebook",
+        "paper"
+      ],
+      "wrong": [
+        "pen",
+        "ruler",
+        "bag",
+        "eraser"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9778,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "日常交际用语",
+      "type": "multi",
+      "stem": "下面什么英文句子可以用来打招呼？",
+      "correct": [
+        "Good morning",
+        "Nice to meet you"
+      ],
+      "wrong": [
+        "I am sorry",
+        "Thank you",
+        "Goodbye",
+        "You are welcome"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9779,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "日常交际用语",
+      "type": "multi",
+      "stem": "下面什么英文句子可以在分别时说？",
+      "correct": [
+        "Goodbye",
+        "Good night"
+      ],
+      "wrong": [
+        "Good morning",
+        "Thank you",
+        "I am sorry",
+        "How are you"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9780,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "日常交际用语",
+      "type": "multi",
+      "stem": "下面什么英文句子是在向对方提问？",
+      "correct": [
+        "How are you",
+        "What time is it"
+      ],
+      "wrong": [
+        "Thank you",
+        "Goodbye",
+        "I am sorry",
+        "Good morning"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9781,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "时态与动词形式",
+      "type": "multi",
+      "stem": "下面什么句子的空白处要填 are？",
+      "correct": [
+        "We ___ students.",
+        "They ___ happy."
+      ],
+      "wrong": [
+        "I ___ a boy.",
+        "He ___ tall.",
+        "She ___ nice.",
+        "It ___ a cat."
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9782,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "时态与动词形式",
+      "type": "multi",
+      "stem": "下面什么句子的空白处要填 am？",
+      "correct": [
+        "I ___ ten.",
+        "I ___ happy."
+      ],
+      "wrong": [
+        "He ___ ten.",
+        "They ___ ten.",
+        "We ___ ten.",
+        "She ___ ten."
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9783,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "时态与动词形式",
+      "type": "multi",
+      "stem": "下面什么句子的空白处要填 is？",
+      "correct": [
+        "He ___ my brother.",
+        "She ___ a teacher."
+      ],
+      "wrong": [
+        "I ___ a student.",
+        "We ___ friends.",
+        "They ___ students.",
+        "You ___ tall."
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9784,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "简单句型",
+      "type": "multi",
+      "stem": "下面什么英文句子的意思是「这是我的……」？",
+      "correct": [
+        "This is my book",
+        "This is my mother"
+      ],
+      "wrong": [
+        "This is a book",
+        "I like English",
+        "What is this",
+        "How old are you"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9785,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "简单句型",
+      "type": "multi",
+      "stem": "下面什么英文句子是在问问题？",
+      "correct": [
+        "What is your name",
+        "How old are you"
+      ],
+      "wrong": [
+        "This is a book",
+        "I like English",
+        "This is my mother",
+        "I am a student"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9786,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "简单句型",
+      "type": "multi",
+      "stem": "下面什么英文句子说的是「我喜欢……」？",
+      "correct": [
+        "I like English",
+        "I like apples"
+      ],
+      "wrong": [
+        "This is a book",
+        "What is this",
+        "I am a student",
+        "How old are you"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9787,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "词汇与词义",
+      "type": "multi",
+      "stem": "下面什么英文单词表示学校里的人？",
+      "correct": [
+        "teacher",
+        "student"
+      ],
+      "wrong": [
+        "apple",
+        "dog",
+        "red",
+        "book"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9788,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "词汇与词义",
+      "type": "multi",
+      "stem": "下面什么英文单词的意思和吃的东西有关？",
+      "correct": [
+        "apple",
+        "milk"
+      ],
+      "wrong": [
+        "book",
+        "red",
+        "dog",
+        "teacher"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9789,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "词汇与词义",
+      "type": "multi",
+      "stem": "下面什么英文单词的意思和动物有关？",
+      "correct": [
+        "dog",
+        "cat"
+      ],
+      "wrong": [
+        "book",
+        "red",
+        "apple",
+        "teacher"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9790,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "身体词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示头上的部位？",
+      "correct": [
+        "eye",
+        "ear"
+      ],
+      "wrong": [
+        "hand",
+        "foot",
+        "leg",
+        "arm"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9791,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "身体词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示四肢的部位？",
+      "correct": [
+        "hand",
+        "leg"
+      ],
+      "wrong": [
+        "eye",
+        "ear",
+        "nose",
+        "mouth"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9792,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "身体词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示脸上的部位？",
+      "correct": [
+        "nose",
+        "mouth"
+      ],
+      "wrong": [
+        "hand",
+        "foot",
+        "arm",
+        "leg"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9793,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "颜色词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示比较深的颜色？",
+      "correct": [
+        "black",
+        "brown"
+      ],
+      "wrong": [
+        "white",
+        "yellow",
+        "pink",
+        "green"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9794,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "颜色词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示比较浅的颜色？",
+      "correct": [
+        "white",
+        "pink"
+      ],
+      "wrong": [
+        "black",
+        "brown",
+        "blue",
+        "green"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9795,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "颜色词",
+      "type": "multi",
+      "stem": "下面什么英文单词和草地或天空的颜色有关？",
+      "correct": [
+        "green",
+        "blue"
+      ],
+      "wrong": [
+        "red",
+        "black",
+        "brown",
+        "white"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9796,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "食物词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示可以喝的东西？",
+      "correct": [
+        "water",
+        "juice"
+      ],
+      "wrong": [
+        "bread",
+        "cake",
+        "egg",
+        "rice"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9797,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "食物词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示可以嚼着吃的东西？",
+      "correct": [
+        "bread",
+        "cake"
+      ],
+      "wrong": [
+        "water",
+        "juice",
+        "milk",
+        "tea"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9798,
+      "grade": 3,
+      "subject": "english",
+      "knowledge": "食物词",
+      "type": "multi",
+      "stem": "下面什么英文单词表示主食？",
+      "correct": [
+        "rice",
+        "noodles"
+      ],
+      "wrong": [
+        "water",
+        "juice",
+        "cake",
+        "banana"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9799,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "修辞手法",
+      "type": "single",
+      "stem": "「柳枝在风里跳舞」用了什么修辞手法？",
+      "correct": [
+        "拟人"
+      ],
+      "wrong": [
+        "比喻",
+        "夸张",
+        "排比",
+        "反问"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9800,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "修辞手法",
+      "type": "multi",
+      "stem": "下面什么句子用了比喻？",
+      "correct": [
+        "弯弯的月亮像小船",
+        "荷叶像一把大伞"
+      ],
+      "wrong": [
+        "小鸟在枝头唱歌",
+        "太阳公公笑了",
+        "难道这不是奇迹吗",
+        "飞流直下三千尺"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9801,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "修辞手法",
+      "type": "multi",
+      "stem": "下面什么句子把事物当成人来写？",
+      "correct": [
+        "小鸟在枝头唱歌",
+        "太阳公公笑了"
+      ],
+      "wrong": [
+        "弯弯的月亮像小船",
+        "飞流直下三千尺",
+        "难道这不是奇迹吗",
+        "桂林的山真奇啊，真秀啊，真险啊"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9802,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "修辞手法",
+      "type": "multi",
+      "stem": "下面什么句子用了夸张？",
+      "correct": [
+        "飞流直下三千尺",
+        "白发三千丈"
+      ],
+      "wrong": [
+        "弯弯的月亮像小船",
+        "小鸟在枝头唱歌",
+        "难道这不是奇迹吗",
+        "桂林的山真奇啊，真秀啊，真险啊"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9803,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "关联词搭配",
+      "type": "single",
+      "stem": "「（　）你努力练习，（　）一定会有进步。」该填什么关联词？",
+      "correct": [
+        "只要……就"
+      ],
+      "wrong": [
+        "因为……所以",
+        "虽然……但是",
+        "不但……而且",
+        "宁可……也不"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9804,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "关联词搭配",
+      "type": "single",
+      "stem": "「（　）天下大雨，（　）运动会照常举行。」该填什么关联词？",
+      "correct": [
+        "虽然……但是"
+      ],
+      "wrong": [
+        "因为……所以",
+        "只要……就",
+        "不但……而且",
+        "如果……就"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9805,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "关联词搭配",
+      "type": "single",
+      "stem": "「他（　）会唱歌，（　）会跳舞。」该填什么关联词？",
+      "correct": [
+        "不但……而且"
+      ],
+      "wrong": [
+        "因为……所以",
+        "虽然……但是",
+        "如果……就",
+        "只有……才"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9806,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "关联词搭配",
+      "type": "single",
+      "stem": "「（　）你不认真听讲，（　）学不到知识。」该填什么关联词？",
+      "correct": [
+        "如果……就"
+      ],
+      "wrong": [
+        "因为……所以",
+        "虽然……但是",
+        "不但……而且",
+        "宁可……也不"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9807,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "关联词搭配",
+      "type": "single",
+      "stem": "「（　）坚持锻炼，（　）身体会更好。」该填什么关联词？",
+      "correct": [
+        "只有……才"
+      ],
+      "wrong": [
+        "因为……所以",
+        "虽然……但是",
+        "不但……而且",
+        "如果……就"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9808,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "关联词搭配",
+      "type": "single",
+      "stem": "「（　）多难，（　）要坚持下去。」该填什么关联词？",
+      "correct": [
+        "无论……都"
+      ],
+      "wrong": [
+        "因为……所以",
+        "只要……就",
+        "只有……才",
+        "宁可……也不"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9809,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么词语表示「生气」？",
+      "correct": [
+        "愤怒"
+      ],
+      "wrong": [
+        "高兴",
+        "悲伤",
+        "害怕",
+        "惊讶"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9810,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么词语表示「高兴」？",
+      "correct": [
+        "愉快"
+      ],
+      "wrong": [
+        "愤怒",
+        "悲伤",
+        "害怕",
+        "着急"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9811,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么词语表示「害怕」？",
+      "correct": [
+        "惊慌"
+      ],
+      "wrong": [
+        "愉快",
+        "愤怒",
+        "平静",
+        "兴奋"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9812,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么词语带有贬义？",
+      "correct": [
+        "狡猾"
+      ],
+      "wrong": [
+        "勇敢",
+        "诚实",
+        "善良",
+        "勤劳"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9813,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么词形容人的品质好？",
+      "correct": [
+        "诚实"
+      ],
+      "wrong": [
+        "懒惰",
+        "自私",
+        "骄傲",
+        "虚伪"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9814,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么词是象声词？",
+      "correct": [
+        "哗哗"
+      ],
+      "wrong": [
+        "红色",
+        "奔跑",
+        "美丽",
+        "高大"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9815,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "single",
+      "stem": "「遥知兄弟登高处」出自什么诗？",
+      "correct": [
+        "九月九日忆山东兄弟"
+      ],
+      "wrong": [
+        "望庐山瀑布",
+        "静夜思",
+        "春晓",
+        "咏柳"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9816,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "multi",
+      "stem": "下面什么诗句写到了瀑布？",
+      "correct": [
+        "飞流直下三千尺",
+        "遥看瀑布挂前川"
+      ],
+      "wrong": [
+        "独在异乡为异客",
+        "停车坐爱枫林晚",
+        "春眠不觉晓",
+        "举头望明月"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9817,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "multi",
+      "stem": "下面什么诗句写到了节日？",
+      "correct": [
+        "独在异乡为异客",
+        "爆竹声中一岁除"
+      ],
+      "wrong": [
+        "飞流直下三千尺",
+        "停车坐爱枫林晚",
+        "春眠不觉晓",
+        "举头望明月"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9818,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "古诗文积累",
+      "type": "multi",
+      "stem": "下面什么诗句出自《九月九日忆山东兄弟》？",
+      "correct": [
+        "独在异乡为异客",
+        "遥知兄弟登高处"
+      ],
+      "wrong": [
+        "飞流直下三千尺",
+        "停车坐爱枫林晚",
+        "春眠不觉晓",
+        "举头望明月"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9819,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "成语与熟语",
+      "type": "single",
+      "stem": "「刻舟求剑」告诉我们的道理是什么？",
+      "correct": [
+        "要根据变化想办法，不能死守老办法"
+      ],
+      "wrong": [
+        "要多动脑筋",
+        "要爱护公物",
+        "要团结同学",
+        "要节约用水"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9820,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "故事类型",
+      "type": "single",
+      "stem": "「曹冲称象」属于什么故事？",
+      "correct": [
+        "历史故事"
+      ],
+      "wrong": [
+        "神话故事",
+        "寓言故事",
+        "童话故事",
+        "民间传说"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9821,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "故事类型",
+      "type": "single",
+      "stem": "「女娲补天」属于什么故事？",
+      "correct": [
+        "神话故事"
+      ],
+      "wrong": [
+        "历史故事",
+        "寓言故事",
+        "童话故事",
+        "生活故事"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9822,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "故事类型",
+      "type": "single",
+      "stem": "「拔苗助长」属于什么故事？",
+      "correct": [
+        "寓言故事"
+      ],
+      "wrong": [
+        "神话故事",
+        "历史故事",
+        "童话故事",
+        "民间传说"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9823,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "故事类型",
+      "type": "single",
+      "stem": "「西门豹治邺」属于什么故事？",
+      "correct": [
+        "历史故事"
+      ],
+      "wrong": [
+        "神话故事",
+        "寓言故事",
+        "童话故事",
+        "科学故事"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9824,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "故事类型",
+      "type": "single",
+      "stem": "「嫦娥奔月」属于什么故事？",
+      "correct": [
+        "神话故事"
+      ],
+      "wrong": [
+        "历史故事",
+        "寓言故事",
+        "童话故事",
+        "生活故事"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9825,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "故事类型",
+      "type": "single",
+      "stem": "「守株待兔」属于什么故事？",
+      "correct": [
+        "寓言故事"
+      ],
+      "wrong": [
+        "神话故事",
+        "历史故事",
+        "童话故事",
+        "民间传说"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9826,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "文学常识",
+      "type": "single",
+      "stem": "《西游记》里唐僧的大徒弟是谁？",
+      "correct": [
+        "孙悟空"
+      ],
+      "wrong": [
+        "猪八戒",
+        "沙僧",
+        "白龙马",
+        "如来佛"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9827,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "文学常识",
+      "type": "multi",
+      "stem": "下面什么作品是安徒生写的？",
+      "correct": [
+        "卖火柴的小女孩",
+        "丑小鸭"
+      ],
+      "wrong": [
+        "稻草人",
+        "西游记",
+        "水浒传",
+        "三国演义"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9828,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "文学常识",
+      "type": "multi",
+      "stem": "下面什么作品属于我国古代四大名著？",
+      "correct": [
+        "西游记",
+        "水浒传"
+      ],
+      "wrong": [
+        "稻草人",
+        "卖火柴的小女孩",
+        "丑小鸭",
+        "没头脑和不高兴"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9829,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "文学常识",
+      "type": "multi",
+      "stem": "下面什么人物是我国古代著名的文学家？",
+      "correct": [
+        "李白",
+        "杜甫"
+      ],
+      "wrong": [
+        "李四光",
+        "安徒生",
+        "司马光",
+        "曹冲"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9830,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "景物词语",
+      "type": "single",
+      "stem": "下面什么词是描写声音的？",
+      "correct": [
+        "叮咚"
+      ],
+      "wrong": [
+        "红色",
+        "高大",
+        "香甜",
+        "圆形"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9831,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "景物词语",
+      "type": "single",
+      "stem": "下面什么词是描写形状的？",
+      "correct": [
+        "圆形"
+      ],
+      "wrong": [
+        "红色",
+        "叮咚",
+        "香甜",
+        "高大"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9832,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "景物词语",
+      "type": "single",
+      "stem": "下面什么词是描写味道的？",
+      "correct": [
+        "香甜"
+      ],
+      "wrong": [
+        "红色",
+        "叮咚",
+        "圆形",
+        "高大"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9833,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "景物词语",
+      "type": "single",
+      "stem": "下面什么词是描写夏季景物的？",
+      "correct": [
+        "荷花"
+      ],
+      "wrong": [
+        "梅花",
+        "菊花",
+        "雪花",
+        "柳芽"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9834,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "景物词语",
+      "type": "single",
+      "stem": "下面什么词是描写冬季景物的？",
+      "correct": [
+        "雪花"
+      ],
+      "wrong": [
+        "荷花",
+        "蝉鸣",
+        "稻穗",
+        "柳芽"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9835,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "景物词语",
+      "type": "single",
+      "stem": "下面什么词是描写早晨景色的？",
+      "correct": [
+        "朝霞"
+      ],
+      "wrong": [
+        "星星",
+        "月亮",
+        "晚霞",
+        "灯火"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9836,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "标点符号",
+      "type": "single",
+      "stem": "一句话中间需要短暂停顿，用什么标点？",
+      "correct": [
+        "逗号"
+      ],
+      "wrong": [
+        "句号",
+        "问号",
+        "叹号",
+        "分号"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9837,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "标点符号",
+      "type": "multi",
+      "stem": "下面什么句子是在向别人提问？",
+      "correct": [
+        "明天会下雨吗",
+        "这个字怎么读"
+      ],
+      "wrong": [
+        "今天真冷",
+        "我喜欢读书",
+        "春天来了",
+        "小猫爱吃鱼"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9838,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "标点符号",
+      "type": "multi",
+      "stem": "下面什么句子表示强烈的感情？",
+      "correct": [
+        "多美的风景啊",
+        "太好了"
+      ],
+      "wrong": [
+        "今天星期一",
+        "我在写作业",
+        "他是我同学",
+        "明天上课"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9839,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "标点符号",
+      "type": "multi",
+      "stem": "下面什么标点用在句子中间表示停顿？",
+      "correct": [
+        "逗号",
+        "顿号"
+      ],
+      "wrong": [
+        "句号",
+        "问号",
+        "叹号",
+        "省略号"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9840,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "节日与节气",
+      "type": "single",
+      "stem": "二十四节气中排在第一个的是什么？",
+      "correct": [
+        "立春"
+      ],
+      "wrong": [
+        "雨水",
+        "惊蛰",
+        "春分",
+        "冬至"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9841,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "节日与节气",
+      "type": "single",
+      "stem": "二十四节气中表示夏天开始的是什么？",
+      "correct": [
+        "立夏"
+      ],
+      "wrong": [
+        "立春",
+        "立秋",
+        "立冬",
+        "夏至"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9842,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "节日与节气",
+      "type": "single",
+      "stem": "二十四节气中白昼最长的是什么？",
+      "correct": [
+        "夏至"
+      ],
+      "wrong": [
+        "冬至",
+        "春分",
+        "秋分",
+        "立夏"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9843,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "节日与节气",
+      "type": "single",
+      "stem": "二十四节气中表示秋天开始的是什么？",
+      "correct": [
+        "立秋"
+      ],
+      "wrong": [
+        "立夏",
+        "立冬",
+        "秋分",
+        "处暑"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9844,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "节日与节气",
+      "type": "single",
+      "stem": "二十四节气中白昼最短的是什么？",
+      "correct": [
+        "冬至"
+      ],
+      "wrong": [
+        "夏至",
+        "春分",
+        "秋分",
+        "小寒"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9845,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "节日与节气",
+      "type": "single",
+      "stem": "一年一共有多少个节气？",
+      "correct": [
+        "24 个"
+      ],
+      "wrong": [
+        "12 个",
+        "36 个",
+        "48 个",
+        "60 个"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9846,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "词性分类",
+      "type": "single",
+      "stem": "「奔跑」是什么词？",
+      "correct": [
+        "动词"
+      ],
+      "wrong": [
+        "名词",
+        "形容词",
+        "数量词",
+        "代词"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9847,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "词性分类",
+      "type": "single",
+      "stem": "「美丽」是什么词？",
+      "correct": [
+        "形容词"
+      ],
+      "wrong": [
+        "名词",
+        "动词",
+        "数量词",
+        "代词"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9848,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "词性分类",
+      "type": "single",
+      "stem": "「书本」是什么词？",
+      "correct": [
+        "名词"
+      ],
+      "wrong": [
+        "动词",
+        "形容词",
+        "数量词",
+        "代词"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9849,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "词性分类",
+      "type": "single",
+      "stem": "「三个」是什么词？",
+      "correct": [
+        "数量词"
+      ],
+      "wrong": [
+        "名词",
+        "动词",
+        "形容词",
+        "代词"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9850,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "词性分类",
+      "type": "single",
+      "stem": "「我们」是什么词？",
+      "correct": [
+        "代词"
+      ],
+      "wrong": [
+        "名词",
+        "动词",
+        "形容词",
+        "数量词"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9851,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "词性分类",
+      "type": "single",
+      "stem": "「悄悄地」是什么词？",
+      "correct": [
+        "副词"
+      ],
+      "wrong": [
+        "名词",
+        "动词",
+        "形容词",
+        "数量词"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9852,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "词语结构",
+      "type": "single",
+      "stem": "「高高兴兴」是什么式词语？",
+      "correct": [
+        "AABB 式"
+      ],
+      "wrong": [
+        "ABAC 式",
+        "ABB 式",
+        "ABCD 式",
+        "AABC 式"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9853,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "词语结构",
+      "type": "single",
+      "stem": "「一心一意」是什么式词语？",
+      "correct": [
+        "ABAC 式"
+      ],
+      "wrong": [
+        "AABB 式",
+        "ABB 式",
+        "ABCD 式",
+        "ABAB 式"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9854,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "词语结构",
+      "type": "single",
+      "stem": "「绿油油」是什么式词语？",
+      "correct": [
+        "ABB 式"
+      ],
+      "wrong": [
+        "AABB 式",
+        "ABAC 式",
+        "ABCD 式",
+        "ABAB 式"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9855,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "词语结构",
+      "type": "single",
+      "stem": "「讨论讨论」是什么式词语？",
+      "correct": [
+        "ABAB 式"
+      ],
+      "wrong": [
+        "AABB 式",
+        "ABAC 式",
+        "ABB 式",
+        "ABCD 式"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9856,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "词语结构",
+      "type": "single",
+      "stem": "「团团转」是什么式词语？",
+      "correct": [
+        "AAB 式"
+      ],
+      "wrong": [
+        "AABB 式",
+        "ABAC 式",
+        "ABB 式",
+        "ABCD 式"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9857,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "词语结构",
+      "type": "single",
+      "stem": "「守株待兔」是什么式词语？",
+      "correct": [
+        "ABCD 式"
+      ],
+      "wrong": [
+        "AABB 式",
+        "ABAC 式",
+        "ABB 式",
+        "ABAB 式"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9858,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "诗句接龙",
+      "type": "single",
+      "stem": "「霜叶红于二月花」的上一句是什么？",
+      "correct": [
+        "停车坐爱枫林晚"
+      ],
+      "wrong": [
+        "远上寒山石径斜",
+        "白云生处有人家",
+        "独在异乡为异客",
+        "遥知兄弟登高处"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9859,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "诗句接龙",
+      "type": "single",
+      "stem": "「处处闻啼鸟」的上一句是什么？",
+      "correct": [
+        "春眠不觉晓"
+      ],
+      "wrong": [
+        "夜来风雨声",
+        "花落知多少",
+        "白日依山尽",
+        "举头望明月"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9860,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "诗句接龙",
+      "type": "single",
+      "stem": "「飞流直下三千尺」的前一句是什么？",
+      "correct": [
+        "遥看瀑布挂前川"
+      ],
+      "wrong": [
+        "日照香炉生紫烟",
+        "疑是银河落九天",
+        "两岸青山相对出",
+        "孤帆一片日边来"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9861,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "诗句接龙",
+      "type": "multi",
+      "stem": "下面什么诗句写的是秋天的景色？",
+      "correct": [
+        "停车坐爱枫林晚",
+        "荷尽已无擎雨盖"
+      ],
+      "wrong": [
+        "飞流直下三千尺",
+        "春眠不觉晓",
+        "独在异乡为异客",
+        "小荷才露尖尖角"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9862,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "诗句接龙",
+      "type": "multi",
+      "stem": "下面什么诗句和送别有关？",
+      "correct": [
+        "萧萧梧叶送寒声",
+        "劝君更尽一杯酒"
+      ],
+      "wrong": [
+        "飞流直下三千尺",
+        "春眠不觉晓",
+        "小荷才露尖尖角",
+        "停车坐爱枫林晚"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9863,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "诗句接龙",
+      "type": "multi",
+      "stem": "下面什么诗句写到了水？",
+      "correct": [
+        "天门中断楚江开",
+        "水光潋滟晴方好"
+      ],
+      "wrong": [
+        "独在异乡为异客",
+        "停车坐爱枫林晚",
+        "春眠不觉晓",
+        "遥知兄弟登高处"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9864,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "量词与搭配",
+      "type": "single",
+      "stem": "「一（ ）佛像」中的量词是什么？",
+      "correct": [
+        "座"
+      ],
+      "wrong": [
+        "个",
+        "只",
+        "条",
+        "张"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9865,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "量词与搭配",
+      "type": "multi",
+      "stem": "下面什么词前面可以用「一面」？",
+      "correct": [
+        "红旗",
+        "镜子"
+      ],
+      "wrong": [
+        "台灯",
+        "电影",
+        "水井",
+        "雷声"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9866,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "量词与搭配",
+      "type": "multi",
+      "stem": "下面什么词前面可以用「一扇」？",
+      "correct": [
+        "窗户",
+        "门"
+      ],
+      "wrong": [
+        "红旗",
+        "电影",
+        "水井",
+        "雷声"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9867,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "量词与搭配",
+      "type": "multi",
+      "stem": "下面什么词前面可以用「一台」？",
+      "correct": [
+        "台灯",
+        "电视"
+      ],
+      "wrong": [
+        "红旗",
+        "窗户",
+        "水井",
+        "雷声"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9868,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "ABB叠词",
+      "type": "multi",
+      "stem": "下面什么词是 ABB 式的？",
+      "correct": [
+        "红彤彤",
+        "绿油油"
+      ],
+      "wrong": [
+        "高高兴兴",
+        "一心一意",
+        "讨论讨论",
+        "守株待兔"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9869,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "ABB叠词",
+      "type": "multi",
+      "stem": "下面什么词用来形容光很亮？",
+      "correct": [
+        "亮晶晶",
+        "金灿灿"
+      ],
+      "wrong": [
+        "黑漆漆",
+        "静悄悄",
+        "慢吞吞",
+        "空荡荡"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9870,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "ABB叠词",
+      "type": "multi",
+      "stem": "下面什么词用来形容安静或空荡？",
+      "correct": [
+        "静悄悄",
+        "空荡荡"
+      ],
+      "wrong": [
+        "亮晶晶",
+        "金灿灿",
+        "红彤彤",
+        "绿油油"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9871,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "传统节日",
+      "type": "multi",
+      "stem": "下面什么节日要吃传统食物？",
+      "correct": [
+        "中秋节",
+        "端午节"
+      ],
+      "wrong": [
+        "植树节",
+        "国庆节",
+        "儿童节",
+        "教师节"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9872,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "传统节日",
+      "type": "multi",
+      "stem": "下面什么节日按公历日期过？",
+      "correct": [
+        "国庆节",
+        "儿童节"
+      ],
+      "wrong": [
+        "春节",
+        "中秋节",
+        "端午节",
+        "重阳节"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9873,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "传统节日",
+      "type": "multi",
+      "stem": "下面什么节日在秋天？",
+      "correct": [
+        "中秋节",
+        "重阳节"
+      ],
+      "wrong": [
+        "春节",
+        "端午节",
+        "元宵节",
+        "清明节"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9874,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "修改病句",
+      "type": "multi",
+      "stem": "下面什么句子的毛病是词语重复？",
+      "correct": [
+        "我大概用了大约十分钟",
+        "他的成绩基本上全部及格"
+      ],
+      "wrong": [
+        "我们要养成讲卫生",
+        "我看见了美丽的花香",
+        "小明穿着一件红上衣和一顶蓝帽子",
+        "通过这次活动，使我明白了道理"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9875,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "修改病句",
+      "type": "multi",
+      "stem": "下面什么句子的毛病是搭配不当？",
+      "correct": [
+        "我看见了美丽的花香",
+        "小明穿着一件红上衣和一顶蓝帽子"
+      ],
+      "wrong": [
+        "我大概用了大约十分钟",
+        "我们要养成讲卫生",
+        "通过这次活动，使我明白了道理",
+        "他的成绩基本上全部及格"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9876,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "修改病句",
+      "type": "multi",
+      "stem": "下面什么句子的毛病是成分残缺？",
+      "correct": [
+        "我们要养成讲卫生",
+        "通过这次活动，使我明白了道理"
+      ],
+      "wrong": [
+        "我大概用了大约十分钟",
+        "我看见了美丽的花香",
+        "小明穿着一件红上衣和一顶蓝帽子",
+        "他的成绩基本上全部及格"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9877,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "偏旁部首",
+      "type": "multi",
+      "stem": "下面什么字的偏旁是「木」？",
+      "correct": [
+        "树",
+        "林"
+      ],
+      "wrong": [
+        "江",
+        "河",
+        "花",
+        "草"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9878,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "偏旁部首",
+      "type": "multi",
+      "stem": "下面什么字的偏旁是「氵」？",
+      "correct": [
+        "江",
+        "河"
+      ],
+      "wrong": [
+        "树",
+        "林",
+        "花",
+        "草"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9879,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "偏旁部首",
+      "type": "multi",
+      "stem": "下面什么字的偏旁是「忄」？",
+      "correct": [
+        "情",
+        "怕"
+      ],
+      "wrong": [
+        "树",
+        "江",
+        "花",
+        "吃"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9880,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "multi",
+      "stem": "和「简单」意思相反的词是什么？",
+      "correct": [
+        "复杂",
+        "繁杂"
+      ],
+      "wrong": [
+        "容易",
+        "方便",
+        "清楚",
+        "明白"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9881,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "multi",
+      "stem": "和「宽」意思相反的词是什么？",
+      "correct": [
+        "窄",
+        "狭"
+      ],
+      "wrong": [
+        "长",
+        "高",
+        "深",
+        "厚"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9882,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "反义词",
+      "type": "multi",
+      "stem": "和「轻」意思相反的词是什么？",
+      "correct": [
+        "重",
+        "沉"
+      ],
+      "wrong": [
+        "快",
+        "慢",
+        "高",
+        "低"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9883,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "古诗作者",
+      "type": "multi",
+      "stem": "下面什么作品是李白写的？",
+      "correct": [
+        "望庐山瀑布",
+        "静夜思"
+      ],
+      "wrong": [
+        "春晓",
+        "咏柳",
+        "山行",
+        "九月九日忆山东兄弟"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9884,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "古诗作者",
+      "type": "multi",
+      "stem": "下面什么作品是杜甫写的？",
+      "correct": [
+        "绝句",
+        "春夜喜雨"
+      ],
+      "wrong": [
+        "望庐山瀑布",
+        "静夜思",
+        "咏柳",
+        "山行"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9885,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "古诗作者",
+      "type": "multi",
+      "stem": "下面什么作品是苏轼写的？",
+      "correct": [
+        "题西林壁",
+        "水调歌头"
+      ],
+      "wrong": [
+        "望庐山瀑布",
+        "静夜思",
+        "春晓",
+        "咏柳"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9886,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "古诗默写",
+      "type": "multi",
+      "stem": "《山行》里写到了什么景物？",
+      "correct": [
+        "枫林",
+        "白云"
+      ],
+      "wrong": [
+        "荷花",
+        "梅花",
+        "柳树",
+        "桃花"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9887,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "古诗默写",
+      "type": "multi",
+      "stem": "《咏柳》里写到了什么？",
+      "correct": [
+        "柳树",
+        "春风"
+      ],
+      "wrong": [
+        "荷花",
+        "梅花",
+        "菊花",
+        "雪花"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9888,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "古诗默写",
+      "type": "multi",
+      "stem": "《绝句》里写到了什么动物？",
+      "correct": [
+        "黄鹂",
+        "白鹭"
+      ],
+      "wrong": [
+        "燕子",
+        "乌鸦",
+        "麻雀",
+        "大雁"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9889,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "句子与关联词",
+      "type": "multi",
+      "stem": "下面什么关联词表示转折关系？",
+      "correct": [
+        "虽然……但是",
+        "尽管……还是"
+      ],
+      "wrong": [
+        "因为……所以",
+        "只要……就",
+        "不但……而且",
+        "如果……就"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9890,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "句子与关联词",
+      "type": "multi",
+      "stem": "下面什么关联词表示递进关系？",
+      "correct": [
+        "不但……而且",
+        "不仅……还"
+      ],
+      "wrong": [
+        "因为……所以",
+        "虽然……但是",
+        "只要……就",
+        "如果……就"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9891,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "句子与关联词",
+      "type": "multi",
+      "stem": "下面什么关联词表示假设关系？",
+      "correct": [
+        "如果……就",
+        "即使……也"
+      ],
+      "wrong": [
+        "因为……所以",
+        "虽然……但是",
+        "不但……而且",
+        "只有……才"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9892,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "同音字",
+      "type": "multi",
+      "stem": "下面什么字和「坐」读音相同？",
+      "correct": [
+        "座",
+        "做"
+      ],
+      "wrong": [
+        "走",
+        "站",
+        "躺",
+        "跑"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9893,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "同音字",
+      "type": "multi",
+      "stem": "下面什么字和「在」读音相同？",
+      "correct": [
+        "再",
+        "载"
+      ],
+      "wrong": [
+        "去",
+        "来",
+        "走",
+        "站"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9894,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "同音字",
+      "type": "multi",
+      "stem": "下面什么字和「布」读音相同？",
+      "correct": [
+        "步",
+        "部"
+      ],
+      "wrong": [
+        "衣",
+        "鞋",
+        "帽",
+        "袜"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9895,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "字音字形",
+      "type": "multi",
+      "stem": "下面什么字是多音字？",
+      "correct": [
+        "假",
+        "更"
+      ],
+      "wrong": [
+        "山",
+        "水",
+        "花",
+        "草"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9896,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "字音字形",
+      "type": "multi",
+      "stem": "下面什么字的读音是「zhǎng」？",
+      "correct": [
+        "长",
+        "掌"
+      ],
+      "wrong": [
+        "张",
+        "章",
+        "障",
+        "丈"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9897,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "字音字形",
+      "type": "multi",
+      "stem": "下面什么字和「清」读音相同？",
+      "correct": [
+        "青",
+        "轻"
+      ],
+      "wrong": [
+        "请",
+        "情",
+        "晴",
+        "净"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9898,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "寓言成语",
+      "type": "multi",
+      "stem": "下面什么成语比喻不动脑筋、死守老办法？",
+      "correct": [
+        "守株待兔",
+        "刻舟求剑"
+      ],
+      "wrong": [
+        "亡羊补牢",
+        "画蛇添足",
+        "井底之蛙",
+        "拔苗助长"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9899,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "寓言成语",
+      "type": "multi",
+      "stem": "下面什么成语和「改正错误」有关？",
+      "correct": [
+        "亡羊补牢",
+        "改过自新"
+      ],
+      "wrong": [
+        "守株待兔",
+        "画蛇添足",
+        "井底之蛙",
+        "拔苗助长"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9900,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "寓言成语",
+      "type": "multi",
+      "stem": "下面什么成语比喻做多余的事反而不好？",
+      "correct": [
+        "画蛇添足",
+        "多此一举"
+      ],
+      "wrong": [
+        "守株待兔",
+        "亡羊补牢",
+        "井底之蛙",
+        "拔苗助长"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9901,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "春天成语",
+      "type": "multi",
+      "stem": "下面什么成语描写春天的景色？",
+      "correct": [
+        "春暖花开",
+        "鸟语花香"
+      ],
+      "wrong": [
+        "白雪皑皑",
+        "烈日炎炎",
+        "秋高气爽",
+        "寒风刺骨"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9902,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "春天成语",
+      "type": "multi",
+      "stem": "下面什么成语表示花草长得旺盛？",
+      "correct": [
+        "万紫千红",
+        "花红柳绿"
+      ],
+      "wrong": [
+        "天寒地冻",
+        "秋高气爽",
+        "滴水成冰",
+        "骄阳似火"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9903,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "春天成语",
+      "type": "multi",
+      "stem": "下面什么成语形容春天到来？",
+      "correct": [
+        "万物复苏",
+        "春回大地"
+      ],
+      "wrong": [
+        "落叶纷纷",
+        "冰天雪地",
+        "烈日当空",
+        "寒风呼啸"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9904,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "词语理解",
+      "type": "multi",
+      "stem": "下面什么词的意思是「看」？",
+      "correct": [
+        "眺望",
+        "注视"
+      ],
+      "wrong": [
+        "倾听",
+        "品尝",
+        "嗅闻",
+        "触摸"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9905,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "量词",
+      "type": "multi",
+      "stem": "下面什么词前面可以用「一朵」？",
+      "correct": [
+        "花",
+        "云"
+      ],
+      "wrong": [
+        "书",
+        "桥",
+        "牛",
+        "笔"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9906,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "量词",
+      "type": "multi",
+      "stem": "下面什么词前面可以用「一座」？",
+      "correct": [
+        "桥",
+        "山"
+      ],
+      "wrong": [
+        "书",
+        "花",
+        "牛",
+        "笔"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 9907,
+      "grade": 3,
+      "subject": "chinese",
+      "knowledge": "量词",
+      "type": "multi",
+      "stem": "下面什么词前面可以用「一双」？",
+      "correct": [
+        "手",
+        "鞋"
+      ],
+      "wrong": [
+        "书",
+        "桥",
+        "牛",
+        "花"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
     }
   ]
 }
