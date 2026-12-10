@@ -45,5 +45,11 @@ for (const text of markupSamples) for (const match of text.matchAll(/\bsrc="([^"
 for (let i = 1; i <= 4; i++) { check(htmlPath, GameAssets.character(i)); check(htmlPath, GameAssets.question(`quiz-avatar-${i}`)); }
 for (const name of ['quiz-mark-correct','quiz-mark-wrong','quiz-pipi-smirk']) check(htmlPath, GameAssets.question(name));
 check(htmlPath, GameAssets.audio('timer-loop.mp3'));
+// PAGE-06 动态文件名覆盖全部七科、四色角色和可跳高光。
+for (const id of ['chinese','math','science','morals','english','computer','extra']) {
+  for (const prefix of ['boxes','selectedBoxes']) check(htmlPath, `assets/ui/page-06/${prefix}-${id}.png`);
+}
+for (let i = 0; i < 4; i++) check(htmlPath, `assets/ui/page-06/bird-${i}.png`);
+check(htmlPath, 'assets/ui/page-06/paper-highlight.png');
 if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; }
 else console.log(`游戏资源路径检查通过：${checked} 个引用与动态变体`);

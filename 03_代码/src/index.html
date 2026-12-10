@@ -262,6 +262,14 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 #menu{background:linear-gradient(160deg,#112944ee,#184459f5 64%,#175555f5)}
 #lobbyScreen{width:1120px;min-height:500px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #lobbyScreen:focus{outline:none}
+/* PAGE-06 沿用原型的1920舞台，以等比缩放接入正式游戏。 */
+#lobbyScreen[data-phase="subjects"]{position:absolute;inset:0;width:1280px;height:720px;min-height:0;display:block;overflow:hidden}
+.p06-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(0.666666667);transform-origin:0 0;overflow:hidden;isolation:isolate;color:#03073d}
+.p06-background{position:absolute;inset:0;width:100%;height:100%;transition:filter 280ms ease}.p06-stage[data-phase="result"] .p06-background{filter:saturate(.82) contrast(.94) brightness(1.03)}
+#lobbyScreen .p06-title{position:absolute;z-index:5;top:50px;left:50%;transform:translateX(-50%);margin:0;color:#03073d;font-size:64px;font-weight:900;line-height:1.12;letter-spacing:.06em;text-shadow:none;white-space:nowrap}
+.p06-rail,.p06-birds,.p06-boxes,.p06-seats{position:absolute;inset:0;pointer-events:none}.p06-sprite,.p06-seat{position:absolute;left:0;top:0;display:block;transform-origin:0 0;pointer-events:none}.p06-sprite[hidden],.p06-seat[hidden]{display:none}
+.p06-seat{display:grid;place-items:center;border:3px solid #f9f1dc;border-radius:50%;background:#23374e;color:#dbe9f0;overflow:hidden}.p06-seat-empty{width:44%;height:44%;border:2px solid #acc3d5;border-radius:5px;display:grid;place-items:center;font:500 20px/1 sans-serif}
+@media(prefers-reduced-motion:reduce){.p06-background{transition:none}}
 .lobby-kicker{color:#a6d9e8;font-size:16px;font-weight:700;letter-spacing:3px;margin-bottom:12px}
 #lobbyScreen h1{margin:0 0 10px}
 .lobby-options{display:flex;justify-content:center;gap:18px;width:100%;margin:32px 0 18px}
@@ -410,6 +418,7 @@ body.touch.portrait #rotateHint{display:flex}
 
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
 <script src="./ui/lake-lobby.js?v=1.37"></script>
+<script src="./ui/page06-selection.js?v=1.62"></script>
 <script src="./ui/bird-sequences.js?v=1.40"></script>
 <script>
 /* ============================================================
@@ -1682,7 +1691,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.61',         // 1.61 = 知识抢答正确位置完成后的等待规则
+  VERSION: '1.62',         // 1.62 = 接入 PAGE-06 跳跃选科
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
@@ -2330,8 +2339,6 @@ const QUIZ_MODE = 1;
 const LOBBY_GRADES = [1,2,3,4,5,6];
 const LAKE_STEPS = new Set(['target','rounds','grade','players']);
 const HEIGHT_TARGETS = [[6,'展翅高飞'],[12,'扶摇直上'],[23,'飞上云霄']]; // 暂定档位，仅配置，不接冲顶对局。
-// 原型节奏：一块砖经过玩家站位约一秒，连续滚动以便错过后还能再选；待实测微调。
-const SUBJECT_MOTION = { speed: 135, gap: 210, width: 140, jumpMs: 420, hitMs: 185 };
 const Lobby = {
   mode: QUIZ_MODE,
   page: 'home',
@@ -2416,6 +2423,7 @@ const Lobby = {
     const lake = phase === 'home' || phase === 'ready' || LAKE_STEPS.has(phase);
     $('menu').toggleAttribute('data-lake',lake);
     this.pending = LAKE_STEPS.has(phase) ? c[phase] : null;
+    if (phase === 'subjects') return;
     if (lake) {
       this.screen.innerHTML = phase === 'home' ? LakeLobby.home(LOBBY_MODES) : phase === 'ready' ? LakeLobby.ready(m.theme === 'team',c.players) :
         LakeLobby.setup(phase,m.name,this.options(),grade => this.available(grade).map(id => ({
@@ -2445,21 +2453,6 @@ const Lobby = {
         return `<button type="button" class="lobby-card ready-card" data-action="ready" data-index="${i}"><canvas width="134" height="110" aria-hidden="true"></canvas><strong>${i+1}P · ${this.bodyKey(i)} ${team}</strong><small data-ready-state>等待识别</small></button>`;
       }).join('')}</div>${status}<div class="lobby-actions">${back}</div>`;
       this.updateReady();
-    } else if (phase === 'subjects') {
-      this.screen.innerHTML = head('跳跃选科','等科目砖滚到头顶再跳。每人最多选一科；也可按空格结束选科。') +
-        `<div id="subjectField"><div id="subjectTrack" aria-hidden="true"></div>${Array.from({length:c.players},(_,i) =>
-          `<button type="button" class="subject-player" data-action="jump" data-index="${i}" style="left:${(i+.5)*100/c.players}%"><canvas width="150" height="78" aria-hidden="true"></canvas><strong>${i+1}P · ${this.bodyKey(i)} 跳跃</strong></button>`).join('')}</div>` +
-        `${status}<div class="lobby-actions">${back}<button class="lobby-action primary" type="button" data-action="finish">结束选科（空格）</button></div>`;
-      const s = this.selection;
-      s.field = $('subjectField');
-      s.players = [...s.field.querySelectorAll('.subject-player')];
-      s.bricks = new Map(s.ids.map(id => {
-        const el = document.createElement('div');
-        el.className = 'subject-brick'; el.dataset.subject = id; el.textContent = SUBJECTS[id].label;
-        $('subjectTrack').appendChild(el);
-        return [id,el];
-      }));
-      $('lobbyStatus').textContent = `已选 0／${c.players}`;
     } else {
       this.screen.innerHTML = head('选择人数', `第 ${this.step+1} 步／共 ${m.steps.length} 步`) + `<div class="lobby-options">${this.options().map(([value,label,sub],i) =>
         `<button type="button" class="lobby-card${value===c[phase]?' selected':''}" data-action="option" data-index="${i}" aria-pressed="${value===c[phase]}"><strong>${label}</strong>${sub?`<small>${sub}</small>`:''}</button>`).join('')}</div>` +
@@ -2517,6 +2510,12 @@ const Lobby = {
       this.feedbackLoading = Promise.all(images.map(({image,url}) => new Promise((resolve,reject) => {
         image.onload = resolve; image.onerror = reject; image.src = url;
       }))).then(() => { this.feedbackImages = images; }).catch(() => {}).finally(() => { this.feedbackLoading = null; });
+    }
+    if (this.mode === QUIZ_MODE && !this.selectionImages) {
+      // 配置期间预取本年级可能使用的选科图，不阻塞首屏或申请摄像权限。
+      const names = ['paper-highlight', ...Array.from({length:4},(_,i)=>`bird-${i}`),
+        ...['chinese','math','science','morals','english','computer','extra'].flatMap(id=>[`boxes-${id}`,`selectedBoxes-${id}`])];
+      this.selectionImages = names.map(name=>{ const image = new Image(); image.src = `assets/ui/page-06/${name}.png`; return image; });
     }
     // 开始配置后提前准备计时音频，不占用开场资源带宽。
     const timer = Sfx.getTimerEl();
@@ -2608,80 +2607,27 @@ const Lobby = {
     this.readyTimers.set(i,timer);
   },
 
-  // 科目砖与鸟的位置用未缩放的舞台坐标；移动、绘制、碰撞共用同一组坐标。
+  // PAGE-06 正式选科实例沿用局前输入与帧循环。
   beginSubjects() {
     this.page = 'subjects';
     const ids = this.available(this.config().grade);
-    this.selection = { ids, positions:new Map(ids.map((id,i)=>[id,-SUBJECT_MOTION.width-i*SUBJECT_MOTION.gap])),
-      picked:new Map(), jumps:new Map(), last:performance.now(), completeAt:null };
-    this.render();
-  },
-  jump(i) {
-    const s = this.selection;
-    if (!s || i<0 || i>=this.config().players || s.picked.has(i) || s.jumps.has(i) || s.completeAt !== null) return;
-    s.jumps.set(i,{at:performance.now(),checked:false});
-  },
-  pick(i,id) {
-    const s = this.selection;
-    if (!s.positions.delete(id)) return;
-    s.bricks.get(id).remove();
-    s.picked.set(i,id);
-    const player = s.players[i];
-    const tile = document.createElement('span');
-    tile.className = 'subject-fixed'; tile.textContent = SUBJECTS[id].label;
-    player.appendChild(tile);
-    player.classList.add('picked');
-    player.querySelector('strong').textContent = `${i+1}P 已选`;
-    $('lobbyStatus').textContent = `已选 ${s.picked.size}／${this.config().players}`;
-  },
-  tick(now) {
-    const s = this.selection;
-    if (!s || this.page !== 'subjects') return;
-    const {speed,gap,width,jumpMs,hitMs} = SUBJECT_MOTION;
-    const dt = Math.min(50,Math.max(0,now-s.last));
-    s.last = now;
-    const fieldWidth = s.field.clientWidth;
-    for (const [id,x] of s.positions) s.positions.set(id,x + dt * speed / 1000);
-    for (const [id,x] of s.positions) {
-      if (x > fieldWidth) s.positions.set(id, Math.min(0,...s.positions.values()) - gap);
-      const brick = s.bricks.get(id);
-      brick.style.transform = `translateX(${s.positions.get(id)}px)`;
-    }
-    for (const [i,jump] of s.jumps) {
-      const age = now-jump.at;
-      const bird = s.players[i].querySelector('canvas');
-      if (!jump.checked && age >= hitMs) {
-        jump.checked = true;
-        const head = (i+.5)*fieldWidth / this.config().players;
-        const touched = [...s.positions].find(([,x]) => head >= x && head <= x+width);
-        if (touched) this.pick(i,touched[0]);
-      }
-      if (s.picked.has(i)) {
-        bird.style.transform = 'translateY(-115px)';
-        s.jumps.delete(i);
-      } else if (age >= jumpMs) {
-        bird.style.transform = '';
-        s.jumps.delete(i);
-      } else bird.style.transform = `translateY(${-118*Math.sin(Math.PI*age/jumpMs)}px)`;
-    }
-    if (s.picked.size === this.config().players) {
-      // 短暂停留让最后一位看清落位，完成后不要求额外确认。
-      if (s.completeAt === null) s.completeAt = now + jumpMs;
-      if (now >= s.completeAt) this.finishSubjects();
-    }
-  },
-  finishSubjects() {
-    const s = this.selection;
-    if (this.page !== 'subjects' || !s) return;
-    if (!s.ids.length) {
-      $('lobbyStatus').textContent = '当前年级未加载题库，无法开局。';
+    if (ids.length < this.config().players) {
+      this.page = 'setup';
+      this.render();
+      console.error('当前年级可选科目不足，无法进入选科');
       return;
     }
-    const subjects = [...s.picked.values()];
-    if (!subjects.length) subjects.push(s.ids[Math.floor(Math.random()*s.ids.length)]);
-    this.lastGame = {...this.config(), subjects};
-    this.startQuiz(this.lastGame);
+    this.screen.dataset.phase = 'subjects';
+    $('menu').removeAttribute('data-lake');
+    this.selection = new Page06Selection(this.screen,ids,this.config().players,subjects=>{
+      if (this.page !== 'subjects') return;
+      this.lastGame = {...this.config(),subjects:[...new Set(subjects)]};
+      this.startQuiz(this.lastGame);
+    });
   },
+  jump(i) { if (this.page === 'subjects' && this.selection) this.selection.jump(i); },
+  tick(now) { if (this.page === 'subjects' && this.selection) this.selection.tick(now); },
+  finishSubjects() { if (this.page === 'subjects' && this.selection) this.selection.confirm(); },
   startQuiz(config) {
     this.selection = null;
     this.page = 'playing';
@@ -2724,7 +2670,7 @@ const Lobby = {
       if (!event.repeat) this.page === 'subjects' ? this.jump(player) : this.prepare(player);
       return;
     }
-    if (!['ArrowLeft','ArrowRight','Escape',' '].includes(key)) return;
+    if (!['ArrowLeft','ArrowRight','Escape',' ','Enter'].includes(key)) return;
     event.preventDefault();
     if (key === 'ArrowLeft' || key === 'ArrowRight') this.move(key === 'ArrowLeft' ? -1 : 1);
     else if (!event.repeat) {

@@ -123,6 +123,34 @@ test('等待截止由帧更新触发，暂停期间局内时间冻结',()=>{
   wall=16000;g.update(g.gameNow());assert.equal(g.state,'SETTLE');
 });
 
+test('选科按实际人数补齐且只交接一次',()=>{
+  let now=1000;const nodes=()=>({style:{},dataset:{},append(){},querySelector(){return nodes();},set innerHTML(v){},set textContent(v){}});
+  const root=nodes(),context={window:{},document:{createElement:nodes},performance:{now:()=>now},Math};
+  const script=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8');vm.runInNewContext(script,context);
+  for(const count of [2,3,4]){
+    const results=[],game=new context.window.Page06Selection(root,['chinese','math','science','morals','extra'],count,x=>results.push(x));
+    game.confirm();assert.equal(game.picks.length,count);assert.equal(new Set(game.picks.map(p=>p.subject)).size,1);
+    now+=3360;game.tick(now);game.tick(now+1);assert.equal(results.length,1);assert.equal(results[0].length,count);
+    const partial=new context.window.Page06Selection(root,['chinese','math','science','morals','extra'],count,()=>{});
+    partial.picks[0]={subject:'chinese',source:'manual'};partial.confirm();assert.equal(partial.picks[0].subject,'chinese');assert.equal(new Set(partial.picks.map(p=>p.subject)).size,count);
+    assert.throws(()=>new context.window.Page06Selection(root,['chinese'],count,()=>{}),/科目不足/);
+    const flight=new context.window.Page06Selection(root,['chinese','math','science','morals','extra'],count,()=>{});
+    // 确认前起跳必须等到碰撞判定，已命中的箱子不得重复占用。
+    flight.entries[0]=(flight.left-flight.positions[0])/flight.speed+174;
+    flight.jump(0);flight.confirm();assert.equal(flight.picks.filter(Boolean).length,0);
+    now+=174;flight.tick(now);assert.equal(flight.picks[0].subject,'chinese');
+    assert.equal(flight.picks[0].source,'manual');assert.equal(new Set(flight.picks.map(p=>p.subject)).size,count);
+    const allManual=new context.window.Page06Selection(root,['chinese','math','science','morals','extra'],count,()=>{});
+    // 分别命中不同箱后，不按确认键也能自动进入结果。
+    for(let i=0;i<count;i++){
+      allManual.entries[i]=(allManual.left-allManual.positions[i])/allManual.speed+(now-allManual.startAt)+174;
+      allManual.jump(i);now+=174;allManual.tick(now);now+=410;allManual.tick(now);
+    }
+    now+=570;allManual.tick(now);assert.equal(allManual.phase,'result');
+    assert.equal(allManual.picks.filter(p=>p.source==='manual').length,count);
+  }
+});
+
 test('角色按独立坐标与时间完成起跳和下落',()=>{
   const frames=[], draws=[];
   const context={BirdSequences:{frame:(...args)=>{frames.push(args);return {};}},ctx:{drawImage:(...args)=>draws.push(args)}};
