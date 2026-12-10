@@ -1692,7 +1692,8 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.63',         // 1.63 = 接入知识抢答结算演出
+  VERSION: '1.64',         // 1.64 = 题干语音读题
+  QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
@@ -2764,6 +2765,8 @@ const Game = {
     const audio = Sfx.getTimerEl();
     this.resumeTimerAudio = !!audio && !audio.paused;
     if (this.resumeTimerAudio) audio.pause();
+    this.resumeQuestionVoice = !!this.questionVoice && !this.questionVoice.paused;
+    if (this.resumeQuestionVoice) this.questionVoice.pause();
     this.resumeAudioContext = Sfx.ac && Sfx.ac.state === 'running';
     if (this.resumeAudioContext && Sfx.ac) Sfx.ac.suspend().catch(() => {});
     $('pauseMenu').hidden = false;
@@ -2782,10 +2785,13 @@ const Game = {
       const p = Sfx.getTimerEl().play();
       if (p && p.catch) p.catch(() => {});
     }
+    if (this.resumeQuestionVoice && this.questionVoice) this.questionVoice.play().catch(() => {});
+    this.resumeQuestionVoice = false;
     this.resumeAudioContext = this.resumeTimerAudio = false;
   },
   // 离局取消旧回调及已冻结动画，不恢复旧局音效。
   discardPause() {
+    this.stopQuestionVoice();
     this.clearGameTimers();
     for (const animation of this.pausedAnimations || []) animation.cancel();
     this.pausedAnimations = [];
@@ -3255,6 +3261,7 @@ const Game = {
 
   /* ---------- 进入下一轮 ---------- */
   nextRound() {
+    this.stopQuestionVoice();
     if (this.round >= this.rounds) return this.finish();
     const c = this.counts[this.round];
     // 单人局陷阱轮：清空正确位→该轮头顶全部显示错误答案，正确做法是不跳（不加不扣）；
@@ -3578,12 +3585,32 @@ const Game = {
     }, dur);
   },
 
+  // 按用户确认的题号末五位定位语音；缺失或浏览器禁止播放时不阻塞对局。
+  playQuestionVoice() {
+    this.stopQuestionVoice();
+    if (!CFG.QUESTION_VOICE || !Number.isSafeInteger(Number(this.q?.id))) return;
+    const voiceId = Number(this.q.id) % 100000;
+    if (!voiceId) return;
+    const audio = new Audio(`assets/shared/audio/questions/Q${voiceId}.mp3`);
+    this.questionVoice = audio;
+    audio.play().catch(() => {});
+  },
+  // 切题、离局时停止旧语音，防止跨题串播。
+  stopQuestionVoice() {
+    if (!this.questionVoice) return;
+    this.questionVoice.pause();
+    this.questionVoice.removeAttribute('src');
+    this.questionVoice.load();
+    this.questionVoice = null;
+    this.resumeQuestionVoice = false;
+  },
   // 题纸下抽与答案淡入同拍，全部出现后再开放输入及计时。
   beginQuestionReveal() {
     this.clearGameTimer(this._revealTimer);
     const id = this._revealId = (this._revealId || 0) + 1;
     this.state = 'REVEAL';
     $('quizWindow').style.visibility = '';
+    this.playQuestionVoice();
     this.revealed = true;
     this.answered = Array(this.P).fill(false);
     // 每题独立计算等待截止，不能继承上一题的时间。

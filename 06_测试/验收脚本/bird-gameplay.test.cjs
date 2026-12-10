@@ -73,7 +73,7 @@ test('暂停冻结局内定时器和时钟，恢复剩余时间，退出取消�
   const anim={playState:'running',pause(){this.playState='paused'},play(){this.playState='running'},cancel(){this.playState='idle'}};
   const el=id=>nodes[id] ||= {hidden:true,focus(){},getAnimations:()=>[anim]};
   const context={performance:{now:()=>now},setTimeout:(fn,ms)=>{const id=++next;queue.set(id,{fn,ms});return id},clearTimeout:id=>queue.delete(id),$:el,Sfx:{getTimerEl:()=>audio,ac:null}};
-  const names=['gameNow','gameTimeout','armGameTimer','clearGameTimer','clearGameTimers','pauseGame','resumeGame','discardPause'];
+  const names=['gameNow','gameTimeout','armGameTimer','clearGameTimer','clearGameTimers','pauseGame','resumeGame','discardPause','stopQuestionVoice'];
   const methods=vm.runInNewContext(`({${names.map(method).join(',')}})`,context);
   const g={...methods,paused:false,pauseOffset:0,gameTimers:new Set(),state:'DROP'};
   let hits=0;g.gameTimeout(()=>hits++,300);now=1100;g.pauseGame();assert.equal(queue.size,0);assert.equal(g.gameNow(),1100);assert.equal(audio.paused,true);assert.equal(anim.playState,'paused');
@@ -82,6 +82,18 @@ test('暂停冻结局内定时器和时钟，恢复剩余时间，退出取消�
   const [timerId, timer]=[...queue.entries()][0];queue.delete(timerId);timer.fn();assert.equal(hits,1);
   g.gameTimeout(()=>hits++,100);g.pauseGame();g.discardPause();assert.equal(queue.size,0);assert.equal(g.gameTimers.size,0);assert.equal(hits,1);
   for(const state of ['MENU','RESULT','LOADING']){g.state=state;g.pauseGame();assert.equal(g.paused,false)}
+});
+
+test('读题按末五位匹配、开关关闭时不播放并停止上一题',()=>{
+  // 执行正式方法并观察资源路径与停止行为，不依赖真实音频设备。
+  const audios=[],cfg={QUESTION_VOICE:true};
+  class AudioMock { constructor(src){this.src=src;this.paused=true;audios.push(this)} play(){this.paused=false;return Promise.resolve()} pause(){this.paused=true} removeAttribute(){this.src=''} load(){} }
+  const methods=vm.runInNewContext(`({${method('playQuestionVoice')},${method('stopQuestionVoice')}})`,{CFG:cfg,Audio:AudioMock});
+  const game={...methods,q:{id:101001001}};
+  game.playQuestionVoice();assert.equal(audios[0].src,'assets/shared/audio/questions/Q1001.mp3');
+  game.q.id=101000008;game.playQuestionVoice();assert.equal(audios[0].paused,true);assert.equal(audios[1].src,'assets/shared/audio/questions/Q8.mp3');
+  cfg.QUESTION_VOICE=false;game.playQuestionVoice();assert.equal(audios.length,2);assert.equal(audios[1].paused,true);
+  assert.match(source,/QUESTION_VOICE:\s*true/);
 });
 
 test('题干编号开关覆盖文字题和数图题且不修改原题',()=>{
