@@ -1,0 +1,29 @@
+commit 633eb91c28c1751af101866e13acf94e4518438f
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Thu Dec 10 15:27:03 2026 +0800
+
+    修复工作台数据缓存版本
+
+ "03_\344\273\243\347\240\201/src/workbench/index.html" | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+commit 633eb91c28c1751af101866e13acf94e4518438f
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Thu Dec 10 15:27:03 2026 +0800
+
+    修复工作台数据缓存版本
+
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/index.html" "b/03_\344\273\243\347\240\201/src/workbench/index.html"
+index c2064c4..3627cc5 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/index.html"
++++ "b/03_\344\273\243\347\240\201/src/workbench/index.html"
+@@ -79,8 +79,8 @@
+ 
+     <footer class="footer"><span>数据来源：03_代码/src/workbench/data.js</span><span>状态变更请修改数据文件并提交 Git</span></footer>
+   </main>
+-  <script src="./data.js?v=0.2.24"></script>
+-  <script src="./resource-data.js?v=0.2.24"></script>
++  <script src="./data.js?v=0.2.27"></script>
++  <script src="./resource-data.js?v=0.2.27"></script>
+   <script src="./resource-view.js"></script>
+   <script type="module" src="./bank-manager.mjs"></script>
+   <script>
