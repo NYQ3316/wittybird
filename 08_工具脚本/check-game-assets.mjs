@@ -51,5 +51,11 @@ for (const id of ['chinese','math','science','morals','english','computer','extr
 }
 for (let i = 0; i < 4; i++) check(htmlPath, `assets/ui/page-06/bird-${i}.png`);
 check(htmlPath, 'assets/ui/page-06/paper-highlight.png');
+// 正式结算页按局懒加载，头像从结算页所在目录解析。
+const settlementPath = path.join(src, 'ui/quiz-settlement.html');
+check(htmlPath, 'ui/quiz-settlement.html');
+if (fs.existsSync(settlementPath)) {
+  for (let i = 1; i <= 4; i++) check(settlementPath, `../assets/shared/ui/question/quiz-avatar-${i}.png`);
+}
 if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; }
 else console.log(`游戏资源路径检查通过：${checked} 个引用与动态变体`);

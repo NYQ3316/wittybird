@@ -6,6 +6,36 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.resolve(__dirname, '../../03_代码/src/index.html'), 'utf8');
+
+test('结算同分占位、冠军队列固定并播放完才上榜',()=>{
+  // 直接执行正式结算页的状态机，定时器由测试控制。
+  const html=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/quiz-settlement.html'),'utf8');
+  const core=html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];
+  const api=vm.runInNewContext(core+';({rankPlayers,createFlow})');
+  let pending=[],states=[],callbacks=[],randomCalls=0;
+  const flow=api.createFlow({emit:s=>states.push(s),playRound:(s,done)=>callbacks.push({s,done}),wait:(fn)=>{pending.push(fn);return fn},clear:()=>{},rng:()=>{randomCalls++;return 0}});
+  flow.startOfficial([{id:1,score:100},{id:2,score:100},{id:3,score:30},{id:4,score:0}]);
+  assert.deepEqual(Array.from(flow.state().rows,p=>p.rank),[1,1,3,4]);
+  assert.equal(randomCalls,1);assert.equal(flow.state().phase,'show');
+  assert.equal(callbacks[0].s.champion.id,2);callbacks[0].done();pending.shift()();
+  assert.equal(callbacks[1].s.champion.id,1);callbacks[1].done();pending.shift()();
+  assert.equal(flow.state().phase,'board');assert.equal(flow.state().enabled,false);
+  pending.shift()();assert.equal(flow.state().enabled,true);assert.equal(randomCalls,1);
+});
+test('结算覆盖不同人数、全零并列与单冠军',()=>{
+  const html=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/quiz-settlement.html'),'utf8');
+  const core=html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];
+  const {createFlow}=vm.runInNewContext(core+';({createFlow})');
+  for(const scores of [[0,0],[90,20,0],[0,0,0,0]]){
+    const pending=[],played=[];
+    const flow=createFlow({emit:()=>{},playRound:(s,done)=>played.push({id:s.champion.id,done}),wait:fn=>{pending.push(fn);return fn},clear:()=>{},rng:()=>0});
+    flow.startOfficial(scores.map((score,i)=>({id:i+1,score})));
+    const expected=scores.filter(n=>n===Math.max(...scores)).length;
+    for(let i=0;i<expected;i++){assert.equal(flow.state().phase,'show');played[i].done();pending.shift()();}
+    assert.equal(new Set(played.map(p=>p.id)).size,expected);
+    assert.equal(flow.state().phase,'board');pending.shift()();assert.equal(flow.state().enabled,true);
+  }
+});
 function method(name) {
   const start = source.indexOf(`  ${name}(`);
   const end = source.indexOf('\n  },', start);

@@ -398,6 +398,7 @@ body.touch.portrait #rotateHint{display:flex}
       <button id="pauseExit" type="button">退出游戏</button>
     </div>
   </div>
+  <iframe id="quizSettlement" title="知识抢答结算" hidden style="position:absolute;inset:0;width:100%;height:100%;border:0;z-index:100;background:#14231e"></iframe>
   <div id="result" class="overlay" style="display:none">
     <h1>本局结束</h1>
     <div id="rankList"></div>
@@ -1691,7 +1692,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.62',         // 1.62 = 接入 PAGE-06 跳跃选科
+  VERSION: '1.63',         // 1.63 = 接入知识抢答结算演出
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
@@ -2545,8 +2546,13 @@ const Lobby = {
       this.resetReady();
       this.game.state = 'RESULT';
       $('menu').style.display = 'none';
-      $('result').style.display = 'flex';
-      $('againBtn').focus({preventScroll:true});
+      if (this.game.settlementPlayers) {
+        $('quizSettlement').hidden = false;
+        $('quizSettlement').focus();
+      } else {
+        $('result').style.display = 'flex';
+        $('againBtn').focus({preventScroll:true});
+      }
       return;
     }
     if (this.current() === 'ready') this.resetReady();
@@ -2567,7 +2573,7 @@ const Lobby = {
   },
   replayGame() {
     if (!this.lastGame) return;
-    this.game.toMenu();
+    this.game.toMenu(true);
     this.replay = true;
     this.page = 'setup';
     this.step = LOBBY_MODES[this.mode].steps.indexOf('ready');
@@ -2802,6 +2808,18 @@ const Game = {
     Lobby.init(this);
     $('againBtn').onclick = () => Lobby.replayGame();
     $('backBtn').onclick = () => this.toMenu();
+    // 结算页只接受本游戏同源子页面的消息，重开仍走既有准备流程。
+    window.addEventListener('message', event => {
+      const frame = $('quizSettlement');
+      if (event.origin !== location.origin || event.source !== frame.contentWindow || event.data?.type !== 'wittybird-settlement') return;
+      if (this.state !== 'RESULT') return;
+      if (event.data.action === 'ready' && this.settlementPlayers) {
+        frame.contentWindow.postMessage({type:'wittybird-settlement-start',players:this.settlementPlayers}, location.origin);
+        frame.focus();
+      }
+      if (event.data.action === 'again') Lobby.replayGame();
+      if (event.data.action === 'back') this.toMenu();
+    });
     $('pauseResume').onclick = () => this.resumeGame();
     $('pauseExit').onclick = () => this.toMenu();
     // 1.2 冠军表演：点任意处提前跳过（不点也会在 4.2s 后自动落幕）
@@ -2943,6 +2961,9 @@ const Game = {
     this.round = 0;
     this.clearIntro();       // 上一局可能停在关卡过场中途（返回菜单再开），先把暗场/关卡卡清干净
     this.clearFinale();      // 1.2 同理：上一局的冠军表演不能带进新一局
+    $('quizSettlement').hidden = true;
+    $('quizSettlement').removeAttribute('src');
+    this.settlementPlayers = null;
     this.sceneIndex = 0;     // 新的一局从第一关的场景（清晨的草地）开始
     this._sunGrad = null;    // 太阳光晕渐变跟着场景走，换局要重算
     // 本局轮数：取菜单选中的档位。档位表只允许 12 的倍数（见 CFG.ROUND_CHOICES 的说明），
@@ -3781,6 +3802,16 @@ const Game = {
     $('questionBar').classList.remove('sprint');
     // 1.2：排名已经排好（DOM 也建好了），但先不让人看 —— 给冠军 4.2 秒独享时间，
     // 表演结束再淡入这张小红花榜单。Sfx.win() 也挪到表演落幕那一刻再响。
+    if (this.gameMode === QUIZ_MODE) {
+      // 分数与席位冻结后交给正式结算页；不触发旧版可跳过的冠军演出。
+      const names = ['闹闹','皮皮','聪聪','乐乐'];
+      this.settlementPlayers = Array.from({length:this.P}, (_,i) => ({id:i+1,name:names[i],score:this.scores[i],cameraAvatar:this.playerAvatars?.[i] || ''}));
+      $('result').style.display = 'none';
+      const frame = $('quizSettlement');
+      frame.hidden = false;
+      frame.src = './ui/quiz-settlement.html?v=1.63';
+      return;
+    }
     this.startFinale(order);
   },
 
@@ -4028,7 +4059,7 @@ const Game = {
   },
 
   /* ---------- 返回菜单 ---------- */
-  toMenu() {
+  toMenu(keepSettlement = false) {
     this.discardPause();
     this._startId = (this._startId || 0) + 1;
     this.state = 'MENU';
@@ -4036,6 +4067,12 @@ const Game = {
     Sfx.stopTimerLoop();   // 中途回菜单 → 停走时声（作答阶段可能仍在响）
     // 1.2：表演进行中直接回菜单（点了"返回选人"或调试），先把表演层与定时器清干净
     this.clearFinale();
+    // 进入新局或返回菜单时销毁旧结算文档，避免残留动画和定时器。
+    $('quizSettlement').hidden = true;
+    if (!keepSettlement) {
+      $('quizSettlement').removeAttribute('src');
+      this.settlementPlayers = null;
+    }
     $('result').style.display = 'none';
     $('menu').style.display = 'flex';
     blocksEl.innerHTML = ''; scoreLayer.innerHTML = ''; keyLayer.innerHTML = ''; floatLayer.innerHTML = '';
