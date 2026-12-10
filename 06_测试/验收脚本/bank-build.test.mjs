@@ -138,6 +138,17 @@ await test('严格形状、日期、ID、可见答案、索引及全部引用错
   for (const [name, run, pattern] of cases) await t.test(name, async t => assert.rejects(run(await fixture(t)), pattern));
 });
 
+await test('三答案特征题可入库但不能替代四答案保底池', async t => {
+  const f = await fixture(t);
+  // 保留四答案题时，新增三答案题应通过校验。
+  const four = f.bank.questions.find(q => q.grade === 1 && q.subject === 'math' && q.type === 'feature');
+  f.bank.questions.push({ ...structuredClone(four), id: 99999, stem: '三答案测试题', correct: ['甲', '乙', '丙'] });
+  await f.run();
+  // 删除该组合的四答案题后，三答案题不可冒充四人全对轮题源。
+  f.bank.questions = f.bank.questions.filter(q => q !== four);
+  await assert.rejects(f.run(), /1\/math：缺少全对\/三正确题池/);
+});
+
 await test('普通、全错、特征和既有保底池分别阻断构建', async t => {
   const cases = [
     [q => q.grade === 1 && q.subject === 'math', /1\/math：缺少年级\/科目组合/],

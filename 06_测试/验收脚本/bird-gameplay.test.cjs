@@ -22,6 +22,21 @@ function create() {
   const game = {...methods, gameNow:()=>now, gameTimeout:(fn,ms)=>timers.push({fn,ms}), P:3, state:'DROP', round:0, answered:[false,false,false], jumpAt:[-9999,-9999,-9999], blocks, correctPos:[0,2], moods:['idle','idle','idle'], revealed:true, applyAnswer:(i,c)=>calls.push([i,c])};
   return {game,timers,calls,setNow:n=>{now=n;}};
 }
+test('三答案题按正确位数进入特征轮，四人全对不选三答案',()=>{
+  // 直接执行真实抽题方法，覆盖二、三、四个正确位的边界。
+  const three={stem:'三答案',type:'feature',correct:['太','天','木'],wrong:['人','小'],knowledge:'测试'};
+  const four={stem:'四答案',type:'feature',correct:['甲','乙','丙','丁'],wrong:['戊','己'],knowledge:'测试'};
+  const pool=[three,four];
+  const context={Filter:{poolForC:()=>pool,pool:()=>pool},CFG:{REPEAT_GAP:2},console,Math};
+  const draw=vm.runInNewContext(`({${method('drawQuestion')}}).drawQuestion`,context);
+  for(const c of [2,3,4]){
+    const found=new Set();
+    for(let i=0;i<100;i++) found.add(draw.call({usedQ:new Set(),kpUse:{}},c,1,true).stem);
+    if(c<4) assert.ok(found.has('三答案'));
+    else assert.deepEqual([...found],['四答案']);
+  }
+});
+
 test('暂停冻结局内定时器和时钟，恢复剩余时间，退出取消旧回调',()=>{
   let now=1000, next=0; const queue=new Map(), nodes={};
   const audio={paused:false,pause(){this.paused=true},play(){this.paused=false;return Promise.resolve()}};

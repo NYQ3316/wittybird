@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-10.13",
+ "bankVersion": "2026-12-10.15",
  "questions": [
   {
    "id": 1,
@@ -198465,7 +198465,7 @@
    "difficulty": null
   },
   {
-   "id": 7308,
+   "id": 101001001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198486,7 +198486,7 @@
    }
   },
   {
-   "id": 7309,
+   "id": 101001002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198507,7 +198507,7 @@
    }
   },
   {
-   "id": 7310,
+   "id": 101001003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198528,7 +198528,7 @@
    }
   },
   {
-   "id": 7311,
+   "id": 101001004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198549,7 +198549,7 @@
    }
   },
   {
-   "id": 7312,
+   "id": 101001005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198570,7 +198570,7 @@
    }
   },
   {
-   "id": 7313,
+   "id": 101001006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198591,7 +198591,7 @@
    }
   },
   {
-   "id": 7314,
+   "id": 101001007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198612,7 +198612,7 @@
    }
   },
   {
-   "id": 7315,
+   "id": 101001008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198633,7 +198633,7 @@
    }
   },
   {
-   "id": 7316,
+   "id": 101001009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198654,7 +198654,7 @@
    }
   },
   {
-   "id": 7317,
+   "id": 101001010,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198675,7 +198675,7 @@
    }
   },
   {
-   "id": 7318,
+   "id": 101001011,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198696,7 +198696,7 @@
    }
   },
   {
-   "id": 7319,
+   "id": 101001012,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198717,7 +198717,7 @@
    }
   },
   {
-   "id": 7320,
+   "id": 101001013,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198738,7 +198738,7 @@
    }
   },
   {
-   "id": 7321,
+   "id": 101001014,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198759,7 +198759,7 @@
    }
   },
   {
-   "id": 7322,
+   "id": 101001015,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198780,7 +198780,7 @@
    }
   },
   {
-   "id": 7323,
+   "id": 101001016,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198801,7 +198801,7 @@
    }
   },
   {
-   "id": 7324,
+   "id": 101001017,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198822,7 +198822,7 @@
    }
   },
   {
-   "id": 7325,
+   "id": 101001018,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198843,7 +198843,7 @@
    }
   },
   {
-   "id": 7326,
+   "id": 101001019,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198864,7 +198864,7 @@
    }
   },
   {
-   "id": 7327,
+   "id": 101001020,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -198885,7 +198885,7 @@
    }
   },
   {
-   "id": 7328,
+   "id": 101004001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -198906,7 +198906,7 @@
    }
   },
   {
-   "id": 7329,
+   "id": 101004002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -198927,7 +198927,7 @@
    }
   },
   {
-   "id": 7330,
+   "id": 101004003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -198948,7 +198948,7 @@
    }
   },
   {
-   "id": 7331,
+   "id": 101004004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -198969,7 +198969,7 @@
    }
   },
   {
-   "id": 7332,
+   "id": 101004005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -198990,7 +198990,7 @@
    }
   },
   {
-   "id": 7333,
+   "id": 101004006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -199011,7 +199011,7 @@
    }
   },
   {
-   "id": 7334,
+   "id": 101004007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -199032,7 +199032,7 @@
    }
   },
   {
-   "id": 7335,
+   "id": 101004008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -199053,7 +199053,7 @@
    }
   },
   {
-   "id": 7336,
+   "id": 101004009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -199074,7 +199074,7 @@
    }
   },
   {
-   "id": 7337,
+   "id": 101004010,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -199095,7 +199095,7 @@
    }
   },
   {
-   "id": 7338,
+   "id": 101004011,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -199116,7 +199116,7 @@
    }
   },
   {
-   "id": 7339,
+   "id": 101004012,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -199137,7 +199137,7 @@
    }
   },
   {
-   "id": 7340,
+   "id": 101004013,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -199158,7 +199158,7 @@
    }
   },
   {
-   "id": 7341,
+   "id": 101004014,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -199179,7 +199179,7 @@
    }
   },
   {
-   "id": 7342,
+   "id": 101004015,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -199200,7 +199200,7 @@
    }
   },
   {
-   "id": 7343,
+   "id": 101004016,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -199221,7 +199221,7 @@
    }
   },
   {
-   "id": 7344,
+   "id": 101004017,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -199242,7 +199242,7 @@
    }
   },
   {
-   "id": 7345,
+   "id": 101004018,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -199263,7 +199263,7 @@
    }
   },
   {
-   "id": 7346,
+   "id": 101004019,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -199284,7 +199284,7 @@
    }
   },
   {
-   "id": 7347,
+   "id": 101004020,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -199305,259 +199305,7 @@
    }
   },
   {
-   "id": 7348,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "加一笔变字",
-   "type": "single",
-   "stem": "「日」加一笔是什么字？",
-   "correct": [
-    "目"
-   ],
-   "wrong": [
-    "白",
-    "田",
-    "月",
-    "口"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7349,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "加一笔变字",
-   "type": "single",
-   "stem": "「大」加一笔是什么字？",
-   "correct": [
-    "天"
-   ],
-   "wrong": [
-    "太",
-    "人",
-    "火",
-    "木"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7350,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "加一笔变字",
-   "type": "single",
-   "stem": "「木」加一笔是什么字？",
-   "correct": [
-    "本"
-   ],
-   "wrong": [
-    "禾",
-    "林",
-    "米",
-    "水"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7351,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "加一笔变字",
-   "type": "single",
-   "stem": "「十」加一笔是什么字？",
-   "correct": [
-    "土"
-   ],
-   "wrong": [
-    "干",
-    "千",
-    "王",
-    "上"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7352,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "加一笔变字",
-   "type": "single",
-   "stem": "「人」加一笔是什么字？",
-   "correct": [
-    "大"
-   ],
-   "wrong": [
-    "八",
-    "入",
-    "个",
-    "天"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7353,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "加一笔变字",
-   "type": "single",
-   "stem": "「一」加一笔是什么字？",
-   "correct": [
-    "二"
-   ],
-   "wrong": [
-    "十",
-    "三",
-    "丁",
-    "下"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7354,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "加一笔变字",
-   "type": "single",
-   "stem": "「二」加一笔是什么字？",
-   "correct": [
-    "三"
-   ],
-   "wrong": [
-    "一",
-    "土",
-    "王",
-    "工"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7355,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "加一笔变字",
-   "type": "single",
-   "stem": "「口」加一笔是什么字？",
-   "correct": [
-    "中"
-   ],
-   "wrong": [
-    "日",
-    "白",
-    "田",
-    "目"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7356,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "加一笔变字",
-   "type": "single",
-   "stem": "「白」加一笔是什么字？",
-   "correct": [
-    "自"
-   ],
-   "wrong": [
-    "百",
-    "日",
-    "目",
-    "田"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7357,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "加一笔变字",
-   "type": "single",
-   "stem": "「小」加一笔是什么字？",
-   "correct": [
-    "少"
-   ],
-   "wrong": [
-    "水",
-    "尖",
-    "光",
-    "当"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7358,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "加一笔变字",
-   "type": "single",
-   "stem": "「王」加一笔是什么字？",
-   "correct": [
-    "主"
-   ],
-   "wrong": [
-    "玉",
-    "土",
-    "工",
-    "干"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7359,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "加一笔变字",
-   "type": "single",
-   "stem": "「土」加一笔是什么字？",
-   "correct": [
-    "王"
-   ],
-   "wrong": [
-    "上",
-    "干",
-    "士",
-    "工"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7360,
+   "id": 101012001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -199579,7 +199327,7 @@
    }
   },
   {
-   "id": 7361,
+   "id": 101012002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -199601,7 +199349,7 @@
    }
   },
   {
-   "id": 7362,
+   "id": 101012003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -199623,7 +199371,7 @@
    }
   },
   {
-   "id": 7363,
+   "id": 101012004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -199645,7 +199393,7 @@
    }
   },
   {
-   "id": 7364,
+   "id": 101012005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -199667,7 +199415,7 @@
    }
   },
   {
-   "id": 7365,
+   "id": 101012006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -199689,7 +199437,7 @@
    }
   },
   {
-   "id": 7366,
+   "id": 101012007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -199711,7 +199459,7 @@
    }
   },
   {
-   "id": 7367,
+   "id": 101012008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -199733,7 +199481,7 @@
    }
   },
   {
-   "id": 7368,
+   "id": 101012009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -199755,7 +199503,7 @@
    }
   },
   {
-   "id": 7369,
+   "id": 101012010,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -199777,7 +199525,7 @@
    }
   },
   {
-   "id": 7370,
+   "id": 101012011,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -199799,7 +199547,7 @@
    }
   },
   {
-   "id": 7371,
+   "id": 101012012,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -199821,7 +199569,7 @@
    }
   },
   {
-   "id": 7372,
+   "id": 101012013,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -199843,14 +199591,15 @@
    }
   },
   {
-   "id": 7373,
+   "id": 101012014,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
-   "type": "single",
+   "type": "multi",
    "stem": "一（ ）鞋，这里填什么字？",
    "correct": [
-    "双"
+    "双",
+    "只"
    ],
    "wrong": [
     "头",
@@ -199865,14 +199614,15 @@
    }
   },
   {
-   "id": 7374,
+   "id": 101012015,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
-   "type": "single",
+   "type": "multi",
    "stem": "一（ ）手，这里填什么字？",
    "correct": [
-    "双"
+    "双",
+    "只"
    ],
    "wrong": [
     "头",
@@ -199887,7 +199637,7 @@
    }
   },
   {
-   "id": 7375,
+   "id": 101011001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -199909,7 +199659,7 @@
    }
   },
   {
-   "id": 7376,
+   "id": 101011002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -199931,7 +199681,7 @@
    }
   },
   {
-   "id": 7377,
+   "id": 101011003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -199953,7 +199703,7 @@
    }
   },
   {
-   "id": 7378,
+   "id": 101011004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -199975,7 +199725,7 @@
    }
   },
   {
-   "id": 7379,
+   "id": 101011005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -199997,7 +199747,7 @@
    }
   },
   {
-   "id": 7380,
+   "id": 101011006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -200019,7 +199769,7 @@
    }
   },
   {
-   "id": 7381,
+   "id": 101011007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -200041,7 +199791,7 @@
    }
   },
   {
-   "id": 7382,
+   "id": 101011008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -200063,7 +199813,7 @@
    }
   },
   {
-   "id": 7383,
+   "id": 101011009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -200085,7 +199835,7 @@
    }
   },
   {
-   "id": 7384,
+   "id": 101011010,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -200107,7 +199857,7 @@
    }
   },
   {
-   "id": 7385,
+   "id": 101011011,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -200129,7 +199879,7 @@
    }
   },
   {
-   "id": 7386,
+   "id": 101011012,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -200151,7 +199901,7 @@
    }
   },
   {
-   "id": 7387,
+   "id": 101011013,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -200173,7 +199923,7 @@
    }
   },
   {
-   "id": 7388,
+   "id": 101011014,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -200195,95 +199945,7 @@
    }
   },
   {
-   "id": 7389,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "近义词",
-   "type": "single",
-   "stem": "「高兴」的近义词是什么？",
-   "correct": [
-    "快乐"
-   ],
-   "wrong": [
-    "好看",
-    "爱",
-    "凉",
-    "暖",
-    "讲"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7390,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "近义词",
-   "type": "single",
-   "stem": "「美丽」的近义词是什么？",
-   "correct": [
-    "好看"
-   ],
-   "wrong": [
-    "快乐",
-    "爱",
-    "凉",
-    "暖",
-    "讲"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7391,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "近义词",
-   "type": "single",
-   "stem": "「喜欢」的近义词是什么？",
-   "correct": [
-    "爱"
-   ],
-   "wrong": [
-    "快乐",
-    "好看",
-    "凉",
-    "暖",
-    "讲"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7392,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "近义词",
-   "type": "single",
-   "stem": "「冷」的近义词是什么？",
-   "correct": [
-    "凉"
-   ],
-   "wrong": [
-    "快乐",
-    "好看",
-    "爱",
-    "暖",
-    "讲"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7393,
+   "id": 101010001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "近义词",
@@ -200305,34 +199967,12 @@
    }
   },
   {
-   "id": 7394,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "近义词",
-   "type": "single",
-   "stem": "「看」的近义词是什么？",
-   "correct": [
-    "见"
-   ],
-   "wrong": [
-    "快乐",
-    "好看",
-    "爱",
-    "凉",
-    "暖"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7395,
+   "id": 101013001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「你几岁」最后写什么？",
+   "stem": "「你几岁」最后写什么标点符号？",
    "correct": [
     "？"
    ],
@@ -200349,12 +199989,12 @@
    }
   },
   {
-   "id": 7396,
+   "id": 101013002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「我爱上学」最后写什么？",
+   "stem": "「我爱上学」最后写什么标点符号？",
    "correct": [
     "。"
    ],
@@ -200371,12 +200011,12 @@
    }
   },
   {
-   "id": 7397,
+   "id": 101013003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「真好看啊」最后写什么？",
+   "stem": "「真好看啊」最后写什么标点符号？",
    "correct": [
     "！"
    ],
@@ -200392,12 +200032,12 @@
    }
   },
   {
-   "id": 7398,
+   "id": 101013004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「妈，我回来了」最后写什么？",
+   "stem": "「妈，我回来了」最后写什么标点符号？",
    "correct": [
     "。"
    ],
@@ -200414,12 +200054,12 @@
    }
   },
   {
-   "id": 7399,
+   "id": 101013005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「你叫什么」最后写什么？",
+   "stem": "「你叫什么」最后写什么标点符号？",
    "correct": [
     "？"
    ],
@@ -200436,12 +200076,12 @@
    }
   },
   {
-   "id": 7400,
+   "id": 101013006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「这是你的书」最后写什么？",
+   "stem": "「这是你的书」最后写什么标点符号？",
    "correct": [
     "？"
    ],
@@ -200458,12 +200098,12 @@
    }
   },
   {
-   "id": 7401,
+   "id": 101013007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「真冷啊」最后写什么？",
+   "stem": "「真冷啊」最后写什么标点符号？",
    "correct": [
     "！"
    ],
@@ -200479,12 +200119,12 @@
    }
   },
   {
-   "id": 7402,
+   "id": 101013008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「小鸟在天上飞」最后写什么？",
+   "stem": "「小鸟在天上飞」最后写什么标点符号？",
    "correct": [
     "。"
    ],
@@ -200501,12 +200141,12 @@
    }
   },
   {
-   "id": 7403,
+   "id": 101013009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「你去哪儿」最后写什么？",
+   "stem": "「你去哪儿」最后写什么标点符号？",
    "correct": [
     "？"
    ],
@@ -200523,12 +200163,12 @@
    }
   },
   {
-   "id": 7404,
+   "id": 101013010,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「好大的鱼」最后写什么？",
+   "stem": "「好大的鱼」最后写什么标点符号？",
    "correct": [
     "！"
    ],
@@ -200544,154 +200184,7 @@
    }
   },
   {
-   "id": 7405,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "合字成词",
-   "type": "single",
-   "stem": "「日」和「月」合起来是什么字？",
-   "correct": [
-    "明"
-   ],
-   "wrong": [
-    "目",
-    "月",
-    "日",
-    "朋"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7406,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "合字成词",
-   "type": "single",
-   "stem": "「木」和「木」合起来是什么字？",
-   "correct": [
-    "林"
-   ],
-   "wrong": [
-    "森",
-    "树",
-    "本",
-    "禾"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7407,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "合字成词",
-   "type": "single",
-   "stem": "「女」和「子」合起来是什么字？",
-   "correct": [
-    "好"
-   ],
-   "wrong": [
-    "妈",
-    "字",
-    "子",
-    "女"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7408,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "合字成词",
-   "type": "single",
-   "stem": "「日」和「生」合起来是什么字？",
-   "correct": [
-    "星"
-   ],
-   "wrong": [
-    "月",
-    "早",
-    "明",
-    "生"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7409,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "合字成词",
-   "type": "single",
-   "stem": "「小」和「土」合起来是什么字？",
-   "correct": [
-    "尘"
-   ],
-   "wrong": [
-    "尖",
-    "土",
-    "小",
-    "水"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7410,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "合字成词",
-   "type": "single",
-   "stem": "「田」和「力」合起来是什么字？",
-   "correct": [
-    "男"
-   ],
-   "wrong": [
-    "里",
-    "力",
-    "田",
-    "人"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7411,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "合字成词",
-   "type": "single",
-   "stem": "「土」和「也」合起来是什么字？",
-   "correct": [
-    "地"
-   ],
-   "wrong": [
-    "他",
-    "土",
-    "也",
-    "池"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7412,
+   "id": 101019001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -200712,7 +200205,7 @@
    }
   },
   {
-   "id": 7413,
+   "id": 101019002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -200733,7 +200226,7 @@
    }
   },
   {
-   "id": 7414,
+   "id": 101019003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -200754,7 +200247,7 @@
    }
   },
   {
-   "id": 7415,
+   "id": 101019004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -200775,7 +200268,7 @@
    }
   },
   {
-   "id": 7416,
+   "id": 101019005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -200796,7 +200289,7 @@
    }
   },
   {
-   "id": 7417,
+   "id": 101019006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -200817,7 +200310,7 @@
    }
   },
   {
-   "id": 7418,
+   "id": 101019007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -200838,7 +200331,7 @@
    }
   },
   {
-   "id": 7419,
+   "id": 101019008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -200859,7 +200352,7 @@
    }
   },
   {
-   "id": 7420,
+   "id": 101019009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -200880,7 +200373,7 @@
    }
   },
   {
-   "id": 7421,
+   "id": 101019010,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -200901,7 +200394,7 @@
    }
   },
   {
-   "id": 7422,
+   "id": 101019011,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -200922,7 +200415,7 @@
    }
   },
   {
-   "id": 7423,
+   "id": 101019012,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -200943,7 +200436,7 @@
    }
   },
   {
-   "id": 7424,
+   "id": 101019013,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -200964,7 +200457,7 @@
    }
   },
   {
-   "id": 7425,
+   "id": 101019014,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -200985,7 +200478,7 @@
    }
   },
   {
-   "id": 7426,
+   "id": 101019015,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -201006,7 +200499,7 @@
    }
   },
   {
-   "id": 7427,
+   "id": 101019016,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -201027,7 +200520,7 @@
    }
   },
   {
-   "id": 7428,
+   "id": 101019017,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -201048,7 +200541,7 @@
    }
   },
   {
-   "id": 7429,
+   "id": 101019018,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -201069,7 +200562,7 @@
    }
   },
   {
-   "id": 7430,
+   "id": 101019019,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -201090,7 +200583,7 @@
    }
   },
   {
-   "id": 7431,
+   "id": 101019020,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -201111,7 +200604,7 @@
    }
   },
   {
-   "id": 7432,
+   "id": 101019021,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -201132,7 +200625,7 @@
    }
   },
   {
-   "id": 7433,
+   "id": 101019022,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -201153,7 +200646,7 @@
    }
   },
   {
-   "id": 7434,
+   "id": 101019023,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -201174,7 +200667,7 @@
    }
   },
   {
-   "id": 7435,
+   "id": 101019024,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -201195,7 +200688,7 @@
    }
   },
   {
-   "id": 7436,
+   "id": 101019025,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -201216,7 +200709,7 @@
    }
   },
   {
-   "id": 7437,
+   "id": 101019026,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "看图识物",
@@ -201237,7 +200730,7 @@
    }
   },
   {
-   "id": 7438,
+   "id": 101015001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "分类",
@@ -201259,7 +200752,7 @@
    }
   },
   {
-   "id": 7439,
+   "id": 101015002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "分类",
@@ -201281,7 +200774,7 @@
    }
   },
   {
-   "id": 7440,
+   "id": 101015003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "分类",
@@ -201303,7 +200796,7 @@
    }
   },
   {
-   "id": 7441,
+   "id": 101015004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "分类",
@@ -201325,7 +200818,7 @@
    }
   },
   {
-   "id": 7442,
+   "id": 101015005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "分类",
@@ -201347,7 +200840,7 @@
    }
   },
   {
-   "id": 7443,
+   "id": 101015006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "分类",
@@ -201369,7 +200862,7 @@
    }
   },
   {
-   "id": 7444,
+   "id": 101015007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "分类",
@@ -201391,7 +200884,7 @@
    }
   },
   {
-   "id": 7445,
+   "id": 101015008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "分类",
@@ -201413,7 +200906,7 @@
    }
   },
   {
-   "id": 7446,
+   "id": 101001021,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -201431,7 +200924,7 @@
    }
   },
   {
-   "id": 7447,
+   "id": 101001022,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -201449,7 +200942,7 @@
    }
   },
   {
-   "id": 7448,
+   "id": 101001023,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -201467,7 +200960,7 @@
    }
   },
   {
-   "id": 7449,
+   "id": 101001024,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -201485,25 +200978,7 @@
    }
   },
   {
-   "id": 7450,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "合字成词",
-   "type": "judge",
-   "stem": "「日」和「月」合起来是「明」。",
-   "correct": [
-    "对"
-   ],
-   "wrong": [
-    "不对"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7451,
+   "id": 101012016,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -201521,7 +200996,7 @@
    }
   },
   {
-   "id": 7452,
+   "id": 101012017,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -201539,7 +201014,7 @@
    }
   },
   {
-   "id": 7453,
+   "id": 101011015,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -201557,7 +201032,7 @@
    }
   },
   {
-   "id": 7454,
+   "id": 101011016,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -201575,12 +201050,12 @@
    }
   },
   {
-   "id": 7455,
+   "id": 101004021,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
    "type": "judge",
-   "stem": "「妈」一共有 3 画。",
+   "stem": "「妈」一共有 7 画。",
    "correct": [
     "不对"
    ],
@@ -201593,7 +201068,7 @@
    }
   },
   {
-   "id": 7456,
+   "id": 101004022,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -201611,7 +201086,7 @@
    }
   },
   {
-   "id": 7457,
+   "id": 101010002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "近义词",
@@ -201629,7 +201104,7 @@
    }
   },
   {
-   "id": 7458,
+   "id": 101010003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "近义词",
@@ -201647,7 +201122,7 @@
    }
   },
   {
-   "id": 7459,
+   "id": 101013011,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "标点符号",
@@ -201665,7 +201140,7 @@
    }
   },
   {
-   "id": 7460,
+   "id": 101013012,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "标点符号",
@@ -201683,43 +201158,7 @@
    }
   },
   {
-   "id": 7461,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "加一笔变字",
-   "type": "judge",
-   "stem": "「日」加一笔是「目」。",
-   "correct": [
-    "对"
-   ],
-   "wrong": [
-    "不对"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7462,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "加一笔变字",
-   "type": "judge",
-   "stem": "「日」加一笔是「大」。",
-   "correct": [
-    "不对"
-   ],
-   "wrong": [
-    "对"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7463,
+   "id": 101001025,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -205062,7 +204501,7 @@
    }
   },
   {
-   "id": 7623,
+   "id": 101016001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "生活分类",
@@ -205087,7 +204526,7 @@
    }
   },
   {
-   "id": 7624,
+   "id": 101017001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "动物本领",
@@ -205111,7 +204550,7 @@
    }
   },
   {
-   "id": 7625,
+   "id": 101018001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "形状与颜色",
@@ -205135,31 +204574,7 @@
    }
   },
   {
-   "id": 7626,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "形状与颜色",
-   "type": "feature",
-   "stem": "下面什么是红色的？",
-   "correct": [
-    "国旗",
-    "红旗",
-    "红花",
-    "苹果"
-   ],
-   "wrong": [
-    "小草",
-    "月亮",
-    "白云",
-    "桌子"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "lowPure": true
-   }
-  },
-  {
-   "id": 7627,
+   "id": 101016002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "生活分类",
@@ -205185,7 +204600,7 @@
    }
   },
   {
-   "id": 7628,
+   "id": 101017002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "动物本领",
@@ -205211,7 +204626,7 @@
    }
   },
   {
-   "id": 7629,
+   "id": 101017003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "动物本领",
@@ -235063,7 +234478,7 @@
    }
   },
   {
-   "id": 9130,
+   "id": 101004023,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235085,7 +234500,7 @@
    }
   },
   {
-   "id": 9131,
+   "id": 101004024,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235107,7 +234522,7 @@
    }
   },
   {
-   "id": 9132,
+   "id": 101004025,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235129,7 +234544,7 @@
    }
   },
   {
-   "id": 9133,
+   "id": 101004026,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235151,7 +234566,7 @@
    }
   },
   {
-   "id": 9134,
+   "id": 101004027,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235173,7 +234588,7 @@
    }
   },
   {
-   "id": 9135,
+   "id": 101004028,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235195,7 +234610,7 @@
    }
   },
   {
-   "id": 9136,
+   "id": 101004029,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235217,7 +234632,7 @@
    }
   },
   {
-   "id": 9137,
+   "id": 101004030,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235239,7 +234654,7 @@
    }
   },
   {
-   "id": 9138,
+   "id": 101004031,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235261,7 +234676,7 @@
    }
   },
   {
-   "id": 9139,
+   "id": 101004032,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235283,7 +234698,7 @@
    }
   },
   {
-   "id": 9140,
+   "id": 101004033,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235305,7 +234720,7 @@
    }
   },
   {
-   "id": 9141,
+   "id": 101004034,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235327,7 +234742,7 @@
    }
   },
   {
-   "id": 9142,
+   "id": 101004035,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235349,7 +234764,7 @@
    }
   },
   {
-   "id": 9143,
+   "id": 101004036,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235371,7 +234786,7 @@
    }
   },
   {
-   "id": 9144,
+   "id": 101004037,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235393,7 +234808,7 @@
    }
   },
   {
-   "id": 9145,
+   "id": 101004038,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235415,7 +234830,7 @@
    }
   },
   {
-   "id": 9146,
+   "id": 101004039,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235437,7 +234852,7 @@
    }
   },
   {
-   "id": 9147,
+   "id": 101004040,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235459,7 +234874,7 @@
    }
   },
   {
-   "id": 9148,
+   "id": 101004041,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235481,7 +234896,7 @@
    }
   },
   {
-   "id": 9149,
+   "id": 101004042,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235503,7 +234918,7 @@
    }
   },
   {
-   "id": 9150,
+   "id": 101004043,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235525,7 +234940,7 @@
    }
   },
   {
-   "id": 9151,
+   "id": 101004044,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235547,7 +234962,7 @@
    }
   },
   {
-   "id": 9152,
+   "id": 101004045,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235569,7 +234984,7 @@
    }
   },
   {
-   "id": 9153,
+   "id": 101004046,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235591,7 +235006,7 @@
    }
   },
   {
-   "id": 9154,
+   "id": 101004047,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235613,7 +235028,7 @@
    }
   },
   {
-   "id": 9155,
+   "id": 101004048,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235635,7 +235050,7 @@
    }
   },
   {
-   "id": 9156,
+   "id": 101004049,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235657,7 +235072,7 @@
    }
   },
   {
-   "id": 9157,
+   "id": 101004050,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235679,7 +235094,7 @@
    }
   },
   {
-   "id": 9158,
+   "id": 101004051,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235701,7 +235116,7 @@
    }
   },
   {
-   "id": 9159,
+   "id": 101004052,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235723,7 +235138,7 @@
    }
   },
   {
-   "id": 9160,
+   "id": 101004053,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235745,7 +235160,7 @@
    }
   },
   {
-   "id": 9161,
+   "id": 101004054,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235767,7 +235182,7 @@
    }
   },
   {
-   "id": 9162,
+   "id": 101004055,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235789,7 +235204,7 @@
    }
   },
   {
-   "id": 9163,
+   "id": 101004056,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235811,7 +235226,7 @@
    }
   },
   {
-   "id": 9164,
+   "id": 101004057,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235833,7 +235248,7 @@
    }
   },
   {
-   "id": 9165,
+   "id": 101004058,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235855,7 +235270,7 @@
    }
   },
   {
-   "id": 9166,
+   "id": 101004059,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235877,7 +235292,7 @@
    }
   },
   {
-   "id": 9167,
+   "id": 101004060,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235899,7 +235314,7 @@
    }
   },
   {
-   "id": 9168,
+   "id": 101004061,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235921,29 +235336,7 @@
    }
   },
   {
-   "id": 9169,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "笔画笔顺",
-   "type": "single",
-   "stem": "下面什么字是一笔？",
-   "correct": [
-    "一"
-   ],
-   "wrong": [
-    "二",
-    "三",
-    "十",
-    "口"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "batch": "1.22",
-    "lowPure": true
-   }
-  },
-  {
-   "id": 9170,
+   "id": 101004062,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235970,7 +235363,7 @@
    }
   },
   {
-   "id": 9171,
+   "id": 101004063,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -235997,7 +235390,7 @@
    }
   },
   {
-   "id": 9172,
+   "id": 101004064,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -236024,7 +235417,7 @@
    }
   },
   {
-   "id": 9173,
+   "id": 101004065,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -236051,7 +235444,7 @@
    }
   },
   {
-   "id": 9174,
+   "id": 101004066,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -236078,7 +235471,7 @@
    }
   },
   {
-   "id": 9175,
+   "id": 101004067,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -236105,7 +235498,7 @@
    }
   },
   {
-   "id": 9176,
+   "id": 101004068,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -236132,7 +235525,7 @@
    }
   },
   {
-   "id": 9177,
+   "id": 101004069,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "笔画笔顺",
@@ -236159,7 +235552,7 @@
    }
   },
   {
-   "id": 9178,
+   "id": 101006001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "加一笔变字",
@@ -236184,14 +235577,15 @@
    }
   },
   {
-   "id": 9179,
+   "id": 101006002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "加一笔变字",
-   "type": "single",
+   "type": "multi",
    "stem": "「口」加一笔能组成什么字？",
    "correct": [
-    "日"
+    "日",
+    "中"
    ],
    "wrong": [
     "月",
@@ -236206,7 +235600,7 @@
    }
   },
   {
-   "id": 9180,
+   "id": 101006003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "加一笔变字",
@@ -236228,7 +235622,7 @@
    }
   },
   {
-   "id": 9181,
+   "id": 101006004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "加一笔变字",
@@ -236250,7 +235644,7 @@
    }
   },
   {
-   "id": 9182,
+   "id": 101006005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "加一笔变字",
@@ -236272,18 +235666,18 @@
    }
   },
   {
-   "id": 9183,
+   "id": 101006006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "加一笔变字",
-   "type": "multi",
+   "type": "feature",
    "stem": "「大」加一笔能组成什么字？",
    "correct": [
     "太",
-    "天"
+    "天",
+    "木"
    ],
    "wrong": [
-    "木",
     "人",
     "小"
    ],
@@ -236294,7 +235688,7 @@
    }
   },
   {
-   "id": 9184,
+   "id": 101006007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "加一笔变字",
@@ -236316,7 +235710,7 @@
    }
   },
   {
-   "id": 9185,
+   "id": 101006008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "加一笔变字",
@@ -236338,7 +235732,7 @@
    }
   },
   {
-   "id": 9186,
+   "id": 101006009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "加一笔变字",
@@ -236363,7 +235757,7 @@
    }
   },
   {
-   "id": 9187,
+   "id": 101006010,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "加一笔变字",
@@ -236388,7 +235782,7 @@
    }
   },
   {
-   "id": 9188,
+   "id": 101006011,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "加一笔变字",
@@ -236414,7 +235808,7 @@
    }
   },
   {
-   "id": 9189,
+   "id": 101007001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "减一笔变字",
@@ -236436,7 +235830,7 @@
    }
   },
   {
-   "id": 9190,
+   "id": 101007002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "减一笔变字",
@@ -236458,7 +235852,7 @@
    }
   },
   {
-   "id": 9191,
+   "id": 101007003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "减一笔变字",
@@ -236480,7 +235874,7 @@
    }
   },
   {
-   "id": 9192,
+   "id": 101007004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "减一笔变字",
@@ -236502,7 +235896,7 @@
    }
   },
   {
-   "id": 9193,
+   "id": 101007005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "减一笔变字",
@@ -236524,7 +235918,7 @@
    }
   },
   {
-   "id": 9194,
+   "id": 101007006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "减一笔变字",
@@ -236546,7 +235940,7 @@
    }
   },
   {
-   "id": 9195,
+   "id": 101007007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "减一笔变字",
@@ -236568,7 +235962,7 @@
    }
   },
   {
-   "id": 9196,
+   "id": 101007008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "减一笔变字",
@@ -236590,7 +235984,7 @@
    }
   },
   {
-   "id": 9197,
+   "id": 101007009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "减一笔变字",
@@ -236612,7 +236006,7 @@
    }
   },
   {
-   "id": 9198,
+   "id": 101007010,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "减一笔变字",
@@ -236634,32 +236028,7 @@
    }
   },
   {
-   "id": 9199,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "减一笔变字",
-   "type": "feature",
-   "stem": "下面什么字少一笔是「一」？",
-   "correct": [
-    "二",
-    "十",
-    "七",
-    "丁"
-   ],
-   "wrong": [
-    "人",
-    "八",
-    "九",
-    "了"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "batch": "1.22",
-    "lowPure": true
-   }
-  },
-  {
-   "id": 9200,
+   "id": 101007011,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "减一笔变字",
@@ -236685,7 +236054,7 @@
    }
   },
   {
-   "id": 9201,
+   "id": 101007012,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "减一笔变字",
@@ -236710,7 +236079,7 @@
    }
   },
   {
-   "id": 9202,
+   "id": 101007013,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "减一笔变字",
@@ -236735,7 +236104,7 @@
    }
   },
   {
-   "id": 9203,
+   "id": 101005001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -236757,7 +236126,7 @@
    }
   },
   {
-   "id": 9204,
+   "id": 101005002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -236779,7 +236148,7 @@
    }
   },
   {
-   "id": 9205,
+   "id": 101005003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -236804,7 +236173,7 @@
    }
   },
   {
-   "id": 9206,
+   "id": 101005004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -236826,7 +236195,7 @@
    }
   },
   {
-   "id": 9207,
+   "id": 101005005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -236850,7 +236219,7 @@
    }
   },
   {
-   "id": 9208,
+   "id": 101005006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -236874,7 +236243,7 @@
    }
   },
   {
-   "id": 9209,
+   "id": 101005007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -236900,7 +236269,7 @@
    }
   },
   {
-   "id": 9210,
+   "id": 101005008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -236922,7 +236291,7 @@
    }
   },
   {
-   "id": 9211,
+   "id": 101005009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -236944,7 +236313,7 @@
    }
   },
   {
-   "id": 9212,
+   "id": 101005010,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -236966,7 +236335,7 @@
    }
   },
   {
-   "id": 9213,
+   "id": 101005011,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -236988,7 +236357,7 @@
    }
   },
   {
-   "id": 9214,
+   "id": 101005012,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -237010,7 +236379,7 @@
    }
   },
   {
-   "id": 9215,
+   "id": 101005013,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -237032,7 +236401,7 @@
    }
   },
   {
-   "id": 9216,
+   "id": 101005014,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -237054,7 +236423,7 @@
    }
   },
   {
-   "id": 9217,
+   "id": 101005015,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -237076,7 +236445,7 @@
    }
   },
   {
-   "id": 9218,
+   "id": 101005016,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -237098,7 +236467,7 @@
    }
   },
   {
-   "id": 9219,
+   "id": 101005017,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -237120,7 +236489,7 @@
    }
   },
   {
-   "id": 9220,
+   "id": 101005018,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -237145,7 +236514,7 @@
    }
   },
   {
-   "id": 9221,
+   "id": 101005019,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -237166,7 +236535,7 @@
    }
   },
   {
-   "id": 9222,
+   "id": 101005020,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "同音字",
@@ -237190,72 +236559,7 @@
    }
   },
   {
-   "id": 9223,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "同音字",
-   "type": "pinyin",
-   "stem": "「一」念什么？",
-   "correct": [
-    "yī"
-   ],
-   "wrong": [
-    "yí",
-    "yǐ",
-    "yì"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "batch": "1.22",
-    "lowPure": true
-   }
-  },
-  {
-   "id": 9224,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "识字与写字",
-   "type": "single",
-   "stem": "圆圆的太阳，是什么字？",
-   "correct": [
-    "日"
-   ],
-   "wrong": [
-    "目",
-    "田",
-    "月",
-    "口"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "batch": "1.22",
-    "lowPure": true
-   }
-  },
-  {
-   "id": 9225,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "识字与写字",
-   "type": "single",
-   "stem": "弯弯的月亮，是什么字？",
-   "correct": [
-    "月"
-   ],
-   "wrong": [
-    "用",
-    "目",
-    "云",
-    "日"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "batch": "1.22",
-    "lowPure": true
-   }
-  },
-  {
-   "id": 9226,
+   "id": 101003001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "识字与写字",
@@ -237281,7 +236585,7 @@
    }
   },
   {
-   "id": 9227,
+   "id": 101003002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "识字与写字",
@@ -237307,7 +236611,7 @@
    }
   },
   {
-   "id": 9228,
+   "id": 101003003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "识字与写字",
@@ -237333,7 +236637,7 @@
    }
   },
   {
-   "id": 9229,
+   "id": 101003004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "识字与写字",
@@ -237359,7 +236663,7 @@
    }
   },
   {
-   "id": 9230,
+   "id": 101003005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "识字与写字",
@@ -237385,7 +236689,7 @@
    }
   },
   {
-   "id": 9231,
+   "id": 101003006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "识字与写字",
@@ -237411,7 +236715,7 @@
    }
   },
   {
-   "id": 9232,
+   "id": 101002001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237432,7 +236736,7 @@
    }
   },
   {
-   "id": 9233,
+   "id": 101002002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237453,7 +236757,7 @@
    }
   },
   {
-   "id": 9234,
+   "id": 101002003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237474,7 +236778,7 @@
    }
   },
   {
-   "id": 9235,
+   "id": 101002004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237495,7 +236799,7 @@
    }
   },
   {
-   "id": 9236,
+   "id": 101002005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237516,7 +236820,7 @@
    }
   },
   {
-   "id": 9237,
+   "id": 101002006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237537,7 +236841,7 @@
    }
   },
   {
-   "id": 9238,
+   "id": 101002007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237558,7 +236862,7 @@
    }
   },
   {
-   "id": 9239,
+   "id": 101002008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237579,7 +236883,7 @@
    }
   },
   {
-   "id": 9240,
+   "id": 101002009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237600,7 +236904,7 @@
    }
   },
   {
-   "id": 9241,
+   "id": 101002010,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237621,7 +236925,7 @@
    }
   },
   {
-   "id": 9242,
+   "id": 101002011,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237642,7 +236946,7 @@
    }
   },
   {
-   "id": 9243,
+   "id": 101002012,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237663,7 +236967,7 @@
    }
   },
   {
-   "id": 9244,
+   "id": 101002013,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237684,7 +236988,7 @@
    }
   },
   {
-   "id": 9245,
+   "id": 101002014,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237705,7 +237009,7 @@
    }
   },
   {
-   "id": 9246,
+   "id": 101002015,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237726,7 +237030,7 @@
    }
   },
   {
-   "id": 9247,
+   "id": 101002016,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237747,7 +237051,7 @@
    }
   },
   {
-   "id": 9248,
+   "id": 101002017,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237768,7 +237072,7 @@
    }
   },
   {
-   "id": 9249,
+   "id": 101002018,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237789,7 +237093,7 @@
    }
   },
   {
-   "id": 9250,
+   "id": 101002019,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237810,7 +237114,7 @@
    }
   },
   {
-   "id": 9251,
+   "id": 101002020,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237831,7 +237135,7 @@
    }
   },
   {
-   "id": 9252,
+   "id": 101002021,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237852,7 +237156,7 @@
    }
   },
   {
-   "id": 9253,
+   "id": 101002022,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237873,7 +237177,7 @@
    }
   },
   {
-   "id": 9254,
+   "id": 101002023,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237894,7 +237198,7 @@
    }
   },
   {
-   "id": 9255,
+   "id": 101002024,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237915,7 +237219,7 @@
    }
   },
   {
-   "id": 9256,
+   "id": 101002025,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237936,7 +237240,7 @@
    }
   },
   {
-   "id": 9257,
+   "id": 101002026,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237957,7 +237261,7 @@
    }
   },
   {
-   "id": 9258,
+   "id": 101002027,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237978,7 +237282,7 @@
    }
   },
   {
-   "id": 9259,
+   "id": 101002028,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -237999,7 +237303,7 @@
    }
   },
   {
-   "id": 9260,
+   "id": 101002029,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238020,7 +237324,7 @@
    }
   },
   {
-   "id": 9261,
+   "id": 101002030,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238041,7 +237345,7 @@
    }
   },
   {
-   "id": 9262,
+   "id": 101002031,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238062,7 +237366,7 @@
    }
   },
   {
-   "id": 9263,
+   "id": 101002032,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238083,7 +237387,7 @@
    }
   },
   {
-   "id": 9264,
+   "id": 101002033,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238105,7 +237409,7 @@
    }
   },
   {
-   "id": 9265,
+   "id": 101002034,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238127,7 +237431,7 @@
    }
   },
   {
-   "id": 9266,
+   "id": 101002035,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238149,7 +237453,7 @@
    }
   },
   {
-   "id": 9267,
+   "id": 101002036,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238171,7 +237475,7 @@
    }
   },
   {
-   "id": 9268,
+   "id": 101002037,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238193,7 +237497,7 @@
    }
   },
   {
-   "id": 9269,
+   "id": 101002038,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238215,7 +237519,7 @@
    }
   },
   {
-   "id": 9270,
+   "id": 101002039,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238237,7 +237541,7 @@
    }
   },
   {
-   "id": 9271,
+   "id": 101002040,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238259,7 +237563,7 @@
    }
   },
   {
-   "id": 9272,
+   "id": 101002041,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238281,7 +237585,7 @@
    }
   },
   {
-   "id": 9273,
+   "id": 101002042,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238303,7 +237607,7 @@
    }
   },
   {
-   "id": 9274,
+   "id": 101002043,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238325,7 +237629,7 @@
    }
   },
   {
-   "id": 9275,
+   "id": 101002044,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238347,7 +237651,7 @@
    }
   },
   {
-   "id": 9276,
+   "id": 101002045,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238369,7 +237673,7 @@
    }
   },
   {
-   "id": 9277,
+   "id": 101002046,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238391,7 +237695,7 @@
    }
   },
   {
-   "id": 9278,
+   "id": 101002047,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238413,7 +237717,7 @@
    }
   },
   {
-   "id": 9279,
+   "id": 101002048,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238435,7 +237739,7 @@
    }
   },
   {
-   "id": 9280,
+   "id": 101002049,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238457,7 +237761,7 @@
    }
   },
   {
-   "id": 9281,
+   "id": 101002050,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238479,7 +237783,7 @@
    }
   },
   {
-   "id": 9282,
+   "id": 101002051,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238501,7 +237805,7 @@
    }
   },
   {
-   "id": 9283,
+   "id": 101002052,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238523,7 +237827,7 @@
    }
   },
   {
-   "id": 9284,
+   "id": 101002053,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238545,7 +237849,7 @@
    }
   },
   {
-   "id": 9285,
+   "id": 101002054,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238567,7 +237871,7 @@
    }
   },
   {
-   "id": 9286,
+   "id": 101002055,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238591,7 +237895,7 @@
    }
   },
   {
-   "id": 9287,
+   "id": 101002056,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238615,7 +237919,7 @@
    }
   },
   {
-   "id": 9288,
+   "id": 101002057,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238639,7 +237943,7 @@
    }
   },
   {
-   "id": 9289,
+   "id": 101002058,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238663,7 +237967,7 @@
    }
   },
   {
-   "id": 9290,
+   "id": 101002059,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238687,7 +237991,7 @@
    }
   },
   {
-   "id": 9291,
+   "id": 101002060,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "拼音辨析",
@@ -238708,7 +238012,7 @@
    }
   },
   {
-   "id": 9292,
+   "id": 101001026,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -238729,7 +238033,7 @@
    }
   },
   {
-   "id": 9293,
+   "id": 101001027,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -238750,7 +238054,7 @@
    }
   },
   {
-   "id": 9294,
+   "id": 101001028,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -238771,7 +238075,7 @@
    }
   },
   {
-   "id": 9295,
+   "id": 101001029,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -238792,7 +238096,7 @@
    }
   },
   {
-   "id": 9296,
+   "id": 101001030,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -238813,7 +238117,7 @@
    }
   },
   {
-   "id": 9297,
+   "id": 101001031,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -238834,7 +238138,7 @@
    }
   },
   {
-   "id": 9298,
+   "id": 101001032,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -238855,7 +238159,7 @@
    }
   },
   {
-   "id": 9299,
+   "id": 101001033,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -238876,7 +238180,7 @@
    }
   },
   {
-   "id": 9300,
+   "id": 101001034,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -238897,7 +238201,7 @@
    }
   },
   {
-   "id": 9301,
+   "id": 101001035,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -238918,7 +238222,7 @@
    }
   },
   {
-   "id": 9302,
+   "id": 101001036,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "汉语拼音",
@@ -238939,7 +238243,7 @@
    }
   },
   {
-   "id": 9303,
+   "id": 101014001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "古诗文积累",
@@ -238961,7 +238265,7 @@
    }
   },
   {
-   "id": 9304,
+   "id": 101014002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "古诗文积累",
@@ -238983,7 +238287,7 @@
    }
   },
   {
-   "id": 9305,
+   "id": 101014003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "古诗文积累",
@@ -239005,7 +238309,7 @@
    }
   },
   {
-   "id": 9306,
+   "id": 101014004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "古诗文积累",
@@ -239027,7 +238331,7 @@
    }
   },
   {
-   "id": 9307,
+   "id": 101014005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "古诗文积累",
@@ -239049,7 +238353,7 @@
    }
   },
   {
-   "id": 9308,
+   "id": 101014006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "古诗文积累",
@@ -239071,7 +238375,7 @@
    }
   },
   {
-   "id": 9309,
+   "id": 101014007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "古诗文积累",
@@ -239093,7 +238397,7 @@
    }
   },
   {
-   "id": 9310,
+   "id": 101014008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "古诗文积累",
@@ -239115,7 +238419,7 @@
    }
   },
   {
-   "id": 9311,
+   "id": 101014009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "古诗文积累",
@@ -239137,7 +238441,7 @@
    }
   },
   {
-   "id": 9312,
+   "id": 101014010,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "古诗文积累",
@@ -239159,7 +238463,7 @@
    }
   },
   {
-   "id": 9313,
+   "id": 101014011,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "古诗文积累",
@@ -239181,7 +238485,7 @@
    }
   },
   {
-   "id": 9314,
+   "id": 101014012,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "古诗文积累",
@@ -239203,29 +238507,7 @@
    }
   },
   {
-   "id": 9315,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "反义词",
-   "type": "single",
-   "stem": "和「白」意思相反的字是什么？",
-   "correct": [
-    "黑"
-   ],
-   "wrong": [
-    "红",
-    "黄",
-    "蓝",
-    "绿"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "batch": "1.22",
-    "lowPure": true
-   }
-  },
-  {
-   "id": 9316,
+   "id": 101011017,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -239247,7 +238529,7 @@
    }
   },
   {
-   "id": 9317,
+   "id": 101011018,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -239269,7 +238551,7 @@
    }
   },
   {
-   "id": 9318,
+   "id": 101011019,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -239291,7 +238573,7 @@
    }
   },
   {
-   "id": 9319,
+   "id": 101011020,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -239313,7 +238595,7 @@
    }
   },
   {
-   "id": 9320,
+   "id": 101011021,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -239335,7 +238617,7 @@
    }
   },
   {
-   "id": 9321,
+   "id": 101011022,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -239357,7 +238639,7 @@
    }
   },
   {
-   "id": 9322,
+   "id": 101011023,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -239379,7 +238661,7 @@
    }
   },
   {
-   "id": 9323,
+   "id": 101011024,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -239401,7 +238683,7 @@
    }
   },
   {
-   "id": 9324,
+   "id": 101011025,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -239423,7 +238705,7 @@
    }
   },
   {
-   "id": 9325,
+   "id": 101011026,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -239445,7 +238727,7 @@
    }
   },
   {
-   "id": 9326,
+   "id": 101011027,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -239467,7 +238749,7 @@
    }
   },
   {
-   "id": 9327,
+   "id": 101011028,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -239489,7 +238771,7 @@
    }
   },
   {
-   "id": 9328,
+   "id": 101011029,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -239511,7 +238793,7 @@
    }
   },
   {
-   "id": 9329,
+   "id": 101011030,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -239533,7 +238815,7 @@
    }
   },
   {
-   "id": 9330,
+   "id": 101011031,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -239555,161 +238837,7 @@
    }
   },
   {
-   "id": 9331,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "量词搭配",
-   "type": "single",
-   "stem": "一（ ）牛，用什么字？",
-   "correct": [
-    "头"
-   ],
-   "wrong": [
-    "个",
-    "只",
-    "条",
-    "棵"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "batch": "1.22",
-    "lowPure": true
-   }
-  },
-  {
-   "id": 9332,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "量词搭配",
-   "type": "single",
-   "stem": "一（ ）树，用什么字？",
-   "correct": [
-    "棵"
-   ],
-   "wrong": [
-    "个",
-    "只",
-    "头",
-    "条"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "batch": "1.22",
-    "lowPure": true
-   }
-  },
-  {
-   "id": 9333,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "量词搭配",
-   "type": "single",
-   "stem": "一（ ）石，用什么字？",
-   "correct": [
-    "块"
-   ],
-   "wrong": [
-    "个",
-    "只",
-    "片",
-    "头"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "batch": "1.22",
-    "lowPure": true
-   }
-  },
-  {
-   "id": 9334,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "量词搭配",
-   "type": "single",
-   "stem": "一（ ）羊，用什么字？",
-   "correct": [
-    "只"
-   ],
-   "wrong": [
-    "棵",
-    "条",
-    "个",
-    "块"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "batch": "1.22",
-    "lowPure": true
-   }
-  },
-  {
-   "id": 9335,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "量词搭配",
-   "type": "single",
-   "stem": "一（ ）井，用什么字？",
-   "correct": [
-    "口"
-   ],
-   "wrong": [
-    "个",
-    "只",
-    "头",
-    "棵"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "batch": "1.22",
-    "lowPure": true
-   }
-  },
-  {
-   "id": 9336,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "量词搭配",
-   "type": "single",
-   "stem": "一（ ）叶，用什么字？",
-   "correct": [
-    "片"
-   ],
-   "wrong": [
-    "个",
-    "只",
-    "头",
-    "块"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "batch": "1.22",
-    "lowPure": true
-   }
-  },
-  {
-   "id": 9337,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "量词搭配",
-   "type": "single",
-   "stem": "一（ ）房，用什么字？",
-   "correct": [
-    "间"
-   ],
-   "wrong": [
-    "个",
-    "只",
-    "头",
-    "块"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "batch": "1.22",
-    "lowPure": true
-   }
-  },
-  {
-   "id": 9338,
+   "id": 101010004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "近义词",
@@ -239731,7 +238859,7 @@
    }
   },
   {
-   "id": 9339,
+   "id": 101010005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "近义词",
@@ -239753,7 +238881,7 @@
    }
   },
   {
-   "id": 9340,
+   "id": 101010006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "近义词",
@@ -239775,7 +238903,7 @@
    }
   },
   {
-   "id": 9341,
+   "id": 101010007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "近义词",
@@ -239797,7 +238925,7 @@
    }
   },
   {
-   "id": 9342,
+   "id": 101010008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "近义词",
@@ -239819,7 +238947,7 @@
    }
   },
   {
-   "id": 9343,
+   "id": 101010009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "近义词",
@@ -239841,7 +238969,7 @@
    }
   },
   {
-   "id": 9344,
+   "id": 101009001,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "词语积累",
@@ -239863,7 +238991,7 @@
    }
   },
   {
-   "id": 9345,
+   "id": 101009002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "词语积累",
@@ -239885,7 +239013,7 @@
    }
   },
   {
-   "id": 9346,
+   "id": 101009003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "词语积累",
@@ -239907,7 +239035,7 @@
    }
   },
   {
-   "id": 9347,
+   "id": 101009004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "词语积累",
@@ -239929,7 +239057,7 @@
    }
   },
   {
-   "id": 9348,
+   "id": 101009005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "词语积累",
@@ -239951,7 +239079,7 @@
    }
   },
   {
-   "id": 9349,
+   "id": 101009006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "词语积累",
@@ -239973,7 +239101,7 @@
    }
   },
   {
-   "id": 9350,
+   "id": 101009007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "词语积累",
@@ -239995,29 +239123,7 @@
    }
   },
   {
-   "id": 9351,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "词语积累",
-   "type": "single",
-   "stem": "什么东西是红红的？",
-   "correct": [
-    "花"
-   ],
-   "wrong": [
-    "云",
-    "天",
-    "山",
-    "草"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "batch": "1.22",
-    "lowPure": true
-   }
-  },
-  {
-   "id": 9352,
+   "id": 101015009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "分类",
@@ -240040,7 +239146,7 @@
    }
   },
   {
-   "id": 9353,
+   "id": 101015010,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "分类",
@@ -240063,7 +239169,7 @@
    }
   },
   {
-   "id": 9354,
+   "id": 101015011,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "分类",
@@ -240086,7 +239192,7 @@
    }
   },
   {
-   "id": 9355,
+   "id": 101015012,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "分类",
@@ -240109,7 +239215,7 @@
    }
   },
   {
-   "id": 9356,
+   "id": 101015013,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "分类",
@@ -240132,7 +239238,7 @@
    }
   },
   {
-   "id": 9357,
+   "id": 101015014,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "分类",
@@ -240155,7 +239261,7 @@
    }
   },
   {
-   "id": 9358,
+   "id": 101017004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "动物本领",
@@ -240165,7 +239271,7 @@
     "会飞"
    ],
    "wrong": [
-    "会游",
+    "会游泳",
     "会跑",
     "会爬",
     "会跳"
@@ -240178,14 +239284,14 @@
    }
   },
   {
-   "id": 9359,
+   "id": 101017005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "动物本领",
    "type": "single",
    "stem": "小鱼的本领是什么？",
    "correct": [
-    "会游"
+    "会游泳"
    ],
    "wrong": [
     "会飞",
@@ -240201,7 +239307,7 @@
    }
   },
   {
-   "id": 9360,
+   "id": 101017006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "动物本领",
@@ -240212,7 +239318,7 @@
    ],
    "wrong": [
     "会飞",
-    "会游",
+    "会游泳",
     "会爬",
     "会吐丝"
    ],
@@ -240224,7 +239330,7 @@
    }
   },
   {
-   "id": 9361,
+   "id": 101017007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "动物本领",
@@ -240235,7 +239341,7 @@
    ],
    "wrong": [
     "会飞",
-    "会游",
+    "会游泳",
     "会织网",
     "会吐丝"
    ],
@@ -240247,7 +239353,7 @@
    }
   },
   {
-   "id": 9362,
+   "id": 101017008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "动物本领",
@@ -240258,7 +239364,7 @@
    ],
    "wrong": [
     "会飞",
-    "会游",
+    "会游泳",
     "会吃草",
     "会打鸣"
    ],
@@ -240270,7 +239376,7 @@
    }
   },
   {
-   "id": 9363,
+   "id": 101017009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "动物本领",
@@ -240280,7 +239386,7 @@
     "会打鸣"
    ],
    "wrong": [
-    "会游",
+    "会游泳",
     "会织网",
     "会吐丝",
     "会耕田"
@@ -240293,7 +239399,7 @@
    }
   },
   {
-   "id": 9364,
+   "id": 101011032,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -240317,7 +239423,7 @@
    }
   },
   {
-   "id": 9365,
+   "id": 101011033,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "反义词",
@@ -240341,31 +239447,7 @@
    }
   },
   {
-   "id": 9366,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "反义词",
-   "type": "multi",
-   "stem": "下面什么字意思相反？",
-   "correct": [
-    "大",
-    "小"
-   ],
-   "wrong": [
-    "红",
-    "黄",
-    "桌",
-    "草"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 9367,
+   "id": 101014013,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "古诗文积累",
@@ -240389,7 +239471,7 @@
    }
   },
   {
-   "id": 9368,
+   "id": 101014014,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "古诗文积累",
@@ -240413,7 +239495,7 @@
    }
   },
   {
-   "id": 9369,
+   "id": 101014015,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "古诗文积累",
@@ -240437,79 +239519,7 @@
    }
   },
   {
-   "id": 9370,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "合字成词",
-   "type": "multi",
-   "stem": "下面什么字是由两个相同的字合成的？",
-   "correct": [
-    "林",
-    "从"
-   ],
-   "wrong": [
-    "明",
-    "好",
-    "早",
-    "星"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 9371,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "合字成词",
-   "type": "multi",
-   "stem": "下面什么字是由两个不同的字合成的？",
-   "correct": [
-    "明",
-    "好"
-   ],
-   "wrong": [
-    "林",
-    "从",
-    "日",
-    "木"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 9372,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "合字成词",
-   "type": "multi",
-   "stem": "下面什么字里有「人」？",
-   "correct": [
-    "从",
-    "众"
-   ],
-   "wrong": [
-    "木",
-    "水",
-    "山",
-    "花"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 9373,
+   "id": 101018002,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "形状与颜色",
@@ -240532,7 +239542,7 @@
    }
   },
   {
-   "id": 9374,
+   "id": 101018003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "形状与颜色",
@@ -240555,7 +239565,7 @@
    }
   },
   {
-   "id": 9375,
+   "id": 101018004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "形状与颜色",
@@ -240578,7 +239588,7 @@
    }
   },
   {
-   "id": 9377,
+   "id": 101018005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "形状与颜色",
@@ -240601,7 +239611,7 @@
    }
   },
   {
-   "id": 9378,
+   "id": 101018006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "形状与颜色",
@@ -240624,7 +239634,7 @@
    }
   },
   {
-   "id": 9379,
+   "id": 101018007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "形状与颜色",
@@ -240648,7 +239658,7 @@
    }
   },
   {
-   "id": 9380,
+   "id": 101018008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "形状与颜色",
@@ -240672,84 +239682,12 @@
    }
   },
   {
-   "id": 9381,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "标点符号",
-   "type": "multi",
-   "stem": "下面什么句子后面写句号？",
-   "correct": [
-    "我爱上学",
-    "天亮了"
-   ],
-   "wrong": [
-    "你几岁",
-    "你叫什么",
-    "真好看啊",
-    "这是书吗"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 9382,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "标点符号",
-   "type": "multi",
-   "stem": "下面什么句子后面写问号？",
-   "correct": [
-    "你几岁",
-    "你叫什么"
-   ],
-   "wrong": [
-    "我爱上学",
-    "天亮了",
-    "真好看啊",
-    "我吃过饭"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 9383,
-   "grade": 1,
-   "subject": "chinese",
-   "knowledge": "标点符号",
-   "type": "multi",
-   "stem": "下面什么句子后面写感叹号？",
-   "correct": [
-    "真好看啊",
-    "真棒"
-   ],
-   "wrong": [
-    "我爱上学",
-    "天亮了",
-    "你几岁",
-    "这是书"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 9384,
+   "id": 101016003,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "生活分类",
    "type": "single",
-   "stem": "下面什么可以坐？",
+   "stem": "下面什么家具通常用来坐？",
    "correct": [
     "椅子"
    ],
@@ -240767,7 +239705,7 @@
    }
   },
   {
-   "id": 9385,
+   "id": 101016004,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "生活分类",
@@ -240790,7 +239728,7 @@
    }
   },
   {
-   "id": 9386,
+   "id": 101016005,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "生活分类",
@@ -240813,12 +239751,12 @@
    }
   },
   {
-   "id": 9387,
+   "id": 101016006,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "生活分类",
    "type": "single",
-   "stem": "下面什么可以戴在头上？",
+   "stem": "下面什么物品通常戴在头上遮阳？",
    "correct": [
     "帽子"
    ],
@@ -240836,12 +239774,12 @@
    }
   },
   {
-   "id": 9388,
+   "id": 101016007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "生活分类",
    "type": "single",
-   "stem": "下面什么可以背？",
+   "stem": "上学时，下面什么物品通常用来装书并背在身上？",
    "correct": [
     "书包"
    ],
@@ -240859,7 +239797,7 @@
    }
   },
   {
-   "id": 9389,
+   "id": 101016008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "生活分类",
@@ -240882,7 +239820,7 @@
    }
   },
   {
-   "id": 9390,
+   "id": 101016009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "生活分类",
@@ -240906,7 +239844,7 @@
    }
   },
   {
-   "id": 9391,
+   "id": 101003007,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "识字与写字",
@@ -240930,7 +239868,7 @@
    }
   },
   {
-   "id": 9392,
+   "id": 101003008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "识字与写字",
@@ -240954,7 +239892,7 @@
    }
   },
   {
-   "id": 9393,
+   "id": 101003009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "识字与写字",
@@ -240978,7 +239916,7 @@
    }
   },
   {
-   "id": 9394,
+   "id": 101009008,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "词语积累",
@@ -241002,7 +239940,7 @@
    }
   },
   {
-   "id": 9395,
+   "id": 101009009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "词语积累",
@@ -241026,7 +239964,7 @@
    }
   },
   {
-   "id": 9396,
+   "id": 101009010,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "词语积累",
@@ -241050,7 +239988,7 @@
    }
   },
   {
-   "id": 9397,
+   "id": 101010010,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "近义词",
@@ -241074,7 +240012,7 @@
    }
   },
   {
-   "id": 9398,
+   "id": 101010011,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "近义词",
@@ -241098,7 +240036,7 @@
    }
   },
   {
-   "id": 9399,
+   "id": 101010012,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "近义词",
@@ -241122,7 +240060,7 @@
    }
   },
   {
-   "id": 9400,
+   "id": 101012018,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -241146,7 +240084,7 @@
    }
   },
   {
-   "id": 9401,
+   "id": 101012019,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -241170,7 +240108,7 @@
    }
   },
   {
-   "id": 9402,
+   "id": 101012020,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "量词搭配",
@@ -261591,7 +260529,7 @@
    }
   },
   {
-   "id": 10268,
+   "id": 101018009,
    "grade": 1,
    "subject": "chinese",
    "knowledge": "形状与颜色",
@@ -261605,6 +260543,101 @@
     "绿色",
     "蓝色",
     "黑色"
+   ],
+   "difficulty": null,
+   "legacy": {
+    "subTag": null,
+    "poolKey": null,
+    "poolWords": null
+   }
+  },
+  {
+   "id": 10269,
+   "grade": 4,
+   "subject": "extra",
+   "knowledge": "文学",
+   "type": "multi",
+   "stem": "下面什么作品是寓言？",
+   "correct": [
+    "《龟兔赛跑》",
+    "《狐狸和葡萄》"
+   ],
+   "wrong": [
+    "《静夜思》",
+    "《春晓》",
+    "《望庐山瀑布》",
+    "《咏鹅》"
+   ],
+   "difficulty": null,
+   "legacy": {
+    "subTag": null,
+    "poolKey": null,
+    "poolWords": null
+   }
+  },
+  {
+   "id": 10270,
+   "grade": 4,
+   "subject": "extra",
+   "knowledge": "文学",
+   "type": "multi",
+   "stem": "下面什么作品属于中国古典四大名著？",
+   "correct": [
+    "《西游记》",
+    "《水浒传》"
+   ],
+   "wrong": [
+    "《聊斋志异》",
+    "《儒林外史》",
+    "《镜花缘》",
+    "《封神演义》"
+   ],
+   "difficulty": null,
+   "legacy": {
+    "subTag": null,
+    "poolKey": null,
+    "poolWords": null
+   }
+  },
+  {
+   "id": 10271,
+   "grade": 4,
+   "subject": "extra",
+   "knowledge": "文学",
+   "type": "multi",
+   "stem": "下面什么作品是安徒生童话？",
+   "correct": [
+    "《丑小鸭》",
+    "《卖火柴的小女孩》"
+   ],
+   "wrong": [
+    "《灰姑娘》",
+    "《白雪公主》",
+    "《睡美人》",
+    "《小红帽》"
+   ],
+   "difficulty": null,
+   "legacy": {
+    "subTag": null,
+    "poolKey": null,
+    "poolWords": null
+   }
+  },
+  {
+   "id": 10272,
+   "grade": 4,
+   "subject": "extra",
+   "knowledge": "生活百科",
+   "type": "single",
+   "stem": "判断食品是否超过保质期，需要查看包装上的什么信息？",
+   "correct": [
+    "生产日期和保质期"
+   ],
+   "wrong": [
+    "包装颜色和形状",
+    "广告语和图案",
+    "商标和包装颜色",
+    "商品名称和字体"
    ],
    "difficulty": null,
    "legacy": {

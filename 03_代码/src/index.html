@@ -3204,11 +3204,11 @@ const Game = {
     // 判断题只有"对/错"两个值、错误项天然只有 1 个，三个错误位会填成同一个词，
     // 屏幕呈现唯一的"1 异 3 同"，玩家一看就知道自己是唯一正确的 → 故这类轮次必须避开判断题。
     // featureOnly：全对轮(c=P) 与 4 人局三正确轮(c=P-1) 专用，只抽"多答案特征题"
-    // （correct 数 ≥ max(c,4)，能每个正确位都拿到一个不同的正确答案）。
+    // （正确答案不少于当前正确位数，且至少有两个不同答案）。
     // plainOnly：c=2 的其中一轮，只抽普通题，维持"2同1异"/"2+2"的经典歧义结构。
     const baseOk = q => q.wrong.length >= minWrong;
     let ok = baseOk;
-    if (featureOnly) ok = q => baseOk(q) && q.type === 'feature' && q.correct.length >= Math.max(c, 4);
+    if (featureOnly) ok = q => baseOk(q) && q.type === 'feature' && q.correct.length >= Math.max(c, 2);
     if (plainOnly)  ok = q => baseOk(q) && q.type !== 'feature';
     // 全错轮(c=0)：本轮 P 个方块全是干扰项，题目的对错结构完全不呈现，只抽纯文字单选——
     // ① feature 是多答案轮的稀缺题源（每组合仅 5 道），不该被全错轮消耗；
@@ -3312,6 +3312,7 @@ const Game = {
       // 但屏幕上只有两种文本、9 个干扰项只用到 1 个，玩家会当成"选项重复"的 bug。
       // 特征题要先供"全对轮 + 三正确轮"（f+e 道），剩下的够 d 道才敢给 c=2 轮用；
       // 不够就退回 plain，由 drawQuestion 的兜底逻辑保证不卡死、也不整局重复出题。
+      // 维持既有四答案题数量门槛；达到门槛时双正确轮也可抽三答案题。
       const featN = Filter.poolForC(c).filter(q => q.type === 'feature' && q.correct.length >= 4).length;
       const c2N = this.counts.filter(x => x === 2).length;                     // 本局双正确轮数
       const featNeed = this.counts.filter(x => x === this.P ||
