@@ -38,13 +38,13 @@ const CHARACTER_ANIMATIONS = [
   { code:'G2', name:'上跳·轻跳', scope:'四模式', trigger:'短距离上跳作答；知识抢答顶选科目也复用。只做上跳，触块由特效表现。', legacy:'JUMP', note:'线上 PC v1.18 已有答题跳跃和程序跳选科目；正式 G2 未接入。' },
   { code:'G3', name:'上跳·飞升', scope:'仅答题冲顶', trigger:'低处玩家扑腾飞向答案，最长 3 秒。', id:'ANIM-HEIGHT-FLY-HIT', note:'与 G2 分开制作；循环与收尾结构待定，撞击由特效表现。' },
   { code:'G4', name:'答对表演', scope:'四模式', trigger:'答对揭晓时播，配合穿盒与彩纸。', legacy:'CORRECT', note:'知识抢答已有闹闹答对起跳与下落序列，登记于 G2／G6；不据此认定独立 G4 表演已完成。' },
-  { code:'G5', name:'答错·受击表演', scope:'四模式', trigger:'撞错盲盒；合伙竞答 T1（拳头或掉落方块命中）也复用。', legacy:'WRONG', note:'知识抢答已有闹闹答错起跳与下落序列，登记于 G2／G7；不据此认定独立 G5 或合伙竞答 T1 已完成。' },
+  { code:'G5', name:'答错·受击表演', scope:'四模式', trigger:'撞错盲盒；组队竞答 T1（拳头或掉落方块命中）也复用。', legacy:'WRONG', note:'知识抢答已有闹闹答错起跳与下落序列，登记于 G2／G7；不据此认定独立 G5 或组队竞答 T1 已完成。' },
   { code:'G6', name:'下落·答对', scope:'四模式', trigger:'答对表演后欢快下落，按模式规则落位；冲顶落稳上一级。', id:'ANIM-HEIGHT-RISE-LAND', note:'与 G7 分开制作；不改变各模式的得分与进度规则。' },
   { code:'G7', name:'下落·答错', scope:'四模式', trigger:'受击后以不同姿态下落；冲顶降一级或按规则原位落稳。', id:'ANIM-HEIGHT-FALL-LAND', note:'未撞者保持原位，不另立动作。' },
   { code:'M1', name:'入口选中', scope:'主界面', trigger:'选中模式入口时播放；四入口复用，与待机区分。', id:'ANIM-MENU-SELECT', note:'PC v1.18 有底框抬高与程序小鸟选中反馈；正式 M1 动作仍缺失，底框归 UI 页面总览。' },
-  { code:'T1', name:'被击受击', scope:'合伙竞答', trigger:'拳头或掉落方块命中，仅靠特效区分来源。', reuse:'G5' },
-  { code:'T3', name:'待救援循环', scope:'合伙竞答', trigger:'生命归零后原地疲惫等待，循环至回归或对局结束。', id:'ANIM-TEAM-RESCUE-IDLE', note:'救援进度及玩家标识见 UI 页面总览「合伙竞答对局」。' },
-  { code:'T4', name:'复活回归', scope:'合伙竞答', trigger:'救援达标且比赛继续时，下一题以 1 命回归。', id:'ANIM-TEAM-REVIVE', note:'与 T3 待救援循环分开。' },
+  { code:'T1', name:'被击受击', scope:'组队竞答', trigger:'拳头或掉落方块命中，仅靠特效区分来源。', reuse:'G5' },
+  { code:'T3', name:'待救援循环', scope:'组队竞答', trigger:'生命归零后原地疲惫等待，循环至回归或对局结束。', id:'ANIM-TEAM-RESCUE-IDLE', note:'救援进度及玩家标识见 UI 页面总览「组队竞答对局」。' },
+  { code:'T4', name:'复活回归', scope:'组队竞答', trigger:'救援达标且比赛继续时，下一题以 1 命回归。', id:'ANIM-TEAM-REVIVE', note:'与 T3 待救援循环分开。' },
   { code:'E1', name:'胜利庆祝', scope:'四模式共用', trigger:'胜者或胜队结算前表演；知识抢答冠军演出复用。', id:'ANIM-RESULT-WIN-CELEBRATE', note:'v1.16 冠军悬浮、拍翅及表情是程序参考；正式四色动作缺失，时长上限待定。' },
   { code:'E2', name:'不情愿的庆祝', scope:'四模式共用', trigger:'未获胜方轻松地配合庆祝；合伙平局双方播 E1，不播 E2。', id:'ANIM-RESULT-RELUCTANT-CELEBRATE', note:'正式时长上限待定，不新增结算页。' },
   { code:'E3', name:'毕业表演', scope:'升学挑战', trigger:'毕业考试通过后，在对局内毕业过场播放。', id:'ANIM-SCHOOL-GRADUATION-ACTION', note:'不等于毕业过场整体或结算页颁证；颁证时角色复用 G1 或 G4。' }
@@ -91,7 +91,7 @@ const RESOURCES = [
     {id:`FACE-${role.toUpperCase()}-HAPPY`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·答对表情`,category:'expression',role,source:'游戏代码：b9Head(mood="happy") / b9MoodIcon()',format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'答对闭眼笑脸及头顶星星；当前无单独表情文件。'},
     {id:`FACE-${role.toUpperCase()}-SAD`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·答错表情`,category:'expression',role,source:'游戏代码：b9Head(mood="sad") / b9MoodIcon()',format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'答错表情及头顶乌云由代码绘制；当前无单独表情文件。'}
   ]),
-  {id:'SCENE-LOBBY-LAKE',name:'局前湖畔背景',category:'scene',source:'PAGE-01 正式素材 · 修正版',format:'PNG · 2816 × 1584',path:'../assets/shared/backgrounds/lake-day-stage.png',preview:'../assets/shared/backgrounds/lake-day-stage.png',status:'已接入',reviewBase:'fc08449ff010a06973ec14145dbd18e9e3e9a6e2',previewKind:'正式素材',note:'开场与局前共用的运行背景；原图 2816 × 1584，舞台设计尺寸为 1920 × 1080。'},
+  {id:'SCENE-LOBBY-LAKE',name:'局前湖畔背景',category:'scene',source:'PAGE-01 正式素材 · 修正版',format:'PNG · 2816 × 1584',path:'../assets/shared/backgrounds/lake-day-stage.png',preview:'../assets/shared/backgrounds/lake-day-stage.png',status:'已接入',reviewBase:'fc08449ff010a06973ec14145dbd18e9e3e9a6e2',previewKind:'正式素材',note:'开场、局前与 v1.55 知识抢答对局复用此运行背景；原图 2816 × 1584，舞台设计尺寸为 1920 × 1080。'},
   {id:'SCENE-TITLE-COVER',name:'开场 Logo 素材',category:'scene',source:'PAGE-01 正式素材',format:'PNG · 透明图层',path:'../assets/ui/page-01/login/login-logo.png',preview:'../assets/ui/page-01/login/login-logo.png',status:'已接入',reviewBase:'fc08449ff010a06973ec14145dbd18e9e3e9a6e2',previewKind:'正式素材',note:'开场由湖景、Logo、四鸟、装饰与按钮分层装配；Logo 已由游戏开场引用。'},
   ...[
     ['SCENE-01','清晨的草地','morning'],['SCENE-02','正午的湖畔','noon'],['SCENE-03','黄昏的山谷','dusk'],['SCENE-04','傍晚的海边','evening'],['SCENE-05','雪后的原野','snow']
@@ -119,7 +119,7 @@ const RESOURCES = [
     ['ANIM-QUESTION-REVEAL','题干下抽与答案同步入场','motion','程序表现待抽离','PC 题干下抽与答案淡入同步，到位后开始计时；不计入角色动作。']
   ].map(([id,name,category,status,note])=>({id,name,category,status,note,source:'《题库与题目呈现需求 v1.0》及已提交 v1.16',...(category==='motion'?{group:'页内动效'}:{}),format:category==='motion'?'程序动画':'需求功能/资源',path:'../index.html',previewKind:category==='motion'?'v1.16 程序表现':'无独立预览'})),
   ...[
-    ['MODE-2V2','合伙竞答（2v2）分队与对局状态','PC v1.18 准备页已有固定红蓝组；对局、生命、队伍能量及救援未接入。此条保留模式内资产缺口。',PLANNING_SOURCE.team],
+    ['MODE-2V2','组队竞答（2v2）分队与对局状态','PC v1.18 准备页已有固定红蓝组；对局、生命、队伍能量及救援未接入。此条保留模式内资产缺口。',PLANNING_SOURCE.team],
     ['MODE-HEIGHT','冲顶大战高度与排名表现','PC v1.18 已能选目标级数；对局中的台阶升降、全员同屏镜头和级数排名仍缺失。主界面入口为「答题冲顶」。',PLANNING_SOURCE.height],
     ['MODE-PROMOTION','升学挑战年级与考试状态','v1.16 无年级进度、升年级与毕业考试；普通进度和考试错题额度分别呈现，过场另列。',PLANNING_SOURCE.school],
     ['MODE-GRADUATE','升学挑战毕业、止步与颁证流程','v1.16 无毕业、止步颁证与成长记录；毕业表演在对局内，颁证在结算页。界面布局见 UI 页面总览「升学挑战结算 · 成长记录」。',PLANNING_SOURCE.school]
@@ -138,20 +138,20 @@ const RESOURCES = [
   ...plannedResources('motion','对象与场景动效',PLANNING_SOURCE.height,[
     ['ANIM-HEIGHT-CAMERA','冲顶大战·镜头平滑跟随与拉远','各角色落稳后才平滑调整统一镜头，让全员同屏；题干、时钟与答案仍保持可读。属于镜头／场景动效，不是角色缩放动作。']
   ]),
-  ...plannedResources('effect','合伙竞答特效',PLANNING_SOURCE.team,[
-    ['ANIM-TEAM-FIST','合伙竞答·伸缩拳头充能与出拳','两队共用同类装置：答对为对手上方拳头充能，单方蓄满后向目标出拳；充能位置、形态及遮挡处理待设计。不是小鸟的出拳动作。'],
-    ['ANIM-TEAM-CANCEL','合伙竞答·同题进攻抵消','双方同题充满时两个进攻抵消，显示提示，不播放任何玩家的进攻受击。具体表现待设计，不预设拳头实体互撞。'],
-    ['ANIM-TEAM-BOX-DROP','合伙竞答·未撞正确方块掉落','第 25 题起，仅倒计时结束时未撞掉的正确答案方块落下；复用既有答案方块，不新加一个对象。方块下落与小鸟受击是不同表现。']
+  ...plannedResources('effect','组队竞答特效',PLANNING_SOURCE.team,[
+    ['ANIM-TEAM-FIST','组队竞答·伸缩拳头充能与出拳','两队共用同类装置：答对为对手上方拳头充能，单方蓄满后向目标出拳；充能位置、形态及遮挡处理待设计。不是小鸟的出拳动作。'],
+    ['ANIM-TEAM-CANCEL','组队竞答·同题进攻抵消','双方同题充满时两个进攻抵消，显示提示，不播放任何玩家的进攻受击。具体表现待设计，不预设拳头实体互撞。'],
+    ['ANIM-TEAM-BOX-DROP','组队竞答·未撞正确方块掉落','第 25 题起，仅倒计时结束时未撞掉的正确答案方块落下；复用既有答案方块，不新加一个对象。方块下落与小鸟受击是不同表现。']
   ]),
-  ...plannedResources('audio','合伙竞答反馈音效',PLANNING_SOURCE.team,[
-    ['AUD-TEAM-ATTACK','合伙竞答·拳头进攻音效','区分充能、出拳与命中反馈；现有程序答题音效不能证明团队进攻音效已实现，拆分规格待定。'],
-    ['AUD-TEAM-CANCEL','合伙竞答·进攻抵消音效','区分进攻抵消与单方命中，音色和音效数量待设计。'],
-    ['AUD-TEAM-BOX-DROP','合伙竞答·方块掉落音效','用于正确方块在决胜阶段的下落及命中；实际音效拆分待定。'],
-    ['AUD-TEAM-RESCUE','合伙竞答·救援与复活音效','区分救援反馈和攻击／掉落，实际音效拆分待定。']
+  ...plannedResources('audio','组队竞答反馈音效',PLANNING_SOURCE.team,[
+    ['AUD-TEAM-ATTACK','组队竞答·拳头进攻音效','区分充能、出拳与命中反馈；现有程序答题音效不能证明团队进攻音效已实现，拆分规格待定。'],
+    ['AUD-TEAM-CANCEL','组队竞答·进攻抵消音效','区分进攻抵消与单方命中，音色和音效数量待设计。'],
+    ['AUD-TEAM-BOX-DROP','组队竞答·方块掉落音效','用于正确方块在决胜阶段的下落及命中；实际音效拆分待定。'],
+    ['AUD-TEAM-RESCUE','组队竞答·救援与复活音效','区分救援反馈和攻击／掉落，实际音效拆分待定。']
   ]),
   ...plannedResources('motion','过场',PLANNING_SOURCE.result,[
     ['ANIM-FINALE-HEIGHT','冲顶大战·胜负表演过场','单人或并列冠军庆祝，其他玩家不情愿庆祝；串联共用庆祝动作后进入成绩区。'],
-    ['ANIM-FINALE-TEAM','合伙竞答·胜负／平局表演过场','胜队两人庆祝、败队不情愿庆祝；平局两队共同庆祝。串联共用动作，不按队色重复建资产。']
+    ['ANIM-FINALE-TEAM','组队竞答·胜负／平局表演过场','胜队两人庆祝、败队不情愿庆祝；平局两队共同庆祝。串联共用动作，不按队色重复建资产。']
   ]),
   ...plannedResources('motion','过场',PLANNING_SOURCE.school,[
     ['ANIM-SCHOOL-PROMOTION','升学挑战·升年级过场','普通年级达标、揭晓后，轻量成绩单提示升入下一年级，随后年级进度归零。不是 v1.16 竞技分关卡片，可评估复用过场结构。'],
