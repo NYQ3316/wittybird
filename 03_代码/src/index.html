@@ -1669,7 +1669,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.54',         // 1.54 = 调整角色层级及题号固定字号
+  VERSION: '1.55',         // 1.55 = 对局复用正式湖畔背景
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
@@ -1745,6 +1745,19 @@ const $ = id => document.getElementById(id);
 const scene = $('scene');
 let ctx = scene.getContext('2d');
 const birdCtx = $('birdLayer').getContext('2d');
+// 对局复用开场湖景原图；开始前确保图片加载完毕。
+const gameplayBackground = new Image();
+let gameplayBackgroundLoading;
+function loadGameplayBackground() {
+  if (!gameplayBackgroundLoading) {
+    gameplayBackgroundLoading = new Promise((resolve, reject) => {
+      gameplayBackground.onload = resolve;
+      gameplayBackground.onerror = () => { gameplayBackgroundLoading = null; reject(new Error('对局背景加载失败')); };
+      gameplayBackground.src = 'assets/shared/backgrounds/lake-day-stage.png?v=1.55';
+    });
+  }
+  return gameplayBackgroundLoading;
+}
 const blocksEl = $('blocks'), scoreLayer = $('scoreLayer'), keyLayer = $('keyLayer'), floatLayer = $('floatLayer');
 
 /* ---------- 自适应缩放 ---------- */
@@ -2849,12 +2862,12 @@ const Game = {
     // 素材全部就绪后再启动时间轴，避免登场缺帧或提前计时。
     const startId = this._startId = (this._startId || 0) + 1;
     this.state = 'LOADING';
-    try { await Promise.all([BirdSequences.load(), loadQuizFont()]); }
+    try { await Promise.all([BirdSequences.load(), loadQuizFont(), loadGameplayBackground()]); }
     catch (error) {
       if (this._startId === startId) {
         console.error(error);
         this.toMenu();
-        alert('角色动作加载失败，请检查网络后重新开始。');
+        alert('对局素材加载失败，请检查网络后重新开始。');
       }
       return;
     }
@@ -4027,6 +4040,10 @@ const Game = {
     const c = ctx;
     // 1.2 冠军表演期间接管整个画面：结算页此时是 dimmed（透明但占位），看到的正是这一层
     if (this.finale) { this.drawFinale(now); return; }
+    // 背景就绪后直接绘制用户指定的正式湖景；仅加载前保留原场景作回退。
+    if (gameplayBackground.complete && gameplayBackground.naturalWidth) {
+      c.drawImage(gameplayBackground, 0, 0, CFG.W, CFG.H);
+    } else {
     // 场景配色跟关卡走：清晨草地 → 正午湖畔 → 黄昏山谷 → 傍晚海边 → 雪后原野
     const sc = SCENES[this.sceneIndex] || SCENES[0];
     // 天空
@@ -4129,6 +4146,7 @@ const Game = {
         const r = 1.6 + (i % 4) * .8;
         c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.fill();
       }
+    }
     }
 
     // 玩家动物。关卡过场期间淡出再淡入：像"镜头摇到别处"，而不是四只小鸟在暗场里当幽灵

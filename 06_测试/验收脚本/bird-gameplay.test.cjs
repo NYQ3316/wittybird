@@ -37,6 +37,22 @@ test('题干编号开关覆盖文字题和数图题且不修改原题',()=>{
   assert.ok(source.indexOf('<canvas id="birdLayer"') < source.indexOf('<div id="blocks">'));
 });
 
+test('对局各关卡绘制正式湖景且保留角色层',()=>{
+  const draws=[], cleared=[], background={complete:true,naturalWidth:2816};
+  const scene={drawImage:(...args)=>draws.push(args)};
+  const context={ctx:scene,birdCtx:{clearRect:(...args)=>cleared.push(args),globalAlpha:1},gameplayBackground:background,CFG:{W:1280,H:720}};
+  const render=vm.runInNewContext(`({${method('renderScene')}}).renderScene`,context);
+  for (let sceneIndex=0;sceneIndex<5;sceneIndex++) {
+    let birds=0;
+    render.call({sceneIndex,state:'DROP',P:2,animalAlpha:()=>1,drawAnimal:()=>birds++},1000);
+    assert.equal(birds,2);
+    const args=draws.pop(); assert.equal(args[0],background); assert.deepEqual(args.slice(1),[0,0,1280,720]);
+  }
+  assert.equal(cleared.length,5);
+  assert.match(source,/loadQuizFont\(\), loadGameplayBackground\(\)/);
+  assert.match(source,/assets\/shared\/backgrounds\/lake-day-stage\.png/);
+});
+
 test('最后时刻起跳在到时后仍完成撞击计分',()=>{
   const h=create(),g=h.game; h.setNow(15900); g.onJump(1,15900); h.setNow(16000); g.settle();
   assert.equal(h.timers[0].ms,300); assert.equal(g.fallAt,19000); assert.equal(g.fallEnd,19500); h.timers[0].fn();
