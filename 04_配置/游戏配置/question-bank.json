@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "bankVersion": "2026-12-10.5",
+  "bankVersion": "2026-12-10.6",
   "questions": [
     {
       "id": 1,
@@ -12274,26 +12274,6 @@
       }
     },
     {
-      "id": 447,
-      "grade": 4,
-      "subject": "chinese",
-      "knowledge": "字音字形",
-      "type": "judge",
-      "stem": "「乘」在「乘车」中的读音是cèng。",
-      "correct": [
-        "错"
-      ],
-      "wrong": [
-        "对"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "subTag": null,
-        "poolKey": null,
-        "poolWords": null
-      }
-    },
-    {
       "id": 448,
       "grade": 4,
       "subject": "chinese",
@@ -13145,26 +13125,6 @@
       }
     },
     {
-      "id": 484,
-      "grade": 4,
-      "subject": "chinese",
-      "knowledge": "修改病句",
-      "type": "judge",
-      "stem": "「我们要养成讲卫生」这句话的毛病是成分残缺。",
-      "correct": [
-        "对"
-      ],
-      "wrong": [
-        "错"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "subTag": null,
-        "poolKey": null,
-        "poolWords": null
-      }
-    },
-    {
       "id": 485,
       "grade": 4,
       "subject": "chinese",
@@ -13325,26 +13285,6 @@
         "循循善诱",
         "知难而进",
         "举一反三"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "subTag": null,
-        "poolKey": null,
-        "poolWords": null
-      }
-    },
-    {
-      "id": 492,
-      "grade": 4,
-      "subject": "chinese",
-      "knowledge": "修改病句",
-      "type": "judge",
-      "stem": "「他把作业本第一次交给了老师」的毛病是语序颠倒。",
-      "correct": [
-        "对"
-      ],
-      "wrong": [
-        "错"
       ],
       "difficulty": null,
       "legacy": {
@@ -13655,26 +13595,6 @@
         "必需",
         "必要",
         "需要"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "subTag": null,
-        "poolKey": null,
-        "poolWords": null
-      }
-    },
-    {
-      "id": 506,
-      "grade": 4,
-      "subject": "chinese",
-      "knowledge": "文学常识",
-      "type": "judge",
-      "stem": "《红楼梦》的作者是曹雪芹。",
-      "correct": [
-        "对"
-      ],
-      "wrong": [
-        "错"
       ],
       "difficulty": null,
       "legacy": {
@@ -22543,26 +22463,6 @@
       }
     },
     {
-      "id": 810,
-      "grade": 5,
-      "subject": "chinese",
-      "knowledge": "词语理解",
-      "type": "judge",
-      "stem": "「崎岖」的意思是道路不平。",
-      "correct": [
-        "对"
-      ],
-      "wrong": [
-        "错"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "subTag": null,
-        "poolKey": null,
-        "poolWords": null
-      }
-    },
-    {
       "id": 811,
       "grade": 5,
       "subject": "chinese",
@@ -22724,26 +22624,6 @@
         "mān",
         "mán",
         "wàn"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "subTag": null,
-        "poolKey": null,
-        "poolWords": null
-      }
-    },
-    {
-      "id": 818,
-      "grade": 5,
-      "subject": "chinese",
-      "knowledge": "成语与熟语",
-      "type": "judge",
-      "stem": "「锲而不舍」的近义词是持之以恒。",
-      "correct": [
-        "对"
-      ],
-      "wrong": [
-        "错"
       ],
       "difficulty": null,
       "legacy": {
@@ -23078,26 +22958,6 @@
         "平坦",
         "整齐",
         "宽阔"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "subTag": null,
-        "poolKey": null,
-        "poolWords": null
-      }
-    },
-    {
-      "id": 833,
-      "grade": 5,
-      "subject": "chinese",
-      "knowledge": "句子与关联词",
-      "type": "judge",
-      "stem": "「即使……也」表示的关系是假设让步。",
-      "correct": [
-        "对"
-      ],
-      "wrong": [
-        "错"
       ],
       "difficulty": null,
       "legacy": {
@@ -23598,26 +23458,6 @@
       }
     },
     {
-      "id": 855,
-      "grade": 5,
-      "subject": "chinese",
-      "knowledge": "古诗文积累",
-      "type": "judge",
-      "stem": "「王师北定中原日」的下一句是但悲不见九州同。",
-      "correct": [
-        "错"
-      ],
-      "wrong": [
-        "对"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "subTag": null,
-        "poolKey": null,
-        "poolWords": null
-      }
-    },
-    {
       "id": 856,
       "grade": 5,
       "subject": "chinese",
@@ -23919,26 +23759,6 @@
         "孤舟蓑笠翁",
         "随风潜入夜",
         "春眠不觉晓"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "subTag": null,
-        "poolKey": null,
-        "poolWords": null
-      }
-    },
-    {
-      "id": 869,
-      "grade": 5,
-      "subject": "chinese",
-      "knowledge": "诗句接龙",
-      "type": "judge",
-      "stem": "「慈母手中线」的下一句是游子身上衣。",
-      "correct": [
-        "对"
-      ],
-      "wrong": [
-        "错"
       ],
       "difficulty": null,
       "legacy": {
@@ -80348,26 +80168,6 @@
       }
     },
     {
-      "id": 2950,
-      "grade": 3,
-      "subject": "science",
-      "knowledge": "水与空气",
-      "type": "judge",
-      "stem": "空气中含量最多的气体是氮气。",
-      "correct": [
-        "对"
-      ],
-      "wrong": [
-        "错"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "subTag": null,
-        "poolKey": null,
-        "poolWords": null
-      }
-    },
-    {
       "id": 2951,
       "grade": 3,
       "subject": "science",
@@ -115815,26 +115615,6 @@
       }
     },
     {
-      "id": 4221,
-      "grade": 3,
-      "subject": "morals",
-      "knowledge": "自我认知",
-      "type": "judge",
-      "stem": "自己犯了错误，最应该做的是承担后果。",
-      "correct": [
-        "对"
-      ],
-      "wrong": [
-        "错"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "subTag": null,
-        "poolKey": null,
-        "poolWords": null
-      }
-    },
-    {
       "id": 4222,
       "grade": 3,
       "subject": "morals",
@@ -116154,26 +115934,6 @@
         "袖手旁观",
         "挑剔抱怨",
         "破坏活动"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "subTag": null,
-        "poolKey": null,
-        "poolWords": null
-      }
-    },
-    {
-      "id": 4236,
-      "grade": 3,
-      "subject": "morals",
-      "knowledge": "法治与权利义务",
-      "type": "judge",
-      "stem": "我国的根本大法是宪法。",
-      "correct": [
-        "对"
-      ],
-      "wrong": [
-        "错"
       ],
       "difficulty": null,
       "legacy": {
@@ -168070,26 +167830,6 @@
       }
     },
     {
-      "id": 6127,
-      "grade": 5,
-      "subject": "english",
-      "knowledge": "拼写",
-      "type": "judge",
-      "stem": "「因为」的英文拼写是because。",
-      "correct": [
-        "对"
-      ],
-      "wrong": [
-        "错"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "subTag": null,
-        "poolKey": null,
-        "poolWords": null
-      }
-    },
-    {
       "id": 6128,
       "grade": 5,
       "subject": "english",
@@ -172123,30 +171863,6 @@
         "at the morning",
         "by the morning",
         "to the morning"
-      ],
-      "difficulty": null,
-      "legacy": {
-        "subTag": null,
-        "poolKey": null,
-        "poolWords": null
-      }
-    },
-    {
-      "id": 6239,
-      "grade": 5,
-      "subject": "english",
-      "knowledge": "代词与be动词",
-      "type": "fill",
-      "stem": "「她的」和「他的」分别是 __",
-      "correct": [
-        "her 和 his"
-      ],
-      "wrong": [
-        "she 和 his",
-        "hers 和 his",
-        "her 和 him",
-        "hers 和 him",
-        "she 和 he"
       ],
       "difficulty": null,
       "legacy": {
