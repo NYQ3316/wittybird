@@ -300,13 +300,18 @@ async function writeCheckedOutputs(outputs) {
   }
 }
 
-export async function stageGameBank({ template = defaults.template, output = defaults.output, summary: summaryPath = defaults.summary, publishImages = false, ...input } = {}) {
+export async function stageGameBank({ template = defaults.template, output = defaults.output, summary: summaryPath = defaults.summary, publishImages = false, expectedRevision, ...input } = {}) {
+  // 手动发布只能构建已明确指定的内容，失配时连图库产物都不能落盘。
+  require(expectedRevision === undefined || (typeof expectedRevision === 'string' && /^[a-f0-9]{64}$/.test(expectedRevision)),
+    '指定发布修订号必须是 64 位小写十六进制');
   const destinations = [output, summaryPath].map(value => path.resolve(value));
   const sourcePaths = [template, input.bank ?? defaults.bank, input.schema ?? defaults.schema, input.imageIndex ?? defaults.imageIndex]
     .map(value => path.resolve(value));
   require(destinations.every(value => !sourcePaths.includes(value)) && destinations[0] !== destinations[1],
     '构建输出与摘要不可覆盖源文件或彼此覆盖');
   const validated = await validateBankFiles(input);
+  require(expectedRevision === undefined || validated.summary.revision === expectedRevision,
+    `发布修订不匹配：指定 ${expectedRevision}，校验得到 ${validated.summary.revision}`);
   const html = renderGameHtml(await readFile(template, 'utf8'), validated);
   const outputs = [];
   if (publishImages) {
@@ -330,17 +335,17 @@ async function main() {
     'validate-only': { type: 'boolean' }, bank: { type: 'string' }, schema: { type: 'string' },
     'image-index': { type: 'string' }, 'image-root': { type: 'string' },
     template: { type: 'string' }, output: { type: 'string' }, summary: { type: 'string' },
-    'publish-images': { type: 'boolean' }, help: { type: 'boolean' },
+    'publish-images': { type: 'boolean' }, 'expected-revision': { type: 'string' }, help: { type: 'boolean' },
   } });
   if (values.help) {
-    console.log('用法：node 08_工具脚本/stage-game-bank.mjs [--validate-only] [--bank PATH] [--schema PATH] [--image-index PATH] [--image-root PATH] [--template PATH] [--output PATH] [--summary PATH] [--publish-images]');
+    console.log('用法：node 08_工具脚本/stage-game-bank.mjs [--validate-only] [--bank PATH] [--schema PATH] [--image-index PATH] [--image-root PATH] [--template PATH] [--output PATH] [--summary PATH] [--publish-images] [--expected-revision SHA256]');
     return;
   }
   const input = { bank: values.bank, schema: values.schema, imageIndex: values['image-index'], imageRoot: values['image-root'] };
   let summary;
   if (values['validate-only']) {
-    require(!values.template && !values.output && !values['publish-images'],
-      '--validate-only 不接受 --template、--output 或 --publish-images');
+    require(!values.template && !values.output && !values['publish-images'] && values['expected-revision'] === undefined,
+      '--validate-only 不接受 --template、--output、--publish-images 或 --expected-revision');
     ({ summary } = await validateBankFiles(input));
     if (values.summary) {
       require(![input.bank ?? defaults.bank, input.schema ?? defaults.schema, input.imageIndex ?? defaults.imageIndex, defaults.template]
@@ -348,7 +353,7 @@ async function main() {
       await writeCheckedOutputs([[values.summary, JSON.stringify(summary, null, 2) + '\n']]);
     }
   } else {
-    summary = await stageGameBank({ ...input, template: values.template, output: values.output, summary: values.summary, publishImages: values['publish-images'] });
+    summary = await stageGameBank({ ...input, template: values.template, output: values.output, summary: values.summary, publishImages: values['publish-images'], expectedRevision: values['expected-revision'] });
   }
   console.log(JSON.stringify(summary));
 }
