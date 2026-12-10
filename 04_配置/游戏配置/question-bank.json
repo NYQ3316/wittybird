@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "bankVersion": "2026-12-09.1",
+  "bankVersion": "2026-12-10.1",
   "questions": [
     {
       "id": 1,
@@ -235380,7 +235380,8 @@
       "wrong": [
         "4",
         "2",
-        "5"
+        "5",
+        "1"
       ],
       "difficulty": null,
       "legacy": {
@@ -235401,7 +235402,8 @@
       "wrong": [
         "5",
         "3",
-        "6"
+        "6",
+        "2"
       ],
       "difficulty": null,
       "legacy": {
@@ -235422,7 +235424,8 @@
       "wrong": [
         "4",
         "6",
-        "3"
+        "3",
+        "7"
       ],
       "difficulty": null,
       "legacy": {
@@ -235443,7 +235446,8 @@
       "wrong": [
         "5",
         "3",
-        "6"
+        "6",
+        "2"
       ],
       "difficulty": null,
       "legacy": {
@@ -235464,7 +235468,8 @@
       "wrong": [
         "4",
         "6",
-        "3"
+        "3",
+        "7"
       ],
       "difficulty": null,
       "legacy": {
@@ -235485,7 +235490,8 @@
       "wrong": [
         "4",
         "2",
-        "5"
+        "5",
+        "1"
       ],
       "difficulty": null,
       "legacy": {
@@ -235506,7 +235512,8 @@
       "wrong": [
         "5",
         "3",
-        "6"
+        "6",
+        "2"
       ],
       "difficulty": null,
       "legacy": {
@@ -235527,7 +235534,8 @@
       "wrong": [
         "3",
         "1",
-        "4"
+        "4",
+        "5"
       ],
       "difficulty": null,
       "legacy": {
@@ -235548,7 +235556,8 @@
       "wrong": [
         "3",
         "1",
-        "4"
+        "4",
+        "5"
       ],
       "difficulty": null,
       "legacy": {
@@ -235569,7 +235578,8 @@
       "wrong": [
         "2",
         "4",
-        "5"
+        "5",
+        "1"
       ],
       "difficulty": null,
       "legacy": {
@@ -235590,7 +235600,8 @@
       "wrong": [
         "3",
         "1",
-        "4"
+        "4",
+        "5"
       ],
       "difficulty": null,
       "legacy": {
@@ -235611,7 +235622,8 @@
       "wrong": [
         "2",
         "4",
-        "5"
+        "5",
+        "1"
       ],
       "difficulty": null,
       "legacy": {
@@ -235632,7 +235644,8 @@
       "wrong": [
         "2",
         "4",
-        "5"
+        "5",
+        "1"
       ],
       "difficulty": null,
       "legacy": {
@@ -235653,7 +235666,8 @@
       "wrong": [
         "3",
         "5",
-        "6"
+        "6",
+        "2"
       ],
       "difficulty": null,
       "legacy": {
@@ -235674,7 +235688,8 @@
       "wrong": [
         "5",
         "3",
-        "6"
+        "6",
+        "2"
       ],
       "difficulty": null,
       "legacy": {
@@ -235695,7 +235710,8 @@
       "wrong": [
         "4",
         "6",
-        "3"
+        "3",
+        "7"
       ],
       "difficulty": null,
       "legacy": {
@@ -235716,7 +235732,8 @@
       "wrong": [
         "4",
         "6",
-        "3"
+        "3",
+        "7"
       ],
       "difficulty": null,
       "legacy": {
@@ -235737,7 +235754,8 @@
       "wrong": [
         "2",
         "4",
-        "5"
+        "5",
+        "1"
       ],
       "difficulty": null,
       "legacy": {
@@ -235758,7 +235776,8 @@
       "wrong": [
         "3",
         "5",
-        "6"
+        "6",
+        "2"
       ],
       "difficulty": null,
       "legacy": {
@@ -235779,7 +235798,8 @@
       "wrong": [
         "2",
         "4",
-        "5"
+        "5",
+        "1"
       ],
       "difficulty": null,
       "legacy": {
@@ -235800,7 +235820,8 @@
       "wrong": [
         "4",
         "6",
-        "3"
+        "3",
+        "7"
       ],
       "difficulty": null,
       "legacy": {
@@ -235821,7 +235842,8 @@
       "wrong": [
         "3",
         "5",
-        "6"
+        "6",
+        "2"
       ],
       "difficulty": null,
       "legacy": {
@@ -235842,7 +235864,8 @@
       "wrong": [
         "3",
         "5",
-        "6"
+        "6",
+        "2"
       ],
       "difficulty": null,
       "legacy": {
@@ -235863,7 +235886,8 @@
       "wrong": [
         "6",
         "8",
-        "5"
+        "5",
+        "9"
       ],
       "difficulty": null,
       "legacy": {
@@ -235884,7 +235908,8 @@
       "wrong": [
         "4",
         "6",
-        "3"
+        "3",
+        "7"
       ],
       "difficulty": null,
       "legacy": {
@@ -235905,7 +235930,8 @@
       "wrong": [
         "4",
         "6",
-        "3"
+        "3",
+        "7"
       ],
       "difficulty": null,
       "legacy": {
@@ -235926,7 +235952,8 @@
       "wrong": [
         "4",
         "6",
-        "3"
+        "3",
+        "7"
       ],
       "difficulty": null,
       "legacy": {
@@ -235947,7 +235974,8 @@
       "wrong": [
         "2",
         "4",
-        "5"
+        "5",
+        "1"
       ],
       "difficulty": null,
       "legacy": {
@@ -235968,7 +235996,8 @@
       "wrong": [
         "3",
         "5",
-        "6"
+        "6",
+        "2"
       ],
       "difficulty": null,
       "legacy": {
@@ -235989,7 +236018,8 @@
       "wrong": [
         "3",
         "1",
-        "4"
+        "4",
+        "5"
       ],
       "difficulty": null,
       "legacy": {
@@ -236010,7 +236040,8 @@
       "wrong": [
         "3",
         "5",
-        "6"
+        "6",
+        "2"
       ],
       "difficulty": null,
       "legacy": {
@@ -236031,7 +236062,8 @@
       "wrong": [
         "2",
         "4",
-        "5"
+        "5",
+        "1"
       ],
       "difficulty": null,
       "legacy": {
@@ -236052,7 +236084,8 @@
       "wrong": [
         "2",
         "4",
-        "5"
+        "5",
+        "1"
       ],
       "difficulty": null,
       "legacy": {
@@ -236073,7 +236106,8 @@
       "wrong": [
         "3",
         "1",
-        "4"
+        "4",
+        "5"
       ],
       "difficulty": null,
       "legacy": {
@@ -236094,7 +236128,8 @@
       "wrong": [
         "2",
         "4",
-        "5"
+        "5",
+        "1"
       ],
       "difficulty": null,
       "legacy": {
@@ -236115,7 +236150,8 @@
       "wrong": [
         "3",
         "1",
-        "4"
+        "4",
+        "5"
       ],
       "difficulty": null,
       "legacy": {
@@ -236136,7 +236172,8 @@
       "wrong": [
         "3",
         "1",
-        "4"
+        "4",
+        "5"
       ],
       "difficulty": null,
       "legacy": {
@@ -236157,7 +236194,8 @@
       "wrong": [
         "3",
         "5",
-        "6"
+        "6",
+        "2"
       ],
       "difficulty": null,
       "legacy": {
@@ -236178,7 +236216,8 @@
       "wrong": [
         "4",
         "6",
-        "3"
+        "3",
+        "7"
       ],
       "difficulty": null,
       "legacy": {
@@ -236224,7 +236263,8 @@
       "wrong": [
         "月",
         "田",
-        "白"
+        "白",
+        "目"
       ],
       "difficulty": null,
       "legacy": {
@@ -236245,7 +236285,8 @@
       "wrong": [
         "入",
         "八",
-        "个"
+        "个",
+        "大"
       ],
       "difficulty": null,
       "legacy": {
@@ -236258,15 +236299,16 @@
       "grade": 1,
       "subject": "chinese",
       "knowledge": "加一笔变字",
-      "type": "single",
+      "type": "multi",
       "stem": "「木」加一笔能组成什么字？",
       "correct": [
-        "禾"
+        "禾",
+        "本"
       ],
       "wrong": [
-        "本",
         "来",
-        "天"
+        "天",
+        "米"
       ],
       "difficulty": null,
       "legacy": {
@@ -236287,7 +236329,8 @@
       "wrong": [
         "日",
         "目",
-        "白"
+        "白",
+        "角"
       ],
       "difficulty": null,
       "legacy": {
@@ -236300,15 +236343,16 @@
       "grade": 1,
       "subject": "chinese",
       "knowledge": "加一笔变字",
-      "type": "single",
+      "type": "multi",
       "stem": "「人」加一笔能组成什么字？",
       "correct": [
-        "入"
+        "个",
+        "大"
       ],
       "wrong": [
-        "个",
+        "入",
         "八",
-        "大"
+        "九"
       ],
       "difficulty": null,
       "legacy": {
@@ -236321,15 +236365,16 @@
       "grade": 1,
       "subject": "chinese",
       "knowledge": "加一笔变字",
-      "type": "single",
+      "type": "multi",
       "stem": "「大」加一笔能组成什么字？",
       "correct": [
-        "太"
+        "太",
+        "天"
       ],
       "wrong": [
-        "天",
         "木",
-        "人"
+        "人",
+        "小"
       ],
       "difficulty": null,
       "legacy": {
@@ -236350,7 +236395,8 @@
       "wrong": [
         "人",
         "八",
-        "九"
+        "九",
+        "口"
       ],
       "difficulty": null,
       "legacy": {
@@ -236371,7 +236417,8 @@
       "wrong": [
         "二",
         "三",
-        "五"
+        "五",
+        "六"
       ],
       "difficulty": null,
       "legacy": {
@@ -236384,15 +236431,19 @@
       "grade": 1,
       "subject": "chinese",
       "knowledge": "加一笔变字",
-      "type": "single",
+      "type": "feature",
       "stem": "「日」加一笔是哪个字？",
       "correct": [
-        "白"
+        "目",
+        "白",
+        "田",
+        "电"
       ],
       "wrong": [
-        "目",
         "月",
-        "田"
+        "口",
+        "中",
+        "云"
       ],
       "difficulty": null,
       "legacy": {
@@ -236405,15 +236456,19 @@
       "grade": 1,
       "subject": "chinese",
       "knowledge": "加一笔变字",
-      "type": "single",
+      "type": "feature",
       "stem": "「日」加一笔，能组成什么字？",
       "correct": [
-        "田"
-      ],
-      "wrong": [
         "目",
         "白",
-        "月"
+        "田",
+        "电"
+      ],
+      "wrong": [
+        "月",
+        "口",
+        "中",
+        "云"
       ],
       "difficulty": null,
       "legacy": {
@@ -236426,15 +236481,16 @@
       "grade": 1,
       "subject": "chinese",
       "knowledge": "加一笔变字",
-      "type": "single",
+      "type": "multi",
       "stem": "「人」加一笔是哪个字？",
       "correct": [
-        "个"
+        "个",
+        "大"
       ],
       "wrong": [
-        "大",
         "入",
-        "八"
+        "八",
+        "九"
       ],
       "difficulty": null,
       "legacy": {
@@ -236447,15 +236503,19 @@
       "grade": 1,
       "subject": "chinese",
       "knowledge": "加一笔变字",
-      "type": "single",
+      "type": "feature",
       "stem": "「十」加一笔是哪个字？",
       "correct": [
-        "干"
-      ],
-      "wrong": [
         "土",
         "士",
+        "干",
         "千"
+      ],
+      "wrong": [
+        "三",
+        "上",
+        "大",
+        "下"
       ],
       "difficulty": null,
       "legacy": {
@@ -236476,7 +236536,8 @@
       "wrong": [
         "月",
         "口",
-        "白"
+        "白",
+        "田"
       ],
       "difficulty": null,
       "legacy": {
@@ -236497,7 +236558,8 @@
       "wrong": [
         "目",
         "口",
-        "白"
+        "白",
+        "月"
       ],
       "difficulty": null,
       "legacy": {
@@ -236518,7 +236580,8 @@
       "wrong": [
         "目",
         "田",
-        "口"
+        "口",
+        "王"
       ],
       "difficulty": null,
       "legacy": {
@@ -236539,7 +236602,8 @@
       "wrong": [
         "人",
         "小",
-        "个"
+        "个",
+        "太"
       ],
       "difficulty": null,
       "legacy": {
@@ -236560,7 +236624,8 @@
       "wrong": [
         "本",
         "来",
-        "天"
+        "天",
+        "米"
       ],
       "difficulty": null,
       "legacy": {
@@ -236581,7 +236646,8 @@
       "wrong": [
         "禾",
         "来",
-        "天"
+        "天",
+        "林"
       ],
       "difficulty": null,
       "legacy": {
@@ -236602,7 +236668,8 @@
       "wrong": [
         "二",
         "三",
-        "五"
+        "五",
+        "白"
       ],
       "difficulty": null,
       "legacy": {
@@ -236623,7 +236690,8 @@
       "wrong": [
         "羊",
         "马",
-        "鸟"
+        "鸟",
+        "土"
       ],
       "difficulty": null,
       "legacy": {
@@ -236644,7 +236712,8 @@
       "wrong": [
         "日",
         "目",
-        "白"
+        "白",
+        "田"
       ],
       "difficulty": null,
       "legacy": {
@@ -236657,15 +236726,16 @@
       "grade": 1,
       "subject": "chinese",
       "knowledge": "减一笔变字",
-      "type": "single",
+      "type": "multi",
       "stem": "「土」少一笔是哪个字？",
       "correct": [
-        "十"
+        "十",
+        "二"
       ],
       "wrong": [
-        "二",
         "三",
-        "干"
+        "干",
+        "王"
       ],
       "difficulty": null,
       "legacy": {
@@ -236686,7 +236756,8 @@
       "wrong": [
         "马",
         "吗",
-        "蚂"
+        "蚂",
+        "好"
       ],
       "difficulty": null,
       "legacy": {
@@ -236707,7 +236778,8 @@
       "wrong": [
         "八",
         "巴",
-        "把"
+        "把",
+        "父"
       ],
       "difficulty": null,
       "legacy": {
@@ -236728,7 +236800,8 @@
       "wrong": [
         "目",
         "田",
-        "月"
+        "月",
+        "口"
       ],
       "difficulty": null,
       "legacy": {
@@ -236749,7 +236822,8 @@
       "wrong": [
         "用",
         "目",
-        "云"
+        "云",
+        "日"
       ],
       "difficulty": null,
       "legacy": {
@@ -236770,7 +236844,8 @@
       "wrong": [
         "去",
         "雨",
-        "白"
+        "白",
+        "山"
       ],
       "difficulty": null,
       "legacy": {
@@ -236795,7 +236870,8 @@
       "wrong": [
         "禾",
         "本",
-        "竹"
+        "竹",
+        "草"
       ],
       "difficulty": null,
       "legacy": {
@@ -236820,7 +236896,8 @@
       "wrong": [
         "乌",
         "鱼",
-        "马"
+        "马",
+        "羊"
       ],
       "difficulty": null,
       "legacy": {
@@ -236845,7 +236922,8 @@
       "wrong": [
         "角",
         "鸟",
-        "虫"
+        "虫",
+        "马"
       ],
       "difficulty": null,
       "legacy": {
@@ -236870,7 +236948,8 @@
       "wrong": [
         "马",
         "羊",
-        "牛"
+        "牛",
+        "鸡"
       ],
       "difficulty": null,
       "legacy": {
@@ -236895,7 +236974,8 @@
       "wrong": [
         "半",
         "平",
-        "雨"
+        "雨",
+        "衣"
       ],
       "difficulty": null,
       "legacy": {
@@ -236920,7 +237000,8 @@
       "wrong": [
         "东",
         "门",
-        "木"
+        "木",
+        "房"
       ],
       "difficulty": null,
       "legacy": {
@@ -237025,7 +237106,8 @@
       "wrong": [
         "马马",
         "吗吗",
-        "蚂蚂"
+        "蚂蚂",
+        "爸马"
       ],
       "difficulty": null,
       "legacy": {
@@ -237046,7 +237128,8 @@
       "wrong": [
         "八八",
         "巴巴",
-        "把把"
+        "把把",
+        "妈把"
       ],
       "difficulty": null,
       "legacy": {
@@ -237092,7 +237175,8 @@
       "wrong": [
         "qíng",
         "qǐng",
-        "qìng"
+        "qìng",
+        "jīng"
       ],
       "difficulty": null,
       "legacy": {
@@ -237187,7 +237271,8 @@
       "wrong": [
         "举头望明月",
         "春去花还在",
-        "江南可采莲"
+        "江南可采莲",
+        "低头思故乡"
       ],
       "difficulty": null,
       "legacy": {
@@ -237208,7 +237293,8 @@
       "wrong": [
         "床前明月光",
         "低头思故乡",
-        "近听水无声"
+        "近听水无声",
+        "春去花还在"
       ],
       "difficulty": null,
       "legacy": {
@@ -237229,7 +237315,8 @@
       "wrong": [
         "春去花还在",
         "疑是地上霜",
-        "鱼戏莲叶间"
+        "鱼戏莲叶间",
+        "举头望明月"
       ],
       "difficulty": null,
       "legacy": {
@@ -237250,7 +237337,8 @@
       "wrong": [
         "疑是地上霜",
         "春去花还在",
-        "江南可采莲"
+        "江南可采莲",
+        "床前明月光"
       ],
       "difficulty": null,
       "legacy": {
@@ -237271,7 +237359,8 @@
       "wrong": [
         "水",
         "花",
-        "山"
+        "山",
+        "云"
       ],
       "difficulty": null,
       "legacy": {
@@ -237292,7 +237381,8 @@
       "wrong": [
         "乡",
         "家",
-        "月"
+        "月",
+        "他"
       ],
       "difficulty": null,
       "legacy": {
@@ -237313,7 +237403,8 @@
       "wrong": [
         "天",
         "云",
-        "雨"
+        "雨",
+        "风"
       ],
       "difficulty": null,
       "legacy": {
@@ -237334,7 +237425,8 @@
       "wrong": [
         "多",
         "人",
-        "天"
+        "天",
+        "大"
       ],
       "difficulty": null,
       "legacy": {
@@ -237355,7 +237447,8 @@
       "wrong": [
         "《画》",
         "《江南》",
-        "《小池》"
+        "《小池》",
+        "《风》"
       ],
       "difficulty": null,
       "legacy": {
@@ -237376,7 +237469,8 @@
       "wrong": [
         "《江南》",
         "《风》",
-        "《静夜思》"
+        "《静夜思》",
+        "《小池》"
       ],
       "difficulty": null,
       "legacy": {
@@ -237397,7 +237491,8 @@
       "wrong": [
         "《池上》",
         "《画》",
-        "《风》"
+        "《风》",
+        "《江南》"
       ],
       "difficulty": null,
       "legacy": {
@@ -237418,7 +237513,8 @@
       "wrong": [
         "《画》",
         "《风》",
-        "《池上》"
+        "《池上》",
+        "《小池》"
       ],
       "difficulty": null,
       "legacy": {
@@ -237439,7 +237535,8 @@
       "wrong": [
         "二",
         "三",
-        "十"
+        "十",
+        "口"
       ],
       "difficulty": null,
       "legacy": {
@@ -237460,7 +237557,8 @@
       "wrong": [
         "大",
         "天",
-        "口"
+        "口",
+        "日"
       ],
       "difficulty": null,
       "legacy": {
@@ -237481,7 +237579,8 @@
       "wrong": [
         "日",
         "目",
-        "二"
+        "二",
+        "十"
       ],
       "difficulty": null,
       "legacy": {
@@ -237502,7 +237601,8 @@
       "wrong": [
         "目",
         "口",
-        "田"
+        "田",
+        "小"
       ],
       "difficulty": null,
       "legacy": {
@@ -237523,7 +237623,8 @@
       "wrong": [
         "日",
         "口",
-        "天"
+        "天",
+        "木"
       ],
       "difficulty": null,
       "legacy": {
@@ -237544,7 +237645,8 @@
       "wrong": [
         "友",
         "右",
-        "大"
+        "大",
+        "田"
       ],
       "difficulty": null,
       "legacy": {
@@ -237565,7 +237667,8 @@
       "wrong": [
         "米",
         "天",
-        "木"
+        "木",
+        "白"
       ],
       "difficulty": null,
       "legacy": {
@@ -237586,7 +237689,8 @@
       "wrong": [
         "木",
         "本",
-        "森"
+        "森",
+        "早"
       ],
       "difficulty": null,
       "legacy": {
@@ -237823,7 +237927,8 @@
       "wrong": [
         "已",
         "椅",
-        "蚁"
+        "蚁",
+        "病"
       ],
       "difficulty": null,
       "legacy": {
@@ -237844,7 +237949,8 @@
       "wrong": [
         "动",
         "中",
-        "红"
+        "红",
+        "冰"
       ],
       "difficulty": null,
       "legacy": {
@@ -237865,7 +237971,8 @@
       "wrong": [
         "树",
         "数",
-        "暑"
+        "暑",
+        "哥"
       ],
       "difficulty": null,
       "legacy": {
@@ -237886,7 +237993,8 @@
       "wrong": [
         "近",
         "进",
-        "睛"
+        "睛",
+        "全"
       ],
       "difficulty": null,
       "legacy": {
@@ -237907,7 +238015,8 @@
       "wrong": [
         "星",
         "行",
-        "兴"
+        "兴",
+        "名"
       ],
       "difficulty": null,
       "legacy": {
@@ -237928,7 +238037,8 @@
       "wrong": [
         "友",
         "有",
-        "用"
+        "用",
+        "左"
       ],
       "difficulty": null,
       "legacy": {
@@ -237949,7 +238059,8 @@
       "wrong": [
         "七",
         "起",
-        "棋"
+        "棋",
+        "空"
       ],
       "difficulty": null,
       "legacy": {
@@ -237970,7 +238081,8 @@
       "wrong": [
         "身",
         "森",
-        "手"
+        "手",
+        "牛"
       ],
       "difficulty": null,
       "legacy": {
@@ -237991,7 +238103,8 @@
       "wrong": [
         "长",
         "春",
-        "成"
+        "成",
+        "早"
       ],
       "difficulty": null,
       "legacy": {
@@ -238012,7 +238125,8 @@
       "wrong": [
         "请",
         "情",
-        "晴"
+        "晴",
+        "河"
       ],
       "difficulty": null,
       "legacy": {
@@ -238033,7 +238147,8 @@
       "wrong": [
         "静",
         "井",
-        "清"
+        "清",
+        "星"
       ],
       "difficulty": null,
       "legacy": {
@@ -238054,7 +238169,8 @@
       "wrong": [
         "共",
         "空",
-        "红"
+        "红",
+        "分"
       ],
       "difficulty": null,
       "legacy": {
@@ -238075,7 +238191,8 @@
       "wrong": [
         "昨",
         "左",
-        "怎"
+        "怎",
+        "床"
       ],
       "difficulty": null,
       "legacy": {
@@ -238096,7 +238213,8 @@
       "wrong": [
         "纸",
         "直",
-        "治"
+        "治",
+        "文"
       ],
       "difficulty": null,
       "legacy": {
@@ -238117,7 +238235,8 @@
       "wrong": [
         "洗",
         "喜",
-        "细"
+        "细",
+        "外"
       ],
       "difficulty": null,
       "legacy": {
@@ -238138,7 +238257,8 @@
       "wrong": [
         "十",
         "时",
-        "石"
+        "石",
+        "车"
       ],
       "difficulty": null,
       "legacy": {
@@ -238336,7 +238456,8 @@
       "wrong": [
         "红",
         "黄",
-        "蓝"
+        "蓝",
+        "绿"
       ],
       "difficulty": null,
       "legacy": {
@@ -238357,7 +238478,8 @@
       "wrong": [
         "下",
         "少",
-        "短"
+        "短",
+        "高"
       ],
       "difficulty": null,
       "legacy": {
@@ -238378,7 +238500,8 @@
       "wrong": [
         "大",
         "小",
-        "多"
+        "多",
+        "高"
       ],
       "difficulty": null,
       "legacy": {
@@ -238399,7 +238522,8 @@
       "wrong": [
         "小",
         "右",
-        "后"
+        "后",
+        "前"
       ],
       "difficulty": null,
       "legacy": {
@@ -238420,7 +238544,8 @@
       "wrong": [
         "今",
         "明",
-        "后"
+        "后",
+        "昨"
       ],
       "difficulty": null,
       "legacy": {
@@ -238441,7 +238566,8 @@
       "wrong": [
         "小",
         "短",
-        "下"
+        "下",
+        "长"
       ],
       "difficulty": null,
       "legacy": {
@@ -238462,7 +238588,8 @@
       "wrong": [
         "前",
         "后",
-        "里"
+        "里",
+        "外"
       ],
       "difficulty": null,
       "legacy": {
@@ -238483,7 +238610,8 @@
       "wrong": [
         "关",
         "无",
-        "下"
+        "下",
+        "上"
       ],
       "difficulty": null,
       "legacy": {
@@ -238504,7 +238632,8 @@
       "wrong": [
         "大",
         "小",
-        "长"
+        "长",
+        "短"
       ],
       "difficulty": null,
       "legacy": {
@@ -238525,7 +238654,8 @@
       "wrong": [
         "去",
         "无",
-        "下"
+        "下",
+        "上"
       ],
       "difficulty": null,
       "legacy": {
@@ -238546,7 +238676,8 @@
       "wrong": [
         "多",
         "来",
-        "上"
+        "上",
+        "少"
       ],
       "difficulty": null,
       "legacy": {
@@ -238567,7 +238698,8 @@
       "wrong": [
         "少",
         "去",
-        "下"
+        "下",
+        "多"
       ],
       "difficulty": null,
       "legacy": {
@@ -238588,7 +238720,8 @@
       "wrong": [
         "上",
         "前",
-        "大"
+        "大",
+        "后"
       ],
       "difficulty": null,
       "legacy": {
@@ -238609,7 +238742,8 @@
       "wrong": [
         "下",
         "后",
-        "小"
+        "小",
+        "前"
       ],
       "difficulty": null,
       "legacy": {
@@ -238630,7 +238764,8 @@
       "wrong": [
         "长",
         "短",
-        "大"
+        "大",
+        "高"
       ],
       "difficulty": null,
       "legacy": {
@@ -238651,7 +238786,8 @@
       "wrong": [
         "右",
         "西",
-        "下"
+        "下",
+        "左"
       ],
       "difficulty": null,
       "legacy": {
@@ -238903,7 +239039,8 @@
       "wrong": [
         "个",
         "只",
-        "条"
+        "条",
+        "棵"
       ],
       "difficulty": null,
       "legacy": {
@@ -238924,7 +239061,8 @@
       "wrong": [
         "个",
         "只",
-        "头"
+        "头",
+        "条"
       ],
       "difficulty": null,
       "legacy": {
@@ -238945,7 +239083,8 @@
       "wrong": [
         "个",
         "只",
-        "片"
+        "片",
+        "头"
       ],
       "difficulty": null,
       "legacy": {
@@ -238966,7 +239105,8 @@
       "wrong": [
         "头",
         "条",
-        "个"
+        "个",
+        "块"
       ],
       "difficulty": null,
       "legacy": {
@@ -238987,7 +239127,8 @@
       "wrong": [
         "个",
         "只",
-        "头"
+        "头",
+        "棵"
       ],
       "difficulty": null,
       "legacy": {
@@ -239008,7 +239149,8 @@
       "wrong": [
         "个",
         "只",
-        "头"
+        "头",
+        "块"
       ],
       "difficulty": null,
       "legacy": {
@@ -239029,7 +239171,8 @@
       "wrong": [
         "个",
         "只",
-        "座"
+        "座",
+        "头"
       ],
       "difficulty": null,
       "legacy": {
@@ -239050,7 +239193,8 @@
       "wrong": [
         "说",
         "看",
-        "走"
+        "走",
+        "跑"
       ],
       "difficulty": null,
       "legacy": {
@@ -239071,7 +239215,8 @@
       "wrong": [
         "长大",
         "长短",
-        "多少"
+        "多少",
+        "难过"
       ],
       "difficulty": null,
       "legacy": {
@@ -239092,7 +239237,8 @@
       "wrong": [
         "大小",
         "多少",
-        "来去"
+        "来去",
+        "难"
       ],
       "difficulty": null,
       "legacy": {
@@ -239113,7 +239259,8 @@
       "wrong": [
         "大小",
         "长短",
-        "开关"
+        "开关",
+        "一点"
       ],
       "difficulty": null,
       "legacy": {
@@ -239134,7 +239281,8 @@
       "wrong": [
         "长大",
         "多少",
-        "开关"
+        "开关",
+        "生气"
       ],
       "difficulty": null,
       "legacy": {
@@ -239155,7 +239303,8 @@
       "wrong": [
         "生气",
         "大小",
-        "多少"
+        "多少",
+        "难过"
       ],
       "difficulty": null,
       "legacy": {
@@ -239176,7 +239325,8 @@
       "wrong": [
         "花花",
         "通通",
-        "闪闪"
+        "闪闪",
+        "白白"
       ],
       "difficulty": null,
       "legacy": {
@@ -239197,7 +239347,8 @@
       "wrong": [
         "晶晶",
         "花花",
-        "闪闪"
+        "闪闪",
+        "白白"
       ],
       "difficulty": null,
       "legacy": {
@@ -239218,7 +239369,8 @@
       "wrong": [
         "晶晶",
         "通通",
-        "闪闪"
+        "闪闪",
+        "红红"
       ],
       "difficulty": null,
       "legacy": {
@@ -239239,7 +239391,8 @@
       "wrong": [
         "晶晶",
         "花花",
-        "通通"
+        "通通",
+        "蓝蓝"
       ],
       "difficulty": null,
       "legacy": {
@@ -239260,7 +239413,8 @@
       "wrong": [
         "太阳",
         "大山",
-        "石头"
+        "石头",
+        "房子"
       ],
       "difficulty": null,
       "legacy": {
@@ -239281,7 +239435,8 @@
       "wrong": [
         "月儿",
         "白云",
-        "红花"
+        "红花",
+        "太阳"
       ],
       "difficulty": null,
       "legacy": {
@@ -239302,7 +239457,8 @@
       "wrong": [
         "花",
         "草",
-        "山"
+        "山",
+        "树"
       ],
       "difficulty": null,
       "legacy": {
@@ -239323,7 +239479,8 @@
       "wrong": [
         "云",
         "天",
-        "山"
+        "山",
+        "草"
       ],
       "difficulty": null,
       "legacy": {
@@ -239344,7 +239501,8 @@
       "wrong": [
         "日",
         "月",
-        "山"
+        "山",
+        "水"
       ],
       "difficulty": null,
       "legacy": {
@@ -239389,7 +239547,8 @@
       "wrong": [
         "qíng",
         "qǐng",
-        "qìng"
+        "qìng",
+        "jīng"
       ],
       "difficulty": null,
       "legacy": {
@@ -239458,7 +239617,8 @@
       "wrong": [
         "友",
         "有",
-        "用"
+        "用",
+        "左"
       ],
       "difficulty": null,
       "legacy": {
@@ -240182,7 +240342,8 @@
       "wrong": [
         "三",
         "伞",
-        "闪"
+        "闪",
+        "出"
       ],
       "difficulty": null,
       "legacy": {
@@ -240203,7 +240364,8 @@
       "wrong": [
         "山",
         "伞",
-        "闪"
+        "闪",
+        "二"
       ],
       "difficulty": null,
       "legacy": {
@@ -240224,7 +240386,8 @@
       "wrong": [
         "是",
         "十",
-        "事"
+        "事",
+        "西"
       ],
       "difficulty": null,
       "legacy": {
@@ -240245,7 +240408,8 @@
       "wrong": [
         "四",
         "是",
-        "事"
+        "事",
+        "千"
       ],
       "difficulty": null,
       "legacy": {
@@ -240266,7 +240430,8 @@
       "wrong": [
         "四",
         "十",
-        "什"
+        "什",
+        "时"
       ],
       "difficulty": null,
       "legacy": {
@@ -240287,7 +240452,8 @@
       "wrong": [
         "数",
         "树",
-        "山"
+        "山",
+        "画"
       ],
       "difficulty": null,
       "legacy": {
@@ -240308,7 +240474,8 @@
       "wrong": [
         "次",
         "尺",
-        "迟"
+        "迟",
+        "叫"
       ],
       "difficulty": null,
       "legacy": {
@@ -240329,7 +240496,8 @@
       "wrong": [
         "早",
         "造",
-        "皂"
+        "皂",
+        "花"
       ],
       "difficulty": null,
       "legacy": {
@@ -240350,7 +240518,8 @@
       "wrong": [
         "处",
         "树",
-        "书"
+        "书",
+        "山"
       ],
       "difficulty": null,
       "legacy": {
@@ -240371,7 +240540,8 @@
       "wrong": [
         "种",
         "总",
-        "早"
+        "早",
+        "口"
       ],
       "difficulty": null,
       "legacy": {
@@ -240392,7 +240562,8 @@
       "wrong": [
         "身",
         "什",
-        "森"
+        "森",
+        "牛"
       ],
       "difficulty": null,
       "legacy": {
@@ -240413,7 +240584,8 @@
       "wrong": [
         "生",
         "森",
-        "升"
+        "升",
+        "自"
       ],
       "difficulty": null,
       "legacy": {
@@ -240434,7 +240606,8 @@
       "wrong": [
         "心",
         "新",
-        "近"
+        "近",
+        "早"
       ],
       "difficulty": null,
       "legacy": {
@@ -240455,7 +240628,8 @@
       "wrong": [
         "星",
         "兴",
-        "行"
+        "行",
+        "思"
       ],
       "difficulty": null,
       "legacy": {
@@ -240476,7 +240650,8 @@
       "wrong": [
         "铃",
         "里",
-        "力"
+        "力",
+        "森"
       ],
       "difficulty": null,
       "legacy": {
@@ -240497,7 +240672,8 @@
       "wrong": [
         "林",
         "领",
-        "力"
+        "力",
+        "铅"
       ],
       "difficulty": null,
       "legacy": {
@@ -240518,7 +240694,8 @@
       "wrong": [
         "李",
         "里",
-        "立"
+        "立",
+        "他"
       ],
       "difficulty": null,
       "legacy": {
@@ -240539,7 +240716,8 @@
       "wrong": [
         "你",
         "立",
-        "力"
+        "力",
+        "林"
       ],
       "difficulty": null,
       "legacy": {
@@ -240560,7 +240738,8 @@
       "wrong": [
         "南",
         "男",
-        "来"
+        "来",
+        "莲"
       ],
       "difficulty": null,
       "legacy": {
@@ -240581,7 +240760,8 @@
       "wrong": [
         "蓝",
         "那",
-        "奶"
+        "奶",
+        "里"
       ],
       "difficulty": null,
       "legacy": {
@@ -240602,7 +240782,8 @@
       "wrong": [
         "流",
         "柳",
-        "六"
+        "六",
+        "生"
       ],
       "difficulty": null,
       "legacy": {
@@ -240623,7 +240804,8 @@
       "wrong": [
         "牛",
         "柳",
-        "六"
+        "六",
+        "河"
       ],
       "difficulty": null,
       "legacy": {
@@ -240644,7 +240826,8 @@
       "wrong": [
         "来",
         "蓝",
-        "里"
+        "里",
+        "妹"
       ],
       "difficulty": null,
       "legacy": {
@@ -240665,7 +240848,8 @@
       "wrong": [
         "奶",
         "蓝",
-        "南"
+        "南",
+        "米"
       ],
       "difficulty": null,
       "legacy": {
@@ -240686,7 +240870,8 @@
       "wrong": [
         "yī",
         "yí",
-        "yì"
+        "yì",
+        "jǐ"
       ],
       "difficulty": null,
       "legacy": {
