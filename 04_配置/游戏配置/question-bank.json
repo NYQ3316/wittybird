@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "bankVersion": "2026-12-10.8",
+  "bankVersion": "2026-12-10.10",
   "questions": [
     {
       "id": 1,
@@ -255832,6 +255832,5779 @@
         "公顷",
         "亩",
         "平方公里"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10023,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "中国科学家",
+      "type": "single",
+      "stem": "我国第一位进入太空的航天员是谁？",
+      "correct": [
+        "杨利伟"
+      ],
+      "wrong": [
+        "钱学森",
+        "袁隆平",
+        "李四光",
+        "邓稼先"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10024,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "中国科学家",
+      "type": "multi",
+      "stem": "下面什么是我国著名的科学家？",
+      "correct": [
+        "袁隆平",
+        "钱学森"
+      ],
+      "wrong": [
+        "安徒生",
+        "贝多芬",
+        "莎士比亚",
+        "梵高"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10025,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "中国科学家",
+      "type": "multi",
+      "stem": "下面什么科学家研究过水稻或地质？",
+      "correct": [
+        "袁隆平",
+        "李四光"
+      ],
+      "wrong": [
+        "爱迪生",
+        "牛顿",
+        "达尔文",
+        "诺贝尔"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10026,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "中国科学家",
+      "type": "multi",
+      "stem": "下面什么科学家为我国的国防和航天事业工作过？",
+      "correct": [
+        "钱学森",
+        "邓稼先"
+      ],
+      "wrong": [
+        "袁隆平",
+        "李四光",
+        "屠呦呦",
+        "爱迪生"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10027,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "人体与健康",
+      "type": "multi",
+      "stem": "下面什么习惯有利于身体健康？",
+      "correct": [
+        "早睡早起",
+        "按时吃饭"
+      ],
+      "wrong": [
+        "暴饮暴食",
+        "熬夜",
+        "吸烟",
+        "挑食"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10028,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "人体与健康",
+      "type": "multi",
+      "stem": "下面什么食物富含蛋白质？",
+      "correct": [
+        "鸡蛋",
+        "牛奶"
+      ],
+      "wrong": [
+        "白糖",
+        "食用油",
+        "白米饭",
+        "白开水"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10029,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "人体与健康",
+      "type": "multi",
+      "stem": "下面什么做法能保护视力？",
+      "correct": [
+        "看书写字坐正",
+        "定时远眺休息"
+      ],
+      "wrong": [
+        "躺着看书",
+        "长时间看手机",
+        "在昏暗灯光下看书",
+        "用手揉眼睛"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10030,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "人体器官",
+      "type": "multi",
+      "stem": "下面什么器官属于消化系统？",
+      "correct": [
+        "胃",
+        "小肠"
+      ],
+      "wrong": [
+        "肺",
+        "心脏",
+        "大脑",
+        "肾"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10031,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "人体器官",
+      "type": "multi",
+      "stem": "下面什么器官属于呼吸系统？",
+      "correct": [
+        "肺",
+        "气管"
+      ],
+      "wrong": [
+        "胃",
+        "心脏",
+        "肝",
+        "肾"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10032,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "人体器官",
+      "type": "multi",
+      "stem": "下面什么器官属于感觉器官？",
+      "correct": [
+        "眼睛",
+        "耳朵"
+      ],
+      "wrong": [
+        "胃",
+        "肺",
+        "心脏",
+        "肝"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10033,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "人体系统",
+      "type": "single",
+      "stem": "心脏属于什么系统？",
+      "correct": [
+        "循环系统"
+      ],
+      "wrong": [
+        "消化系统",
+        "呼吸系统",
+        "神经系统",
+        "运动系统"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10034,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "人体系统",
+      "type": "single",
+      "stem": "胃属于什么系统？",
+      "correct": [
+        "消化系统"
+      ],
+      "wrong": [
+        "循环系统",
+        "呼吸系统",
+        "神经系统",
+        "运动系统"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10035,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "人体系统",
+      "type": "single",
+      "stem": "肺属于什么系统？",
+      "correct": [
+        "呼吸系统"
+      ],
+      "wrong": [
+        "消化系统",
+        "循环系统",
+        "神经系统",
+        "运动系统"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10036,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "人体系统",
+      "type": "single",
+      "stem": "大脑属于什么系统？",
+      "correct": [
+        "神经系统"
+      ],
+      "wrong": [
+        "消化系统",
+        "呼吸系统",
+        "循环系统",
+        "运动系统"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10037,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "人体系统",
+      "type": "single",
+      "stem": "骨骼和肌肉属于什么系统？",
+      "correct": [
+        "运动系统"
+      ],
+      "wrong": [
+        "消化系统",
+        "呼吸系统",
+        "循环系统",
+        "神经系统"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10038,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "人体系统",
+      "type": "single",
+      "stem": "肾属于什么系统？",
+      "correct": [
+        "泌尿系统"
+      ],
+      "wrong": [
+        "消化系统",
+        "呼吸系统",
+        "循环系统",
+        "运动系统"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10039,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "光与声音",
+      "type": "single",
+      "stem": "声音是由物体什么产生的？",
+      "correct": [
+        "振动"
+      ],
+      "wrong": [
+        "发光",
+        "发热",
+        "移动",
+        "变形"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10040,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "光与声音",
+      "type": "single",
+      "stem": "光在什么物质中传播得最快？",
+      "correct": [
+        "真空"
+      ],
+      "wrong": [
+        "空气",
+        "水",
+        "玻璃",
+        "钢铁"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10041,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "光与声音",
+      "type": "single",
+      "stem": "声音的音调由什么决定？",
+      "correct": [
+        "振动的快慢"
+      ],
+      "wrong": [
+        "振动的幅度",
+        "物体的颜色",
+        "物体的形状",
+        "物体的重量"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10042,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "光与声音",
+      "type": "single",
+      "stem": "声音的响度由什么决定？",
+      "correct": [
+        "振动的幅度"
+      ],
+      "wrong": [
+        "振动的快慢",
+        "物体的颜色",
+        "物体的形状",
+        "物体的重量"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10043,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "光与声音",
+      "type": "single",
+      "stem": "镜子能成像是因为光发生了？",
+      "correct": [
+        "反射"
+      ],
+      "wrong": [
+        "折射",
+        "吸收",
+        "分解",
+        "直线传播"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10044,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "光与声音",
+      "type": "single",
+      "stem": "雾天看不清远处，是因为光被空气？",
+      "correct": [
+        "散射"
+      ],
+      "wrong": [
+        "反射",
+        "折射",
+        "吸收",
+        "分解"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10045,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "光与声音",
+      "type": "multi",
+      "stem": "下面什么是自然光源？",
+      "correct": [
+        "太阳",
+        "闪电"
+      ],
+      "wrong": [
+        "电灯",
+        "蜡烛",
+        "手电筒",
+        "电视屏幕"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10046,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "光与声音",
+      "type": "multi",
+      "stem": "下面什么声音属于噪声？",
+      "correct": [
+        "汽车鸣笛",
+        "工地敲打声"
+      ],
+      "wrong": [
+        "鸟叫声",
+        "钢琴声",
+        "上课铃声",
+        "妈妈说话的声音"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10047,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "光源与镜子",
+      "type": "multi",
+      "stem": "下面什么是人造光源？",
+      "correct": [
+        "电灯",
+        "手电筒"
+      ],
+      "wrong": [
+        "太阳",
+        "月亮",
+        "星星",
+        "萤火虫"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10048,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "光源与镜子",
+      "type": "multi",
+      "stem": "下面什么做法能让房间变得更亮？",
+      "correct": [
+        "把窗帘拉开",
+        "把墙壁刷成白色"
+      ],
+      "wrong": [
+        "把电灯关掉",
+        "拉上厚窗帘",
+        "把墙壁刷成黑色",
+        "用黑布把台灯罩住"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10049,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "光源与镜子",
+      "type": "multi",
+      "stem": "下面什么用到了平面镜？",
+      "correct": [
+        "穿衣镜",
+        "潜望镜"
+      ],
+      "wrong": [
+        "放大镜",
+        "三棱镜",
+        "近视镜",
+        "显微镜"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10050,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "光现象",
+      "type": "single",
+      "stem": "阳光下树影的形状和什么有关？",
+      "correct": [
+        "物体的轮廓"
+      ],
+      "wrong": [
+        "物体的颜色",
+        "物体的重量",
+        "物体的温度",
+        "物体的气味"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10051,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "光现象",
+      "type": "multi",
+      "stem": "下面什么现象中光被物体挡住了？",
+      "correct": [
+        "树的影子",
+        "日食"
+      ],
+      "wrong": [
+        "镜子里的人影",
+        "筷子在水里看起来弯了",
+        "彩虹挂在天空",
+        "水面映出倒影"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10052,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "光现象",
+      "type": "multi",
+      "stem": "下面什么现象是光的折射？",
+      "correct": [
+        "筷子插进水里看起来弯了",
+        "池水看起来比实际浅"
+      ],
+      "wrong": [
+        "镜子照出人影",
+        "水面映出倒影",
+        "影子的形成",
+        "小孔成像"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10053,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "光现象",
+      "type": "multi",
+      "stem": "下面什么现象说明光沿直线传播？",
+      "correct": [
+        "影子的形成",
+        "小孔成像"
+      ],
+      "wrong": [
+        "镜子照出人影",
+        "水面映出倒影",
+        "彩虹的形成",
+        "筷子在水里看起来弯了"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10054,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "鲫鱼属于什么动物？",
+      "correct": [
+        "鱼类"
+      ],
+      "wrong": [
+        "哺乳动物",
+        "鸟类",
+        "爬行动物",
+        "两栖动物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10055,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "麻雀属于什么动物？",
+      "correct": [
+        "鸟类"
+      ],
+      "wrong": [
+        "哺乳动物",
+        "鱼类",
+        "爬行动物",
+        "两栖动物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10056,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "蛇属于什么动物？",
+      "correct": [
+        "爬行动物"
+      ],
+      "wrong": [
+        "哺乳动物",
+        "鸟类",
+        "鱼类",
+        "两栖动物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10057,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "猫属于什么动物？",
+      "correct": [
+        "哺乳动物"
+      ],
+      "wrong": [
+        "鸟类",
+        "鱼类",
+        "爬行动物",
+        "两栖动物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10058,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "蜻蜓属于什么动物？",
+      "correct": [
+        "昆虫"
+      ],
+      "wrong": [
+        "哺乳动物",
+        "鸟类",
+        "鱼类",
+        "爬行动物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10059,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "乌龟属于什么动物？",
+      "correct": [
+        "爬行动物"
+      ],
+      "wrong": [
+        "哺乳动物",
+        "鸟类",
+        "鱼类",
+        "两栖动物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10060,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "力与运动",
+      "type": "multi",
+      "stem": "下面什么做法能增大摩擦力？",
+      "correct": [
+        "鞋底刻花纹",
+        "用力压紧物体"
+      ],
+      "wrong": [
+        "给链条加润滑油",
+        "用滚动代替滑动",
+        "给门轴上油",
+        "把地面打磨光滑"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10061,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "力与运动",
+      "type": "multi",
+      "stem": "下面什么做法能减小摩擦力？",
+      "correct": [
+        "给链条加润滑油",
+        "用滚动代替滑动"
+      ],
+      "wrong": [
+        "鞋底刻花纹",
+        "用力压紧物体",
+        "轮胎做成有纹路",
+        "在手上搓沙子"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10062,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "力与运动",
+      "type": "multi",
+      "stem": "下面什么力不需要物体接触就能产生？",
+      "correct": [
+        "重力",
+        "磁力"
+      ],
+      "wrong": [
+        "摩擦力",
+        "弹力",
+        "推力",
+        "拉力"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10063,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物",
+      "type": "multi",
+      "stem": "下面什么动物是昆虫？",
+      "correct": [
+        "蚂蚁",
+        "蝴蝶"
+      ],
+      "wrong": [
+        "蜘蛛",
+        "蚯蚓",
+        "蜗牛",
+        "蜈蚣"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10064,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物",
+      "type": "multi",
+      "stem": "下面什么动物有羽毛？",
+      "correct": [
+        "麻雀",
+        "鸽子"
+      ],
+      "wrong": [
+        "蝙蝠",
+        "小猫",
+        "鲫鱼",
+        "青蛙"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10065,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物",
+      "type": "multi",
+      "stem": "下面什么动物是哺乳动物？",
+      "correct": [
+        "小猫",
+        "鲸鱼"
+      ],
+      "wrong": [
+        "麻雀",
+        "鲫鱼",
+        "青蛙",
+        "蝴蝶"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10066,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物世界",
+      "type": "single",
+      "stem": "下面什么动物是脊椎动物？",
+      "correct": [
+        "鲫鱼"
+      ],
+      "wrong": [
+        "蚯蚓",
+        "蜗牛",
+        "蚂蚁",
+        "蜘蛛"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10067,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物世界",
+      "type": "single",
+      "stem": "下面什么动物是无脊椎动物？",
+      "correct": [
+        "蚂蚁"
+      ],
+      "wrong": [
+        "鲫鱼",
+        "青蛙",
+        "麻雀",
+        "小猫"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10068,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物世界",
+      "type": "single",
+      "stem": "下面什么动物生活在我国的竹林里？",
+      "correct": [
+        "大熊猫"
+      ],
+      "wrong": [
+        "企鹅",
+        "骆驼",
+        "北极熊",
+        "长颈鹿"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10069,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物世界",
+      "type": "single",
+      "stem": "下面什么动物靠回声定位辨别方向？",
+      "correct": [
+        "蝙蝠"
+      ],
+      "wrong": [
+        "小猫",
+        "麻雀",
+        "鲫鱼",
+        "青蛙"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10070,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物世界",
+      "type": "single",
+      "stem": "下面什么动物能用尾巴保持平衡？",
+      "correct": [
+        "袋鼠"
+      ],
+      "wrong": [
+        "小猫",
+        "麻雀",
+        "鲫鱼",
+        "青蛙"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10071,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物世界",
+      "type": "single",
+      "stem": "下面什么动物会吐墨汁逃开危险？",
+      "correct": [
+        "章鱼"
+      ],
+      "wrong": [
+        "小猫",
+        "麻雀",
+        "鲫鱼",
+        "青蛙"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10072,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物世界",
+      "type": "multi",
+      "stem": "下面什么动物用肺呼吸？",
+      "correct": [
+        "鲸鱼",
+        "海豚"
+      ],
+      "wrong": [
+        "鲫鱼",
+        "鲤鱼",
+        "鲨鱼",
+        "金鱼"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10073,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物分类",
+      "type": "single",
+      "stem": "蝴蝶属于什么动物？",
+      "correct": [
+        "昆虫"
+      ],
+      "wrong": [
+        "哺乳动物",
+        "鸟类",
+        "鱼类",
+        "爬行动物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10074,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物分类",
+      "type": "single",
+      "stem": "鲸鱼属于什么动物？",
+      "correct": [
+        "哺乳动物"
+      ],
+      "wrong": [
+        "鸟类",
+        "鱼类",
+        "爬行动物",
+        "两栖动物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10075,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物分类",
+      "type": "single",
+      "stem": "鲤鱼属于什么动物？",
+      "correct": [
+        "鱼类"
+      ],
+      "wrong": [
+        "哺乳动物",
+        "鸟类",
+        "爬行动物",
+        "两栖动物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10076,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物分类",
+      "type": "single",
+      "stem": "鸽子属于什么动物？",
+      "correct": [
+        "鸟类"
+      ],
+      "wrong": [
+        "哺乳动物",
+        "鱼类",
+        "爬行动物",
+        "两栖动物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10077,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物分类",
+      "type": "single",
+      "stem": "鳄鱼属于什么动物？",
+      "correct": [
+        "爬行动物"
+      ],
+      "wrong": [
+        "哺乳动物",
+        "鸟类",
+        "鱼类",
+        "两栖动物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10078,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物分类",
+      "type": "single",
+      "stem": "老虎属于什么动物？",
+      "correct": [
+        "哺乳动物"
+      ],
+      "wrong": [
+        "鸟类",
+        "鱼类",
+        "爬行动物",
+        "两栖动物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10079,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物本领",
+      "type": "multi",
+      "stem": "下面什么动物秋天忙着储藏食物？",
+      "correct": [
+        "松鼠",
+        "蚂蚁"
+      ],
+      "wrong": [
+        "青蛙",
+        "蛇",
+        "麻雀",
+        "蝴蝶"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10080,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物本领",
+      "type": "multi",
+      "stem": "下面什么动物会迁徙？",
+      "correct": [
+        "大雁",
+        "燕子"
+      ],
+      "wrong": [
+        "小猫",
+        "麻雀",
+        "鲫鱼",
+        "蝴蝶"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10081,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物本领",
+      "type": "multi",
+      "stem": "下面什么动物的自我保护方式是变色？",
+      "correct": [
+        "变色龙",
+        "章鱼"
+      ],
+      "wrong": [
+        "小猫",
+        "麻雀",
+        "鲫鱼",
+        "蝴蝶"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10082,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物特征",
+      "type": "multi",
+      "stem": "下面什么动物有硬壳？",
+      "correct": [
+        "乌龟",
+        "蜗牛"
+      ],
+      "wrong": [
+        "小猫",
+        "麻雀",
+        "鲫鱼",
+        "青蛙"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10083,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物特征",
+      "type": "multi",
+      "stem": "下面什么动物没有腿？",
+      "correct": [
+        "蛇",
+        "蚯蚓"
+      ],
+      "wrong": [
+        "小猫",
+        "麻雀",
+        "青蛙",
+        "乌龟"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10084,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "动物特征",
+      "type": "multi",
+      "stem": "下面什么动物靠吃妈妈的奶长大？",
+      "correct": [
+        "鲸鱼",
+        "海豚"
+      ],
+      "wrong": [
+        "乌龟",
+        "麻雀",
+        "鲫鱼",
+        "青蛙"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10085,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "四季变化",
+      "type": "multi",
+      "stem": "下面什么现象出现在夏天？",
+      "correct": [
+        "荷花盛开",
+        "蝉在鸣叫"
+      ],
+      "wrong": [
+        "柳树发芽",
+        "树叶变黄",
+        "河水结冰",
+        "大雁南飞"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10086,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "四季变化",
+      "type": "multi",
+      "stem": "下面什么现象出现在秋天？",
+      "correct": [
+        "树叶变黄",
+        "稻谷成熟"
+      ],
+      "wrong": [
+        "柳树发芽",
+        "荷花盛开",
+        "下大雪",
+        "蝉在鸣叫"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10087,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "四季变化",
+      "type": "multi",
+      "stem": "冬天的早晨，下面什么现象很常见？",
+      "correct": [
+        "窗玻璃上结出冰花",
+        "人呼出的气变成白雾"
+      ],
+      "wrong": [
+        "荷花盛开",
+        "蝉在鸣叫",
+        "柳树发芽",
+        "稻谷成熟"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10088,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "地球与宇宙",
+      "type": "multi",
+      "stem": "下面什么天体本身能发光？",
+      "correct": [
+        "太阳",
+        "星星"
+      ],
+      "wrong": [
+        "地球",
+        "月亮",
+        "火星",
+        "木星"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10089,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "地球与宇宙",
+      "type": "multi",
+      "stem": "下面什么现象与地球公转有关？",
+      "correct": [
+        "四季变化",
+        "昼夜长短变化"
+      ],
+      "wrong": [
+        "昼夜交替",
+        "潮涨潮落",
+        "月相变化",
+        "日食"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10090,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "地球与宇宙",
+      "type": "multi",
+      "stem": "下面什么属于太阳系的行星？",
+      "correct": [
+        "地球",
+        "火星"
+      ],
+      "wrong": [
+        "太阳",
+        "月亮",
+        "北极星",
+        "银河系"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10091,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "声音与光",
+      "type": "multi",
+      "stem": "下面什么材料能隔音？",
+      "correct": [
+        "棉布",
+        "泡沫板"
+      ],
+      "wrong": [
+        "铁板",
+        "玻璃",
+        "铝箔",
+        "铜片"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10092,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "声音与光",
+      "type": "multi",
+      "stem": "下面什么现象与声音有关？",
+      "correct": [
+        "回声",
+        "雷声"
+      ],
+      "wrong": [
+        "彩虹",
+        "影子",
+        "倒影",
+        "日食"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10093,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "声音与光",
+      "type": "multi",
+      "stem": "下面什么物质能传播声音？",
+      "correct": [
+        "空气",
+        "水"
+      ],
+      "wrong": [
+        "真空",
+        "太空",
+        "月球表面",
+        "密封的真空瓶"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10094,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "外国科学家",
+      "type": "multi",
+      "stem": "下面什么科学家提出过日心说或进化论？",
+      "correct": [
+        "哥白尼",
+        "达尔文"
+      ],
+      "wrong": [
+        "爱迪生",
+        "诺贝尔",
+        "法拉第",
+        "巴斯德"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10095,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "外国科学家",
+      "type": "multi",
+      "stem": "下面什么科学家和电有关？",
+      "correct": [
+        "爱迪生",
+        "法拉第"
+      ],
+      "wrong": [
+        "达尔文",
+        "巴斯德",
+        "哥白尼",
+        "诺贝尔"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10096,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "外国科学家",
+      "type": "multi",
+      "stem": "下面什么发明属于爱迪生的贡献？",
+      "correct": [
+        "电灯",
+        "留声机"
+      ],
+      "wrong": [
+        "电话",
+        "飞机",
+        "蒸汽机",
+        "望远镜"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10097,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "天气现象",
+      "type": "multi",
+      "stem": "下面什么天气现象和温度低有关？",
+      "correct": [
+        "结冰",
+        "下霜"
+      ],
+      "wrong": [
+        "彩虹",
+        "雷电",
+        "大风",
+        "大雾"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10098,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "天气现象",
+      "type": "multi",
+      "stem": "下面什么天气要减少户外活动？",
+      "correct": [
+        "暴雨",
+        "沙尘暴"
+      ],
+      "wrong": [
+        "晴天",
+        "多云",
+        "微风",
+        "阴天"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10099,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "天气现象",
+      "type": "multi",
+      "stem": "下面什么天气现象能见度很低？",
+      "correct": [
+        "大雾",
+        "沙尘暴"
+      ],
+      "wrong": [
+        "晴天",
+        "多云",
+        "微风",
+        "小雪"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10100,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "实验器材",
+      "type": "multi",
+      "stem": "下面什么器材用来测量？",
+      "correct": [
+        "温度计",
+        "天平"
+      ],
+      "wrong": [
+        "试管",
+        "烧杯",
+        "酒精灯",
+        "显微镜"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10101,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "实验器材",
+      "type": "multi",
+      "stem": "下面什么器材用来加热？",
+      "correct": [
+        "酒精灯",
+        "电热板"
+      ],
+      "wrong": [
+        "量筒",
+        "天平",
+        "显微镜",
+        "放大镜"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10102,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "实验器材",
+      "type": "multi",
+      "stem": "下面什么器材用来观察微小物体？",
+      "correct": [
+        "显微镜",
+        "放大镜"
+      ],
+      "wrong": [
+        "量筒",
+        "天平",
+        "酒精灯",
+        "烧杯"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10103,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "导体绝缘",
+      "type": "single",
+      "stem": "铜丝属于什么？",
+      "correct": [
+        "导体"
+      ],
+      "wrong": [
+        "绝缘体",
+        "半导体",
+        "超导体",
+        "磁体"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10104,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "导体绝缘",
+      "type": "single",
+      "stem": "塑料属于什么？",
+      "correct": [
+        "绝缘体"
+      ],
+      "wrong": [
+        "导体",
+        "半导体",
+        "超导体",
+        "磁体"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10105,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "导体绝缘",
+      "type": "single",
+      "stem": "干木条属于什么？",
+      "correct": [
+        "绝缘体"
+      ],
+      "wrong": [
+        "导体",
+        "半导体",
+        "超导体",
+        "磁体"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10106,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "导体绝缘",
+      "type": "single",
+      "stem": "铁钉属于什么？",
+      "correct": [
+        "导体"
+      ],
+      "wrong": [
+        "绝缘体",
+        "半导体",
+        "超导体",
+        "磁体"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10107,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "导体绝缘",
+      "type": "single",
+      "stem": "玻璃属于什么？",
+      "correct": [
+        "绝缘体"
+      ],
+      "wrong": [
+        "导体",
+        "半导体",
+        "超导体",
+        "磁体"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10108,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "导体绝缘",
+      "type": "single",
+      "stem": "人体属于什么？",
+      "correct": [
+        "导体"
+      ],
+      "wrong": [
+        "绝缘体",
+        "半导体",
+        "超导体",
+        "磁体"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10109,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "导体绝缘",
+      "type": "multi",
+      "stem": "下面什么材料适合做电线外皮？",
+      "correct": [
+        "塑料",
+        "橡胶"
+      ],
+      "wrong": [
+        "铜",
+        "铁",
+        "铝",
+        "银"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10110,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "植物",
+      "type": "multi",
+      "stem": "下面什么属于植物生长必需的条件？",
+      "correct": [
+        "阳光",
+        "水分"
+      ],
+      "wrong": [
+        "石头",
+        "塑料",
+        "铁钉",
+        "玻璃"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10111,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "植物",
+      "type": "multi",
+      "stem": "下面什么植物的种子靠风传播？",
+      "correct": [
+        "蒲公英",
+        "柳树"
+      ],
+      "wrong": [
+        "苍耳",
+        "黄豆",
+        "花生",
+        "南瓜"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10112,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "植物",
+      "type": "multi",
+      "stem": "下面什么植物生长在水里？",
+      "correct": [
+        "荷花",
+        "水稻"
+      ],
+      "wrong": [
+        "小麦",
+        "玉米",
+        "大豆",
+        "棉花"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10113,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "植物器官",
+      "type": "multi",
+      "stem": "下面什么器官长在植物的地上部分？",
+      "correct": [
+        "茎",
+        "叶"
+      ],
+      "wrong": [
+        "根",
+        "根毛",
+        "土壤",
+        "石块"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10114,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "植物器官",
+      "type": "multi",
+      "stem": "下面什么和植物的繁殖有关？",
+      "correct": [
+        "花",
+        "种子"
+      ],
+      "wrong": [
+        "根",
+        "茎",
+        "叶",
+        "土壤"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10115,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "植物器官",
+      "type": "multi",
+      "stem": "下面什么属于植物的繁殖器官？",
+      "correct": [
+        "花",
+        "果实"
+      ],
+      "wrong": [
+        "根",
+        "茎",
+        "叶",
+        "根毛"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10116,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "植物生长",
+      "type": "multi",
+      "stem": "下面什么属于植物的生长过程？",
+      "correct": [
+        "发芽",
+        "开花"
+      ],
+      "wrong": [
+        "下雪",
+        "刮风",
+        "地震",
+        "火山喷发"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10117,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "植物生长",
+      "type": "multi",
+      "stem": "下面什么变化说明植物在生长？",
+      "correct": [
+        "长高",
+        "长出新叶"
+      ],
+      "wrong": [
+        "花朵枯死",
+        "被虫咬",
+        "被折断",
+        "被拔起"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10118,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "植物生长",
+      "type": "multi",
+      "stem": "下面什么能帮助植物传播种子？",
+      "correct": [
+        "风",
+        "动物"
+      ],
+      "wrong": [
+        "石头",
+        "塑料",
+        "铁钉",
+        "玻璃"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10119,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "水与空气",
+      "type": "multi",
+      "stem": "下面什么方法能加快水蒸发？",
+      "correct": [
+        "把水放在通风处",
+        "把水摊开增大表面积"
+      ],
+      "wrong": [
+        "把水装进密封瓶",
+        "盖上盖子",
+        "放进冰箱",
+        "放在阴凉处"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10120,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "水与空气",
+      "type": "multi",
+      "stem": "下面什么气体是空气的主要成分？",
+      "correct": [
+        "氮气",
+        "氧气"
+      ],
+      "wrong": [
+        "二氧化碳",
+        "氢气",
+        "氦气",
+        "一氧化碳"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10121,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "水与空气",
+      "type": "multi",
+      "stem": "下面什么属于节约用水的做法？",
+      "correct": [
+        "随手关水龙头",
+        "用洗菜水浇花"
+      ],
+      "wrong": [
+        "长时间开着水龙头",
+        "用流水洗碗",
+        "用水冲地",
+        "洗澡时一直放水"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10122,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "热与能量",
+      "type": "multi",
+      "stem": "下面什么材料是热的良导体？",
+      "correct": [
+        "铁",
+        "铜"
+      ],
+      "wrong": [
+        "木头",
+        "塑料",
+        "棉布",
+        "泡沫"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10123,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "热与能量",
+      "type": "multi",
+      "stem": "下面什么材料是热的不良导体？",
+      "correct": [
+        "木头",
+        "塑料"
+      ],
+      "wrong": [
+        "铁",
+        "铜",
+        "铝",
+        "银"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10124,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "热与能量",
+      "type": "multi",
+      "stem": "下面什么做法能保温？",
+      "correct": [
+        "给杯子加杯套",
+        "把冰棍放进保温箱"
+      ],
+      "wrong": [
+        "把热水倒进铁盆",
+        "用扇子扇热水",
+        "把冰棍放在阳光下",
+        "把热水放在通风处"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10125,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "物态变化",
+      "type": "multi",
+      "stem": "下面什么属于吸热的现象？",
+      "correct": [
+        "冰化成水",
+        "水变成水蒸气"
+      ],
+      "wrong": [
+        "水结成冰",
+        "水蒸气变成水",
+        "水蒸气直接变成冰",
+        "露水形成"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10126,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "物态变化",
+      "type": "multi",
+      "stem": "下面什么属于放热的现象？",
+      "correct": [
+        "水结成冰",
+        "水蒸气遇冷变成水"
+      ],
+      "wrong": [
+        "冰化成水",
+        "水变成水蒸气",
+        "冰直接变成气体",
+        "湿衣服晾干"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10127,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "物态变化",
+      "type": "multi",
+      "stem": "下面什么现象是水的三态变化？",
+      "correct": [
+        "结冰",
+        "蒸发"
+      ],
+      "wrong": [
+        "木柴燃烧",
+        "铁钉生锈",
+        "糖溶解在水里",
+        "纸被撕碎"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10128,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "物质状态",
+      "type": "single",
+      "stem": "水属于什么状态？",
+      "correct": [
+        "液体"
+      ],
+      "wrong": [
+        "固体",
+        "气体",
+        "等离子体",
+        "混合物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10129,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "物质状态",
+      "type": "single",
+      "stem": "冰属于什么状态？",
+      "correct": [
+        "固体"
+      ],
+      "wrong": [
+        "液体",
+        "气体",
+        "等离子体",
+        "混合物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10130,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "物质状态",
+      "type": "single",
+      "stem": "水蒸气属于什么状态？",
+      "correct": [
+        "气体"
+      ],
+      "wrong": [
+        "固体",
+        "液体",
+        "等离子体",
+        "混合物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10131,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "物质状态",
+      "type": "single",
+      "stem": "食盐属于什么状态？",
+      "correct": [
+        "固体"
+      ],
+      "wrong": [
+        "液体",
+        "气体",
+        "等离子体",
+        "混合物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10132,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "物质状态",
+      "type": "single",
+      "stem": "食用油属于什么状态？",
+      "correct": [
+        "液体"
+      ],
+      "wrong": [
+        "固体",
+        "气体",
+        "等离子体",
+        "混合物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10133,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "物质状态",
+      "type": "single",
+      "stem": "空气属于什么状态？",
+      "correct": [
+        "气体"
+      ],
+      "wrong": [
+        "固体",
+        "液体",
+        "等离子体",
+        "混合物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10134,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "物质的性质",
+      "type": "multi",
+      "stem": "下面什么变化是可逆的？",
+      "correct": [
+        "水结成冰",
+        "冰化成水"
+      ],
+      "wrong": [
+        "木柴烧成灰",
+        "铁钉生锈",
+        "纸被点燃",
+        "食物变质"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10135,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "物质的性质",
+      "type": "multi",
+      "stem": "下面什么变化产生了新物质？",
+      "correct": [
+        "木柴燃烧",
+        "铁钉生锈"
+      ],
+      "wrong": [
+        "冰化成水",
+        "水变成水蒸气",
+        "糖溶解在水里",
+        "玻璃被敲碎"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10136,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "物质的性质",
+      "type": "multi",
+      "stem": "下面什么方法能把混合物分开？",
+      "correct": [
+        "用筛子筛沙子和石子",
+        "用过滤的方法分离沙和水"
+      ],
+      "wrong": [
+        "把糖放进水里",
+        "把盐放进水里",
+        "给水加热",
+        "用勺子搅拌水"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10137,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "电与磁",
+      "type": "multi",
+      "stem": "下面什么材料能被磁铁吸引？",
+      "correct": [
+        "铁钉",
+        "回形针"
+      ],
+      "wrong": [
+        "铜丝",
+        "铝箔",
+        "塑料尺",
+        "木棒"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10138,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "电与磁",
+      "type": "multi",
+      "stem": "下面什么电器用到电磁铁？",
+      "correct": [
+        "电铃",
+        "电动机"
+      ],
+      "wrong": [
+        "手电筒",
+        "白炽灯",
+        "电热壶",
+        "电饭锅"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10139,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "科学家贡献",
+      "type": "multi",
+      "stem": "下面什么科学家和电灯或电磁感应有关？",
+      "correct": [
+        "爱迪生",
+        "法拉第"
+      ],
+      "wrong": [
+        "袁隆平",
+        "屠呦呦",
+        "李四光",
+        "达尔文"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10140,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "科学家贡献",
+      "type": "multi",
+      "stem": "下面什么科学家的贡献和医药健康有关？",
+      "correct": [
+        "屠呦呦",
+        "巴斯德"
+      ],
+      "wrong": [
+        "牛顿",
+        "哥白尼",
+        "爱迪生",
+        "钱学森"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10141,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "科学家贡献",
+      "type": "multi",
+      "stem": "下面什么科学家的研究和太空或地球有关？",
+      "correct": [
+        "哥白尼",
+        "伽利略"
+      ],
+      "wrong": [
+        "袁隆平",
+        "屠呦呦",
+        "巴斯德",
+        "诺贝尔"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10142,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "能源与资源",
+      "type": "single",
+      "stem": "煤属于什么能源？",
+      "correct": [
+        "不可再生能源"
+      ],
+      "wrong": [
+        "可再生能源",
+        "新能源",
+        "清洁能源",
+        "二次能源"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10143,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "能源与资源",
+      "type": "single",
+      "stem": "太阳能属于什么能源？",
+      "correct": [
+        "可再生能源"
+      ],
+      "wrong": [
+        "不可再生能源",
+        "化石能源",
+        "二次能源",
+        "污染能源"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10144,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "能源与资源",
+      "type": "single",
+      "stem": "风能属于什么能源？",
+      "correct": [
+        "可再生能源"
+      ],
+      "wrong": [
+        "不可再生能源",
+        "化石能源",
+        "二次能源",
+        "污染能源"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10145,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "能源与资源",
+      "type": "single",
+      "stem": "石油属于什么能源？",
+      "correct": [
+        "不可再生能源"
+      ],
+      "wrong": [
+        "可再生能源",
+        "新能源",
+        "清洁能源",
+        "二次能源"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10146,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "能源与资源",
+      "type": "single",
+      "stem": "天然气属于什么能源？",
+      "correct": [
+        "不可再生能源"
+      ],
+      "wrong": [
+        "可再生能源",
+        "新能源",
+        "清洁能源",
+        "二次能源"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10147,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "能源与资源",
+      "type": "single",
+      "stem": "水力发电利用的是什么能源？",
+      "correct": [
+        "水能"
+      ],
+      "wrong": [
+        "煤",
+        "石油",
+        "天然气",
+        "核能"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10148,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "能源与资源",
+      "type": "multi",
+      "stem": "下面什么属于清洁能源？",
+      "correct": [
+        "太阳能",
+        "风能"
+      ],
+      "wrong": [
+        "煤",
+        "石油",
+        "天然气",
+        "汽油"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10149,
+      "grade": 3,
+      "subject": "science",
+      "knowledge": "能源与资源",
+      "type": "multi",
+      "stem": "下面什么做法有利于节约能源？",
+      "correct": [
+        "随手关灯",
+        "出行多坐公交"
+      ],
+      "wrong": [
+        "长时间开空调",
+        "白天开灯",
+        "用大功率电器",
+        "电器待机不关"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10150,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "习惯养成",
+      "type": "single",
+      "stem": "每天按时睡觉、按时起床，这是养成了什么好习惯？",
+      "correct": [
+        "作息规律"
+      ],
+      "wrong": [
+        "挑食偏食",
+        "熬夜看电视",
+        "随地吐痰",
+        "乱扔垃圾"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10151,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "习惯养成",
+      "type": "multi",
+      "stem": "下面什么做法有利于养成良好的学习习惯？",
+      "correct": [
+        "课前先预习",
+        "按时完成作业"
+      ],
+      "wrong": [
+        "边写作业边看电视",
+        "上课时开小差",
+        "作业抄同学的",
+        "遇到难题就放弃"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10152,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "习惯养成",
+      "type": "multi",
+      "stem": "下面什么做法能让人做事不拖拉？",
+      "correct": [
+        "先做最重要的事",
+        "给任务定个完成时间"
+      ],
+      "wrong": [
+        "一直推到最后一天",
+        "一边做事一边玩",
+        "把作业留到开学前",
+        "想到什么做什么"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10153,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "习惯养成",
+      "type": "multi",
+      "stem": "下面什么是有始有终的表现？",
+      "correct": [
+        "把一本书认真读完",
+        "坚持把一套动作练完"
+      ],
+      "wrong": [
+        "做一半就换别的",
+        "遇到困难就放弃",
+        "作业只写一半",
+        "报名后就不再参加"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10154,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "交通规则",
+      "type": "multi",
+      "stem": "下面什么行为是遵守交通规则的表现？",
+      "correct": [
+        "红灯停、绿灯行",
+        "过马路走人行横道"
+      ],
+      "wrong": [
+        "翻越马路护栏",
+        "在马路上追逐打闹",
+        "骑车带人",
+        "边走边看手机"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10155,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "交通规则",
+      "type": "multi",
+      "stem": "乘坐公交车时，下面什么做法是对的？",
+      "correct": [
+        "抓好扶手站稳",
+        "先下后上按顺序"
+      ],
+      "wrong": [
+        "把头伸出窗外",
+        "在车厢里追逐",
+        "抢占司机旁边的位置",
+        "车没停稳就往下跳"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10156,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "交通规则",
+      "type": "multi",
+      "stem": "在马路上行走时，下面什么做法能保护自己？",
+      "correct": [
+        "走人行道",
+        "过马路看信号灯"
+      ],
+      "wrong": [
+        "在车流中穿行",
+        "边走边戴耳机听歌",
+        "从停着的车头前突然跑出",
+        "追着汽车跑"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10157,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "传统美德",
+      "type": "multi",
+      "stem": "下面什么属于中华民族的传统美德？",
+      "correct": [
+        "孝敬父母",
+        "勤俭节约"
+      ],
+      "wrong": [
+        "浪费粮食",
+        "说谎骗人",
+        "攀比炫耀",
+        "欺负弱小"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10158,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "传统美德",
+      "type": "multi",
+      "stem": "下面什么做法体现了尊老爱幼？",
+      "correct": [
+        "给爷爷奶奶捶背",
+        "扶小朋友过马路"
+      ],
+      "wrong": [
+        "抢老人的座位",
+        "嘲笑个子小的同学",
+        "对长辈大呼小叫",
+        "把弟弟推倒在地"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10159,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "传统美德",
+      "type": "multi",
+      "stem": "下面什么做法体现了勤俭节约？",
+      "correct": [
+        "旧本子背面当草稿纸",
+        "吃饭不剩饭菜"
+      ],
+      "wrong": [
+        "饭菜吃一半就倒掉",
+        "文具没用完就扔",
+        "天天买新玩具",
+        "水龙头开着不关"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10160,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "公共文明",
+      "type": "multi",
+      "stem": "在图书馆里，下面什么做法是文明的？",
+      "correct": [
+        "小声说话",
+        "把手机调成静音"
+      ],
+      "wrong": [
+        "大声聊天",
+        "边看书边吃零食",
+        "看完的书随手乱放",
+        "占了座位却一直不来"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10161,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "公共文明",
+      "type": "multi",
+      "stem": "在电影院看电影时，下面什么做法是对的？",
+      "correct": [
+        "提前关掉手机铃声",
+        "散场时把自己的垃圾带走"
+      ],
+      "wrong": [
+        "大声讨论剧情",
+        "用脚踢前排的座位",
+        "一直开闪光灯拍照",
+        "把瓜子壳扔在地上"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10162,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "公共规则",
+      "type": "multi",
+      "stem": "在车站候车时，下面什么做法符合公共规则？",
+      "correct": [
+        "按顺序排队",
+        "站在安全线以内"
+      ],
+      "wrong": [
+        "插队抢位置",
+        "翻越候车栏杆",
+        "躺在长椅上占座",
+        "大声外放音乐"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10163,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "公共规则",
+      "type": "multi",
+      "stem": "在公园游玩时，下面什么做法是对的？",
+      "correct": [
+        "垃圾扔进垃圾桶",
+        "爱护花草不采摘"
+      ],
+      "wrong": [
+        "踩踏草坪拍照",
+        "在树干上刻字",
+        "随意投喂野生动物",
+        "摘花带回家"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10164,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "公共规则",
+      "type": "multi",
+      "stem": "在医院里，下面什么做法符合规定？",
+      "correct": [
+        "保持安静",
+        "按叫号顺序就诊"
+      ],
+      "wrong": [
+        "在走廊大声打电话",
+        "随地吐痰",
+        "带宠物进病房",
+        "随手翻看别人的病历"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10165,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么属于良好的生活习惯？",
+      "correct": [
+        "早睡早起"
+      ],
+      "wrong": [
+        "边吃饭边看手机",
+        "挑食偏食",
+        "熬夜打游戏",
+        "不刷牙就睡觉"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10166,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么属于尊重他人的表现？",
+      "correct": [
+        "认真听别人把话说完"
+      ],
+      "wrong": [
+        "打断别人说话",
+        "给别人起外号",
+        "随便翻同学的书包",
+        "背后议论同学"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10167,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么属于安全自护的做法？",
+      "correct": [
+        "不跟陌生人走"
+      ],
+      "wrong": [
+        "独自去野河游泳",
+        "玩打火机",
+        "把药片当糖吃",
+        "在马路上追跑"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10168,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么属于爱护公物的行为？",
+      "correct": [
+        "看到水龙头没关好就拧紧"
+      ],
+      "wrong": [
+        "在课桌上刻字",
+        "用脚踢教室门",
+        "把公园长椅当跳板",
+        "撕图书馆的书"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10169,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么属于家庭成员应尽的责任？",
+      "correct": [
+        "主动分担家务"
+      ],
+      "wrong": [
+        "把脏衣服都扔给妈妈",
+        "乱花家里的钱",
+        "对长辈大发脾气",
+        "吃完饭碗一推就走"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10170,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "分类",
+      "type": "single",
+      "stem": "下面什么属于节约资源的行为？",
+      "correct": [
+        "洗菜的水留下来浇花"
+      ],
+      "wrong": [
+        "刷牙时水龙头一直开着",
+        "一张纸只写一个字就扔",
+        "白天也把灯全部打开",
+        "饭菜吃一半就倒掉"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10171,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "同伴交往",
+      "type": "multi",
+      "stem": "和同学发生矛盾时，下面什么做法有助于解决？",
+      "correct": [
+        "先冷静下来再沟通",
+        "站在对方的角度想一想"
+      ],
+      "wrong": [
+        "动手打人",
+        "到处说对方坏话",
+        "再也不理对方",
+        "找高年级同学来吓唬人"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10172,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "同伴交往",
+      "type": "multi",
+      "stem": "下面什么做法能交到真正的好朋友？",
+      "correct": [
+        "真诚地对待别人",
+        "朋友有困难时伸手帮忙"
+      ],
+      "wrong": [
+        "只在需要时才找对方",
+        "背后说朋友的坏话",
+        "拿别人的秘密开玩笑",
+        "比谁家更有钱"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10173,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "同伴交往",
+      "type": "multi",
+      "stem": "小组合作时，下面什么做法是对的？",
+      "correct": [
+        "认真听同学的意见",
+        "主动承担分到的任务"
+      ],
+      "wrong": [
+        "抢着一个人全做完",
+        "什么都不做只挂个名",
+        "嘲笑同学的想法",
+        "把别人的成果说成自己的"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10174,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "品德修养",
+      "type": "single",
+      "stem": "下面什么表现说明一个人有责任心？",
+      "correct": [
+        "值日时把教室打扫干净"
+      ],
+      "wrong": [
+        "值日时偷偷溜走",
+        "把任务推给别人",
+        "答应了却忘得干净",
+        "出了问题就怪别人"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10175,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "品德修养",
+      "type": "single",
+      "stem": "下面什么表现说明一个人很诚实？",
+      "correct": [
+        "打碎花盆后主动承认"
+      ],
+      "wrong": [
+        "把错事推给同学",
+        "考差了偷偷改分数",
+        "捡到钱自己花掉",
+        "专挑好听的话哄人"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10176,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "品德修养",
+      "type": "single",
+      "stem": "下面什么表现说明一个人很勇敢？",
+      "correct": [
+        "遇到困难不轻易放弃"
+      ],
+      "wrong": [
+        "欺负比自己小的同学",
+        "逞强做危险动作",
+        "在课堂上故意起哄",
+        "遇到危险不告诉大人"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10177,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "品德修养",
+      "type": "single",
+      "stem": "下面什么表现说明一个人懂礼貌？",
+      "correct": [
+        "见到老师主动问好"
+      ],
+      "wrong": [
+        "进门不敲门直接闯",
+        "打断别人说话",
+        "接过东西不说谢谢",
+        "对长辈直呼其名"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10178,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "品德修养",
+      "type": "single",
+      "stem": "下面什么表现说明一个人爱劳动？",
+      "correct": [
+        "主动擦黑板、扫地"
+      ],
+      "wrong": [
+        "值日时躲进厕所",
+        "把垃圾踢到别人桌下",
+        "让别人替自己干活",
+        "嫌脏不肯动手"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10179,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "品德修养",
+      "type": "single",
+      "stem": "下面什么表现说明一个人有爱心？",
+      "correct": [
+        "给流浪的小猫放一碗水"
+      ],
+      "wrong": [
+        "故意踩死蚂蚁",
+        "拔掉刚种下的小树",
+        "用石头打树上的鸟",
+        "把同学的书撕着玩"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10180,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "国家与文化",
+      "type": "multi",
+      "stem": "下面什么是我国的世界文化遗产？",
+      "correct": [
+        "长城",
+        "故宫"
+      ],
+      "wrong": [
+        "埃菲尔铁塔",
+        "金字塔",
+        "自由女神像",
+        "泰姬陵"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10181,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "国家与文化",
+      "type": "multi",
+      "stem": "下面什么是我国古代的四大发明？",
+      "correct": [
+        "造纸术",
+        "指南针"
+      ],
+      "wrong": [
+        "电灯",
+        "汽车",
+        "电话",
+        "蒸汽机"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10182,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "国家与文化",
+      "type": "multi",
+      "stem": "下面什么是我国特有的珍稀动物？",
+      "correct": [
+        "大熊猫",
+        "金丝猴"
+      ],
+      "wrong": [
+        "企鹅",
+        "长颈鹿",
+        "袋鼠",
+        "北极熊"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10183,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "学校与集体",
+      "type": "multi",
+      "stem": "为了让班级更好，下面什么做法是对的？",
+      "correct": [
+        "主动为班级出力",
+        "爱护班级的荣誉"
+      ],
+      "wrong": [
+        "破坏班级公物",
+        "拉帮结派排挤同学",
+        "上课故意捣乱",
+        "把班级的事当成别人的事"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10184,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "学校与集体",
+      "type": "multi",
+      "stem": "参加集体活动时，下面什么做法是对的？",
+      "correct": [
+        "遵守活动的规则",
+        "和同学互相配合"
+      ],
+      "wrong": [
+        "只顾自己出风头",
+        "迟到了也不打招呼",
+        "随手乱扔垃圾",
+        "中途悄悄离开"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10185,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "学校与集体",
+      "type": "multi",
+      "stem": "同学之间闹了矛盾，班干部应该怎么做？",
+      "correct": [
+        "先了解情况再劝解",
+        "把事情告诉老师"
+      ],
+      "wrong": [
+        "偏袒自己的好朋友",
+        "带头孤立其中一方",
+        "在班里到处传话",
+        "装作没看见"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10186,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "安全自护",
+      "type": "multi",
+      "stem": "夏天游泳时，下面什么做法是安全的？",
+      "correct": [
+        "有大人陪同再去",
+        "下水前先做热身活动"
+      ],
+      "wrong": [
+        "独自去水库游泳",
+        "到不熟悉的河里跳水",
+        "在水里互相推搡",
+        "游到深水区逞能"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10187,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "安全自护",
+      "type": "multi",
+      "stem": "独自在家时，下面什么做法能保护自己？",
+      "correct": [
+        "不给陌生人开门",
+        "记住爸爸妈妈的电话"
+      ],
+      "wrong": [
+        "告诉陌生人家里只有自己",
+        "让快递员直接进屋",
+        "在家玩打火机",
+        "把门反锁后不会开就慌"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10188,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "安全行为",
+      "type": "multi",
+      "stem": "下面什么做法能防止在家里发生意外？",
+      "correct": [
+        "药品放在孩子拿不到的地方",
+        "用完燃气关好阀门"
+      ],
+      "wrong": [
+        "用湿手拔插头",
+        "一个插座插满大功率电器",
+        "爬到阳台栏杆上看风景",
+        "把开水壶放在桌子边缘"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10189,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "安全行为",
+      "type": "single",
+      "stem": "下面什么做法能避免触电？",
+      "correct": [
+        "不用湿手去摸开关"
+      ],
+      "wrong": [
+        "用铁丝捅插座孔",
+        "手上带水插插头",
+        "自己乱拉电线",
+        "用剪刀去剪电线"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10190,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "安全行为",
+      "type": "single",
+      "stem": "下面什么做法能防止烫伤？",
+      "correct": [
+        "端热汤时垫上抹布"
+      ],
+      "wrong": [
+        "用手直接端刚烧开的锅",
+        "把脸凑到壶口看水开没开",
+        "在厨房里追逐打闹",
+        "刚倒进开水的杯子马上用手拿"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10191,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "安全行为",
+      "type": "single",
+      "stem": "下面什么做法能防止火灾？",
+      "correct": [
+        "用完火柴马上熄灭"
+      ],
+      "wrong": [
+        "躺在床上点蜡烛看书",
+        "玩打火机",
+        "把插线板插满大功率电器",
+        "在楼道里堆放杂物"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10192,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "安全行为",
+      "type": "single",
+      "stem": "下面什么做法能防止摔伤？",
+      "correct": [
+        "上下楼梯靠右慢行"
+      ],
+      "wrong": [
+        "在楼梯上追逐",
+        "坐在栏杆上往下滑",
+        "站在转椅上够高处的东西",
+        "把水洒在地上不管"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10193,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "安全行为",
+      "type": "single",
+      "stem": "下面什么做法能防止食物中毒？",
+      "correct": [
+        "不吃过了保质期的食品"
+      ],
+      "wrong": [
+        "吃路边摊的凉拌菜",
+        "掉在地上的东西捡起来就吃",
+        "直接喝生水",
+        "吃没煮熟的豆角"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10194,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "安全行为",
+      "type": "single",
+      "stem": "上网时下面什么做法是安全的？",
+      "correct": [
+        "不把家庭住址告诉网友"
+      ],
+      "wrong": [
+        "单独和网友见面",
+        "把密码告诉同学",
+        "点开陌生短信里的链接",
+        "通宵玩游戏不休息"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10195,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "家务劳动",
+      "type": "multi",
+      "stem": "干完家务活以后，下面什么做法是对的？",
+      "correct": [
+        "把工具放回原处",
+        "洗干净手再吃东西"
+      ],
+      "wrong": [
+        "湿着手去擦插座",
+        "把抹布随手扔在地上",
+        "把洗好的碗摞得东倒西歪",
+        "用完扫帚一丢了事"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10196,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "家务劳动",
+      "type": "multi",
+      "stem": "下面什么家务适合三年级学生自己做？",
+      "correct": [
+        "整理自己的书桌",
+        "给阳台上的花浇水"
+      ],
+      "wrong": [
+        "独自使用高压锅",
+        "爬上窗台擦外窗玻璃",
+        "修理漏电的插座",
+        "搬动很重的家具"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10197,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "家务劳动",
+      "type": "multi",
+      "stem": "做家务时，下面什么做法能保证安全？",
+      "correct": [
+        "用刀时手指离刀刃远一些",
+        "端热锅时戴上厚手套"
+      ],
+      "wrong": [
+        "光脚在湿地上跑",
+        "把手伸进正在转动的洗衣机",
+        "用湿抹布擦通电的插座",
+        "站在湿滑的地上够高处"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10198,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "家庭生活",
+      "type": "single",
+      "stem": "爸爸妈妈下班回来很累，你可以怎么做？",
+      "correct": [
+        "主动帮他们做些小事"
+      ],
+      "wrong": [
+        "缠着他们买玩具",
+        "在家里大声吵闹",
+        "把房间弄得更乱",
+        "抱怨他们不陪自己"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10199,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "家庭生活",
+      "type": "multi",
+      "stem": "下面什么做法能让家庭更和睦？",
+      "correct": [
+        "有事好好商量",
+        "主动分担家务"
+      ],
+      "wrong": [
+        "一生气就摔东西",
+        "心里有事闷着不说",
+        "只顾自己玩手机",
+        "把错都推给别人"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10200,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "家庭生活",
+      "type": "multi",
+      "stem": "和爸爸妈妈意见不同时，下面什么做法是对的？",
+      "correct": [
+        "心平气和地说出自己的想法",
+        "先听听他们为什么这样想"
+      ],
+      "wrong": [
+        "大吵大闹",
+        "摔门进屋不理人",
+        "赌气离家出走",
+        "当面答应背后另做一套"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10201,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "家庭生活",
+      "type": "multi",
+      "stem": "下面什么是对待长辈的正确做法？",
+      "correct": [
+        "吃饭时先给长辈盛饭",
+        "常陪爷爷奶奶说说话"
+      ],
+      "wrong": [
+        "对长辈大呼小叫",
+        "嫌老人啰嗦就不理",
+        "让爷爷奶奶替自己背书包",
+        "抢长辈的座位"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10202,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "急救电话",
+      "type": "multi",
+      "stem": "拨打报警电话时，下面什么内容要说清楚？",
+      "correct": [
+        "事情发生在什么地点",
+        "现场是什么情况"
+      ],
+      "wrong": [
+        "家里有多少存款",
+        "自己这次考了多少分",
+        "爸爸妈妈的生日",
+        "与事情无关的牢骚话"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10203,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "急救电话",
+      "type": "multi",
+      "stem": "下面什么情况应该拨打 120？",
+      "correct": [
+        "有人突然晕倒",
+        "有人受伤流血不止"
+      ],
+      "wrong": [
+        "想问路怎么走",
+        "想查一个电话号码",
+        "家里突然停电了",
+        "想投诉一家商店"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10204,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "急救电话",
+      "type": "multi",
+      "stem": "下面什么做法是正确使用报警电话的表现？",
+      "correct": [
+        "说完情况等对方挂断",
+        "不随意拨打取乐"
+      ],
+      "wrong": [
+        "没事打 110 玩",
+        "谎报火警",
+        "接通后不说话就挂",
+        "用报警电话闲聊"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10205,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "文明行为",
+      "type": "multi",
+      "stem": "外出旅游时，下面什么做法是文明的？",
+      "correct": [
+        "排队拍照不插队",
+        "不在文物上刻字"
+      ],
+      "wrong": [
+        "在景区大声喧哗",
+        "随地吐痰",
+        "随手乱扔垃圾",
+        "攀爬文物拍照"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10206,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "文明行为",
+      "type": "single",
+      "stem": "在公交车上，下面什么行为是文明的？",
+      "correct": [
+        "主动给老人让座"
+      ],
+      "wrong": [
+        "大声打电话",
+        "把脚放到座位上",
+        "抢占老弱病残专座",
+        "把零食袋子扔在地上"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10207,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "文明行为",
+      "type": "single",
+      "stem": "在餐厅吃饭时，下面什么行为是文明的？",
+      "correct": [
+        "吃多少点多少不浪费"
+      ],
+      "wrong": [
+        "大声喧哗",
+        "用筷子敲碗",
+        "把骨头扔在地上",
+        "对服务员大呼小叫"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10208,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "文明行为",
+      "type": "single",
+      "stem": "在楼道里，下面什么行为是文明的？",
+      "correct": [
+        "轻声走路不吵闹"
+      ],
+      "wrong": [
+        "大声追逐打闹",
+        "把自行车停在楼道里",
+        "往楼下扔东西",
+        "在墙上乱涂乱画"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10209,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "文明行为",
+      "type": "single",
+      "stem": "和同学相处时，下面什么行为是文明的？",
+      "correct": [
+        "说话用礼貌用语"
+      ],
+      "wrong": [
+        "给别人起难听的外号",
+        "抢同学的文具",
+        "背后说人坏话",
+        "故意推搡同学"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10210,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "文明行为",
+      "type": "single",
+      "stem": "在网络上，下面什么行为是文明的？",
+      "correct": [
+        "不转发没核实的消息"
+      ],
+      "wrong": [
+        "在网上骂人",
+        "把别人的隐私发出去",
+        "冒充别人发帖",
+        "故意给人差评"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10211,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "文明行为",
+      "type": "single",
+      "stem": "观看演出时，下面什么行为是文明的？",
+      "correct": [
+        "节目演完再鼓掌"
+      ],
+      "wrong": [
+        "中途大声讲话",
+        "开着闪光灯拍照",
+        "边看边嗑瓜子扔壳",
+        "提前离场时大声告别"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10212,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "民族团结",
+      "type": "multi",
+      "stem": "下面什么节日是少数民族的传统节日？",
+      "correct": [
+        "泼水节",
+        "火把节"
+      ],
+      "wrong": [
+        "教师节",
+        "国庆节",
+        "劳动节",
+        "元旦"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10213,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "民族团结",
+      "type": "multi",
+      "stem": "我国各民族之间应该怎样相处？",
+      "correct": [
+        "互相尊重",
+        "团结互助"
+      ],
+      "wrong": [
+        "互相歧视",
+        "强迫别人改变习俗",
+        "只和自己民族的人来往",
+        "嘲笑别人的民族服饰"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10214,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "民族团结",
+      "type": "multi",
+      "stem": "下面什么说法体现了民族团结？",
+      "correct": [
+        "各民族一律平等",
+        "各民族共同繁荣发展"
+      ],
+      "wrong": [
+        "大民族比小民族优越",
+        "看不起少数民族",
+        "强迫别人放弃本民族语言",
+        "按民族把人分成三六九等"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10215,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "法治与权利义务",
+      "type": "multi",
+      "stem": "下面什么行为是违法行为？",
+      "correct": [
+        "偷别人的自行车",
+        "故意损坏公共设施"
+      ],
+      "wrong": [
+        "按时到校上学",
+        "遵守交通规则",
+        "帮妈妈做家务",
+        "认真完成作业"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10216,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "法治与权利义务",
+      "type": "multi",
+      "stem": "下面什么做法是依法维护自己权益的表现？",
+      "correct": [
+        "买到假货找商家退换",
+        "被欺负时告诉老师和家长"
+      ],
+      "wrong": [
+        "动手打回去",
+        "忍气吞声不吭声",
+        "约朋友去报复",
+        "在网上造谣骂人"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10217,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "法治与权利义务",
+      "type": "multi",
+      "stem": "下面什么行为侵犯了别人的权利？",
+      "correct": [
+        "偷看别人的日记",
+        "把同学的照片乱发到网上"
+      ],
+      "wrong": [
+        "借同学的橡皮并说谢谢",
+        "约同学一起打球",
+        "帮同学捡起掉在地上的书",
+        "认真听同学发言"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10218,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "爱护公物",
+      "type": "multi",
+      "stem": "下面什么做法能保护学校的公共财物？",
+      "correct": [
+        "发现桌椅坏了及时报告",
+        "轻开轻关教室的门窗"
+      ],
+      "wrong": [
+        "在墙上踩脚印",
+        "用粉笔在课桌上画画",
+        "拿扫帚当玩具打闹",
+        "把图书撕下来折纸"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10219,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "爱护公物",
+      "type": "multi",
+      "stem": "在小区里，下面什么做法是爱护公物的表现？",
+      "correct": [
+        "不摇晃刚栽下的小树",
+        "用完健身器材放回原处"
+      ],
+      "wrong": [
+        "在电梯里乱按楼层",
+        "把公共座椅搬回家",
+        "往路灯上扔石头",
+        "在楼道墙面乱贴广告"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10220,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "爱护公物",
+      "type": "single",
+      "stem": "看到教室的灯白天还亮着，你应该怎么做？",
+      "correct": [
+        "随手把灯关掉"
+      ],
+      "wrong": [
+        "不管它",
+        "再开一盏更亮的",
+        "把灯管拆下来",
+        "叫同学来看热闹"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10221,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "爱护公物",
+      "type": "single",
+      "stem": "发现水龙头一直在滴水，你应该怎么做？",
+      "correct": [
+        "把它拧紧或告诉老师"
+      ],
+      "wrong": [
+        "让它继续滴",
+        "把水开到最大",
+        "用手堵住玩水",
+        "走开不管"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10222,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "爱护公物",
+      "type": "single",
+      "stem": "借来的书不小心撕破了一页，你应该怎么做？",
+      "correct": [
+        "如实告诉图书管理员"
+      ],
+      "wrong": [
+        "偷偷放回书架",
+        "粘上不说",
+        "说是别人弄的",
+        "把书扔掉"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10223,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "爱护公物",
+      "type": "single",
+      "stem": "看到有人在墙上乱涂乱画，你应该怎么做？",
+      "correct": [
+        "上前劝阻并告诉大人"
+      ],
+      "wrong": [
+        "和他一起画",
+        "站着围观拍照",
+        "装作没看见",
+        "在旁边再画一幅"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10224,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "爱护公物",
+      "type": "single",
+      "stem": "公园花坛边有栏杆，你应该怎么做？",
+      "correct": [
+        "绕开走不踩进花坛"
+      ],
+      "wrong": [
+        "翻过栏杆拍照",
+        "摘一朵花带走",
+        "坐在花上休息",
+        "把栏杆当单杠"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10225,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "爱护公物",
+      "type": "single",
+      "stem": "教室里的扫帚用完了，正确的做法是什么？",
+      "correct": [
+        "放回卫生角摆整齐"
+      ],
+      "wrong": [
+        "随手扔在门口",
+        "拿它和同学打闹",
+        "藏到同学桌下",
+        "从窗户扔出去"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10226,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "生活技能",
+      "type": "single",
+      "stem": "衣服上沾了油渍，应该怎么做？",
+      "correct": [
+        "马上用洗洁精搓洗"
+      ],
+      "wrong": [
+        "用开水烫",
+        "用嘴去舔",
+        "拿剪刀剪掉",
+        "用胶水粘住"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10227,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "生活技能",
+      "type": "single",
+      "stem": "用电饭锅煮饭前，应该先做什么？",
+      "correct": [
+        "把米淘洗干净"
+      ],
+      "wrong": [
+        "放干米不加水",
+        "把手伸进通电的锅里",
+        "用湿手去插插头",
+        "盖上盖子就不再管"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10228,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "生活技能",
+      "type": "single",
+      "stem": "新买的衣服第一次穿之前，应该怎么做？",
+      "correct": [
+        "先洗一遍再穿"
+      ],
+      "wrong": [
+        "拆开直接穿",
+        "用开水煮一遍",
+        "喷点香水就行",
+        "剪掉标签就穿"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10229,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "生活技能",
+      "type": "single",
+      "stem": "出门前应该先做什么？",
+      "correct": [
+        "检查门窗和电源有没有关好"
+      ],
+      "wrong": [
+        "把家里的灯全打开",
+        "把水龙头开着",
+        "把门虚掩就走",
+        "忘带钥匙也直接走"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10230,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "生活技能",
+      "type": "single",
+      "stem": "书包里的东西怎样放才方便找？",
+      "correct": [
+        "按科目分类摆放"
+      ],
+      "wrong": [
+        "全部塞在一起",
+        "越乱越好找",
+        "只带一本书",
+        "把书都留在学校"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10231,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "生活技能",
+      "type": "single",
+      "stem": "拆完快递后，包装盒应该怎么处理？",
+      "correct": [
+        "拆平后投进可回收垃圾桶"
+      ],
+      "wrong": [
+        "从窗户扔下去",
+        "堆在楼道里",
+        "直接扔进厨余垃圾桶",
+        "点燃烧掉"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10232,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "礼貌用语",
+      "type": "multi",
+      "stem": "下面什么词语是礼貌用语？",
+      "correct": [
+        "请",
+        "谢谢"
+      ],
+      "wrong": [
+        "喂",
+        "闭嘴",
+        "让开",
+        "烦死了"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10233,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "礼貌用语",
+      "type": "multi",
+      "stem": "下面什么场合应该主动说“对不起”？",
+      "correct": [
+        "不小心踩到别人的脚",
+        "撞掉了同学的书"
+      ],
+      "wrong": [
+        "别人向你道歉时",
+        "收到礼物时",
+        "别人帮你开门时",
+        "向别人借东西时"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10234,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "礼貌用语",
+      "type": "multi",
+      "stem": "下面什么场合应该说“谢谢”？",
+      "correct": [
+        "别人帮你捡起文具",
+        "老师给你讲题"
+      ],
+      "wrong": [
+        "你把水洒在同学身上",
+        "借了同学的东西不还",
+        "插队站到别人前面",
+        "打扰了别人写作业"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10235,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "社区与环境",
+      "type": "single",
+      "stem": "用完的废电池应该投放到什么垃圾桶？",
+      "correct": [
+        "有害垃圾桶"
+      ],
+      "wrong": [
+        "可回收垃圾桶",
+        "厨余垃圾桶",
+        "其他垃圾桶",
+        "直接扔在楼下"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10236,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "社区与环境",
+      "type": "multi",
+      "stem": "下面什么做法能让社区环境更好？",
+      "correct": [
+        "主动打扫楼道",
+        "参加社区植树活动"
+      ],
+      "wrong": [
+        "从楼上往下扔东西",
+        "在楼道堆放杂物",
+        "深夜在小区大声唱歌",
+        "把垃圾丢进花草丛里"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10237,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "社区与环境",
+      "type": "multi",
+      "stem": "节约用水，下面什么做法是对的？",
+      "correct": [
+        "用洗菜水冲厕所",
+        "洗手打肥皂时关掉水龙头"
+      ],
+      "wrong": [
+        "洗澡时让水空流很久",
+        "刷牙时水一直开着",
+        "用水龙头打水仗",
+        "洗一件衣服就用满缸水"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10238,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "社区与环境",
+      "type": "multi",
+      "stem": "保护环境，下面什么做法是对的？",
+      "correct": [
+        "少用一次性塑料袋",
+        "把废纸回收再利用"
+      ],
+      "wrong": [
+        "随手乱扔果皮",
+        "露天焚烧垃圾",
+        "捕捉青蛙和小鸟",
+        "往河里倒污水"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10239,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "自我认知",
+      "type": "multi",
+      "stem": "下面什么做法能帮助自己进步？",
+      "correct": [
+        "虚心接受别人的建议",
+        "认真总结自己的不足"
+      ],
+      "wrong": [
+        "只听好话不听批评",
+        "把错误都怪别人",
+        "和别人比吃穿",
+        "遇到困难就放弃"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10240,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "自我认知",
+      "type": "multi",
+      "stem": "怎样才是正确对待自己的缺点？",
+      "correct": [
+        "承认它并想办法改正",
+        "不因为缺点否定自己"
+      ],
+      "wrong": [
+        "装作自己没有缺点",
+        "因为有缺点就自暴自弃",
+        "把缺点怪到父母身上",
+        "拿缺点当借口不努力"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10241,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "自我认知",
+      "type": "multi",
+      "stem": "下面什么做法能让自己更自信？",
+      "correct": [
+        "认真准备后再上台",
+        "每天完成一个小目标"
+      ],
+      "wrong": [
+        "总说自己不行",
+        "遇到难事就躲开",
+        "只和不如自己的人比",
+        "怕出错就不敢尝试"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10242,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "自理能力",
+      "type": "multi",
+      "stem": "下面什么物品应该由自己整理？",
+      "correct": [
+        "自己的书包",
+        "自己书桌的抽屉"
+      ],
+      "wrong": [
+        "教室的讲台",
+        "老师的电脑",
+        "小区的信箱",
+        "邻居的自行车"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10243,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "节日与民族",
+      "type": "single",
+      "stem": "下面什么属于我国的传统节日？",
+      "correct": [
+        "端午节"
+      ],
+      "wrong": [
+        "教师节",
+        "国庆节",
+        "劳动节",
+        "儿童节"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10244,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "节日与民族",
+      "type": "single",
+      "stem": "下面什么属于现代节日？",
+      "correct": [
+        "教师节"
+      ],
+      "wrong": [
+        "春节",
+        "端午节",
+        "中秋节",
+        "重阳节"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10245,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "节日与民族",
+      "type": "single",
+      "stem": "下面什么属于世界性的节日？",
+      "correct": [
+        "世界地球日"
+      ],
+      "wrong": [
+        "春节",
+        "泼水节",
+        "元宵节",
+        "重阳节"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10246,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "节日与民族",
+      "type": "single",
+      "stem": "下面什么属于少数民族的传统节日？",
+      "correct": [
+        "泼水节"
+      ],
+      "wrong": [
+        "春节",
+        "中秋节",
+        "清明节",
+        "端午节"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10247,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "节日与民族",
+      "type": "single",
+      "stem": "下面什么节日是新中国成立的日子？",
+      "correct": [
+        "国庆节"
+      ],
+      "wrong": [
+        "建党节",
+        "建军节",
+        "劳动节",
+        "教师节"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10248,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "节日与民族",
+      "type": "single",
+      "stem": "下面什么节日是全世界劳动人民共同的节日？",
+      "correct": [
+        "劳动节"
+      ],
+      "wrong": [
+        "春节",
+        "中秋节",
+        "教师节",
+        "儿童节"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10249,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "节日习俗",
+      "type": "multi",
+      "stem": "过春节的时候，人们会做什么？",
+      "correct": [
+        "贴春联",
+        "一家人吃年夜饭"
+      ],
+      "wrong": [
+        "吃月饼",
+        "赛龙舟",
+        "登高插茱萸",
+        "吃粽子"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10250,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "节日习俗",
+      "type": "multi",
+      "stem": "过端午节的时候，人们会做什么？",
+      "correct": [
+        "吃粽子",
+        "赛龙舟"
+      ],
+      "wrong": [
+        "贴春联",
+        "赏月",
+        "吃元宵",
+        "登高"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10251,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "节日习俗",
+      "type": "multi",
+      "stem": "过中秋节的时候，人们会做什么？",
+      "correct": [
+        "赏月",
+        "吃月饼"
+      ],
+      "wrong": [
+        "扫墓",
+        "赛龙舟",
+        "贴春联",
+        "喝腊八粥"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10252,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "节约环保",
+      "type": "multi",
+      "stem": "下面什么做法能减少垃圾？",
+      "correct": [
+        "自带水杯不买瓶装水",
+        "用布袋代替塑料袋"
+      ],
+      "wrong": [
+        "东西用一次就扔",
+        "买菜要很多塑料袋",
+        "买过度包装的礼品",
+        "电器能修也直接扔掉"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10253,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "节约环保",
+      "type": "multi",
+      "stem": "下面什么做法有利于保护空气？",
+      "correct": [
+        "多坐公交车少开私家车",
+        "不焚烧垃圾和秸秆"
+      ],
+      "wrong": [
+        "在小区露天烧树叶",
+        "大量燃放烟花爆竹",
+        "让汽车长时间空转",
+        "冬天用煤炉取暖不开窗"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10254,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "节约环保",
+      "type": "single",
+      "stem": "洗手时怎样做更节约用水？",
+      "correct": [
+        "打肥皂时先关掉水龙头"
+      ],
+      "wrong": [
+        "一直开着水冲",
+        "接满一盆再倒掉",
+        "边洗边玩水",
+        "把水开到最大"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10255,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "节约环保",
+      "type": "single",
+      "stem": "写作业时怎样节约用纸？",
+      "correct": [
+        "纸的两面都用上"
+      ],
+      "wrong": [
+        "写错一个字就整页撕掉",
+        "一张纸只写一个字",
+        "用完揉成团随手扔",
+        "每天换一个新本子"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10256,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "节约环保",
+      "type": "single",
+      "stem": "吃饭时怎样做能减少浪费？",
+      "correct": [
+        "吃多少盛多少"
+      ],
+      "wrong": [
+        "盛满满一碗吃不完倒掉",
+        "只挑喜欢吃的吃",
+        "把剩饭直接扔掉",
+        "把不爱吃的菜丢在桌上"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10257,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "节约环保",
+      "type": "single",
+      "stem": "家里的旧衣服还能穿，应该怎么做？",
+      "correct": [
+        "洗干净继续穿或送给需要的人"
+      ],
+      "wrong": [
+        "直接扔进垃圾桶",
+        "撕破当抹布用完再扔",
+        "一把火烧掉",
+        "埋进土里"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10258,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "节约环保",
+      "type": "single",
+      "stem": "购物时怎样做更环保？",
+      "correct": [
+        "自己带购物袋"
+      ],
+      "wrong": [
+        "每次都要新的塑料袋",
+        "专挑过度包装的商品",
+        "什么都买双份",
+        "只看包装好不好看"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10259,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "节约环保",
+      "type": "single",
+      "stem": "教室里没有人的时候，应该怎么做？",
+      "correct": [
+        "把灯和电风扇关掉"
+      ],
+      "wrong": [
+        "让灯全开着",
+        "只关一盏灯",
+        "把空调开到最低",
+        "把所有灯都打开更亮"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10260,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "诚实守信",
+      "type": "multi",
+      "stem": "答应同学的事做不到时，应该怎么做？",
+      "correct": [
+        "提前说明原因",
+        "道歉并想办法弥补"
+      ],
+      "wrong": [
+        "装作忘了这件事",
+        "找借口推到别人身上",
+        "以后躲着对方",
+        "反过来怪对方要求太多"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10261,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "诚实守信",
+      "type": "multi",
+      "stem": "下面什么做法是守信的表现？",
+      "correct": [
+        "借了书按时归还",
+        "约好的时间准时到"
+      ],
+      "wrong": [
+        "借了东西一直不还",
+        "说好的事临时反悔",
+        "答应保守的秘密到处说",
+        "考试时偷看别人的答案"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10262,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "诚实守信",
+      "type": "single",
+      "stem": "考试时发现同桌在抄你的答案，你应该怎么做？",
+      "correct": [
+        "悄悄提醒他自己做，考完再和他说"
+      ],
+      "wrong": [
+        "把答案递给他",
+        "故意写错答案骗他",
+        "大声喊出来让他难堪",
+        "跟着一起作弊"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10263,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "诚实守信",
+      "type": "single",
+      "stem": "在超市结账时发现多找了钱，你应该怎么做？",
+      "correct": [
+        "主动把钱退回去"
+      ],
+      "wrong": [
+        "直接拿走",
+        "分给同学",
+        "装作没发现",
+        "再买点东西花掉"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10264,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "诚实守信",
+      "type": "single",
+      "stem": "不小心弄坏了同学的水杯，你应该怎么做？",
+      "correct": [
+        "主动承认并赔偿"
+      ],
+      "wrong": [
+        "偷偷放回原处",
+        "说是别人弄的",
+        "装作不知道",
+        "怪杯子不结实"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10265,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "诚实守信",
+      "type": "single",
+      "stem": "答应了妈妈今天整理房间，可同学约你去玩，你应该怎么做？",
+      "correct": [
+        "先整理好房间再去玩"
+      ],
+      "wrong": [
+        "直接出去玩",
+        "让妈妈替自己整理",
+        "说忘了这件事",
+        "玩完回来也不整理"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10266,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "诚实守信",
+      "type": "single",
+      "stem": "作业没写完，你会怎么做？",
+      "correct": [
+        "如实告诉老师并补上"
+      ],
+      "wrong": [
+        "说忘在家里了",
+        "抄同学的",
+        "说是家长不让写",
+        "请病假躲过去"
+      ],
+      "difficulty": null,
+      "legacy": {
+        "subTag": null,
+        "poolKey": null,
+        "poolWords": null
+      }
+    },
+    {
+      "id": 10267,
+      "grade": 3,
+      "subject": "morals",
+      "knowledge": "诚实守信",
+      "type": "single",
+      "stem": "在学校捡到同学的钱包，你应该怎么做？",
+      "correct": [
+        "交给老师帮忙找失主"
+      ],
+      "wrong": [
+        "自己留下",
+        "打开看看有多少钱",
+        "和同学一起分掉",
+        "扔在角落里不管"
       ],
       "difficulty": null,
       "legacy": {
