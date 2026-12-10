@@ -10,8 +10,15 @@
 <meta name="wittybird-bank-revision" content="__WITTYBIRD_BANK_REVISION__">
 <title>跳跃答题 · 体感游戏原型</title>
 <style>
+/* 游戏动态文字统一使用随包提供的思源黑体；字体不可用时才使用系统字。 */
+@font-face{font-family:"WittyBird Game Sans Extended";src:url("./assets/fonts/wittybird-sans-400.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"WittyBird Game Sans Extended";src:url("./assets/fonts/wittybird-sans-500.woff2") format("woff2");font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:"WittyBird Game Sans Extended";src:url("./assets/fonts/wittybird-sans-700.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"WittyBird Game Sans Extended";src:url("./assets/fonts/wittybird-sans-900.woff2") format("woff2");font-style:normal;font-weight:900;font-display:swap}
+:root{--game-font:"WittyBird Game Sans","WittyBird Game Sans Extended",system-ui,sans-serif}
+button,input,select,textarea{font-family:inherit}
 /* 基础布局：固定 1280x720 逻辑分辨率，按窗口等比缩放，适配电视大屏 */
-html,body{margin:0;height:100%;background:#0b1a2e;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",sans-serif;user-select:none;
+html,body{margin:0;height:100%;background:#0b1a2e;overflow:hidden;font-family:var(--game-font);user-select:none;
   -webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;
   touch-action:none;overscroll-behavior:none}   /* 手机端：禁掉滚动/回弹/长按菜单/点击高亮，避免误触拖走画面 */
 body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，避免手机地址栏收放导致画面跳动 */
@@ -311,7 +318,8 @@ body.touch.portrait #rotateHint{display:flex}
 #rotateHint h2{font-size:23px;margin:0 0 12px}
 #rotateHint p{font-size:15px;color:#b5d4f4;margin:5px 0;line-height:1.7}
 </style>
-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.38">
+<link rel="stylesheet" href="./assets/fonts/core.css">
+<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.52">
 </head>
 <body>
 <!-- 答题期间的秒表走时声使用公共音效。
@@ -1658,7 +1666,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.51',         // 1.51 = 组队竞答更名及知识抢答人数调整
+  VERSION: '1.52',         // 1.52 = 游戏实时文字统一思源黑体
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
                            // 1.6 = 科学家按国籍分池；1.7 = 英语题补科目锚点（纯中文题干看不出考英语）
                            // 1.8 = 4 人局补齐"3 对 1 错"档位（1/2/3/4 对四种分布齐备）
@@ -1910,7 +1918,19 @@ function shuffle(rng, arr) {
 /* ---------- 答案文本自适应字号：按块内宽高测量文本，逐步缩字号直到不超框 ----------
    块内部可用宽约 134px、高约 94px（150×110 减去 4px 边框和 4px 内边距）
    从 34px 起逐级递减，找到能完整放入的最小字号；保证长拼音/英文单词/多字答案不溢出 */
-const FIT_CANVAS = document.createElement('canvas').getContext('2d');
+const fitCanvas = document.createElement('canvas');
+fitCanvas.lang = document.documentElement.lang;
+const FIT_CANVAS = fitCanvas.getContext('2d');
+const GAME_FONT_CORE = '"WittyBird Game Sans"';
+const GAME_FONT = `${GAME_FONT_CORE}, "WittyBird Game Sans Extended", system-ui, sans-serif`;
+let quizFontReady;
+function loadQuizFont() {
+  // 只在入局前等待常用粗体；罕见字由浏览器按需请求完整字库。
+  return quizFontReady ??= document.fonts?.load(`700 24px ${GAME_FONT_CORE}`, '知识抢答国 Aa 0123')?.catch(() => []) ?? Promise.resolve([]);
+}
+function setFitFont(size) {
+  FIT_CANVAS.font = `700 ${size}px ${GAME_FONT}`;
+}
 /* 把文本切成"不可拆的单位"：连续英文字母/数字（含小数点、%等）视为一个整体，
    中文逐字可作为断点；这样换行只发生在词与词、字与字之间，绝不会把一个数字或
    英文单词从中间折断（用户明确要求：单个数字/单词自己不要换行）。 */
@@ -1934,9 +1954,9 @@ function stdBlockFont(boxW) {
   const maxW = (boxW || 176) - 24;
   const SAMPLE = '国国国国国';
   let s = BLOCK_FONT_MAX;
-  // 留 2% 余量：canvas 量的是 sans-serif，真实 DOM 会回落到系统中文字体，字宽略大
+  // 留 2% 余量，防止栅格化和取整差异造成换行。
   for (; s > 12; s--) {
-    FIT_CANVAS.font = `700 ${s}px sans-serif`;
+    setFitFont(s);
     if (FIT_CANVAS.measureText(SAMPLE).width * 1.02 <= maxW) break;
   }
   return s;
@@ -1954,7 +1974,7 @@ function textLineCount(el) {
 function fitBlockText(el, text, boxW, boxH) {
   const str = String(text);
   // 可用内容区：框宽减去左右边框各 4 + 内边距各 4，再留 8px 余量
-  // （canvas 量的是 sans-serif，真实 DOM 会回落到系统中文字体、字宽略大）
+  // 测宽和真实渲染共用字体；仍留余量避免取整后贴边。
   const maxW = (boxW || 176) - 24;
   const maxH = (boxH || 110) - 16;
   const tokens = splitTokens(str);
@@ -1966,7 +1986,7 @@ function fitBlockText(el, text, boxW, boxH) {
   const GEO_ONLY = /^[○●□■△▲▽▼◇◆☆★▷◁]+$/;
   let size = GEO_ONLY.test(str) ? Math.round(stdBlockFont(boxW) * 2.4) : stdBlockFont(boxW);
   for (; size >= 12; size--) {
-    FIT_CANVAS.font = `700 ${size}px sans-serif`;
+    setFitFont(size);
     // 先量最宽的单个词：若它本身就超过可用宽度，CSS 会把它从中间折行——
     // 这正是要避免的"一个单词自己换行"，所以必须继续缩字号直到整词放得下
     let maxTokW = 0;
@@ -2012,7 +2032,7 @@ function blockSizeFor(values, P) {
   for (const v of values) {
     const s = String(v == null ? '' : v);
     if (!s) continue;
-    FIT_CANVAS.font = `700 ${FONT}px sans-serif`;
+    setFitFont(FONT);
     const toks = splitTokens(s);
     const ws = toks.map(tk => FIT_CANVAS.measureText(tk).width);
     const total = ws.reduce((a, b) => a + b, 0);
@@ -2055,7 +2075,7 @@ function fitStemText(el, text, maxW = 700) {
   const str = normStemText(text);
   let size = 46;
   for (; size >= 22; size--) {
-    FIT_CANVAS.font = `700 ${size}px sans-serif`;
+    setFitFont(size);
     if (FIT_CANVAS.measureText(str).width <= maxW) break;
   }
   el.style.fontSize = size + 'px';
@@ -2823,7 +2843,7 @@ const Game = {
     // 素材全部就绪后再启动时间轴，避免登场缺帧或提前计时。
     const startId = this._startId = (this._startId || 0) + 1;
     this.state = 'LOADING';
-    try { await BirdSequences.load(); }
+    try { await Promise.all([BirdSequences.load(), loadQuizFont()]); }
     catch (error) {
       if (this._startId === startId) {
         console.error(error);
@@ -3022,7 +3042,7 @@ const Game = {
     const tail = document.createElement('span');
     tail.className = 'stemTail';
     const maxW = 700 - (pic.n + (b?.n || 0)) * 38 - (b ? 60 : 0) - 24;
-    FIT_CANVAS.font = '700 22px sans-serif';
+    setFitFont(22);
     const stacked = FIT_CANVAS.measureText(normStemText(q.stem)).width > maxW;
     el.classList.toggle('stemStacked', stacked);
     fitStemText(tail, q.stem, stacked ? 700 : maxW);
