@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-11.28",
+ "bankVersion": "2026-12-11.29",
  "questions": [
   {
    "id": 101001001,
@@ -52517,34 +52517,6 @@
    }
   },
   {
-   "id": 301006009,
-   "grade": 3,
-   "subject": "chinese",
-   "knowledge": "词语理解",
-   "type": "feature",
-   "stem": "下列什么是 AABB 式词语？",
-   "correct": [
-    "高高兴兴",
-    "来来往往",
-    "红红火火",
-    "干干净净",
-    "明明白白"
-   ],
-   "wrong": [
-    "讨论讨论",
-    "金灿灿",
-    "绿油油",
-    "红彤彤",
-    "雪白雪白"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
    "id": 301006010,
    "grade": 3,
    "subject": "chinese",
@@ -52583,7 +52555,8 @@
     "常见",
     "普通",
     "廉价",
-    "平凡"
+    "平凡",
+    "珍惜"
    ],
    "difficulty": null,
    "legacy": {
@@ -52769,6 +52742,24 @@
     "繁茂",
     "茂密",
     "高大"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301006029,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "词语理解",
+   "type": "single",
+   "stem": "「果园里果实累累」中，“累累”形容什么？",
+   "correct": [
+    "果实很多"
+   ],
+   "wrong": [
+    "天气寒冷",
+    "土地干旱",
+    "声音响亮",
+    "道路平坦"
    ],
    "difficulty": null
   },
@@ -53211,7 +53202,7 @@
    "wrong": [
     "亮晶晶",
     "白茫茫",
-    "黄澄澄",
+    "红彤彤",
     "黑乎乎",
     "笑眯眯",
     "圆溜溜"
@@ -53251,42 +53242,6 @@
     "亮晶晶",
     "黄澄澄",
     "红彤彤"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": "cn_abb",
-    "poolWords": [
-     "绿油油",
-     "红彤彤",
-     "白茫茫",
-     "黄澄澄",
-     "黑乎乎",
-     "亮晶晶",
-     "圆溜溜",
-     "胖乎乎",
-     "笑眯眯",
-     "慢吞吞"
-    ]
-   }
-  },
-  {
-   "id": 301008006,
-   "grade": 3,
-   "subject": "chinese",
-   "knowledge": "ABB叠词",
-   "type": "single",
-   "stem": "形容小孩长得胖，是？",
-   "correct": [
-    "胖乎乎"
-   ],
-   "wrong": [
-    "绿油油",
-    "圆溜溜",
-    "黑乎乎",
-    "亮晶晶",
-    "红彤彤",
-    "慢吞吞"
    ],
    "difficulty": null,
    "legacy": {
@@ -55164,7 +55119,7 @@
    "subject": "chinese",
    "knowledge": "寓言成语猜谜",
    "type": "single",
-   "stem": "捂住耳朵偷铃铛，是？",
+   "stem": "捂住耳朵偷铃铛，是什么成语？",
    "correct": [
     "掩耳盗铃"
    ],
@@ -55200,7 +55155,7 @@
    "subject": "chinese",
    "knowledge": "寓言成语猜谜",
    "type": "single",
-   "stem": "坐在井底看天，是？",
+   "stem": "坐在井底看天，是什么成语？",
    "correct": [
     "井底之蛙"
    ],
@@ -55236,7 +55191,7 @@
    "subject": "chinese",
    "knowledge": "寓言成语猜谜",
    "type": "single",
-   "stem": "羊丢了赶紧修羊圈，是？",
+   "stem": "羊丢了赶紧修羊圈，是什么成语？",
    "correct": [
     "亡羊补牢"
    ],
@@ -55272,7 +55227,7 @@
    "subject": "chinese",
    "knowledge": "寓言成语猜谜",
    "type": "single",
-   "stem": "农夫捡到撞死的兔子，这成语是？",
+   "stem": "农夫守在树桩旁等兔子，是什么成语？",
    "correct": [
     "守株待兔"
    ],
@@ -55308,7 +55263,7 @@
    "subject": "chinese",
    "knowledge": "寓言成语猜谜",
    "type": "single",
-   "stem": "把禾苗往上拔帮它长高，是？",
+   "stem": "把禾苗往上拔帮它长高，是什么成语？",
    "correct": [
     "拔苗助长"
    ],
@@ -55344,7 +55299,7 @@
    "subject": "chinese",
    "knowledge": "寓言成语猜谜",
    "type": "single",
-   "stem": "天天挖门前的两座大山，是？",
+   "stem": "天天挖门前的两座大山，是什么成语？",
    "correct": [
     "愚公移山"
    ],
@@ -55380,7 +55335,7 @@
    "subject": "chinese",
    "knowledge": "寓言成语猜谜",
    "type": "single",
-   "stem": "在船上刻记号找落水的剑，是？",
+   "stem": "在船上刻记号找落水的剑，是什么成语？",
    "correct": [
     "刻舟求剑"
    ],
@@ -55416,7 +55371,7 @@
    "subject": "chinese",
    "knowledge": "寓言成语猜谜",
    "type": "single",
-   "stem": "给画好的蛇添上脚，是？",
+   "stem": "给画好的蛇添上脚，是什么成语？",
    "correct": [
     "画蛇添足"
    ],
@@ -55452,7 +55407,7 @@
    "subject": "chinese",
    "knowledge": "寓言成语猜谜",
    "type": "single",
-   "stem": "喜欢龙却怕真龙，是？",
+   "stem": "喜欢龙却怕真龙，是什么成语？",
    "correct": [
     "叶公好龙"
    ],
@@ -55488,7 +55443,7 @@
    "subject": "chinese",
    "knowledge": "寓言成语猜谜",
    "type": "single",
-   "stem": "把杯中的弓影看成蛇，是？",
+   "stem": "把杯中的弓影看成蛇，是什么成语？",
    "correct": [
     "杯弓蛇影"
    ],
@@ -55615,34 +55570,6 @@
    }
   },
   {
-   "id": 301014002,
-   "grade": 3,
-   "subject": "chinese",
-   "knowledge": "成语释义",
-   "type": "feature",
-   "stem": "下列什么成语是「×心×意」格式？",
-   "correct": [
-    "全心全意",
-    "一心一意",
-    "三心二意",
-    "真心实意",
-    "诚心诚意"
-   ],
-   "wrong": [
-    "心旷神怡",
-    "小心翼翼",
-    "心直口快",
-    "专心致志",
-    "心花怒放"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
    "id": 301014003,
    "grade": 3,
    "subject": "chinese",
@@ -55758,34 +55685,6 @@
     "廉颇",
     "平原君",
     "赵括"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 301014009,
-   "grade": 3,
-   "subject": "chinese",
-   "knowledge": "成语释义",
-   "type": "feature",
-   "stem": "下列什么成语里带有「马」字？",
-   "correct": [
-    "老马识途",
-    "龙马精神",
-    "万马奔腾",
-    "马到成功",
-    "一马当先"
-   ],
-   "wrong": [
-    "守株待兔",
-    "刻舟求剑",
-    "亡羊补牢",
-    "画蛇添足",
-    "井底之蛙"
    ],
    "difficulty": null,
    "legacy": {
@@ -57512,54 +57411,6 @@
    }
   },
   {
-   "id": 301018017,
-   "grade": 3,
-   "subject": "chinese",
-   "knowledge": "标点符号",
-   "type": "multi",
-   "stem": "下面什么句子是在向别人提问？",
-   "correct": [
-    "明天会下雨吗",
-    "这个字怎么读"
-   ],
-   "wrong": [
-    "今天真冷",
-    "我喜欢读书",
-    "春天来了",
-    "小猫爱吃鱼"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 301018018,
-   "grade": 3,
-   "subject": "chinese",
-   "knowledge": "标点符号",
-   "type": "multi",
-   "stem": "下面什么句子表示强烈的感情？",
-   "correct": [
-    "多美的风景啊",
-    "太好了"
-   ],
-   "wrong": [
-    "今天星期一",
-    "我在写作业",
-    "他是我同学",
-    "明天上课"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
    "id": 301018019,
    "grade": 3,
    "subject": "chinese",
@@ -57709,7 +57560,7 @@
    "subject": "chinese",
    "knowledge": "修辞手法",
    "type": "fill",
-   "stem": "「桂林的山真奇啊，真秀啊，真险啊」用了什么修辞手法（　）",
+   "stem": "「桂林的山真奇啊，真秀啊，真险啊」用了什么修辞手法？",
    "correct": [
     "排比"
    ],
@@ -57733,7 +57584,7 @@
    "subject": "chinese",
    "knowledge": "修辞手法",
    "type": "fill",
-   "stem": "「太阳公公笑了」用了什么修辞（　）",
+   "stem": "「太阳公公笑了」用了什么修辞手法？",
    "correct": [
     "拟人"
    ],
@@ -57757,7 +57608,7 @@
    "subject": "chinese",
    "knowledge": "修辞手法",
    "type": "fill",
-   "stem": "「他跑得像一阵风」用了什么修辞（　）",
+   "stem": "「他跑得像一阵风」用了什么修辞手法？",
    "correct": [
     "比喻"
    ],
@@ -57876,7 +57727,7 @@
    "subject": "chinese",
    "knowledge": "修辞手法",
    "type": "single",
-   "stem": "「春天来了，花儿红了，草儿绿了。」用了什么修辞？",
+   "stem": "「春天来了，花儿红了，草儿绿了。」用了什么修辞手法？",
    "correct": [
     "排比"
    ],
@@ -57894,7 +57745,7 @@
    "subject": "chinese",
    "knowledge": "修辞手法",
    "type": "single",
-   "stem": "「谁是最可爱的人？是我们的战士。」用了什么修辞？",
+   "stem": "「谁是最可爱的人？是我们的战士。」用了什么修辞手法？",
    "correct": [
     "设问"
    ],
@@ -57912,7 +57763,7 @@
    "subject": "chinese",
    "knowledge": "修辞手法",
    "type": "single",
-   "stem": "「教室里静得连针掉地上都听得见。」用了什么修辞？",
+   "stem": "「教室里静得连针掉地上都听得见。」用了什么修辞手法？",
    "correct": [
     "夸张"
    ],
@@ -57939,7 +57790,7 @@
     "不识庐山真面目",
     "柳暗花明又一村",
     "接天莲叶无穷碧",
-    "一枝红杏出墙来",
+    "白云深处有人家",
     "绝胜烟柳满皇都"
    ],
    "difficulty": null,
@@ -58085,7 +57936,7 @@
     "春风送暖入屠苏"
    ],
    "wrong": [
-    "远近高低各不同",
+    "春风送暖入姑苏",
     "最是一年春好处",
     "横看成岭侧成峰",
     "路上行人欲断魂",
@@ -58139,7 +57990,7 @@
     "接天莲叶无穷碧",
     "窗含西岭千秋雪",
     "柳暗花明又一村",
-    "不识庐山真面目",
+    "总把新符换旧符",
     "最是一年春好处"
    ],
    "difficulty": null,
@@ -59578,16 +59429,16 @@
    "subject": "chinese",
    "knowledge": "古诗文积累",
    "type": "fill",
-   "stem": "《九月九日忆山东兄弟》的作者是 __",
+   "stem": "《所见》的作者是？",
    "correct": [
-    "王维"
+    "袁枚"
    ],
    "wrong": [
-    "王安石",
-    "孟浩然",
+    "李白",
     "杜甫",
+    "王维",
     "杜牧",
-    "李白"
+    "孟浩然"
    ],
    "difficulty": null,
    "legacy": {
@@ -60876,7 +60727,7 @@
    "subject": "chinese",
    "knowledge": "传统节日",
    "type": "single",
-   "stem": "9 月 10 日的节日是？",
+   "stem": "9月10日是什么节日？",
    "correct": [
     "教师节"
    ],
@@ -60912,7 +60763,7 @@
    "subject": "chinese",
    "knowledge": "传统节日",
    "type": "single",
-   "stem": "登高、敬老的是？",
+   "stem": "登高、敬老的习俗与什么节日有关？",
    "correct": [
     "重阳节"
    ],
@@ -60948,7 +60799,7 @@
    "subject": "chinese",
    "knowledge": "传统节日",
    "type": "single",
-   "stem": "5 月 1 日的节日是？",
+   "stem": "5月1日是什么节日？",
    "correct": [
     "劳动节"
    ],
@@ -60984,7 +60835,7 @@
    "subject": "chinese",
    "knowledge": "传统节日",
    "type": "single",
-   "stem": "扫墓、踏青的是？",
+   "stem": "扫墓、踏青的习俗与什么节日有关？",
    "correct": [
     "清明节"
    ],
@@ -61020,7 +60871,7 @@
    "subject": "chinese",
    "knowledge": "传统节日",
    "type": "single",
-   "stem": "牛郎织女相会的是？",
+   "stem": "牛郎织女相会的传说与什么节日有关？",
    "correct": [
     "七夕节"
    ],
@@ -61056,7 +60907,7 @@
    "subject": "chinese",
    "knowledge": "传统节日",
    "type": "single",
-   "stem": "6 月 1 日的节日是？",
+   "stem": "6月1日是什么节日？",
    "correct": [
     "儿童节"
    ],
@@ -61092,7 +60943,7 @@
    "subject": "chinese",
    "knowledge": "传统节日",
    "type": "single",
-   "stem": "10 月 1 日的节日是？",
+   "stem": "10月1日是什么节日？",
    "correct": [
     "国庆节"
    ],
@@ -61128,7 +60979,7 @@
    "subject": "chinese",
    "knowledge": "传统节日",
    "type": "single",
-   "stem": "吃粽子、赛龙舟的是？",
+   "stem": "吃粽子、赛龙舟的习俗与什么节日有关？",
    "correct": [
     "端午节"
    ],
@@ -61164,7 +61015,7 @@
    "subject": "chinese",
    "knowledge": "传统节日",
    "type": "single",
-   "stem": "吃月饼、赏月的是？",
+   "stem": "吃月饼、赏月的习俗与什么节日有关？",
    "correct": [
     "中秋节"
    ],
@@ -61200,7 +61051,7 @@
    "subject": "chinese",
    "knowledge": "传统节日",
    "type": "single",
-   "stem": "吃元宵、猜灯谜的是？",
+   "stem": "吃元宵、猜灯谜的习俗与什么节日有关？",
    "correct": [
     "元宵节"
    ],
@@ -61552,9 +61403,9 @@
    ],
    "wrong": [
     "12 个",
-    "36 个",
-    "48 个",
-    "60 个"
+    "14个",
+    "20个",
+    "56 个"
    ],
    "difficulty": null,
    "legacy": {
@@ -61860,16 +61711,19 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "分类",
-   "type": "single",
+   "type": "feature",
    "stem": "下面什么词形容人的品质好？",
    "correct": [
-    "诚实"
+    "诚实",
+    "善良",
+    "正直",
+    "守信"
    ],
    "wrong": [
-    "懒惰",
     "自私",
-    "骄傲",
-    "虚伪"
+    "虚伪",
+    "卑鄙",
+    "狡诈"
    ],
    "difficulty": null,
    "legacy": {
@@ -61883,16 +61737,19 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "分类",
-   "type": "single",
+   "type": "feature",
    "stem": "下面什么词是象声词？",
    "correct": [
-    "哗哗"
+    "哗哗",
+    "叮咚",
+    "汪汪",
+    "沙沙"
    ],
    "wrong": [
-    "红色",
-    "奔跑",
-    "美丽",
-    "高大"
+    "匆匆",
+    "红红",
+    "慢慢",
+    "渐渐"
    ],
    "difficulty": null,
    "legacy": {
@@ -62392,16 +62249,19 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "词语褒贬义",
-   "type": "single",
-   "stem": "下面什么词带有表扬的意思？",
+   "type": "feature",
+   "stem": "下面什么词是表扬人时用的？",
    "correct": [
-    "勇敢"
+    "勇敢",
+    "坚强",
+    "勤奋",
+    "乐于助人"
    ],
    "wrong": [
-    "胆小",
+    "懒惰",
     "自私",
-    "马虎",
-    "粗心"
+    "虚伪",
+    "傲慢"
    ],
    "difficulty": null
   },
@@ -62410,16 +62270,19 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "词语褒贬义",
-   "type": "single",
-   "stem": "下面什么词带有批评的意思？",
+   "type": "feature",
+   "stem": "下面什么词是批评人时用的？",
    "correct": [
-    "懒惰"
+    "懒惰",
+    "自私",
+    "虚伪",
+    "傲慢"
    ],
    "wrong": [
     "勤劳",
     "诚实",
-    "勇敢",
-    "认真"
+    "善良",
+    "谦虚"
    ],
    "difficulty": null
   },
@@ -62464,14 +62327,17 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "词语褒贬义",
-   "type": "single",
+   "type": "feature",
    "stem": "下面什么词是褒义词？",
    "correct": [
-    "善良"
+    "善良",
+    "顽强",
+    "谦虚",
+    "勤劳"
    ],
    "wrong": [
     "凶恶",
-    "愚蠢",
+    "狡猾",
     "自私",
     "傲慢"
    ],
@@ -62482,10 +62348,13 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "词语褒贬义",
-   "type": "single",
+   "type": "feature",
    "stem": "下面什么词是贬义词？",
    "correct": [
-    "撒谎"
+    "撒谎",
+    "欺骗",
+    "偷窃",
+    "诬陷"
    ],
    "wrong": [
     "诚实",
@@ -62518,16 +62387,19 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "词语褒贬义",
-   "type": "single",
+   "type": "feature",
    "stem": "下面什么词能用来夸人？",
    "correct": [
-    "聪明"
+    "聪明",
+    "机灵",
+    "刻苦",
+    "有礼貌"
    ],
    "wrong": [
-    "笨拙",
-    "迟钝",
-    "糊涂",
-    "粗心"
+    "愚笨",
+    "懒惰",
+    "虚伪",
+    "自私"
    ],
    "difficulty": null
   },
@@ -62536,10 +62408,13 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "词语褒贬义",
-   "type": "single",
+   "type": "feature",
    "stem": "下面什么词能用来批评人？",
    "correct": [
-    "粗心"
+    "粗心",
+    "马虎",
+    "骄傲",
+    "拖拉"
    ],
    "wrong": [
     "细心",
@@ -62568,200 +62443,21 @@
    "difficulty": null
   },
   {
-   "id": 301033001,
-   "grade": 3,
-   "subject": "chinese",
-   "knowledge": "课文内容理解",
-   "type": "single",
-   "stem": "《秋天的雨》把秋雨比作什么？",
-   "correct": [
-    "一把钥匙"
-   ],
-   "wrong": [
-    "一把伞",
-    "一首歌",
-    "一幅画",
-    "一阵风"
-   ],
-   "difficulty": null
-  },
-  {
-   "id": 301033002,
-   "grade": 3,
-   "subject": "chinese",
-   "knowledge": "课文内容理解",
-   "type": "single",
-   "stem": "《掌声》里，同学们把掌声送给了谁？",
-   "correct": [
-    "英子"
-   ],
-   "wrong": [
-    "老师",
-    "妈妈",
-    "校长",
-    "同桌"
-   ],
-   "difficulty": null
-  },
-  {
-   "id": 301033003,
-   "grade": 3,
-   "subject": "chinese",
-   "knowledge": "课文内容理解",
-   "type": "single",
-   "stem": "《灰雀》里，男孩把灰雀怎么了？",
-   "correct": [
-    "捉走了"
-   ],
-   "wrong": [
-    "放飞了",
-    "喂饱了",
-    "送人了",
-    "卖掉了"
-   ],
-   "difficulty": null
-  },
-  {
-   "id": 301033004,
-   "grade": 3,
-   "subject": "chinese",
-   "knowledge": "课文内容理解",
-   "type": "single",
-   "stem": "《荷花》里，「我」觉得自己变成了什么？",
-   "correct": [
-    "一朵荷花"
-   ],
-   "wrong": [
-    "一只蝴蝶",
-    "一条小鱼",
-    "一片荷叶",
-    "一阵风"
-   ],
-   "difficulty": null
-  },
-  {
-   "id": 301033005,
-   "grade": 3,
-   "subject": "chinese",
-   "knowledge": "课文内容理解",
-   "type": "single",
-   "stem": "《燕子》一课写的是什么季节？",
-   "correct": [
-    "春天"
-   ],
-   "wrong": [
-    "夏天",
-    "秋天",
-    "冬天",
-    "早晨"
-   ],
-   "difficulty": null
-  },
-  {
-   "id": 301033006,
-   "grade": 3,
-   "subject": "chinese",
-   "knowledge": "课文内容理解",
-   "type": "single",
-   "stem": "《赵州桥》是一座什么桥？",
-   "correct": [
-    "石拱桥"
-   ],
-   "wrong": [
-    "木桥",
-    "铁索桥",
-    "浮桥",
-    "立交桥"
-   ],
-   "difficulty": null
-  },
-  {
-   "id": 301033007,
-   "grade": 3,
-   "subject": "chinese",
-   "knowledge": "课文内容理解",
-   "type": "single",
-   "stem": "《火烧云》主要写火烧云的什么变化？",
-   "correct": [
-    "颜色和形状"
-   ],
-   "wrong": [
-    "大小和重量",
-    "声音和气味",
-    "温度和湿度",
-    "位置和高度"
-   ],
-   "difficulty": null
-  },
-  {
-   "id": 301033008,
-   "grade": 3,
-   "subject": "chinese",
-   "knowledge": "课文内容理解",
-   "type": "single",
-   "stem": "《富饶的西沙群岛》里，海水是什么样子？",
-   "correct": [
-    "五光十色"
-   ],
-   "wrong": [
-    "又脏又黑",
-    "一片冰蓝",
-    "浑浊不堪",
-    "只有一种色"
-   ],
-   "difficulty": null
-  },
-  {
-   "id": 301033009,
-   "grade": 3,
-   "subject": "chinese",
-   "knowledge": "课文内容理解",
-   "type": "single",
-   "stem": "《海滨小城》里的小城有什么特点？",
-   "correct": [
-    "美丽整洁"
-   ],
-   "wrong": [
-    "又大又闹",
-    "又老又旧",
-    "又冷又湿",
-    "又高又险"
-   ],
-   "difficulty": null
-  },
-  {
-   "id": 301033010,
-   "grade": 3,
-   "subject": "chinese",
-   "knowledge": "课文内容理解",
-   "type": "single",
-   "stem": "《去年的树》里，鸟儿最后对着什么唱歌？",
-   "correct": [
-    "灯火"
-   ],
-   "wrong": [
-    "大树",
-    "树根",
-    "大门",
-    "工厂"
-   ],
-   "difficulty": null
-  },
-  {
    "id": 301034001,
    "grade": 3,
    "subject": "chinese",
    "knowledge": "词语搭配",
-   "type": "single",
-   "stem": "「（ ）饭」括号里填什么动词？",
+   "type": "multi",
+   "stem": "「（ ）饭」括号里可以填什么动词？",
    "correct": [
-    "吃"
+    "吃",
+    "做"
    ],
    "wrong": [
-    "穿",
-    "看",
     "听",
-    "写"
+    "穿",
+    "骑",
+    "唱"
    ],
    "difficulty": null
   },
@@ -62770,16 +62466,17 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "词语搭配",
-   "type": "single",
-   "stem": "「（ ）歌」括号里填什么动词？",
+   "type": "multi",
+   "stem": "「（ ）歌」括号里可以填什么动词？",
    "correct": [
-    "唱"
+    "唱",
+    "写"
    ],
    "wrong": [
-    "跳",
-    "画",
-    "写",
-    "跑"
+    "吃",
+    "喝",
+    "骑",
+    "洗"
    ],
    "difficulty": null
   },
@@ -62788,15 +62485,16 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "词语搭配",
-   "type": "single",
-   "stem": "「（ ）篮球」括号里填什么动词？",
+   "type": "multi",
+   "stem": "「（ ）篮球」括号里可以填什么动词？",
    "correct": [
-    "打"
+    "打",
+    "拍"
    ],
    "wrong": [
-    "唱",
-    "洗",
     "吃",
+    "唱",
+    "喝",
     "读"
    ],
    "difficulty": null
@@ -62806,16 +62504,17 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "词语搭配",
-   "type": "single",
-   "stem": "「（ ）作业」括号里填什么动词？",
+   "type": "multi",
+   "stem": "「（ ）作业」括号里可以填什么动词？",
    "correct": [
-    "写"
+    "写",
+    "检查"
    ],
    "wrong": [
-    "画",
-    "唱",
-    "跳",
-    "跑"
+    "吃",
+    "喝",
+    "穿",
+    "唱"
    ],
    "difficulty": null
   },
@@ -62824,16 +62523,17 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "词语搭配",
-   "type": "single",
-   "stem": "「（ ）楼梯」括号里填什么动词？",
+   "type": "multi",
+   "stem": "「（ ）楼梯」括号里可以填什么动词？",
    "correct": [
-    "爬"
+    "爬",
+    "下"
    ],
    "wrong": [
-    "游",
-    "飞",
+    "喝",
+    "唱",
     "吃",
-    "喝"
+    "读"
    ],
    "difficulty": null
   },
@@ -62842,16 +62542,17 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "词语搭配",
-   "type": "single",
-   "stem": "「（ ）衣服」括号里填什么动词？",
+   "type": "multi",
+   "stem": "「（ ）衣服」括号里可以填什么动词？",
    "correct": [
+    "穿",
     "洗"
    ],
    "wrong": [
     "吃",
     "喝",
-    "看",
-    "听"
+    "唱",
+    "读"
    ],
    "difficulty": null
   },
@@ -62860,16 +62561,17 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "词语搭配",
-   "type": "single",
-   "stem": "「（ ）电话」括号里填什么动词？",
+   "type": "multi",
+   "stem": "「（ ）电话」括号里可以填什么动词？",
    "correct": [
-    "打"
+    "打",
+    "接"
    ],
    "wrong": [
     "吃",
-    "洗",
-    "画",
-    "读"
+    "喝",
+    "穿",
+    "骑"
    ],
    "difficulty": null
   },
@@ -62878,16 +62580,17 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "词语搭配",
-   "type": "single",
-   "stem": "「（ ）风筝」括号里填什么动词？",
+   "type": "multi",
+   "stem": "「（ ）风筝」括号里可以填什么动词？",
    "correct": [
-    "放"
+    "放",
+    "做"
    ],
    "wrong": [
     "吃",
-    "洗",
-    "写",
-    "听"
+    "喝",
+    "唱",
+    "读"
    ],
    "difficulty": null
   },
@@ -62896,16 +62599,17 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "词语搭配",
-   "type": "single",
-   "stem": "「（ ）自行车」括号里填什么动词？",
+   "type": "multi",
+   "stem": "「（ ）自行车」括号里可以填什么动词？",
    "correct": [
-    "骑"
+    "骑",
+    "修"
    ],
    "wrong": [
     "吃",
     "喝",
-    "听",
-    "唱"
+    "唱",
+    "读"
    ],
    "difficulty": null
   },
@@ -62914,16 +62618,17 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "词语搭配",
-   "type": "single",
-   "stem": "「（ ）问题」括号里填什么动词？",
+   "type": "multi",
+   "stem": "「（ ）问题」括号里可以填什么动词？",
    "correct": [
+    "提出",
     "回答"
    ],
    "wrong": [
     "吃",
-    "洗",
-    "骑",
-    "放"
+    "喝",
+    "穿",
+    "骑"
    ],
    "difficulty": null
   },
@@ -115241,34 +114946,6 @@
    }
   },
   {
-   "id": 401006011,
-   "grade": 4,
-   "subject": "chinese",
-   "knowledge": "词语理解",
-   "type": "feature",
-   "stem": "下列什么是 AABB 式词语？",
-   "correct": [
-    "干干净净",
-    "来来往往",
-    "红红火火",
-    "高高兴兴",
-    "明明白白"
-   ],
-   "wrong": [
-    "红彤彤",
-    "金灿灿",
-    "雪白雪白",
-    "讨论讨论",
-    "绿油油"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
    "id": 401006012,
    "grade": 4,
    "subject": "chinese",
@@ -115547,6 +115224,24 @@
     "poolKey": null,
     "poolWords": null
    }
+  },
+  {
+   "id": 401006024,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "词语理解",
+   "type": "single",
+   "stem": "「大家安静地听课」中，“安静”是什么意思？",
+   "correct": [
+    "没有喧闹"
+   ],
+   "wrong": [
+    "声音很大",
+    "人数很多",
+    "动作很快",
+    "时间很长"
+   ],
+   "difficulty": null
   },
   {
    "id": 401007001,
@@ -119378,28 +119073,6 @@
    }
   },
   {
-   "id": 401018004,
-   "grade": 4,
-   "subject": "chinese",
-   "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "修改病句：「他基本上把作业全部做完了。」错在什么地方（　）",
-   "correct": [
-    "前后矛盾"
-   ],
-   "wrong": [
-    "用词不当",
-    "缺少主语",
-    "顺序颠倒"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": "修改病句",
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
    "id": 401018005,
    "grade": 4,
    "subject": "chinese",
@@ -119424,26 +119097,6 @@
    }
   },
   {
-   "id": 401018006,
-   "grade": 4,
-   "subject": "chinese",
-   "knowledge": "修改病句",
-   "type": "judge",
-   "stem": "「我们要养成讲卫生」这句话的毛病是成分残缺。",
-   "correct": [
-    "对"
-   ],
-   "wrong": [
-    "错"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
    "id": 401018007,
    "grade": 4,
    "subject": "chinese",
@@ -119459,26 +119112,6 @@
     "重复啰嗦",
     "用词不当",
     "搭配不当"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 401018008,
-   "grade": 4,
-   "subject": "chinese",
-   "knowledge": "修改病句",
-   "type": "judge",
-   "stem": "「他把作业本第一次交给了老师」的毛病是语序不当。",
-   "correct": [
-    "对"
-   ],
-   "wrong": [
-    "错"
    ],
    "difficulty": null,
    "legacy": {
@@ -119608,124 +119241,156 @@
    }
   },
   {
-   "id": 401018014,
+   "id": 401018019,
    "grade": 4,
    "subject": "chinese",
    "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "「他穿着一件灰色上衣和一顶帽子」这句话的毛病是 __",
+   "type": "single",
+   "stem": "「他反复一再地练习」的毛病是？",
    "correct": [
-    "搭配不当"
+    "重复啰嗦"
    ],
    "wrong": [
-    "前后矛盾",
-    "用词不当",
-    "重复啰嗦",
-    "语序不当",
-    "成分残缺"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 401018015,
-   "grade": 4,
-   "subject": "chinese",
-   "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "「我们要养成讲卫生」这句话的毛病是 __",
-   "correct": [
-    "成分残缺"
-   ],
-   "wrong": [
-    "用词不当",
+    "成分残缺",
     "搭配不当",
     "语序不当",
     "前后矛盾",
-    "重复啰嗦"
+    "指代不明"
    ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
+   "difficulty": null
   },
   {
-   "id": 401018016,
+   "id": 401018020,
    "grade": 4,
    "subject": "chinese",
    "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "「这次考试，他取得了优异的成就」这句话的毛病是 __",
+   "type": "single",
+   "stem": "「我们要发扬优点和错误」的毛病是？",
    "correct": [
-    "用词不当"
-   ],
-   "wrong": [
-    "前后矛盾",
-    "重复啰嗦",
-    "不合逻辑",
-    "成分残缺",
     "搭配不当"
    ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
+   "wrong": [
+    "成分残缺",
+    "语序不当",
+    "重复啰嗦",
+    "前后矛盾",
+    "指代不明"
+   ],
+   "difficulty": null
   },
   {
-   "id": 401018017,
+   "id": 401018021,
    "grade": 4,
    "subject": "chinese",
    "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "「我断定他大概是生病了」这句话的毛病是 __",
+   "type": "single",
+   "stem": "「通过比赛，使我增强了信心」的毛病是？",
+   "correct": [
+    "成分残缺"
+   ],
+   "wrong": [
+    "搭配不当",
+    "语序不当",
+    "重复啰嗦",
+    "前后矛盾",
+    "指代不明"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 401018022,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "修改病句",
+   "type": "single",
+   "stem": "「我闻到了动听的歌声」的毛病是？",
+   "correct": [
+    "搭配不当"
+   ],
+   "wrong": [
+    "成分残缺",
+    "语序不当",
+    "重复啰嗦",
+    "前后矛盾",
+    "指代不明"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 401018023,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "修改病句",
+   "type": "single",
+   "stem": "「春天的北京是美丽的季节」的毛病是？",
+   "correct": [
+    "搭配不当"
+   ],
+   "wrong": [
+    "成分残缺",
+    "语序不当",
+    "重复啰嗦",
+    "前后矛盾",
+    "指代不明"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 401018024,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "修改病句",
+   "type": "single",
+   "stem": "「我断定他也许回家了」的毛病是？",
    "correct": [
     "前后矛盾"
    ],
    "wrong": [
-    "重复啰嗦",
-    "用词不当",
     "成分残缺",
+    "搭配不当",
     "语序不当",
-    "搭配不当"
+    "重复啰嗦",
+    "指代不明"
    ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
+   "difficulty": null
   },
   {
-   "id": 401018018,
+   "id": 401018025,
    "grade": 4,
    "subject": "chinese",
    "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "「春天的公园里开满了各种各样的花和桃花」这句话的毛病是 __",
+   "type": "single",
+   "stem": "「他穿着上衣和帽子」的毛病是？",
    "correct": [
-    "不合逻辑"
+    "搭配不当"
    ],
    "wrong": [
-    "搭配不当",
-    "重复啰嗦",
     "成分残缺",
     "语序不当",
-    "用词不当"
+    "重复啰嗦",
+    "前后矛盾",
+    "指代不明"
    ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
+   "difficulty": null
+  },
+  {
+   "id": 401018026,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "修改病句",
+   "type": "single",
+   "stem": "「我们要克服并发现缺点」的毛病是？",
+   "correct": [
+    "语序不当"
+   ],
+   "wrong": [
+    "成分残缺",
+    "搭配不当",
+    "重复啰嗦",
+    "前后矛盾",
+    "指代不明"
+   ],
+   "difficulty": null
   },
   {
    "id": 401019001,
@@ -165618,34 +165283,6 @@
    }
   },
   {
-   "id": 501005007,
-   "grade": 5,
-   "subject": "chinese",
-   "knowledge": "词语理解",
-   "type": "feature",
-   "stem": "下列什么是 AABB 式词语？",
-   "correct": [
-    "明明白白",
-    "高高兴兴",
-    "来来往往",
-    "干干净净",
-    "红红火火"
-   ],
-   "wrong": [
-    "绿油油",
-    "讨论讨论",
-    "金灿灿",
-    "红彤彤",
-    "雪白雪白"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
    "id": 501005008,
    "grade": 5,
    "subject": "chinese",
@@ -165904,6 +165541,24 @@
     "poolKey": null,
     "poolWords": null
    }
+  },
+  {
+   "id": 501005019,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "词语理解",
+   "type": "single",
+   "stem": "「他做事一丝不苟」中，“一丝不苟”是什么意思？",
+   "correct": [
+    "做事认真"
+   ],
+   "wrong": [
+    "做事马虎",
+    "动作很快",
+    "力气很大",
+    "说话响亮"
+   ],
+   "difficulty": null
   },
   {
    "id": 501006001,
@@ -169834,50 +169489,6 @@
    }
   },
   {
-   "id": 501017005,
-   "grade": 5,
-   "subject": "chinese",
-   "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "修改病句：「他的写作水平明显改进了。」这句话的毛病是 __",
-   "correct": [
-    "用词不当"
-   ],
-   "wrong": [
-    "前后矛盾",
-    "搭配不当",
-    "语序不当",
-    "重复啰嗦",
-    "成分残缺"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": "修改病句",
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 501017006,
-   "grade": 5,
-   "subject": "chinese",
-   "knowledge": "修改病句",
-   "type": "judge",
-   "stem": "「奶奶的病经过治疗，已经痊愈得很快」这句话的毛病是重复啰嗦。",
-   "correct": [
-    "错"
-   ],
-   "wrong": [
-    "对"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
    "id": 501017007,
    "grade": 5,
    "subject": "chinese",
@@ -170022,144 +169633,156 @@
    }
   },
   {
-   "id": 501017013,
+   "id": 501017019,
    "grade": 5,
    "subject": "chinese",
    "knowledge": "修改病句",
-   "type": "judge",
-   "stem": "「奶奶的病经过治疗，已经痊愈得很快」这句话的毛病是搭配不当。",
-   "correct": [
-    "对"
-   ],
-   "wrong": [
-    "错"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 501017014,
-   "grade": 5,
-   "subject": "chinese",
-   "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "「能否取得好成绩，关键在于努力」这句话的毛病是 __",
-   "correct": [
-    "两面对一面"
-   ],
-   "wrong": [
-    "搭配不当",
-    "语序不当",
-    "重复啰嗦",
-    "不合逻辑",
-    "成分残缺"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 501017015,
-   "grade": 5,
-   "subject": "chinese",
-   "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "「同学们讨论并听取了校长的报告」这句话的毛病是 __",
+   "type": "single",
+   "stem": "「我们要改正并发现错误」的毛病是？",
    "correct": [
     "语序不当"
    ],
    "wrong": [
     "成分残缺",
-    "用词不当",
-    "重复啰嗦",
     "搭配不当",
-    "前后矛盾"
+    "重复啰嗦",
+    "前后矛盾",
+    "指代不明"
    ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
+   "difficulty": null
   },
   {
-   "id": 501017016,
+   "id": 501017020,
    "grade": 5,
    "subject": "chinese",
    "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "「我们要防止不再发生类似事故」这句话犯了什么毛病（　）",
+   "type": "single",
+   "stem": "「他非常十分开心」的毛病是？",
+   "correct": [
+    "重复啰嗦"
+   ],
+   "wrong": [
+    "成分残缺",
+    "搭配不当",
+    "语序不当",
+    "前后矛盾",
+    "指代不明"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501017021,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "修改病句",
+   "type": "single",
+   "stem": "「经过努力，使成绩提高了」的毛病是？",
+   "correct": [
+    "成分残缺"
+   ],
+   "wrong": [
+    "搭配不当",
+    "语序不当",
+    "重复啰嗦",
+    "前后矛盾",
+    "指代不明"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501017022,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "修改病句",
+   "type": "single",
+   "stem": "「他大约用了约莫半小时」的毛病是？",
+   "correct": [
+    "重复啰嗦"
+   ],
+   "wrong": [
+    "成分残缺",
+    "搭配不当",
+    "语序不当",
+    "前后矛盾",
+    "指代不明"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501017023,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "修改病句",
+   "type": "single",
+   "stem": "「我肯定他可能回家了」的毛病是？",
+   "correct": [
+    "前后矛盾"
+   ],
+   "wrong": [
+    "成分残缺",
+    "搭配不当",
+    "语序不当",
+    "重复啰嗦",
+    "指代不明"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501017024,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "修改病句",
+   "type": "single",
+   "stem": "「我们要避免不再犯错」的毛病是？",
    "correct": [
     "否定不当"
    ],
    "wrong": [
+    "成分残缺",
     "搭配不当",
-    "用词不当",
-    "重复啰嗦",
-    "成分残缺",
-    "语序不当"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 501017017,
-   "grade": 5,
-   "subject": "chinese",
-   "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "「这本书的内容和插图都很丰富」这句话的毛病是 __",
-   "correct": [
-    "搭配不当"
-   ],
-   "wrong": [
-    "成分残缺",
-    "语序不当",
-    "前后矛盾",
-    "重复啰嗦",
-    "用词不当"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 501017018,
-   "grade": 5,
-   "subject": "chinese",
-   "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "「奶奶的病经过治疗，已经痊愈得很快」这句话的毛病是 __",
-   "correct": [
-    "搭配不当"
-   ],
-   "wrong": [
-    "用词不当",
-    "成分残缺",
     "语序不当",
     "重复啰嗦",
     "前后矛盾"
    ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
+   "difficulty": null
+  },
+  {
+   "id": 501017025,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "修改病句",
+   "type": "single",
+   "stem": "「我看到了花朵和花香」的毛病是？",
+   "correct": [
+    "搭配不当"
+   ],
+   "wrong": [
+    "成分残缺",
+    "语序不当",
+    "重复啰嗦",
+    "前后矛盾",
+    "指代不明"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501017026,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "修改病句",
+   "type": "single",
+   "stem": "「妈妈的笑容回响在耳边」的毛病是？",
+   "correct": [
+    "搭配不当"
+   ],
+   "wrong": [
+    "成分残缺",
+    "语序不当",
+    "重复啰嗦",
+    "前后矛盾",
+    "指代不明"
+   ],
+   "difficulty": null
   },
   {
    "id": 501018001,
@@ -214836,34 +214459,6 @@
    }
   },
   {
-   "id": 601005009,
-   "grade": 6,
-   "subject": "chinese",
-   "knowledge": "词语理解",
-   "type": "feature",
-   "stem": "下列什么是 AABB 式词语？",
-   "correct": [
-    "干干净净",
-    "红红火火",
-    "来来往往",
-    "高高兴兴",
-    "明明白白"
-   ],
-   "wrong": [
-    "红彤彤",
-    "绿油油",
-    "讨论讨论",
-    "金灿灿",
-    "雪白雪白"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
    "id": 601005010,
    "grade": 6,
    "subject": "chinese",
@@ -215122,6 +214717,24 @@
     "poolKey": null,
     "poolWords": null
    }
+  },
+  {
+   "id": 601005021,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "词语理解",
+   "type": "single",
+   "stem": "「她临危不惧」中，“临危不惧”是什么意思？",
+   "correct": [
+    "面对危险不害怕"
+   ],
+   "wrong": [
+    "遇事犹豫",
+    "十分害怕",
+    "得意忘形",
+    "不守规则"
+   ],
+   "difficulty": null
   },
   {
    "id": 601006001,
@@ -219006,26 +218619,6 @@
    }
   },
   {
-   "id": 601017004,
-   "grade": 6,
-   "subject": "chinese",
-   "knowledge": "修改病句",
-   "type": "judge",
-   "stem": "「这次活动，同学们普遍的成绩提高了」这句话的毛病是语序不当。",
-   "correct": [
-    "对"
-   ],
-   "wrong": [
-    "错"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
    "id": 601017005,
    "grade": 6,
    "subject": "chinese",
@@ -219122,30 +218715,6 @@
    }
   },
   {
-   "id": 601017009,
-   "grade": 6,
-   "subject": "chinese",
-   "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "「他那和蔼的笑容和亲切的话语时时浮现在眼前」的毛病是 __",
-   "correct": [
-    "搭配不当"
-   ],
-   "wrong": [
-    "重复啰嗦",
-    "成分残缺",
-    "指代不明",
-    "语序不当",
-    "否定不当"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
    "id": 601017010,
    "grade": 6,
    "subject": "chinese",
@@ -219170,144 +218739,156 @@
    }
   },
   {
-   "id": 601017011,
+   "id": 601017017,
    "grade": 6,
    "subject": "chinese",
    "knowledge": "修改病句",
-   "type": "judge",
-   "stem": "「经过老师的帮助，使我提高了认识」这句话的毛病是重复啰嗦。",
-   "correct": [
-    "错"
-   ],
-   "wrong": [
-    "对"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 601017012,
-   "grade": 6,
-   "subject": "chinese",
-   "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "「为了防止这类事故不再发生」这句话犯了什么毛病（　）",
-   "correct": [
-    "否定不当"
-   ],
-   "wrong": [
-    "重复啰嗦",
-    "成分残缺",
-    "用词不当",
-    "语序不当",
-    "搭配不当"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 601017013,
-   "grade": 6,
-   "subject": "chinese",
-   "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "「他那和蔼的笑容和亲切的话语时时浮现在我眼前」这句话的毛病是 __",
-   "correct": [
-    "搭配不当"
-   ],
-   "wrong": [
-    "用词不当",
-    "成分残缺",
-    "前后矛盾",
-    "语序不当",
-    "重复啰嗦"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 601017014,
-   "grade": 6,
-   "subject": "chinese",
-   "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "「经过老师的帮助，使我提高了认识」这句话的毛病是 __",
-   "correct": [
-    "成分残缺"
-   ],
-   "wrong": [
-    "重复啰嗦",
-    "用词不当",
-    "搭配不当",
-    "语序不当",
-    "前后矛盾"
-   ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
-  },
-  {
-   "id": 601017015,
-   "grade": 6,
-   "subject": "chinese",
-   "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "「这次活动，同学们普遍的成绩提高了」这句话的毛病是 __",
+   "type": "single",
+   "stem": "「我们要解决并发现问题」的毛病是？",
    "correct": [
     "语序不当"
    ],
    "wrong": [
     "成分残缺",
-    "用词不当",
     "搭配不当",
+    "重复啰嗦",
     "前后矛盾",
-    "重复啰嗦"
+    "指代不明"
    ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
+   "difficulty": null
   },
   {
-   "id": 601017016,
+   "id": 601017018,
    "grade": 6,
    "subject": "chinese",
    "knowledge": "修改病句",
-   "type": "fill",
-   "stem": "「谁也不会否认长江不是中国第一大河」这句话的毛病是 __",
+   "type": "single",
+   "stem": "「他清脆的声音浮现在眼前」的毛病是？",
+   "correct": [
+    "搭配不当"
+   ],
+   "wrong": [
+    "成分残缺",
+    "语序不当",
+    "重复啰嗦",
+    "前后矛盾",
+    "指代不明"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601017019,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "修改病句",
+   "type": "single",
+   "stem": "「通过讲解，使我明白了」的毛病是？",
+   "correct": [
+    "成分残缺"
+   ],
+   "wrong": [
+    "搭配不当",
+    "语序不当",
+    "重复啰嗦",
+    "前后矛盾",
+    "指代不明"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601017020,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "修改病句",
+   "type": "single",
+   "stem": "「我们要防止不要发生事故」的毛病是？",
    "correct": [
     "否定不当"
    ],
    "wrong": [
     "成分残缺",
     "搭配不当",
-    "用词不当",
     "语序不当",
+    "重复啰嗦",
+    "前后矛盾"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601017021,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "修改病句",
+   "type": "single",
+   "stem": "「他经常常常帮助别人」的毛病是？",
+   "correct": [
     "重复啰嗦"
    ],
-   "difficulty": null,
-   "legacy": {
-    "subTag": null,
-    "poolKey": null,
-    "poolWords": null
-   }
+   "wrong": [
+    "成分残缺",
+    "搭配不当",
+    "语序不当",
+    "前后矛盾",
+    "指代不明"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601017022,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "修改病句",
+   "type": "single",
+   "stem": "「小红对小芳说，她得奖了」的毛病是？",
+   "correct": [
+    "指代不明"
+   ],
+   "wrong": [
+    "成分残缺",
+    "搭配不当",
+    "语序不当",
+    "重复啰嗦",
+    "前后矛盾"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601017023,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "修改病句",
+   "type": "single",
+   "stem": "「会议决定通过并讨论方案」的毛病是？",
+   "correct": [
+    "语序不当"
+   ],
+   "wrong": [
+    "成分残缺",
+    "搭配不当",
+    "重复啰嗦",
+    "前后矛盾",
+    "指代不明"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601017024,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "修改病句",
+   "type": "single",
+   "stem": "「他肯定也许参加了活动」的毛病是？",
+   "correct": [
+    "前后矛盾"
+   ],
+   "wrong": [
+    "成分残缺",
+    "搭配不当",
+    "语序不当",
+    "重复啰嗦",
+    "指代不明"
+   ],
+   "difficulty": null
   },
   {
    "id": 601018001,
