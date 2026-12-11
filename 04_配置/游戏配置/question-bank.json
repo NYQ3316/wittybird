@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-11.25",
+ "bankVersion": "2026-12-11.26",
  "questions": [
   {
    "id": 101001001,
@@ -4258,13 +4258,10 @@
    "grade": 1,
    "subject": "chinese",
    "knowledge": "加一笔变字",
-   "type": "feature",
-   "stem": "「日」加一笔能组成什么字？",
+   "type": "single",
+   "stem": "「日」加一笔是什么字？",
    "correct": [
-    "目",
-    "白",
-    "田",
-    "电"
+    "目"
    ],
    "wrong": [
     "月",
@@ -4372,16 +4369,16 @@
    "grade": 1,
    "subject": "chinese",
    "knowledge": "加一笔变字",
-   "type": "feature",
-   "stem": "「大」加一笔能组成什么字？",
+   "type": "single",
+   "stem": "「大」加一笔是什么字？",
    "correct": [
-    "太",
-    "天",
-    "木"
+    "太"
    ],
    "wrong": [
     "人",
-    "小"
+    "小",
+    "水",
+    "火"
    ],
    "difficulty": null,
    "legacy": {
@@ -4438,19 +4435,16 @@
    "grade": 1,
    "subject": "chinese",
    "knowledge": "加一笔变字",
-   "type": "feature",
+   "type": "single",
    "stem": "「十」加一笔是什么字？",
    "correct": [
-    "土",
-    "士",
-    "干",
-    "千"
+    "土"
    ],
    "wrong": [
     "三",
-    "上",
     "大",
-    "下"
+    "下",
+    "水"
    ],
    "difficulty": null,
    "legacy": {
@@ -4488,20 +4482,16 @@
    "grade": 1,
    "subject": "chinese",
    "knowledge": "加一笔变字",
-   "type": "feature",
-   "stem": "「二」加一笔能组成什么字？",
+   "type": "single",
+   "stem": "「二」加一笔是什么字？",
    "correct": [
-    "三",
-    "土",
-    "干",
-    "工",
-    "士"
+    "三"
    ],
    "wrong": [
-    "上",
-    "下",
     "万",
-    "千"
+    "大",
+    "小",
+    "人"
    ],
    "difficulty": null,
    "legacy": {
