@@ -9,7 +9,8 @@ window.Page06Selection = class {
     this.startAt = performance.now(); this.positions = Array.from({length:count},(_,i)=>960+(i-(count-1)/2)*384);
     this.picks = Array(count).fill(null); this.jumps = Array(count).fill(null); this.caught = Array(count).fill(null);
     this.slots = Array(count).fill(null); this.phase = 'playing'; this.confirming = false; this.completedPicks = false;
-    this.speed = .154; this.width = 222; this.height = 222*380/470; this.top = 700-this.height;
+    // 按参考稿校准箱底与鸟头的 128px 间距。
+    this.speed = .154; this.width = 222; this.height = 222*380/470; this.top = 635-this.height;
     this.left = -115; this.travel = (1920+222+8)/this.speed;
     const gap = Math.min(344,(1920-96-222)/(ids.length-1));
     this.entries = ids.map((_,i)=>(this.left-(960+(i-(ids.length-1)/2)*gap))/this.speed);
@@ -66,17 +67,17 @@ window.Page06Selection = class {
   // 位置、尺寸与原型统一使用1920×1080坐标；头颈锚点按原图配置。
   onTrack(i,now) {
     const hit=this.caught[i],head=[140/220,144/220,137/220,131/220][i];
-    if(hit){const age=now-hit.at,t=Math.max(0,Math.min(1,age/570)),smooth=t*t*(3-2*t),center=this.slotX(this.slots[i],now),bh=200+(158-200)*smooth,duck=bh*(1-head)*Math.max(0,Math.min(1,(age-570)/220));return {x:this.positions[i]+(center-this.positions[i])*smooth,foot:900+(292-900)*smooth-Math.sin(Math.PI*t)*140+duck,bh,box:{id:hit.id,x:hit.x+(center-hit.x)*smooth,y:hit.y+(292-hit.y)*smooth,w:222+(178-222)*smooth},marked:t===1,seat:false};}
-    const jump=this.jumps[i],v=jump?Math.max(0,Math.min(410,now-jump.at)):0,p=v<=174?Math.sin(v/174*Math.PI/2):Math.cos((v-174)/236*Math.PI/2);return {x:this.positions[i],foot:963-(963-200-700)*p,bh:200,box:null,seat:true};
+    if(hit){const age=now-hit.at,t=Math.max(0,Math.min(1,age/570)),smooth=t*t*(3-2*t),center=this.slotX(this.slots[i],now),bh=200+(158-200)*smooth,duck=bh*(1-head)*Math.max(0,Math.min(1,(age-570)/220));return {x:this.positions[i]+(center-this.positions[i])*smooth,foot:835+(272-835)*smooth-Math.sin(Math.PI*t)*140+duck,bh,box:{id:hit.id,x:hit.x+(center-hit.x)*smooth,y:hit.y+(272-hit.y)*smooth,w:222+(178-222)*smooth},marked:t===1,seat:false};}
+    const jump=this.jumps[i],v=jump?Math.max(0,Math.min(410,now-jump.at)):0,p=v<=174?Math.sin(v/174*Math.PI/2):Math.cos((v-174)/236*Math.PI/2);return {x:this.positions[i],foot:963-(963-200-635)*p,bh:200,box:null,seat:true};
   }
-  inResult(i,now) {const from=this.ending.from[i],raw=Math.max(0,Math.min(1,(now-this.ending.at)/660)),t=raw*raw*(3-2*raw),x=960+(i-(this.count-1)/2)*266,bh=from.bh+(182-from.bh)*t,head=[140/220,144/220,137/220,131/220][i],box=from.box;return {x:from.x+(x-from.x)*t,foot:from.foot+(492+182*(1-head)-from.foot)*t,bh,box:{id:this.picks[i].subject,x:box?box.x+(x-box.x)*t:x,y:box?box.y+(492-box.y)*t:1090+(492-1090)*t,w:box?box.w+(216-box.w)*t:216},marked:true,seat:false};}
+  inResult(i,now) {const from=this.ending.from[i],raw=Math.max(0,Math.min(1,(now-this.ending.at)/660)),t=raw*raw*(3-2*raw),x=960+(i-(this.count-1)/2)*266,bh=from.bh+(182-from.bh)*t,head=[140/220,144/220,137/220,131/220][i],box=from.box;return {x:from.x+(x-from.x)*t,foot:from.foot+(512+182*(1-head)-from.foot)*t,bh,box:{id:this.picks[i].subject,x:box?box.x+(x-box.x)*t:x,y:box?box.y+(512-box.y)*t:1090+(512-1090)*t,w:box?box.w+(216-box.w)*t:216},marked:true,seat:false};}
   place(el,x,y,w,h) {el.style.width=w+'px';el.style.height=h+'px';el.style.transform=`translate3d(${x-w/2}px,${y}px,0)`;}
   paint(now) {
     const elapsed=Math.max(0,now-this.startAt);if(this.phase==='playing')this.advance(elapsed);
     const windows=this.positions.map((_,i)=>this.phase==='playing'&&!this.confirming&&!this.picks[i]&&!this.jumps[i]?this.target(i,now+174):null);
     this.track.forEach((item,i)=>{const x=this.phase==='playing'?this.trackX(i,elapsed):null;item.image.hidden=x===null;item.highlight.hidden=x===null||!windows.some(w=>w&&w.index===i);if(x!==null){this.place(item.image,x,this.top,222,this.height);this.place(item.highlight,x,this.top,222,this.height);}});
     const ratios=[207/440,220/440,221/440,300/437];
-    this.groups.forEach((g,i)=>{const pose=this.phase==='result'?this.inResult(i,now):this.onTrack(i,now);this.place(g.bird,pose.x,pose.foot-pose.bh,pose.bh*ratios[i],pose.bh);g.seat.hidden=!pose.seat;if(pose.seat)this.place(g.seat,pose.x,975,82,82);g.box.hidden=!pose.box;if(pose.box){const box=pose.box,key=(pose.marked?'selectedBoxes-':'boxes-')+box.id;if(g.box.dataset.key!==key){g.box.dataset.key=key;g.box.src='assets/ui/page-06/'+key+'.png';}this.place(g.box,box.x,box.y,box.w,box.w*380/470);}});
+    this.groups.forEach((g,i)=>{const pose=this.phase==='result'?this.inResult(i,now):this.onTrack(i,now);this.place(g.bird,pose.x,pose.foot-pose.bh,pose.bh*ratios[i],pose.bh);g.seat.hidden=!pose.seat;if(pose.seat)this.place(g.seat,pose.x,975,82,82);g.box.hidden=!pose.box;if(pose.box){const box=pose.box,key=(pose.marked?'selectedBoxes-':'boxes-')+box.id;if(g.box.dataset.key!==key){g.box.dataset.key=key;g.box.src='assets/ui/page-06/'+key+'.png'+(key==='selectedBoxes-chinese'?'?v=1.68':'');}this.place(g.box,box.x,box.y,box.w,box.w*380/470);}});
     this.stage.dataset.phase=this.phase;
   }
   // 宿主帧循环驱动；阅读结束后只交接一次。
