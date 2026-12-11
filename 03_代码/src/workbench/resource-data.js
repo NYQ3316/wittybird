@@ -45,7 +45,7 @@ const CHARACTER_ANIMATIONS = [
   { code:'T1', name:'被击受击', scope:'组队竞答', trigger:'拳头或掉落方块命中，仅靠特效区分来源。', reuse:'G5' },
   { code:'T3', name:'待救援循环', scope:'组队竞答', trigger:'生命归零后原地疲惫等待，循环至回归或对局结束。', id:'ANIM-TEAM-RESCUE-IDLE', note:'救援进度及玩家标识见 UI 页面总览「组队竞答对局」。' },
   { code:'T4', name:'复活回归', scope:'组队竞答', trigger:'救援达标且比赛继续时，下一题以 1 命回归。', id:'ANIM-TEAM-REVIVE', note:'与 T3 待救援循环分开。' },
-  { code:'E1', name:'胜利庆祝', scope:'四模式共用', trigger:'胜者或胜队结算前表演；知识抢答冠军演出复用。', id:'ANIM-RESULT-WIN-CELEBRATE', note:'v1.16 冠军悬浮、拍翅及表情是程序参考；正式四色动作缺失，时长上限待定。' },
+  { code:'E1', name:'胜利庆祝', scope:'四模式共用', trigger:'胜者或胜队结算前表演；知识抢答冠军演出复用。', id:'ANIM-RESULT-WIN-CELEBRATE', note:'v1.63 知识抢答结算嵌入闹闹、皮皮动作；聪聪、乐乐暂回退闹闹，动态与逐帧验收待完成。' },
   { code:'E2', name:'不情愿的庆祝', scope:'四模式共用', trigger:'未获胜方轻松地配合庆祝；合伙平局双方播 E1，不播 E2。', id:'ANIM-RESULT-RELUCTANT-CELEBRATE', note:'正式时长上限待定，不新增结算页。' },
   { code:'E3', name:'毕业表演', scope:'升学挑战', trigger:'毕业考试通过后，在对局内毕业过场播放。', id:'ANIM-SCHOOL-GRADUATION-ACTION', note:'不等于毕业过场整体或结算页颁证；颁证时角色复用 G1 或 G4。' }
 ];
@@ -100,7 +100,7 @@ const RESOURCES = [
   {id:'MOTION-LAKE-COVER',name:'开场封面淡出',category:'motion',group:'页内动效',source:'v1.20 lake-lobby.js / lake-lobby.css',format:'程序动效',path:'../ui/lake-lobby.js',status:'程序表现待抽离',previewKind:'无独立预览',note:'封面退出为程序表现；不计角色动作，线上验收待核实。'},
   ...[
     ['UI-ROUND','知识抢答·开场与关卡过场','roundCard／rcMask','v1.16 开局与每跨 12 轮使用同一套暗场和关卡卡片；不是四模式的局前配置动效或升年级过场。'],
-    ['UI-FINALE','知识抢答·冠军登场表演','startFinale()／drawFinale()','v1.16 放大冠军鸟悬浮拍翅，搭配王冠和彩带，最长约 4.2 秒；同分冠军合并展示。使用已有角色组合表现，不新增独立庆祝素材。'],
+    ['UI-FINALE','知识抢答·冠军登场表演','startFinale()／drawFinale()','v1.63 使用结算页面内嵌素材逐位播放冠军演出；并列随机一次排序，线上动态表现待验。'],
     ['ANIM-RESULT-REVEAL','结算成绩区淡入／展开','startFinale()／skipFinale()／#result.dimmed','v1.16 知识抢答实现冠军表演淡出与小红花榜淡入；其他模式及颁证后展开成绩的接入尚未实现。']
   ].map(([id,name,method,note])=>({id,name,category:'motion',group:id==='ANIM-RESULT-REVEAL'?'页内动效':'过场',source:`${RESOURCE_GAME_BASE}：${method}`,format:'程序动画',path:'../index.html',status:'程序表现待抽离',previewKind:'无独立预览',note})),
   ...[
