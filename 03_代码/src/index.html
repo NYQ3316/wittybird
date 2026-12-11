@@ -421,6 +421,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/lake-lobby.js?v=1.37"></script>
 <script src="./ui/page06-selection.js?v=1.62"></script>
 <script src="./ui/bird-sequences.js?v=1.40"></script>
+<script src="./assets/shared/audio/questions/voice-index.js?v=1.66"></script>
 <script>
 /* ============================================================
    跳跃答题体感游戏 · 单文件原型
@@ -1692,8 +1693,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.65',         // 1.65 = 出题前预加载语音
-  QUESTION_VOICE_MAX_ID: 9129, // 当前提供的语音编号为 1～9129；无语音的题不等待
+  VERSION: '1.66',         // 1.66 = 语音使用完整线上题号
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -3592,9 +3592,10 @@ const Game = {
 
   // 题目确定后完整下载语音，下载和解码就绪后才允许展示题目。
   prepareQuestionVoice() {
-    if (!CFG.QUESTION_VOICE || !Number.isSafeInteger(Number(this.q?.id))) return;
-    const voiceId = Number(this.q.id) % 100000;
-    if (voiceId <= 0 || voiceId > CFG.QUESTION_VOICE_MAX_ID) return;
+    // 仅对清单中的完整线上题号加载，未收录的题目无需等待。
+    const voiceId = String(this.q?.id ?? '');
+    if (!CFG.QUESTION_VOICE || !/^\d{9}$/.test(voiceId) ||
+        !window.QUESTION_VOICE_IDS?.has(voiceId)) return;
     const audio = new Audio();
     const controller = new AbortController();
     this.questionVoice = audio;
