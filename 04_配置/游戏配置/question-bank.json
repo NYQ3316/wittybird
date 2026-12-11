@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-11.21",
+ "bankVersion": "2026-12-11.22",
  "questions": [
   {
    "id": 101001001,
@@ -27547,7 +27547,7 @@
    "subject": "chinese",
    "knowledge": "识字与写字",
    "type": "single",
-   "stem": "「gōng yuán」的「yuán」是什么字？",
+   "stem": "「xiào yuán」的「yuán」是什么字？",
    "correct": [
     "园"
    ],
@@ -27823,6 +27823,59 @@
     "poolKey": null,
     "poolWords": null
    }
+  },
+  {
+   "id": 201002020,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "识字与写字",
+   "type": "multi",
+   "stem": "下面什么字的读音和「升」一样？",
+   "correct": [
+    "生",
+    "声"
+   ],
+   "wrong": [
+    "深",
+    "身",
+    "胜",
+    "圣"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201002021,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "识字与写字",
+   "type": "multi",
+   "stem": "下面什么字的读音是「chéng」？",
+   "correct": [
+    "城",
+    "诚"
+   ],
+   "wrong": [
+    "秤",
+    "曾",
+    "层",
+    "村"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201002022,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "识字与写字",
+   "type": "judge",
+   "stem": "「铃」和「玲」读音相同。",
+   "correct": [
+    "对"
+   ],
+   "wrong": [
+    "不对"
+   ],
+   "difficulty": null
   },
   {
    "id": 201003001,
@@ -28529,7 +28582,7 @@
    "id": 201005001,
    "grade": 2,
    "subject": "chinese",
-   "knowledge": "形近字",
+   "knowledge": "易混字",
    "type": "single",
    "stem": "下面什么字和「自」能连成词？",
    "correct": [
@@ -28550,7 +28603,7 @@
    "id": 201005007,
    "grade": 2,
    "subject": "chinese",
-   "knowledge": "形近字",
+   "knowledge": "易混字",
    "type": "multi",
    "stem": "下面什么字加一笔能变成「大」？",
    "correct": [
@@ -28574,7 +28627,7 @@
    "id": 201005008,
    "grade": 2,
    "subject": "chinese",
-   "knowledge": "形近字",
+   "knowledge": "易混字",
    "type": "multi",
    "stem": "下面什么字加一笔能变成「日」？",
    "correct": [
@@ -28598,7 +28651,7 @@
    "id": 201005009,
    "grade": 2,
    "subject": "chinese",
-   "knowledge": "形近字",
+   "knowledge": "易混字",
    "type": "multi",
    "stem": "下面什么字加一笔能变成「木」？",
    "correct": [
@@ -28617,6 +28670,231 @@
     "poolKey": null,
     "poolWords": null
    }
+  },
+  {
+   "id": 201005010,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "易混字",
+   "type": "single",
+   "stem": "「（ ）扬」括号里填什么字能组成词语？",
+   "correct": [
+    "飘"
+   ],
+   "wrong": [
+    "漂",
+    "瓢",
+    "票",
+    "洋"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201005011,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "易混字",
+   "type": "single",
+   "stem": "「（ ）亮」括号里填什么字能组成词语？",
+   "correct": [
+    "漂"
+   ],
+   "wrong": [
+    "飘",
+    "瓢",
+    "票",
+    "洋"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201005012,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "易混字",
+   "type": "single",
+   "stem": "「门（ ）响了。」这里填什么字？",
+   "correct": [
+    "铃"
+   ],
+   "wrong": [
+    "玲",
+    "领",
+    "岭",
+    "零"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201005013,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "易混字",
+   "type": "single",
+   "stem": "「小巧（ ）珑」括号里填什么字能组成词语？",
+   "correct": [
+    "玲"
+   ],
+   "wrong": [
+    "铃",
+    "领",
+    "岭",
+    "零"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201005014,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "易混字",
+   "type": "single",
+   "stem": "「（ ）实」括号里填什么字能组成词语？",
+   "correct": [
+    "诚"
+   ],
+   "wrong": [
+    "城",
+    "成",
+    "承",
+    "乘"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201005015,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "易混字",
+   "type": "single",
+   "stem": "「（ ）市」括号里填什么字能组成词语？",
+   "correct": [
+    "城"
+   ],
+   "wrong": [
+    "诚",
+    "成",
+    "承",
+    "乘"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201005016,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "易混字",
+   "type": "single",
+   "stem": "太阳从东方（ ）起。括号里填什么字？",
+   "correct": [
+    "升"
+   ],
+   "wrong": [
+    "生",
+    "声",
+    "胜",
+    "伸"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201005017,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "易混字",
+   "type": "judge",
+   "stem": "「玲铛」这个词写得对。",
+   "correct": [
+    "不对"
+   ],
+   "wrong": [
+    "对"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201005018,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "易混字",
+   "type": "judge",
+   "stem": "「诚实」这个词写得对。",
+   "correct": [
+    "对"
+   ],
+   "wrong": [
+    "不对"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201005019,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "易混字",
+   "type": "judge",
+   "stem": "「漂扬」这个词写得对。",
+   "correct": [
+    "不对"
+   ],
+   "wrong": [
+    "对"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201005020,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "易混字",
+   "type": "single",
+   "stem": "「（ ）见」括号里填什么字能组成词语？",
+   "correct": [
+    "再"
+   ],
+   "wrong": [
+    "在",
+    "载",
+    "栽",
+    "仔"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201005021,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "易混字",
+   "type": "single",
+   "stem": "「（ ）家」括号里填什么字能组成词语？",
+   "correct": [
+    "在"
+   ],
+   "wrong": [
+    "再",
+    "载",
+    "栽",
+    "仔"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201005022,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "易混字",
+   "type": "single",
+   "stem": "「（ ）语」括号里填什么字能组成词语？",
+   "correct": [
+    "成"
+   ],
+   "wrong": [
+    "城",
+    "诚",
+    "承",
+    "乘"
+   ],
+   "difficulty": null
   },
   {
    "id": 201006001,
@@ -29624,7 +29902,7 @@
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「你今天吃饭了吗（ ）」「吃了。」括号里填什么？",
+   "stem": "「你今天吃饭了吗（ ）」「吃了。」括号里填什么标点？",
    "correct": [
     "？"
    ],
@@ -29645,7 +29923,7 @@
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「这儿的花多美啊（ ）」「是的。」括号里填什么？",
+   "stem": "「这儿的花多美啊（ ）」「是的。」括号里填什么标点？",
    "correct": [
     "！"
    ],
@@ -29666,7 +29944,7 @@
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「我今年七岁（ ）」「我也是。」括号里填什么？",
+   "stem": "「我今年七岁（ ）」「我也是。」括号里填什么标点？",
    "correct": [
     "。"
    ],
@@ -29687,7 +29965,7 @@
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「我买了苹果（ ）香蕉和梨。」括号里填什么？",
+   "stem": "「我买了苹果（ ）香蕉和梨。」括号里填什么标点？",
    "correct": [
     "、"
    ],
@@ -29708,7 +29986,7 @@
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「天黑了（ ）我们回家吧。」括号里填什么？",
+   "stem": "「天黑了（ ）我们回家吧。」括号里填什么标点？",
    "correct": [
     "，"
    ],
@@ -29729,7 +30007,7 @@
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「这道题怎么做（ ）」「我教你。」括号里填什么？",
+   "stem": "「这道题怎么做（ ）」「我教你。」括号里填什么标点？",
    "correct": [
     "？"
    ],
@@ -29750,7 +30028,7 @@
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「多么可爱的小猫啊（ ）」「喜欢。」括号里填什么？",
+   "stem": "「多么可爱的小猫啊（ ）」「喜欢。」括号里填什么标点？",
    "correct": [
     "！"
    ],
@@ -29771,7 +30049,7 @@
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「明天要下雨（ ）」「那带伞吧。」括号里填什么？",
+   "stem": "「明天要下雨（ ）」「那带伞吧。」括号里填什么标点？",
    "correct": [
     "。"
    ],
@@ -29792,7 +30070,7 @@
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「这本书你看过么（ ）」「看过了。」括号里填什么？",
+   "stem": "「这本书你看过么（ ）」「看过了。」括号里填什么标点？",
    "correct": [
     "？"
    ],
@@ -29815,7 +30093,7 @@
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「今天的风真大啊（ ）」「是啊。」括号里填什么？",
+   "stem": "「今天的风真大啊（ ）」「是啊。」括号里填什么标点？",
    "correct": [
     "！"
    ],
@@ -29838,7 +30116,7 @@
    "subject": "chinese",
    "knowledge": "标点符号",
    "type": "single",
-   "stem": "「我带了笔（ ）本子和尺子。」括号里填什么？",
+   "stem": "「我带了笔（ ）本子和尺子。」括号里填什么标点？",
    "correct": [
     "、"
    ],
@@ -30281,10 +30559,10 @@
    "subject": "chinese",
    "knowledge": "古诗文积累",
    "type": "multi",
-   "stem": "《梅花》里写到了什么？",
+   "stem": "王安石《梅花》里写到了什么？",
    "correct": [
-    "梅花",
-    "雪"
+    "雪",
+    "暗香"
    ],
    "wrong": [
     "荷花",
@@ -30300,7 +30578,7 @@
    "subject": "chinese",
    "knowledge": "古诗文积累",
    "type": "multi",
-   "stem": "《敕勒歌》里写到了什么？",
+   "stem": "北朝民歌《敕勒歌》里写到了什么？",
    "correct": [
     "草原",
     "牛羊"
@@ -30319,7 +30597,7 @@
    "subject": "chinese",
    "knowledge": "古诗文积累",
    "type": "multi",
-   "stem": "《村居》里写到了什么？",
+   "stem": "高鼎《村居》里写到了什么？",
    "correct": [
     "杨柳",
     "风筝"
@@ -31879,6 +32157,756 @@
    "legacy": {
     "noAllWrong": true
    }
+  },
+  {
+   "id": 201016001,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "查字典方法",
+   "type": "single",
+   "stem": "查字典时，用音序查字法查「晴」，先查什么字母？",
+   "correct": [
+    "Q"
+   ],
+   "wrong": [
+    "P",
+    "J",
+    "R",
+    "X"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201016002,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "查字典方法",
+   "type": "single",
+   "stem": "查字典时，用音序查字法查「园」，先查什么字母？",
+   "correct": [
+    "Y"
+   ],
+   "wrong": [
+    "W",
+    "U",
+    "R",
+    "X"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201016003,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "查字典方法",
+   "type": "single",
+   "stem": "查字典时，用音序查字法查「湖」，先查什么字母？",
+   "correct": [
+    "H"
+   ],
+   "wrong": [
+    "G",
+    "K",
+    "F",
+    "N"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201016004,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "查字典方法",
+   "type": "single",
+   "stem": "查字典时，用音序查字法查「铜」，先查什么字母？",
+   "correct": [
+    "T"
+   ],
+   "wrong": [
+    "D",
+    "L",
+    "N",
+    "S"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201016005,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "查字典方法",
+   "type": "single",
+   "stem": "查字典时，用部首查字法查「园」，先找什么部首？",
+   "correct": [
+    "囗"
+   ],
+   "wrong": [
+    "口",
+    "日",
+    "元",
+    "王"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201016006,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "查字典方法",
+   "type": "single",
+   "stem": "查字典时，用部首查字法查「晴」，先找什么部首？",
+   "correct": [
+    "日"
+   ],
+   "wrong": [
+    "青",
+    "月",
+    "目",
+    "一"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201016007,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "查字典方法",
+   "type": "single",
+   "stem": "查字典时，用部首查字法查「打」，先找什么部首？",
+   "correct": [
+    "扌"
+   ],
+   "wrong": [
+    "丁",
+    "一",
+    "手",
+    "木"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201016008,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "查字典方法",
+   "type": "single",
+   "stem": "「园」字去掉部首，还剩几画？",
+   "correct": [
+    "4 画"
+   ],
+   "wrong": [
+    "3 画",
+    "5 画",
+    "6 画",
+    "7 画"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201016009,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "查字典方法",
+   "type": "single",
+   "stem": "「晴」字去掉部首，还剩几画？",
+   "correct": [
+    "8 画"
+   ],
+   "wrong": [
+    "6 画",
+    "7 画",
+    "9 画",
+    "10 画"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201016010,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "查字典方法",
+   "type": "single",
+   "stem": "「桥」字去掉部首，还剩几画？",
+   "correct": [
+    "6 画"
+   ],
+   "wrong": [
+    "4 画",
+    "5 画",
+    "7 画",
+    "8 画"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201016011,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "查字典方法",
+   "type": "judge",
+   "stem": "用音序查字法查「花」，要先查字母 H。",
+   "correct": [
+    "对"
+   ],
+   "wrong": [
+    "不对"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201016012,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "查字典方法",
+   "type": "judge",
+   "stem": "「园」的部首是「口」。",
+   "correct": [
+    "不对"
+   ],
+   "wrong": [
+    "对"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201017001,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "词语积累",
+   "type": "multi",
+   "stem": "下面什么词是 ABB 式的？",
+   "correct": [
+    "绿油油",
+    "红彤彤"
+   ],
+   "wrong": [
+    "看一看",
+    "想一想",
+    "走一走",
+    "坐一坐"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201017002,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "词语积累",
+   "type": "multi",
+   "stem": "下面什么词是 AABB 式的？",
+   "correct": [
+    "干干净净",
+    "高高兴兴"
+   ],
+   "wrong": [
+    "雪白雪白",
+    "碧绿碧绿",
+    "走来走去",
+    "一个一个"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201017003,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "词语积累",
+   "type": "single",
+   "stem": "「绿油油」这个词是什么式？",
+   "correct": [
+    "ABB 式"
+   ],
+   "wrong": [
+    "AABB 式",
+    "ABAB 式",
+    "ABC 式",
+    "AABC 式"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201017004,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "词语积累",
+   "type": "single",
+   "stem": "「干干净净」这个词是什么式？",
+   "correct": [
+    "AABB 式"
+   ],
+   "wrong": [
+    "ABB 式",
+    "ABAB 式",
+    "ABC 式",
+    "AAB 式"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201017005,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "词语积累",
+   "type": "feature",
+   "stem": "「亮（ ）」能组成什么词？",
+   "correct": [
+    "晶晶",
+    "闪闪",
+    "堂堂",
+    "光光"
+   ],
+   "wrong": [
+    "净净",
+    "白白",
+    "圆圆",
+    "方方"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201017006,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "词语积累",
+   "type": "multi",
+   "stem": "下面什么词是成语？",
+   "correct": [
+    "画蛇添足",
+    "守株待兔"
+   ],
+   "wrong": [
+    "干干净净",
+    "高高兴兴",
+    "又大又圆",
+    "碧绿碧绿"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201017007,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "词语积累",
+   "type": "single",
+   "stem": "「守株待兔」告诉我们什么？",
+   "correct": [
+    "不能光等运气"
+   ],
+   "wrong": [
+    "要多种树",
+    "兔子跑得快",
+    "要早点睡觉",
+    "树桩很硬"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201017008,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "词语积累",
+   "type": "multi",
+   "stem": "下面什么词能说成 AABB 式？",
+   "correct": [
+    "干净",
+    "高兴"
+   ],
+   "wrong": [
+    "春天",
+    "大树",
+    "石头",
+    "小猫"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201017009,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "词语积累",
+   "type": "feature",
+   "stem": "「红（ ）」能组成什么词？",
+   "correct": [
+    "彤彤",
+    "艳艳",
+    "通通",
+    "扑扑"
+   ],
+   "wrong": [
+    "同同",
+    "彦彦",
+    "朴朴",
+    "东东"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201017010,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "词语积累",
+   "type": "feature",
+   "stem": "「白（ ）」能组成什么词？",
+   "correct": [
+    "花花",
+    "茫茫",
+    "胖胖",
+    "生生"
+   ],
+   "wrong": [
+    "华华",
+    "化化",
+    "桦桦",
+    "明明"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201017011,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "词语积累",
+   "type": "judge",
+   "stem": "「绿油油」是 AABB 式的词。",
+   "correct": [
+    "不对"
+   ],
+   "wrong": [
+    "对"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201017012,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "词语积累",
+   "type": "judge",
+   "stem": "「高高兴兴」是 AABB 式的词。",
+   "correct": [
+    "对"
+   ],
+   "wrong": [
+    "不对"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201018001,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "句子练习",
+   "type": "single",
+   "stem": "「月亮像小船。」这句话把月亮比成了什么？",
+   "correct": [
+    "小船"
+   ],
+   "wrong": [
+    "月亮",
+    "星星",
+    "天空",
+    "白云"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201018002,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "句子练习",
+   "type": "single",
+   "stem": "「云朵像棉花。」这句话把云朵比成了什么？",
+   "correct": [
+    "棉花"
+   ],
+   "wrong": [
+    "云朵",
+    "天空",
+    "太阳",
+    "小鸟"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201018003,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "句子练习",
+   "type": "single",
+   "stem": "「柳条像辫子。」这句话把柳条比成了什么？",
+   "correct": [
+    "辫子"
+   ],
+   "wrong": [
+    "柳条",
+    "头发",
+    "树枝",
+    "小姑娘"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201018004,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "句子练习",
+   "type": "judge",
+   "stem": "「太阳像一个大火球。」这句话用了比喻。",
+   "correct": [
+    "对"
+   ],
+   "wrong": [
+    "不对"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201018005,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "句子练习",
+   "type": "judge",
+   "stem": "「他跑得很快。」这句话用了比喻。",
+   "correct": [
+    "不对"
+   ],
+   "wrong": [
+    "对"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201018006,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "句子练习",
+   "type": "single",
+   "stem": "「天已经黑了，我们回家吧。」这里的「已经」表示什么？",
+   "correct": [
+    "事情发生了"
+   ],
+   "wrong": [
+    "事情没发生",
+    "事情很小",
+    "事情很快",
+    "事情很多"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201018007,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "句子练习",
+   "type": "single",
+   "stem": "你（ ）去不去？括号里填什么词？",
+   "correct": [
+    "到底"
+   ],
+   "wrong": [
+    "已经",
+    "正在",
+    "立刻",
+    "马上"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201018008,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "句子练习",
+   "type": "single",
+   "stem": "今天的作业我（ ）写完了。括号里填什么词？",
+   "correct": [
+    "已经"
+   ],
+   "wrong": [
+    "正在",
+    "到底",
+    "忽然",
+    "十分"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201018009,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "句子练习",
+   "type": "single",
+   "stem": "下面什么句子是比喻句？",
+   "correct": [
+    "月亮像小船"
+   ],
+   "wrong": [
+    "月亮很圆",
+    "月亮在天上",
+    "我看月亮",
+    "月亮出来了"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201018010,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "句子练习",
+   "type": "multi",
+   "stem": "下面什么句子用了比喻？",
+   "correct": [
+    "云朵像棉花",
+    "星星像眼睛"
+   ],
+   "wrong": [
+    "今天很热",
+    "我去上学",
+    "花儿开了",
+    "小鸟在叫"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201019001,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "短文阅读",
+   "type": "single",
+   "stem": "[小明忘了带伞，被雨淋湿了。]他为什么被淋湿？",
+   "correct": [
+    "忘了带伞"
+   ],
+   "wrong": [
+    "下雨了",
+    "跑得太快",
+    "伞坏了",
+    "起风了"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201019002,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "短文阅读",
+   "type": "single",
+   "stem": "[小花猫打翻了水碗，地上湿了一片。]地上为什么湿了？",
+   "correct": [
+    "水碗被打翻"
+   ],
+   "wrong": [
+    "下雨了",
+    "花猫喝水",
+    "地上有水",
+    "花猫摔倒"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201019003,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "短文阅读",
+   "type": "single",
+   "stem": "[种子先发芽，再长叶，最后开花。]它最先长出什么？",
+   "correct": [
+    "芽"
+   ],
+   "wrong": [
+    "叶",
+    "花",
+    "果",
+    "枝"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201019004,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "短文阅读",
+   "type": "single",
+   "stem": "[小蝌蚪先长后腿，再长前腿。]它最后变成了什么？",
+   "correct": [
+    "青蛙"
+   ],
+   "wrong": [
+    "小鱼",
+    "乌龟",
+    "鸭子",
+    "蛇"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201019005,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "短文阅读",
+   "type": "single",
+   "stem": "[早上天阴了，中午下起大雨，傍晚雨停了。]中午怎样？",
+   "correct": [
+    "下大雨"
+   ],
+   "wrong": [
+    "天阴",
+    "雨停",
+    "出太阳",
+    "起风"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201019006,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "短文阅读",
+   "type": "single",
+   "stem": "[妈妈先洗菜，再切菜，然后炒菜。]她最后做什么？",
+   "correct": [
+    "炒菜"
+   ],
+   "wrong": [
+    "洗菜",
+    "切菜",
+    "买菜",
+    "吃饭"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201019007,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "短文阅读",
+   "type": "judge",
+   "stem": "[因为下大雨，运动会改期了。]改期是因为下大雨。",
+   "correct": [
+    "对"
+   ],
+   "wrong": [
+    "不对"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201019008,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "短文阅读",
+   "type": "multi",
+   "stem": "[妈妈买了苹果和香蕉。]妈妈买了什么？",
+   "correct": [
+    "苹果",
+    "香蕉"
+   ],
+   "wrong": [
+    "白菜",
+    "萝卜",
+    "铅笔",
+    "本子"
+   ],
+   "difficulty": null
   },
   {
    "id": 202001001,
