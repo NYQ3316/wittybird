@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-11.23",
+ "bankVersion": "2026-12-11.24",
  "questions": [
   {
    "id": 101001001,
@@ -28604,10 +28604,9 @@
    "grade": 2,
    "subject": "chinese",
    "knowledge": "易混字",
-   "type": "multi",
+   "type": "single",
    "stem": "「大」加一笔能变成什么字？",
    "correct": [
-    "天",
     "太"
    ],
    "wrong": [
@@ -28628,17 +28627,16 @@
    "grade": 2,
    "subject": "chinese",
    "knowledge": "易混字",
-   "type": "multi",
+   "type": "single",
    "stem": "「日」加一笔能变成什么字？",
    "correct": [
-    "目",
-    "白"
+    "目"
    ],
    "wrong": [
     "月",
-    "木",
     "水",
-    "火"
+    "火",
+    "山"
    ],
    "difficulty": null,
    "legacy": {
@@ -28652,11 +28650,10 @@
    "grade": 2,
    "subject": "chinese",
    "knowledge": "易混字",
-   "type": "multi",
+   "type": "single",
    "stem": "「木」加一笔能变成什么字？",
    "correct": [
-    "本",
-    "术"
+    "本"
    ],
    "wrong": [
     "水",
@@ -29535,16 +29532,16 @@
    "subject": "chinese",
    "knowledge": "反义词",
    "type": "multi",
-   "stem": "和「里」意思相反的字是什么？",
+   "stem": "和「高」意思相反的字是什么？",
    "correct": [
-    "外",
-    "表"
+    "矮",
+    "低"
    ],
    "wrong": [
-    "中",
-    "内",
-    "边",
-    "旁"
+    "大",
+    "多",
+    "长",
+    "远"
    ],
    "difficulty": null,
    "legacy": {
@@ -31214,12 +31211,12 @@
    "subject": "chinese",
    "knowledge": "生活分类",
    "type": "single",
-   "stem": "下面什么能用来擦手？",
+   "stem": "下面什么能用来洗手？",
    "correct": [
-    "毛巾"
+    "肥皂"
    ],
    "wrong": [
-    "肥皂",
+    "毛巾",
     "铅笔",
     "书本",
     "石头"
