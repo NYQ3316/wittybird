@@ -1692,7 +1692,9 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.64',         // 1.64 = 题干语音读题
+  VERSION: '1.65',         // 1.65 = 出题前预加载语音
+  QUESTION_VOICE_MAX_ID: 9129, // 当前提供的语音编号为 1～9129；无语音的题不等待
+  QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
                            // 1.4 = 长局重复/低幼比较题修复；1.5 = 干扰项语义分池 + 双正确轮改多答案题
@@ -2787,6 +2789,7 @@ const Game = {
     }
     if (this.resumeQuestionVoice && this.questionVoice) this.questionVoice.play().catch(() => {});
     this.resumeQuestionVoice = false;
+    if (this.voiceRevealPending) this.beginQuestionReveal();
     this.resumeAudioContext = this.resumeTimerAudio = false;
   },
   // 离局取消旧回调及已冻结动画，不恢复旧局音效。
@@ -3379,8 +3382,10 @@ const Game = {
       }
     }
 
-    // 更新题目栏
-    // 1.1 分关宣告交给 beginRoundIntro（关卡卡在过场里独占画面），这里只管轮次与收尾配色
+    // 题目最终确定后立即预加载；转场和载入可以并行。
+    this.prepareQuestionVoice();
+    $('quizWindow').style.visibility = 'hidden';
+    // 更新题目栏（关卡卡在过场里独占画面），这里只管轮次与收尾配色
     // 1.1 决胜阶段（氛围层）：整局最后 25% 轮次把题目栏转金，12 轮局正好是最后 3 轮。
     // 注意它只是"进入收尾"的视觉信号；真正 ×2 的是每人最后 sprintK 次答对（见 isSprint），
     // 两者刻意分开：题栏全屏共享，没法为每人显示不同的倍率窗口。
@@ -3585,32 +3590,80 @@ const Game = {
     }, dur);
   },
 
-  // 按用户确认的题号末五位定位语音；缺失或浏览器禁止播放时不阻塞对局。
-  playQuestionVoice() {
-    this.stopQuestionVoice();
+  // 题目确定后完整下载语音，下载和解码就绪后才允许展示题目。
+  prepareQuestionVoice() {
     if (!CFG.QUESTION_VOICE || !Number.isSafeInteger(Number(this.q?.id))) return;
     const voiceId = Number(this.q.id) % 100000;
-    if (!voiceId) return;
-    const audio = new Audio(`assets/shared/audio/questions/Q${voiceId}.mp3`);
+    if (voiceId <= 0 || voiceId > CFG.QUESTION_VOICE_MAX_ID) return;
+    const audio = new Audio();
+    const controller = new AbortController();
     this.questionVoice = audio;
-    audio.play().catch(() => {});
+    this.voiceController = controller;
+    this.voiceReady = false;
+    const finish = ready => {
+      if (this.questionVoice !== audio || this.voiceReady !== false) return;
+      clearTimeout(this.voiceTimeout);
+      this.voiceReady = ready ? 'ready' : 'failed';
+      if (!ready) {
+        controller.abort();
+        audio.removeAttribute('src');
+        audio.load();
+        if (this.voiceBlobUrl) URL.revokeObjectURL(this.voiceBlobUrl);
+        this.voiceBlobUrl = null;
+      }
+      if (this.voiceRevealPending && !this.paused) this.beginQuestionReveal();
+    };
+    audio.addEventListener('canplaythrough', () => finish(true), {once:true});
+    audio.addEventListener('error', () => finish(false), {once:true});
+    this.voiceTimeout = setTimeout(() => finish(false), CFG.QUESTION_VOICE_TIMEOUT);
+    fetch(`assets/shared/audio/questions/Q${voiceId}.mp3`, {signal:controller.signal})
+      .then(response => {
+        if (!response.ok) throw new Error('语音加载失败');
+        return response.blob();
+      })
+      .then(blob => {
+        if (this.questionVoice !== audio || this.voiceReady !== false) return;
+        this.voiceBlobUrl = URL.createObjectURL(blob);
+        audio.preload = 'auto';
+        audio.src = this.voiceBlobUrl;
+        audio.load();
+      })
+      .catch(() => finish(false));
   },
-  // 切题、离局时停止旧语音，防止跨题串播。
+  // 切题、离局时撤销异步回调并停止旧语音。
   stopQuestionVoice() {
+    clearTimeout(this.voiceTimeout);
+    this.voiceRevealPending = false;
+    this.voiceReady = null;
+    this.resumeQuestionVoice = false;
+    if (this.voiceController) this.voiceController.abort();
+    this.voiceController = null;
+    if (this.voiceBlobUrl) URL.revokeObjectURL(this.voiceBlobUrl);
+    this.voiceBlobUrl = null;
     if (!this.questionVoice) return;
-    this.questionVoice.pause();
-    this.questionVoice.removeAttribute('src');
-    this.questionVoice.load();
+    const audio = this.questionVoice;
     this.questionVoice = null;
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
     this.resumeQuestionVoice = false;
   },
   // 题纸下抽与答案淡入同拍，全部出现后再开放输入及计时。
   beginQuestionReveal() {
+    if (this.voiceReady === false || this.paused) {
+      $('quizWindow').style.visibility = 'hidden';
+      this.blocks.forEach(b => { b.el.style.visibility = 'hidden'; });
+      this.voiceRevealPending = true;
+      this.state = 'REVEAL';
+      return;
+    }
+    this.voiceRevealPending = false;
     this.clearGameTimer(this._revealTimer);
     const id = this._revealId = (this._revealId || 0) + 1;
     this.state = 'REVEAL';
     $('quizWindow').style.visibility = '';
-    this.playQuestionVoice();
+    this.blocks.forEach(b => { b.el.style.visibility = ''; });
+    if (this.voiceReady === 'ready' && this.questionVoice) this.questionVoice.play().catch(() => {});
     this.revealed = true;
     this.answered = Array(this.P).fill(false);
     // 每题独立计算等待截止，不能继承上一题的时间。

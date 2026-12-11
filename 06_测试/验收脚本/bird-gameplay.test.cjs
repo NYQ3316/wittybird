@@ -84,15 +84,24 @@ test('暂停冻结局内定时器和时钟，恢复剩余时间，退出取消�
   for(const state of ['MENU','RESULT','LOADING']){g.state=state;g.pauseGame();assert.equal(g.paused,false)}
 });
 
-test('读题按末五位匹配、开关关闭时不播放并停止上一题',()=>{
-  // 执行正式方法并观察资源路径与停止行为，不依赖真实音频设备。
-  const audios=[],cfg={QUESTION_VOICE:true};
-  class AudioMock { constructor(src){this.src=src;this.paused=true;audios.push(this)} play(){this.paused=false;return Promise.resolve()} pause(){this.paused=true} removeAttribute(){this.src=''} load(){} }
-  const methods=vm.runInNewContext(`({${method('playQuestionVoice')},${method('stopQuestionVoice')}})`,{CFG:cfg,Audio:AudioMock});
-  const game={...methods,q:{id:101001001}};
-  game.playQuestionVoice();assert.equal(audios[0].src,'assets/shared/audio/questions/Q1001.mp3');
-  game.q.id=101000008;game.playQuestionVoice();assert.equal(audios[0].paused,true);assert.equal(audios[1].src,'assets/shared/audio/questions/Q8.mp3');
-  cfg.QUESTION_VOICE=false;game.playQuestionVoice();assert.equal(audios.length,2);assert.equal(audios[1].paused,true);
+test('读题完整下载后展示，失败超时及旧题回调安全处理',async()=>{
+  // 使用受控网络、时钟和音频事件检查正式方法的协作。
+  const audios=[],requests=[],timeouts=[],nodes={},cfg={QUESTION_VOICE:true,QUESTION_VOICE_MAX_ID:9129,QUESTION_VOICE_TIMEOUT:8000};
+  class AudioMock { constructor(){this.events={};this.paused=true;this.plays=0;audios.push(this)} addEventListener(n,f){this.events[n]=f} play(){this.plays++;this.paused=false;return Promise.resolve()} pause(){this.paused=true} removeAttribute(){this.src=''} load(){} }
+  const el=()=>({style:{},classList:{add(){},remove(){}},offsetWidth:1});
+  let ticks=0;
+  const context={CFG:cfg,Audio:AudioMock,AbortController,URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}},fetch:(url)=>new Promise((resolve,reject)=>requests.push({url,resolve,reject})),setTimeout:fn=>(timeouts.push(fn),timeouts.length),clearTimeout(){},$:id=>nodes[id]||=el(),matchMedia:()=>({matches:false}),Sfx:{startTimerLoop(){ticks++}}};
+  const methods=vm.runInNewContext(`({${method('prepareQuestionVoice')},${method('stopQuestionVoice')},${method('beginQuestionReveal')}})`,context);
+  const timers=[],g={...methods,q:{id:101001001},blocks:[{el:el()}],P:1,clearGameTimer(){},gameTimeout(fn){timers.push(fn)},gameNow:()=>42};
+  g.prepareQuestionVoice();assert.equal(requests[0].url,'assets/shared/audio/questions/Q1001.mp3');g.beginQuestionReveal();
+  assert.equal(nodes.quizWindow.style.visibility,'hidden');assert.equal(g.blocks[0].el.style.visibility,'hidden');assert.equal(timers.length,0);
+  requests[0].resolve({ok:true,blob:async()=>({})});await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(g.voiceReady,false);audios[0].events.canplaythrough();assert.equal(g.voiceReady,'ready');assert.equal(g.blocks[0].el.style.visibility,'');assert.equal(audios[0].plays,1);assert.equal(ticks,0);
+  timers.shift()();assert.equal(g.state,'DROP');assert.equal(ticks,1);
+  g.stopQuestionVoice();g.q.id=101000008;g.prepareQuestionVoice();assert.equal(requests[1].url,'assets/shared/audio/questions/Q8.mp3');g.beginQuestionReveal();g.paused=true;timeouts[1]();assert.equal(g.voiceReady,'failed');assert.equal(g.voiceRevealPending,true);g.paused=false;g.beginQuestionReveal();assert.equal(audios[1].plays,0);
+  g.stopQuestionVoice();g.q.id=101001001;g.prepareQuestionVoice();g.beginQuestionReveal();const old=audios[2];g.stopQuestionVoice();old.events.canplaythrough();assert.equal(g.voiceRevealPending,false);
+  cfg.QUESTION_VOICE=false;g.prepareQuestionVoice();assert.equal(requests.length,3);g.beginQuestionReveal();assert.equal(g.voiceRevealPending,false);
+  g.stopQuestionVoice();cfg.QUESTION_VOICE=true;g.q.id=101009999;g.prepareQuestionVoice();assert.equal(requests.length,3);
   assert.match(source,/QUESTION_VOICE:\s*true/);
 });
 
