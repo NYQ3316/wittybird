@@ -680,11 +680,7 @@ function playerCameraMarkup(p,placement){
   const fallback=`../assets/shared/ui/question/quiz-avatar-${p.id}.png`;
   return `<div class="player-avatar ${cls}" data-seat="${p.id}"${champion?' aria-hidden="true"':''}><img src="${photo||fallback}" onerror="this.onerror=null;this.src='${fallback}'" alt="${label}" draggable="false"></div>`;
 }
-// 图片错误不冒泡；用捕获监听为三处恢复同样的席位占位，不启用摄像头。
-document.addEventListener('error',event=>{
-  const image=event.target;
-  if(image.matches?.('.player-avatar > img'))image.hidden=true;
-},true);
+// 头像加载失败时由图片自身的错误处理切换至同席默认头像，不主动启用摄像头。
 function stageMarkup(s){
   const p=s.champion,reel=victoryReelFor(p.id);
   return `<section class="showcase" data-scene="show" aria-label="冠军演出"><div class="finale-content"><img class="finale-focus" alt="" aria-hidden="true"><img class="finale-corner-plates" src="${colorPalettes[currentPalette].corner}" alt="" aria-hidden="true" draggable="false"><div class="finale-shadow" aria-hidden="true"></div><div class="champion-box">${art(reel==='winPipi'?'bird2':'bird1','finale-bird')}<div class="reel" data-reel="${reel}" aria-hidden="true"></div></div><div class="champ-copy"><div class="role" aria-hidden="true">${s.winners.length>1?'并列冠军':'冠军'} <b>第 1 名</b></div>${playerCameraMarkup(p,'champion')}<div class="champ-score" aria-hidden="true">${score(p.score)}<span>分</span></div></div>${s.clappers.length?`<aside class="clappers" data-count="${s.clappers.length}" aria-hidden="true" aria-label="鼓掌角色">${s.clappers.map(applauseMarkup).join('')}</aside>`:''}</div></section>`;
