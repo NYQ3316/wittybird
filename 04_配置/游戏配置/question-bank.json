@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-11.24",
+ "bankVersion": "2026-12-11.25",
  "questions": [
   {
    "id": 101001001,
@@ -32635,9 +32635,9 @@
    ],
    "wrong": [
     "柳条",
-    "头发",
-    "树枝",
-    "小姑娘"
+    "河水",
+    "春天",
+    "石头"
    ],
    "difficulty": null
   },
