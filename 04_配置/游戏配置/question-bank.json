@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-10.19",
+ "bankVersion": "2026-12-11.20",
  "questions": [
   {
    "id": 101001001,
@@ -30229,6 +30229,279 @@
    }
   },
   {
+   "id": 201010010,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「墙角数枝梅」的下一句是什么？",
+   "correct": [
+    "凌寒独自开"
+   ],
+   "wrong": [
+    "遥知不是雪",
+    "为有暗香来",
+    "解落三秋叶",
+    "春风吹又生"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201010011,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「蓬头稚子学垂纶」的下一句是什么？",
+   "correct": [
+    "侧坐莓苔草映身"
+   ],
+   "wrong": [
+    "路人借问遥招手",
+    "怕得鱼惊不应人",
+    "拂堤杨柳醉春烟",
+    "忙趁东风放纸鸢"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201010012,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「危楼高百尺」的下一句是什么？",
+   "correct": [
+    "手可摘星辰"
+   ],
+   "wrong": [
+    "不敢高声语",
+    "恐惊天上人",
+    "能开二月花",
+    "春去花还在"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201010013,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「草长莺飞二月天」的下一句是什么？",
+   "correct": [
+    "拂堤杨柳醉春烟"
+   ],
+   "wrong": [
+    "儿童散学归来早",
+    "忙趁东风放纸鸢",
+    "接天莲叶无穷碧",
+    "映日荷花别样红"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201010014,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「离离原上草，一岁一（ ）荣」，（ ）是什么字？",
+   "correct": [
+    "枯"
+   ],
+   "wrong": [
+    "青",
+    "春",
+    "生",
+    "长"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201010015,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「碧玉妆成一树高，万条垂下绿（ ）绦」，（ ）是什么字？",
+   "correct": [
+    "丝"
+   ],
+   "wrong": [
+    "枝",
+    "线",
+    "叶",
+    "花"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201010016,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「接天莲叶无穷碧，映日荷花别样（ ）」，（ ）是什么字？",
+   "correct": [
+    "红"
+   ],
+   "wrong": [
+    "白",
+    "香",
+    "美",
+    "新"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201010017,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「锄禾日当午，汗滴禾下（ ）」，（ ）是什么字？",
+   "correct": [
+    "土"
+   ],
+   "wrong": [
+    "田",
+    "水",
+    "地",
+    "河"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201010018,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「飞流直下三千尺」出自什么诗？",
+   "correct": [
+    "《望庐山瀑布》"
+   ],
+   "wrong": [
+    "《夜宿山寺》",
+    "《敕勒歌》",
+    "《咏柳》",
+    "《村居》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201010019,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「风吹草低见牛羊」出自什么诗？",
+   "correct": [
+    "《敕勒歌》"
+   ],
+   "wrong": [
+    "《村居》",
+    "《梅花》",
+    "《小儿垂钓》",
+    "《悯农》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201010020,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「月黑见渔灯」出自什么诗？",
+   "correct": [
+    "《舟夜书所见》"
+   ],
+   "wrong": [
+    "《夜宿山寺》",
+    "《村居》",
+    "《悯农》",
+    "《望庐山瀑布》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201010021,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「不知细叶谁裁出」出自什么诗？",
+   "correct": [
+    "《咏柳》"
+   ],
+   "wrong": [
+    "《村居》",
+    "《梅花》",
+    "《敕勒歌》",
+    "《晓出净慈寺送林子方》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201010022,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "multi",
+   "stem": "《梅花》里写到了什么？",
+   "correct": [
+    "梅花",
+    "雪"
+   ],
+   "wrong": [
+    "荷花",
+    "柳树",
+    "太阳",
+    "小鸟"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201010023,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "multi",
+   "stem": "《敕勒歌》里写到了什么？",
+   "correct": [
+    "草原",
+    "牛羊"
+   ],
+   "wrong": [
+    "大海",
+    "高楼",
+    "花园",
+    "森林"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 201010024,
+   "grade": 2,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "multi",
+   "stem": "《村居》里写到了什么？",
+   "correct": [
+    "杨柳",
+    "风筝"
+   ],
+   "wrong": [
+    "荷花",
+    "梅花",
+    "黄牛",
+    "小船"
+   ],
+   "difficulty": null
+  },
+  {
    "id": 201011001,
    "grade": 2,
    "subject": "chinese",
@@ -59814,6 +60087,279 @@
     "poolKey": null,
     "poolWords": null
    }
+  },
+  {
+   "id": 301023020,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「牧童骑黄牛」的下一句是什么？",
+   "correct": [
+    "歌声振林樾"
+   ],
+   "wrong": [
+    "意欲捕鸣蝉",
+    "忽然闭口立",
+    "泥融飞燕子",
+    "沙暖睡鸳鸯"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301023021,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「两岸青山相对出」的下一句是什么？",
+   "correct": [
+    "孤帆一片日边来"
+   ],
+   "wrong": [
+    "碧水东流至此回",
+    "天门中断楚江开",
+    "轻舟已过万重山",
+    "千里江陵一日还"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301023022,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「朝辞白帝彩云间」的下一句是什么？",
+   "correct": [
+    "千里江陵一日还"
+   ],
+   "wrong": [
+    "两岸猿声啼不住",
+    "轻舟已过万重山",
+    "孤帆一片日边来",
+    "碧水东流至此回"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301023023,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「竹外桃花三两枝」的下一句是什么？",
+   "correct": [
+    "春江水暖鸭先知"
+   ],
+   "wrong": [
+    "蒌蒿满地芦芽短",
+    "正是河豚欲上时",
+    "日出江花红胜火",
+    "山寺桃花始盛开"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301023024,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「梅子黄时日日晴，（　　）泛尽却山行」，（　　）里是什么词？",
+   "correct": [
+    "小溪"
+   ],
+   "wrong": [
+    "小舟",
+    "轻舟",
+    "溪水",
+    "山泉"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301023025,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「日出江花红胜（ ），春来江水绿如蓝」，（ ）是什么字？",
+   "correct": [
+    "火"
+   ],
+   "wrong": [
+    "赤",
+    "霞",
+    "光",
+    "彩"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301023026,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「春潮带雨晚来急，（　　）无人舟自横」，（　　）里是什么词？",
+   "correct": [
+    "野渡"
+   ],
+   "wrong": [
+    "荒村",
+    "空山",
+    "小桥",
+    "古寺"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301023027,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「人间四月芳菲尽，山寺桃花始盛（ ）」，（ ）是什么字？",
+   "correct": [
+    "开"
+   ],
+   "wrong": [
+    "放",
+    "落",
+    "满",
+    "香"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301023028,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「一年好景君须记」出自什么诗？",
+   "correct": [
+    "《赠刘景文》"
+   ],
+   "wrong": [
+    "《山行》",
+    "《望洞庭》",
+    "《采莲曲》",
+    "《元日》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301023029,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「白银盘里一青螺」出自什么诗？",
+   "correct": [
+    "《望洞庭》"
+   ],
+   "wrong": [
+    "《望天门山》",
+    "《赠刘景文》",
+    "《滁州西涧》",
+    "《忆江南》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301023030,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「荷叶罗裙一色裁」出自什么诗？",
+   "correct": [
+    "《采莲曲》"
+   ],
+   "wrong": [
+    "《忆江南》",
+    "《望洞庭》",
+    "《清明》",
+    "《元日》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301023031,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「借问酒家何处有」出自什么诗？",
+   "correct": [
+    "《清明》"
+   ],
+   "wrong": [
+    "《元日》",
+    "《山行》",
+    "《所见》",
+    "《大林寺桃花》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301023032,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "multi",
+   "stem": "《望天门山》里写到了什么？",
+   "correct": [
+    "青山",
+    "孤帆"
+   ],
+   "wrong": [
+    "黄牛",
+    "荷花",
+    "大雁",
+    "高楼"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301023033,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "multi",
+   "stem": "《清明》里写到了什么？",
+   "correct": [
+    "细雨",
+    "行人"
+   ],
+   "wrong": [
+    "爆竹",
+    "荷花",
+    "大雁",
+    "高楼"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301023034,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "multi",
+   "stem": "《忆江南》里写到了什么？",
+   "correct": [
+    "江花",
+    "江水"
+   ],
+   "wrong": [
+    "高山",
+    "草原",
+    "雪原",
+    "大漠"
+   ],
+   "difficulty": null
   },
   {
    "id": 301024001,
@@ -121239,6 +121785,279 @@
    }
   },
   {
+   "id": 401024017,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「儿童急走追黄蝶」的下一句是什么？",
+   "correct": [
+    "飞入菜花无处寻"
+   ],
+   "wrong": [
+    "树头新绿未成阴",
+    "篱落疏疏一径深",
+    "惟有蜻蜓蛱蝶飞",
+    "麦花雪白菜花稀"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 401024018,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「不论平地与山尖」的下一句是什么？",
+   "correct": [
+    "无限风光尽被占"
+   ],
+   "wrong": [
+    "采得百花成蜜后",
+    "为谁辛苦为谁甜",
+    "只留清气满乾坤",
+    "不教胡马度阴山"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 401024019,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「众鸟高飞尽」的下一句是什么？",
+   "correct": [
+    "孤云独去闲"
+   ],
+   "wrong": [
+    "相看两不厌",
+    "只有敬亭山",
+    "不肯过江东",
+    "千山鸟飞绝"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 401024020,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「不要人夸好颜色」的下一句是什么？",
+   "correct": [
+    "只留清气满乾坤"
+   ],
+   "wrong": [
+    "朵朵花开淡墨痕",
+    "吾家洗砚池头树",
+    "古来征战几人回",
+    "一片冰心在玉壶"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 401024021,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「欲将轻骑逐，大雪满（　　）」，（　　）里是什么词？",
+   "correct": [
+    "弓刀"
+   ],
+   "wrong": [
+    "弓弦",
+    "征衣",
+    "铁甲",
+    "刀剑"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 401024022,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「洛阳亲友如相问，一片（　　）在玉壶」，（　　）里是什么词？",
+   "correct": [
+    "冰心"
+   ],
+   "wrong": [
+    "丹心",
+    "真心",
+    "痴心",
+    "忠心"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 401024023,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「茅檐低小，溪上青青（ ）」，（ ）是什么字？",
+   "correct": [
+    "草"
+   ],
+   "wrong": [
+    "柳",
+    "水",
+    "竹",
+    "花"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 401024024,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「梅子金黄杏子肥，麦花雪白菜花（ ）」，（ ）是什么字？",
+   "correct": [
+    "稀"
+   ],
+   "wrong": [
+    "香",
+    "浓",
+    "多",
+    "密"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 401024025,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「但使龙城飞将在」出自什么诗？",
+   "correct": [
+    "《出塞》"
+   ],
+   "wrong": [
+    "《凉州词》",
+    "《夏日绝句》",
+    "《塞下曲》",
+    "《墨梅》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 401024026,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「至今思项羽」出自什么诗？",
+   "correct": [
+    "《夏日绝句》"
+   ],
+   "wrong": [
+    "《出塞》",
+    "《凉州词》",
+    "《题西林壁》",
+    "《雪梅》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 401024027,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「采得百花成蜜后」出自什么诗？",
+   "correct": [
+    "《蜂》"
+   ],
+   "wrong": [
+    "《墨梅》",
+    "《雪梅》",
+    "《独坐敬亭山》",
+    "《暮江吟》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 401024028,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「只留清气满乾坤」出自什么诗？",
+   "correct": [
+    "《墨梅》"
+   ],
+   "wrong": [
+    "《雪梅》",
+    "《蜂》",
+    "《题西林壁》",
+    "《出塞》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 401024029,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "multi",
+   "stem": "《题西林壁》里写到了什么？",
+   "correct": [
+    "山峰",
+    "庐山"
+   ],
+   "wrong": [
+    "大海",
+    "沙漠",
+    "草原",
+    "河流"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 401024030,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "multi",
+   "stem": "《暮江吟》里写到了什么？",
+   "correct": [
+    "残阳",
+    "月亮"
+   ],
+   "wrong": [
+    "黄牛",
+    "荷花",
+    "高楼",
+    "大雪"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 401024031,
+   "grade": 4,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "multi",
+   "stem": "《凉州词》里写到了什么？",
+   "correct": [
+    "美酒",
+    "琵琶"
+   ],
+   "wrong": [
+    "荷花",
+    "黄牛",
+    "高楼",
+    "大雪"
+   ],
+   "difficulty": null
+  },
+  {
    "id": 401025001,
    "grade": 4,
    "subject": "chinese",
@@ -171280,6 +172099,279 @@
    }
   },
   {
+   "id": 501023016,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「垂緌饮清露」的下一句是什么？",
+   "correct": [
+    "流响出疏桐"
+   ],
+   "wrong": [
+    "居高声自远",
+    "非是藉秋风",
+    "天气晚来秋",
+    "清泉石上流"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501023017,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「七夕今宵看碧霄」的下一句是什么？",
+   "correct": [
+    "牵牛织女渡河桥"
+   ],
+   "wrong": [
+    "家家乞巧望秋月",
+    "穿尽红丝几万条",
+    "桃花流水鳜鱼肥",
+    "月落乌啼霜满天"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501023018,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「暖风熏得游人醉」的下一句是什么？",
+   "correct": [
+    "直把杭州作汴州"
+   ],
+   "wrong": [
+    "西湖歌舞几时休",
+    "山外青山楼外楼",
+    "万马齐喑究可哀",
+    "不拘一格降人才"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501023019,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「西塞山前白鹭飞」的下一句是什么？",
+   "correct": [
+    "桃花流水鳜鱼肥"
+   ],
+   "wrong": [
+    "斜风细雨不须归",
+    "为有源头活水来",
+    "草满池塘水满陂",
+    "山衔落日浸寒漪"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501023020,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「半亩（　　）一鉴开，天光云影共徘徊」，（　　）里是什么词？",
+   "correct": [
+    "方塘"
+   ],
+   "wrong": [
+    "池塘",
+    "水渠",
+    "清泉",
+    "小溪"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501023021,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「稚子金盆脱晓冰，（　　）穿取当银铮」，（　　）里是什么词？",
+   "correct": [
+    "彩丝"
+   ],
+   "wrong": [
+    "红线",
+    "金线",
+    "丝带",
+    "花绳"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501023022,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「牧童归去横牛背，短笛无腔信口（ ）」，（ ）是什么字？",
+   "correct": [
+    "吹"
+   ],
+   "wrong": [
+    "弹",
+    "唱",
+    "吟",
+    "鸣"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501023023,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「风一更，雪一更，聒碎乡心梦不（ ）」，（ ）是什么字？",
+   "correct": [
+    "成"
+   ],
+   "wrong": [
+    "归",
+    "圆",
+    "安",
+    "明"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501023024,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「居高声自远」出自什么诗？",
+   "correct": [
+    "《蝉》"
+   ],
+   "wrong": [
+    "《乞巧》",
+    "《村晚》",
+    "《渔歌子》",
+    "《观书有感》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501023025,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「家家乞巧望秋月」出自什么诗？",
+   "correct": [
+    "《乞巧》"
+   ],
+   "wrong": [
+    "《蝉》",
+    "《长相思》",
+    "《村晚》",
+    "《题临安邸》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501023026,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「姑苏城外寒山寺」出自什么诗？",
+   "correct": [
+    "《枫桥夜泊》"
+   ],
+   "wrong": [
+    "《渔歌子》",
+    "《村晚》",
+    "《蝉》",
+    "《长相思》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501023027,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「万马齐喑究可哀」出自什么诗？",
+   "correct": [
+    "《己亥杂诗》"
+   ],
+   "wrong": [
+    "《题临安邸》",
+    "《示儿》",
+    "《枫桥夜泊》",
+    "《观书有感》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501023028,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "multi",
+   "stem": "《山居秋暝》里写到了什么？",
+   "correct": [
+    "明月",
+    "清泉"
+   ],
+   "wrong": [
+    "大漠",
+    "高楼",
+    "长城",
+    "黄牛"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501023029,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "multi",
+   "stem": "《枫桥夜泊》里写到了什么？",
+   "correct": [
+    "渔火",
+    "钟声"
+   ],
+   "wrong": [
+    "黄牛",
+    "荷花",
+    "高楼",
+    "大雪"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 501023030,
+   "grade": 5,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "multi",
+   "stem": "《村晚》里写到了什么？",
+   "correct": [
+    "池塘",
+    "落日"
+   ],
+   "wrong": [
+    "大漠",
+    "高楼",
+    "长城",
+    "渔火"
+   ],
+   "difficulty": null
+  },
+  {
    "id": 501024001,
    "grade": 5,
    "subject": "chinese",
@@ -220333,6 +221425,279 @@
     "poolKey": null,
     "poolWords": null
    }
+  },
+  {
+   "id": 601023021,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「野旷天低树」的下一句是什么？",
+   "correct": [
+    "江清月近人"
+   ],
+   "wrong": [
+    "移舟泊烟渚",
+    "日暮客愁新",
+    "好雨知时节",
+    "随风潜入夜"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601023022,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「卷地风来忽吹散」的下一句是什么？",
+   "correct": [
+    "望湖楼下水如天"
+   ],
+   "wrong": [
+    "黑云翻墨未遮山",
+    "白雨跳珠乱入船",
+    "千里莺啼绿映红",
+    "水村山郭酒旗风"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601023023,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「稻花香里说丰年」的下一句是什么？",
+   "correct": [
+    "听取蛙声一片"
+   ],
+   "wrong": [
+    "清风半夜鸣蝉",
+    "明月别枝惊鹊",
+    "两三点雨山前",
+    "路转溪桥忽见"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601023024,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「应怜屐齿印苍苔」的下一句是什么？",
+   "correct": [
+    "小扣柴扉久不开"
+   ],
+   "wrong": [
+    "春色满园关不住",
+    "一枝红杏出墙来",
+    "草色遥看近却无",
+    "西出阳关无故人"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601023025,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「大漠沙如雪，燕山月似（ ）」，（ ）是什么字？",
+   "correct": [
+    "钩"
+   ],
+   "wrong": [
+    "刀",
+    "弓",
+    "霜",
+    "环"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601023026,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「春色满园关不住，一枝（　　）出墙来」，（　　）里是什么词？",
+   "correct": [
+    "红杏"
+   ],
+   "wrong": [
+    "桃花",
+    "梨花",
+    "梅花",
+    "荷花"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601023027,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「劝君更尽一杯酒，西出（　　）无故人」，（　　）里是什么词？",
+   "correct": [
+    "阳关"
+   ],
+   "wrong": [
+    "玉门",
+    "潼关",
+    "函谷",
+    "雁门"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601023028,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「天街小雨润如酥，草色遥看近却（ ）」，（ ）是什么字？",
+   "correct": [
+    "无"
+   ],
+   "wrong": [
+    "稀",
+    "绿",
+    "青",
+    "新"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601023029,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「如今直上银河去」出自什么诗？",
+   "correct": [
+    "《浪淘沙》"
+   ],
+   "wrong": [
+    "《江南春》",
+    "《春日》",
+    "《马诗》",
+    "《游园不值》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601023030,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「南朝四百八十寺」出自什么诗？",
+   "correct": [
+    "《江南春》"
+   ],
+   "wrong": [
+    "《浪淘沙》",
+    "《春日》",
+    "《回乡偶书》",
+    "《宿建德江》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601023031,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「少小离家老大回」出自什么诗？",
+   "correct": [
+    "《回乡偶书》"
+   ],
+   "wrong": [
+    "《春日》",
+    "《江南春》",
+    "《游园不值》",
+    "《送元二使安西》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601023032,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "single",
+   "stem": "「等闲识得东风面」出自什么诗？",
+   "correct": [
+    "《春日》"
+   ],
+   "wrong": [
+    "《江南春》",
+    "《回乡偶书》",
+    "《浪淘沙》",
+    "《早春呈水部张十八员外》"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601023033,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "multi",
+   "stem": "《宿建德江》里写到了什么？",
+   "correct": [
+    "小船",
+    "明月"
+   ],
+   "wrong": [
+    "大漠",
+    "高楼",
+    "长城",
+    "牛羊"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601023034,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "multi",
+   "stem": "《西江月·夜行黄沙道中》里写到了什么？",
+   "correct": [
+    "稻花",
+    "蛙声"
+   ],
+   "wrong": [
+    "大漠",
+    "高楼",
+    "渔火",
+    "长城"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 601023035,
+   "grade": 6,
+   "subject": "chinese",
+   "knowledge": "古诗文积累",
+   "type": "multi",
+   "stem": "《马诗》里写到了什么？",
+   "correct": [
+    "大漠",
+    "燕山"
+   ],
+   "wrong": [
+    "荷花",
+    "渔火",
+    "钟声",
+    "池塘"
+   ],
+   "difficulty": null
   },
   {
    "id": 601024001,
