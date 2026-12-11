@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-11.22",
+ "bankVersion": "2026-12-11.23",
  "questions": [
   {
    "id": 101001001,
@@ -28605,7 +28605,7 @@
    "subject": "chinese",
    "knowledge": "易混字",
    "type": "multi",
-   "stem": "下面什么字加一笔能变成「大」？",
+   "stem": "「大」加一笔能变成什么字？",
    "correct": [
     "天",
     "太"
@@ -28629,16 +28629,16 @@
    "subject": "chinese",
    "knowledge": "易混字",
    "type": "multi",
-   "stem": "下面什么字加一笔能变成「日」？",
+   "stem": "「日」加一笔能变成什么字？",
    "correct": [
     "目",
     "白"
    ],
    "wrong": [
     "月",
-    "田",
     "木",
-    "水"
+    "水",
+    "火"
    ],
    "difficulty": null,
    "legacy": {
@@ -28653,7 +28653,7 @@
    "subject": "chinese",
    "knowledge": "易混字",
    "type": "multi",
-   "stem": "下面什么字加一笔能变成「木」？",
+   "stem": "「木」加一笔能变成什么字？",
    "correct": [
     "本",
     "术"
@@ -29346,12 +29346,12 @@
    "subject": "chinese",
    "knowledge": "反义词",
    "type": "single",
-   "stem": "「进」的反义词是什么？",
+   "stem": "「进门」的「进」反义词是什么？",
    "correct": [
-    "退"
+    "出"
    ],
    "wrong": [
-    "出",
+    "退",
     "来",
     "回",
     "走"
@@ -31213,17 +31213,16 @@
    "grade": 2,
    "subject": "chinese",
    "knowledge": "生活分类",
-   "type": "multi",
-   "stem": "下面什么可以用来洗手？",
+   "type": "single",
+   "stem": "下面什么能用来擦手？",
    "correct": [
-    "肥皂",
     "毛巾"
    ],
    "wrong": [
+    "肥皂",
     "铅笔",
     "书本",
-    "石头",
-    "帽子"
+    "石头"
    ],
    "difficulty": null,
    "legacy": {
