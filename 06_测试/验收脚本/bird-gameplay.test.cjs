@@ -213,7 +213,7 @@ test('选科按实际人数补齐且只交接一次',()=>{
 
 test('角色按独立坐标与时间完成起跳和下落',()=>{
   const frames=[], draws=[];
-  const context={BirdSequences:{frame:(...args)=>{frames.push(args);return {};}},ctx:{drawImage:(...args)=>draws.push(args)}};
+  const context={QUIZ_MODE:1,BirdSequences:{frame:(...args)=>{frames.push(args);return {};}},ctx:{drawImage:(...args)=>draws.push(args)}};
   const draw=vm.runInNewContext(`({${method('drawAnimal')}}).drawAnimal`,context);
   const game={state:'DROP',answered:[true],jumpAt:[1000],blocks:[{isCorrect:true}],playerX:()=>640};
   const check=(now,action,bottom,scale)=>{draw.call(game,0,now);const args=draws.pop(),size=162.4*scale;assert.equal(frames.pop()[0],action);assert.ok(Math.abs(args[2]+size-bottom)<1e-7);assert.ok(Math.abs(args[3]-size)<1e-7);};
@@ -237,6 +237,31 @@ test('调试页默认参数和完整预览使用已确认的失败动作',()=>{
   assert.equal(actions['fail-up'].startY,675.6); assert.equal(actions['fail-up'].endY,540.5); assert.equal(actions['fail-up'].scale,1.33);
   assert.equal(actions['fail-down'].startY,563.5); assert.equal(actions['fail-down'].endY,663.6); assert.equal(actions['fail-down'].scale,1.24);
   const p={...api.base,actions}; assert.equal(api.pose(p,'fail',335).y,540.5); assert.equal(api.pose(p,'fail',9000).y,563.5); assert.equal(api.pose(p,'fail',9250).y,663.6);
+});
+
+test('知识抢答个人落地与三秒阅读并行，未答不等待',()=>{
+  for (const count of [2,3,4]) {
+    const h=create(),g=h.game;g.gameMode=1;
+    g.blocks=Array.from({length:count},(_,i)=>({isCorrect:i===0,el:{classList:{remove(){}}}}));
+    g.answered=Array(count).fill(false);g.jumpAt=Array(count).fill(-9999);g.moods=Array(count).fill('idle');
+    g.settle();assert.equal(g.fallEnd,13000);
+    g.state='DROP';g.answered[0]=true;g.jumpAt[0]=9900;g.settle();assert.equal(g.fallEnd,13900);
+    g.state='DROP';g.answered[0]=false;g.answered[1]=true;g.jumpAt[1]=9999;g.settle();assert.equal(g.fallEnd,13000);
+  }
+});
+test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
+  const block=source.slice(source.indexOf('const Wonder = (() => {'),source.indexOf('\n/* ============================================================\n   游戏主对象'));
+  const canvas={getContext:()=>({clearRect(){}})};
+  const api=vm.runInNewContext(block+';Wonder',{ $:()=>canvas, CFG:{W:1280,H:720},Math,Map,WeakMap });
+  const before=api.birdPose(414,299,null,false),beforeOther=api.birdPose(414,299,null,true);
+  assert.equal(JSON.stringify(before),JSON.stringify(beforeOther));
+  assert.equal(api.birdPose(414,300,1199,false).action,'fail-up');
+  assert.equal(api.birdPose(414,300,1629,false).action,'fail-down');
+  assert.equal(api.birdPose(414,300,1630,false).action,'idle');
+  assert.equal(api.birdPose(414,300,3199,true).action,'success-up');
+  assert.equal(api.birdPose(414,300,3699,true).action,'success-down');
+  assert.equal(api.birdPose(414,300,3700,true).action,'idle');
+  const box={cy:350,h:100};assert.equal(api.missedPose(box,1200).dy,0);assert.ok(api.missedPose(box,1500).dy>0);assert.equal(api.missedPose(box,2055).alpha,0);
 });
 
 test('统一下落按已作答角色中最长动作等待',()=>{
@@ -273,7 +298,7 @@ test('答题飘分向两侧偏移，显示两秒并保留颜色',()=>{
   for(const random of [0,0.999]) for(const correct of [true,false]) {
     const timers=[],created=[],layer={appendChild(e){created.push(e)}};
     const sv={parentElement:{classList:{toggle(){}}}};
-    const context={Math:Object.assign(Object.create(Math),{random:()=>random}),CFG:{W:1280,SCORE_RIGHT:10,SCORE_WRONG:-5,FINAL_MULT:2},performance:{now:()=>0},$:id=>id.startsWith('sv')?sv:null,GameAssets:{question:()=>''},Sfx:{right(){},wrong(){},combo(){}},floatLayer:layer,document:{createElement:()=>({style:{},offsetWidth:70,remove(){this.removed=true}})},setTimeout:(fn,ms)=>timers.push({fn,ms})};
+    const context={QUIZ_MODE:1,Math:Object.assign(Object.create(Math),{random:()=>random}),CFG:{W:1280,SCORE_RIGHT:10,SCORE_WRONG:-5,FINAL_MULT:2},performance:{now:()=>0},$:id=>id.startsWith('sv')?sv:null,GameAssets:{question:()=>''},Sfx:{right(){},wrong(){},combo(){}},floatLayer:layer,document:{createElement:()=>({style:{},offsetWidth:70,remove(){this.removed=true}})},setTimeout:(fn,ms)=>timers.push({fn,ms})};
     const apply=vm.runInNewContext(`({${method('applyAnswer')}}).applyAnswer`,context);
     const block={el:{classList:{remove(){},add(){}},appendChild(){}}};
     const game={gameNow:()=>0,gameTimeout:(fn,ms)=>timers.push({fn,ms}),blocks:[block],combo:[0],correctGot:[0],scores:[0],moods:[],iconAt:[],iconMood:[],state:'DROP',playerX:()=>640,comboMult:()=>1,isSprint:()=>false};
