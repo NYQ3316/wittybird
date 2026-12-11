@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-11.29",
+ "bankVersion": "2026-12-11.30",
  "questions": [
   {
    "id": 101001001,
@@ -50932,17 +50932,15 @@
    "subject": "chinese",
    "knowledge": "同音字",
    "type": "single",
-   "stem": "美丽（　）花，填？",
+   "stem": "「美丽（ ）花」括号里填什么？",
    "correct": [
     "的"
    ],
    "wrong": [
-    "它",
-    "她",
-    "在",
     "地",
-    "再",
-    "作"
+    "得",
+    "底",
+    "低"
    ],
    "difficulty": null,
    "legacy": {
@@ -50968,17 +50966,15 @@
    "subject": "chinese",
    "knowledge": "同音字",
    "type": "single",
-   "stem": "我（　）家写作业，填？",
+   "stem": "「我（ ）家写作业」括号里填什么？",
    "correct": [
     "在"
    ],
    "wrong": [
-    "地",
     "再",
-    "的",
-    "他",
-    "得",
-    "它"
+    "才",
+    "载",
+    "栽"
    ],
    "difficulty": null,
    "legacy": {
@@ -51004,17 +51000,15 @@
    "subject": "chinese",
    "knowledge": "同音字",
    "type": "single",
-   "stem": "（　）业本，填？",
+   "stem": "「（ ）业本」括号里填什么？",
    "correct": [
     "作"
    ],
    "wrong": [
-    "她",
-    "在",
     "做",
-    "得",
-    "他",
-    "它"
+    "坐",
+    "座",
+    "昨"
    ],
    "difficulty": null,
    "legacy": {
@@ -51040,17 +51034,15 @@
    "subject": "chinese",
    "knowledge": "同音字",
    "type": "single",
-   "stem": "（　）是一只小猫，填？",
+   "stem": "「小猫喝水，（ ）很渴」括号里填什么？",
    "correct": [
     "它"
    ],
    "wrong": [
-    "作",
-    "在",
-    "做",
-    "她",
     "他",
-    "地"
+    "她",
+    "地",
+    "的"
    ],
    "difficulty": null,
    "legacy": {
@@ -51076,17 +51068,15 @@
    "subject": "chinese",
    "knowledge": "同音字",
    "type": "single",
-   "stem": "（　）是我的姐姐，填？",
+   "stem": "「姐姐是女生，（ ）在读书」括号里填什么？",
    "correct": [
     "她"
    ],
    "wrong": [
     "他",
-    "得",
-    "在",
-    "的",
     "它",
-    "地"
+    "地",
+    "的"
    ],
    "difficulty": null,
    "legacy": {
@@ -51112,17 +51102,15 @@
    "subject": "chinese",
    "knowledge": "同音字",
    "type": "single",
-   "stem": "妈妈（　）饭，填？",
+   "stem": "「妈妈（ ）饭」括号里填什么？",
    "correct": [
     "做"
    ],
    "wrong": [
-    "的",
-    "得",
-    "他",
-    "她",
-    "它",
-    "在"
+    "作",
+    "坐",
+    "座",
+    "昨"
    ],
    "difficulty": null,
    "legacy": {
@@ -51148,17 +51136,15 @@
    "subject": "chinese",
    "knowledge": "同音字",
    "type": "single",
-   "stem": "跑（　）很快，填？",
+   "stem": "「跑（ ）很快」括号里填什么？",
    "correct": [
     "得"
    ],
    "wrong": [
     "的",
-    "他",
-    "在",
-    "再",
-    "它",
-    "做"
+    "地",
+    "底",
+    "低"
    ],
    "difficulty": null,
    "legacy": {
@@ -51184,17 +51170,15 @@
    "subject": "chinese",
    "knowledge": "同音字",
    "type": "single",
-   "stem": "明天（　）见，填？",
+   "stem": "「明天（ ）见」括号里填什么？",
    "correct": [
     "再"
    ],
    "wrong": [
-    "作",
-    "它",
-    "她",
-    "做",
-    "地",
-    "他"
+    "在",
+    "才",
+    "栽",
+    "载"
    ],
    "difficulty": null,
    "legacy": {
@@ -51220,16 +51204,14 @@
    "subject": "chinese",
    "knowledge": "同音字",
    "type": "single",
-   "stem": "（　）是我的哥哥，填？",
+   "stem": "「哥哥是男生，（ ）在读书」括号里填什么？",
    "correct": [
     "他"
    ],
    "wrong": [
+    "她",
     "它",
-    "在",
-    "做",
     "地",
-    "再",
     "的"
    ],
    "difficulty": null,
@@ -51256,17 +51238,15 @@
    "subject": "chinese",
    "knowledge": "同音字",
    "type": "single",
-   "stem": "认真（　）听讲，填？",
+   "stem": "「认真（ ）听讲」括号里填什么？",
    "correct": [
     "地"
    ],
    "wrong": [
-    "她",
-    "作",
-    "他",
-    "再",
-    "做",
-    "得"
+    "的",
+    "得",
+    "底",
+    "低"
    ],
    "difficulty": null,
    "legacy": {
@@ -52065,12 +52045,12 @@
     "四本"
    ],
    "wrong": [
-    "歌唱",
-    "善良",
-    "勇敢",
-    "学习",
-    "大地",
-    "奔跑"
+    "个",
+    "只",
+    "条",
+    "本",
+    "双",
+    "群"
    ],
    "difficulty": null,
    "legacy": {
@@ -52110,12 +52090,11 @@
     "学习"
    ],
    "wrong": [
-    "花朵",
-    "四本",
-    "大地",
-    "三条",
-    "美丽",
-    "勤劳"
+    "歌声",
+    "笑容",
+    "脚步",
+    "身影",
+    "呼声"
    ],
    "difficulty": null,
    "legacy": {
@@ -52155,12 +52134,12 @@
     "小鸟"
    ],
    "wrong": [
-    "歌唱",
-    "善良",
-    "勤劳",
-    "跳跃",
-    "一个",
-    "勇敢"
+    "飘动",
+    "闪亮",
+    "飞快",
+    "轻轻",
+    "逐渐",
+    "正在"
    ],
    "difficulty": null,
    "legacy": {
@@ -52200,12 +52179,12 @@
     "善良"
    ],
    "wrong": [
-    "小鸟",
-    "花朵",
-    "一个",
-    "三条",
-    "学习",
-    "歌唱"
+    "美景",
+    "勇士",
+    "善举",
+    "勤学",
+    "歌声",
+    "花香"
    ],
    "difficulty": null,
    "legacy": {
@@ -52473,10 +52452,10 @@
    "stem": "下列什么是描写春天的词语？",
    "correct": [
     "万物复苏",
-    "柳暗花明",
     "春暖花开",
     "草长莺飞",
-    "鸟语花香"
+    "鸟语花香",
+    "春回大地"
    ],
    "wrong": [
     "冰天雪地",
@@ -52645,13 +52624,13 @@
    "type": "single",
    "stem": "「寒冷」的近义词是？",
    "correct": [
-    "冰冷"
+    "严寒"
    ],
    "wrong": [
-    "温暖",
-    "炎热",
-    "酷热",
-    "暖烘烘"
+    "凉爽",
+    "温和",
+    "潮湿",
+    "闷热"
    ],
    "difficulty": null
   },
@@ -52661,15 +52640,15 @@
    "subject": "chinese",
    "knowledge": "词语理解",
    "type": "single",
-   "stem": "「宽广」的近义词是？",
+   "stem": "形容场地又宽又大，「宽广」的近义词是？",
    "correct": [
     "宽阔"
    ],
    "wrong": [
-    "狭窄",
-    "窄小",
-    "细小",
-    "短小"
+    "宽敞",
+    "宽裕",
+    "宽容",
+    "宽厚"
    ],
    "difficulty": null
   },
@@ -52679,15 +52658,15 @@
    "subject": "chinese",
    "knowledge": "词语理解",
    "type": "single",
-   "stem": "「勤劳」的反义词是？",
+   "stem": "形容人爱劳动，「勤劳」的反义词是？",
    "correct": [
     "懒惰"
    ],
    "wrong": [
     "勤快",
-    "努力",
-    "认真",
-    "辛苦"
+    "辛勤",
+    "勤奋",
+    "勤恳"
    ],
    "difficulty": null
   },
@@ -52697,15 +52676,15 @@
    "subject": "chinese",
    "knowledge": "词语理解",
    "type": "single",
-   "stem": "「慌张」的反义词是？",
+   "stem": "遇到事情不慌乱，「慌张」的反义词是？",
    "correct": [
     "镇定"
    ],
    "wrong": [
-    "着急",
-    "匆忙",
     "紧张",
-    "害怕"
+    "惊慌",
+    "匆忙",
+    "着急"
    ],
    "difficulty": null
   },
@@ -52715,15 +52694,15 @@
    "subject": "chinese",
    "knowledge": "词语理解",
    "type": "single",
-   "stem": "「陡峭」的反义词是？",
+   "stem": "形容山坡不陡，「陡峭」的反义词是？",
    "correct": [
-    "平坦"
+    "平缓"
    ],
    "wrong": [
-    "崎岖",
     "险峻",
-    "弯曲",
-    "狭窄"
+    "险要",
+    "高耸",
+    "崎岖"
    ],
    "difficulty": null
   },
@@ -52733,15 +52712,15 @@
    "subject": "chinese",
    "knowledge": "词语理解",
    "type": "single",
-   "stem": "「茂盛」的反义词是？",
+   "stem": "形容草木长得好，「茂盛」的反义词是？",
    "correct": [
     "稀疏"
    ],
    "wrong": [
-    "浓密",
-    "繁茂",
     "茂密",
-    "高大"
+    "繁茂",
+    "浓密",
+    "繁盛"
    ],
    "difficulty": null
   },
@@ -52751,15 +52730,107 @@
    "subject": "chinese",
    "knowledge": "词语理解",
    "type": "single",
-   "stem": "「果园里果实累累」中，“累累”形容什么？",
+   "stem": "「果实累累」中的「累累」表示什么？",
    "correct": [
     "果实很多"
    ],
    "wrong": [
-    "天气寒冷",
-    "土地干旱",
-    "声音响亮",
-    "道路平坦"
+    "果实很少",
+    "果实很小",
+    "枝条很长",
+    "叶子很绿"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301006030,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "词语理解",
+   "type": "single",
+   "stem": "「春意盎然」的意思是什么？",
+   "correct": [
+    "春天的气氛浓厚"
+   ],
+   "wrong": [
+    "春天刚刚来到",
+    "春天即将结束",
+    "天气突然变冷",
+    "草木全部枯萎"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301006031,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "词语理解",
+   "type": "single",
+   "stem": "「万物复苏」中「复苏」的意思是什么？",
+   "correct": [
+    "醒过来，恢复生机"
+   ],
+   "wrong": [
+    "全部枯死",
+    "安静下来",
+    "停止生长",
+    "慢慢变小"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301006032,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "词语理解",
+   "type": "multi",
+   "stem": "下面什么词语表示花开得很多？",
+   "correct": [
+    "繁花似锦",
+    "百花争艳"
+   ],
+   "wrong": [
+    "一枝独秀",
+    "含苞待放",
+    "花残叶落",
+    "枯枝败叶"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301006033,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "词语理解",
+   "type": "single",
+   "stem": "「莺歌燕舞」中的「莺」指什么？",
+   "correct": [
+    "一种鸟"
+   ],
+   "wrong": [
+    "一种花",
+    "一种虫",
+    "一种鱼",
+    "一种树"
+   ],
+   "difficulty": null
+  },
+  {
+   "id": 301006034,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "词语理解",
+   "type": "multi",
+   "stem": "下面什么词语表示春天天气暖和？",
+   "correct": [
+    "风和日丽",
+    "阳光明媚"
+   ],
+   "wrong": [
+    "寒风刺骨",
+    "冰天雪地",
+    "骄阳似火",
+    "秋雨绵绵"
    ],
    "difficulty": null
   },
@@ -52777,12 +52848,12 @@
     "碧绿"
    ],
    "wrong": [
-    "下雨",
-    "晴朗",
-    "多云",
-    "秋高气爽",
-    "刮风",
-    "鸟语花香"
+    "雪花",
+    "火焰",
+    "金子",
+    "碧玉",
+    "白云",
+    "绿叶"
    ],
    "difficulty": null,
    "legacy": {
@@ -52814,20 +52885,18 @@
    "subject": "chinese",
    "knowledge": "景物词语",
    "type": "feature",
-   "stem": "下列什么是描写秋天的？",
+   "stem": "下面什么词语描写秋天的景物？",
    "correct": [
-    "秋高气爽",
-    "天高云淡",
-    "果实累累",
-    "落叶纷飞"
+    "菊花",
+    "桂花",
+    "枫叶",
+    "稻谷"
    ],
    "wrong": [
-    "春暖花开",
-    "多云",
-    "刮风",
-    "金黄",
-    "万物复苏",
-    "鸟语花香"
+    "荷花",
+    "柳芽",
+    "梅花",
+    "桃花"
    ],
    "difficulty": null,
    "legacy": {
@@ -52859,7 +52928,7 @@
    "subject": "chinese",
    "knowledge": "景物词语",
    "type": "feature",
-   "stem": "下列什么是天气词语？",
+   "stem": "下面什么词语描述天气状况？",
    "correct": [
     "晴朗",
     "多云",
@@ -52867,12 +52936,12 @@
     "刮风"
    ],
    "wrong": [
-    "草长莺飞",
-    "果实累累",
-    "雪白",
-    "金黄",
-    "碧绿",
-    "秋高气爽"
+    "天气",
+    "气候",
+    "季节",
+    "温度",
+    "天空",
+    "云朵"
    ],
    "difficulty": null,
    "legacy": {
@@ -52904,20 +52973,18 @@
    "subject": "chinese",
    "knowledge": "景物词语",
    "type": "feature",
-   "stem": "下列什么是描写春天的？",
+   "stem": "下面什么词语描写春天的景物？",
    "correct": [
-    "春暖花开",
-    "鸟语花香",
-    "万物复苏",
-    "草长莺飞"
+    "桃花",
+    "柳芽",
+    "燕子",
+    "嫩草"
    ],
    "wrong": [
-    "落叶纷飞",
-    "秋高气爽",
-    "金黄",
-    "碧绿",
-    "天高云淡",
-    "刮风"
+    "荷花",
+    "菊花",
+    "梅花",
+    "落叶"
    ],
    "difficulty": null,
    "legacy": {
@@ -52949,15 +53016,15 @@
    "subject": "chinese",
    "knowledge": "景物词语",
    "type": "single",
-   "stem": "下面什么词是描写声音的？",
+   "stem": "什么词语描述水流的声音？",
    "correct": [
     "叮咚"
    ],
    "wrong": [
-    "红色",
-    "高大",
-    "香甜",
-    "圆形"
+    "清澈",
+    "碧绿",
+    "湍急",
+    "冰凉"
    ],
    "difficulty": null,
    "legacy": {
@@ -52972,15 +53039,15 @@
    "subject": "chinese",
    "knowledge": "景物词语",
    "type": "single",
-   "stem": "下面什么词是描写形状的？",
+   "stem": "什么词语描述物体的形状？",
    "correct": [
-    "圆形"
+    "椭圆"
    ],
    "wrong": [
-    "红色",
-    "叮咚",
-    "香甜",
-    "高大"
+    "淡黄",
+    "明亮",
+    "柔软",
+    "沉重"
    ],
    "difficulty": null,
    "legacy": {
@@ -52995,15 +53062,15 @@
    "subject": "chinese",
    "knowledge": "景物词语",
    "type": "single",
-   "stem": "下面什么词是描写味道的？",
+   "stem": "什么词语描述食物的味道？",
    "correct": [
-    "香甜"
+    "酸甜"
    ],
    "wrong": [
-    "红色",
-    "叮咚",
-    "圆形",
-    "高大"
+    "鲜红",
+    "柔软",
+    "滚烫",
+    "椭圆"
    ],
    "difficulty": null,
    "legacy": {
@@ -53018,15 +53085,15 @@
    "subject": "chinese",
    "knowledge": "景物词语",
    "type": "single",
-   "stem": "下面什么词是描写夏季景物的？",
+   "stem": "什么词语明确描写夏季景色？",
    "correct": [
-    "荷花"
+    "荷花盛开"
    ],
    "wrong": [
-    "梅花",
-    "菊花",
-    "雪花",
-    "柳芽"
+    "桃花盛开",
+    "菊花盛开",
+    "梅花盛开",
+    "迎春花开"
    ],
    "difficulty": null,
    "legacy": {
@@ -53041,15 +53108,15 @@
    "subject": "chinese",
    "knowledge": "景物词语",
    "type": "single",
-   "stem": "下面什么词是描写冬季景物的？",
+   "stem": "什么词语明确描写冬季景色？",
    "correct": [
-    "雪花"
+    "大雪纷飞"
    ],
    "wrong": [
-    "荷花",
-    "蝉鸣",
-    "稻穗",
-    "柳芽"
+    "桃花盛开",
+    "荷花盛开",
+    "菊花盛开",
+    "柳絮飞舞"
    ],
    "difficulty": null,
    "legacy": {
@@ -53064,15 +53131,15 @@
    "subject": "chinese",
    "knowledge": "景物词语",
    "type": "single",
-   "stem": "下面什么词是描写早晨景色的？",
+   "stem": "什么词语明确描写清晨景色？",
    "correct": [
-    "朝霞"
+    "朝阳初升"
    ],
    "wrong": [
-    "星星",
-    "月亮",
-    "晚霞",
-    "灯火"
+    "夕阳西下",
+    "繁星满天",
+    "华灯初上",
+    "暮色四合"
    ],
    "difficulty": null,
    "legacy": {
@@ -53231,17 +53298,15 @@
    "subject": "chinese",
    "knowledge": "ABB叠词",
    "type": "single",
-   "stem": "形容爷爷总在笑，是？",
+   "stem": "爷爷高兴得眼睛眯成一条缝，是什么词语？",
    "correct": [
     "笑眯眯"
    ],
    "wrong": [
-    "圆溜溜",
-    "慢吞吞",
-    "绿油油",
-    "亮晶晶",
-    "黄澄澄",
-    "红彤彤"
+    "气呼呼",
+    "泪汪汪",
+    "怒冲冲",
+    "病恹恹"
    ],
    "difficulty": null,
    "legacy": {
@@ -53267,17 +53332,15 @@
    "subject": "chinese",
    "knowledge": "ABB叠词",
    "type": "single",
-   "stem": "形容珠子很圆，是？",
+   "stem": "珠子又圆又滑，是什么词语？",
    "correct": [
     "圆溜溜"
    ],
    "wrong": [
-    "绿油油",
-    "黑乎乎",
-    "黄澄澄",
-    "红彤彤",
-    "亮晶晶",
-    "笑眯眯"
+    "软绵绵",
+    "硬邦邦",
+    "胖乎乎",
+    "瘦巴巴"
    ],
    "difficulty": null,
    "legacy": {
@@ -53339,17 +53402,15 @@
    "subject": "chinese",
    "knowledge": "ABB叠词",
    "type": "single",
-   "stem": "形容乌龟走路，是？",
+   "stem": "乌龟走得很慢，是什么词语？",
    "correct": [
     "慢吞吞"
    ],
    "wrong": [
-    "红彤彤",
-    "绿油油",
-    "胖乎乎",
-    "白茫茫",
-    "黄澄澄",
-    "圆溜溜"
+    "急匆匆",
+    "气冲冲",
+    "兴冲冲",
+    "急火火"
    ],
    "difficulty": null,
    "legacy": {
@@ -53410,17 +53471,19 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "ABB叠词",
-   "type": "multi",
+   "type": "feature",
    "stem": "下面什么词是 ABB 式的？",
    "correct": [
     "红彤彤",
-    "绿油油"
+    "绿油油",
+    "亮晶晶",
+    "金灿灿"
    ],
    "wrong": [
     "高高兴兴",
-    "一心一意",
+    "红红火火",
     "讨论讨论",
-    "守株待兔"
+    "雪白雪白"
    ],
    "difficulty": null,
    "legacy": {
@@ -53458,17 +53521,16 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "ABB叠词",
-   "type": "multi",
-   "stem": "下面什么词用来形容安静或空荡？",
+   "type": "single",
+   "stem": "「空荡荡」形容的是什么？",
    "correct": [
-    "静悄悄",
-    "空荡荡"
+    "里面什么都没有"
    ],
    "wrong": [
-    "亮晶晶",
-    "金灿灿",
-    "红彤彤",
-    "绿油油"
+    "东西堆得很满",
+    "声音很吵闹",
+    "光线很明亮",
+    "地方很狭小"
    ],
    "difficulty": null,
    "legacy": {
@@ -53482,18 +53544,18 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "量词",
-   "type": "single",
-   "stem": "一（　）书？",
+   "type": "multi",
+   "stem": "下面什么量词能填进「一（　）书」？",
    "correct": [
-    "本"
+    "本",
+    "册"
    ],
    "wrong": [
-    "只",
-    "片",
-    "支",
-    "群",
+    "张",
+    "匹",
     "头",
-    "座"
+    "棵",
+    "艘"
    ],
    "difficulty": null,
    "legacy": {
@@ -53518,18 +53580,18 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "量词",
-   "type": "single",
-   "stem": "一（　）桥？",
+   "type": "multi",
+   "stem": "下面什么量词能填进「一（　）桥」？",
    "correct": [
-    "座"
+    "座",
+    "道"
    ],
    "wrong": [
-    "片",
-    "只",
-    "双",
-    "支",
+    "匹",
     "头",
-    "条"
+    "棵",
+    "艘",
+    "台"
    ],
    "difficulty": null,
    "legacy": {
@@ -53554,18 +53616,18 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "量词",
-   "type": "single",
-   "stem": "一（　）树叶？",
+   "type": "multi",
+   "stem": "下面什么量词能填进「一（　）树叶」？",
    "correct": [
-    "片"
+    "片",
+    "把"
    ],
    "wrong": [
-    "只",
-    "条",
     "匹",
     "头",
-    "群",
-    "支"
+    "座",
+    "艘",
+    "台"
    ],
    "difficulty": null,
    "legacy": {
@@ -53590,18 +53652,18 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "量词",
-   "type": "single",
-   "stem": "一（　）手？",
+   "type": "multi",
+   "stem": "下面什么量词能填进「一（　）手」？",
    "correct": [
-    "只"
+    "只",
+    "双"
    ],
    "wrong": [
     "条",
     "头",
     "座",
     "本",
-    "支",
-    "群"
+    "艘"
    ],
    "difficulty": null,
    "legacy": {
@@ -53626,16 +53688,18 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "量词",
-   "type": "single",
-   "stem": "一（　）筷子？",
+   "type": "multi",
+   "stem": "下面什么量词能填进「一（　）筷子」？",
    "correct": [
-    "双"
+    "双",
+    "根"
    ],
    "wrong": [
-    "条",
-    "片",
-    "群",
-    "匹"
+    "头",
+    "座",
+    "匹",
+    "艘",
+    "台"
    ],
    "difficulty": null,
    "legacy": {
@@ -53660,17 +53724,18 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "量词",
-   "type": "single",
-   "stem": "一（　）牛？",
+   "type": "multi",
+   "stem": "下面什么量词能填进「一（　）牛」？",
    "correct": [
-    "头"
+    "头",
+    "群"
    ],
    "wrong": [
     "座",
     "匹",
-    "条",
     "本",
-    "双"
+    "双",
+    "艘"
    ],
    "difficulty": null,
    "legacy": {
@@ -53695,16 +53760,18 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "量词",
-   "type": "single",
-   "stem": "一（　）鱼？",
+   "type": "multi",
+   "stem": "下面什么量词能填进「一（　）鱼」？",
    "correct": [
-    "条"
+    "条",
+    "群"
    ],
    "wrong": [
     "头",
     "座",
+    "本",
     "双",
-    "本"
+    "台"
    ],
    "difficulty": null,
    "legacy": {
@@ -53729,18 +53796,18 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "量词",
-   "type": "single",
-   "stem": "一（　）马？",
+   "type": "multi",
+   "stem": "下面什么量词能填进「一（　）马」？",
    "correct": [
-    "匹"
+    "匹",
+    "群"
    ],
    "wrong": [
     "座",
     "支",
-    "条",
-    "只",
     "本",
-    "片"
+    "片",
+    "艘"
    ],
    "difficulty": null,
    "legacy": {
@@ -53765,18 +53832,18 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "量词",
-   "type": "single",
-   "stem": "一（　）笔？",
+   "type": "multi",
+   "stem": "下面什么量词能填进「一（　）笔」？",
    "correct": [
-    "支"
+    "支",
+    "根"
    ],
    "wrong": [
     "匹",
     "条",
-    "本",
     "头",
-    "只",
-    "双"
+    "座",
+    "艘"
    ],
    "difficulty": null,
    "legacy": {
@@ -53801,18 +53868,18 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "量词",
-   "type": "single",
-   "stem": "一（　）人？",
+   "type": "multi",
+   "stem": "下面什么量词能填进「一（　）人」？",
    "correct": [
-    "群"
+    "群",
+    "个"
    ],
    "wrong": [
     "匹",
     "条",
-    "支",
-    "只",
     "座",
-    "双"
+    "双",
+    "艘"
    ],
    "difficulty": null,
    "legacy": {
@@ -54614,17 +54681,19 @@
    "grade": 3,
    "subject": "chinese",
    "knowledge": "反义词",
-   "type": "multi",
-   "stem": "和「简单」意思相反的词是什么？",
+   "type": "feature",
+   "stem": "「简单」在不同语境中的反义词是什么？",
    "correct": [
     "复杂",
-    "繁杂"
+    "繁杂",
+    "困难",
+    "艰难"
    ],
    "wrong": [
     "容易",
-    "方便",
-    "清楚",
-    "明白"
+    "简易",
+    "便利",
+    "轻松"
    ],
    "difficulty": null,
    "legacy": {
@@ -54639,16 +54708,16 @@
    "subject": "chinese",
    "knowledge": "反义词",
    "type": "multi",
-   "stem": "和「宽」意思相反的词是什么？",
+   "stem": "什么成语与「一心一意」意思相反？",
    "correct": [
-    "窄",
-    "狭"
+    "三心二意",
+    "心猿意马"
    ],
    "wrong": [
-    "长",
-    "高",
-    "深",
-    "厚"
+    "专心致志",
+    "全神贯注",
+    "聚精会神",
+    "一丝不苟"
    ],
    "difficulty": null,
    "legacy": {
@@ -54663,16 +54732,16 @@
    "subject": "chinese",
    "knowledge": "反义词",
    "type": "multi",
-   "stem": "和「轻」意思相反的词是什么？",
+   "stem": "什么成语与「垂头丧气」意思相反？",
    "correct": [
-    "重",
-    "沉"
+    "兴高采烈",
+    "兴致勃勃"
    ],
    "wrong": [
-    "快",
-    "慢",
-    "高",
-    "低"
+    "无精打采",
+    "愁眉苦脸",
+    "闷闷不乐",
+    "灰心丧气"
    ],
    "difficulty": null,
    "legacy": {
@@ -55047,16 +55116,16 @@
    "subject": "chinese",
    "knowledge": "季节成语猜谜",
    "type": "multi",
-   "stem": "下面什么成语描写春天的景色？",
+   "stem": "下面什么成语描写冬天的景色？",
    "correct": [
-    "春暖花开",
-    "鸟语花香"
+    "冰天雪地",
+    "滴水成冰"
    ],
    "wrong": [
-    "白雪皑皑",
+    "春暖花开",
     "烈日炎炎",
     "秋高气爽",
-    "寒风刺骨"
+    "春光明媚"
    ],
    "difficulty": null,
    "legacy": {
@@ -55095,16 +55164,16 @@
    "subject": "chinese",
    "knowledge": "季节成语猜谜",
    "type": "multi",
-   "stem": "下面什么成语形容春天到来？",
+   "stem": "下面什么成语描写秋天的景色？",
    "correct": [
-    "万物复苏",
-    "春回大地"
+    "秋高气爽",
+    "天高云淡"
    ],
    "wrong": [
-    "落叶纷纷",
+    "春暖花开",
+    "烈日炎炎",
     "冰天雪地",
-    "烈日当空",
-    "寒风呼啸"
+    "寒风刺骨"
    ],
    "difficulty": null,
    "legacy": {
@@ -55112,6 +55181,25 @@
     "poolKey": null,
     "poolWords": null
    }
+  },
+  {
+   "id": 301012014,
+   "grade": 3,
+   "subject": "chinese",
+   "knowledge": "季节成语猜谜",
+   "type": "multi",
+   "stem": "下面什么成语描写夏天的景色？",
+   "correct": [
+    "烈日炎炎",
+    "骄阳似火"
+   ],
+   "wrong": [
+    "春暖花开",
+    "秋高气爽",
+    "冰天雪地",
+    "白雪皑皑"
+   ],
+   "difficulty": null
   },
   {
    "id": 301013001,
@@ -57117,7 +57205,7 @@
    "subject": "chinese",
    "knowledge": "修改病句",
    "type": "single",
-   "stem": "「听了报告，使我深受教育。」这句话的毛病是？",
+   "stem": "「教室里摆放着许多。」的毛病是？",
    "correct": [
     "成分残缺"
    ],
@@ -57135,15 +57223,15 @@
    "subject": "chinese",
    "knowledge": "修改病句",
    "type": "single",
-   "stem": "「菜市场有白菜、萝卜和苹果。」这句话的毛病是？",
+   "stem": "「我们要改进错误。」的毛病是？",
    "correct": [
-    "分类不当"
+    "搭配不当"
    ],
    "wrong": [
-    "搭配不当",
     "成分残缺",
     "重复啰嗦",
-    "前后矛盾"
+    "前后矛盾",
+    "语序不当"
    ],
    "difficulty": null
   },
@@ -62448,16 +62536,16 @@
    "subject": "chinese",
    "knowledge": "词语搭配",
    "type": "multi",
-   "stem": "「（ ）饭」括号里可以填什么动词？",
+   "stem": "妈妈把米和水放进锅里（ ）饭。",
    "correct": [
-    "吃",
+    "煮",
     "做"
    ],
    "wrong": [
-    "听",
-    "穿",
-    "骑",
-    "唱"
+    "洗",
+    "切",
+    "端",
+    "尝"
    ],
    "difficulty": null
   },
@@ -62467,16 +62555,16 @@
    "subject": "chinese",
    "knowledge": "词语搭配",
    "type": "multi",
-   "stem": "「（ ）歌」括号里可以填什么动词？",
+   "stem": "同学们跟着音乐一起（ ）歌。",
    "correct": [
     "唱",
-    "写"
+    "学"
    ],
    "wrong": [
-    "吃",
-    "喝",
-    "骑",
-    "洗"
+    "写",
+    "抄",
+    "数",
+    "画"
    ],
    "difficulty": null
   },
@@ -62486,16 +62574,16 @@
    "subject": "chinese",
    "knowledge": "词语搭配",
    "type": "multi",
-   "stem": "「（ ）篮球」括号里可以填什么动词？",
+   "stem": "体育课上，同学们在操场上（ ）篮球。",
    "correct": [
     "打",
     "拍"
    ],
    "wrong": [
-    "吃",
-    "唱",
-    "喝",
-    "读"
+    "踢",
+    "抱",
+    "洗",
+    "数"
    ],
    "difficulty": null
   },
@@ -62505,16 +62593,16 @@
    "subject": "chinese",
    "knowledge": "词语搭配",
    "type": "multi",
-   "stem": "「（ ）作业」括号里可以填什么动词？",
+   "stem": "放学后，他坐在书桌前认真（ ）作业。",
    "correct": [
     "写",
-    "检查"
+    "做"
    ],
    "wrong": [
-    "吃",
-    "喝",
-    "穿",
-    "唱"
+    "读",
+    "数",
+    "洗",
+    "画"
    ],
    "difficulty": null
   },
@@ -62524,16 +62612,16 @@
    "subject": "chinese",
    "knowledge": "词语搭配",
    "type": "multi",
-   "stem": "「（ ）楼梯」括号里可以填什么动词？",
+   "stem": "他扶着栏杆，一步一步（ ）楼梯。",
    "correct": [
-    "爬",
-    "下"
+    "上",
+    "爬"
    ],
    "wrong": [
-    "喝",
-    "唱",
-    "吃",
-    "读"
+    "修",
+    "洗",
+    "数",
+    "画"
    ],
    "difficulty": null
   },
@@ -62543,16 +62631,16 @@
    "subject": "chinese",
    "knowledge": "词语搭配",
    "type": "multi",
-   "stem": "「（ ）衣服」括号里可以填什么动词？",
+   "stem": "天冷了，妈妈让我多（ ）一件衣服。",
    "correct": [
     "穿",
-    "洗"
+    "添"
    ],
    "wrong": [
-    "吃",
-    "喝",
-    "唱",
-    "读"
+    "洗",
+    "晾",
+    "叠",
+    "买"
    ],
    "difficulty": null
   },
@@ -62562,16 +62650,16 @@
    "subject": "chinese",
    "knowledge": "词语搭配",
    "type": "multi",
-   "stem": "「（ ）电话」括号里可以填什么动词？",
+   "stem": "他拿起手机（ ）妈妈的电话。",
    "correct": [
     "打",
-    "接"
+    "拨"
    ],
    "wrong": [
-    "吃",
-    "喝",
-    "穿",
-    "骑"
+    "洗",
+    "修",
+    "数",
+    "画"
    ],
    "difficulty": null
   },
@@ -62581,16 +62669,16 @@
    "subject": "chinese",
    "knowledge": "词语搭配",
    "type": "multi",
-   "stem": "「（ ）风筝」括号里可以填什么动词？",
+   "stem": "广场上，小朋友们在（ ）风筝。",
    "correct": [
     "放",
-    "做"
+    "追"
    ],
    "wrong": [
-    "吃",
-    "喝",
-    "唱",
-    "读"
+    "踢",
+    "洗",
+    "种",
+    "数"
    ],
    "difficulty": null
   },
@@ -62600,16 +62688,16 @@
    "subject": "chinese",
    "knowledge": "词语搭配",
    "type": "multi",
-   "stem": "「（ ）自行车」括号里可以填什么动词？",
+   "stem": "他把自行车（ ）到路边停好。",
    "correct": [
     "骑",
-    "修"
+    "推"
    ],
    "wrong": [
-    "吃",
-    "喝",
-    "唱",
-    "读"
+    "开",
+    "洗",
+    "数",
+    "画"
    ],
    "difficulty": null
   },
@@ -62619,16 +62707,16 @@
    "subject": "chinese",
    "knowledge": "词语搭配",
    "type": "multi",
-   "stem": "「（ ）问题」括号里可以填什么动词？",
+   "stem": "遇到不懂的地方，他主动向老师（ ）问题。",
    "correct": [
-    "提出",
-    "回答"
+    "提",
+    "问"
    ],
    "wrong": [
-    "吃",
-    "喝",
-    "穿",
-    "骑"
+    "答",
+    "洗",
+    "数",
+    "画"
    ],
    "difficulty": null
   },
