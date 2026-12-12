@@ -99,18 +99,27 @@
     const path = String(value || '').split(/[\\/]/).pop() || '未命名候选';
     try { return decodeURIComponent(path); } catch { return path; }
   };
-  const candidateLabel = (candidate, index, candidates) => {
-    const parts = String(candidate.path || '').split(/[\\/]/).filter(Boolean);
-    const name = candidateName(candidate.path);
-    if (candidates.filter((entry) => candidateName(entry.path) === name).length < 2) return name;
-    const parent = parts.length > 1 ? parts[parts.length - 2] : '';
-    const sameParent = candidates.filter((entry) => {
-      const entryParts = String(entry.path || '').split(/[\\/]/).filter(Boolean);
-      return candidateName(entry.path) === name && (entryParts[entryParts.length - 2] || '') === parent;
+  // 候选清单按名称和父目录预建索引，避免对每个候选重复扫描全表。
+  const candidateLabels = (candidates) => {
+    const names = new Map();
+    const parents = new Map();
+    const occurrences = new Map();
+    const keys = candidates.map((candidate) => {
+      const parts = String(candidate.path || '').split(/[\\/]/).filter(Boolean);
+      const name = candidateName(candidate.path);
+      const parent = parts.length > 1 ? parts[parts.length - 2] : '';
+      const key = JSON.stringify([name, parent]);
+      names.set(name, (names.get(name) || 0) + 1);
+      parents.set(key, (parents.get(key) || 0) + 1);
+      return { name, parent, key };
     });
-    if (sameParent.length < 2 && parent) return `${name}（${parent}）`;
-    const occurrence = sameParent.findIndex((entry) => entry === candidate) + 1;
-    return `${name}（${parent || '来源未区分'} · 同名候选 ${occurrence || index + 1}）`;
+    return keys.map(({ name, parent, key }) => {
+      if (names.get(name) < 2) return name;
+      if (parents.get(key) < 2 && parent) return `${name}（${parent}）`;
+      const occurrence = (occurrences.get(key) || 0) + 1;
+      occurrences.set(key, occurrence);
+      return `${name}（${parent || '来源未区分'} · 同名候选 ${occurrence}）`;
+    });
   };
   const changeName = (change) => change.id?.startsWith('UNMAPPED:') ? candidateName(change.id.slice('UNMAPPED:'.length)) : change.id || '未知节点';
   const renderCandidates = (data) => {
@@ -120,9 +129,10 @@
       return;
     }
     const candidates = data.candidates;
+    const labels = candidateLabels(candidates);
     $('#candidateCount').textContent = candidates.length;
     $('#inventoryCandidates').innerHTML = candidates.length
-      ? `<div class="candidate-list">${candidates.map((candidate, index) => { const label = candidateLabel(candidate, index, candidates); return `<div class="candidate-item"><span class="candidate-name" title="${escapeHtml(label)}">${escapeHtml(label)}</span><span class="candidate-status">待确认</span></div>`; }).join('')}</div>`
+      ? `<div class="candidate-list">${labels.map((label) => `<div class="candidate-item"><span class="candidate-name" title="${escapeHtml(label)}">${escapeHtml(label)}</span><span class="candidate-status">待确认</span></div>`).join('')}</div>`
       : '<p>暂无未登记候选文件。</p>';
   };
   const renderHistory = (data) => {
@@ -261,15 +271,25 @@
   const declaredSummary = `资源需求与程序表现以${RESOURCE_GAME_BASE}为人工盘点基线；不采用本地未提交游戏。`;
   inventorySummary.textContent = `${declaredSummary} 发布盘点未加载时，发布状态为待确认；新增策划缺口的人工声明单列。`;
   if (location.protocol !== 'file:') {
-    fetch('./auto-inventory.json', {cache:'no-store'}).then((response) => {
-      if (!response.ok) throw new Error('盘点数据不可用');
-      return response.json();
-    }).then((data) => {
+    WORKBENCH_INVENTORY.then((data) => {
       if (!Array.isArray(data.records) || !Array.isArray(data.changes) || !data.summary || typeof data.summary.text !== 'string') throw new Error('盘点数据格式不正确');
       inventoryRecords = new Map(data.records.filter((record) => typeof record?.id === 'string' && allowedStatuses.includes(record.status)).map((record) => [record.id, record]));
       changedIds = new Set(data.changes.map((change) => change.id));
-      renderCandidates(data);
-      renderHistory(data);
+      $('#candidateCount').textContent = Array.isArray(data.candidates) ? data.candidates.length : '—';
+      // 只有用户展开后才生成候选和历史 DOM；数据与计数仍完整保留。
+      const lazyDetails = (selector, callback) => {
+        const details = document.querySelector(selector);
+        let rendered = false;
+        const show = () => {
+          if (!details.open || rendered) return;
+          rendered = true;
+          callback(data);
+        };
+        details.addEventListener('toggle', show);
+        show();
+      };
+      lazyDetails('.inventory-candidates', renderCandidates);
+      lazyDetails('.inventory-history', renderHistory);
       const baseline = typeof data.gitHead === 'string' && /^[a-f0-9]{7,64}$/i.test(data.gitHead) ? `提交 ${data.gitHead.slice(0, 12)}` : '提交不可确认';
       inventorySummary.textContent = `${declaredSummary} 发布自动盘点（${baseline}）无对应记录时为待确认；新增策划缺口的人工声明单列。`;
       render();

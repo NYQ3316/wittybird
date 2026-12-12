@@ -1,5 +1,12 @@
 /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
-const WORKBENCH_VERSION = '0.2.29';
+const WORKBENCH_VERSION = '0.2.30';
+// 首页和资源库共用同一次盘点请求；失败时各自保留待确认状态。
+const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto-inventory.json', { cache: 'no-store' }).then((response) => {
+  if (!response.ok) throw new Error('盘点数据不可用');
+  return response.json();
+});
+// 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
+WORKBENCH_INVENTORY?.catch(() => {});
 const LIVE_GAME = { version: '1.70', label: '网页 PC v1.70', commit: 'd180cc3 游戏代码基线；题库截至 48a9003，部署状态以记录为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
@@ -652,10 +659,7 @@ document.addEventListener('DOMContentLoaded', () => {
   section.before(dashboard);
   const resourceStatus = dashboard.querySelector('[data-resource-status]');
   if (location.protocol !== 'file:' && typeof RESOURCES !== 'undefined' && Array.isArray(RESOURCES)) {
-    fetch('./auto-inventory.json', { cache: 'no-store' }).then((response) => {
-      if (!response.ok) throw new Error('盘点数据不可用');
-      return response.json();
-    }).then((data) => {
+    WORKBENCH_INVENTORY.then((data) => {
       if (!Array.isArray(data.records) || !Array.isArray(data.changes) || !Array.isArray(data.history) || !data.summary || typeof data.summary.text !== 'string') throw new Error('盘点数据格式不正确');
       const statuses = ['已接入', '有素材未接入', '程序表现待抽离', '缺失', '待确认', '储备'];
       const records = new Map(data.records.filter((record) => typeof record.id === 'string').map((record) => [record.id, record]));
