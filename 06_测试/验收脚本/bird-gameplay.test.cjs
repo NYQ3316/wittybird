@@ -45,7 +45,7 @@ function method(name) {
 function create() {
   let now = 10000; const timers = [];
   const element = {classList:{remove(){}}, querySelector(){return {};}, hidden:true};
-  const context = {performance:{now:()=>now}, QUIZ_MODE:1, CFG:{ANSWER_MS:6000,IMPACT_MS:450,BIRD_IMPACT:{success:300,fail:300}}, Sfx:{jump(){},stopTimerLoop(){}}, setTimeout:(fn,ms)=>timers.push({fn,ms}), $:()=>element, GameAssets:{question:()=>''}, BirdSequences:{settleAt:(end,ends)=>Math.max(end+3000,...ends)}};
+  const context = {performance:{now:()=>now}, QUIZ_MODE:1, Wonder:{impactMs:1000/30,landingMs:correct=>correct?2300:1430}, CFG:{ANSWER_MS:6000,IMPACT_MS:450,BIRD_IMPACT:{success:300,fail:300}}, Sfx:{jump(){},stopTimerLoop(){}}, setTimeout:(fn,ms)=>timers.push({fn,ms}), $:()=>element, GameAssets:{question:()=>''}, BirdSequences:{settleAt:(end,ends)=>Math.max(end+3000,...ends)}};
   const methods = vm.runInNewContext(`({${method('onJump')},${method('settle')}})`, context);
   const blocks = [true,false,true].map(isCorrect=>({isCorrect,el:{classList:{remove(){}}}}));
   const calls=[];
@@ -245,7 +245,7 @@ test('知识抢答个人落地与三秒阅读并行，未答不等待',()=>{
     g.blocks=Array.from({length:count},(_,i)=>({isCorrect:i===0,el:{classList:{remove(){}}}}));
     g.answered=Array(count).fill(false);g.jumpAt=Array(count).fill(-9999);g.moods=Array(count).fill('idle');
     g.settle();assert.equal(g.fallEnd,13000);
-    g.state='DROP';g.answered[0]=true;g.jumpAt[0]=9900;g.settle();assert.equal(g.fallEnd,13900);
+    g.state='DROP';g.answered[0]=true;g.jumpAt[0]=10900;g.settle();assert.equal(g.fallEnd,13200);
     g.state='DROP';g.answered[0]=false;g.answered[1]=true;g.jumpAt[1]=9999;g.settle();assert.equal(g.fallEnd,13000);
   }
 });
@@ -253,15 +253,18 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
   const block=source.slice(source.indexOf('const Wonder = (() => {'),source.indexOf('\n/* ============================================================\n   游戏主对象'));
   const canvas={getContext:()=>({clearRect(){}})};
   const api=vm.runInNewContext(block+';Wonder',{ $:()=>canvas, CFG:{W:1280,H:720},Math,Map,WeakMap });
-  const before=api.birdPose(414,299,null,false),beforeOther=api.birdPose(414,299,null,true);
+  const impact=api.impactMs,hold=1000-impact,fall=2300-impact-500;
+  const before=api.birdPose(414,impact/2,null,false),beforeOther=api.birdPose(414,impact/2,null,true);
   assert.equal(JSON.stringify(before),JSON.stringify(beforeOther));
-  assert.equal(api.birdPose(414,300,1199,false).action,'fail-up');
-  assert.equal(api.birdPose(414,300,1629,false).action,'fail-down');
-  assert.equal(api.birdPose(414,300,1630,false).action,'idle');
-  assert.equal(api.birdPose(414,300,3199,true).action,'success-up');
-  assert.equal(api.birdPose(414,300,3699,true).action,'success-down');
-  assert.equal(api.birdPose(414,300,3700,true).action,'idle');
-  const box={cy:350,h:100};assert.equal(api.missedPose(box,1200).dy,0);assert.ok(api.missedPose(box,1500).dy>0);assert.equal(api.missedPose(box,2055).alpha,0);
+  assert.equal(api.birdPose(414,impact,hold-1,false).action,'fail-up');
+  assert.equal(api.birdPose(414,impact,hold+429,false).action,'fail-down');
+  assert.equal(api.birdPose(414,impact,hold+430,false).action,'idle');
+  assert.equal(api.birdPose(414,impact,fall-1,true).action,'success-up');
+  assert.equal(api.birdPose(414,impact,fall+499,true).action,'success-down');
+  assert.equal(api.birdPose(414,impact,fall+500,true).action,'idle');
+  const box={cx:300,cy:350,w:160,h:100},release={side:1,angle:.1,ramp:100,halfLane:120};
+  assert.equal(api.missedPose(box,hold,release).y,350);
+  const pose=api.missedPose(box,hold+215,release);assert.ok(pose.y>350);assert.ok(pose.angle>0);assert.ok(api.missedPose(box,hold+855,release).alpha<1e-12);
 });
 
 test('统一下落按已作答角色中最长动作等待',()=>{

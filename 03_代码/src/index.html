@@ -1711,7 +1711,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.70',         // 1.68 = PAGE-06 选科高度与语文选中素材对齐
+  VERSION: '1.71',         // 知识抢答撞箱及落地时序调整
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -2713,6 +2713,8 @@ const Wonder = (() => {
   const canvas = $('wonderPieces'), c = canvas.getContext('2d');
   const answers = $('wonderAnswers'), marks = $('wonderMarks');
   const images = {}, effects = new Map(), mounted = new WeakMap();
+  // 仅知识抢答采用试玩确认的撞箱与落地时序。
+  const IMPACT=1000/30, MISS_HOLD=1000-IMPACT, MISS_DROP=430, WIN_RISE=200, WIN_DROP=500, WIN_AIR=2300, WIN_FALL=WIN_AIR-IMPACT-WIN_DROP;
   const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
   const smooth = t => t*t*(3-2*t);
   const tracks = [
@@ -2788,7 +2790,14 @@ const Wonder = (() => {
   function start(game,idx,correct,mark) {
     const b=game.blocks[idx],el=b.el,visual=mounted.get(el); if(!visual)return;
     const box=boxOf(game,idx,el,visual), step=CFG.W/(game.P+1);
-    const e={b,el,box,idx,correct,mark,image:visual.image,step,at:game.jumpAt[idx]+300,scale:calibrate(box,step)};
+    const e={b,el,box,idx,correct,mark,image:visual.image,step,at:game.jumpAt[idx]+IMPACT,scale:calibrate(box,step)};
+    if(!correct){
+      // 在本席可用宽度内随机倾斜，落地时保持箱与贴面同一刚体。
+      const halfLane=step/2-.5; let safe=0,upper=18*Math.PI/180;
+      for(let n=0;n<16;n++){const a=(safe+upper)/2;if((box.w*Math.cos(a)+box.h*Math.sin(a))/2<=halfLane)safe=a;else upper=a;}
+      const low=Math.min(safe,3*Math.PI/180);
+      e.release={halfLane,side:Math.random()<.5?-1:1,angle:low+(safe-low)*(.08+.84*Math.random()),ramp:65+85*Math.random()};
+    }
     marks.append(mark);mark.style.left=box.cx+'px';mark.style.top=box.cy+'px';
     const child=visual.content.cloneNode(true);child.classList.add('wb-falling-answer');
     const w=visual.imageFace?.w??visual.content.offsetWidth,h=visual.imageFace?.h??visual.content.offsetHeight;
@@ -2801,7 +2810,16 @@ const Wonder = (() => {
     visual.content.style.visibility='hidden';answers.append(child);e.answer=child;effects.set(idx,e);
   }
   function clear() { for(const e of effects.values()){e.answer.remove();e.mark.remove();}effects.clear();marks.textContent='';answers.textContent='';c.clearRect(0,0,CFG.W,CFG.H); }
-  function missedPose(box,ms) {const p=clamp((ms-1200)/430);return {dy:(612-(box.cy+box.h/2))*p*p,alpha:1-clamp((ms-1200-430-190)/235)};}
+  function missedPose(box,ms,release) {
+    const age=ms-MISS_HOLD,p=clamp(age/MISS_DROP),fall=p*p,halfW=box.w/2,halfH=box.h/2,base=box.cy+halfH;
+    const dy=(612-base)*fall,alpha=1-clamp((age-MISS_DROP-190)/235);
+    if(!release||age<=0)return {x:box.cx,y:box.cy+dy,angle:0,cos:1,sin:0,alpha};
+    const angle=release.side*release.angle*smooth(clamp(age/release.ramp)),cos=Math.cos(angle),sin=Math.sin(angle),absSin=Math.abs(sin);
+    const room=Math.max(0,release.halfLane-(halfW*cos+halfH*absSin)),pivot=-release.side*halfW*(1-cos)+halfH*sin;
+    const detach=smooth(clamp((p-.10)/.32)),dx=room>0?room*Math.tanh(pivot*(1-detach)/room):0;
+    return {x:box.cx+dx,y:base+dy+box.w*absSin*(1-fall)-(halfW*absSin+halfH*cos),angle,cos,sin,alpha};
+  }
+  function brickPoint(p,x,y){return {x:p.x+x*p.cos-y*p.sin,y:p.y+x*p.sin+y*p.cos};}
   function paperPose(face,box,step,idx,ms) {
     const s=wind[idx%wind.length],t=clamp(ms/s.life),seconds=t*s.life/1000,tau=2*Math.PI;
     const release=smooth(clamp(ms/230)),swing=smooth(clamp(ms/310)),end=smooth(clamp((t-.72)/.28));
@@ -2828,13 +2846,13 @@ const Wonder = (() => {
     game.blocks.forEach((b,i)=>{
       const v=mounted.get(b.el),e=effects.get(i); if(!v||!b.el.isConnected||e?.correct)return;
       const box=e?.box||boxOf(game,i,b.el,v),op=b.el.classList.contains('pending')||b.el.style.visibility==='hidden'?0:(parseFloat(getComputedStyle(b.el).opacity)||0);
-      if(!op)return;const missed=e&&!e.correct,{dy,alpha}=missed?missedPose(box,Math.max(0,now-e.at)):{dy:0,alpha:op};
-      if(!alpha)return;c.save();c.globalAlpha=alpha;if(missed)c.filter='saturate(0)';paint(images[v.image?'image':'text'][0],{x:box.cx,y:box.cy+dy,w:box.w,h:box.h});c.restore();
+      if(!op)return;const missed=e&&!e.correct,p=missed?missedPose(box,Math.max(0,now-e.at),e.release):{x:box.cx,y:box.cy,angle:0,alpha:op};
+      if(!p.alpha)return;c.save();c.globalAlpha=p.alpha;if(missed)c.filter='saturate(0)';paint(images[v.image?'image':'text'][0],{x:p.x,y:p.y,w:box.w,h:box.h,angle:p.angle});c.restore();
     });
     for(const [i,e] of effects){
       if(game.blocks[i]!==e.b||!e.el.isConnected){e.answer.remove();e.mark.remove();effects.delete(i);continue;}
       const ms=Math.max(0,now-e.at),f=ms*30/1000;e.mark.style.opacity=String(1-clamp((ms-230)/130));
-      if(!e.correct){const p=missedPose(e.box,ms);place(e.answer,e.face,e.face.x,e.face.y+p.dy,p.alpha);continue;}
+      if(!e.correct){const p=missedPose(e.box,ms,e.release),face=brickPoint(p,e.face.x-e.box.cx,e.face.y-e.box.cy);place(e.answer,e.face,face.x,face.y,p.alpha,` rotate(${p.angle}rad)`);continue;}
       if(f<=42)tracks.forEach((t,j)=>{const m=local(t,j,e.box,f),x=e.box.cx+m.ox+m.dx*e.scale.sx,y=e.box.cy+m.oy+m.dy*(m.dy<0?e.scale.up:104);paint(images[e.image?'image':'text'][t.part+1],{...m,x,y});});
       if(!e.image){const p=paperPose(e.face,e.box,e.step,i,ms);place(e.answer,e.face,p.x,p.y,p.alpha,` rotate(${p.angle}deg) scale(${p.scale})`);const paper=e.answer.querySelector('.wb-paper');if(paper)paper.style.clipPath=paperEdge(e.face.w,e.face.h,i,p.seconds,p.edge);continue;}
       const p=clamp(ms/1490),q=clamp((ms-160)/1330),th=Math.sin(p*Math.PI*3)*(1-p);
@@ -2845,11 +2863,11 @@ const Wonder = (() => {
   function headToBottom(action,elapsed,size){const n=Math.min(5,Math.floor(Math.max(0,elapsed)*12/1000));return size*(1-(heads[action]?.[n]||0)/256);}
   // 碰箱前轨迹完全一致；以每帧呆毛根与头壳交界为接触锚点。
   function birdPose(contact,jumpAge,hitAge,correct) {
-    if(hitAge==null||hitAge<0){const elapsed=Math.max(0,jumpAge),scale=1+.04*smooth(clamp(elapsed/300)),start=661.6-headToBottom('success-up',0,162.4),t=clamp(elapsed/300);return {action:'success-up',elapsed,scale,top:start+(contact-start)*(t*(1.15-.15*t))};}
-    if(correct){const scale=1.04,peak=Math.max(248,contact-72);if(hitAge<3200){const p=clamp(hitAge/200);return {action:'success-up',elapsed:300+hitAge,scale,top:contact+(peak-contact)*(1-(1-p)*(1-p))};}const age=hitAge-3200;if(age>=500)return {action:'idle',elapsed:age-500,scale:1,bottom:661.6};const p=clamp(age/500),finish=661.6-headToBottom('success-down',499,162.4*scale);return {action:'success-down',elapsed:age,scale,top:peak+(finish-peak)*smooth(p)};}
-    if(hitAge<1200)return {action:'fail-up',elapsed:499,scale:1.04,top:contact};
-    const age=hitAge-1200;if(age>=430)return {action:'idle',elapsed:age-430,scale:1,bottom:661.6};
-    const p=clamp(age/430),scale=1.04-.04*smooth(p),finish=661.6-headToBottom('fail-down',499,162.4);
+    if(hitAge==null||hitAge<0){const t=clamp(jumpAge/IMPACT),scale=1+.04*smooth(t),start=661.6-headToBottom('success-up',0,162.4);return {action:'success-up',elapsed:300*t,scale,top:start+(contact-start)*(t*(1.15-.15*t))};}
+    if(correct){const scale=1.04,peak=Math.max(248,contact-72);if(hitAge<WIN_FALL){const p=clamp(hitAge/WIN_RISE);return {action:'success-up',elapsed:300+hitAge,scale,top:contact+(peak-contact)*(1-(1-p)*(1-p))};}const age=hitAge-WIN_FALL;if(age>=WIN_DROP)return {action:'idle',elapsed:age-WIN_DROP,scale:1,bottom:661.6};const p=clamp(age/WIN_DROP),finish=661.6-headToBottom('success-down',499,162.4*scale);return {action:'success-down',elapsed:age,scale,top:peak+(finish-peak)*smooth(p)};}
+    if(hitAge<MISS_HOLD)return {action:'fail-up',elapsed:499,scale:1.04,top:contact};
+    const age=Math.max(0,hitAge-MISS_HOLD);if(age+1e-7>=MISS_DROP)return {action:'idle',elapsed:Math.max(0,age-MISS_DROP),scale:1,bottom:661.6};
+    const p=clamp(age/MISS_DROP),scale=1.04-.04*smooth(p),finish=661.6-headToBottom('fail-down',499,162.4);
     return {action:'fail-down',elapsed:p*500,scale,top:contact+(finish-contact)*p*p};
   }
   function displayBird(game,i,now) {
@@ -2859,11 +2877,15 @@ const Wonder = (() => {
   }
   function drawBird(ctx,img,x,y,size,game,i,now) {
     const b=game.blocks[i],el=b?.el,hit=effects.get(i);if(!el||!game.answered[i]||(hit?.correct&&now>hit.at)){ctx.drawImage(img,x,y,size,size);return;}
-    const box=hit?.box||boxOf(game,i,el,mounted.get(el)),hard=!!hit&&!hit.correct,p=hard?clamp((now-hit.at-1200)/430):0,bottom=box.cy+box.h/2,cover=bottom-(hard?64*smooth(clamp(p/.25)):0);
-    if(y>=cover||(hard&&p>=.25)){ctx.drawImage(img,x,y,size,size);return;}
-    ctx.save();ctx.beginPath();ctx.rect(0,0,CFG.W,CFG.H);ctx.rect(box.cx-box.w/2,bottom-box.h,box.w,cover-(bottom-box.h));ctx.clip('evenodd');ctx.drawImage(img,x,y,size,size);ctx.restore();
+    const box=hit?.box||boxOf(game,i,el,mounted.get(el)),hard=!!hit&&!hit.correct,ms=hard?Math.max(0,now-hit.at):0,p=hard?clamp((ms-MISS_HOLD)/MISS_DROP):0;
+    if(hard&&p>=.25){ctx.drawImage(img,x,y,size,size);return;}
+    const body=hard?missedPose(box,ms,hit.release):{x:box.cx,y:box.cy,cos:1,sin:0};
+    const w=box.w/2,h=box.h/2,edge=Math.max(-h,h-(hard?64*smooth(clamp(p/.25)):0));
+    const quad=[[-w,-h],[w,-h],[w,edge],[-w,edge]].map(([px,py])=>brickPoint(body,px,py));
+    if(y>=Math.max(...quad.map(q=>q.y))){ctx.drawImage(img,x,y,size,size);return;}
+    ctx.save();ctx.beginPath();ctx.rect(0,0,CFG.W,CFG.H);ctx.moveTo(quad[0].x,quad[0].y);for(const q of quad.slice(1))ctx.lineTo(q.x,q.y);ctx.closePath();ctx.clip('evenodd');ctx.drawImage(img,x,y,size,size);ctx.restore();
   }
-  return {load,format,start,clear,render,displayBird,drawBird,birdPose,missedPose,paperPose};
+  return {load,format,start,clear,render,displayBird,drawBird,birdPose,missedPose,paperPose,impactMs:IMPACT,landingMs:correct=>correct?WIN_AIR:1000+MISS_DROP};
 })();
 
 /* ============================================================
@@ -3915,7 +3937,7 @@ const Game = {
           if (this.answerWaitUntil == null) this.answerWaitUntil = this.gameNow() + 2000;
         } else this.settle();
       }
-    }, b.isCorrect ? CFG.BIRD_IMPACT.success : CFG.BIRD_IMPACT.fail);
+    }, this.gameMode === QUIZ_MODE ? Wonder.impactMs : (b.isCorrect ? CFG.BIRD_IMPACT.success : CFG.BIRD_IMPACT.fail));
   },
 
   /* ---------- 应用答题结果：计分 + 强化音画反馈 ----------
@@ -4017,7 +4039,7 @@ const Game = {
     // 结果阅读与每位玩家独立动作并行；未作答不参与等待。
     if (this.gameMode === QUIZ_MODE) {
       const landings = this.jumpAt.flatMap((at, i) => this.answered[i]
-        ? [at + 300 + (this.blocks[i].isCorrect ? 3700 : 1630)] : []);
+        ? [at + Wonder.landingMs(this.blocks[i].isCorrect)] : []);
       this.fallAt = null;
       this.fallEnd = Math.max(this.phaseStart + 3000, ...landings);
     } else {
