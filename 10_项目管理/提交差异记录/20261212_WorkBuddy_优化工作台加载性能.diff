@@ -1,0 +1,142 @@
+commit dea1bc6c7bc438ac97e5ef64690f1daf809ba5dd
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Sat Dec 12 21:58:18 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Sat Dec 12 21:58:18 2026 +0800
+
+    优化工作台盘点数据加载性能
+
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/data.js" "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+index 9552cfc..6dc4962 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/data.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/data.js"
+@@ -1,5 +1,12 @@
+ /* 工作台数据：所有事项随仓库版本管理，修改后提交即可同步给协作者。 */
+-const WORKBENCH_VERSION = '0.2.29';
++const WORKBENCH_VERSION = '0.2.30';
++// 首页和资源库共用同一次盘点请求；失败时各自保留待确认状态。
++const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto-inventory.json', { cache: 'no-store' }).then((response) => {
++  if (!response.ok) throw new Error('盘点数据不可用');
++  return response.json();
++});
++// 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
++WORKBENCH_INVENTORY?.catch(() => {});
+ const LIVE_GAME = { version: '1.70', label: '网页 PC v1.70', commit: 'd180cc3 游戏代码基线；题库截至 48a9003，部署状态以记录为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+ const PROJECT_META = {
+   name: '跳跃答题体感游戏',
+@@ -652,10 +659,7 @@ document.addEventListener('DOMContentLoaded', () => {
+   section.before(dashboard);
+   const resourceStatus = dashboard.querySelector('[data-resource-status]');
+   if (location.protocol !== 'file:' && typeof RESOURCES !== 'undefined' && Array.isArray(RESOURCES)) {
+-    fetch('./auto-inventory.json', { cache: 'no-store' }).then((response) => {
+-      if (!response.ok) throw new Error('盘点数据不可用');
+-      return response.json();
+-    }).then((data) => {
++    WORKBENCH_INVENTORY.then((data) => {
+       if (!Array.isArray(data.records) || !Array.isArray(data.changes) || !Array.isArray(data.history) || !data.summary || typeof data.summary.text !== 'string') throw new Error('盘点数据格式不正确');
+       const statuses = ['已接入', '有素材未接入', '程序表现待抽离', '缺失', '待确认', '储备'];
+       const records = new Map(data.records.filter((record) => typeof record.id === 'string').map((record) => [record.id, record]));
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/index.html" "b/03_\344\273\243\347\240\201/src/workbench/index.html"
+index 8019c45..fbc4157 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/index.html"
++++ "b/03_\344\273\243\347\240\201/src/workbench/index.html"
+@@ -79,9 +79,9 @@
+ 
+     <footer class="footer"><span>数据来源：03_代码/src/workbench/data.js</span><span>状态变更请修改数据文件并提交 Git</span></footer>
+   </main>
+-  <script src="./data.js?v=0.2.29"></script>
+-  <script src="./resource-data.js?v=0.2.29"></script>
+-  <script src="./resource-view.js"></script>
++  <script src="./data.js?v=0.2.30"></script>
++  <script src="./resource-data.js?v=0.2.30"></script>
++  <script src="./resource-view.js?v=0.2.30"></script>
+   <script type="module" src="./bank-manager.mjs"></script>
+   <script>
+     (() => {
+diff --git "a/03_\344\273\243\347\240\201/src/workbench/resource-view.js" "b/03_\344\273\243\347\240\201/src/workbench/resource-view.js"
+index e76daff..8849bbd 100644
+--- "a/03_\344\273\243\347\240\201/src/workbench/resource-view.js"
++++ "b/03_\344\273\243\347\240\201/src/workbench/resource-view.js"
+@@ -99,18 +99,27 @@
+     const path = String(value || '').split(/[\\/]/).pop() || '未命名候选';
+     try { return decodeURIComponent(path); } catch { return path; }
+   };
+-  const candidateLabel = (candidate, index, candidates) => {
+-    const parts = String(candidate.path || '').split(/[\\/]/).filter(Boolean);
+-    const name = candidateName(candidate.path);
+-    if (candidates.filter((entry) => candidateName(entry.path) === name).length < 2) return name;
+-    const parent = parts.length > 1 ? parts[parts.length - 2] : '';
+-    const sameParent = candidates.filter((entry) => {
+-      const entryParts = String(entry.path || '').split(/[\\/]/).filter(Boolean);
+-      return candidateName(entry.path) === name && (entryParts[entryParts.length - 2] || '') === parent;
++  // 候选清单按名称和父目录预建索引，避免对每个候选重复扫描全表。
++  const candidateLabels = (candidates) => {
++    const names = new Map();
++    const parents = new Map();
++    const occurrences = new Map();
++    const keys = candidates.map((candidate) => {
++      const parts = String(candidate.path || '').split(/[\\/]/).filter(Boolean);
++      const name = candidateName(candidate.path);
++      const parent = parts.length > 1 ? parts[parts.length - 2] : '';
++      const key = JSON.stringify([name, parent]);
++      names.set(name, (names.get(name) || 0) + 1);
++      parents.set(key, (parents.get(key) || 0) + 1);
++      return { name, parent, key };
++    });
++    return keys.map(({ name, parent, key }) => {
++      if (names.get(name) < 2) return name;
++      if (parents.get(key) < 2 && parent) return `${name}（${parent}）`;
++      const occurrence = (occurrences.get(key) || 0) + 1;
++      occurrences.set(key, occurrence);
++      return `${name}（${parent || '来源未区分'} · 同名候选 ${occurrence}）`;
+     });
+-    if (sameParent.length < 2 && parent) return `${name}（${parent}）`;
+-    const occurrence = sameParent.findIndex((entry) => entry === candidate) + 1;
+-    return `${name}（${parent || '来源未区分'} · 同名候选 ${occurrence || index + 1}）`;
+   };
+   const changeName = (change) => change.id?.startsWith('UNMAPPED:') ? candidateName(change.id.slice('UNMAPPED:'.length)) : change.id || '未知节点';
+   const renderCandidates = (data) => {
+@@ -120,9 +129,10 @@
+       return;
+     }
+     const candidates = data.candidates;
++    const labels = candidateLabels(candidates);
+     $('#candidateCount').textContent = candidates.length;
+     $('#inventoryCandidates').innerHTML = candidates.length
+-      ? `<div class="candidate-list">${candidates.map((candidate, index) => { const label = candidateLabel(candidate, index, candidates); return `<div class="candidate-item"><span class="candidate-name" title="${escapeHtml(label)}">${escapeHtml(label)}</span><span class="candidate-status">待确认</span></div>`; }).join('')}</div>`
++      ? `<div class="candidate-list">${labels.map((label) => `<div class="candidate-item"><span class="candidate-name" title="${escapeHtml(label)}">${escapeHtml(label)}</span><span class="candidate-status">待确认</span></div>`).join('')}</div>`
+       : '<p>暂无未登记候选文件。</p>';
+   };
+   const renderHistory = (data) => {
+@@ -261,15 +271,25 @@
+   const declaredSummary = `资源需求与程序表现以${RESOURCE_GAME_BASE}为人工盘点基线；不采用本地未提交游戏。`;
+   inventorySummary.textContent = `${declaredSummary} 发布盘点未加载时，发布状态为待确认；新增策划缺口的人工声明单列。`;
+   if (location.protocol !== 'file:') {
+-    fetch('./auto-inventory.json', {cache:'no-store'}).then((response) => {
+-      if (!response.ok) throw new Error('盘点数据不可用');
+-      return response.json();
+-    }).then((data) => {
++    WORKBENCH_INVENTORY.then((data) => {
+       if (!Array.isArray(data.records) || !Array.isArray(data.changes) || !data.summary || typeof data.summary.text !== 'string') throw new Error('盘点数据格式不正确');
+       inventoryRecords = new Map(data.records.filter((record) => typeof record?.id === 'string' && allowedStatuses.includes(record.status)).map((record) => [record.id, record]));
+       changedIds = new Set(data.changes.map((change) => change.id));
+-      renderCandidates(data);
+-      renderHistory(data);
++      $('#candidateCount').textContent = Array.isArray(data.candidates) ? data.candidates.length : '—';
++      // 只有用户展开后才生成候选和历史 DOM；数据与计数仍完整保留。
++      const lazyDetails = (selector, callback) => {
++        const details = document.querySelector(selector);
++        let rendered = false;
++        const show = () => {
++          if (!details.open || rendered) return;
++          rendered = true;
++          callback(data);
++        };
++        details.addEventListener('toggle', show);
++        show();
++      };
++      lazyDetails('.inventory-candidates', renderCandidates);
++      lazyDetails('.inventory-history', renderHistory);
+       const baseline = typeof data.gitHead === 'string' && /^[a-f0-9]{7,64}$/i.test(data.gitHead) ? `提交 ${data.gitHead.slice(0, 12)}` : '提交不可确认';
+       inventorySummary.textContent = `${declaredSummary} 发布自动盘点（${baseline}）无对应记录时为待确认；新增策划缺口的人工声明单列。`;
+       render();
