@@ -256,6 +256,15 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
   const impact=api.impactMs,hold=1000-impact,fall=2300-impact-500;
   const before=api.birdPose(414,impact/2,null,false),beforeOther=api.birdPose(414,impact/2,null,true);
   assert.equal(JSON.stringify(before),JSON.stringify(beforeOther));
+  // 起跳首帧和落地末帧的可见脚底与待机一致；碰箱前后头壳仍贴箱底。
+  const size=162.4,ground=661.6-size/256;
+  const start=api.birdPose(414,0,null,true);
+  assert.ok(Math.abs(start.top+size*(1-53/256)-ground)<1e-7);
+  assert.ok(Math.abs(api.birdPose(414,impact,0,false).top-414)<1e-7);
+  const end=api.birdPose(414,impact,fall+499.999,true);
+  assert.ok(Math.abs(end.top+size*(1-58/256)-ground)<0.001);
+  const up=api.birdPose(414,impact,fall-0.001,true),dn=api.birdPose(414,impact,fall,true);
+  assert.ok(Math.abs(up.top-dn.top)<0.001);
   assert.equal(api.birdPose(414,impact,hold-1,false).action,'fail-up');
   assert.equal(api.birdPose(414,impact,hold,false).action,'fail-down-quiz');
   assert.equal(api.birdPose(414,impact,hold+999,false).action,'fail-down-quiz');
@@ -293,8 +302,8 @@ test('开场在各自登场前定格首帧并保持登场坐标',()=>{
   const update=vm.runInNewContext(`({${method('update')}}).update`,context);
   const bird={style:{},src:''};
   const game={state:'OPENING',openingStart:0,openingTimeline:{rollStart:-4000,jumpStart:10000,jumpEnd:10450,revealAt:11000,entranceStarts:[1000]},openingLayer:{style:{}},openingBirds:[bird],playerX:()=>640};
-  update.call(game,999);assert.deepEqual(frames.pop(),['entrance',0,false,0]);const before=bird.style.transform;assert.equal(bird.style.width,`${162.4*1.08}px`);assert.ok(before.endsWith(`, ${616-162.4*1.08}px)`));
-  const debug=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/bird-debug.html'),'utf8');const defaults=debug.match(/^function singleDefaults\([^\n]+/m)[0];const entrance=vm.runInNewContext(`${defaults}\nsingleDefaults('entrance')`);assert.equal(entrance.startY,616);assert.equal(entrance.endY,616);assert.equal(entrance.scale,1.08);
+  update.call(game,999);assert.deepEqual(frames.pop(),['entrance',0,false,0]);const before=bird.style.transform;assert.equal(bird.style.width,'162.4px');assert.ok(before.endsWith(`, ${616-162.4}px)`));
+  const debug=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/bird-debug.html'),'utf8');const defaults=debug.match(/^function singleDefaults\([^\n]+/m)[0];const entrance=vm.runInNewContext(`${defaults}\nsingleDefaults('entrance')`);assert.equal(entrance.startY,616);assert.equal(entrance.endY,616);assert.equal(entrance.scale,1);
   update.call(game,1000);assert.deepEqual(frames.pop(),['entrance',0,false,0]);assert.equal(bird.style.transform,before);
   update.call(game,3999);assert.deepEqual(frames.pop(),['entrance',2999,false,0]);
   update.call(game,4000);assert.deepEqual(frames.pop(),['idle',4000,true,0]);assert.equal(bird.style.width,'162.4px');

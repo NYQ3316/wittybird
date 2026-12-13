@@ -1711,7 +1711,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.72',         // 知识抢答接入新失败下落动画
+  VERSION: '1.73',         // 闹闹动作跨素材缩放与衔接校准候选版
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -2863,13 +2863,15 @@ const Wonder = (() => {
   function headToBottom(action,elapsed,size){const n=Math.min(5,Math.floor(Math.max(0,elapsed)*12/1000));return size*(1-(heads[action]?.[n]||0)/256);}
   // 碰箱前轨迹完全一致；以每帧呆毛根与头壳交界为接触锚点。
   function birdPose(contact,jumpAge,hitAge,correct) {
-    if(hitAge==null||hitAge<0){const t=clamp(jumpAge/IMPACT),scale=1+.04*smooth(t),start=661.6-headToBottom('success-up',0,162.4);return {action:'success-up',elapsed:300*t,scale,top:start+(contact-start)*(t*(1.15-.15*t))};}
-    if(correct){const scale=1.04,peak=Math.max(248,contact-72);if(hitAge<WIN_FALL){const p=clamp(hitAge/WIN_RISE);return {action:'success-up',elapsed:300+hitAge,scale,top:contact+(peak-contact)*(1-(1-p)*(1-p))};}const age=hitAge-WIN_FALL;if(age>=WIN_DROP)return {action:'idle',elapsed:age-WIN_DROP,scale:1,bottom:661.6};const p=clamp(age/WIN_DROP),finish=661.6-headToBottom('success-down',499,162.4*scale);return {action:'success-down',elapsed:age,scale,top:peak+(finish-peak)*smooth(p)};}
+    // 待机脚底约在源画布 255，起跳首帧与成功下落末帧触及 256；对齐可见脚底而非画布底。
+    const ground=661.6-162.4/256;
+    if(hitAge==null||hitAge<0){const t=clamp(jumpAge/IMPACT),scale=1,start=ground-headToBottom('success-up',0,162.4);return {action:'success-up',elapsed:300*t,scale,top:start+(contact-start)*(t*(1.15-.15*t))};}
+    if(correct){const scale=1,peak=Math.max(248,contact-72);if(hitAge<WIN_FALL){const p=clamp(hitAge/WIN_RISE);return {action:'success-up',elapsed:300+hitAge,scale,top:contact+(peak-contact)*(1-(1-p)*(1-p))};}const age=hitAge-WIN_FALL;if(age>=WIN_DROP)return {action:'idle',elapsed:age-WIN_DROP,scale:1,bottom:661.6};const p=clamp(age/WIN_DROP),finish=ground-headToBottom('success-down',499,162.4*scale);return {action:'success-down',elapsed:age,scale,top:peak+(finish-peak)*smooth(p)};}
     // 失败动作素材的头部在原帧中较小，按待机头部宽度校准；接触点仍沿用原轨迹。
     if(hitAge<MISS_HOLD)return {action:'fail-up',elapsed:499,scale:1.26,top:contact};
     const age=Math.max(0,hitAge-MISS_HOLD);if(age+1e-7>=1000)return {action:'idle',elapsed:Math.max(0,age-1000),scale:1,bottom:661.6};
     // 失败下落首帧直接抵达底栏上沿；十二帧以 12fps 原速播放。
-    const scale=1.18,deckTop=616;
+    const scale=0.96,deckTop=616;
     return {action:'fail-down-quiz',elapsed:age,scale,bottom:deckTop+162.4*scale*2/256};
   }
   function displayBird(game,i,now) {
@@ -4416,8 +4418,8 @@ const Game = {
         if (img.src !== frame.src) img.src = frame.src;
         const hopLift = t >= timeline.jumpStart && t < timeline.jumpEnd ? Math.sin(Math.PI * hop) * 35 : 0;
         const landing = t < timeline.jumpStart ? 0 : t < timeline.jumpEnd ? (hop < .4 ? 0 : 45.6 * (hop - .4) / .6) : 45.6;
-        // 登场动作使用调试确认的缩放和底部中心坐标；其余动作保留原位。
-        const birdSize = entering ? 162.4 * 1.08 : 162.4;
+        // 进场末帧与待机头部宽度接近，使用同一倍率及脚底基准衔接。
+        const birdSize = 162.4;
         img.style.width = `${birdSize}px`;
         img.style.height = `${birdSize}px`;
         img.style.transform = `translate(${this.playerX(i) - birdSize / 2 + x}px, ${entering ? 616 - birdSize : 453.6 - hopLift + landing}px)`;
