@@ -211,6 +211,28 @@ test('选科按实际人数补齐且只交接一次',()=>{
   }
 });
 
+test('选科开场与循环首尾保持同一间距，运动不回跳',()=>{
+  const nodes=()=>({style:{},dataset:{},append(){},querySelector(){return nodes();},set innerHTML(v){},set textContent(v){}});
+  const context={window:{},document:{createElement:nodes},performance:{now:()=>1000},Math};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
+  for(const count of [5,6,7]){
+    const game=new context.window.Page06Selection(nodes(),Array.from({length:count},(_,i)=>String(i)),4,()=>{});
+    const gap=game.travel*game.speed/count;
+    const positions=()=>game.entries.map((_,i)=>game.trackX(i,0)).filter(x=>x!==null).sort((a,b)=>a-b);
+    const initial=positions();
+    for(let i=1;i<initial.length;i++)assert.ok(Math.abs(initial[i]-initial[i-1]-gap)<1e-7);
+    // 模拟多轮入场与出场，包括帧率不稳时的较大时间步长。
+    let previous=new Map();
+    for(let t=0;t<game.travel*3;t+=31.7){
+      game.advance(t);
+      const visible=game.entries.map((_,i)=>({i,x:game.trackX(i,t)})).filter(v=>v.x!==null).sort((a,b)=>a.x-b.x);
+      for(let i=1;i<visible.length;i++)assert.ok(Math.abs(visible[i].x-visible[i-1].x-gap)<1e-6,`科目数 ${count}，时间 ${t}`);
+      for(const v of visible)if(previous.has(v.i)&&previous.get(v.i).entry===game.entries[v.i])assert.ok(v.x>=previous.get(v.i).x-1e-7,'同次运行的箱体不应向左回跳');
+      previous=new Map(visible.map(v=>[v.i,{x:v.x,entry:game.entries[v.i]}]));
+    }
+  }
+});
+
 test('角色按独立坐标与时间完成起跳和下落',()=>{
   const frames=[], draws=[];
   const context={QUIZ_MODE:1,BirdSequences:{frame:(...args)=>{frames.push(args);return {};}},ctx:{drawImage:(...args)=>draws.push(args)}};

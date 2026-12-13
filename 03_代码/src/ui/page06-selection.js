@@ -12,7 +12,8 @@ window.Page06Selection = class {
     // 按参考稿校准箱底与鸟头的 128px 间距。
     this.speed = .154; this.width = 222; this.height = 222*380/470; this.top = 635-this.height;
     this.left = -115; this.travel = (1920+222+8)/this.speed;
-    const gap = Math.min(344,(1920-96-222)/(ids.length-1));
+    // 同一间距贯穿开场和循环；确保每箱完全离开右侧后才从左侧重入。
+    const gap = this.travel*this.speed/ids.length;
     this.entries = ids.map((_,i)=>(this.left-(960+(i-(ids.length-1)/2)*gap))/this.speed);
     this.lastEntry = this.entries[0];
     root.innerHTML = '<div class="p06-stage"><img class="p06-background" src="assets/shared/backgrounds/lake-day-stage.png" alt=""><h1 class="p06-title">跳跃选科</h1><div class="p06-rail"></div><div class="p06-birds"></div><div class="p06-boxes"></div><div class="p06-seats"></div></div>';

@@ -437,7 +437,7 @@ body.touch.portrait #rotateHint{display:flex}
 
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
 <script src="./ui/lake-lobby.js?v=1.37"></script>
-<script src="./ui/page06-selection.js?v=1.68"></script>
+<script src="./ui/page06-selection.js?v=1.74"></script>
 <script src="./ui/bird-sequences.js?v=1.72"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.66"></script>
 <script>
@@ -1711,7 +1711,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.73',         // 闹闹动作跨素材缩放与衔接校准候选版
+  VERSION: '1.74',         // 选科循环间距及渲染开销优化
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -4387,7 +4387,11 @@ const Game = {
     requestAnimationFrame(() => this.drawLoop());
     if (this.paused) return;
     const now = ['OPENING','INTRO','REVEAL','DROP','SETTLE'].includes(this.state) ? this.gameNow() : performance.now();
-    if (this.state === 'MENU') Lobby.tick(now);
+    if (this.state === 'MENU') {
+      Lobby.tick(now);
+      // 选科拥有独立的完整画面；不再重绘被覆盖的对局画布，减少主线程与合成负担。
+      if (Lobby.page === 'subjects') return;
+    }
     this.update(now);
     this.renderScene(now);
     Wonder.render(this, now);
