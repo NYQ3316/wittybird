@@ -438,7 +438,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
 <script src="./ui/lake-lobby.js?v=1.37"></script>
 <script src="./ui/page06-selection.js?v=1.68"></script>
-<script src="./ui/bird-sequences.js?v=1.40"></script>
+<script src="./ui/bird-sequences.js?v=1.72"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.66"></script>
 <script>
 /* ============================================================
@@ -1711,7 +1711,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.71',         // 知识抢答撞箱及落地时序调整
+  VERSION: '1.72',         // 知识抢答接入新失败下落动画
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -2865,10 +2865,12 @@ const Wonder = (() => {
   function birdPose(contact,jumpAge,hitAge,correct) {
     if(hitAge==null||hitAge<0){const t=clamp(jumpAge/IMPACT),scale=1+.04*smooth(t),start=661.6-headToBottom('success-up',0,162.4);return {action:'success-up',elapsed:300*t,scale,top:start+(contact-start)*(t*(1.15-.15*t))};}
     if(correct){const scale=1.04,peak=Math.max(248,contact-72);if(hitAge<WIN_FALL){const p=clamp(hitAge/WIN_RISE);return {action:'success-up',elapsed:300+hitAge,scale,top:contact+(peak-contact)*(1-(1-p)*(1-p))};}const age=hitAge-WIN_FALL;if(age>=WIN_DROP)return {action:'idle',elapsed:age-WIN_DROP,scale:1,bottom:661.6};const p=clamp(age/WIN_DROP),finish=661.6-headToBottom('success-down',499,162.4*scale);return {action:'success-down',elapsed:age,scale,top:peak+(finish-peak)*smooth(p)};}
-    if(hitAge<MISS_HOLD)return {action:'fail-up',elapsed:499,scale:1.04,top:contact};
-    const age=Math.max(0,hitAge-MISS_HOLD);if(age+1e-7>=MISS_DROP)return {action:'idle',elapsed:Math.max(0,age-MISS_DROP),scale:1,bottom:661.6};
-    const p=clamp(age/MISS_DROP),scale=1.04-.04*smooth(p),finish=661.6-headToBottom('fail-down',499,162.4);
-    return {action:'fail-down',elapsed:p*500,scale,top:contact+(finish-contact)*p*p};
+    // 失败动作素材的头部在原帧中较小，按待机头部宽度校准；接触点仍沿用原轨迹。
+    if(hitAge<MISS_HOLD)return {action:'fail-up',elapsed:499,scale:1.26,top:contact};
+    const age=Math.max(0,hitAge-MISS_HOLD);if(age+1e-7>=1000)return {action:'idle',elapsed:Math.max(0,age-1000),scale:1,bottom:661.6};
+    // 失败下落首帧直接抵达底栏上沿；十二帧以 12fps 原速播放。
+    const scale=1.18,deckTop=616;
+    return {action:'fail-down-quiz',elapsed:age,scale,bottom:deckTop+162.4*scale*2/256};
   }
   function displayBird(game,i,now) {
     const el=game.blocks[i]?.el;if(!el||!game.answered[i])return null;
@@ -2885,7 +2887,7 @@ const Wonder = (() => {
     if(y>=Math.max(...quad.map(q=>q.y))){ctx.drawImage(img,x,y,size,size);return;}
     ctx.save();ctx.beginPath();ctx.rect(0,0,CFG.W,CFG.H);ctx.moveTo(quad[0].x,quad[0].y);for(const q of quad.slice(1))ctx.lineTo(q.x,q.y);ctx.closePath();ctx.clip('evenodd');ctx.drawImage(img,x,y,size,size);ctx.restore();
   }
-  return {load,format,start,clear,render,displayBird,drawBird,birdPose,missedPose,paperPose,impactMs:IMPACT,landingMs:correct=>correct?WIN_AIR:1000+MISS_DROP};
+  return {load,format,start,clear,render,displayBird,drawBird,birdPose,missedPose,paperPose,impactMs:IMPACT,landingMs:correct=>correct?WIN_AIR:2000};
 })();
 
 /* ============================================================

@@ -3,7 +3,7 @@ const BirdSequences = (() => {
   const definitions = {
     idle: [12, 0, 4], entrance: [36, 1, 3],
     'success-up': [6, 0, 4], 'fail-up': [6, 0, 4],
-    'success-down': [6, 0, 4], 'fail-down': [6, 0, 4]
+    'success-down': [6, 0, 4], 'fail-down': [6, 0, 4], 'fail-down-quiz': [12, 0, 4]
   };
   // 各角色按动作配置；未交付的动作使用闹闹，未来可逐项替换。
   const roleActions = [{}, {}, {}, {}];
@@ -14,7 +14,7 @@ const BirdSequences = (() => {
   function path(name, index, playerIndex = 0) {
     const [, first, digits] = definitions[name];
     const directory = roleActions[playerIndex]?.[name] || fallbackDirectory;
-    const actionDirectory = name === 'idle' ? 'idle-12' : name.endsWith('-up') || name.endsWith('-down') ? name + '-6' : name;
+    const actionDirectory = name === 'idle' ? 'idle-12' : name === 'fail-down-quiz' ? 'fail-down-12' : name.endsWith('-up') || name.endsWith('-down') ? name + '-6' : name;
     return `assets/characters/${directory}/${actionDirectory}/frame_${String(first + index).padStart(digits, '0')}.png`;
   }
   function load() {

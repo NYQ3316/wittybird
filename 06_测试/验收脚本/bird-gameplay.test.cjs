@@ -257,8 +257,12 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
   const before=api.birdPose(414,impact/2,null,false),beforeOther=api.birdPose(414,impact/2,null,true);
   assert.equal(JSON.stringify(before),JSON.stringify(beforeOther));
   assert.equal(api.birdPose(414,impact,hold-1,false).action,'fail-up');
-  assert.equal(api.birdPose(414,impact,hold+429,false).action,'fail-down');
-  assert.equal(api.birdPose(414,impact,hold+430,false).action,'idle');
+  assert.equal(api.birdPose(414,impact,hold,false).action,'fail-down-quiz');
+  assert.equal(api.birdPose(414,impact,hold+999,false).action,'fail-down-quiz');
+  assert.equal(api.birdPose(414,impact,hold+1000,false).action,'idle');
+  assert.equal(api.landingMs(false),2000);
+  const down=api.birdPose(414,impact,hold,false);
+  assert.ok(Math.abs(down.bottom-162.4*down.scale*2/256-616)<1e-7);
   assert.equal(api.birdPose(414,impact,fall-1,true).action,'success-up');
   assert.equal(api.birdPose(414,impact,fall+499,true).action,'success-down');
   assert.equal(api.birdPose(414,impact,fall+500,true).action,'idle');
