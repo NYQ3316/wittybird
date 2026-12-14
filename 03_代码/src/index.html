@@ -436,7 +436,7 @@ body.touch.portrait #rotateHint{display:flex}
 </div>
 
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
-<script src="./ui/lake-lobby.js?v=1.37"></script>
+<script src="./ui/lake-lobby.js?v=1.76"></script>
 <script src="./ui/page06-selection.js?v=1.74"></script>
 <script src="./ui/bird-sequences.js?v=1.72"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
@@ -1711,7 +1711,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.75',         // 题目语音更换为 OGG 版本
+  VERSION: '1.76',         // 首发隐藏答题冲顶入口
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -2358,6 +2358,8 @@ const LOBBY_MODES = [
   { name: '组队竞答', steps: ['grade','ready'], fixedPlayers: 4, theme: 'team' }
 ];
 const QUIZ_MODE = 1;
+// 首发仅提供后三个入口，模式索引及原玩法实现保持不变。
+const HOME_MODE_INDICES = [1, 2, 3];
 const LOBBY_GRADES = [1,2,3,4,5,6];
 const LAKE_STEPS = new Set(['target','rounds','grade','players']);
 const HEIGHT_TARGETS = [[6,'展翅高飞'],[12,'扶摇直上'],[23,'飞上云霄']]; // 暂定档位，仅配置，不接冲顶对局。
@@ -2491,7 +2493,7 @@ const Lobby = {
   highlight() {
     const phase = this.screen.dataset.phase;
     if (phase === 'home' || LAKE_STEPS.has(phase)) {
-      const next = phase === 'home' ? this.mode : this.options().findIndex(([v]) => v === this.pending);
+      const next = phase === 'home' ? HOME_MODE_INDICES.indexOf(this.mode) : this.options().findIndex(([v]) => v === this.pending);
       LakeLobby.focus(this.screen,phase,next,!this.cover.active());
       return;
     }
@@ -2512,7 +2514,7 @@ const Lobby = {
   },
   move(delta) {
     const clamp = (i,n) => Math.max(0,Math.min(n-1,i));
-    if (this.page === 'home') this.mode = clamp(this.mode+delta,LOBBY_MODES.length);
+    if (this.page === 'home') this.mode = HOME_MODE_INDICES[clamp(HOME_MODE_INDICES.indexOf(this.mode)+delta,HOME_MODE_INDICES.length)];
     else {
       const options = this.options();
       if (!options.length) return;

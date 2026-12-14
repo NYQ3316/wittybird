@@ -12,9 +12,9 @@ const LakeLobby = (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const seatArt = [
     ['summit','step','0.5 -0.5 64 64',322.5,41.6,[[1,273.92,399.872,-103.79,4.438,0,0]]],
-    ['quiz','bolt','0 -0.5 64 64',748.5,39.04,[[3,273.92,399.872,-103.255,5.219,.535,.781]]],
-    ['school','cap','0 0 64 64',1174.5,37.44,[[2,267.776,399.872,-97.801,5.219,.2615,.3905]]],
-    ['teams','team','0 3 64 64',1596.5,35.52,[[4,249.856,312.32,-93.208,5.39,-70.756,-88.695],[2,222.208,312.32,-81.158,5.39,71.717,89.305]]]
+    ['quiz','bolt','0 -0.5 64 64',450,39.04,[[3,273.92,399.872,-103.255,5.219,.535,.781]]],
+    ['school','cap','0 0 64 64',960,37.44,[[2,267.776,399.872,-97.801,5.219,.2615,.3905]]],
+    ['teams','team','0 3 64 64',1470,35.52,[[4,249.856,312.32,-93.208,5.39,-70.756,-88.695],[2,222.208,312.32,-81.158,5.39,71.717,89.305]]]
   ];
   // 正式素材按组件和状态装配；保留真实按钮与原有流程接口。
   const image = (file, cls = '') => `<img class="${cls}" src="${GameAssets.lobby(file)}" alt="" draggable="false">`;
@@ -27,9 +27,10 @@ const LakeLobby = (() => {
   function birdImage([id,size,full,crop,feet,dx,fx]) {
     return `<img class="lake-bird" src="${GameAssets.character(id)}" alt="" draggable="false" style="--size:${size}px;--full:${full}px;--crop:${crop}px;--feet:${feet}px;--dx:${dx}px;--fx:${fx}px">`;
   }
+  // 首发只展示三种玩法，保留原模式索引以免影响已有流程。
   function home(modes) {
     return `<div class="lake-stage">${image('menu/lobby-deck','lake-deck-png')}
-      <div class="lake-seats" role="radiogroup" aria-label="玩法">${seatArt.map(([id,icon,view,x,iconSize,characters],i) => `
+      <div class="lake-seats" role="radiogroup" aria-label="玩法">${seatArt.map((art,i) => ({art,i})).filter(({i}) => i !== 0).map(({art:[id,icon,view,x,iconSize,characters],i}) => `
         <button type="button" class="lake-seat" role="radio" aria-checked="false" tabindex="-1" data-action="mode" data-index="${i}" style="--x:${x}px">
           ${pair('menu/seat-'+id+'-back','lake-seat-back')}
           <span class="lake-scene" aria-hidden="true">${image('menu/seat-shadow-'+(id==='teams'?'duo':'single'),'lake-seat-shadow')}${characters.map(birdImage).join('')}</span>

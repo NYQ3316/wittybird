@@ -7,6 +7,22 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.resolve(__dirname, '../../03_代码/src/index.html'), 'utf8');
 
+test('首发主界面隐藏冲顶并按三入口顺序导航',()=>{
+  const ui=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
+  const lobby=vm.runInNewContext(ui+';LakeLobby',{matchMedia:()=>({matches:false})});
+  const html=lobby.home([{name:'答题冲顶'},{name:'知识抢答'},{name:'升学挑战'},{name:'组队竞答'}]);
+  assert.deepEqual([...html.matchAll(/data-action="mode" data-index="(\d)" style="--x:(\d+)px"/g)].map(m=>[+m[1],+m[2]]),[[1,450],[2,960],[3,1470]]);
+  assert.doesNotMatch(html,/答题冲顶/);
+  const indices=vm.runInNewContext(source.match(/const HOME_MODE_INDICES = \[[^\]]+\]/)[0]+';HOME_MODE_INDICES');
+  const move=vm.runInNewContext(`({${method('move')}})`,{HOME_MODE_INDICES:indices}).move;
+  const state={page:'home',mode:1,highlight(){}};
+  move.call(state,-1);assert.equal(state.mode,1);
+  move.call(state,1);assert.equal(state.mode,2);
+  move.call(state,1);assert.equal(state.mode,3);
+  move.call(state,1);assert.equal(state.mode,3);
+  move.call(state,-1);assert.equal(state.mode,2);
+});
+
 test('结算同分占位、冠军队列固定并播放完才上榜',()=>{
   // 直接执行正式结算页的状态机，定时器由测试控制。
   const html=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/quiz-settlement.html'),'utf8');
