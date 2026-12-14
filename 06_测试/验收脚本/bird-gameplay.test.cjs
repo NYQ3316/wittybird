@@ -333,6 +333,14 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
   assert.equal(api.birdPose(414,impact,hold,false).action,'fail-down-quiz');
   assert.equal(api.birdPose(414,impact,hold+999,false).action,'fail-down-quiz');
   assert.equal(api.birdPose(414,impact,hold+1000,false).action,'sad-idle');
+  // 皮皮碰撞帧以帽沿与头壳连接处为接点，而不是帽顶绒球。
+  assert.match(block, /'success-up':\[91,96\], 'fail-up':\[107,107\]/);
+  const pipiSize=162.4*.97;
+  for(const [correct,anchor,factor] of [[true,96,1],[false,107,1.26]]) {
+    const p=api.birdPose(414,impact,0,correct,1);
+    const sceneBottom=p.top+pipiSize*factor*(1-anchor/256);
+    assert.ok(Math.abs((sceneBottom-pipiSize*factor)+pipiSize*factor*anchor/256-414)<1e-7);
+  }
   assert.equal(api.landingMs(false),2000);
   const down=api.birdPose(414,impact,hold,false);
   assert.ok(Math.abs(down.bottom-162.4*down.scale*2/256-616)<1e-7);

@@ -1711,7 +1711,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.79',         // 修复旧缓存阻塞开场
+  VERSION: '1.80',         // 校准皮皮碰箱头部锚点
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -2864,7 +2864,7 @@ const Wonder = (() => {
   }
   // 新角色以动作首帧和碰撞帧的头壳位置为锚点；不按每帧调整缩放或修改动作。
   const roleHeads = [null,
-    {'success-up':[91,64], 'fail-up':[75,75], idle:[83,83]},
+    {'success-up':[91,96], 'fail-up':[107,107], idle:[83,83]},
     {'success-up':[116,78], 'fail-up':[73,73], idle:[73,73]},
     {'success-up':[92,64], 'fail-up':[63,63], idle:[55,55]}
   ];
