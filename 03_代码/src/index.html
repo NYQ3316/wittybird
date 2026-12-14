@@ -438,7 +438,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
 <script src="./ui/lake-lobby.js?v=1.76"></script>
 <script src="./ui/page06-selection.js?v=1.74"></script>
-<script src="./ui/bird-sequences.js?v=1.72"></script>
+<script src="./ui/bird-sequences.js?v=1.77"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
 <script>
 /* ============================================================
@@ -1711,7 +1711,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.76',         // 首发隐藏答题冲顶入口
+  VERSION: '1.77',         // 答错后使用失落待机
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -2871,7 +2871,7 @@ const Wonder = (() => {
     if(correct){const scale=1,peak=Math.max(248,contact-72);if(hitAge<WIN_FALL){const p=clamp(hitAge/WIN_RISE);return {action:'success-up',elapsed:300+hitAge,scale,top:contact+(peak-contact)*(1-(1-p)*(1-p))};}const age=hitAge-WIN_FALL;if(age>=WIN_DROP)return {action:'idle',elapsed:age-WIN_DROP,scale:1,bottom:661.6};const p=clamp(age/WIN_DROP),finish=ground-headToBottom('success-down',499,162.4*scale);return {action:'success-down',elapsed:age,scale,top:peak+(finish-peak)*smooth(p)};}
     // 失败动作素材的头部在原帧中较小，按待机头部宽度校准；接触点仍沿用原轨迹。
     if(hitAge<MISS_HOLD)return {action:'fail-up',elapsed:499,scale:1.26,top:contact};
-    const age=Math.max(0,hitAge-MISS_HOLD);if(age+1e-7>=1000)return {action:'idle',elapsed:Math.max(0,age-1000),scale:1,bottom:661.6};
+    const age=Math.max(0,hitAge-MISS_HOLD);if(age+1e-7>=1000)return {action:'sad-idle',elapsed:Math.max(0,age-1000),scale:1,bottom:662.234375};
     // 失败下落首帧直接抵达底栏上沿；十二帧以 12fps 原速播放。
     const scale=0.96,deckTop=616;
     return {action:'fail-down-quiz',elapsed:age,scale,bottom:deckTop+162.4*scale*2/256};
@@ -3262,6 +3262,10 @@ const Game = {
     this.combo = Array(this.P).fill(0);       // 1.1：连对计数每局归零
     this.jumpAt = Array(this.P).fill(-9999);
     this.moods = Array(this.P).fill('idle');
+    // 每席独立保留上一次作答结果，未作答和换题不清除失落待机。
+    this.sadIdle = Array(this.P).fill(false);
+    // 记录每席失落待机的局内起点，换题和暂停后维持同一循环相位。
+    this.sadIdleAt = Array(this.P).fill(0);
     /* 头顶符号（金星/雨云）独立计时：记下"出现时刻"，造型层只画 1 秒就消失，
        不与表情状态绑定，也不写进 moods。 */
     this.iconAt = Array(this.P).fill(-1e9);
@@ -3966,6 +3970,11 @@ const Game = {
     sv.textContent = this.scores[idx];
     sv.className = 'scoreVal ' + (correct ? 'up' : 'down');
     this.moods[idx] = correct ? 'happy' : 'sad';
+    if (this.gameMode === QUIZ_MODE) {
+      this.sadIdle[idx] = !correct;
+      // 碰撞后先播完停留和 12 帧失败下落，再从失落待机首帧开始。
+      if (!correct) this.sadIdleAt[idx] = this.jumpAt[idx] + 2000;
+    }
     // 头顶符号独立计时：只记录出现时刻，1 秒后造型层自动不再画（表情本身不受影响）
     this.iconAt[idx] = this.gameNow();
     this.iconMood[idx] = correct ? 'happy' : 'sad';
@@ -4608,11 +4617,12 @@ const Game = {
     if (!ovr && ['REVEAL', 'DROP', 'SETTLE', 'INTRO'].includes(this.state)) {
       const answered = !!this.answered?.[i] && this.jumpAt[i] >= 0;
       const correct = !!this.blocks[i]?.isCorrect;
-      let action = 'idle', elapsed = now, bottom = 661.6, scale = 1;
+      // 失落待机可见脚底比普通待机高一个源像素，补偿 162.4/256 舞台像素。
+      let action = this.gameMode === QUIZ_MODE && this.sadIdle?.[i] ? 'sad-idle' : 'idle', elapsed = action === 'sad-idle' ? Math.max(0, now - this.sadIdleAt[i]) : now, bottom = action === 'sad-idle' ? 662.234375 : 661.6, scale = 1;
       if (this.gameMode === QUIZ_MODE && answered) {
         const pose = Wonder.displayBird(this, i, now);
         if (pose) {
-          const image = BirdSequences.frame(pose.action, pose.elapsed, pose.action === 'idle', i);
+          const image = BirdSequences.frame(pose.action, pose.elapsed, pose.action === 'idle' || pose.action === 'sad-idle', i);
           const size = 162.4 * pose.scale;
           Wonder.drawBird(ctx, image, this.playerX(i) - size / 2, pose.bottom - size, size, this, i, now);
           return;
@@ -4638,7 +4648,7 @@ const Game = {
           scale = correct ? 1.04 : 1.24;
         }
       }
-      const image = BirdSequences.frame(action, elapsed, action === 'idle', i);
+      const image = BirdSequences.frame(action, elapsed, action === 'idle' || action === 'sad-idle', i);
       const size = 162.4 * scale;
       ctx.drawImage(image, this.playerX(i) - size / 2, bottom - size, size, size);
       return;

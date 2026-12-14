@@ -23,6 +23,30 @@ test('首发主界面隐藏冲顶并按三入口顺序导航',()=>{
   move.call(state,-1);assert.equal(state.mode,2);
 });
 
+test('失落待机按席位保留并在下一次作答后更新',()=>{
+  const calls=[];
+  const context={QUIZ_MODE:1, CFG:{}, BirdSequences:{frame:(action,elapsed,loop,i)=>{calls.push({action,elapsed,loop,i});return {}}}, Wonder:{displayBird:()=>null},ctx:{drawImage(){}},Math};
+  const draw=vm.runInNewContext(`({${method('drawAnimal')}})`,context).drawAnimal;
+  const game={state:'DROP',gameMode:1,answered:[false,false],jumpAt:[-9999,-9999],blocks:[{},{}],sadIdle:[true,false],sadIdleAt:[1000,0],playerX:()=>0};
+  draw.call(game,0,1200);draw.call(game,1,1200);
+  assert.equal(calls[0].action,'sad-idle');assert.equal(calls[0].loop,true);assert.equal(calls[0].elapsed,200);
+  assert.equal(calls[1].action,'idle');
+  game.sadIdle[0]=false;draw.call(game,0,1300);assert.equal(calls[2].action,'idle');
+  assert.match(source,/this\.sadIdle\[idx\] = !correct/);
+  assert.match(source,/this\.sadIdle = Array\(this\.P\)\.fill\(false\)/);
+});
+
+test('真实答题状态在换题、再次失败和答对后按席位更新',()=>{
+  const calls=[],element={classList:{add(){},remove(){},toggle(){}},parentElement:{classList:{toggle(){}}},appendChild(){},style:{}};
+  const context={QUIZ_MODE:1,CFG:{SCORE_RIGHT:10,SCORE_WRONG:-5,FINAL_MULT:2},$:()=>element,document:{createElement:()=>({style:{},remove(){}})},GameAssets:{question:()=>''},Wonder:{start(){},displayBird:()=>null},Sfx:{right(){},wrong(){},combo(){}},BirdSequences:{frame:(action,elapsed,loop,i)=>(calls.push({action,elapsed,loop,i}),{})},ctx:{drawImage(){}},Math};
+  const methods=vm.runInNewContext(`({${method('applyAnswer')},${method('drawAnimal')}})`,context);
+  let now=1033;const game={...methods,P:2,state:'DROP',gameMode:1,answered:[true,false],jumpAt:[1000,-9999],blocks:[{el:element},{el:element}],sadIdle:[false,false],sadIdleAt:[0,0],moods:['idle','idle'],iconAt:[0,0],iconMood:['',''],combo:[0,0],correctGot:[0,0],scores:[0,0],comboMult:()=>1,isSprint:()=>false,gameNow:()=>now,gameTimeout(){},playerX:()=>0};
+  game.applyAnswer(0,false);assert.equal(game.sadIdle[0],true);assert.equal(game.sadIdleAt[0],3000);assert.equal(game.sadIdle[1],false);
+  game.answered=[false,false];now=4200;game.drawAnimal(0,now);game.drawAnimal(1,now);assert.equal(calls[0].action,'sad-idle');assert.equal(calls[0].elapsed,1200);assert.equal(calls[1].action,'idle');
+  game.jumpAt[0]=5000;now=5033;game.applyAnswer(0,false);assert.equal(game.sadIdleAt[0],7000);now=7300;game.drawAnimal(0,now);assert.equal(calls[2].elapsed,300);
+  game.jumpAt[0]=8000;now=8033;game.applyAnswer(0,true);game.drawAnimal(0,now);assert.equal(calls[3].action,'idle');assert.equal(game.sadIdle[1],false);
+});
+
 test('结算同分占位、冠军队列固定并播放完才上榜',()=>{
   // 直接执行正式结算页的状态机，定时器由测试控制。
   const html=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/quiz-settlement.html'),'utf8');
@@ -308,7 +332,7 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
   assert.equal(api.birdPose(414,impact,hold-1,false).action,'fail-up');
   assert.equal(api.birdPose(414,impact,hold,false).action,'fail-down-quiz');
   assert.equal(api.birdPose(414,impact,hold+999,false).action,'fail-down-quiz');
-  assert.equal(api.birdPose(414,impact,hold+1000,false).action,'idle');
+  assert.equal(api.birdPose(414,impact,hold+1000,false).action,'sad-idle');
   assert.equal(api.landingMs(false),2000);
   const down=api.birdPose(414,impact,hold,false);
   assert.ok(Math.abs(down.bottom-162.4*down.scale*2/256-616)<1e-7);

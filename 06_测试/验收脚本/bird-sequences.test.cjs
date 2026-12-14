@@ -7,7 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '../../03_代码/src');
 const source = fs.readFileSync(path.join(root, 'ui/bird-sequences.js'), 'utf8');
-const specs = {idle:[12,0,4], entrance:[36,1,3], 'success-up':[6,0,4], 'fail-up':[6,0,4], 'success-down':[6,0,4], 'fail-down':[6,0,4], 'fail-down-quiz':[12,0,4]};
+const specs = {idle:[12,0,4], 'sad-idle':[12,0,4], entrance:[36,1,3], 'success-up':[6,0,4], 'fail-up':[6,0,4], 'success-down':[6,0,4], 'fail-down':[6,0,4], 'fail-down-quiz':[12,0,4]};
 function harness(fail) {
   const attempts = new Map(); let active = 0, max = 0;
   class Image {
@@ -22,13 +22,13 @@ function harness(fail) {
   vm.runInContext(source, context);
   return {api:vm.runInContext('BirdSequences', context), attempts, max:()=>max};
 }
-test('84 张正式序列帧存在', () => {
+test('96 张正式序列帧存在', () => {
   let total = 0;
   for (const [name, [count, first, digits]] of Object.entries(specs)) for (let i=0;i<count;i++) {
-    const file = path.join(root, 'assets/characters/naonao-sequences', name === 'idle' ? 'idle-12' : name === 'fail-down-quiz' ? 'fail-down-12' : name.endsWith('-up') || name.endsWith('-down') ? name + '-6' : name, `frame_${String(first+i).padStart(digits,'0')}.png`);
+    const file = path.join(root, 'assets/characters/naonao-sequences', name === 'idle' ? 'idle-12' : name === 'sad-idle' ? 'sad-idle-12' : name === 'fail-down-quiz' ? 'fail-down-12' : name.endsWith('-up') || name.endsWith('-down') ? name + '-6' : name, `frame_${String(first+i).padStart(digits,'0')}.png`);
     assert.ok(fs.existsSync(file), file); total++;
   }
-  assert.equal(total, 84);
+  assert.equal(total, 96);
 });
 test('按人数计算入局时间，结果阅读与动作并行', () => {
   const {api} = harness();
@@ -46,7 +46,9 @@ test('按人数计算入局时间，结果阅读与动作并行', () => {
 test('加载共享缓存，失败可重试，最多并发八张，12fps 定格及循环', async () => {
   const fail='assets/characters/naonao-sequences/idle-12/frame_0000.png';
   const h=harness(fail); await assert.rejects(h.api.load()); await h.api.load();
-  assert.equal(h.attempts.size,84); assert.equal(h.attempts.get(fail),2); assert.ok(h.max()<=8);
+  assert.equal(h.attempts.size,96); assert.equal(h.attempts.get(fail),2); assert.ok(h.max()<=8);
+  assert.match(h.api.frame('sad-idle',999,true).src,/sad-idle-12\/frame_0011\.png$/);
+  assert.match(h.api.frame('sad-idle',1000,true).src,/sad-idle-12\/frame_0000\.png$/);
   assert.match(h.api.frame('fail-down-quiz',999).src,/fail-down-12\/frame_0011\.png$/);
   for (let i=0;i<4;i++) assert.equal(h.api.frame('idle',0,false,i).src, fail);
   assert.match(h.api.frame('idle',0).src,/frame_0000\.png$/);
