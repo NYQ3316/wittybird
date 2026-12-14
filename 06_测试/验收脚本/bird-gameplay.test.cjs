@@ -316,7 +316,7 @@ test('知识抢答个人落地与三秒阅读并行，未答不等待',()=>{
 test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
   const block=source.slice(source.indexOf('const Wonder = (() => {'),source.indexOf('\n/* ============================================================\n   游戏主对象'));
   const canvas={getContext:()=>({clearRect(){}})};
-  const api=vm.runInNewContext(block+';Wonder',{ $:()=>canvas, CFG:{W:1280,H:720},Math,Map,WeakMap });
+  const api=vm.runInNewContext(block+';Wonder',{ $:()=>canvas, CFG:{W:1280,H:720},BirdSequences:{scale:i=>[1,.97,1,.94][i]},Math,Map,WeakMap });
   const impact=api.impactMs,hold=1000-impact,fall=2300-impact-500;
   const before=api.birdPose(414,impact/2,null,false),beforeOther=api.birdPose(414,impact/2,null,true);
   assert.equal(JSON.stringify(before),JSON.stringify(beforeOther));
@@ -362,7 +362,7 @@ test('无人起跳时不等待下落，有迟起跳则等待表演',()=>{
 test('开场在各自登场前定格首帧并保持登场坐标',()=>{
   const frames=[], elements={};
   const element=id=>elements[id] ||= {style:{}};
-  const context={Math,$:element,scoreLayer:{style:{}},BirdSequences:{frame:(...a)=>{frames.push(a);return {src:a.join(':')}}}};
+  const context={Math,$:element,scoreLayer:{style:{}},BirdSequences:{scale:()=>1,frame:(...a)=>{frames.push(a);return {src:a.join(':')}}}};
   const update=vm.runInNewContext(`({${method('update')}}).update`,context);
   const bird={style:{},src:''};
   const game={state:'OPENING',openingStart:0,openingTimeline:{rollStart:-4000,jumpStart:10000,jumpEnd:10450,revealAt:11000,entranceStarts:[1000]},openingLayer:{style:{}},openingBirds:[bird],playerX:()=>640};

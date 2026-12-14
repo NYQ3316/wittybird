@@ -1711,7 +1711,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.77',         // 答错后使用失落待机
+  VERSION: '1.78',         // 四色角色主要动作
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -2862,13 +2862,29 @@ const Wonder = (() => {
       place(e.answer,e.face,e.face.x+th*12,y,1-clamp((ms-1580)/240),` rotate(${th*8}deg)`);
     }
   }
-  function headToBottom(action,elapsed,size){const n=Math.min(5,Math.floor(Math.max(0,elapsed)*12/1000));return size*(1-(heads[action]?.[n]||0)/256);}
+  // 新角色以动作首帧和碰撞帧的头壳位置为锚点；不按每帧调整缩放或修改动作。
+  const roleHeads = [null,
+    {'success-up':[91,64], 'fail-up':[75,75], idle:[83,83]},
+    {'success-up':[116,78], 'fail-up':[73,73], idle:[73,73]},
+    {'success-up':[92,64], 'fail-up':[63,63], idle:[55,55]}
+  ];
+  function headToBottom(action,elapsed,size,playerIndex=0){
+    const role=roleHeads[playerIndex];
+    if(role){
+      const key=action.endsWith('-down')||action==='fail-down-quiz'?'idle':action;
+      const points=role[key]||role.idle;
+      const progress=key==='success-up'?clamp(elapsed/300):0;
+      return size*(1-(points[0]+(points[1]-points[0])*progress)/256);
+    }
+    const n=Math.min(5,Math.floor(Math.max(0,elapsed)*12/1000));return size*(1-(heads[action]?.[n]||0)/256);
+  }
   // 碰箱前轨迹完全一致；以每帧呆毛根与头壳交界为接触锚点。
-  function birdPose(contact,jumpAge,hitAge,correct) {
+  function birdPose(contact,jumpAge,hitAge,correct,playerIndex=0) {
+    const roleSize=162.4*(BirdSequences.scale?.(playerIndex)??1);
     // 待机脚底约在源画布 255，起跳首帧与成功下落末帧触及 256；对齐可见脚底而非画布底。
     const ground=661.6-162.4/256;
-    if(hitAge==null||hitAge<0){const t=clamp(jumpAge/IMPACT),scale=1,start=ground-headToBottom('success-up',0,162.4);return {action:'success-up',elapsed:300*t,scale,top:start+(contact-start)*(t*(1.15-.15*t))};}
-    if(correct){const scale=1,peak=Math.max(248,contact-72);if(hitAge<WIN_FALL){const p=clamp(hitAge/WIN_RISE);return {action:'success-up',elapsed:300+hitAge,scale,top:contact+(peak-contact)*(1-(1-p)*(1-p))};}const age=hitAge-WIN_FALL;if(age>=WIN_DROP)return {action:'idle',elapsed:age-WIN_DROP,scale:1,bottom:661.6};const p=clamp(age/WIN_DROP),finish=ground-headToBottom('success-down',499,162.4*scale);return {action:'success-down',elapsed:age,scale,top:peak+(finish-peak)*smooth(p)};}
+    if(hitAge==null||hitAge<0){const t=clamp(jumpAge/IMPACT),scale=1,start=ground-headToBottom('success-up',0,roleSize,playerIndex);return {action:'success-up',elapsed:300*t,scale,top:start+(contact-start)*(t*(1.15-.15*t))};}
+    if(correct){const scale=1,peak=Math.max(248,contact-72);if(hitAge<WIN_FALL){const p=clamp(hitAge/WIN_RISE);return {action:'success-up',elapsed:300+hitAge,scale,top:contact+(peak-contact)*(1-(1-p)*(1-p))};}const age=hitAge-WIN_FALL;if(age>=WIN_DROP)return {action:'idle',elapsed:age-WIN_DROP,scale:1,bottom:661.6};const p=clamp(age/WIN_DROP),finish=ground-headToBottom('success-down',499,roleSize*scale,playerIndex);return {action:'success-down',elapsed:age,scale,top:peak+(finish-peak)*smooth(p)};}
     // 失败动作素材的头部在原帧中较小，按待机头部宽度校准；接触点仍沿用原轨迹。
     if(hitAge<MISS_HOLD)return {action:'fail-up',elapsed:499,scale:1.26,top:contact};
     const age=Math.max(0,hitAge-MISS_HOLD);if(age+1e-7>=1000)return {action:'sad-idle',elapsed:Math.max(0,age-1000),scale:1,bottom:662.234375};
@@ -2878,8 +2894,8 @@ const Wonder = (() => {
   }
   function displayBird(game,i,now) {
     const el=game.blocks[i]?.el;if(!el||!game.answered[i])return null;
-    const hit=effects.get(i),p=birdPose(el.offsetTop+el.offsetHeight,now-game.jumpAt[i],hit?now-hit.at:null,hit?.correct);
-    return {...p,bottom:p.bottom??p.top+headToBottom(p.action,p.elapsed,162.4*p.scale)};
+    const hit=effects.get(i),p=birdPose(el.offsetTop+el.offsetHeight,now-game.jumpAt[i],hit?now-hit.at:null,hit?.correct,i);
+    return {...p,bottom:p.bottom??p.top+headToBottom(p.action,p.elapsed,162.4*(i > 0 && ['success-down','fail-down','fail-down-quiz'].includes(p.action)?1:p.scale)*(BirdSequences.scale?.(i) ?? 1),i)};
   }
   function drawBird(ctx,img,x,y,size,game,i,now) {
     const b=game.blocks[i],el=b?.el,hit=effects.get(i);if(!el||!game.answered[i]||(hit?.correct&&now>hit.at)){ctx.drawImage(img,x,y,size,size);return;}
@@ -4434,10 +4450,11 @@ const Game = {
         const hopLift = t >= timeline.jumpStart && t < timeline.jumpEnd ? Math.sin(Math.PI * hop) * 35 : 0;
         const landing = t < timeline.jumpStart ? 0 : t < timeline.jumpEnd ? (hop < .4 ? 0 : 45.6 * (hop - .4) / .6) : 45.6;
         // 进场末帧与待机头部宽度接近，使用同一倍率及脚底基准衔接。
-        const birdSize = 162.4;
+        const birdSize = 162.4 * BirdSequences.scale(i);
         img.style.width = `${birdSize}px`;
         img.style.height = `${birdSize}px`;
-        img.style.transform = `translate(${this.playerX(i) - birdSize / 2 + x}px, ${entering ? 616 - birdSize : 453.6 - hopLift + landing}px)`;
+        const baseBottom = entering ? 616 : 616 - hopLift + landing;
+        img.style.transform = `translate(${this.playerX(i) - birdSize / 2 + x}px, ${baseBottom - birdSize}px)`;
       });
       if (t >= timeline.jumpEnd) $('questionBar').style.visibility = '';
       if (t >= timeline.revealAt) {
@@ -4623,7 +4640,7 @@ const Game = {
         const pose = Wonder.displayBird(this, i, now);
         if (pose) {
           const image = BirdSequences.frame(pose.action, pose.elapsed, pose.action === 'idle' || pose.action === 'sad-idle', i);
-          const size = 162.4 * pose.scale;
+          const size = 162.4 * (i > 0 && ['success-down', 'fail-down', 'fail-down-quiz'].includes(pose.action) ? 1 : pose.scale) * (BirdSequences.scale?.(i) ?? 1);
           Wonder.drawBird(ctx, image, this.playerX(i) - size / 2, pose.bottom - size, size, this, i, now);
           return;
         }
@@ -4649,7 +4666,7 @@ const Game = {
         }
       }
       const image = BirdSequences.frame(action, elapsed, action === 'idle' || action === 'sad-idle', i);
-      const size = 162.4 * scale;
+      const size = 162.4 * scale * (BirdSequences.scale?.(i) ?? 1);
       ctx.drawImage(image, this.playerX(i) - size / 2, bottom - size, size, size);
       return;
     }

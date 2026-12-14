@@ -1,27 +1,39 @@
-// 正式角色序列按需加载，四位玩家共用同一份资源。
+// 正式角色序列按角色和动作加载，缓存可供对应席位复用。
 const BirdSequences = (() => {
   const definitions = {
     idle: [12, 0, 4], 'sad-idle': [12, 0, 4], entrance: [36, 1, 3],
     'success-up': [6, 0, 4], 'fail-up': [6, 0, 4],
     'success-down': [6, 0, 4], 'fail-down': [6, 0, 4], 'fail-down-quiz': [12, 0, 4]
   };
-  // 各角色按动作配置；未交付的动作使用闹闹，未来可逐项替换。
-  const roleActions = [{}, {}, {}, {}];
+  // 新角色逐动作独立配置帧数；暂缺的下落使用本角色普通待机。
+  const roleActions = [{}, ...['pipi', 'congcong', 'lele'].map((role, index) => {
+    const directory = `${role}-sequences`;
+    const counts = {idle:12, 'sad-idle':index === 2 ? 13 : 12, entrance:36, 'success-up':15, 'fail-up':6};
+    return Object.fromEntries(Object.entries(counts).map(([name, count]) => [name, {directory, action:name, count}]));
+  })];
   const fallbackDirectory = 'naonao-sequences';
+  function spec(name, playerIndex) {
+    const role = roleActions[playerIndex];
+    if (role && playerIndex > 0) {
+      const key = ['success-down', 'fail-down', 'fail-down-quiz'].includes(name) ? 'idle' : name;
+      if (role[key]) return {...role[key], first:0, digits:4};
+    }
+    const [count, first, digits] = definitions[name];
+    const action = name === 'idle' ? 'idle-12' : name === 'sad-idle' ? 'sad-idle-12' : name === 'fail-down-quiz' ? 'fail-down-12' : name.endsWith('-up') || name.endsWith('-down') ? name + '-6' : name;
+    return {directory:fallbackDirectory, action, count, first, digits};
+  }
   const cache = new Map();
   let pending = null;
   // 为某个玩家和动作生成资源路径，缺省动作回退闹闹。
   function path(name, index, playerIndex = 0) {
-    const [, first, digits] = definitions[name];
-    const directory = roleActions[playerIndex]?.[name] || fallbackDirectory;
-    const actionDirectory = name === 'idle' ? 'idle-12' : name === 'sad-idle' ? 'sad-idle-12' : name === 'fail-down-quiz' ? 'fail-down-12' : name.endsWith('-up') || name.endsWith('-down') ? name + '-6' : name;
-    return `assets/characters/${directory}/${actionDirectory}/frame_${String(first + index).padStart(digits, '0')}.png`;
+    const {directory, action, first, digits} = spec(name, playerIndex);
+    return `assets/characters/${directory}/${action}/frame_${String(first + index).padStart(digits, '0')}.png`;
   }
   function load() {
     if (pending) return pending;
     const urls = [...new Set(roleActions.flatMap((_, playerIndex) =>
-      Object.entries(definitions).flatMap(([name, [count]]) =>
-        Array.from({length: count}, (_, index) => path(name, index, playerIndex)))))];
+      Object.keys(definitions).flatMap(name =>
+        Array.from({length: spec(name, playerIndex).count}, (_, index) => path(name, index, playerIndex)))))];
     pending = (async () => {
       let next = 0;
       const errors = [];
@@ -50,8 +62,9 @@ const BirdSequences = (() => {
   // 12 帧每秒选择帧，非循环动作在末帧保持。
   function frame(name, elapsed, loop = false, playerIndex = 0) {
     if (!definitions[name]) throw new Error(`未知角色动作：${name}`);
-    const count = definitions[name][0];
+    const count = spec(name, playerIndex).count;
     let index = Math.floor(Math.max(0, elapsed) * 12 / 1000);
+    if (playerIndex > 0 && ['success-down', 'fail-down', 'fail-down-quiz'].includes(name)) index = 0;
     index = loop ? index % count : Math.min(index, count - 1);
     const image = cache.get(path(name, index, playerIndex));
     if (!image) throw new Error(`角色序列未加载：${name} ${index}`);
@@ -68,5 +81,8 @@ const BirdSequences = (() => {
   function settleAt(end, jumpEnds) {
     return Math.max(end + 3000, ...jumpEnds);
   }
-  return {load, frame, opening, settleAt};
+  // 正面标准图头部主体比例与待机帧实测结合，倍率待视觉复核。
+  const roleScale = [1, 0.97, 1.0, 0.94];
+  function scale(playerIndex = 0) { return roleScale[playerIndex] ?? 1; }
+  return {load, frame, opening, settleAt, scale};
 })();
