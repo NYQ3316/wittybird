@@ -371,6 +371,10 @@ test('开场在各自登场前定格首帧并保持登场坐标',()=>{
   update.call(game,1000);assert.deepEqual(frames.pop(),['entrance',0,false,0]);assert.equal(bird.style.transform,before);
   update.call(game,3999);assert.deepEqual(frames.pop(),['entrance',2999,false,0]);
   update.call(game,4000);assert.deepEqual(frames.pop(),['idle',4000,true,0]);assert.equal(bird.style.width,'162.4px');
+  // 旧脚本可能仍在浏览器缓存中：缺少 scale 时也不能阻塞开场。
+  delete context.BirdSequences.scale;
+  assert.doesNotThrow(()=>update.call(game,1000));assert.equal(bird.style.width,'162.4px');
+  assert.match(source, /bird-sequences\.js\?v=1\.79/);
 });
 
 test('答题飘分向两侧偏移，显示两秒并保留颜色',()=>{
