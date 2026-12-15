@@ -16,7 +16,7 @@ window.Page06Selection = class {
     const gap = this.travel*this.speed/ids.length;
     this.entries = ids.map((_,i)=>(this.left-(960+(i-(ids.length-1)/2)*gap))/this.speed);
     this.lastEntry = this.entries[0];
-    root.innerHTML = '<div class="p06-stage"><img class="p06-background" src="assets/shared/backgrounds/lake-day-stage.png" alt=""><h1 class="p06-title">跳跃选科</h1><div class="p06-rail"></div><div class="p06-birds"></div><div class="p06-boxes"></div><div class="p06-seats"></div></div>';
+    root.innerHTML = '<div class="p06-stage"><img class="p06-background" src="assets/shared/backgrounds/lake-day-stage.png" alt=""><h1 class="p06-title">跳跃<span class="p06-title-hit"><span class="p06-title-select">选</span><span class="p06-guide" aria-hidden="true"><img class="p06-guide-bird" alt="" draggable="false" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAA8BAMAAACHj8eRAAAAMFBMVEUDBz0DBz0DBz0DBz0DBz0DBz0DBz0DBz0DBz0DBz0DBz0DBz0DBz0DBz0DBz0DBz31VHRYAAAAEHRSTlMAESIzRFVmd4iZqrvM3e7/dpUBFQAAAV1JREFUeNp90r1KA0EUhuF3JybiTxHEziZegOINKLGzEXIBglpZWJgLsLCxjd6BsRC0MrYWJoilioJgGdDCQiFBMD+6m89iZrOzCJ7uYebMnDlnINjV+ybDWJQUFWMFTUnqxMxKklRyzFk+OmYsu1YmqtqcODl3e1aXtJDcNdKMzzIAYRkKCbmM91kO8CLYbkrRSd6pYq9+tl6Vi2uvSkmDIrAzpF4JMmFyZjTNnLy44Nxnj5bPyJAqyDR8hqbqs2/y6c3tVHJ69Q/b/1Bptsydz6sg1/e4jP+kHjCecA9gLdaNzVi3+nJTKCQDMUA+TdeBH3db3eY6jsUnHwJwELMLMJqUUfYXpR5B9tt/gsn6D9xITwET+qpBpe8G3jl6A4LChGXVNdk0JSkcdnxGko6TL6qPexWHnzDgacn7k0r2QWb/E2Br5fQBYF5SY1LSCxiYBdoAU+D6XspKqsEv/LwhQvXBcesAAAAASUVORK5CYII="></span></span>科</h1><div class="p06-rail"></div><div class="p06-birds"></div><div class="p06-boxes"></div><div class="p06-seats"></div></div>';
     // 保留原有鼠标/触屏跳跃能力，点击玩家所在区域，不增加可见按钮。
     root.querySelector('.p06-stage').onclick = event => {
       if (this.phase !== 'playing') return;
@@ -80,6 +80,7 @@ window.Page06Selection = class {
     const ratios=[207/440,220/440,221/440,300/437];
     this.groups.forEach((g,i)=>{const pose=this.phase==='result'?this.inResult(i,now):this.onTrack(i,now);this.place(g.bird,pose.x,pose.foot-pose.bh,pose.bh*ratios[i],pose.bh);g.seat.hidden=!pose.seat;if(pose.seat)this.place(g.seat,pose.x,975,82,82);g.box.hidden=!pose.box;if(pose.box){const box=pose.box,key=(pose.marked?'selectedBoxes-':'boxes-')+box.id;if(g.box.dataset.key!==key){g.box.dataset.key=key;g.box.src='assets/ui/page-06/'+key+'.png'+(key==='selectedBoxes-chinese'?'?v=1.68':'');}this.place(g.box,box.x,box.y,box.w,box.w*380/470);}});
     this.stage.dataset.phase=this.phase;
+    this.stage.dataset.guide=String(this.phase==='playing'&&!this.picks.some(p=>p&&p.source==='manual'));
   }
   // 宿主帧循环驱动；阅读结束后只交接一次。
   tick(now) {this.resolve(now);this.paint(now);if(this.phase==='result'&&now>=this.ending.at+660+2700){this.phase='finished';this.done(this.picks.map(p=>p.subject));}}

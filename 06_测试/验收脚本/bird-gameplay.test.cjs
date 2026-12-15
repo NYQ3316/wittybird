@@ -275,6 +275,18 @@ test('选科按实际人数补齐且只交接一次',()=>{
   }
 });
 
+test('选科动作引导在手动命中后收起，未命中及重新进入保持引导',()=>{
+  let now=1000;const stage={style:{},dataset:{},getBoundingClientRect:()=>({left:0,top:0,width:1920,height:1080})};
+  const nodes=()=>({style:{},dataset:{},append(){},querySelector(s){return s==='.p06-stage'?stage:nodes();},set innerHTML(v){},set textContent(v){}});
+  const context={window:{},document:{createElement:nodes},performance:{now:()=>now},Math};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
+  const game=new context.window.Page06Selection(nodes(),['a','b','c','d','e'],2,()=>{});
+  assert.equal(stage.dataset.guide,'true');const started=game.startAt;
+  game.target=()=>null;game.jump(0);now+=174;game.tick(now);assert.equal(stage.dataset.guide,'true');assert.equal(game.startAt,started);
+  now+=410;game.tick(now);game.target=()=>({id:'a',index:0,x:game.positions[0]});game.jump(0);now+=174;game.tick(now);assert.equal(stage.dataset.guide,'false');
+  const next=new context.window.Page06Selection(nodes(),['a','b','c','d','e'],2,()=>{});assert.equal(stage.dataset.guide,'true');next.confirm();next.tick(now);assert.equal(stage.dataset.guide,'false');
+});
+
 test('选科开场与循环首尾保持同一间距，运动不回跳',()=>{
   const nodes=()=>({style:{},dataset:{},append(){},querySelector(){return nodes();},set innerHTML(v){},set textContent(v){}});
   const context={window:{},document:{createElement:nodes},performance:{now:()=>1000},Math};
