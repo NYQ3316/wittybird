@@ -244,7 +244,29 @@ for (const resource of RESOURCES) {
   resource.status = '待确认';
   resource.planningGap = false;
   resource.format = 'PNG 序列帧 · 12 fps';
-  resource.note = `截至 v1.48 知识抢答代码调用闹闹序列，12 fps；预览为代表帧，线上动态验收待核。${resource.actionCode === 'G0' ? '登场不等同于完整打招呼需求。' : ''}其他角色未交付动作回退闹闹，不代表其正式动作已接入。`;
+  resource.note = `游戏已接入闹闹序列，12 fps；预览为代表帧，动态验收以实际对局为准。${resource.actionCode === 'G0' ? '登场不等同于完整打招呼需求。' : ''}`;
+}
+
+// 四色动作资源登记在已有动作位，不新增重复条目；缺失的下落使用本角色普通待机。
+for (const resource of RESOURCES) {
+  const role = {teal:'pipi', blue:'congcong', purple:'lele'}[resource.role];
+  if (!role) continue;
+  const actions = {
+    G0:[['登场 · 36 帧','entrance']],
+    G1:[['待机 · 12 帧','idle'],[`失落待机 · ${role === 'lele' ? 13 : 12} 帧`,'sad-idle']],
+    G2:[['答对起跳 · 15 帧','success-up'],['答错起跳 · 6 帧','fail-up']]
+  }[resource.actionCode];
+  if (actions) {
+    const root=`../assets/characters/${role}-sequences/`;
+    resource.previews=actions.map(([label,folder])=>({label,path:`${root}${folder}/frame_0000.png`}));
+    resource.path=`${root}${actions[0][1]}/`;
+    if(actions[1]) resource.archivePath=`${root}${actions[1][1]}/`;
+    resource.previewKind='序列代表帧';resource.status='待确认';resource.planningGap=false;
+    resource.format='PNG 序列帧 · 12 fps';
+    resource.note='已接入对应角色的动作序列；同一动作共用一个全局最终缩放值。预览为代表帧，动态验收以实际对局为准。';
+  } else if (['G6','G7'].includes(resource.actionCode)) {
+    resource.note='本角色正式下落序列暂缺，游戏临时使用本角色普通待机首帧；不代表正式下落动作已交付。';
+  }
 }
 
 // 仅复核本次调整定义的旧节点；状态和关联文件不变。

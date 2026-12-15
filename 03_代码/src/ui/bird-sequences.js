@@ -81,8 +81,14 @@ const BirdSequences = (() => {
   function settleAt(end, jumpEnds) {
     return Math.max(end + 3000, ...jumpEnds);
   }
-  // 正面标准图头部主体比例与待机帧实测结合，倍率待视觉复核。
+  // 每个角色动作只使用一个最终缩放系数，不再叠乘动作修正系数。
   const roleScale = [1, 0.97, 1.0, 0.94];
-  function scale(playerIndex = 0) { return roleScale[playerIndex] ?? 1; }
+  const actionScale = [
+    {'fail-up':1.26, 'fail-down-quiz':0.96},
+    {'success-up':1.09},
+    {'success-up':1.25, 'fail-up':1.26},
+    {'success-up':0.99, 'fail-up':0.98}
+  ];
+  function scale(playerIndex = 0, action = 'idle') { return actionScale[playerIndex]?.[action] ?? roleScale[playerIndex] ?? 1; }
   return {load, frame, opening, settleAt, scale};
 })();

@@ -438,7 +438,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
 <script src="./ui/lake-lobby.js?v=1.76"></script>
 <script src="./ui/page06-selection.js?v=1.74"></script>
-<script src="./ui/bird-sequences.js?v=1.79"></script>
+<script src="./ui/bird-sequences.js?v=1.81"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
 <script>
 /* ============================================================
@@ -1711,7 +1711,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.80',         // 校准皮皮碰箱头部锚点
+  VERSION: '1.81',         // 四色动作缩放与碰箱高度校准
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -2864,7 +2864,7 @@ const Wonder = (() => {
   }
   // 新角色以动作首帧和碰撞帧的头壳位置为锚点；不按每帧调整缩放或修改动作。
   const roleHeads = [null,
-    {'success-up':[91,96], 'fail-up':[107,107], idle:[83,83]},
+    {'success-up':[91,96], 'fail-up':[50,50], idle:[83,83]},
     {'success-up':[116,78], 'fail-up':[73,73], idle:[73,73]},
     {'success-up':[92,64], 'fail-up':[63,63], idle:[55,55]}
   ];
@@ -2880,22 +2880,22 @@ const Wonder = (() => {
   }
   // 碰箱前轨迹完全一致；以每帧呆毛根与头壳交界为接触锚点。
   function birdPose(contact,jumpAge,hitAge,correct,playerIndex=0) {
-    const roleSize=162.4*(BirdSequences.scale?.(playerIndex)??1);
+    const sizeFor=action=>162.4*(BirdSequences.scale?.(playerIndex,action)??1);
     // 待机脚底约在源画布 255，起跳首帧与成功下落末帧触及 256；对齐可见脚底而非画布底。
     const ground=661.6-162.4/256;
-    if(hitAge==null||hitAge<0){const t=clamp(jumpAge/IMPACT),scale=1,start=ground-headToBottom('success-up',0,roleSize,playerIndex);return {action:'success-up',elapsed:300*t,scale,top:start+(contact-start)*(t*(1.15-.15*t))};}
-    if(correct){const scale=1,peak=Math.max(248,contact-72);if(hitAge<WIN_FALL){const p=clamp(hitAge/WIN_RISE);return {action:'success-up',elapsed:300+hitAge,scale,top:contact+(peak-contact)*(1-(1-p)*(1-p))};}const age=hitAge-WIN_FALL;if(age>=WIN_DROP)return {action:'idle',elapsed:age-WIN_DROP,scale:1,bottom:661.6};const p=clamp(age/WIN_DROP),finish=ground-headToBottom('success-down',499,roleSize*scale,playerIndex);return {action:'success-down',elapsed:age,scale,top:peak+(finish-peak)*smooth(p)};}
-    // 失败动作素材的头部在原帧中较小，按待机头部宽度校准；接触点仍沿用原轨迹。
-    if(hitAge<MISS_HOLD)return {action:'fail-up',elapsed:499,scale:1.26,top:contact};
-    const age=Math.max(0,hitAge-MISS_HOLD);if(age+1e-7>=1000)return {action:'sad-idle',elapsed:Math.max(0,age-1000),scale:1,bottom:662.234375};
+    if(hitAge==null||hitAge<0){const t=clamp(jumpAge/IMPACT),start=ground-headToBottom('success-up',0,sizeFor('success-up'),playerIndex);return {action:'success-up',elapsed:300*t,top:start+(contact-start)*(t*(1.15-.15*t))};}
+    if(correct){const peak=Math.max(248,contact-72);if(hitAge<WIN_FALL){const p=clamp(hitAge/WIN_RISE);return {action:'success-up',elapsed:300+hitAge,top:contact+(peak-contact)*(1-(1-p)*(1-p))};}const age=hitAge-WIN_FALL;if(age>=WIN_DROP)return {action:'idle',elapsed:age-WIN_DROP,bottom:661.6};const p=clamp(age/WIN_DROP),finish=ground-headToBottom('success-down',499,sizeFor('success-down'),playerIndex);return {action:'success-down',elapsed:age,top:peak+(finish-peak)*smooth(p)};}
+    // 缩放由动作资源配置统一提供，撞箱高度只由头部锚点决定。
+    if(hitAge<MISS_HOLD)return {action:'fail-up',elapsed:499,top:contact};
+    const age=Math.max(0,hitAge-MISS_HOLD);if(age+1e-7>=1000)return {action:'sad-idle',elapsed:Math.max(0,age-1000),bottom:662.234375};
     // 失败下落首帧直接抵达底栏上沿；十二帧以 12fps 原速播放。
-    const scale=0.96,deckTop=616;
-    return {action:'fail-down-quiz',elapsed:age,scale,bottom:deckTop+162.4*scale*2/256};
+    const deckTop=616, size=sizeFor('fail-down-quiz');
+    return {action:'fail-down-quiz',elapsed:age,bottom:deckTop+size*2/256};
   }
   function displayBird(game,i,now) {
     const el=game.blocks[i]?.el;if(!el||!game.answered[i])return null;
     const hit=effects.get(i),p=birdPose(el.offsetTop+el.offsetHeight,now-game.jumpAt[i],hit?now-hit.at:null,hit?.correct,i);
-    return {...p,bottom:p.bottom??p.top+headToBottom(p.action,p.elapsed,162.4*(i > 0 && ['success-down','fail-down','fail-down-quiz'].includes(p.action)?1:p.scale)*(BirdSequences.scale?.(i) ?? 1),i)};
+    return {...p,bottom:p.bottom??p.top+headToBottom(p.action,p.elapsed,162.4*(BirdSequences.scale?.(i,p.action) ?? 1),i)};
   }
   function drawBird(ctx,img,x,y,size,game,i,now) {
     const b=game.blocks[i],el=b?.el,hit=effects.get(i);if(!el||!game.answered[i]||(hit?.correct&&now>hit.at)){ctx.drawImage(img,x,y,size,size);return;}
@@ -4450,7 +4450,7 @@ const Game = {
         const hopLift = t >= timeline.jumpStart && t < timeline.jumpEnd ? Math.sin(Math.PI * hop) * 35 : 0;
         const landing = t < timeline.jumpStart ? 0 : t < timeline.jumpEnd ? (hop < .4 ? 0 : 45.6 * (hop - .4) / .6) : 45.6;
         // 进场末帧与待机头部宽度接近，使用同一倍率及脚底基准衔接。
-        const birdSize = 162.4 * (BirdSequences.scale?.(i) ?? 1);
+        const birdSize = 162.4 * (BirdSequences.scale?.(i, entering ? 'entrance' : 'idle') ?? 1);
         img.style.width = `${birdSize}px`;
         img.style.height = `${birdSize}px`;
         const baseBottom = entering ? 616 : 616 - hopLift + landing;
@@ -4635,12 +4635,12 @@ const Game = {
       const answered = !!this.answered?.[i] && this.jumpAt[i] >= 0;
       const correct = !!this.blocks[i]?.isCorrect;
       // 失落待机可见脚底比普通待机高一个源像素，补偿 162.4/256 舞台像素。
-      let action = this.gameMode === QUIZ_MODE && this.sadIdle?.[i] ? 'sad-idle' : 'idle', elapsed = action === 'sad-idle' ? Math.max(0, now - this.sadIdleAt[i]) : now, bottom = action === 'sad-idle' ? 662.234375 : 661.6, scale = 1;
+      let action = this.gameMode === QUIZ_MODE && this.sadIdle?.[i] ? 'sad-idle' : 'idle', elapsed = action === 'sad-idle' ? Math.max(0, now - this.sadIdleAt[i]) : now, bottom = action === 'sad-idle' ? 662.234375 : 661.6;
       if (this.gameMode === QUIZ_MODE && answered) {
         const pose = Wonder.displayBird(this, i, now);
         if (pose) {
           const image = BirdSequences.frame(pose.action, pose.elapsed, pose.action === 'idle' || pose.action === 'sad-idle', i);
-          const size = 162.4 * (i > 0 && ['success-down', 'fail-down', 'fail-down-quiz'].includes(pose.action) ? 1 : pose.scale) * (BirdSequences.scale?.(i) ?? 1);
+          const size = 162.4 * (BirdSequences.scale?.(i,pose.action) ?? 1);
           Wonder.drawBird(ctx, image, this.playerX(i) - size / 2, pose.bottom - size, size, this, i, now);
           return;
         }
@@ -4653,20 +4653,18 @@ const Game = {
         action = correct ? 'success-up' : 'fail-up';
         elapsed = jumping;
         bottom = start + (peak - start) * Math.min(1, jumping / riseTime);
-        scale = correct ? 1.04 : 1.33;
         if (this.state === 'SETTLE' && this.fallAt != null && now >= this.fallAt) {
           action = correct ? 'success-down' : 'fail-down';
           elapsed = now - this.fallAt;
           const fallStart = correct ? 345.96 : 563.5;
           const end = correct ? 662.6 : 663.6;
           const fallTime = correct ? 500 : 250;
-          // 下落起点单独配置，允许不同素材缩放下的锚点差异。
+          // 下落起点独立配置位置，不叠加缩放。
           bottom = fallStart + (end - fallStart) * Math.min(1, elapsed / fallTime);
-          scale = correct ? 1.04 : 1.24;
         }
       }
       const image = BirdSequences.frame(action, elapsed, action === 'idle' || action === 'sad-idle', i);
-      const size = 162.4 * scale * (BirdSequences.scale?.(i) ?? 1);
+      const size = 162.4 * (BirdSequences.scale?.(i,action) ?? 1);
       ctx.drawImage(image, this.playerX(i) - size / 2, bottom - size, size, size);
       return;
     }

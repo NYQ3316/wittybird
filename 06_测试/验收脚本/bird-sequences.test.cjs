@@ -62,6 +62,18 @@ test('按人数计算入局时间，结果阅读与动作并行', () => {
   assert.equal(api.settleAt(1000,[2500,5000]),5000);
   assert.equal(api.settleAt(1000,[3000]),4000);
 });
+test('同一角色动作使用单一全局倍率，下落回退与待机一致', () => {
+  const {api}=harness();
+  for(let role=0;role<4;role++) {
+    for(const action of Object.keys(specs)) {
+      const scale=api.scale(role,action);
+      assert.ok(Number.isFinite(scale) && scale>0, `${role}/${action}`);
+      for(const elapsed of [0,84,499,1000]) assert.equal(api.scale(role,action),scale,`${role}/${action}/${elapsed}`);
+    }
+    if(role>0) for(const action of ['success-down','fail-down','fail-down-quiz']) assert.equal(api.scale(role,action),api.scale(role,'idle'));
+  }
+  assert.equal(api.scale(1,'fail-up'),api.scale(1,'idle'));
+});
 test('加载共享缓存，失败可重试，最多并发八张，12fps 定格及循环', async () => {
   const fail='assets/characters/naonao-sequences/idle-12/frame_0000.png';
   const h=harness(fail); await assert.rejects(h.api.load()); await h.api.load();
