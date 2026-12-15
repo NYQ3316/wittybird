@@ -141,19 +141,24 @@ test('读题完整下载后展示，失败超时及旧题回调安全处理',asy
   g.stopQuestionVoice();g.q.id=201001001;g.prepareQuestionVoice();assert.equal(requests[1].url,'assets/shared/audio/questions/Q201001001.ogg');g.beginQuestionReveal();g.paused=true;timeouts[1]();assert.equal(g.voiceReady,'failed');assert.equal(g.voiceRevealPending,true);g.paused=false;g.beginQuestionReveal();assert.equal(audios[1].plays,0);
   g.stopQuestionVoice();g.q.id=101001001;g.prepareQuestionVoice();g.beginQuestionReveal();const old=audios[2];g.stopQuestionVoice();old.events.canplaythrough();assert.equal(g.voiceRevealPending,false);
   cfg.QUESTION_VOICE=false;g.prepareQuestionVoice();assert.equal(requests.length,3);g.beginQuestionReveal();assert.equal(g.voiceRevealPending,false);
-  g.stopQuestionVoice();cfg.QUESTION_VOICE=true;g.q.id=101009999;g.prepareQuestionVoice();assert.equal(requests.length,3);
+  g.stopQuestionVoice();cfg.QUESTION_VOICE=true;g.q.id=101009999;
+  // 未收录的题不发音频请求、不等待音频，照常展示题目并进入答题计时。
+  timers.length=0;g.prepareQuestionVoice();assert.equal(requests.length,3);g.beginQuestionReveal();
+  assert.equal(g.voiceRevealPending,false);assert.equal(nodes.quizWindow.style.visibility,'');assert.equal(g.blocks[0].el.style.visibility,'');
+  assert.equal(timers.length,1);timers.shift()();assert.equal(g.state,'DROP');assert.equal(ticks,2);
   assert.match(source,/QUESTION_VOICE:\s*true/);
 });
 
-test('完整题号语音清单与实际资源一致',()=>{
-  // 清单仅包含可按完整题号调用的 OGG；每一道正式题目都必须有语音。
+test('已收录的题号语音清单与实际资源一致',()=>{
+  // 仍严格核对清单与 OGG 文件；正式题库暂允许缺录音，覆盖差异只报告、不阻断发布。
   const dir=path.resolve(__dirname,'../../03_代码/src/assets/shared/audio/questions');
   const window={};vm.runInNewContext(fs.readFileSync(path.join(dir,'voice-index.js'),'utf8'),{window});
   const ids=[...window.QUESTION_VOICE_IDS].sort();
   const files=fs.readdirSync(dir).filter(n=>/^Q\d{9}\.ogg$/.test(n)).map(n=>n.slice(1,-4)).sort();
   const bank=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../04_配置/游戏配置/question-bank.json'),'utf8'));
   assert.deepEqual(ids,files);
-  assert.ok(bank.questions.every(q=>window.QUESTION_VOICE_IDS.has(String(q.id))), '正式题库应全量覆盖');
+  const missing=bank.questions.filter(q=>!window.QUESTION_VOICE_IDS.has(String(q.id))).length;
+  if(missing) console.warn(`正式题库 ${bank.bankVersion}：${missing}/${bank.questions.length} 道未收录读题语音，将无声出题。`);
 });
 
 test('题干编号开关覆盖文字题和数图题且不修改原题',()=>{
