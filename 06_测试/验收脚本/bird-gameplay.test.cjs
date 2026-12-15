@@ -7,20 +7,29 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.resolve(__dirname, '../../03_代码/src/index.html'), 'utf8');
 
-test('首发主界面隐藏冲顶并按三入口顺序导航',()=>{
+test('错题挑战替代冲顶并按四入口顺序导航',()=>{
   const ui=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
   const lobby=vm.runInNewContext(ui+';LakeLobby',{matchMedia:()=>({matches:false})});
-  const html=lobby.home([{name:'答题冲顶'},{name:'知识抢答'},{name:'升学挑战'},{name:'组队竞答'}]);
-  assert.deepEqual([...html.matchAll(/data-action="mode" data-index="(\d)" style="--x:(\d+)px"/g)].map(m=>[+m[1],+m[2]]),[[1,450],[2,960],[3,1470]]);
-  assert.doesNotMatch(html,/答题冲顶/);
+  const html=lobby.home([{name:'错题挑战'},{name:'知识抢答'},{name:'升学挑战'},{name:'组队竞答'}]);
+  assert.deepEqual([...html.matchAll(/data-action="mode" data-index="(\d)" style="--x:(\d+)px"/g)].map(m=>[+m[1],+m[2]]),[[0,270],[1,730],[2,1190],[3,1650]]);
+  assert.doesNotMatch(html,/答题冲顶/);assert.match(html,/错题挑战/);
   const indices=vm.runInNewContext(source.match(/const HOME_MODE_INDICES = \[[^\]]+\]/)[0]+';HOME_MODE_INDICES');
   const move=vm.runInNewContext(`({${method('move')}})`,{HOME_MODE_INDICES:indices}).move;
   const state={page:'home',mode:1,highlight(){}};
-  move.call(state,-1);assert.equal(state.mode,1);
+  move.call(state,-1);assert.equal(state.mode,0);
+  move.call(state,1);assert.equal(state.mode,1);
   move.call(state,1);assert.equal(state.mode,2);
   move.call(state,1);assert.equal(state.mode,3);
-  move.call(state,1);assert.equal(state.mode,3);
   move.call(state,-1);assert.equal(state.mode,2);
+});
+
+test('知识抢答只采集撞错和正确位未跳',()=>{
+  const events=[], element={classList:{add(){},remove(){},toggle(){}},parentElement:{classList:{toggle(){}}},appendChild(){},style:{}};
+  const context={QUIZ_MODE:1,ReviewStore:{create:()=>({collect:e=>events.push(e)})},localStorage:{},CFG:{SCORE_RIGHT:10,SCORE_WRONG:-5,FINAL_MULT:2},$:()=>element,document:{createElement:()=>({style:{},remove(){}})},GameAssets:{question:()=>''},Wonder:{start(){},landingMs:()=>0},Sfx:{right(){},wrong(){},combo(){},stopTimerLoop(){}},Math};
+  const methods=vm.runInNewContext(`({${method('applyAnswer')},${method('settle')}})`,context);
+  const g={...methods,P:3,state:'DROP',gameMode:1,q:{id:123},answered:[true,false,false],jumpAt:[0,0,0],blocks:[{el:element,val:'错',isCorrect:false},{el:element,val:'对',isCorrect:true},{el:element,val:'错2',isCorrect:false}],sadIdle:[false,false,false],sadIdleAt:[0,0,0],moods:['idle','idle','idle'],iconAt:[0,0,0],iconMood:['','',''],combo:[0,0,0],correctGot:[0,0,0],scores:[0,0,0],correctPos:[1],revealed:true,comboMult:()=>1,isSprint:()=>false,gameNow:()=>1000,gameTimeout(){},playerX:()=>0};
+  g.applyAnswer(0,false);g.settle();
+  assert.deepEqual(events.map(e=>[e.player,e.question,e.outcome,e.options[0]]),[[1,123,'wrong','错'],[2,123,'unanswered','对']]);
 });
 
 test('失落待机按席位保留并在下一次作答后更新',()=>{
@@ -451,7 +460,7 @@ test('知识抢答仅列出2至4人，组队竞答保留固定四人',()=>{
   const quiz={mode:1,current:()=> 'players'};
   assert.deepEqual(Array.from(api.options.call(quiz),x=>x[0]),[2,3,4]);
   assert.equal(api.modes[3].name,'组队竞答');assert.equal(api.modes[3].fixedPlayers,4);
-  assert.equal(api.modes[0].minPlayers,2);assert.equal(api.modes[2].fixedPlayers,1);
+  assert.equal(api.modes[0].name,'错题挑战');assert.equal(api.modes[2].fixedPlayers,1);
   const lobby=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
   assert.match(lobby,/组队竞答<span class="lake-ready-title-subtitle">/);assert.doesNotMatch(lobby,/合伙竞答/);
 });

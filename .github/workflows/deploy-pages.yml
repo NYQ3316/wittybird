@@ -41,6 +41,9 @@ jobs:
       - name: 运行角色动作回归测试
         run: npm run bird:test
 
+      - name: 运行错题挑战测试
+        run: npm run review:test
+
       - name: 运行题库门禁测试
         run: npm run bank:test
 

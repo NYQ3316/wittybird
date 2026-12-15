@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "review:test": "node --test 06_测试/验收脚本/review-store.test.cjs",
     "assets:test": "node 08_工具脚本/check-game-assets.mjs",
     "bird:test": "node --test 06_测试/验收脚本/bird-sequences.test.cjs 06_测试/验收脚本/bird-gameplay.test.cjs",
     "bank:build": "node 08_工具脚本/stage-game-bank.mjs",
