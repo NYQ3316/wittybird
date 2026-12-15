@@ -7,7 +7,7 @@ const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto
 });
 // 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
 WORKBENCH_INVENTORY?.catch(() => {});
-const LIVE_GAME = { version: '1.84', label: '网页 PC v1.84（本机试玩）', commit: '包含 PAGE-06 动作引导；实际部署状态以运行记录及原站为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+const LIVE_GAME = { version: '1.85', label: '网页 PC v1.85（本机试玩）', commit: '包含 PAGE-06 动作引导及原型字形校准；实际部署状态以运行记录及原站为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: LIVE_GAME.version,
@@ -107,7 +107,7 @@ const LIVE_LOBBY_UI = {
   'PAGE-03': 'v1.21 代码改用正式 PNG 年级卡及科目图标，最多四张完整卡片、焦点卡侧挂实际题库学科；配音未接入，线上验收待完成。',
   'PAGE-04': '知识抢答选择 2～4 人，默认 4 人；原冲顶入口已由错题挑战替代。',
   'PAGE-05': 'v1.34 使用正式 PNG；Q／R／U／P 按键模拟识别，约 1 秒锁定，再按撤回。知识抢答全员锁定后首次进入选科，重开直接进入对局；其他模式尚未接入对局。真实摄像与体感未接入。',
-  'PAGE-06': 'v1.84 增加标题下小鸟剪影跳跃撞击“选”字的动作引导，首次手动命中后收起；剪影取自 PAGE-06 动作引导原型并内嵌于页面脚本。保留 2～4 人选科和随机补齐规则，不新增试玩按钮；动态效果及真实体感待验。',
+  'PAGE-06': 'v1.85 使用原型内嵌的“选”字字体校准剪影触字；标题下小鸟循环跳跃，首次手动命中后收起。剪影与字体来自 PAGE-06 动作引导原型，保留 2～4 人选科和随机补齐规则，不新增试玩按钮；真实体感待验。',
   'PAGE-07': 'v1.67 知识抢答使用文字／图片木箱，答对碎开飘落、答错去饱和下坠；按各自撞击时间落地。v1.66 按完整题号加载清单内语音；线上动态和实际发声待验。',
   'PAGE-19': '知识抢答入局使用闹闹登场及待机序列；登场底部中心 Y 为 616、缩放 1.08，36 帧、12 fps。其余模式尚未接入对局；代码基线不等于线上验收。',
   'PAGE-11': '知识抢答重开保留题数、年级、人数及科目，只重做准备；返回恢复模式焦点。',

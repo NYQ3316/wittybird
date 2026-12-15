@@ -275,6 +275,15 @@ test('选科按实际人数补齐且只交接一次',()=>{
   }
 });
 
+test('选科引导采用原型选字字体并保留动画节拍',()=>{
+  const font=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/assets/ui/page-06/guide-select.woff2'));
+  assert.equal(font.subarray(0,4).toString(),'wOF2');
+  assert.match(source,/@font-face\{font-family:P06GuideSelect;[^}]*unicode-range:U\+9009/);
+  assert.match(source,/\.p06-title-hit \.p06-title-select\{font-family:P06GuideSelect/);
+  assert.match(source,/animation:p06-guide-hop 1\.92s infinite/);
+  assert.match(source,/animation:p06-guide-hit 1\.92s infinite/);
+});
+
 test('选科动作引导在手动命中后收起，未命中及重新进入保持引导',()=>{
   let now=1000;const stage={style:{},dataset:{},getBoundingClientRect:()=>({left:0,top:0,width:1920,height:1080})};
   const nodes=()=>({style:{},dataset:{},append(){},querySelector(s){return s==='.p06-stage'?stage:nodes();},set innerHTML(v){},set textContent(v){}});
