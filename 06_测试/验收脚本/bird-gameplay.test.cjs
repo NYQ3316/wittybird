@@ -62,6 +62,14 @@ test('结算同分占位、冠军队列固定并播放完才上榜',()=>{
   assert.equal(flow.state().phase,'board');assert.equal(flow.state().enabled,false);
   pending.shift()();assert.equal(flow.state().enabled,true);assert.equal(randomCalls,1);
 });
+test('失败庆祝小窗统一半身裁剪，聪聪乐乐使用各自图集',()=>{
+  const html=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/quiz-settlement.html'),'utf8');
+  assert.match(html,/\.finale-clap-media\{[^}]*clip-path:inset\(-110px -6px 0\)/);
+  assert.match(html,/\.reel:is\(\[data-reel="clap3"\],\[data-reel="clap4"\]\)\{[^}]*top:-70px;[^}]*scale\(1\.3\)/);
+  assert.match(html,/\[\[3,'congcong'\],\[4,'lele'\]\]/);
+  assert.match(html,/\['applause','clap'\]/);
+});
+
 test('结算覆盖不同人数、全零并列与单冠军',()=>{
   const html=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/quiz-settlement.html'),'utf8');
   const core=html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];

@@ -100,7 +100,7 @@ const RESOURCES = [
   {id:'MOTION-LAKE-COVER',name:'开场封面淡出',category:'motion',group:'页内动效',source:'v1.20 lake-lobby.js / lake-lobby.css',format:'程序动效',path:'../ui/lake-lobby.js',status:'程序表现待抽离',previewKind:'无独立预览',note:'封面退出为程序表现；不计角色动作，线上验收待核实。'},
   ...[
     ['UI-ROUND','知识抢答·开场与关卡过场','roundCard／rcMask','v1.16 开局与每跨 12 轮使用同一套暗场和关卡卡片；不是四模式的局前配置动效或升年级过场。'],
-    ['UI-FINALE','知识抢答·冠军登场表演','startFinale()／drawFinale()','v1.63 使用结算页面内嵌素材逐位播放冠军演出；并列随机一次排序，线上动态表现待验。'],
+    ['UI-FINALE','知识抢答·冠军登场表演','ui/quiz-settlement.html','结算演出中非冠军使用各自失败庆祝动作；聪聪、乐乐小窗以半身构图显示，遮住腿脚，保留拍手动作。动态及设备表现需另行核验。'],
     ['ANIM-RESULT-REVEAL','结算成绩区淡入／展开','startFinale()／skipFinale()／#result.dimmed','v1.16 知识抢答实现冠军表演淡出与小红花榜淡入；其他模式及颁证后展开成绩的接入尚未实现。']
   ].map(([id,name,method,note])=>({id,name,category:'motion',group:id==='ANIM-RESULT-REVEAL'?'页内动效':'过场',source:`${RESOURCE_GAME_BASE}：${method}`,format:'程序动画',path:'../index.html',status:'程序表现待抽离',previewKind:'无独立预览',note})),
   ...[

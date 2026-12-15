@@ -147,7 +147,8 @@
 .reel[data-reel="clapPipi"]{top:-64px}
 /* 新角色使用各自动作图集，固定倍率；视觉位置仍需实景复核。 */
 .reel:is([data-reel="win3"],[data-reel="win4"]){width:512px;height:512px;left:50%;top:310px;transform-origin:bottom center;transform:translateX(-50%) scale(1.05)}
-.reel:is([data-reel="clap3"],[data-reel="clap4"]){width:256px;height:256px;left:50%;top:-50px;transform-origin:top center;transform:translateX(-50%) scale(.9)}
+/* 两只失败庆祝素材是 256 方帧；放大到与皮皮相近的半身构图，下沿遮住腿脚。 */
+.reel:is([data-reel="clap3"],[data-reel="clap4"]){width:256px;height:256px;left:50%;top:-70px;transform-origin:top center;transform:translateX(-50%) scale(1.3)}
 .finale-clap::after{content:"";position:absolute;inset:-3px;pointer-events:none;background:var(--clap-skin) center/100% 100% no-repeat;clip-path:inset(calc(100% - 5px) 0 0);z-index:1}
 .palette-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 13px}
 .palette-controls button{display:inline-flex;align-items:center;gap:7px;min-height:36px;border:1px solid #526574;border-radius:7px;background:#263643;color:#edf3f6;padding:5px 12px;font-size:14px}
