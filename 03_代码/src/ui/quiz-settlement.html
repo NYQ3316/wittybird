@@ -615,7 +615,7 @@ function playFinale(s,complete,mount=layer){
   const usedReels=new Set([winName,...claps.map(node=>node.dataset.reel)]);
   const status=$('review-phase'),caption=mount===layer?`第 ${s.cursor+1} / ${s.winners.length} 轮 · `:`${s.champion.name}试播 · `;
   const labels={victory:'胜利亮相',focus:'聚光亮相 · 胜利动作继续',impact:'胜利定格',plates:'左下与右上挡板亮相',windows:'鼓掌窗入场',applause:'非冠军同步鼓掌'};
-  let elapsed=0,last=null,lastBeat='',lastTiming='',focusShownAt=null,appliedOffset=null,coveredFar=null;
+  let elapsed=0,last=null,lastBeat='',lastTiming='',focusShownAt=null,appliedOffset=null,coveredFar=null,audioStarted=false;
   const infoItems=root.querySelectorAll('.champ-copy > *');
   const css=(key,value)=>root.style.setProperty(key,value);
   const tick=now=>{
@@ -623,6 +623,7 @@ function playFinale(s,complete,mount=layer){
     if(document.hidden){last=null;reelRaf=0;return;}
     // 解码尚未完成时先保留立绘；避免把实际还没显示的素材计入播放时长。
     const prepared=farState!=='loading'&&freezeState!=='loading'&&platformState!=='loading'&&(winName!=='winPipi'||reduce||ringState!=='loading')&&Array.from(usedReels).every(name=>reelCache[name].state!=='loading');
+    if(prepared&&!audioStarted&&mount===layer){audioStarted=true;window.parent.GameAudio?.effect('champion');}
     if(prepared&&last!==null)elapsed+=Math.min(66,Math.max(0,now-last));
     last=prepared?now:null;
     const selectedOffset=focusOffsetFor(s.champion.id);
@@ -752,7 +753,7 @@ function playBoardReveal(s,complete){
   const flowers=cards.map(card=>[...card.querySelectorAll('.rank-flower')]);
   const beat=boardCue(s.rows,flowers.map(group=>group.length)),b=BOARD_BEAT;
   const animations=[];
-  let raf=0,deadline=0,finished=false,lastNumberAt=-Infinity,scoreLocked=false;
+  let raf=0,deadline=0,finished=false,lastNumberAt=-Infinity,scoreLocked=false,nextCardSound=0,scoreSound=false;
   const isCurrent=()=>root===layer.firstElementChild&&curr.phase==='board'&&curr.rows===s.rows;
   // 所有关键帧与滚分共用文档时钟；切后台不重新开演，也不延后解锁。
   const timelineStart=document.timeline?.currentTime;
@@ -776,6 +777,7 @@ function playBoardReveal(s,complete){
     if(finished)return;
     if(!isCurrent())return finish();
     const elapsed=now-startedAt;
+    let cue=false;while(nextCardSound<beat.cards.length&&elapsed>=beat.cards[nextCardSound].flipAt){cue=true;nextCardSound++;}if(!scoreSound&&elapsed>=beat.scoreAt){cue=true;scoreSound=true;}if(cue&&!document.hidden)window.parent.GameAudio?.effect('score');
     if(elapsed>=beat.end)return finish();
     if(!scoreLocked&&elapsed>=beat.scoreDone){
       points.forEach((node,i)=>{node.textContent=score(s.rows[i].score);});scoreLocked=true;
@@ -795,7 +797,7 @@ function playBoardReveal(s,complete){
     cancelAnimationFrame(raf);
     if(!document.hidden)tick(document.timeline?.currentTime??performance.now());
   }
-  if(reduce||typeof root.animate!=='function')return finish();
+  if(reduce||typeof root.animate!=='function'){window.parent.GameAudio?.effect('score');return finish();}
   points.forEach((node,i)=>{if(Number.isSafeInteger(s.rows[i].score))node.textContent='0';});
   cards.forEach((card,i)=>{
     const angle=i<(cards.length-1)/2?-56:56;
@@ -982,6 +984,7 @@ layer.addEventListener('click',event=>{
   const btn=event.target.closest('button[data-action]');if(!btn||btn.disabled)return;
   // 榜单操作交由宿主，沿用正式游戏的重开和返回流程。
   const actions={again:()=>parent.postMessage({type:'wittybird-settlement',action:'again'},location.origin),back:()=>parent.postMessage({type:'wittybird-settlement',action:'back'},location.origin)};
+  if(btn.dataset.action==='again')window.parent.GameAudio?.effect('confirm');
   actions[btn.dataset.action]?.();
 });
 // 左右键只在可操作的成绩板内切换焦点；其他表演阶段无快捷键。
@@ -1005,7 +1008,7 @@ window.addEventListener('message',event=>{
 document.addEventListener('keydown',event=>{
   if(curr.phase!=='board'||!curr.enabled)return;
   if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
-    event.preventDefault();layer.querySelector(event.key==='ArrowLeft'?'[data-action="again"]':'[data-action="back"]')?.focus({preventScroll:true});
+    event.preventDefault();const target=layer.querySelector(event.key==='ArrowLeft'?'[data-action="again"]':'[data-action="back"]');if(target&&target!==document.activeElement)window.parent.GameAudio?.effect('move');target?.focus({preventScroll:true});
   }else if(event.key==='Enter'&&!event.repeat){
     event.preventDefault();(document.activeElement?.matches('[data-action="back"]')?document.activeElement:layer.querySelector('[data-action="again"]'))?.click();
   }

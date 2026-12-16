@@ -46,13 +46,13 @@ window.Page06Selection = class {
   // 中央等待队列按席位顺序平滑重排。
   slotX(slot,now) {const t=Math.max(0,Math.min(1,(now-slot.at)/300));return slot.from+(slot.to-slot.from)*(t*t*(3-2*t));}
   reflow(now) {const list=this.caught.map((v,i)=>v?i:-1).filter(i=>i>=0),old=this.slots;this.slots=Array(this.count).fill(null);list.forEach((i,rank)=>{const to=960+(rank-(list.length-1)/2)*232;this.slots[i]={from:old[i]?this.slotX(old[i],now):to,to,at:now};});}
-  jump(i) {if(this.phase!=='playing'||this.confirming||i<0||i>=this.count)return;const now=performance.now();this.resolve(now);if(this.phase==='playing'&&!this.picks[i]&&!this.jumps[i])this.jumps[i]={at:now,checked:false};}
+  jump(i) {if(this.phase!=='playing'||this.confirming||i<0||i>=this.count)return;const now=performance.now();this.resolve(now);if(this.phase==='playing'&&!this.picks[i]&&!this.jumps[i]){this.jumps[i]={at:now,checked:false};window.GameAudio?.effect('confirm');}}
   confirm() {if(this.phase!=='playing'||this.confirming)return;this.confirming=true;this.resolve(performance.now());}
   // 已起跳玩家先完成撞击，再按未占用科目无放回补齐。
   resolve(now) {
     if(this.phase!=='playing')return;
     const due=this.jumps.map((j,i)=>j&&!j.checked&&j.at+174<=now?{j,i}:null).filter(Boolean).sort((a,b)=>a.j.at-b.j.at||a.i-b.i);
-    for(const {j,i} of due){j.checked=true;const at=j.at+174;this.advance(at-this.startAt);const hit=this.target(i,at);if(hit&&!this.picks[i]){this.picks[i]={subject:hit.id,source:'manual'};this.caught[i]={...hit,at,y:this.top};this.entries[hit.index]=null;this.reflow(at);}}
+    for(const {j,i} of due){j.checked=true;const at=j.at+174;this.advance(at-this.startAt);const hit=this.target(i,at);if(hit&&!this.picks[i]){this.picks[i]={subject:hit.id,source:'manual'};this.caught[i]={...hit,at,y:this.top};this.entries[hit.index]=null;this.reflow(at);}else if(!hit){window.GameAudio?.effect('miss');}}
     this.jumps.forEach((j,i)=>{if(j&&j.checked&&now>=j.at+410)this.jumps[i]=null;});
     if(this.confirming&&!this.completedPicks&&!this.jumps.some(j=>j&&!j.checked)){
       const used=this.picks.filter(Boolean),pool=this.ids.filter(id=>!used.some(p=>p.subject===id));

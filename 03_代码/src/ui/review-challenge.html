@@ -152,6 +152,7 @@ function show(next){screen=next;screens.forEach(id=>$(id).hidden=id!==next);cont
 function focusElement(id){$(id).focus({preventScroll:true});}
 function controls(){const verify=screen==='verify'&&phase==='verify-ready';verifyControls.forEach(b=>b.disabled=!verify);const playable=screen==='quiz'&&phase==='answer';$('jump').disabled=!playable||side===null;$('timeout').disabled=!playable;$('exit').disabled=screen!=='quiz';answers.forEach(b=>b.disabled=!playable);}
 function openPlayers(preferred=lastPlayer){
+  window.parent.GameAudio?.track('lobby');
   stopTimers();phase='';player=null;
   const playable=records.filter(r=>ReviewStore.generate(r,realBank.get(r.question),()=>0));
   const rows=ReviewRules.roster(playable),list=$('player-list');list.replaceChildren();$('empty').hidden=rows.length>0;list.hidden=!rows.length;let target=null;
@@ -166,25 +167,26 @@ function openPlayers(preferred=lastPlayer){
 }
 function openVerify(id){stopTimers();player=id;lastPlayer=id;phase='verify-ready';$('verify-avatar').src=portraits[demos.indexOf(id)];const status=$('identity-status');status.classList.remove('error');status.textContent='本机试玩：模拟身份核对';$('recheck').hidden=true;show('verify');focusElement('verify-title');}
 function verify(test){if(screen!=='verify'||phase!=='verify-ready')return;phase='verifying';$('identity-status').textContent='核对中…';controls();const token=generation;pending=setTimeout(()=>{if(token!==generation)return;if(test==='match'){startRound();return;}phase='verify-error';const status=$('identity-status');status.textContent=test==='mismatch'?'身份不一致':'识别失败';status.classList.add('error');$('recheck').hidden=false;controls();focusElement('recheck');},500);}
-function startRound(){stopTimers();records=store.read();queue=ReviewRules.shuffle(records.filter(r=>r.player===player)).map(r=>ReviewStore.generate(r,realBank.get(r.question))).filter(Boolean);if(!queue.length){openPlayers();return;}index=0;roundMarks=[];show('quiz');startQuestion();}
+function startRound(){window.parent.GameAudio?.effect('ready');window.parent.GameAudio?.track('quiz');stopTimers();records=store.read();queue=ReviewRules.shuffle(records.filter(r=>r.player===player)).map(r=>ReviewStore.generate(r,realBank.get(r.question))).filter(Boolean);if(!queue.length){openPlayers();return;}index=0;roundMarks=[];show('quiz');startQuestion();}
 function updateMeter(){const left=Math.max(0,deadline-performance.now());$('meter').style.setProperty('--time',left/DEMO_MS);if(!left)beginAnswer('timeout');}
 function startQuestion(){
+  window.parent.GameAudio?.effect('question');
   stopTimers();phase='answer';side=null;const q=queue[index];$('prompt').textContent=q.text;$('prompt').classList.toggle('long',q.text.length>19);$('progress').textContent=`第 ${index+1} 题 / 共 ${queue.length} 题`;
   const imageFor = id => window.parent.reviewQuestionImages?.get(id);
   if(q.stemImage && imageFor(q.stemImage)) for(let n=0;n<Math.min(q.stemImageCount,10);n++){const img=new Image();img.className='review-question-image';img.alt='题目图片';img.src=imageFor(q.stemImage);$('prompt').prepend(img);}
   answers.forEach((b,i)=>{b.replaceChildren();if(q.images[i] && imageFor(q.images[i])){const img=new Image();img.src=imageFor(q.images[i]);img.alt='图片选项';b.append(img);}if(!q.imageOnly)b.append(document.createTextNode(q.labels[i]));b.classList.toggle('long',q.labels[i].length>4);b.setAttribute('aria-pressed','false');});const lane=$('lane');delete lane.dataset.side;lane.classList.remove('jump');
   $('message').className='quizfoot';$('message').textContent='';deadline=performance.now()+DEMO_MS;updateMeter();ticker=setInterval(updateMeter,50);controls();focusElement('stage');
 }
-function selectSide(i){if(screen!=='quiz'||phase!=='answer')return;side=i;answers.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));$('lane').dataset.side=String(i);controls();focusElement('stage');}
+function selectSide(i){if(screen!=='quiz'||phase!=='answer')return;window.parent.GameAudio?.effect('move');side=i;answers.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));$('lane').dataset.side=String(i);controls();focusElement('stage');}
 function beginAnswer(kind){
   if(screen!=='quiz'||phase!=='answer')return;
   if(performance.now()>=deadline)kind='timeout';if(kind!=='timeout'&&side===null)return;
   clearInterval(ticker);ticker=0;phase='committing';controls();const token=generation;
   if(kind==='timeout'){$('meter').style.setProperty('--time',0);resolve('timeout',token);return;}
-  const outcome=side===queue[index].correctIndex?'correct':'wrong';$('lane').classList.add('jump');pending=setTimeout(()=>resolve(outcome,token),reduced.matches?0:HIT_MS);
+  const outcome=side===queue[index].correctIndex?'correct':'wrong';if(window.parent!==window)window.parent.teamJumpSound?.();$('lane').classList.add('jump');pending=setTimeout(()=>resolve(outcome,token),reduced.matches?0:HIT_MS);
 }
 function resolve(outcome,token){
-  if(token!==generation||phase!=='committing')return;phase='feedback';const correct=outcome==='correct';
+  if(token!==generation||phase!=='committing')return;window.parent.GameAudio?.effect(outcome==='timeout'?'timeup':outcome==='correct'?'correct':'incorrect');phase='feedback';const correct=outcome==='correct';
   roundMarks.push(outcome);if(correct){try{store.clear(player,queue[index].id);records=store.read();}catch(error){phase='error';$('message').textContent='保存失败，请检查浏览器存储空间';console.error(error);return;}}
   const message=$('message');message.className='quizfoot '+(correct?'good':'warn');message.textContent=correct?'已消除':'未答对';
   pending=setTimeout(()=>{if(token!==generation)return;index++;if(index<queue.length)startQuestion();else showResult();},FEEDBACK_MS);
@@ -210,7 +212,7 @@ function showResult(){
     return {cell,mark,label,correct};
   });
   $('continue').hidden=!left;show('summary');focusElement(left?'continue':'result-back');grid.scrollTop=0;grid.tabIndex=grid.scrollHeight>grid.clientHeight?0:-1;
-  const seal=()=>{if(token!==generation)return;if(!counted)displayCount();stamp.textContent=left?`剩余 ${left} 道`:'错题清零';stamp.hidden=false;};
+  const seal=()=>{if(token!==generation)return;if(!counted)displayCount();stamp.textContent=left?`剩余 ${left} 道`:'错题清零';stamp.hidden=false;window.parent.GameAudio?.effect('score');};
   const reveal=({mark,label,correct})=>{mark.hidden=false;label.hidden=false;if(correct){counted++;displayCount();}};
   if(reduced.matches||!entries.length){entries.forEach(reveal);seal();return;}
   // 先让玩家看见整张空白记录，再逐格批改；长记录只跟动本内视口。
@@ -244,15 +246,17 @@ $('jump').onclick=()=>beginAnswer('submit');$('timeout').onclick=()=>beginAnswer
 $('reset').onclick=()=>{records=sampleRecords();lastPlayer=null;openPlayers();};
 $('test-empty').onclick=()=>{records=[];lastPlayer=null;openPlayers();};
 $('long-sample').onclick=()=>{records=sampleRecords();lastPlayer=null;Object.keys(longBank).forEach((question,i)=>ReviewRules.collect(records,{player:demos[0],question,source:'school',options:['a','b'],outcome:'wrong',at:20+i}));openPlayers();};
+window.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('.answer'))window.parent.GameAudio?.effect('confirm');},true);
 window.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
-  if(e.key==='Escape'){e.preventDefault();if(screen==='players') window.parent.postMessage({type:'review-close'},location.origin);else openPlayers();return;}
+  if(e.key==='Escape'){window.parent.GameAudio?.effect('back');e.preventDefault();if(screen==='players') window.parent.postMessage({type:'review-close'},location.origin);else openPlayers();return;}
   if(screen==='players'&&stage.contains(document.activeElement)&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){
+    window.parent.GameAudio?.effect('move');
     const buttons=[...$('player-list').querySelectorAll('button')];if(!buttons.length)return;const i=buttons.indexOf(document.activeElement),next=i<0?0:Math.max(0,Math.min(buttons.length-1,i+(['ArrowDown','ArrowRight'].includes(e.key)?1:-1)));e.preventDefault();buttons[next].focus({preventScroll:true});buttons[next].scrollIntoView({block:'nearest'});return;
   }
   if(screen==='summary'&&['ArrowLeft','ArrowRight'].includes(e.key)){
     const actions=[$('continue'),$('result-back')].filter(b=>!b.hidden),i=actions.indexOf(document.activeElement);
-    if(i!==-1){e.preventDefault();actions[Math.max(0,Math.min(actions.length-1,i+(e.key==='ArrowRight'?1:-1)))].focus({preventScroll:true});return;}
+    if(i!==-1){e.preventDefault();const next=Math.max(0,Math.min(actions.length-1,i+(e.key==='ArrowRight'?1:-1)));if(next!==i)window.parent.GameAudio?.effect('move');actions[next].focus({preventScroll:true});return;}
   }
   if(screen==='summary'&&['ArrowUp','ArrowDown'].includes(e.key)&&stage.contains(document.activeElement)&&$('record-grid').tabIndex===0){e.preventDefault();$('record-grid').scrollBy({top:e.key==='ArrowDown'?162:-162});return;}
   if(screen!=='quiz'||phase!=='answer'||!stage.contains(document.activeElement))return;

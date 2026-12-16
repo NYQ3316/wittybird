@@ -41,6 +41,12 @@ jobs:
       - name: 运行角色动作回归测试
         run: npm run bird:test
 
+      - name: 运行音频回归测试
+        run: npm run audio:test
+
+      - name: 运行组队玩法回归测试
+        run: npm run team:test
+
       - name: 运行错题挑战测试
         run: npm run review:test
 

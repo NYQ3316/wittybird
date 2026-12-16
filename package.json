@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "audio:test": "node --test 06_测试/验收脚本/game-audio.test.cjs",
+    "team:test": "node --test 06_测试/验收脚本/team-gameplay.test.cjs",
     "review:test": "node --test 06_测试/验收脚本/review-store.test.cjs",
     "assets:test": "node 08_工具脚本/check-game-assets.mjs",
     "bird:test": "node --test 06_测试/验收脚本/bird-sequences.test.cjs 06_测试/验收脚本/bird-gameplay.test.cjs",

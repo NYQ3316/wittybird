@@ -7,7 +7,7 @@ const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto
 });
 // 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
 WORKBENCH_INVENTORY?.catch(() => {});
-const LIVE_GAME = { version: '1.92', label: '网页 PC v1.92（本机试玩）', commit: 'PAGE-19 进场节奏参数与落位待机衔接；部署状态以运行记录及原站为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+const LIVE_GAME = { version: '1.93', label: '网页 PC v1.93（线上待验）', commit: '组队玩法与音乐音效接入；完整对局、试听和线上核验待完成', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: LIVE_GAME.version,
@@ -119,11 +119,11 @@ const UI_PAGE_OVERVIEW = [
   { id: 'PAGE-02', title: '题目数量选择', type: '配置页', modes: '知识抢答', status: '已存在', preview: 'options', path: '确认知识抢答 → 选择题数 → 起始年级', note: '独立配置页；不设计题量不足提示或自动降档。', source: `${UI_SOURCES.setup} §3.1` },
   { id: 'PAGE-03', title: '起始年级选择', type: '配置页', modes: '四模式共用', status: '已存在', preview: 'grades', path: '进入年级配置 → 确认 → 按模式到人数选择或体感准备', note: '年级卡及科目图标使用正式 PNG，代码接入线上待验收；正式配音开关仍待做。', source: `${UI_SOURCES.setup} §3.3；${UI_SOURCES.school} §3.1；${UI_SOURCES.questions} §4` },
   { id: 'PAGE-04', title: '人数选择', type: '配置页', modes: '冲顶、知识抢答', status: '已存在', preview: 'players', path: '确认起始年级 → 确认人数 → 体感准备', note: '升学固定一人，合伙固定四人，均不经过人数选择页。', source: `${UI_SOURCES.setup} §3.5` },
-  { id: 'PAGE-05', title: '体感准备', type: '独立页面', modes: '四模式共用', status: '已存在', preview: 'ready', path: '最后一个配置页 → 按键模拟识别 → 约 1 秒锁定 → 知识抢答首次选科／重开进局', note: '知识抢答恢复原有跳转；其他模式对局尚未接入。真机摄像与体感待移植。不设分队或角色选择页。', source: `${UI_SOURCES.setup} §4–7` },
+  { id: 'PAGE-05', title: '体感准备', type: '独立页面', modes: '四模式共用', status: '已存在', preview: 'ready', path: '最后一个配置页 → 按键模拟识别 → 约 1 秒锁定 → 知识抢答选科／重开进局或组队对局', note: '知识抢答与组队竞答已接准备后的交接；真实摄像与体感待移植，组队完整流程待线上验证。不设分队或角色选择页。', source: `${UI_SOURCES.setup} §4–7` },
   { id: 'PAGE-06', title: '体感选科', type: '互动场景', modes: '知识抢答', status: '部分存在', preview: 'subjects', path: '知识抢答首次全员锁定 → 跳跃选科 → 结果 → 共用入场', note: 'v1.68 调整选科及角色纵向坐标并替换语文选中箱；无人手选随机同科，部分手选无放回补齐，全员手选自动结算。真实摄像及体感待验；旧预览不代表当前画面。', source: 'f90efe5；游戏版本更新工作台交接表 v1.62' },
   { id: 'PAGE-07', title: '知识抢答对局', type: '游戏场景', modes: '知识抢答', status: '已存在', preview: 'game', path: '开局或换关 → 出题／作答／揭晓 → 下一题、换关或冠军表演', note: '题干栏可显示文字；配图题在题干下方预留独立大图区，按比例完整显示，不挤占计时和答案区。答案使用文字或图片木箱；v1.67 答对碎开飘落、答错原箱去饱和下坠。需求要求题目出现后自动播一次预录题干音频并计入计时，不提供重播；v1.87 优先加载题号专属语音，未收录时播放通用“请看题目作答”；音频加载失败或超时则无声出题。题干与答案同步入场，到位后按题目阅读量计算作答时间，并有答题结果反馈。线上实际读题及语音内容待核验。', source: `${UI_SOURCES.quiz} §2、§6–7；${UI_SOURCES.questions} §3–4、§6–7；${UI_SOURCES.base} DROP/SETTLE` },
   { id: 'PAGE-08', title: '冲顶大战对局', type: '游戏场景', modes: '答题冲顶', status: '缺失', preview: 'summit', path: '台阶答题 → 同题全员落稳后判胜 → 下一题或胜负表演', note: '含台阶、全员同屏镜头、级数、起步引导及距目标 2／1 级提示。同题多人达标并列第一，不按跳跃先后或识别速度分胜负。', source: `${UI_SOURCES.summit} §4–5、§7–9；${UI_SOURCES.end} §5.2` },
-  { id: 'PAGE-09', title: '组队竞答对局', type: '游戏场景', modes: '组队竞答', status: '缺失', preview: 'teams', path: '四人准备完成 → 同题统一结算 → 下一题、决胜提示或胜负表演', note: '生命、拳头、抵消、救援复活、掉落和持续决胜标识是页内状态。第 25 题起正常未撞掉的正确方块可掉落伤人；识别断流按共用稿不撞不受伤。', source: `${UI_SOURCES.teams} §5–7、§9–12；${UI_SOURCES.end} 第四节「体感断流」` },
+  { id: 'PAGE-09', title: '组队竞答对局', type: '游戏场景', modes: '组队竞答', status: '部分存在', preview: 'teams', path: '四人准备完成 → 同题统一结算 → 下一题、决胜提示或胜负表演', note: '已按 PAGE-09 接入组队规则及音频，完整对局、混音与线上交互待验证；图片题暂不纳入组队题池，真实体感断流处理待移植。', source: `${UI_SOURCES.teams} §5–7、§9–12；${UI_SOURCES.end} 第四节「体感断流」` },
   { id: 'PAGE-10', title: '普通年级挑战', type: '游戏场景', modes: '升学挑战', status: '缺失', preview: 'progress', path: '年级准备 → 答题揭晓 → 下一题／升年级／考试／止步结算', note: '进度上限按年级从 10 增至 25 格，新年级进度归 0。答对 +1、答错或超时 −1；1→0 仍继续，扣前为 0 再答错或超时止步。', source: `${UI_SOURCES.school} §4–6、§8` },
   { id: 'PAGE-11', title: '知识抢答结算 · 小红花榜', type: '结果页', modes: '知识抢答', status: '部分存在', preview: 'results', path: '冠军表演结束 → 小红花榜 → 重新准备或返回主界面', note: 'v1.69 接入结算 v0.8；同分同名次，后续名次按占位计算。v1.70 修复头像加载失败回退；线上完整对局及重开返回待验，旧快照不是当前界面。', source: `${UI_SOURCES.end} §2、§5.1；${LIVE_GAME.label} #result` },
   { id: 'PAGE-12', title: '暂停菜单', type: '覆盖层', modes: '四模式共用', status: '部分存在', preview: 'pause', path: '局内按 Esc → 回到游戏或退出游戏', note: 'v1.60 知识抢答对局入场、出题、答题及换题支持暂停，默认选中回到游戏；主机按键和其他模式待移植或接入。', source: `${UI_SOURCES.end} 第四节「主动暂停」；1737475` },
