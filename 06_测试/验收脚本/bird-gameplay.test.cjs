@@ -254,7 +254,7 @@ test('选科按实际人数补齐且只交接一次',()=>{
   for(const count of [2,3,4]){
     const results=[],game=new context.window.Page06Selection(root,['chinese','math','science','morals','extra'],count,x=>results.push(x));
     game.confirm();assert.equal(game.picks.length,count);assert.equal(new Set(game.picks.map(p=>p.subject)).size,1);
-    now+=3360;game.tick(now);game.tick(now+1);assert.equal(results.length,1);assert.equal(results[0].length,count);
+    now+=1999;game.tick(now);assert.equal(results.length,0);now+=1;game.tick(now);game.tick(now+1);assert.equal(results.length,1);assert.equal(results[0].length,count);
     const partial=new context.window.Page06Selection(root,['chinese','math','science','morals','extra'],count,()=>{});
     partial.picks[0]={subject:'chinese',source:'manual'};partial.confirm();assert.equal(partial.picks[0].subject,'chinese');assert.equal(new Set(partial.picks.map(p=>p.subject)).size,count);
     assert.throws(()=>new context.window.Page06Selection(root,['chinese'],count,()=>{}),/科目不足/);
@@ -273,6 +273,23 @@ test('选科按实际人数补齐且只交接一次',()=>{
     now+=570;allManual.tick(now);assert.equal(allManual.phase,'result');
     assert.equal(allManual.picks.filter(p=>p.source==='manual').length,count);
   }
+});
+
+test('选科交接立即显示游戏画面，素材未就绪不启动开场，失败可返回',async()=>{
+  const start=source.slice(source.indexOf('  async start(P, mode) {'),source.indexOf('\n  /* ---------- 建立玩家分数牌',source.indexOf('  async start(P, mode) {'))).trim().replace(/,$/,'');
+  const nodes=Object.fromEntries(['ui','menu','result'].map(id=>[id,{style:{}}]));
+  let resolveLoad,rejectLoad,alerts=0;
+  const pending=new Promise((resolve,reject)=>{resolveLoad=resolve;rejectLoad=reject;});
+  const context={QUIZ_MODE:1,$:id=>nodes[id],BirdSequences:{load:()=>pending},loadQuizFont:()=>Promise.resolve(),loadGameplayBackground:()=>Promise.resolve(),Wonder:{load:()=>Promise.resolve()},console:{error(){}},alert:()=>alerts++};
+  const run=vm.runInNewContext(`({${start}}).start`,context);
+  const game={state:'MENU',toMenu(){this.state='MENU';}};
+  const waiting=run.call(game,2,1);
+  assert.equal(game.state,'LOADING');assert.equal(nodes.menu.style.display,'none');assert.equal(nodes.ui.style.visibility,'hidden');
+  game._startId++;game.state='MENU';resolveLoad();await waiting;assert.equal(game.state,'MENU');
+  let rejectSecond;context.BirdSequences.load=()=>new Promise((_,reject)=>{rejectSecond=reject;});
+  const failed=run.call(game,2,1);rejectSecond(new Error('offline'));await failed;
+  assert.equal(game.state,'MENU');assert.equal(nodes.ui.style.visibility,'');assert.equal(alerts,1);
+  assert.match(source,/Promise\.all\(\[BirdSequences\.load\(\), loadQuizFont\(\), loadGameplayBackground\(\), Wonder\.load\(\)\]\)\.catch/);
 });
 
 test('选科引导采用原型选字字体并保留动画节拍',()=>{

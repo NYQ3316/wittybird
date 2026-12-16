@@ -83,5 +83,5 @@ window.Page06Selection = class {
     this.stage.dataset.guide=String(this.phase==='playing'&&!this.picks.some(p=>p&&p.source==='manual'));
   }
   // 宿主帧循环驱动；阅读结束后只交接一次。
-  tick(now) {this.resolve(now);this.paint(now);if(this.phase==='result'&&now>=this.ending.at+660+2700){this.phase='finished';this.done(this.picks.map(p=>p.subject));}}
+  tick(now) {this.resolve(now);this.paint(now);if(this.phase==='result'&&now>=this.ending.at+2000){this.phase='finished';this.done(this.picks.map(p=>p.subject));}}
 };

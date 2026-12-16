@@ -445,7 +445,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
 <script src="./ui/review-store.js?v=1"></script>
 <script src="./ui/lake-lobby.js?v=1.83"></script>
-<script src="./ui/page06-selection.js?v=1.84"></script>
+<script src="./ui/page06-selection.js?v=1.86"></script>
 <script src="./ui/bird-sequences.js?v=1.81"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
 <script>
@@ -1719,7 +1719,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.85',         // 选科引导原型字形校准
+  VERSION: '1.86',         // 选科结果展示两秒后切入游戏画面
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -2661,6 +2661,8 @@ const Lobby = {
 
   // PAGE-06 正式选科实例沿用局前输入与帧循环。
   beginSubjects() {
+    // 选科期间预取对局资源；失败留给正式入局时的统一处理与重试。
+    Promise.all([BirdSequences.load(), loadQuizFont(), loadGameplayBackground(), Wonder.load()]).catch(error => console.warn('对局素材预加载未完成', error));
     this.page = 'subjects';
     const ids = this.available(this.config().grade);
     if (ids.length < this.config().players) {
@@ -3194,9 +3196,14 @@ const Game = {
     // 素材全部就绪后再启动时间轴，避免登场缺帧或提前计时。
     const startId = this._startId = (this._startId || 0) + 1;
     this.state = 'LOADING';
+    // 到点立即离开选科页；未准备好的画面元素先隐藏，不提前启动开场时间轴。
+    $('ui').style.visibility = 'hidden';
+    $('menu').style.display = 'none';
+    $('result').style.display = 'none';
     try { await Promise.all([BirdSequences.load(), loadQuizFont(), loadGameplayBackground(), ...(mode === QUIZ_MODE ? [Wonder.load()] : [])]); }
     catch (error) {
       if (this._startId === startId) {
+        $('ui').style.visibility = '';
         console.error(error);
         this.toMenu();
         alert('对局素材加载失败，请检查网络后重新开始。');
@@ -3294,6 +3301,7 @@ const Game = {
     $('result').style.display = 'none';
     this.buildPlayers();
     this.nextRound();
+    $('ui').style.visibility = '';
   },
 
   /* ---------- 建立玩家分数牌与按键提示 ---------- */
@@ -4425,6 +4433,7 @@ const Game = {
 
   /* ---------- 返回菜单 ---------- */
   toMenu(keepSettlement = false) {
+    $('ui').style.visibility = '';
     Wonder.clear();
     this.discardPause();
     this._startId = (this._startId || 0) + 1;
