@@ -74,10 +74,11 @@ const BirdSequences = (() => {
   }
   function opening(count) {
     if (!Number.isInteger(count) || count < 1 || count > 4) throw new RangeError('人数须为1至4');
-    const entranceStarts = Array.from({length: count}, (_, index) => 3350 + index * 350);
+    const rollStart = 350, rollEnd = rollStart + 2000;
+    const entranceStarts = Array.from({length: count}, (_, index) => rollEnd + index * 200);
     const jumpStart = entranceStarts[count - 1] + 3000;
-    const jumpEnd = jumpStart + 450;
-    return {rollStart: 350, rollEnd: 3350, entranceStarts, jumpStart, jumpEnd, revealAt: jumpEnd + 1200};
+    const jumpEnd = jumpStart + 200;
+    return {rollStart, rollEnd, entranceStarts, jumpStart, jumpEnd, revealAt: jumpEnd + 1200};
   }
   // 结果阅读和起跳表演并行，所有表演完成后统一下落。
   function settleAt(end, jumpEnds) {

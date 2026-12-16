@@ -7,7 +7,7 @@ const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto
 });
 // 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
 WORKBENCH_INVENTORY?.catch(() => {});
-const LIVE_GAME = { version: '1.91', label: '网页 PC v1.91（本机试玩）', commit: '校准聪聪、乐乐登场倍率和待机衔接；部署状态以运行记录及原站为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+const LIVE_GAME = { version: '1.92', label: '网页 PC v1.92（本机试玩）', commit: 'PAGE-19 进场节奏参数与落位待机衔接；部署状态以运行记录及原站为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: LIVE_GAME.version,
@@ -109,7 +109,7 @@ const LIVE_LOBBY_UI = {
   'PAGE-05': 'v1.90 取景框内叠加模拟画面、举手剪影填充及准备角色；Q／R／U／P 模拟入场、重复按键撤销，满色停留后锁定。知识抢答全员准备后进入选科或重开对局；真实摄像、人体追踪及抱臂识别未接入。',
   'PAGE-06': 'v1.86 科目结果阶段展示 2 秒后切入游戏画面，选科期间预取对局素材；资源未就绪时背景先显示，开场等待素材完成后完整播放。保留原型字体、剪影引导、2～4 人选科及随机补齐，不新增按钮；真实体感待验。',
   'PAGE-07': 'v1.67 知识抢答使用文字／图片木箱，答对碎开飘落、答错去饱和下坠；按各自撞击时间落地。v1.66 按完整题号加载清单内语音；线上动态和实际发声待验。',
-  'PAGE-19': 'v1.91 知识抢答入局使用四色角色登场及待机序列；聪聪、乐乐登场分别使用单一倍率 1.033、1.14，按尾帧与待机首帧有效高度校准；待机自首帧开始，保留底部锚点与原席位 X。线上动态待核验。',
+  'PAGE-19': 'v1.92 入场驶入距离 50px、时长 2000ms，登场错峰 200ms，全部播放结束后齐跳 200ms，落位后统一从待机首帧开始；保留聪聪、乐乐 v1.91 登场倍率及席位坐标。线上动态待核验。',
   'PAGE-11': '知识抢答重开保留题数、年级、人数及科目，只重做准备；返回恢复模式焦点。',
   'PAGE-17': 'v1.21 代码使用正式 PNG 三段数字卡；独立选择 6／12／23 级，默认 12 级；未接冲顶对局，线上验收待完成。'
 };

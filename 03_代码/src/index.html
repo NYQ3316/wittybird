@@ -446,7 +446,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/review-store.js?v=1"></script>
 <script src="./ui/lake-lobby.js?v=1.90.1"></script>
 <script src="./ui/page06-selection.js?v=1.86"></script>
-<script src="./ui/bird-sequences.js?v=1.91"></script>
+<script src="./ui/bird-sequences.js?v=1.92"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
 <script>
 /* ============================================================
@@ -1719,7 +1719,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.91',         // 校准聪聪、乐乐登场与待机衔接
+  VERSION: '1.92',         // PAGE-19 进场节奏
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -4514,23 +4514,23 @@ const Game = {
   update(now) {
     if (this.state === 'OPENING') {
       const t = now - this.openingStart, timeline = this.openingTimeline;
-      const progress = Math.max(0, Math.min(1, (t - timeline.rollStart) / 3000));
+      const progress = Math.max(0, Math.min(1, (t - timeline.rollStart) / (timeline.rollEnd - timeline.rollStart)));
       const smooth = progress * progress * (3 - 2 * progress);
-      const x = -66.67 * (1 - smooth);
+      const x = -50 * (1 - smooth);
       $('bottomBar').style.transform = `translateX(${x}px)`;
       scoreLayer.style.transform = `translateX(${x}px)`;
       // 齐跳腾空后切换到计分台后方，落位不改变正式对局层级。
-      const hop = Math.max(0, Math.min(1, (t - timeline.jumpStart) / 450));
+      const hop = Math.max(0, Math.min(1, (t - timeline.jumpStart) / (timeline.jumpEnd - timeline.jumpStart)));
       this.openingLayer.style.zIndex = t >= timeline.jumpStart && hop >= .35 ? '0' : '2';
       $('bottomBar').style.zIndex = '1';
       scoreLayer.style.zIndex = '3';
       this.openingBirds.forEach((img, i) => {
         const start = timeline.entranceStarts[i];
         // 登场前固定首帧，沿用登场坐标与缩放，避免开播瞬间跳位。
-        const entering = t < start + 3000;
+        const entering = t < timeline.jumpEnd;
         const frame = entering
           ? BirdSequences.frame('entrance', Math.max(0, t - start), false, i)
-          : BirdSequences.frame('idle', Math.max(0, t - start - 3000), true, i);
+          : BirdSequences.frame('idle', Math.max(0, t - timeline.jumpEnd), true, i);
         if (img.src !== frame.src) img.src = frame.src;
         const hopLift = t >= timeline.jumpStart && t < timeline.jumpEnd ? Math.sin(Math.PI * hop) * 35 : 0;
         const landing = t < timeline.jumpStart ? 0 : t < timeline.jumpEnd ? (hop < .4 ? 0 : 45.6 * (hop - .4) / .6) : 45.6;
@@ -4538,7 +4538,7 @@ const Game = {
         const birdSize = 162.4 * (BirdSequences.scale?.(i, entering ? 'entrance' : 'idle') ?? 1);
         img.style.width = `${birdSize}px`;
         img.style.height = `${birdSize}px`;
-        const baseBottom = entering ? 616 : 616 - hopLift + landing;
+        const baseBottom = 616 - hopLift + landing;
         img.style.transform = `translate(${this.playerX(i) - birdSize / 2 + x}px, ${baseBottom - birdSize}px)`;
       });
       if (t >= timeline.jumpEnd) $('questionBar').style.visibility = '';

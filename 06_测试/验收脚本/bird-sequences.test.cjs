@@ -53,9 +53,10 @@ test('按人数计算入局时间，结果阅读与动作并行', () => {
   const {api} = harness();
   for (let count=1;count<=4;count++) {
     const t=api.opening(count); assert.equal(t.entranceStarts.length,count);
-    for(let i=0;i<count;i++) assert.equal(t.entranceStarts[i],3350+350*i);
-    assert.equal(t.jumpStart,3350+350*(count-1)+3000);
-    assert.equal(t.jumpEnd,t.jumpStart+450); assert.equal(t.revealAt,t.jumpEnd+1200);
+    assert.equal(t.rollStart,350); assert.equal(t.rollEnd,2350);
+    for(let i=0;i<count;i++) assert.equal(t.entranceStarts[i],2350+200*i);
+    assert.equal(t.jumpStart,2350+200*(count-1)+3000);
+    assert.equal(t.jumpEnd,t.jumpStart+200); assert.equal(t.revealAt,t.jumpEnd+1200);
   }
   for(const x of [0,5,-1,1.5,NaN,'2',null]) assert.throws(()=>api.opening(x));
   assert.equal(api.settleAt(1000,[]),4000);
@@ -82,7 +83,7 @@ test('登场尾帧与待机首帧使用各动作唯一倍率', () => {
     assert.ok(Math.abs(actual/target-1)<0.01, `role ${role}: ${actual} vs ${target}`);
   }
   const game=fs.readFileSync(path.join(root,'index.html'),'utf8');
-  assert.match(game,/BirdSequences\.frame\('idle', Math\.max\(0, t - start - 3000\), true, i\)/);
+  assert.match(game,/BirdSequences\.frame\('idle', Math\.max\(0, t - timeline\.jumpEnd\), true, i\)/);
 });
 
 test('加载共享缓存，失败可重试，最多并发八张，12fps 定格及循环', async () => {
