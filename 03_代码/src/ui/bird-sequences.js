@@ -88,8 +88,8 @@ const BirdSequences = (() => {
   const actionScale = [
     {'fail-up':1.26, 'fail-down-quiz':0.96},
     {'success-up':1.09},
-    {'success-up':1.25, 'fail-up':1.26},
-    {'success-up':0.99, 'fail-up':0.98}
+    {'entrance':1.033, 'success-up':1.25, 'fail-up':1.26},
+    {'entrance':1.14, 'success-up':0.99, 'fail-up':0.98}
   ];
   function scale(playerIndex = 0, action = 'idle') { return actionScale[playerIndex]?.[action] ?? roleScale[playerIndex] ?? 1; }
   return {load, frame, opening, settleAt, scale};

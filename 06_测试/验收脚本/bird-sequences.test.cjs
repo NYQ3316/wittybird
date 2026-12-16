@@ -74,6 +74,17 @@ test('同一角色动作使用单一全局倍率，下落回退与待机一致',
   }
   assert.equal(api.scale(1,'fail-up'),api.scale(1,'idle'));
 });
+test('登场尾帧与待机首帧使用各动作唯一倍率', () => {
+  const {api}=harness();
+  for (const [role,entranceHeight,idleHeight] of [[2,243,251],[3,208,252]]) {
+    const actual=entranceHeight*api.scale(role,'entrance');
+    const target=idleHeight*api.scale(role,'idle');
+    assert.ok(Math.abs(actual/target-1)<0.01, `role ${role}: ${actual} vs ${target}`);
+  }
+  const game=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  assert.match(game,/BirdSequences\.frame\('idle', Math\.max\(0, t - start - 3000\), true, i\)/);
+});
+
 test('加载共享缓存，失败可重试，最多并发八张，12fps 定格及循环', async () => {
   const fail='assets/characters/naonao-sequences/idle-12/frame_0000.png';
   const h=harness(fail); await assert.rejects(h.api.load()); await h.api.load();
