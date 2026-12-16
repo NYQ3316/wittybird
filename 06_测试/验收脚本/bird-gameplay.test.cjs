@@ -28,7 +28,7 @@ test('年级月份窗口覆盖跨年、学前、旧题和科目限制',()=>{
   assert.equal(f.monthWindow.get(5).has(1),false);
   f.beginWindow(1,new Date(2026,11,16));assert.ok(f.pool().includes(questions[6]));
   assert.match(source,/Filter\.beginWindow\(config\.grade\)/);
-  assert.match(source,/CFG\.SHOW_QUESTION_ID && q[\s\S]*?q\.month == null \? '未知'/);
+  assert.match(source,/showDebug \? ' · ' \+ \(q\.month == null \? '未知'/);
 });
 
 test('错题挑战替代冲顶并按四入口顺序导航',()=>{
@@ -227,11 +227,17 @@ test('题干编号开关覆盖文字题和数图题且不修改原题',()=>{
   const el=make(),area=make(),cfg={SHOW_QUESTION_ID:true};
   const context={CFG:cfg,$:id=>id==='qStem'?el:area,BANK_IMAGES:new Set(['apple']),document:{createElement:make},makeBankImage:()=>make(),fitStemText:(target,text)=>{target.textContent=text;},setFitFont(){},FIT_CANVAS:{measureText:s=>({width:s.length*10})},normStemText:s=>s};
   const render=vm.runInNewContext(`({${method('renderStem')}}).renderStem`,context);
-  const text={id:123,stem:'题目？',subjectLabel:'数学',grade:5,month:10};render(text);assert.equal(el.children[0].textContent,'Q123 数学·五年级·10月 ');assert.equal(el.children[1].textContent,'题目？');assert.equal(text.stem,'题目？');
+  const text={id:123,stem:'题目？',subjectLabel:'数学',grade:5,month:10};render(text);assert.equal(el.children[0].textContent,'Q123 ');assert.equal(el.children[1].textContent,'题目？');assert.equal(text.stem,'题目？');
   cfg.SHOW_QUESTION_ID=false;el.children=[];render(text);assert.equal(el.children[0].textContent,'题目？');
-  cfg.SHOW_QUESTION_ID=true;el.children=[];render({id:456,stem:'几个？',subjectLabel:'语文',grade:0,pic:{assetId:'apple',n:2}});assert.equal(el.children[0].textContent,'Q456 语文·学前·未知 ');
-  cfg.SHOW_QUESTION_ID=false;el.children=[];render({id:456,stem:'几个？',subjectLabel:'语文',grade:0,pic:{assetId:'apple',n:2}});assert.notEqual(el.children[0].textContent,'Q456 语文·学前·未知 ');
+  cfg.SHOW_QUESTION_ID=true;el.children=[];render({id:456,stem:'几个？',subjectLabel:'语文',grade:0,pic:{assetId:'apple',n:2}});assert.equal(el.children[0].textContent,'Q456 ');
+  cfg.SHOW_QUESTION_ID=false;el.children=[];render({id:456,stem:'几个？',subjectLabel:'语文',grade:0,pic:{assetId:'apple',n:2}});assert.notEqual(el.children[0].textContent,'Q456 ');
   assert.match(source,/SHOW_QUESTION_ID:\s*true/);
+  const labelSource=source.match(/function questionSubjectLabel\(q, showDebug\) \{[\s\S]*?\n\}/)[0];
+  const label=vm.runInNewContext(`(${labelSource})`);
+  assert.equal(label({grade:5,subjectLabel:'数学',month:10},true),'5 年级 · 数学 · 10月');
+  assert.equal(label({grade:0,subjectLabel:'语文'},true),'学前 · 语文 · 未知');
+  assert.equal(label({grade:5,subjectLabel:'数学',month:10},false),'5 年级 · 数学');
+  assert.match(source,/\$\('qSubject'\)\.textContent = questionSubjectLabel\(this\.q, CFG\.SHOW_QUESTION_ID\)/);
   assert.match(source,/#qStem \.stemId\{font-size:20px/);
   assert.ok(source.indexOf('<div id="questionBar">') < source.indexOf('<canvas id="birdLayer"'));
   assert.ok(source.indexOf('<canvas id="birdLayer"') < source.indexOf('<div id="blocks">'));

@@ -7,7 +7,7 @@ const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto
 });
 // 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
 WORKBENCH_INVENTORY?.catch(() => {});
-const LIVE_GAME = { version: '1.88', label: '网页 PC v1.88（本机试玩）', commit: '知识抢答接入年级月份窗口与题目信息调试；部署状态以运行记录及原站为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+const LIVE_GAME = { version: '1.89', label: '网页 PC v1.89（本机试玩）', commit: '修正教学月份信息至对局顶部年级科目栏；部署状态以运行记录及原站为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: LIVE_GAME.version,
@@ -95,7 +95,7 @@ const UI_ANIMATION_CUES = {
 const UI_PAGE_COMPONENT_NOTES = {
   'PAGE-01': '选中入口底框抬高，切换时旧入口复位；从首个配置环节返回时恢复原焦点。主界面支持返回开场封面并保留配置。',
   'PAGE-02': '局前选项区分未选中、聚焦、已确认三种状态，其他配置页复用。',
-  'PAGE-07': 'C1 题匣、计时细轨、答案砖、玩家头像积分牌与撞击飘分随对局页维护；题号调试开关同时控制题目自身科目、年级和教学月份，未配置月份显示未知。正常年级科目栏保留。',
+  'PAGE-07': 'C1 题匣、计时细轨、答案砖、玩家头像积分牌与撞击飘分随对局页维护；题号留在题干；顶部原有年级科目栏在题号调试开关开启时追加教学月份，未配置显示未知，关闭时仍保留年级和科目。',
   'PAGE-09': '在原位置显示队伍标识、救援进度与门槛，区分在场、待救援和下一题待回归。待救援者不生成可作答方块；决胜阶段保留标识，并区分掉落与进攻伤害。',
   'PAGE-10': '左右两项答案；跳跃提交一次，超时反馈不撞砖；毕业考试共用此选答口径。'
 };

@@ -1719,7 +1719,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.88',         // 年级与教学月份窗口
+  VERSION: '1.89',         // 修正月份信息位置
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -2230,6 +2230,11 @@ function flowersHTML(score, size = 24, unit = 10) {
   for (let k = 0; k < full; k++) out += flowerHTML(color, size);
   if (half) out += halfFlowerHTML(color, size);
   return out;
+}
+
+function questionSubjectLabel(q, showDebug) {
+  return (q.grade === 0 ? '学前' : q.grade + ' 年级') + ' · ' + q.subjectLabel +
+    (showDebug ? ' · ' + (q.month == null ? '未知' : q.month + '月') : '');
 }
 
 /* 本局窗口按本地自然月固定；grade=0 表示学前。 */
@@ -3412,10 +3417,7 @@ const Game = {
     }
     const pic = q?.pic;
     // 编号只参与展示和测宽，不改动题库题干、语音或抽题去重依据。
-    const gradeLabel = q?.grade === 0 ? '学前' : `${'一二三四五六'[q?.grade - 1] || q?.grade}年级`;
-    const debugInfo = CFG.SHOW_QUESTION_ID && q
-      ? `${q.subjectLabel}·${gradeLabel}·${q.month == null ? '未知' : q.month + '月'}` : '';
-    const prefix = CFG.SHOW_QUESTION_ID && q ? `${q.id != null ? `Q${q.id} ` : ''}${debugInfo} ` : '';
+    const prefix = CFG.SHOW_QUESTION_ID && q?.id != null ? `Q${q.id} ` : '';
     const displayStem = q?.stem ?? '';
     setFitFont(20);
     const idWidth = FIT_CANVAS.measureText(prefix).width;
@@ -3681,7 +3683,7 @@ const Game = {
     // 「多选」只在题目本身有多答案时标（multi 两正确项 / feature 全对轮）。
     // 原来写的是 c>1（本轮正确位数>1），但 3 人局"2 对 1 错"、4 人局"2 对 2 错"的 c 本来就是 2，
     // 单答案题也会被标成「多选」——等于把"本轮有两个正确方块"写在标题上，泄漏答案数量。
-    $('qSubject').textContent = (this.q.grade === 0 ? '学前' : this.q.grade + ' 年级') + ' · ' + this.q.subjectLabel;
+    $('qSubject').textContent = questionSubjectLabel(this.q, CFG.SHOW_QUESTION_ID);
     $('qType').textContent = ({multi:'多选题', feature:'多选题', image:'看图题', fill:'填空题', pinyin:'拼音题'})[this.q.type] || '单选题';
     // 题目一出现即作答：立即显示进度条并归位满格，update() 下一帧就开始递减；无读题暂停
     $('timeTrack').classList.remove('hidden');
