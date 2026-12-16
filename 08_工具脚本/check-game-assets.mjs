@@ -34,7 +34,7 @@ const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
 for (const match of markup.matchAll(/\b(?:src|href)=["']([^"']+)["']/gi)) check(htmlPath, match[1]);
 
 // 与浏览器相同的路径对象和局前渲染函数，覆盖所有模式及配置状态。
-const sandbox = { matchMedia: () => ({ matches: false }), console };
+const sandbox = { matchMedia: () => ({ matches: false }), console, URL, document: { baseURI: 'https://example.test/' } };
 vm.createContext(sandbox);
 vm.runInContext(js + '\nthis.__qa = { GameAssets, LakeLobby };', sandbox);
 const { GameAssets, LakeLobby } = sandbox.__qa;
