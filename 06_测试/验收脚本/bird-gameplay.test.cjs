@@ -31,6 +31,13 @@ test('年级月份窗口覆盖跨年、学前、旧题和科目限制',()=>{
   assert.match(source,/showDebug \? ' · ' \+ \(q\.month == null \? '未知'/);
 });
 
+test('准备剪影地址相对页面解析而非样式表',()=>{
+  const ui=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
+  const lobby=vm.runInNewContext(ui+';LakeLobby',{matchMedia:()=>({matches:false}),URL,document:{baseURI:'https://example.test/wittybird/'},GameAssets:{lobby:p=>'./assets/ui/page-01/'+p+'.png',character:i=>'./assets/shared/characters/character-'+i+'.png'}});
+  const html=lobby.ready(false,2);
+  assert.match(html,/--pose-image:url\('https:\/\/example\.test\/wittybird\/assets\/ui\/page-01\/ready\/ready-gesture-bird-1\.png'\)/);
+});
+
 test('错题挑战替代冲顶并按四入口顺序导航',()=>{
   const ui=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
   const lobby=vm.runInNewContext(ui+';LakeLobby',{matchMedia:()=>({matches:false})});
