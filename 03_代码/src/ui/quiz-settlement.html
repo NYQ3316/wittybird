@@ -327,7 +327,7 @@ function quizMarkup(players,first=false){
 const reelAssets=JSON.parse($('reel-data').textContent);
 reelAssets.winPipi=JSON.parse($('pipi-win-data').textContent);
 reelAssets.clapPipi=JSON.parse($('pipi-clap-data').textContent);
-for(const [id,role] of [[3,'congcong'],[4,'lele']]) for(const [action,key] of [['victory','win'],['applause','clap']]) { const size=action==='victory'?512:256; reelAssets[key+id]={url:`../assets/characters/${role}-sequences/${action}-atlas.png`,w:size,h:size,cols:6,count:36,fps:12}; }
+for(const [id,role] of [[3,'congcong'],[4,'lele']]) for(const [action,key] of [['victory','win'],['applause','clap']]) { const size=action==='victory'?512:256; reelAssets[key+id]={url:`../assets/characters/${role}-sequences/${action}-atlas.png${id===3&&action==='victory'?'?v=1.87':''}`,w:size,h:size,cols:6,count:36,fps:12}; }
 const victoryReelFor=id=>id===2?'winPipi':id>=3?'win'+id:'win';
 const applauseReelFor=id=>id===2?'clapPipi':id>=3?'clap'+id:'clap';
 const reelCache=Object.fromEntries(Object.entries(reelAssets).map(([name,reel])=>{
@@ -415,7 +415,10 @@ const WIN_MOTION={
     soleY:[417,417,417,417,413,398,405,417,417,386,375,374,412,417,417,417,417,417,417,417,427,440,453,465,480,498,508,510,510,510,510,510,510,510,510,510],
     supportX:[1391.4,1392.2,1392.2,1392.2,1392.2,1392.2,1392.2,1392.2,1392.2,1391.4,1392.2,1392.2,1392.2,1393.8,1393.8,1393.8,1393.8,1393.8,1393.8,1393.8,1397,1408.2,1421.9,1408.2,1392.2,1379.3,1384.2,1417.1,1410.6,1410.6,1410.6,1410.6,1410.6,1410.6,1410.6,1410.6],
     airtime:[[3,7],[8,13]], settle:[7,13], keys:[0,19,20,22,24,27,29]
-  }
+  },
+  // 方形角色源帧按 Alpha≥128 逐帧取脚底与主体高度，离地段以落点连接地面。
+  win3:{soleY:[414,414,414,414,414,414,414,415,416,416,417,419,420,422,425,426,429,431,434,437,441,444,447,452,456,462,466,472,476,480,486,490,495,499,504,508],height:[269,269,268,262,284,286,274,272,286,290,282,295,304,295,302,321,327,319,327,341,351,358,366,377,384,378,384,417,427,432,447,459,474,484,497,504],airtime:[],keys:[0,7,14,21,28,35]},
+  win4:{soleY:[413,413,413,413,413,413,413,413,413,413,413,413,413,410,397,413,412,407,413,413,412,404,413,412,392,412,413,412,406,413,410,336,343,396,465,508],height:[291,292,292,292,292,292,292,292,292,292,292,292,278,301,294,276,285,304,290,277,298,294,275,285,286,281,278,306,296,264,316,316,338,387,405,506],airtime:[[12,15],[16,18],[20,22],[23,25],[27,29],[30,34]],keys:[0,12,20,30,32,33,34,35]}
 };
 const stageFootY=tileY=>181.845+tileY*1.605;
 const airSpan=(motion,frame)=>motion.airtime.find(([a,b])=>frame>a&&frame<b);
@@ -444,6 +447,10 @@ function makeMonotoneTrack(keys,values){
 }
 const nearCameraAt=makeNearCamera(WIN_MOTION.win);
 const pipiCameraAt=makeNearCamera(WIN_MOTION.winPipi);
+// 聪聪原图自带放大，底台只跟随其中 20% 的相对尺度变化。
+const congCameraAt=makeMonotoneTrack(WIN_MOTION.win3.keys,WIN_MOTION.win3.keys.map(f=>1+.20*(WIN_MOTION.win3.height[f]/WIN_MOTION.win3.height[0]-1)));
+const leleCameraAt=makeMonotoneTrack(WIN_MOTION.win4.keys,WIN_MOTION.win4.keys.map(f=>1+.20*Math.max(0,WIN_MOTION.win4.height[f]/WIN_MOTION.win4.height[0]-1)));
+const victoryCameraAt=name=>name==='winPipi'?pipiCameraAt:name==='win3'?congCameraAt:name==='win4'?leleCameraAt:nearCameraAt;
 // 复用已评审的滚动节拍：皮皮 F20 开始、F30 回正才停；其余角色共用静止取景。
 const pipiFarRoll=makeMonotoneTrack([20,22,24,26,28,29,30],[0,.15,.43,.67,.84,.95,1]);
 function victoryFarX(name,progress,still=false){
@@ -493,12 +500,13 @@ const naonaoGroundY=makeNaonaoGroundAxis([0,4,8,11,13,17,19,22,25,28,31,35].map(
 ));
 // 皮皮仍走已确认的双脚支撑轨迹；闹闹的影子与石台共用连续地面，只有角色贴图保持 12 fps。
 function nearGroundShadow(frame,reelName,smoothFrame=null){
-  if(!WIN_MOTION[reelName]) {
-    // 按各自胜利首尾帧脚底校准地面；角色图像保持同一倍率。
-    const endpoints=reelName==='win3'?[445,510]:[415,511];
-    const sole=lerp(endpoints[0],endpoints[1],Math.max(0,Math.min(1,frame/35)));
-    const groundY=1003.845-(512-sole)*1.05;
-    return {groundX:1397.5,groundY,offsetY:groundY+4-1006,scale:1,opacity:.7};
+  if(reelName==='win3'||reelName==='win4') {
+    const motion=WIN_MOTION[reelName],span=airSpan(motion,frame);
+    const sole=motion.soleY[frame];
+    const ground=span?lerp(motion.soleY[span[0]],motion.soleY[span[1]],(frame-span[0])/(span[1]-span[0])):sole;
+    const groundY=1003.845-(512-ground)*1.05,air=Math.max(0,(ground-sole)*1.05);
+    const size=.54+.46*Math.max(0,Math.min(1,(ground-motion.soleY[0])/(motion.soleY.at(-1)-motion.soleY[0])));
+    return {groundX:1397.5,groundY,offsetY:groundY+4-1006,scale:size*Math.max(.4,1-air/260),opacity:(.62+.16*size)*Math.max(.15,1-air/135)};
   }
   const motion=WIN_MOTION[reelName],{soleY,supportX}=motion;
   const airborne=airSpan(motion,frame);
@@ -578,7 +586,7 @@ function championshipCue(elapsed,hasClaps,reduceMotion,infoStartedAt,reelName='w
     win:reduceMotion?(impact?winReel.count-1:0):frame(t,winReel),
     clap:showWindows?(reduceMotion?(t<clapIn?0:23):frame(t-clapIn,reelAssets.clap)):null,
     beat:showWindows?(t<clapIn?'windows':'applause'):plates?'plates':impact?'impact':infoStartedAt!==null?'focus':'victory',
-    nearScale:reduceMotion||!WIN_MOTION[reelName]?1:(reelName==='winPipi'?pipiCameraAt:nearCameraAt)(t*winReel.fps/1000),
+    nearScale:reduceMotion?1:victoryCameraAt(reelName)(t*winReel.fps/1000),
     focusShadowLift:reduceMotion?0:ease01((t-1500)/1200),
     plates:plates?1:0,
     window:showWindows?(reduceMotion?1:ease01((t-windowIn)/b.windowSlide)):0,
@@ -905,14 +913,16 @@ const motionReview=$('motion-review'),motionRows=$('motion-rows');
 let motionReviewId=1;
 function renderMotionReview(id){
   motionReviewId=id;
-  const name=victoryReelFor(id),m=WIN_MOTION[name],camera=name==='winPipi'?pipiCameraAt:nearCameraAt;
+  const name=victoryReelFor(id),m=WIN_MOTION[name],camera=victoryCameraAt(name);
   $('motion-caption').textContent=`${names[id-1]} · 36 帧 / 12 fps`;
   for(const button of motionReview.querySelectorAll('[data-motion-id]'))button.setAttribute('aria-pressed',String(Number(button.dataset.motionId)===id));
   if(!m){motionRows.innerHTML='';return;}
-  motionRows.innerHTML=m.head.map((width,i)=>{
-    const air=airSpan(m,i),f=`F${String(i).padStart(2,'0')}`;
-    const phase=air?'腾空':m.settle.includes(i)?'落地':name==='winPipi'&&i>=20&&i<=28?'转身贴近':'接地';
-    return `<tr${air?' data-air':''}><th scope="row"><button type="button" data-frame="${i}">${f}</button></th><td>${(i/12).toFixed(3)} s</td><td>${width}</td><td>${(width/m.head[0]).toFixed(3)}×</td><td>${m.soleX[i].toFixed(1)}</td><td>${stageFootY(m.soleY[i]).toFixed(1)}</td><td>${phase}</td><td>${camera(i).toFixed(3)}×</td></tr>`;
+  const values=m.head||m.height;
+  motionRows.innerHTML=values.map((width,i)=>{
+    const air=airSpan(m,i),f=`F${String(i).padStart(2,'0')}`,square=!m.head;
+    const phase=air?'腾空':m.settle?.includes(i)?'落地':name==='winPipi'&&i>=20&&i<=28?'转身贴近':'接地';
+    const x=square?1397.5:m.soleX[i],y=square?1003.845-(512-m.soleY[i])*1.05:stageFootY(m.soleY[i]);
+    return `<tr${air?' data-air':''}><th scope="row"><button type="button" data-frame="${i}">${f}</button></th><td>${(i/12).toFixed(3)} s</td><td>${width}${square?'（高）':''}</td><td>${(width/values[0]).toFixed(3)}×</td><td>${x.toFixed(1)}</td><td>${y.toFixed(1)}</td><td>${phase}</td><td>${camera(i).toFixed(3)}×</td></tr>`;
   }).join('');
   motionRows.closest('.motion-scroll').scrollTop=0;
 }
@@ -920,7 +930,7 @@ function showMotionFrame(id,frame){
   if(!canPreviewFinale(curr))return;
   const root=mountFocusPreview(previewCase(id)),name=victoryReelFor(id);
   const win=root.querySelector('.champion-box [data-reel]');
-  const scale=(name==='winPipi'?pipiCameraAt:nearCameraAt)(frame);
+  const scale=victoryCameraAt(name)(frame);
   const paint=()=>{
     if(focusPreview.firstElementChild!==root||reelCache[name].state!=='ready')return;
     drawReel(win,frame);

@@ -77,14 +77,18 @@ test('同一角色动作使用单一全局倍率，下落回退与待机一致',
 test('加载共享缓存，失败可重试，最多并发八张，12fps 定格及循环', async () => {
   const fail='assets/characters/naonao-sequences/idle-12/frame_0000.png';
   const h=harness(fail); await assert.rejects(h.api.load()); await h.api.load();
-  assert.equal(h.attempts.size,340); assert.equal(h.attempts.get(fail),2); assert.ok(h.max()<=8);
+  assert.equal(h.attempts.size,412); assert.equal(h.attempts.get(fail),2); assert.ok(h.max()<=8);
   assert.match(h.api.frame('sad-idle',999,true).src,/sad-idle-12\/frame_0011\.png$/);
   assert.match(h.api.frame('sad-idle',1000,true).src,/sad-idle-12\/frame_0000\.png$/);
-  assert.match(h.api.frame('fail-down-quiz',999).src,/fail-down-12\/frame_0011\.png$/);
+  assert.match(h.api.frame('fail-down-quiz',999).src,/fail-down-v187\/frame_0011\.png$/);
   for (let i=1;i<4;i++) {
     const role=['','pipi','congcong','lele'][i];
     assert.match(h.api.frame('idle',0,false,i).src,new RegExp(role+'-sequences/idle/frame_0000.png$'));
-    for (const action of ['success-down','fail-down','fail-down-quiz']) assert.equal(h.api.frame(action,999,false,i).src,h.api.frame('idle',0,false,i).src);
+    for (const action of ['success-down','fail-down','fail-down-quiz']) {
+      const folder=action==='success-down'?'success-down-v187':'fail-down-v187';
+      assert.match(h.api.frame(action,0,false,i).src,new RegExp(role+'-sequences/'+folder+'/frame_0000.png$'));
+      assert.match(h.api.frame(action,999,false,i).src,new RegExp(role+'-sequences/'+folder+'/frame_0011.png$'));
+    }
     assert.match(h.api.frame('success-up',2000,false,i).src,/frame_0014.png$/);
   }
   assert.match(h.api.frame('sad-idle',1000,true,3).src,/frame_0012.png$/);
@@ -95,14 +99,12 @@ test('加载共享缓存，失败可重试，最多并发八张，12fps 定格�
   assert.match(h.api.frame('idle',1000).src,/frame_0011\.png$/);
   assert.match(h.api.frame('success-up',0).src,/frame_0000\.png$/);
   assert.match(h.api.frame('success-up',500).src,/frame_0005\.png$/);
-  assert.match(h.api.frame('success-down',0).src,/success-down-6\/frame_0000\.png$/);
-  assert.match(h.api.frame('success-down',417).src,/frame_0005\.png$/);
-  assert.match(h.api.frame('success-down',500).src,/frame_0005\.png$/);
-  assert.match(h.api.frame('success-down',2000).src,/frame_0005\.png$/);
-  for (const action of ['fail-up','fail-down']) {
-    assert.match(h.api.frame(action,0).src,new RegExp(action+'-6/frame_0000\\.png$'));
+  for (const action of ['success-down','fail-down']) {
+    assert.match(h.api.frame(action,0).src,new RegExp(action+'-v187/frame_0000\\.png$'));
     assert.match(h.api.frame(action,417).src,/frame_0005\.png$/);
-    assert.match(h.api.frame(action,2000).src,/frame_0005\.png$/);
+    assert.match(h.api.frame(action,999).src,/frame_0011\.png$/);
+    assert.match(h.api.frame(action,2000).src,/frame_0011\.png$/);
   }
+  assert.match(h.api.frame('fail-up',417).src,/frame_0005\.png$/);
   assert.throws(()=>h.api.frame('missing',0));
 });

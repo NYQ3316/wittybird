@@ -79,6 +79,23 @@ test('失败庆祝小窗统一半身裁剪，聪聪乐乐使用各自图集',()=
   assert.match(html,/\['applause','clap'\]/);
 });
 
+test('四色庆祝逐帧地面和台面缩放保持有效',()=>{
+  const html=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/quiz-settlement.html'),'utf8');
+  const motion=html.slice(html.indexOf('const WIN_MOTION='),html.indexOf('const INFO_REVEAL='));
+  const ground=html.slice(html.indexOf('function makeNaonaoGroundAxis('),html.indexOf('function paintVictoryGround('));
+  const api=vm.runInNewContext('const ease01=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};\n'+motion+'\n'+ground+'\n;({WIN_MOTION,nearGroundShadow,victoryCameraAt})');
+  for(const name of ['win','winPipi','win3','win4']){
+    assert.equal(api.WIN_MOTION[name].soleY.length,36);
+    for(let frame=0;frame<36;frame++){
+      const ground=api.nearGroundShadow(frame,name),scale=api.victoryCameraAt(name)(frame);
+      for(const v of [ground.groundX,ground.groundY,ground.scale,ground.opacity,scale])assert.ok(Number.isFinite(v),`${name} F${frame}`);
+      assert.ok(scale>=1&&scale<1.25,`${name} F${frame} scale`);
+    }
+  }
+  assert.ok(api.nearGroundShadow(31,'win4').groundY>1003.845-(512-336)*1.05);
+  assert.match(html,/congcong.*victory-atlas|action}-atlas\.png/);
+});
+
 test('结算覆盖不同人数、全零并列与单冠军',()=>{
   const html=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/quiz-settlement.html'),'utf8');
   const core=html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];
@@ -159,10 +176,12 @@ test('读题完整下载后展示，失败超时及旧题回调安全处理',asy
   g.stopQuestionVoice();g.q.id=101001001;g.prepareQuestionVoice();g.beginQuestionReveal();const old=audios[2];g.stopQuestionVoice();old.events.canplaythrough();assert.equal(g.voiceRevealPending,false);
   cfg.QUESTION_VOICE=false;g.prepareQuestionVoice();assert.equal(requests.length,3);g.beginQuestionReveal();assert.equal(g.voiceRevealPending,false);
   g.stopQuestionVoice();cfg.QUESTION_VOICE=true;g.q.id=101009999;
-  // 未收录的题不发音频请求、不等待音频，照常展示题目并进入答题计时。
-  timers.length=0;g.prepareQuestionVoice();assert.equal(requests.length,3);g.beginQuestionReveal();
-  assert.equal(g.voiceRevealPending,false);assert.equal(nodes.quizWindow.style.visibility,'');assert.equal(g.blocks[0].el.style.visibility,'');
+  // 未收录的题使用通用录音，播放就绪后才展示题目。
+  timers.length=0;g.prepareQuestionVoice();assert.equal(requests[3].url,'assets/shared/audio/questions/fallback-answer.ogg');g.beginQuestionReveal();
+  assert.equal(g.voiceRevealPending,true);requests[3].resolve({ok:true,blob:async()=>({})});await new Promise(resolve=>setImmediate(resolve));audios[3].events.canplaythrough();
+  assert.equal(g.voiceRevealPending,false);assert.equal(audios[3].plays,1);assert.equal(nodes.quizWindow.style.visibility,'');assert.equal(g.blocks[0].el.style.visibility,'');
   assert.equal(timers.length,1);timers.shift()();assert.equal(g.state,'DROP');assert.equal(ticks,2);
+  g.stopQuestionVoice();g.q.id='invalid';g.prepareQuestionVoice();assert.equal(requests[4].url,'assets/shared/audio/questions/fallback-answer.ogg');g.stopQuestionVoice();
   assert.match(source,/QUESTION_VOICE:\s*true/);
 });
 
@@ -175,7 +194,8 @@ test('已收录的题号语音清单与实际资源一致',()=>{
   const bank=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../04_配置/游戏配置/question-bank.json'),'utf8'));
   assert.deepEqual(ids,files);
   const missing=bank.questions.filter(q=>!window.QUESTION_VOICE_IDS.has(String(q.id))).length;
-  if(missing) console.warn(`正式题库 ${bank.bankVersion}：${missing}/${bank.questions.length} 道未收录读题语音，将无声出题。`);
+  assert.ok(fs.statSync(path.join(dir,'fallback-answer.ogg')).size>0);
+  if(missing) console.warn(`正式题库 ${bank.bankVersion}：${missing}/${bank.questions.length} 道未收录题目专属语音，使用保底提示。`);
 });
 
 test('题干编号开关覆盖文字题和数图题且不修改原题',()=>{
@@ -211,7 +231,7 @@ test('对局各关卡绘制正式湖景且保留角色层',()=>{
 
 test('最后时刻起跳在到时后仍完成撞击计分',()=>{
   const h=create(),g=h.game; h.setNow(15900); g.onJump(1,15900); h.setNow(16000); g.settle();
-  assert.equal(h.timers[0].ms,300); assert.equal(g.fallAt,19000); assert.equal(g.fallEnd,19500); h.timers[0].fn();
+  assert.equal(h.timers[0].ms,300); assert.equal(g.fallAt,19000); assert.equal(g.fallEnd,20000); h.timers[0].fn();
   assert.deepEqual(h.calls,[[1,false]]); assert.equal(g.blocks[1].impactDone,true);
   g.onJump(1,16001); assert.equal(h.timers.length,1);
 });
@@ -219,7 +239,7 @@ test('正确位全部撞击后提前结束，迟起跳表演与阅读并行',()=
   const h=create(),g=h.game; g.onJump(0,10000); g.onJump(2,11000);
   assert.equal(h.timers[0].ms,300); assert.equal(h.timers[1].ms,300);
   h.setNow(11300); h.timers[0].fn(); assert.equal(g.state,'DROP'); h.timers[1].fn();
-  assert.equal(g.state,'SETTLE'); assert.equal(g.fallAt,14300); assert.equal(g.fallEnd,14800);
+  assert.equal(g.state,'SETTLE'); assert.equal(g.fallAt,14300); assert.equal(g.fallEnd,15300);
 });
 test('知识抢答正确位置全部撞击后等待，新的作答重置，重复输入无效',()=>{
   const h=create(),g=h.game; g.gameMode=1;g.dropStart=10000;
@@ -342,8 +362,8 @@ test('角色按独立坐标与时间完成起跳和下落',()=>{
   const game={state:'DROP',answered:[true],jumpAt:[1000],blocks:[{isCorrect:true}],playerX:()=>640};
   const check=(now,action,bottom,scale)=>{draw.call(game,0,now);const args=draws.pop(),size=162.4*scale;assert.equal(frames.pop()[0],action);assert.ok(Math.abs(args[2]+size-bottom)<1e-7);assert.ok(Math.abs(args[3]-size)<1e-7);};
   check(1500,'success-up',345.96,1);check(2500,'success-up',345.96,1);
-  game.state='SETTLE';game.fallAt=3000;check(3000,'success-down',345.96,1);check(3500,'success-down',662.6,1);
-  game.blocks[0].isCorrect=false;game.state='DROP';check(1000,'fail-up',675.6,1);check(1335,'fail-up',540.5,1);game.state='SETTLE';check(3000,'fail-down',563.5,1);check(3250,'fail-down',663.6,1);
+  game.state='SETTLE';game.fallAt=3000;check(3000,'success-down',345.96,1);check(3916,'success-down',345.96,1);check(3917,'success-down',662.6,1);
+  game.blocks[0].isCorrect=false;game.state='DROP';check(1000,'fail-up',675.6,1);check(1335,'fail-up',540.5,1);game.state='SETTLE';check(3000,'fail-down',663.6,1);check(3250,'fail-down',663.6,1);
 });
 
 test('真实倍率在知识抢答和其他玩法绘制路径保持一致',()=>{
@@ -391,7 +411,7 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
   const block=source.slice(source.indexOf('const Wonder = (() => {'),source.indexOf('\n/* ============================================================\n   游戏主对象'));
   const canvas={getContext:()=>({clearRect(){}})};
   const api=vm.runInNewContext(block+';Wonder',{ $:()=>canvas, CFG:{W:1280,H:720},BirdSequences:{scale:(i,action)=>i===0&&action==='fail-down-quiz'?.96:[1,.97,1,.94][i]},Math,Map,WeakMap });
-  const impact=api.impactMs,hold=1000-impact,fall=2300-impact-500;
+  const impact=api.impactMs,hold=1000-impact,fall=2800-impact-1000;
   const before=api.birdPose(414,impact/2,null,false),beforeOther=api.birdPose(414,impact/2,null,true);
   assert.equal(JSON.stringify(before),JSON.stringify(beforeOther));
   // 起跳首帧和落地末帧的可见脚底与待机一致；碰箱前后头壳仍贴箱底。
@@ -399,10 +419,12 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
   const start=api.birdPose(414,0,null,true);
   assert.ok(Math.abs(start.top+size*(1-53/256)-ground)<1e-7);
   assert.ok(Math.abs(api.birdPose(414,impact,0,false).top-414)<1e-7);
-  const end=api.birdPose(414,impact,fall+499.999,true);
-  assert.ok(Math.abs(end.top+size*(1-58/256)-ground)<0.001);
+  const end=api.birdPose(414,impact,fall+999,true);
+  assert.equal(end.bottom,661.6);
   const up=api.birdPose(414,impact,fall-0.001,true),dn=api.birdPose(414,impact,fall,true);
-  assert.ok(Math.abs(up.top-dn.top)<0.001);
+  assert.ok(Math.abs(up.top-(dn.bottom-size*(1-38/256)))<0.001);
+  const beforeLast=api.birdPose(414,impact,fall+916,true),last=api.birdPose(414,impact,fall+917,true);
+  assert.equal(beforeLast.bottom,dn.bottom);assert.equal(last.bottom,661.6);
   assert.equal(api.birdPose(414,impact,hold-1,false).action,'fail-up');
   assert.equal(api.birdPose(414,impact,hold,false).action,'fail-down-quiz');
   assert.equal(api.birdPose(414,impact,hold+999,false).action,'fail-down-quiz');
@@ -419,16 +441,16 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
   const down=api.birdPose(414,impact,hold,false);
   assert.ok(Math.abs(down.bottom-162.4*.96*2/256-616)<1e-7);
   assert.equal(api.birdPose(414,impact,fall-1,true).action,'success-up');
-  assert.equal(api.birdPose(414,impact,fall+499,true).action,'success-down');
-  assert.equal(api.birdPose(414,impact,fall+500,true).action,'idle');
+  assert.equal(api.birdPose(414,impact,fall+999,true).action,'success-down');
+  assert.equal(api.birdPose(414,impact,fall+1000,true).action,'idle');
   const box={cx:300,cy:350,w:160,h:100},release={side:1,angle:.1,ramp:100,halfLane:120};
   assert.equal(api.missedPose(box,hold,release).y,350);
   const pose=api.missedPose(box,hold+215,release);assert.ok(pose.y>350);assert.ok(pose.angle>0);assert.ok(api.missedPose(box,hold+855,release).alpha<1e-12);
 });
 
 test('统一下落按已作答角色中最长动作等待',()=>{
-  // 所有已答角色均等待 500ms，无人作答不等待下落。
-  for (const [answered, expected] of [[[true,false,false],500],[[false,true,false],500],[[true,true,false],500],[[false,false,false],0]]) {
+  // 已答角色等待完整 12 帧，无人作答不等待下落。
+  for (const [answered, expected] of [[[true,false,false],1000],[[false,true,false],1000],[[true,true,false],1000],[[false,false,false],0]]) {
     const h=create(),g=h.game; g.answered=answered; g.settle();
     assert.equal(g.fallEnd-g.fallAt,expected);
   }
@@ -436,9 +458,9 @@ test('统一下落按已作答角色中最长动作等待',()=>{
 
 test('无人起跳时不等待下落，有迟起跳则等待表演',()=>{
   const h=create(),g=h.game; g.settle(); assert.equal(g.fallAt,13000); assert.equal(g.fallEnd,13000);
-  const h2=create(),g2=h2.game; g2.answered[0]=true; g2.jumpAt[0]=12000; h2.setNow(10500); g2.settle(); assert.equal(g2.fallAt,13500); assert.equal(g2.fallEnd,14000);
-  // 迟到的失败动作在结果阅读结束后仍需播满 500ms。
-  const h3=create(),g3=h3.game; g3.answered[1]=true; g3.jumpAt[1]=12900; g3.settle(); assert.equal(g3.fallAt,13400); assert.equal(g3.fallEnd,13900);
+  const h2=create(),g2=h2.game; g2.answered[0]=true; g2.jumpAt[0]=12000; h2.setNow(10500); g2.settle(); assert.equal(g2.fallAt,13500); assert.equal(g2.fallEnd,14500);
+  // 迟到的失败动作在结果阅读结束后仍需播满 1000ms。
+  const h3=create(),g3=h3.game; g3.answered[1]=true; g3.jumpAt[1]=12900; g3.settle(); assert.equal(g3.fallAt,13400); assert.equal(g3.fallEnd,14400);
 });
 
 test('开场在各自登场前定格首帧并保持登场坐标',()=>{
@@ -456,7 +478,7 @@ test('开场在各自登场前定格首帧并保持登场坐标',()=>{
   // 旧脚本可能仍在浏览器缓存中：缺少 scale 时也不能阻塞开场。
   delete context.BirdSequences.scale;
   assert.doesNotThrow(()=>update.call(game,1000));assert.equal(bird.style.width,'162.4px');
-  assert.match(source, /bird-sequences\.js\?v=1\.81/);
+  assert.match(source, /bird-sequences\.js\?v=1\.87/);
 });
 
 test('答题飘分向两侧偏移，显示两秒并保留颜色',()=>{

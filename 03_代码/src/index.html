@@ -446,7 +446,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/review-store.js?v=1"></script>
 <script src="./ui/lake-lobby.js?v=1.83"></script>
 <script src="./ui/page06-selection.js?v=1.86"></script>
-<script src="./ui/bird-sequences.js?v=1.81"></script>
+<script src="./ui/bird-sequences.js?v=1.87"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
 <script>
 /* ============================================================
@@ -1719,7 +1719,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.86',         // 选科结果展示两秒后切入游戏画面
+  VERSION: '1.87',         // 四色胜利庆祝与场景比例校准
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -2741,7 +2741,7 @@ const Wonder = (() => {
   const answers = $('wonderAnswers'), marks = $('wonderMarks');
   const images = {}, effects = new Map(), mounted = new WeakMap();
   // 仅知识抢答采用试玩确认的撞箱与落地时序。
-  const IMPACT=1000/30, MISS_HOLD=1000-IMPACT, MISS_DROP=430, WIN_RISE=200, WIN_DROP=500, WIN_AIR=2300, WIN_FALL=WIN_AIR-IMPACT-WIN_DROP;
+  const IMPACT=1000/30, MISS_HOLD=1000-IMPACT, MISS_DROP=430, WIN_RISE=200, WIN_DROP=1000, WIN_AIR=2800, WIN_FALL=WIN_AIR-IMPACT-WIN_DROP;
   const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
   const smooth = t => t*t*(3-2*t);
   const tracks = [
@@ -2909,7 +2909,7 @@ const Wonder = (() => {
     // 待机脚底约在源画布 255，起跳首帧与成功下落末帧触及 256；对齐可见脚底而非画布底。
     const ground=661.6-162.4/256;
     if(hitAge==null||hitAge<0){const t=clamp(jumpAge/IMPACT),start=ground-headToBottom('success-up',0,sizeFor('success-up'),playerIndex);return {action:'success-up',elapsed:300*t,top:start+(contact-start)*(t*(1.15-.15*t))};}
-    if(correct){const peak=Math.max(248,contact-72);if(hitAge<WIN_FALL){const p=clamp(hitAge/WIN_RISE);return {action:'success-up',elapsed:300+hitAge,top:contact+(peak-contact)*(1-(1-p)*(1-p))};}const age=hitAge-WIN_FALL;if(age>=WIN_DROP)return {action:'idle',elapsed:age-WIN_DROP,bottom:661.6};const p=clamp(age/WIN_DROP),finish=ground-headToBottom('success-down',499,sizeFor('success-down'),playerIndex);return {action:'success-down',elapsed:age,top:peak+(finish-peak)*smooth(p)};}
+    if(correct){const peak=Math.max(248,contact-72);if(hitAge<WIN_FALL){const p=clamp(hitAge/WIN_RISE);return {action:'success-up',elapsed:300+hitAge,top:contact+(peak-contact)*(1-(1-p)*(1-p))};}const age=hitAge-WIN_FALL;if(age>=WIN_DROP)return {action:'idle',elapsed:age-WIN_DROP,bottom:661.6};const startBottom=peak+headToBottom('success-down',0,sizeFor('success-down'),playerIndex);return {action:'success-down',elapsed:age,bottom:age>=11000/12?661.6:startBottom};}
     // 缩放由动作资源配置统一提供，撞箱高度只由头部锚点决定。
     if(hitAge<MISS_HOLD)return {action:'fail-up',elapsed:499,top:contact};
     const age=Math.max(0,hitAge-MISS_HOLD);if(age+1e-7>=1000)return {action:'sad-idle',elapsed:Math.max(0,age-1000),bottom:662.234375};
@@ -3851,10 +3851,12 @@ const Game = {
 
   // 题目确定后完整下载语音，下载和解码就绪后才允许展示题目。
   prepareQuestionVoice() {
-    // 仅对清单中的完整线上题号加载，未收录的题目无需等待。
+    // 题号没有对应录音时使用通用提示；已有题号录音优先。
     const voiceId = String(this.q?.id ?? '');
-    if (!CFG.QUESTION_VOICE || !/^\d{9}$/.test(voiceId) ||
-        !window.QUESTION_VOICE_IDS?.has(voiceId)) return;
+    if (!CFG.QUESTION_VOICE) return;
+    const voiceUrl = /^\d{9}$/.test(voiceId) && window.QUESTION_VOICE_IDS?.has(voiceId)
+      ? `assets/shared/audio/questions/Q${voiceId}.ogg`
+      : 'assets/shared/audio/questions/fallback-answer.ogg';
     const audio = new Audio();
     const controller = new AbortController();
     this.questionVoice = audio;
@@ -3876,7 +3878,7 @@ const Game = {
     audio.addEventListener('canplaythrough', () => finish(true), {once:true});
     audio.addEventListener('error', () => finish(false), {once:true});
     this.voiceTimeout = setTimeout(() => finish(false), CFG.QUESTION_VOICE_TIMEOUT);
-    fetch(`assets/shared/audio/questions/Q${voiceId}.ogg`, {signal:controller.signal})
+    fetch(voiceUrl, {signal:controller.signal})
       .then(response => {
         if (!response.ok) throw new Error('语音加载失败');
         return response.blob();
@@ -4126,7 +4128,7 @@ const Game = {
     } else {
       const jumpEnds = this.jumpAt.flatMap((at, i) => this.answered[i] ? [at + 500] : []);
       this.fallAt = BirdSequences.settleAt(this.phaseStart, jumpEnds);
-      this.fallEnd = this.fallAt + (this.answered.some(Boolean) ? 500 : 0);
+      this.fallEnd = this.fallAt + (this.answered.some(Boolean) ? 1000 : 0);
     }
     Sfx.stopTimerLoop();   // 作答窗口结束 → 停走时声
     // 即使抢答发生在出现延迟前，也要让所有答案可见，再统一揭示结果。
@@ -4182,7 +4184,7 @@ const Game = {
       $('result').style.display = 'none';
       const frame = $('quizSettlement');
       frame.hidden = false;
-      frame.src = './ui/quiz-settlement.html?v=1.82';
+      frame.src = './ui/quiz-settlement.html?v=1.87';
       return;
     }
     this.startFinale(order);
@@ -4709,9 +4711,8 @@ const Game = {
           elapsed = now - this.fallAt;
           const fallStart = correct ? 345.96 : 563.5;
           const end = correct ? 662.6 : 663.6;
-          const fallTime = correct ? 500 : 250;
-          // 下落起点独立配置位置，不叠加缩放。
-          bottom = fallStart + (end - fallStart) * Math.min(1, elapsed / fallTime);
+          // 成功下落前 11 帧保持原位、最后一帧到目标点；失败首帧到目标点。
+          bottom = correct && elapsed < 11000/12 ? fallStart : end;
         }
       }
       const image = BirdSequences.frame(action, elapsed, action === 'idle' || action === 'sad-idle', i);
