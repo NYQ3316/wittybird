@@ -357,7 +357,7 @@ body.touch.portrait #rotateHint{display:flex}
 #pauseMenu button:focus{outline:none;border-color:#df9a32;background:#fff0bf}
 </style>
 <link rel="stylesheet" href="./assets/fonts/core.css">
-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.52">
+<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.90">
 </head>
 <body>
 <!-- 答题期间的秒表走时声使用公共音效。
@@ -444,7 +444,7 @@ body.touch.portrait #rotateHint{display:flex}
 
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
 <script src="./ui/review-store.js?v=1"></script>
-<script src="./ui/lake-lobby.js?v=1.83"></script>
+<script src="./ui/lake-lobby.js?v=1.90"></script>
 <script src="./ui/page06-selection.js?v=1.86"></script>
 <script src="./ui/bird-sequences.js?v=1.87"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
@@ -1719,7 +1719,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.89',         // 修正月份信息位置
+  VERSION: '1.90',         // 体感准备取景叠层模拟
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -2658,9 +2658,9 @@ const Lobby = {
     this.screen.querySelectorAll('[data-action="ready"]').forEach(button => {
       const i = Number(button.dataset.index);
       const state = this.ready.has(i) ? 'locked' : this.recognized.has(i) ? 'recognizing' : 'waiting';
-      const label = {waiting:'举手准备',recognizing:'正在识别',locked:'已锁定'}[state];
+      const label = {waiting:'等待入场',recognizing:'举手确认中',locked:'已准备'}[state];
       button.dataset.state = state;
-      button.querySelector('[data-ready-state]').textContent = label;
+      button.querySelector('[data-ready-state]').textContent = state === 'locked' ? label : '';
       button.setAttribute('aria-label',`${i+1}P ${label}`);
     });
   },
@@ -2678,10 +2678,15 @@ const Lobby = {
       this.recognized.delete(i); this.ready.add(i); this.updateReady();
       // 仅知识抢答已有后续流程；重开复用上局配置。
       if (this.ready.size === this.config().players && this.mode === QUIZ_MODE) {
-        if (this.replay) this.startQuiz(this.lastGame);
-        else this.beginSubjects();
+        const next = setTimeout(() => {
+          this.readyTimers.delete(i);
+          if (this.page !== 'setup' || this.current() !== 'ready' || this.ready.size !== this.config().players) return;
+          if (this.replay) this.startQuiz(this.lastGame);
+          else this.beginSubjects();
+        }, 180);
+        this.readyTimers.set(i, next);
       }
-    },1000);
+    },1180);
     this.readyTimers.set(i,timer);
   },
 

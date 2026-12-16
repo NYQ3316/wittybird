@@ -7,7 +7,7 @@ const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto
 });
 // 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
 WORKBENCH_INVENTORY?.catch(() => {});
-const LIVE_GAME = { version: '1.89', label: '网页 PC v1.89（本机试玩）', commit: '修正教学月份信息至对局顶部年级科目栏；部署状态以运行记录及原站为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+const LIVE_GAME = { version: '1.90', label: '网页 PC v1.90（本机试玩）', commit: '体感准备取景叠层与举手进度模拟；部署状态以运行记录及原站为准', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: LIVE_GAME.version,
@@ -106,7 +106,7 @@ const LIVE_LOBBY_UI = {
   'PAGE-02': 'v1.33 使用正式 PNG 数字卡；12／24／36／60 题，默认 24 题。',
   'PAGE-03': 'v1.21 代码改用正式 PNG 年级卡及科目图标，最多四张完整卡片、焦点卡侧挂实际题库学科；配音未接入，线上验收待完成。',
   'PAGE-04': '知识抢答选择 2～4 人，默认 4 人；原冲顶入口已由错题挑战替代。',
-  'PAGE-05': 'v1.34 使用正式 PNG；Q／R／U／P 按键模拟识别，约 1 秒锁定，再按撤回。知识抢答全员锁定后首次进入选科，重开直接进入对局；其他模式尚未接入对局。真实摄像与体感未接入。',
+  'PAGE-05': 'v1.90 取景框内叠加模拟画面、举手剪影填充及准备角色；Q／R／U／P 模拟入场、重复按键撤销，满色停留后锁定。知识抢答全员准备后进入选科或重开对局；真实摄像、人体追踪及抱臂识别未接入。',
   'PAGE-06': 'v1.86 科目结果阶段展示 2 秒后切入游戏画面，选科期间预取对局素材；资源未就绪时背景先显示，开场等待素材完成后完整播放。保留原型字体、剪影引导、2～4 人选科及随机补齐，不新增按钮；真实体感待验。',
   'PAGE-07': 'v1.67 知识抢答使用文字／图片木箱，答对碎开飘落、答错去饱和下坠；按各自撞击时间落地。v1.66 按完整题号加载清单内语音；线上动态和实际发声待验。',
   'PAGE-19': '知识抢答入局使用闹闹登场及待机序列；登场底部中心 Y 为 616、缩放 1.08，36 帧、12 fps。其余模式尚未接入对局；代码基线不等于线上验收。',

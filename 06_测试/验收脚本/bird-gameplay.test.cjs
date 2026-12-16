@@ -134,6 +134,16 @@ test('结算覆盖不同人数、全零并列与单冠军',()=>{
     assert.equal(flow.state().phase,'board');pending.shift()();assert.equal(flow.state().enabled,true);
   }
 });
+test('准备模拟完成与撤销时不误进选科',()=>{
+  const timers=[],cleared=new Set();
+  const context={QUIZ_MODE:1,setTimeout:(fn,ms)=>{const t={fn,ms};timers.push(t);return t},clearTimeout:t=>cleared.add(t)};
+  const prepare=vm.runInNewContext(`({${method('prepare')}}).prepare`,context);
+  let started=0;const lobby={prepare,ready:new Set(),recognized:new Set(),readyTimers:new Map(),config:()=>({players:2}),page:'setup',current:()=> 'ready',mode:1,replay:false,updateReady(){},beginSubjects(){started++}};
+  lobby.prepare(0);assert.equal(timers[0].ms,1180);timers[0].fn();assert.equal(lobby.ready.size,1);
+  lobby.prepare(1);timers[1].fn();assert.equal(timers[2].ms,180);lobby.prepare(1);assert.ok(cleared.has(timers[2]));timers[2].fn();assert.equal(started,0);
+  lobby.prepare(1);timers[3].fn();timers[4].fn();assert.equal(started,1);
+});
+
 function method(name) {
   const start = source.indexOf(`  ${name}(`);
   const end = source.indexOf('\n  },', start);
