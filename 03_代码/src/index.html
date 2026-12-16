@@ -1719,7 +1719,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.87',         // 四色胜利庆祝与场景比例校准
+  VERSION: '1.88',         // 年级与教学月份窗口
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -2232,8 +2232,29 @@ function flowersHTML(score, size = 24, unit = 10) {
   return out;
 }
 
+/* 本局窗口按本地自然月固定；grade=0 表示学前。 */
+function teachingWindow(grade, month) {
+  const pairs = new Map();
+  let g = grade, m = month;
+  for (let i = 0; i < 12; i++) {
+    if (!pairs.has(g)) pairs.set(g, new Set());
+    pairs.get(g).add(m);
+    if (m === 9) g--;
+    m = m === 1 ? 12 : m - 1;
+  }
+  return pairs;
+}
+
 /* ---------- 过滤器状态：默认全选所有年级与科目 ---------- */
 const Filter = {
+  monthWindow: null,
+  beginWindow(grade, date = new Date()) { this.monthWindow = teachingWindow(grade, date.getMonth() + 1); },
+  matches(q) {
+    if (!this.subjects.has(q.subject)) return false;
+    if (!this.monthWindow) return this.grades.has(q.grade);
+    const months = this.monthWindow.get(q.grade);
+    return !!months && (q.month == null || months.has(q.month));
+  },
   grades: new Set([1,2,3,4,5,6]),
   subjects: new Set(Object.keys(SUBJECTS)),
   // 某科目在选中年级下是否可用：只要该科目在任一选中年级开设即可
@@ -2242,7 +2263,7 @@ const Filter = {
   },
   // 按选中年级+科目返回全部可抽题池（不再按 correct.length 过滤：判断题也能用于多正确块轮）
   pool() {
-    return BANK.filter(q => this.grades.has(q.grade) && this.subjects.has(q.subject));
+    return BANK.filter(q => this.matches(q));
   },
   // 按正确块数取候选：c=1 时取"只有一个正确项"的题 + multi（一题两解型，见下方说明）；
   // c=2 时任意题都可用——判断题/单选题只有1个答案会复制到两个正确位，多选题用两个不同答案
@@ -2251,7 +2272,7 @@ const Filter = {
     //      填块机制与单选完全一致，所以任何轮次都能用；不放进来的话 2 人局永远见不到这类题）。
     // feature（5~8 个正确项）仍不进 c=1 池：它是全对轮"每人一个不同正确答案"的专用结构，
     //      放进单正确位轮只会白白消耗全对轮的题源。
-    return BANK.filter(q => this.grades.has(q.grade) && this.subjects.has(q.subject) &&
+    return BANK.filter(q => this.matches(q) &&
       (c === 1 ? (q.correct.length === 1 || q.type === 'multi') : q.correct.length >= 1));
   },
   // 当前筛选下"整局能出多少道不同的题"：用来判断长局档位会不会重复出题。
@@ -2687,6 +2708,7 @@ const Lobby = {
     this.page = 'playing';
     this.replay = false;
     Filter.grades = new Set([config.grade]);
+    Filter.beginWindow(config.grade);
     Filter.subjects = new Set(config.subjects);
     this.game.selRounds = config.rounds;
     Sfx.init();
@@ -3390,7 +3412,10 @@ const Game = {
     }
     const pic = q?.pic;
     // 编号只参与展示和测宽，不改动题库题干、语音或抽题去重依据。
-    const prefix = CFG.SHOW_QUESTION_ID && q?.id != null ? `Q${q.id} ` : '';
+    const gradeLabel = q?.grade === 0 ? '学前' : `${'一二三四五六'[q?.grade - 1] || q?.grade}年级`;
+    const debugInfo = CFG.SHOW_QUESTION_ID && q
+      ? `${q.subjectLabel}·${gradeLabel}·${q.month == null ? '未知' : q.month + '月'}` : '';
+    const prefix = CFG.SHOW_QUESTION_ID && q ? `${q.id != null ? `Q${q.id} ` : ''}${debugInfo} ` : '';
     const displayStem = q?.stem ?? '';
     setFitFont(20);
     const idWidth = FIT_CANVAS.measureText(prefix).width;
@@ -3656,7 +3681,7 @@ const Game = {
     // 「多选」只在题目本身有多答案时标（multi 两正确项 / feature 全对轮）。
     // 原来写的是 c>1（本轮正确位数>1），但 3 人局"2 对 1 错"、4 人局"2 对 2 错"的 c 本来就是 2，
     // 单答案题也会被标成「多选」——等于把"本轮有两个正确方块"写在标题上，泄漏答案数量。
-    $('qSubject').textContent = this.q.grade + ' 年级 · ' + this.q.subjectLabel;
+    $('qSubject').textContent = (this.q.grade === 0 ? '学前' : this.q.grade + ' 年级') + ' · ' + this.q.subjectLabel;
     $('qType').textContent = ({multi:'多选题', feature:'多选题', image:'看图题', fill:'填空题', pinyin:'拼音题'})[this.q.type] || '单选题';
     // 题目一出现即作答：立即显示进度条并归位满格，update() 下一帧就开始递减；无读题暂停
     $('timeTrack').classList.remove('hidden');

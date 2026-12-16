@@ -111,7 +111,11 @@ function questionSemantics(bank, entries) {
     const label = `题目 #${q.id}`;
     if (ids.has(q.id)) issue(`${label}：ID 重复`);
     ids.add(q.id);
-    const stats = pairs[`${q.grade}/${q.subject}`];
+    // 学前题仅在存在时校验内容，不要求每个科目都预先建有完整题池。
+    const stats = pairs[`${q.grade}/${q.subject}`] ??
+      (q.grade === 0 && subjects[q.subject] === 1
+        ? { questions: 0, standard: 0, allWrong: 0, feature: 0, reverse: 0, conjunction: 0, computerMulti: 0, image: 0 }
+        : null);
     if (!stats) {
       issue(`${label}：年级/科目不适用（${q.grade}/${q.subject}）`);
       continue;

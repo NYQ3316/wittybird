@@ -77,6 +77,22 @@ function revisionFixture(bankBytes) {
   return createHash('sha256').update(Buffer.concat(frames.map(frame))).digest('hex');
 }
 
+await test('月份与学前题可完整构建，非法月份被拒绝', async t => {
+  const f = await fixture(t);
+  const preschool = structuredClone(f.bank.questions.find(q => q.grade === 1 && q.subject === 'math' && q.type === 'single'));
+  preschool.id = 999999; preschool.grade = 0; preschool.month = 8; preschool.stem = '学前测试题';
+  f.bank.questions.push(preschool);
+  f.bank.questions[0].month = 12;
+  const html = renderGameHtml(template, await f.run());
+  const payload = JSON.parse(/<script id="wittybirdBank" type="application\/json">([^<]*)<\/script>/.exec(html)[1]);
+  assert.equal(payload.questions.find(q => q.id === preschool.id).month, 8);
+  assert.equal(payload.questions.find(q => q.id === preschool.id).grade, 0);
+  for (const value of [0,13,1.5,'8']) {
+    preschool.month = value;
+    await assert.rejects(f.run(), /Schema 校验失败/);
+  }
+});
+
 await test('构建内容可逆，修订标记与摘要同步，包含真实 PNG/JPG 数据 URI', async t => {
   const f = await fixture(t);
   f.bank.questions[0].stem = '保留尖括号 <测试>、</script>、&、$&、多语言符号与行分隔\u2028';

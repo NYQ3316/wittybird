@@ -7,6 +7,30 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.resolve(__dirname, '../../03_代码/src/index.html'), 'utf8');
 
+test('年级月份窗口覆盖跨年、学前、旧题和科目限制',()=>{
+  const section=source.slice(source.indexOf('function teachingWindow('),source.indexOf('/* ============================================================\n   公平性分配模块'));
+  const questions=[
+    {grade:4,month:1,subject:'math',correct:['a']},
+    {grade:4,month:12,subject:'math',correct:['a']},
+    {grade:4,subject:'math',correct:['a']},
+    {grade:5,month:9,subject:'math',correct:['a']},
+    {grade:5,month:8,subject:'math',correct:['a']},
+    {grade:5,month:12,subject:'science',correct:['a']},
+    {grade:0,month:8,subject:'math',correct:['a']}
+  ];
+  const api=vm.runInNewContext(section+';({teachingWindow,Filter})',{BANK:questions,SUBJECTS:{math:{grades:[1,2,3,4,5,6]},science:{grades:[1,2,3,4,5,6]}}});
+  const w=api.teachingWindow(5,12);assert.deepEqual([...w.get(4)].sort((a,b)=>a-b),[1,2,3,4,5,6,7,8]);assert.deepEqual([...w.get(5)].sort((a,b)=>a-b),[9,10,11,12]);
+  const april=api.teachingWindow(5,4);assert.deepEqual([...april.get(4)].sort((a,b)=>a-b),[5,6,7,8]);assert.deepEqual([...april.get(5)].sort((a,b)=>a-b),[1,2,3,4,9,10,11,12]);
+  assert.ok(api.teachingWindow(1,12).get(0).has(8));
+  const f=api.Filter;f.subjects=new Set(['math']);f.beginWindow(5,new Date(2026,11,16));
+  assert.deepEqual(Array.from(f.pool(),q=>questions.indexOf(q)),[0,2,3]);
+  assert.deepEqual(Array.from(f.poolForC(1),q=>questions.indexOf(q)),[0,2,3]);
+  assert.equal(f.monthWindow.get(5).has(1),false);
+  f.beginWindow(1,new Date(2026,11,16));assert.ok(f.pool().includes(questions[6]));
+  assert.match(source,/Filter\.beginWindow\(config\.grade\)/);
+  assert.match(source,/CFG\.SHOW_QUESTION_ID && q[\s\S]*?q\.month == null \? '未知'/);
+});
+
 test('错题挑战替代冲顶并按四入口顺序导航',()=>{
   const ui=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
   const lobby=vm.runInNewContext(ui+';LakeLobby',{matchMedia:()=>({matches:false})});
@@ -203,10 +227,10 @@ test('题干编号开关覆盖文字题和数图题且不修改原题',()=>{
   const el=make(),area=make(),cfg={SHOW_QUESTION_ID:true};
   const context={CFG:cfg,$:id=>id==='qStem'?el:area,BANK_IMAGES:new Set(['apple']),document:{createElement:make},makeBankImage:()=>make(),fitStemText:(target,text)=>{target.textContent=text;},setFitFont(){},FIT_CANVAS:{measureText:s=>({width:s.length*10})},normStemText:s=>s};
   const render=vm.runInNewContext(`({${method('renderStem')}}).renderStem`,context);
-  const text={id:123,stem:'题目？'};render(text);assert.equal(el.children[0].textContent,'Q123 ');assert.equal(el.children[1].textContent,'题目？');assert.equal(text.stem,'题目？');
+  const text={id:123,stem:'题目？',subjectLabel:'数学',grade:5,month:10};render(text);assert.equal(el.children[0].textContent,'Q123 数学·五年级·10月 ');assert.equal(el.children[1].textContent,'题目？');assert.equal(text.stem,'题目？');
   cfg.SHOW_QUESTION_ID=false;el.children=[];render(text);assert.equal(el.children[0].textContent,'题目？');
-  cfg.SHOW_QUESTION_ID=true;el.children=[];render({id:456,stem:'几个？',pic:{assetId:'apple',n:2}});assert.equal(el.children[0].textContent,'Q456 ');
-  cfg.SHOW_QUESTION_ID=false;el.children=[];render({id:456,stem:'几个？',pic:{assetId:'apple',n:2}});assert.notEqual(el.children[0].textContent,'Q456 ');
+  cfg.SHOW_QUESTION_ID=true;el.children=[];render({id:456,stem:'几个？',subjectLabel:'语文',grade:0,pic:{assetId:'apple',n:2}});assert.equal(el.children[0].textContent,'Q456 语文·学前·未知 ');
+  cfg.SHOW_QUESTION_ID=false;el.children=[];render({id:456,stem:'几个？',subjectLabel:'语文',grade:0,pic:{assetId:'apple',n:2}});assert.notEqual(el.children[0].textContent,'Q456 语文·学前·未知 ');
   assert.match(source,/SHOW_QUESTION_ID:\s*true/);
   assert.match(source,/#qStem \.stemId\{font-size:20px/);
   assert.ok(source.indexOf('<div id="questionBar">') < source.indexOf('<canvas id="birdLayer"'));
