@@ -9,6 +9,7 @@ window.Page06Selection = class {
     this.startAt = performance.now(); this.positions = Array.from({length:count},(_,i)=>960+(i-(count-1)/2)*384);
     this.picks = Array(count).fill(null); this.jumps = Array(count).fill(null); this.caught = Array(count).fill(null);
     this.slots = Array(count).fill(null); this.phase = 'playing'; this.confirming = false; this.completedPicks = false;
+    this.missLandedAt = Array(count).fill(-Infinity); this.pickOrder = [];
     // 按参考稿校准箱底与鸟头的 128px 间距。
     this.speed = .154; this.width = 222; this.height = 222*380/470; this.top = 635-this.height;
     this.left = -115; this.travel = (1920+222+8)/this.speed;
@@ -32,8 +33,8 @@ window.Page06Selection = class {
     const image = (parent,src)=>{const el=document.createElement('img');el.className='p06-sprite';el.draggable=false;el.alt='';el.src=src;parent.append(el);return el;};
     const asset = name=>'assets/ui/page-06/'+name+'.png';
     this.track = ids.map(id=>({image:image(root.querySelector('.p06-rail'),asset('boxes-'+id)),highlight:image(root.querySelector('.p06-rail'),asset('paper-highlight'))}));
-    this.groups = Array.from({length:count},(_,i)=>({bird:image(root.querySelector('.p06-birds'),asset('bird-'+i)),box:image(root.querySelector('.p06-boxes'),asset('boxes-'+ids[0])),seat:document.createElement('div')}));
-    this.groups.forEach(g=>{g.seat.className='p06-seat';g.seat.innerHTML='<span class="p06-seat-empty">+</span>';root.querySelector('.p06-seats').append(g.seat);});
+    this.groups = Array.from({length:count},(_,i)=>({bird:image(root.querySelector('.p06-birds'),asset('bird-'+i)),box:image(root.querySelector('.p06-boxes'),asset('boxes-'+ids[0])),seat:document.createElement('div'),miss:document.createElement('span')}));
+    this.groups.forEach(g=>{g.seat.className='p06-seat';g.seat.innerHTML='<span class="p06-seat-empty">+</span>';root.querySelector('.p06-seats').append(g.seat);g.miss.className='p06-miss';g.miss.textContent='？';g.miss.setAttribute('aria-hidden','true');root.querySelector('.p06-birds').append(g.miss);});
     this.paint(this.startAt);
   }
   // 箱体离屏后按队列重新入场，时间计算不受掉帧影响。
@@ -42,43 +43,44 @@ window.Page06Selection = class {
     for(;;){let index=-1,exit=Infinity;this.entries.forEach((entry,i)=>{if(entry!==null&&entry+this.travel<exit){index=i;exit=entry+this.travel;}});if(exit>elapsed)break;this.lastEntry=Math.max(exit,this.lastEntry+this.travel/remaining);this.entries[index]=this.lastEntry;}
   }
   trackX(i,elapsed) {const entry=this.entries[i];return entry===null||elapsed<entry||elapsed>=entry+this.travel?null:this.left+(elapsed-entry)*this.speed;}
-  target(i,at) {let hit=null,distance=101;this.ids.forEach((id,n)=>{const x=this.trackX(n,at-this.startAt);if(x===null)return;const dx=Math.abs(x-this.positions[i]);if(dx<=distance){distance=dx;hit={id,index:n,x};}});return hit;}
+  target(i,at) {const boxes=this.ids.map((id,index)=>({id,index,x:this.trackX(index,at-this.startAt)})).filter(b=>b.x!==null).sort((a,b)=>a.x-b.x);let hit=null,distance=Infinity;boxes.forEach((b,n)=>{const gap=Math.min(n?b.x-boxes[n-1].x:Infinity,n+1<boxes.length?boxes[n+1].x-b.x:Infinity);const spacing=Number.isFinite(gap)?gap:this.travel*this.speed/this.ids.length;const tolerance=Math.min(186,128+.62*Math.max(0,spacing-222),spacing*.55),dx=Math.abs(b.x-this.positions[i]);if(dx<=tolerance&&(!hit||dx<distance||(dx===distance&&b.index>hit.index))){hit=b;distance=dx;}});return hit;}
   // 中央等待队列按席位顺序平滑重排。
   slotX(slot,now) {const t=Math.max(0,Math.min(1,(now-slot.at)/300));return slot.from+(slot.to-slot.from)*(t*t*(3-2*t));}
-  reflow(now) {const list=this.caught.map((v,i)=>v?i:-1).filter(i=>i>=0),old=this.slots;this.slots=Array(this.count).fill(null);list.forEach((i,rank)=>{const to=960+(rank-(list.length-1)/2)*232;this.slots[i]={from:old[i]?this.slotX(old[i],now):to,to,at:now};});}
-  jump(i) {if(this.phase!=='playing'||this.confirming||i<0||i>=this.count)return;const now=performance.now();this.resolve(now);if(this.phase==='playing'&&!this.picks[i]&&!this.jumps[i]){this.jumps[i]={at:now,checked:false};window.GameAudio?.effect('confirm');}}
+  reflow(now) {const list=this.pickOrder,old=this.slots;this.slots=Array(this.count).fill(null);list.forEach((i,rank)=>{const to=960+(rank-(list.length-1)/2)*232;this.slots[i]={from:old[i]?this.slotX(old[i],now):to,to,at:now};});}
+  jump(i) {if(this.phase!=='playing'||this.confirming||i<0||i>=this.count)return;const now=performance.now();this.resolve(now);if(this.phase==='playing'&&!this.picks[i]&&!this.jumps[i]){this.missLandedAt[i]=-Infinity;this.jumps[i]={at:now,checked:false};window.GameAudio?.effect('confirm');}}
   confirm() {if(this.phase!=='playing'||this.confirming)return;this.confirming=true;this.resolve(performance.now());}
   // 已起跳玩家先完成撞击，再按未占用科目无放回补齐。
   resolve(now) {
     if(this.phase!=='playing')return;
     const due=this.jumps.map((j,i)=>j&&!j.checked&&j.at+174<=now?{j,i}:null).filter(Boolean).sort((a,b)=>a.j.at-b.j.at||a.i-b.i);
-    for(const {j,i} of due){j.checked=true;const at=j.at+174;this.advance(at-this.startAt);const hit=this.target(i,at);if(hit&&!this.picks[i]){this.picks[i]={subject:hit.id,source:'manual'};this.caught[i]={...hit,at,y:this.top};this.entries[hit.index]=null;this.reflow(at);}else if(!hit){window.GameAudio?.effect('miss');}}
-    this.jumps.forEach((j,i)=>{if(j&&j.checked&&now>=j.at+410)this.jumps[i]=null;});
+    for(const {j,i} of due){j.checked=true;const at=j.at+174;this.advance(at-this.startAt);const hit=this.target(i,at);if(hit&&!this.picks[i]){this.picks[i]={subject:hit.id,source:'manual'};this.caught[i]={...hit,at,y:this.top};this.pickOrder.push(i);this.jumps[i]=null;this.entries[hit.index]=null;this.reflow(at);}else if(!hit){window.GameAudio?.effect('miss');}}
+    this.jumps.forEach((j,i)=>{if(j&&j.checked&&now>=j.at+384){this.missLandedAt[i]=j.at+384;this.jumps[i]=null;}});
     if(this.confirming&&!this.completedPicks&&!this.jumps.some(j=>j&&!j.checked)){
       const used=this.picks.filter(Boolean),pool=this.ids.filter(id=>!used.some(p=>p.subject===id));
       if(!used.length){const id=pool[Math.floor(Math.random()*pool.length)];this.picks=this.picks.map(()=>({subject:id,source:'auto'}));}
       else this.picks.forEach((p,i)=>{if(!p)this.picks[i]={subject:pool.splice(Math.floor(Math.random()*pool.length),1)[0],source:'auto'};});
       this.completedPicks = true;
     }
-    if(this.picks.every(Boolean)&&!this.caught.some(hit=>hit&&now<hit.at+570)){
-      const from=this.positions.map((_,i)=>this.onTrack(i,now));this.ending={at:now,from,manual:this.picks.filter(p=>p.source==='manual').length};this.phase='result';
+    if(this.picks.every(Boolean)&&!this.jumps.some(Boolean)&&!this.caught.some(hit=>hit&&now<hit.at+570)){
+      const from=this.positions.map((_,i)=>this.onTrack(i,now)),order=[...this.pickOrder,...this.positions.map((_,i)=>i).filter(i=>!this.pickOrder.includes(i))];this.ending={at:now,from,rank:this.positions.map((_,i)=>order.indexOf(i)),manual:this.picks.filter(p=>p.source==='manual').length};this.phase='result';
       this.title.textContent=this.ending.manual===this.count?'科目已选定':this.ending.manual?'科目已补齐':'已抽中科目';
     }
   }
   // 位置、尺寸与原型统一使用1920×1080坐标；头颈锚点按原图配置。
+  risingFoot(age) {const floor=963,contact=835,peak=contact-this.height/2,lift=floor-peak,power=Math.log(Math.asin((floor-contact)/lift)*2/Math.PI)/Math.log(174/274);return floor-lift*Math.sin(Math.PI/2*Math.pow(Math.max(0,Math.min(1,age/274)),power));}
   onTrack(i,now) {
-    const hit=this.caught[i],head=[140/220,144/220,137/220,131/220][i];
-    if(hit){const age=now-hit.at,t=Math.max(0,Math.min(1,age/570)),smooth=t*t*(3-2*t),center=this.slotX(this.slots[i],now),bh=200+(158-200)*smooth,duck=bh*(1-head)*Math.max(0,Math.min(1,(age-570)/220));return {x:this.positions[i]+(center-this.positions[i])*smooth,foot:835+(272-835)*smooth-Math.sin(Math.PI*t)*140+duck,bh,box:{id:hit.id,x:hit.x+(center-hit.x)*smooth,y:hit.y+(272-hit.y)*smooth,w:222+(178-222)*smooth},marked:t===1,seat:false};}
-    const jump=this.jumps[i],v=jump?Math.max(0,Math.min(410,now-jump.at)):0,p=v<=174?Math.sin(v/174*Math.PI/2):Math.cos((v-174)/236*Math.PI/2);return {x:this.positions[i],foot:963-(963-200-635)*p,bh:200,box:null,seat:true};
+    const hit=this.caught[i],head=[140/220,144/220,137/220,131/220][i],peak=835-this.height/2;
+    if(hit){const age=now-hit.at;if(age<100){const foot=this.risingFoot(174+age);return {x:this.positions[i],foot,bh:200,box:{id:hit.id,x:hit.x,y:hit.y+foot-835,w:222},seat:false};}const raw=Math.max(0,Math.min(1,(age-100)/470)),t=raw*raw*(3-2*raw),center=this.slotX(this.slots[i],now),bh=200+(158-200)*t,duck=bh*(1-head)*Math.max(0,Math.min(1,(age-570)/220));return {x:this.positions[i]+(center-this.positions[i])*t,foot:peak+(272-peak)*t-Math.sin(Math.PI*raw)*95+duck,bh,box:{id:hit.id,x:hit.x+(center-hit.x)*t,y:hit.y+peak-835+(272-(hit.y+peak-835))*t,w:222+(178-222)*t},marked:raw===1,seat:false};}
+    const jump=this.jumps[i],age=jump?Math.max(0,now-jump.at):0,foot=age<=274?this.risingFoot(age):peak+(963-peak)*Math.pow(Math.max(0,Math.min(1,(age-274)/110)),1.55);return {x:this.positions[i],foot,bh:200,box:null,seat:true,miss:!jump&&now-this.missLandedAt[i]>=0&&now-this.missLandedAt[i]<700?(now-this.missLandedAt[i])/700:null};
   }
-  inResult(i,now) {const from=this.ending.from[i],raw=Math.max(0,Math.min(1,(now-this.ending.at)/660)),t=raw*raw*(3-2*raw),x=960+(i-(this.count-1)/2)*266,bh=from.bh+(182-from.bh)*t,head=[140/220,144/220,137/220,131/220][i],box=from.box;return {x:from.x+(x-from.x)*t,foot:from.foot+(512+182*(1-head)-from.foot)*t,bh,box:{id:this.picks[i].subject,x:box?box.x+(x-box.x)*t:x,y:box?box.y+(512-box.y)*t:1090+(512-1090)*t,w:box?box.w+(216-box.w)*t:216},marked:true,seat:false};}
+  inResult(i,now) {const from=this.ending.from[i],raw=Math.max(0,Math.min(1,(now-this.ending.at)/660)),t=raw*raw*(3-2*raw),x=960+(this.ending.rank[i]-(this.count-1)/2)*266,bh=from.bh+(182-from.bh)*t,head=[140/220,144/220,137/220,131/220][i],box=from.box;return {x:from.x+(x-from.x)*t,foot:from.foot+(512+182*(1-head)-from.foot)*t,bh,box:{id:this.picks[i].subject,x:box?box.x+(x-box.x)*t:x,y:box?box.y+(512-box.y)*t:1090+(512-1090)*t,w:box?box.w+(216-box.w)*t:216},marked:true,seat:false};}
   place(el,x,y,w,h) {el.style.width=w+'px';el.style.height=h+'px';el.style.transform=`translate3d(${x-w/2}px,${y}px,0)`;}
   paint(now) {
     const elapsed=Math.max(0,now-this.startAt);if(this.phase==='playing')this.advance(elapsed);
     const windows=this.positions.map((_,i)=>this.phase==='playing'&&!this.confirming&&!this.picks[i]&&!this.jumps[i]?this.target(i,now+174):null);
     this.track.forEach((item,i)=>{const x=this.phase==='playing'?this.trackX(i,elapsed):null;item.image.hidden=x===null;item.highlight.hidden=x===null||!windows.some(w=>w&&w.index===i);if(x!==null){this.place(item.image,x,this.top,222,this.height);this.place(item.highlight,x,this.top,222,this.height);}});
     const ratios=[207/440,220/440,221/440,300/437];
-    this.groups.forEach((g,i)=>{const pose=this.phase==='result'?this.inResult(i,now):this.onTrack(i,now);this.place(g.bird,pose.x,pose.foot-pose.bh,pose.bh*ratios[i],pose.bh);g.seat.hidden=!pose.seat;if(pose.seat)this.place(g.seat,pose.x,975,82,82);g.box.hidden=!pose.box;if(pose.box){const box=pose.box,key=(pose.marked?'selectedBoxes-':'boxes-')+box.id;if(g.box.dataset.key!==key){g.box.dataset.key=key;g.box.src='assets/ui/page-06/'+key+'.png'+(key==='selectedBoxes-chinese'?'?v=1.68':'');}this.place(g.box,box.x,box.y,box.w,box.w*380/470);}});
+    this.groups.forEach((g,i)=>{const pose=this.phase==='result'?this.inResult(i,now):this.onTrack(i,now);this.place(g.bird,pose.x,pose.foot-pose.bh,pose.bh*ratios[i],pose.bh);g.miss.hidden=pose.miss==null;if(!g.miss.hidden){this.place(g.miss,pose.x,pose.foot-pose.bh-89-8*pose.miss,88,84);g.miss.style.opacity=String(1-Math.max(0,Math.min(1,(pose.miss-.7)/.3)));}g.seat.hidden=!pose.seat;if(pose.seat)this.place(g.seat,pose.x,975,82,82);g.box.hidden=!pose.box;if(pose.box){const box=pose.box,key=(pose.marked?'selectedBoxes-':'boxes-')+box.id;if(g.box.dataset.key!==key){g.box.dataset.key=key;g.box.src='assets/ui/page-06/'+key+'.png'+(key==='selectedBoxes-chinese'?'?v=1.68':'');}this.place(g.box,box.x,box.y,box.w,box.w*380/470);}});
     this.stage.dataset.phase=this.phase;
     this.stage.dataset.guide=String(this.phase==='playing'&&!this.picks.some(p=>p&&p.source==='manual'));
   }

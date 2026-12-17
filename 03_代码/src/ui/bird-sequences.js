@@ -27,17 +27,18 @@ const BirdSequences = (() => {
   }
   const cache = new Map();
   let pending = null;
+  const pendingGroups = new Map();
   // 为某个玩家和动作生成资源路径，缺省动作回退闹闹。
   function path(name, index, playerIndex = 0) {
     const {directory, action, first, digits} = spec(name, playerIndex);
     return `assets/characters/${directory}/${action}/frame_${String(first + index).padStart(digits, '0')}.png`;
   }
-  function load() {
-    if (pending) return pending;
-    const urls = [...new Set(roleActions.flatMap((_, playerIndex) =>
-      Object.keys(definitions).flatMap(name =>
-        Array.from({length: spec(name, playerIndex).count}, (_, index) => path(name, index, playerIndex)))))];
-    pending = (async () => {
+  function loadGroup(count, actions) {
+    const key = `${count}:${actions.join(',')}`;
+    if (pendingGroups.has(key)) return pendingGroups.get(key);
+    const urls = [...new Set(roleActions.slice(0,count).flatMap((_, playerIndex) =>
+      actions.flatMap(name => Array.from({length: spec(name, playerIndex).count}, (_, index) => path(name, index, playerIndex)))))];
+    const promise = (async () => {
       let next = 0;
       const errors = [];
       async function worker() {
@@ -47,7 +48,6 @@ const BirdSequences = (() => {
           try {
             const image = await new Promise((resolve, reject) => {
               const img = new Image();
-              // 超时视为加载失败，允许用户返回后重新尝试。
               const timer = setTimeout(() => { img.onload = img.onerror = null; reject(new Error(`${url}（超时）`)); }, 20000);
               img.onload = () => { clearTimeout(timer); resolve(img); };
               img.onerror = () => { clearTimeout(timer); reject(new Error(url)); };
@@ -59,7 +59,14 @@ const BirdSequences = (() => {
       }
       await Promise.all(Array.from({length: 8}, () => worker()));
       if (errors.length) throw new Error(`角色序列加载失败：${errors.join(', ')}`);
-    })().catch(error => { pending = null; throw error; });
+    })().catch(error => { pendingGroups.delete(key); throw error; });
+    pendingGroups.set(key,promise);
+    return promise;
+  }
+  function loadOpening(count) {return loadGroup(count,['entrance','idle']);}
+  function loadPlayers(count) {return loadGroup(count,Object.keys(definitions));}
+  function load() {
+    if (!pending) pending=loadGroup(4,Object.keys(definitions)).catch(error=>{pending=null;throw error;});
     return pending;
   }
   // 12 帧每秒选择帧，非循环动作在末帧保持。
@@ -93,5 +100,5 @@ const BirdSequences = (() => {
     {'entrance':1.14, 'success-up':0.99, 'fail-up':0.98}
   ];
   function scale(playerIndex = 0, action = 'idle') { return actionScale[playerIndex]?.[action] ?? roleScale[playerIndex] ?? 1; }
-  return {load, frame, opening, settleAt, scale};
+  return {load, loadOpening, loadPlayers, frame, opening, settleAt, scale};
 })();

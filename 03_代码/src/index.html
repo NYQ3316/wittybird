@@ -291,6 +291,7 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 @media(prefers-reduced-motion:reduce){.p06-guide-bird,.p06-stage[data-guide="true"] .p06-title-select{animation:none}}
 .p06-rail,.p06-birds,.p06-boxes,.p06-seats{position:absolute;inset:0;pointer-events:none}.p06-sprite,.p06-seat{position:absolute;left:0;top:0;display:block;transform-origin:0 0;pointer-events:none}.p06-sprite[hidden],.p06-seat[hidden]{display:none}
 .p06-seat{display:grid;place-items:center;border:3px solid #f9f1dc;border-radius:50%;background:#23374e;color:#dbe9f0;overflow:hidden}.p06-seat-empty{width:44%;height:44%;border:2px solid #acc3d5;border-radius:5px;display:grid;place-items:center;font:500 20px/1 sans-serif}
+.p06-miss{position:absolute;left:0;top:0;display:grid;place-items:center;pointer-events:none;color:#172c4b;font:900 84px/1 "Microsoft YaHei UI",sans-serif;-webkit-text-stroke:7px #fff9e8;paint-order:stroke fill}.p06-miss[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.p06-background{transition:none}}
 .lobby-kicker{color:#a6d9e8;font-size:16px;font-weight:700;letter-spacing:3px;margin-bottom:12px}
 #lobbyScreen h1{margin:0 0 10px}
@@ -439,8 +440,8 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/review-store.js?v=1"></script>
 <script src="./ui/lake-lobby.js?v=1.95"></script>
 <script src="./ui/game-audio.js?v=1.93"></script>
-<script src="./ui/page06-selection.js?v=1.93"></script>
-<script src="./ui/bird-sequences.js?v=1.92"></script>
+<script src="./ui/page06-selection.js?v=1.96"></script>
+<script src="./ui/bird-sequences.js?v=1.96"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
 <script>
 /* ============================================================
@@ -1713,7 +1714,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.95',         // 校园登录页与启动视频
+  VERSION: '1.96',         // 选科优化、错题回顾与默认人数
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -2380,7 +2381,7 @@ const Fair = {
 
 /* 局前路径：配置按模式独立保存，准备和首次选科状态不带入下一次准备。 */
 const LOBBY_MODES = [
-  { name: '错题挑战', steps: [], fixedPlayers: 1, theme: 'review' },
+  { name: '错题回顾', steps: [], fixedPlayers: 1, theme: 'review' },
   { name: '知识抢答', steps: ['rounds','grade','players','ready'], minPlayers: 2, theme: 'quiz' },
   { name: '升学挑战', steps: ['grade','ready'], fixedPlayers: 1, theme: 'school' },
   { name: '组队竞答', steps: ['grade','ready'], fixedPlayers: 4, theme: 'team' }
@@ -2395,7 +2396,7 @@ const Lobby = {
   mode: QUIZ_MODE,
   page: 'home',
   step: 0,
-  configs: LOBBY_MODES.map(m => ({ grade: 3, rounds: 24, target: 12, players: m.fixedPlayers ?? 4 })),
+  configs: LOBBY_MODES.map(m => ({ grade: 3, rounds: 24, target: 12, players: m.fixedPlayers ?? 2 })),
   lastGame: null,
   replay: false,
   recognized: new Set(),
@@ -2489,7 +2490,7 @@ const Lobby = {
           const bankById = new Map(BANK.map(q => [String(q.id), q]));
           const count = ReviewStore.create(localStorage).read().filter(r => ReviewStore.generate(r, bankById.get(r.question), () => 0)).length;
           const seat=this.screen.querySelector('[data-action="mode"][data-index="0"] .lake-sign-text');
-          if (seat) seat.textContent=`错题挑战 ${count}题`;
+          if (seat) seat.textContent=`错题回顾 ${count}题`;
         } catch(error) { console.warn('错题数量读取失败',error); }
         this.screen.removeAttribute('aria-labelledby');
         this.screen.setAttribute('aria-label','玩法');
@@ -2565,7 +2566,7 @@ const Lobby = {
     if (this.mode === 0) {
       this.page = 'review';
       this.screen.dataset.phase = 'review';
-      this.screen.innerHTML = '<iframe title="错题挑战" src="./ui/review-challenge.html?v=1.93" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+      this.screen.innerHTML = '<iframe title="错题回顾" src="./ui/review-challenge.html?v=1.96" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
       this.screen.querySelector('iframe').focus();
       return;
     }
@@ -2702,7 +2703,7 @@ const Lobby = {
   // PAGE-06 正式选科实例沿用局前输入与帧循环。
   beginSubjects() {
     // 选科期间预取对局资源；失败留给正式入局时的统一处理与重试。
-    Promise.all([BirdSequences.load(), loadQuizFont(), loadGameplayBackground(), Wonder.load()]).catch(error => console.warn('对局素材预加载未完成', error));
+    Promise.all([BirdSequences.loadOpening(this.config().players), loadQuizFont(), loadGameplayBackground(), Wonder.load()]).catch(error => console.warn('对局素材预加载未完成', error));
     this.page = 'subjects';
     const ids = this.available(this.config().grade);
     if (ids.length < this.config().players) {
@@ -3109,7 +3110,7 @@ const Game = {
     $('backBtn').onclick = () => this.toMenu();
     // 结算页只接受本游戏同源子页面的消息，重开仍走既有准备流程。
     window.addEventListener('message', event => {
-      const review = Lobby.screen.querySelector('iframe[title="错题挑战"]');
+      const review = Lobby.screen.querySelector('iframe[title="错题回顾"]');
       if (event.origin === location.origin && event.source === review?.contentWindow && event.data?.type === 'review-close') { Lobby.home(); return; }
       const team = Lobby.screen.querySelector('iframe[title="组队竞答"]');
       if (event.origin === location.origin && event.source === team?.contentWindow && event.data?.type === 'team-ready') { team.contentWindow.postMessage({type:'team-start',grade:Lobby.config().grade},location.origin); team.focus(); return; }
@@ -3249,7 +3250,7 @@ const Game = {
     $('ui').style.visibility = 'hidden';
     $('menu').style.display = 'none';
     $('result').style.display = 'none';
-    try { await Promise.all([BirdSequences.load(), loadQuizFont(), loadGameplayBackground(), ...(mode === QUIZ_MODE ? [Wonder.load()] : [])]); }
+    try { await Promise.all([BirdSequences.loadOpening(P), loadQuizFont(), loadGameplayBackground(), ...(mode === QUIZ_MODE ? [Wonder.load()] : [])]); }
     catch (error) {
       if (this._startId === startId) {
         $('ui').style.visibility = '';
@@ -3260,6 +3261,12 @@ const Game = {
       return;
     }
     if (this._startId !== startId || this.state !== 'LOADING') return;
+    // 开场与其余动作并行加载；进入答题前仍保证本局角色动作全部就绪。
+    this._quizAssetsReady = false;
+    BirdSequences.loadPlayers(P).then(() => {if(this._startId===startId)this._quizAssetsReady=true;}).catch(error => {
+      if(this._startId!==startId)return;
+      console.error(error);this.toMenu();alert('对局素材加载失败，请检查网络后重新开始。');
+    });
     this.clearGameTimers();
     this.pauseOffset = 0;
     this.P = P;
@@ -4241,7 +4248,7 @@ const Game = {
       $('result').style.display = 'none';
       const frame = $('quizSettlement');
       frame.hidden = false;
-      frame.src = './ui/quiz-settlement.html?v=1.93';
+      frame.src = './ui/quiz-settlement.html?v=1.96';
       return;
     }
     this.startFinale(order);
@@ -4570,7 +4577,7 @@ const Game = {
         img.style.transform = `translate(${this.playerX(i) - birdSize / 2 + x}px, ${baseBottom - birdSize}px)`;
       });
       if (t >= timeline.jumpEnd) $('questionBar').style.visibility = '';
-      if (t >= timeline.revealAt) {
+      if (t >= timeline.revealAt && this._quizAssetsReady) {
         this.clearIntro();
         $('bottomBar').style.zIndex = '';
         scoreLayer.style.zIndex = '';

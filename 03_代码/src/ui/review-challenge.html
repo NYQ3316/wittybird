@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>年级答题秀 · 错题挑战离线试玩</title>
+<title>年级答题秀 · 错题回顾离线试玩</title>
 <style>
 [hidden]{display:none!important}
 body{margin:0}
@@ -48,10 +48,10 @@ body.embedded .frame{width:100vw;height:100vh;max-width:none;aspect-ratio:auto}
 </head>
 <body>
 <main class="review">
-<header><h1>错题挑战 · 离线试玩</h1><span>《年级答题秀》 · 1920 × 1080</span></header>
+<header><h1>错题回顾 · 离线试玩</h1><span>《年级答题秀》 · 1920 × 1080</span></header>
 <div class="frame" id="frame"><div class="stage" id="stage" tabindex="-1" aria-label="游戏舞台">
   <section class="screen" id="players" aria-labelledby="players-title">
-    <h2 id="players-title" class="sr">选择你的错题记录</h2><p class="sr">错题挑战。日拱一卒 功不唐捐</p>
+    <h2 id="players-title" class="sr">选择你的错题记录</h2><p class="sr">错题回顾。日拱一卒 功不唐捐</p>
     <div class="player-art" aria-hidden="true"></div>
     <div class="player-side"><div class="list-head"><span>玩家记录（本机座位）</span><span>剩余错题</span></div><div class="player-list" id="player-list" aria-label="有错题的玩家"></div><div class="empty" id="empty" tabindex="-1" hidden>没有待消除的错题，按 Esc 返回</div></div>
   </section>
@@ -60,8 +60,8 @@ body.embedded .frame{width:100vw;height:100vh;max-width:none;aspect-ratio:auto}
     <div class="verify-card"><img class="verify-avatar" id="verify-avatar" alt="所选记录的头像"><div class="camera" role="img" aria-label="模拟取景框，未开启摄像头"></div><p class="identity-note" id="identity-status" aria-live="polite"></p></div>
     <div class="verify-actions"><button class="system-action" data-verify="match">模拟身份确认</button><button class="system-action" id="recheck" hidden>重新识别</button><button class="system-action" data-action="players">返回玩家列表</button></div>
   </section>
-  <section class="screen" id="quiz" aria-label="错题挑战答题" hidden>
-    <div class="quiz-header"><strong id="progress"></strong><span>错题挑战</span></div>
+  <section class="screen" id="quiz" aria-label="错题回顾答题" hidden>
+    <div class="quiz-header"><strong id="progress"></strong><span>错题回顾</span></div>
     <div class="quiz-panel"><h2 class="question" id="prompt" aria-live="polite"></h2><div class="meter" id="meter" aria-label="演示计时"><i></i></div></div>
     <div class="answers"><button class="answer" data-side="0" aria-pressed="false"></button><button class="answer" data-side="1" aria-pressed="false"></button></div>
     <div class="lane" id="lane" aria-hidden="true"><div class="bird"></div></div><div class="quizfoot" id="message" aria-live="polite"></div>

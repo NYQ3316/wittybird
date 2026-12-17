@@ -40,12 +40,12 @@ test('准备剪影地址相对页面解析而非样式表',()=>{
   assert.match(html,/--pose-image:url\('https:\/\/example\.test\/wittybird\/assets\/ui\/page-01\/ready\/ready-gesture-bird-1\.png'\)/);
 });
 
-test('错题挑战替代冲顶并按四入口顺序导航',()=>{
+test('错题回顾替代冲顶并按四入口顺序导航',()=>{
   const ui=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
   const lobby=vm.runInNewContext(ui+';LakeLobby',{matchMedia:()=>({matches:false})});
-  const html=lobby.home([{name:'错题挑战'},{name:'知识抢答'},{name:'升学挑战'},{name:'组队竞答'}]);
+  const html=lobby.home([{name:'错题回顾'},{name:'知识抢答'},{name:'升学挑战'},{name:'组队竞答'}]);
   assert.deepEqual([...html.matchAll(/data-action="mode" data-index="(\d)" style="--x:(\d+)px"/g)].map(m=>[+m[1],+m[2]]),[[0,270],[1,730],[2,1190],[3,1650]]);
-  assert.doesNotMatch(html,/答题冲顶/);assert.match(html,/错题挑战/);
+  assert.doesNotMatch(html,/答题冲顶/);assert.match(html,/错题回顾/);
   const indices=vm.runInNewContext(source.match(/const HOME_MODE_INDICES = \[[^\]]+\]/)[0]+';HOME_MODE_INDICES');
   const move=vm.runInNewContext(`({${method('move')}})`,{HOME_MODE_INDICES:indices}).move;
   const state={page:'home',mode:1,highlight(){}};
@@ -87,6 +87,12 @@ test('真实答题状态在换题、再次失败和答对后按席位更新',()=
   game.answered=[false,false];now=4200;game.drawAnimal(0,now);game.drawAnimal(1,now);assert.equal(calls[0].action,'sad-idle');assert.equal(calls[0].elapsed,1200);assert.equal(calls[1].action,'idle');
   game.jumpAt[0]=5000;now=5033;game.applyAnswer(0,false);assert.equal(game.sadIdleAt[0],7000);now=7300;game.drawAnimal(0,now);assert.equal(calls[2].elapsed,300);
   game.jumpAt[0]=8000;now=8033;game.applyAnswer(0,true);game.drawAnimal(0,now);assert.equal(calls[3].action,'idle');assert.equal(game.sadIdle[1],false);
+});
+
+test('结算按钮焦点沿按钮轮廓显示通用蓝色选中态',()=>{
+  const html=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/quiz-settlement.html'),'utf8');
+  assert.match(html,/\.rank-board \.actions \.stage-button:focus\{outline:none;box-shadow:inset 0 0 0 8px #0446d5\}/);
+  assert.doesNotMatch(html,/\.rank-board \.actions \.stage-button:focus\{[^}]*outline-offset/);
 });
 
 test('结算同分占位、冠军队列固定并播放完才上榜',()=>{
@@ -316,8 +322,18 @@ test('等待截止由帧更新触发，暂停期间局内时间冻结',()=>{
   wall=16000;g.update(g.gameNow());assert.equal(g.state,'SETTLE');
 });
 
+test('空跳达到原型箱体中线并在落地后提示',()=>{
+  let now=1000;const nodes=()=>({style:{},dataset:{},append(){},setAttribute(){},querySelector(){return nodes();},set innerHTML(v){},set textContent(v){}});
+  const context={window:{},document:{createElement:nodes},performance:{now:()=>now},Math};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
+  const game=new context.window.Page06Selection(nodes(),['a','b','c'],2,()=>{});game.target=()=>null;game.jump(0);
+  now+=174;game.tick(now);assert.ok(Math.abs(game.onTrack(0,now).foot-835)<1e-6);
+  now+=100;game.tick(now);assert.ok(Math.abs(game.onTrack(0,now).foot-(835-game.height/2))<1e-6);
+  now+=110;game.tick(now);assert.equal(game.onTrack(0,now).foot,963);assert.equal(game.onTrack(0,now).miss,0);
+});
+
 test('选科按实际人数补齐且只交接一次',()=>{
-  let now=1000;const nodes=()=>({style:{},dataset:{},append(){},querySelector(){return nodes();},set innerHTML(v){},set textContent(v){}});
+  let now=1000;const nodes=()=>({style:{},dataset:{},append(){},querySelector(){return nodes();},setAttribute(){},set innerHTML(v){},set textContent(v){}});
   const root=nodes(),context={window:{},document:{createElement:nodes},performance:{now:()=>now},Math};
   const script=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8');vm.runInNewContext(script,context);
   for(const count of [2,3,4]){
@@ -349,16 +365,16 @@ test('选科交接立即显示游戏画面，素材未就绪不启动开场，�
   const nodes=Object.fromEntries(['ui','menu','result'].map(id=>[id,{style:{}}]));
   let resolveLoad,rejectLoad,alerts=0;
   const pending=new Promise((resolve,reject)=>{resolveLoad=resolve;rejectLoad=reject;});
-  const context={QUIZ_MODE:1,$:id=>nodes[id],BirdSequences:{load:()=>pending},loadQuizFont:()=>Promise.resolve(),loadGameplayBackground:()=>Promise.resolve(),Wonder:{load:()=>Promise.resolve()},console:{error(){}},alert:()=>alerts++};
+  const context={QUIZ_MODE:1,$:id=>nodes[id],BirdSequences:{loadOpening:()=>pending,loadPlayers:()=>Promise.resolve()},loadQuizFont:()=>Promise.resolve(),loadGameplayBackground:()=>Promise.resolve(),Wonder:{load:()=>Promise.resolve()},console:{error(){}},alert:()=>alerts++};
   const run=vm.runInNewContext(`({${start}}).start`,context);
   const game={state:'MENU',toMenu(){this.state='MENU';}};
   const waiting=run.call(game,2,1);
   assert.equal(game.state,'LOADING');assert.equal(nodes.menu.style.display,'none');assert.equal(nodes.ui.style.visibility,'hidden');
   game._startId++;game.state='MENU';resolveLoad();await waiting;assert.equal(game.state,'MENU');
-  let rejectSecond;context.BirdSequences.load=()=>new Promise((_,reject)=>{rejectSecond=reject;});
+  let rejectSecond;context.BirdSequences.loadOpening=()=>new Promise((_,reject)=>{rejectSecond=reject;});
   const failed=run.call(game,2,1);rejectSecond(new Error('offline'));await failed;
   assert.equal(game.state,'MENU');assert.equal(nodes.ui.style.visibility,'');assert.equal(alerts,1);
-  assert.match(source,/Promise\.all\(\[BirdSequences\.load\(\), loadQuizFont\(\), loadGameplayBackground\(\), Wonder\.load\(\)\]\)\.catch/);
+  assert.match(source,/BirdSequences\.loadOpening\(this\.config\(\)\.players\)/);
 });
 
 test('选科引导采用原型选字字体并保留动画节拍',()=>{
@@ -372,7 +388,7 @@ test('选科引导采用原型选字字体并保留动画节拍',()=>{
 
 test('选科动作引导在手动命中后收起，未命中及重新进入保持引导',()=>{
   let now=1000;const stage={style:{},dataset:{},getBoundingClientRect:()=>({left:0,top:0,width:1920,height:1080})};
-  const nodes=()=>({style:{},dataset:{},append(){},querySelector(s){return s==='.p06-stage'?stage:nodes();},set innerHTML(v){},set textContent(v){}});
+  const nodes=()=>({style:{},dataset:{},append(){},querySelector(s){return s==='.p06-stage'?stage:nodes();},setAttribute(){},set innerHTML(v){},set textContent(v){}});
   const context={window:{},document:{createElement:nodes},performance:{now:()=>now},Math};
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
   const game=new context.window.Page06Selection(nodes(),['a','b','c','d','e'],2,()=>{});
@@ -383,7 +399,7 @@ test('选科动作引导在手动命中后收起，未命中及重新进入保�
 });
 
 test('选科开场与循环首尾保持同一间距，运动不回跳',()=>{
-  const nodes=()=>({style:{},dataset:{},append(){},querySelector(){return nodes();},set innerHTML(v){},set textContent(v){}});
+  const nodes=()=>({style:{},dataset:{},append(){},querySelector(){return nodes();},setAttribute(){},set innerHTML(v){},set textContent(v){}});
   const context={window:{},document:{createElement:nodes},performance:{now:()=>1000},Math};
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
   for(const count of [5,6,7]){
@@ -530,7 +546,7 @@ test('开场在各自登场前定格首帧并保持登场坐标',()=>{
   // 旧脚本可能仍在浏览器缓存中：缺少 scale 时也不能阻塞开场。
   delete context.BirdSequences.scale;
   assert.doesNotThrow(()=>update.call(game,1000));assert.equal(bird.style.width,'162.4px');
-  assert.match(source, /bird-sequences\.js\?v=1\.92/);
+  assert.match(source, /bird-sequences\.js\?v=1\.96/);
 });
 
 test('答题飘分向两侧偏移，显示两秒并保留颜色',()=>{
@@ -572,7 +588,9 @@ test('知识抢答仅列出2至4人，组队竞答保留固定四人',()=>{
   const quiz={mode:1,current:()=> 'players'};
   assert.deepEqual(Array.from(api.options.call(quiz),x=>x[0]),[2,3,4]);
   assert.equal(api.modes[3].name,'组队竞答');assert.equal(api.modes[3].fixedPlayers,4);
-  assert.equal(api.modes[0].name,'错题挑战');assert.equal(api.modes[2].fixedPlayers,1);
+  assert.equal(api.modes[0].name,'错题回顾');assert.equal(api.modes[2].fixedPlayers,1);
+  const defaults=vm.runInNewContext(source.match(/configs: LOBBY_MODES\.map\([^\n]+/)[0].replace(/^configs: /,'').replace(/,$/,''),{LOBBY_MODES:api.modes});
+  assert.deepEqual(Array.from(defaults,x=>x.players),[1,2,1,4]);
   const lobby=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
   assert.match(lobby,/组队竞答<span class="lake-ready-title-subtitle">/);assert.doesNotMatch(lobby,/合伙竞答/);
 });
