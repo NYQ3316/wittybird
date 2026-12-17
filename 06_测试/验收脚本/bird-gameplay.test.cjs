@@ -225,14 +225,14 @@ test('读题完整下载后展示，失败超时及旧题回调安全处理',asy
   class AudioMock { constructor(){this.events={};this.paused=true;this.plays=0;audios.push(this)} addEventListener(n,f){this.events[n]=f} play(){this.plays++;this.paused=false;return Promise.resolve()} pause(){this.paused=true} removeAttribute(){this.src=''} load(){} }
   const el=()=>({style:{},classList:{add(){},remove(){}},offsetWidth:1});
   let ticks=0;
-  const context={window:{QUESTION_VOICE_IDS:new Set(['101001001','201001001'])},CFG:cfg,Audio:AudioMock,AbortController,URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}},fetch:(url)=>new Promise((resolve,reject)=>requests.push({url,resolve,reject})),setTimeout:fn=>(timeouts.push(fn),timeouts.length),clearTimeout(){},$:id=>nodes[id]||=el(),matchMedia:()=>({matches:false}),Sfx:{startTimerLoop(){ticks++}}};
-  const methods=vm.runInNewContext(`({${method('prepareQuestionVoice')},${method('stopQuestionVoice')},${method('beginQuestionReveal')}})`,context);
+  const context={window:{QUESTION_VOICE_IDS:new Set(['101001001','201001001'])},CFG:cfg,QUIZ_MODE:1,GameAudio:{voice(){},effect(){}},Audio:AudioMock,AbortController,URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}},fetch:(url)=>new Promise((resolve,reject)=>requests.push({url,resolve,reject})),setTimeout:fn=>(timeouts.push(fn),timeouts.length),clearTimeout(){},$:id=>nodes[id]||=el(),matchMedia:()=>({matches:false}),Sfx:{startTimerLoop(){ticks++}}};
+  const methods=vm.runInNewContext(`({${method('prepareQuestionVoice')},${method('stopQuestionVoice')},${method('finishQuestionVoice')},${method('startQuestionCountdown')},${method('beginQuestionReveal')}})`,context);
   const timers=[],g={...methods,q:{id:101001001},blocks:[{el:el()}],P:1,clearGameTimer(){},gameTimeout(fn){timers.push(fn)},gameNow:()=>42};
   g.prepareQuestionVoice();assert.equal(requests[0].url,'assets/shared/audio/questions/Q101001001.ogg');g.beginQuestionReveal();
   assert.equal(nodes.quizWindow.style.visibility,'hidden');assert.equal(g.blocks[0].el.style.visibility,'hidden');assert.equal(timers.length,0);
   requests[0].resolve({ok:true,blob:async()=>({})});await new Promise(resolve=>setImmediate(resolve));
   assert.equal(g.voiceReady,false);audios[0].events.canplaythrough();assert.equal(g.voiceReady,'ready');assert.equal(g.blocks[0].el.style.visibility,'');assert.equal(audios[0].plays,1);assert.equal(ticks,0);
-  timers.shift()();assert.equal(g.state,'DROP');assert.equal(ticks,1);
+  timers.shift()();assert.equal(g.state,'DROP');assert.equal(g.dropStart,null);assert.equal(ticks,0);g.paused=true;audios[0].events.ended();assert.equal(g.dropStart,null);assert.equal(g.voiceCountdownPending,true);g.paused=false;g.startQuestionCountdown();assert.equal(g.dropStart,42);assert.equal(ticks,1);audios[0].events.ended();assert.equal(ticks,1);
   g.stopQuestionVoice();g.q.id=201001001;g.prepareQuestionVoice();assert.equal(requests[1].url,'assets/shared/audio/questions/Q201001001.ogg');g.beginQuestionReveal();g.paused=true;timeouts[1]();assert.equal(g.voiceReady,'failed');assert.equal(g.voiceRevealPending,true);g.paused=false;g.beginQuestionReveal();assert.equal(audios[1].plays,0);
   g.stopQuestionVoice();g.q.id=101001001;g.prepareQuestionVoice();g.beginQuestionReveal();const old=audios[2];g.stopQuestionVoice();old.events.canplaythrough();assert.equal(g.voiceRevealPending,false);
   cfg.QUESTION_VOICE=false;g.prepareQuestionVoice();assert.equal(requests.length,3);g.beginQuestionReveal();assert.equal(g.voiceRevealPending,false);
@@ -241,7 +241,7 @@ test('读题完整下载后展示，失败超时及旧题回调安全处理',asy
   timers.length=0;g.prepareQuestionVoice();assert.equal(requests[3].url,'assets/shared/audio/questions/fallback-answer.ogg');g.beginQuestionReveal();
   assert.equal(g.voiceRevealPending,true);requests[3].resolve({ok:true,blob:async()=>({})});await new Promise(resolve=>setImmediate(resolve));audios[3].events.canplaythrough();
   assert.equal(g.voiceRevealPending,false);assert.equal(audios[3].plays,1);assert.equal(nodes.quizWindow.style.visibility,'');assert.equal(g.blocks[0].el.style.visibility,'');
-  assert.equal(timers.length,1);timers.shift()();assert.equal(g.state,'DROP');assert.equal(ticks,2);
+  assert.equal(timers.length,1);timers.shift()();assert.equal(g.state,'DROP');assert.equal(ticks,1);audios[3].events.ended();assert.equal(ticks,2);
   g.stopQuestionVoice();g.q.id='invalid';g.prepareQuestionVoice();assert.equal(requests[4].url,'assets/shared/audio/questions/fallback-answer.ogg');g.stopQuestionVoice();
   assert.match(source,/QUESTION_VOICE:\s*true/);
 });

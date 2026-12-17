@@ -1714,7 +1714,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.103',         // 选科优化、错题回顾与默认人数
+  VERSION: '1.104',         // 选科优化、错题回顾与默认人数
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -3078,8 +3078,9 @@ const Game = {
       const p = Sfx.getTimerEl().play();
       if (p && p.catch) p.catch(() => {});
     }
-    if (this.resumeQuestionVoice && this.questionVoice) this.questionVoice.play().catch(() => {});
+    if (this.resumeQuestionVoice && this.questionVoice) { const audio = this.questionVoice; audio.play().catch(() => this.finishQuestionVoice(audio)); }
     this.resumeQuestionVoice = false;
+    if (this.voiceCountdownPending) this.startQuestionCountdown();
     if (this.voiceRevealPending) this.beginQuestionReveal();
     this.resumeAudioContext = this.resumeTimerAudio = false;
   },
@@ -3918,8 +3919,8 @@ const Game = {
     const controller = new AbortController();
     this.questionVoice = audio;
     audio.addEventListener('playing', () => { if (this.questionVoice === audio) GameAudio.voice?.(true); });
-    audio.addEventListener('ended', () => { if (this.questionVoice === audio) GameAudio.voice?.(false); });
-    audio.addEventListener('error', () => { if (this.questionVoice === audio) GameAudio.voice?.(false); });
+    audio.addEventListener('ended', () => { if (this.questionVoice === audio) { GameAudio.voice?.(false); this.finishQuestionVoice(audio); } });
+    audio.addEventListener('error', () => { if (this.questionVoice === audio) { GameAudio.voice?.(false); this.finishQuestionVoice(audio); } });
     this.voiceController = controller;
     this.voiceReady = false;
     const finish = ready => {
@@ -3957,6 +3958,8 @@ const Game = {
     GameAudio.voice?.(false);
     clearTimeout(this.voiceTimeout);
     this.voiceRevealPending = false;
+    this.voiceCountdownWaiting = false;
+    this.voiceCountdownPending = false;
     this.voiceReady = null;
     this.resumeQuestionVoice = false;
     if (this.voiceController) this.voiceController.abort();
@@ -3971,7 +3974,22 @@ const Game = {
     audio.load();
     this.resumeQuestionVoice = false;
   },
-  // 题纸下抽与答案淡入同拍，全部出现后再开放输入及计时。
+  finishQuestionVoice(audio) {
+    if (this.questionVoice !== audio || !this.voiceCountdownWaiting) return;
+    this.voiceCountdownWaiting = false;
+    GameAudio.voice?.(false);
+    if (this.state !== 'DROP' || this.paused) { this.voiceCountdownPending = true; return; }
+    this.startQuestionCountdown();
+  },
+  startQuestionCountdown() {
+    if (this.state !== 'DROP' || this.paused || this.voiceCountdownWaiting || this.dropStart != null) return;
+    this.voiceCountdownPending = false;
+    this.dropStart = this.gameNow();
+    this.lastTick = 0;
+    if (this.gameMode === QUIZ_MODE && this.correctPos.length && this.correctPos.every(p => this.blocks[p].impactDone)) this.answerWaitUntil = this.dropStart + 2000;
+    Sfx.startTimerLoop(this.round >= this.rounds - Math.max(1, Math.round(this.rounds * CFG.SPRINT_RATIO)));
+  },
+  // 展题后允许作答；语音结束后才开始倒计时。
   beginQuestionReveal() {
     if (this.voiceReady === false || this.paused) {
       $('quizWindow').style.visibility = 'hidden';
@@ -3987,7 +4005,14 @@ const Game = {
     $('quizWindow').style.visibility = '';
     this.blocks.forEach(b => { b.el.style.visibility = ''; });
     GameAudio.effect('question');
-    if (this.voiceReady === 'ready' && this.questionVoice) this.questionVoice.play().catch(() => {});
+    this.dropStart = null;
+    this.voiceCountdownPending = false;
+    this.voiceCountdownWaiting = this.voiceReady === 'ready' && !!this.questionVoice;
+    if (this.voiceCountdownWaiting) {
+      const audio = this.questionVoice;
+      try { const p = audio.play(); if (p?.catch) p.catch(() => this.finishQuestionVoice(audio)); }
+      catch (_) { this.finishQuestionVoice(audio); }
+    }
     this.revealed = true;
     this.answered = Array(this.P).fill(false);
     // 每题独立计算等待截止，不能继承上一题的时间。
@@ -4005,9 +4030,7 @@ const Game = {
       if (this._revealId !== id || this.state !== 'REVEAL') return;
       nodes.forEach(el => el.classList.remove('entering'));
       this.state = 'DROP';
-      this.dropStart = this.gameNow();
-      this.lastTick = 0;
-      Sfx.startTimerLoop(this.round >= this.rounds - Math.max(1, Math.round(this.rounds * CFG.SPRINT_RATIO)));
+      if (!this.voiceCountdownWaiting) this.startQuestionCountdown();
     }, duration);
   },
 
@@ -4032,7 +4055,7 @@ const Game = {
     if (this.paused || this.state !== 'DROP') return;
     // 帧更新可能晚于输入事件；先按局内时间关闭已到期的作答窗口。
     if (this.gameMode === QUIZ_MODE &&
-        (tJump - this.dropStart >= (this.answerMs || CFG.ANSWER_MS) ||
+        ((this.dropStart != null && tJump - this.dropStart >= (this.answerMs || CFG.ANSWER_MS)) ||
          (this.answerWaitUntil != null && tJump >= this.answerWaitUntil))) {
       this.settle();
       return;
@@ -4057,7 +4080,7 @@ const Game = {
       if (this.state === 'DROP' && this.correctPos.length && this.correctPos.every(p => this.blocks[p].impactDone)) {
         // 仅首次全部撞击时开启等待，后续撞击不覆盖新作答的截止时间。
         if (this.gameMode === QUIZ_MODE) {
-          if (this.answerWaitUntil == null) this.answerWaitUntil = this.gameNow() + 2000;
+          if (this.dropStart != null && this.answerWaitUntil == null) this.answerWaitUntil = this.gameNow() + 2000;
         } else this.settle();
       }
     }, this.gameMode === QUIZ_MODE ? Wonder.impactMs : (b.isCorrect ? CFG.BIRD_IMPACT.success : CFG.BIRD_IMPACT.fail));
@@ -4589,7 +4612,7 @@ const Game = {
       // 作答窗口倒计时：题目一出现就开始走进度条；方块不移动，跳的早晚都不影响命中
       // 窗口长度按本轮"阅读量"取（answerMs = 题干 + 答案字数），读得越慢的题给的时间越多
       const win = this.answerMs || CFG.ANSWER_MS;
-      const elapsed = now - this.dropStart;
+      const elapsed = this.dropStart == null ? 0 : now - this.dropStart;
       $('timeFill').style.width = Math.max(0, 100 - elapsed / win * 100) + '%';
       // 倒计时走时声已改为 timer-loop.mp3 整段循环（在作答开始时启动），不再逐秒合成滴答
       // 作答窗口结束 → 本轮结算（无论玩家是否跳过）
