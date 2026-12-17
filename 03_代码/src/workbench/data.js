@@ -7,7 +7,7 @@ const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto
 });
 // 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
 WORKBENCH_INVENTORY?.catch(() => {});
-const LIVE_GAME = { version: '2.00', label: '网页 PC v2.00（线上待验）', commit: '主界面按 PAGE-01 原型显示聚焦玩法人数和错题书签；线上动态待核验', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+const LIVE_GAME = { version: '2.01', label: '网页 PC v2.01（线上待验）', commit: '按结算按钮同步原型调整选中及切换样式；线上动态待核验', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: LIVE_GAME.version,
@@ -110,7 +110,7 @@ const LIVE_LOBBY_UI = {
   'PAGE-06': 'v1.96 对照 PAGE-06 动作引导原型调整空跳上冲至箱体中线、落地问号和命中判定；结果展示两秒后切游戏画面，优先加载当前人数的登场与待机，其余动作在开场期间加载。真实设备与线上时序待验。',
   'PAGE-07': 'v1.67 知识抢答使用文字／图片木箱，答对碎开飘落、答错去饱和下坠；按各自撞击时间落地。v1.66 按完整题号加载清单内语音；线上动态和实际发声待验。',
   'PAGE-19': 'v1.92 入场驶入距离 50px、时长 2000ms，登场错峰 200ms，全部播放结束后齐跳 200ms，落位后统一从待机首帧开始；保留聪聪、乐乐 v1.91 登场倍率及席位坐标。线上动态待核验。',
-  'PAGE-11': 'v1.97 成绩页按钮焦点去除矩形框并改为贴近按钮的圆角蓝色轮廓；排名角色播放各自完整登场序列后切待机。重开保留配置，返回恢复模式焦点；线上动态待验。',
+  'PAGE-11': 'v2.01 成绩页按钮按按钮同步原型使用黄底选中态与圆角描边，焦点切换与鼠标指向同步；角色动作和成绩流程保持不变。线上动态待验。',
   'PAGE-17': 'v1.21 代码使用正式 PNG 三段数字卡；独立选择 6／12／23 级，默认 12 级；未接冲顶对局，线上验收待完成。'
 };
 

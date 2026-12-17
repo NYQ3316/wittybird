@@ -99,8 +99,10 @@ test('真实答题状态在换题、再次失败和答对后按席位更新',()=
 
 test('结算按钮焦点沿按钮轮廓显示通用蓝色选中态',()=>{
   const html=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/quiz-settlement.html'),'utf8');
-  assert.match(html,/\.rank-board \.actions \.stage-button:focus::after\{[^}]*border:7px solid #0446d5;border-radius:25px/);
-  assert.match(html,/\.stage-button:focus-visible\{outline:none;box-shadow:none\}/);
+  assert.match(html,/\.stage-button\[data-chosen\][^{]*\{background:#ffd639;color:#03073d;border-color:#fff3ad/);
+  assert.match(html,/box-shadow:0 0 0 6px #193a6d,0 0 0 10px #fff8e5,0 13px 0 5px #87522d/);
+  assert.match(html,/btn\.onfocus=\(\)=>choose\(btn\)/);
+  assert.match(html,/choose\(buttons\[0\]\);buttons\[0\]\.focus/);
   assert.match(html,/playBoardBirds\(layer\.firstElementChild\)/);
   assert.match(html,/frame<36\?bird\.entrance\[frame\]:bird\.idle\[\(frame-36\)%12\]/);
 });
