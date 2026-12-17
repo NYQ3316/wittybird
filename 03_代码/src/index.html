@@ -406,7 +406,7 @@ body.touch.portrait #rotateHint{display:flex}
       <div id="verTag"></div>
       <img class="campus-logo" src="./assets/ui/page-01/login/campus-logo.png" alt="年级答题秀" fetchpriority="high" draggable="false">
       <button id="lakeStart" class="lake-start" type="button" aria-label="按任意键开始游戏"><span>按任意键开始游戏</span></button>
-      <video id="startupVideo" class="startup-video" src="./assets/ui/page-01/login/startup.mp4?v=1.99" muted playsinline preload="auto" aria-label="启动视频"></video>
+      <video id="startupVideo" class="startup-video" src="./assets/ui/page-01/login/startup.mp4?v=1.99" playsinline preload="auto" aria-label="启动视频"></video>
     </section>
   </div>
 
@@ -438,7 +438,7 @@ body.touch.portrait #rotateHint{display:flex}
 
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
 <script src="./ui/review-store.js?v=1"></script>
-<script src="./ui/lake-lobby.js?v=2.00"></script>
+<script src="./ui/lake-lobby.js?v=1.103"></script>
 <script src="./ui/game-audio.js?v=1.93"></script>
 <script src="./ui/page06-selection.js?v=1.96"></script>
 <script src="./ui/bird-sequences.js?v=1.96"></script>
@@ -1714,7 +1714,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.102',         // 选科优化、错题回顾与默认人数
+  VERSION: '1.103',         // 选科优化、错题回顾与默认人数
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -1885,16 +1885,16 @@ const Sfx = {
      音频元素放在 body 里预先加载；这里只做启停，避免反复 new Audio 造成多实例叠加。 */
   timerEl: null,
   timerVolume: 1.0,   // 播放增益：素材本身峰值约 -27dB，若听感偏小可调大（上限 1 由浏览器限制）
-  // 取音频元素并应用音量（懒加载，首次调用时才取）
+  // 懒加载，保留当前回合的音量，暂停恢复时不重置。
   getTimerEl() {
     if (!this.timerEl) this.timerEl = document.getElementById('timerSfx');
-    if (this.timerEl) this.timerEl.volume = this.timerVolume;
     return this.timerEl;
   },
   // 开始走时声：从头播放并循环。浏览器可能因自动播放策略拒绝，静默跳过不影响玩法
-  startTimerLoop() {
+  startTimerLoop(decisive = false) {
     const el = this.getTimerEl();
     if (!el) return;
+    el.volume = this.timerVolume * (decisive ? 1 : .75);
     try {
       el.currentTime = 0;
       const p = el.play();
@@ -2431,7 +2431,7 @@ const Lobby = {
           img.addEventListener('load',resolve,{once:true});
           img.addEventListener('error',resolve,{once:true});
         }))));
-    });
+    }, () => GameAudio.track('lobby'));
     this.screen.addEventListener('click', event => {
       const button = event.target.closest('button[data-action]');
       if (!button) return;
@@ -2696,7 +2696,7 @@ const Lobby = {
   startTeam() {
     this.page = 'team';
     this.screen.dataset.phase = 'team';
-    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.94.1" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.103" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
     this.screen.querySelector('iframe').focus();
   },
 
@@ -4007,7 +4007,7 @@ const Game = {
       this.state = 'DROP';
       this.dropStart = this.gameNow();
       this.lastTick = 0;
-      Sfx.startTimerLoop();
+      Sfx.startTimerLoop(this.round >= this.rounds - Math.max(1, Math.round(this.rounds * CFG.SPRINT_RATIO)));
     }, duration);
   },
 
@@ -4241,14 +4241,14 @@ const Game = {
     // 1.2：排名已经排好（DOM 也建好了），但先不让人看 —— 给冠军 4.2 秒独享时间，
     // 表演结束再淡入这张小红花榜单。Sfx.win() 也挪到表演落幕那一刻再响。
     if (this.gameMode === QUIZ_MODE) {
-      GameAudio.track('result');
+      GameAudio.stop();
       // 分数与席位冻结后交给正式结算页；不触发旧版可跳过的冠军演出。
       const names = ['闹闹','皮皮','聪聪','乐乐'];
       this.settlementPlayers = Array.from({length:this.P}, (_,i) => ({id:i+1,name:names[i],score:this.scores[i],cameraAvatar:this.playerAvatars?.[i] || ''}));
       $('result').style.display = 'none';
       const frame = $('quizSettlement');
       frame.hidden = false;
-      frame.src = './ui/quiz-settlement.html?v=2.01';
+      frame.src = './ui/quiz-settlement.html?v=1.103';
       return;
     }
     this.startFinale(order);

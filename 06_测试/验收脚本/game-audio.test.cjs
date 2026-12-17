@@ -21,3 +21,17 @@ test('题目语音期间压低音乐并在结束恢复',()=>{const {audio,all}=s
 test('多人相同音效同时播放时逐步降低叠加增益',()=>{const {audio,all}=setup();audio.effect('correct');audio.effect('correct');assert.equal(all.length,2);assert.ok(all[1].volume<all[0].volume);});
 test('传输淡出期间切换音乐不会截断传输尾音',()=>{const {audio,all,advance}=setup();audio.track('quiz');audio.beginFlow();audio.endFlow();audio.track('result');assert.equal(all[1].paused,false);advance(350);assert.equal(all[1].paused,true);});
 test('音频映射素材存在',()=>{const {audio,all}=setup();['move','confirm','back','ready','timeup','champion','score','correct','incorrect','miss','cancelEnergy','collect','glove','revive','question'].forEach(x=>audio.effect(x));audio.beginFlow();for(const a of all)assert.ok(fs.existsSync(path.join(base,a.src)),a.src);});
+test('知识抢答普通轮与决胜轮计时音量及暂停读取',()=>{
+  const html=fs.readFileSync(path.join(base,'index.html'),'utf8');
+  const snippet=html.match(/  timerEl: null,[\s\S]*?  \/\/ 1\.1 连对/)[0].replace(/  \/\/ 1\.1 连对$/, '');
+  const el={volume:1,currentTime:0,play(){return Promise.resolve();},pause(){}};
+  const ctx={document:{getElementById:()=>el}};vm.runInNewContext('this.sfx={'+snippet+'};',ctx);
+  ctx.sfx.startTimerLoop(false);assert.equal(el.volume,.75);ctx.sfx.getTimerEl();assert.equal(el.volume,.75);
+  ctx.sfx.startTimerLoop(true);assert.equal(el.volume,1);
+  assert.match(html,/Sfx\.startTimerLoop\(this\.round >= this\.rounds - Math\.max\(1, Math\.round\(this\.rounds \* CFG\.SPRINT_RATIO\)\)\)/);
+});
+test('B04 在冠军队列结束进入榜单时启动',()=>{
+  const html=fs.readFileSync(path.join(base,'ui/quiz-settlement.html'),'utf8');
+  assert.match(html,/if\(s\.cursor\+1<s\.winners\.length\)[\s\S]*?else board\(\)/);
+  assert.match(html,/function playBoardReveal\(s,complete\)\{\s*if\(window\.parent!==window\) window\.parent\.GameAudio\?\.track\('result'\)/);
+});

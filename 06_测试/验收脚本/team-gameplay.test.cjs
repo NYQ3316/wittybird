@@ -23,6 +23,20 @@ test('启动视频结束或无法播放时恢复登录页输入', async () => {
     assert.equal(video.hidden,true);assert.equal(button.inert,false);
   }
 });
+test('自动播放受限时使用现有开始键触发有声视频，结束进入登录音乐', async () => {
+  const lobbySource=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
+  const events={}, clicks=[], listeners={}, calls=[];
+  const button={inert:false,focus(){},addEventListener(n,fn){if(n==='click')clicks.push(fn);}};
+  const video={hidden:false,addEventListener(n,fn){events[n]=fn;},pause(){},play(){calls.push('video');return calls.length===1?Promise.reject(Object.assign(new Error('blocked'),{name:'NotAllowedError'})):Promise.resolve();}};
+  const win={setTimeout(){return 1;},clearTimeout(){},addEventListener(n,fn){(listeners[n]??=[]).push(fn);}};
+  const ctx={window:win,document:{getElementById:()=>video},matchMedia:()=>({matches:true}),console};
+  vm.runInNewContext(lobbySource+'\nthis.lobby=LakeLobby;',ctx);
+  ctx.lobby.cover({}, {dataset:{}}, button,()=>{},async()=>{},()=>calls.push('lobby'));
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(video.hidden,true);assert.equal(button.inert,false);assert.deepEqual(calls,['video']);
+  clicks.forEach(fn=>fn());assert.equal(button.inert,true);assert.equal(video.hidden,false);
+  events.ended();assert.deepEqual(calls,['video','video','lobby']);
+});
 const bank = [{grade:3, stem:'题目', correct:['对1','对2','对3','对4'], wrong:['错1','错2','错3','错4']}];
 test('正式入口舞台占满父级且握手限定同源子页面', () => {
   const host = fs.readFileSync(path.resolve(__dirname, '../../03_代码/src/index.html'), 'utf8');
@@ -84,7 +98,7 @@ test('组队语音按题号选择并在退出时停止', () => {
   const ctx={window:{parent},Audio:FakeAudio,paused:false,hostAudio:null};vm.runInNewContext(snippet+'\nthis.playVoice=playQuestionAudio;this.stopVoice=stopQuestionAudio;this.startTimer=startTimerAudio;this.stopTimer=stopTimerAudio;',ctx);
   ctx.playVoice(101001001);assert.match(audios[0].src,/Q101001001\.ogg$/);audios[0].handlers.error.forEach(fn=>fn());assert.match(audios[0].src,/fallback-answer\.ogg$/);
   ctx.playVoice(101001002);assert.equal(audios[0].paused,true);assert.match(audios[1].src,/fallback-answer\.ogg$/);
-  ctx.startTimer();assert.equal(audios[2].loop,true);ctx.stopTimer();ctx.stopVoice();assert.ok(audios.every(a=>a.paused));
+  ctx.startTimer();assert.equal(audios[2].loop,true);assert.equal(audios[2].volume,.75);ctx.stopTimer();ctx.startTimer(true);assert.equal(audios[3].volume,1);ctx.stopTimer();ctx.stopVoice();assert.ok(audios.every(a=>a.paused));
 });
 test('四人对局初始化及重复输入限制', () => {
   const game = rules.create(bank, 3, () => .2), round = rules.prepare(game);

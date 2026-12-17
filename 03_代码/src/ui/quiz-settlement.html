@@ -775,6 +775,7 @@ function boardCue(rows,flowerCounts){
   return {cards,scoreAt,scoreDone,flowerAt,end:lastFlower<0?scoreDone+b.rest:flowerAt+lastFlower+b.flower+b.rest};
 }
 function playBoardReveal(s,complete){
+  if(window.parent!==window) window.parent.GameAudio?.track('result');
   const root=layer.querySelector('.rank-board');
   if(!root)return complete();
   const cards=[...root.querySelectorAll('.rank-card')];

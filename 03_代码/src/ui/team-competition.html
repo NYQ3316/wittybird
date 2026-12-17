@@ -86,7 +86,7 @@ const hostAudio=window.parent.GameAudio;
 let timerAudio=null, timerWasPlaying=false, questionVoice=null, voiceWasPlaying=false;
 function stopQuestionAudio(){if(questionVoice){questionVoice.pause();questionVoice.removeAttribute('src');questionVoice.load();questionVoice=null;}hostAudio?.voice?.(false);voiceWasPlaying=false;}
 function playQuestionAudio(id){if(window.parent===window)return;stopQuestionAudio();const voiceId=String(id??'');const file=/^\d{9}$/.test(voiceId)&&window.parent.QUESTION_VOICE_IDS?.has(voiceId)?`Q${voiceId}.ogg`:'fallback-answer.ogg';const audio=questionVoice=new Audio('../assets/shared/audio/questions/'+file);audio.addEventListener('playing',()=>{if(questionVoice===audio)hostAudio?.voice?.(true);});audio.addEventListener('ended',()=>{if(questionVoice===audio)hostAudio?.voice?.(false);});audio.addEventListener('error',()=>{if(questionVoice===audio)hostAudio?.voice?.(false);});const start=()=>{if(questionVoice!==audio||paused)return;const p=audio.play();if(p?.catch)p.catch(()=>{});};if(file!=='fallback-answer.ogg')audio.addEventListener('error',()=>{if(questionVoice!==audio)return;audio.src='../assets/shared/audio/questions/fallback-answer.ogg';if(paused)voiceWasPlaying=true;else start();}, {once:true});start();}
-function startTimerAudio(){if(window.parent===window)return;timerAudio=new Audio('../assets/shared/audio/timer-loop.mp3');timerAudio.loop=true;const p=timerAudio.play();if(p?.catch)p.catch(()=>{});}
+function startTimerAudio(decisive=false){if(window.parent===window)return;timerAudio=new Audio('../assets/shared/audio/timer-loop.mp3');timerAudio.loop=true;timerAudio.volume=decisive?1:.75;const p=timerAudio.play();if(p?.catch)p.catch(()=>{});}
 function stopTimerAudio(){if(timerAudio){timerAudio.pause();timerAudio.currentTime=0;timerAudio=null;}timerWasPlaying=false;}
 if(window.parent!==window){const style=document.createElement('style');style.textContent='html,body,main{margin:0;padding:0;width:100%;height:100%;max-width:none}header,.toolbar,.caption,#previewTools{display:none!important}.stage{width:100%;height:100%;aspect-ratio:auto}.screen{width:min(100vw,177.77778vh);height:min(100vh,56.25vw);position:absolute;inset:0;margin:auto}';document.head.append(style);}
 let A,g=null,r=null,result=null,phase='loading',paused=false,last=null,t=0,readMs=12000,grade=3,demo=null;
@@ -600,7 +600,7 @@ function loop(now){try{if(last===null)last=now;const dt=Math.max(0,now-last);las
  if(demo)demoFrame(document.hidden?0:dt);
  else if(!paused){t+=dt;
   if(phase==='entry'&&t>=spans.entry)next();
-  else if(phase==='slide'&&t>=spans.slide){hostAudio?.effect('question');playQuestionAudio(r.id);startTimerAudio();change('read','题目已公布。现在可以撞箱。');}
+  else if(phase==='slide'&&t>=spans.slide){hostAudio?.effect('question');playQuestionAudio(r.id);startTimerAudio(r.n>=25);change('read','题目已公布。现在可以撞箱。');}
   else if(phase==='read'&&t>=readMs)reveal();
   else if(phase==='reveal'&&t>=revealSpan()){if(result.clash)hostAudio?.effect('cancelEnergy');else if(result.target!==null)hostAudio?.effect('glove');change('gap',result.clash?'两队拳击抵消；其他伤害照常结算。':'答案箱已清场。');}
   else if(phase==='gap'&&t>=spans.gap){if(g.result)change('final','比赛结束。');else if(r.n===24)decision();else next();}

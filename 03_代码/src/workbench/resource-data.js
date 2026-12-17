@@ -213,7 +213,7 @@ for (const resource of RESOURCES) {
   if (['ANIM-MENU-SELECT','ANIM-TEAM-RESCUE-IDLE'].includes(resource.id)) resource.reviewBase = '967b6a0f04fae41d4d107ba08ccb12a363a55051';
   // 只修正升学颁证的界面归属说明，流程实现仍缺失。
   if (resource.id === 'MODE-GRADUATE') resource.reviewBase = '9b24bbc31a9cfd4787b47f9bc3a0bd80a18fba6e';
-  if (resource.id === 'AUD-TIMER-LOOP') { resource.status = '已接入'; resource.actualParams = '游戏运行时循环播放；播放音量设置为 1.0。'; resource.note = '已提交 v1.16 通过 audio 元素引用 timer-loop.mp3。'; }
+  if (resource.id === 'AUD-TIMER-LOOP') { resource.status = '已接入'; resource.actualParams = '知识抢答与组队竞答普通回合音量 0.75，决胜回合 1.0；暂停恢复保持当前音量。'; resource.note = 'v1.103 调整 timer-loop.mp3；知识抢答按题栏决胜阶段、组队按第25题起判定。'; }
   if (!resource.note) resource.note = '游戏运行入口预览，不是独立素材；盘点以已提交 v1.16 为准。';
   if (resource.category === 'expression' || /^ANIM-(YELLOW|TEAL|BLUE|PURPLE)-/.test(resource.id) || resource.id.startsWith('ANIM-BOX-') || resource.id === 'ANIM-QUESTION-REVEAL') resource.suggestedParams = '建议方案待确认：身体与表情独立制作序列帧，尺寸、帧率及时长待确认。';
   // 复核 v1.18 变动后的状态；未确认的资源及未受影响的升学模式缺口不重置基线。

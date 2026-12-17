@@ -146,7 +146,7 @@ const LakeLobby = (() => {
   }
 
   // 封面独占输入；持续按住用于开场的键，不会在主界面再次生效。
-  function cover(screen, coverNode, button, onFinish, onStart) {
+  function cover(screen, coverNode, button, onFinish, onStart, onCover = () => {}) {
     const held = new Set();
     const video = document.getElementById('startupVideo');
     let phase = video ? 'video' : 'cover';
@@ -162,14 +162,36 @@ const LakeLobby = (() => {
         button.inert = false;
         phase = 'cover';
         button.focus({preventScroll:true});
+        onCover();
       }
-      video.addEventListener('stalled', () => { window.clearTimeout(startupTimer); startupTimer = window.setTimeout(endVideo, 12000); });
+      function blocked(error) {
+        if (phase !== 'video') return;
+        if (error?.name !== 'NotAllowedError') { endVideo(); return; }
+        window.clearTimeout(startupTimer);
+        phase = 'await-video';
+        video.hidden = true;
+        button.inert = false;
+        button.focus({preventScroll:true});
+      }
+      function startVideo() {
+        if (phase !== 'await-video') return;
+        phase = 'video'; video.hidden = false; button.inert = true;
+        startupTimer = window.setTimeout(endVideo, 12000);
+        try { const playing = video.play(); if (playing?.catch) playing.catch(blocked); }
+        catch (error) { blocked(error); }
+      }
+      button.addEventListener('click', startVideo);
+      window.addEventListener('keydown', event => {
+        if (phase !== 'await-video' || event.repeat || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
+        event.preventDefault(); event.stopImmediatePropagation(); startVideo();
+      }, true);
+      video.addEventListener('stalled', () => { if (phase === 'video') { window.clearTimeout(startupTimer); startupTimer = window.setTimeout(endVideo, 12000); } });
       video.addEventListener('playing', () => window.clearTimeout(startupTimer));
       video.addEventListener('ended', endVideo, {once:true});
       video.addEventListener('error', endVideo, {once:true});
-      try { const playing = video.play(); if (playing?.catch) playing.catch(endVideo); }
-      catch (error) { endVideo(); }
-    }
+      try { const playing = video.play(); if (playing?.catch) playing.catch(blocked); }
+      catch (error) { blocked(error); }
+    } else onCover();
     let generation = 0;
     const keyId = event => event.code && event.code !== 'Unidentified' ? event.code : (event.keyCode || event.key);
     const finish = () => {
