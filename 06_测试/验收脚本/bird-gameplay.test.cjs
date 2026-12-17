@@ -49,7 +49,9 @@ test('准备剪影地址相对页面解析而非样式表',()=>{
 test('错题回顾替代冲顶并按四入口顺序导航',()=>{
   const ui=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
   const lobby=vm.runInNewContext(ui+';LakeLobby',{matchMedia:()=>({matches:false})});
-  const html=lobby.home([{name:'错题回顾'},{name:'知识抢答'},{name:'升学挑战'},{name:'组队竞答'}]);
+  const html=lobby.home([{name:'错题回顾',fixedPlayers:1},{name:'知识抢答',minPlayers:2},{name:'升学挑战',fixedPlayers:1},{name:'组队竞答',fixedPlayers:4,theme:'team'}]);
+  assert.deepEqual([...html.matchAll(/class="lake-player-count">([^<]+)/g)].map(m=>m[1]),['1人','2～4人','1人','2 vs 2']);
+  assert.match(html,/lake-review-count/);assert.match(html,/review-flag\.png/);
   assert.deepEqual([...html.matchAll(/data-action="mode" data-index="(\d)" style="--x:(\d+)px"/g)].map(m=>[+m[1],+m[2]]),[[0,270],[1,730],[2,1190],[3,1650]]);
   assert.doesNotMatch(html,/答题冲顶/);assert.match(html,/错题回顾/);
   const indices=vm.runInNewContext(source.match(/const HOME_MODE_INDICES = \[[^\]]+\]/)[0]+';HOME_MODE_INDICES');

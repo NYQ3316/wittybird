@@ -129,6 +129,19 @@
 /* 题量及人数卡保持普通卡面常驻，仅叠加选中边框，避免双层淡出透底。 */
 .lake-count-card>.lake-idle{opacity:1!important;transition:none}
 .lake-count-card>.lake-focused{transition:none}
+/* 主界面焦点人数与错题书签，沿用 PAGE-01 原型尺寸。 */
+.lake-seat{--people-row:62px;-webkit-tap-highlight-color:transparent}
+.lake-seat[aria-checked="true"] .lake-scene{height:calc(var(--desk) - 19px - var(--people-row))}
+.lake-seat[aria-checked="true"] .lake-bird{max-height:calc(100% - 28px);object-fit:contain;object-position:50% 100%}
+.lake-review-count{position:absolute;top:222px;right:62px;display:flex;align-items:baseline;justify-content:center;gap:2px;isolation:isolate;min-width:91px;height:86px;padding:17px 6px 0;pointer-events:none;white-space:nowrap;color:var(--lake-navy);font:700 38px/1 var(--game-font);font-variant-numeric:tabular-nums}
+.lake-review-count img{position:absolute;top:-12px;left:0;width:100%;height:calc(100% + 12px);z-index:-1}
+.lake-review-count b{font-weight:700;color:#c81d22}.lake-review-count small{font-size:25px}
+.lake-review-count.long{font-size:32px}.lake-review-count.long small{font-size:22px}
+.lake-seat[aria-checked="true"] .lake-review-count{top:40px;right:49px}
+.lake-player-count{display:none;position:absolute;top:calc(var(--desk) - var(--people-row)/2);left:0;width:100%;pointer-events:none;font:700 38px/50px var(--game-font);color:var(--lake-navy);white-space:nowrap;text-align:center;transform:translateY(-50%)}
+.lake-seat[aria-checked="true"]>.lake-player-count{display:block;animation:people-in 145ms var(--lake-ease) 90ms both}
+@keyframes people-in{from{opacity:0;transform:translateY(calc(-50% + 7px))}to{opacity:1;transform:translateY(-50%)}}
+@media(prefers-reduced-motion:reduce){.lake-player-count{animation:none!important}}
 /* 目标台阶沿用独有卡面与文案，对齐数字配置页标题、卡组和焦点底沿。 */
 .lake-setup[data-kind='target']{display:block;padding:0}
 .lake-setup[data-kind='target'] .lake-head{position:absolute;inset:131px 0 auto;gap:18px}

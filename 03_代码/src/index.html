@@ -358,7 +358,7 @@ body.touch.portrait #rotateHint{display:flex}
 #pauseMenu button:focus{outline:none;border-color:#df9a32;background:#fff0bf}
 </style>
 <link rel="stylesheet" href="./assets/fonts/core.css">
-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.98">
+<link rel="stylesheet" href="./ui/lake-lobby.css?v=2.00">
 </head>
 <body>
 <!-- 答题期间的秒表走时声使用公共音效。
@@ -438,7 +438,7 @@ body.touch.portrait #rotateHint{display:flex}
 
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
 <script src="./ui/review-store.js?v=1"></script>
-<script src="./ui/lake-lobby.js?v=1.95"></script>
+<script src="./ui/lake-lobby.js?v=2.00"></script>
 <script src="./ui/game-audio.js?v=1.93"></script>
 <script src="./ui/page06-selection.js?v=1.96"></script>
 <script src="./ui/bird-sequences.js?v=1.96"></script>
@@ -1714,7 +1714,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.99',         // 选科优化、错题回顾与默认人数
+  VERSION: '2.00',         // 选科优化、错题回顾与默认人数
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -2489,8 +2489,8 @@ const Lobby = {
         try {
           const bankById = new Map(BANK.map(q => [String(q.id), q]));
           const count = ReviewStore.create(localStorage).read().filter(r => ReviewStore.generate(r, bankById.get(r.question), () => 0)).length;
-          const seat=this.screen.querySelector('[data-action="mode"][data-index="0"] .lake-sign-text');
-          if (seat) seat.textContent=`错题回顾 ${count}题`;
+          const badge=this.screen.querySelector('[data-action="mode"][data-index="0"] .lake-review-count');
+          if (badge) {badge.querySelector('b').textContent=count?`-${count}`:'0';badge.classList.toggle('long',count>=100);badge.setAttribute('aria-label',`待回顾错题 ${count} 题`);}
         } catch(error) { console.warn('错题数量读取失败',error); }
         this.screen.removeAttribute('aria-labelledby');
         this.screen.setAttribute('aria-label','玩法');

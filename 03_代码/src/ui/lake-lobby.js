@@ -36,6 +36,8 @@ const LakeLobby = (() => {
           <span class="lake-scene" aria-hidden="true">${image('menu/seat-shadow-'+(id==='teams'?'duo':'single'),'lake-seat-shadow')}${characters.map(birdImage).join('')}</span>
           ${pair('menu/seat-front','lake-seat-front')}
           <span class="lake-sign">${pair('menu/entry-label','lake-entry-label')}${pair('menu/entry-'+id+'-icon','lake-entry-icon')}<span class="lake-sign-text">${modes[i].name}</span></span>
+          ${i===0 ? `<span class="lake-review-count" aria-label="待回顾错题数量读取中">${image('menu/review-flag')}<b>—</b><small>题</small></span>` : ''}
+          <span class="lake-player-count">${modes[i].fixedPlayers===1?'1人':modes[i].theme==='team'?'2 vs 2':`${modes[i].minPlayers ?? 2}～4人`}</span>
         </button>`).join('')}</div>${image('menu/lobby-deck-highlight','lake-deck-highlight')}
     </div>`;
   }
