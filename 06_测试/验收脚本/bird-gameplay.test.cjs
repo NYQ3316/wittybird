@@ -50,18 +50,34 @@ test('错题回顾替代冲顶并按四入口顺序导航',()=>{
   const ui=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
   const lobby=vm.runInNewContext(ui+';LakeLobby',{matchMedia:()=>({matches:false})});
   const html=lobby.home([{name:'错题回顾',fixedPlayers:1},{name:'知识抢答',minPlayers:2},{name:'升学挑战',fixedPlayers:1},{name:'组队竞答',fixedPlayers:4,theme:'team'}]);
-  assert.deepEqual([...html.matchAll(/class="lake-player-count">([^<]+)/g)].map(m=>m[1]),['1人','2～4人','1人','2 vs 2']);
-  assert.match(html,/lake-review-count/);assert.match(html,/review-flag\.png/);
-  assert.deepEqual([...html.matchAll(/data-action="mode" data-index="(\d)" style="--x:(\d+)px"/g)].map(m=>[+m[1],+m[2]]),[[0,270],[1,730],[2,1190],[3,1650]]);
+  assert.deepEqual([...html.matchAll(/class="campus-people">([^<]+)/g)].map(m=>m[1]),['2 vs 2','2～4人','1人','1人']);
+  assert.match(html,/lake-review-count/);assert.match(html,/bookmark/);
+  assert.deepEqual([...html.matchAll(/data-action="mode" data-index="(\d)" data-mode="[^"]+" style="--x:(\d+)px/g)].map(m=>[+m[1],+m[2]]),[[3,270],[1,730],[2,1190],[0,1650]]);
   assert.doesNotMatch(html,/答题冲顶/);assert.match(html,/错题回顾/);
   const indices=vm.runInNewContext(source.match(/const HOME_MODE_INDICES = \[[^\]]+\]/)[0]+';HOME_MODE_INDICES');
   const move=vm.runInNewContext(`({${method('move')}})`,{HOME_MODE_INDICES:indices}).move;
   const state={page:'home',mode:1,highlight(){}};
-  move.call(state,-1);assert.equal(state.mode,0);
+  move.call(state,-1);assert.equal(state.mode,3);
   move.call(state,1);assert.equal(state.mode,1);
   move.call(state,1);assert.equal(state.mode,2);
-  move.call(state,1);assert.equal(state.mode,3);
+  move.call(state,1);assert.equal(state.mode,0);
   move.call(state,-1);assert.equal(state.mode,2);
+});
+
+test('错题数两态同步及异常值保护',()=>{
+  const ui=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
+  const lobby=vm.runInNewContext(ui+';LakeLobby',{matchMedia:()=>({matches:false}),document:{createElement:()=>({})}});
+  const badgeText={}, number={}, badge={setAttribute(k,v){this[k]=v}}, marks=['idle','focused'].map(p=>({classList:{contains:v=>v===p},replaceChildren(){this.child=null},append(c){this.child=c}}));
+  const seat={dataset:{},setAttribute(k,v){this[k]=v},querySelector(s){return {' .unused':null,'.lake-review-count b':badgeText,'.campus-review-number':number,'.lake-review-count':badge}[s]},querySelectorAll:()=>marks};
+  const screen={querySelector:()=>seat};
+  for(const count of [12,0,1,10,123,0]){
+    assert.equal(lobby.setReviewCount(screen,count),true);
+    assert.equal(badgeText.textContent,count?`-${count}`:'0');assert.equal(number.textContent,badgeText.textContent);
+    assert.equal(seat.dataset.reviewState,count?'pending':'clear');
+    assert.ok(marks.every(m=>m.child.src.includes(count?'cross':'check')));
+  }
+  assert.equal(lobby.setReviewCount(screen,-1),false);assert.equal(number.textContent,'0');
+  assert.equal(lobby.setReviewCount(screen,NaN),false);assert.equal(number.textContent,'0');
 });
 
 test('知识抢答只采集撞错和正确位未跳',()=>{

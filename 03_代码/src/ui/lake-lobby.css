@@ -142,6 +142,30 @@
 .lake-seat[aria-checked="true"]>.lake-player-count{display:block;animation:people-in 145ms var(--lake-ease) 90ms both}
 @keyframes people-in{from{opacity:0;transform:translateY(calc(-50% + 7px))}to{opacity:1;transform:translateY(-50%)}}
 @media(prefers-reduced-motion:reduce){.lake-player-count{animation:none!important}}
+/* PAGE-01 校园舞台：仅覆盖主界面，不影响局前配置或局内席位。 */
+.campus-home{--rise:340ms;--campus-ease:cubic-bezier(.2,.78,.24,1)}
+.campus-bg{position:absolute;inset:0;width:100%;height:100%}.campus-track{position:absolute;left:0;bottom:0;width:1920px;height:200px}
+.campus-home .campus-seat{left:calc(var(--x) - 228px);top:0;width:456px;height:934px;overflow:visible;pointer-events:none;isolation:auto;color:#fff9e5}
+.campus-home .campus-seat:first-child,.campus-home .campus-seat:last-child{top:-12px}
+.campus-home .campus-seat::after{content:'';position:absolute;inset:488px 24px 0;pointer-events:auto}.campus-home .campus-seat[aria-checked='true']::after{inset:160px 0 0}
+.campus-body{position:absolute;inset:0;transform-origin:50% 100%;pointer-events:none}.campus-body>*{position:absolute;left:50%;translate:-50% 0;transform-origin:50% 100%;transition:opacity 140ms linear,transform var(--rise) var(--campus-ease),bottom var(--rise) var(--campus-ease);pointer-events:none}
+.campus-home .campus-back{width:356px;height:336px;bottom:77px}.campus-home .campus-back.on{width:452px;height:408px;bottom:136px;transform:translateY(59px) scale(.788,.824)}
+.campus-home .on{opacity:0}.campus-lip{bottom:0;width:391px;height:132px;filter:drop-shadow(0 5px 4px #283b6342)}.campus-lip.on{width:514px;height:226px;transform:scale(.76,.584)}
+.campus-bird.rest{bottom:106px;width:var(--iw)}.campus-bird.on{bottom:179px;width:var(--fw);transform:translateY(90px) scale(.64);transition:opacity 95ms linear,transform 270ms var(--campus-ease)}
+.campus-label{bottom:39px;white-space:nowrap;line-height:1.12;font-size:63px;font-weight:900;color:#fff9e5;text-shadow:0 3px #214f83,0 6px 7px #0e3159a8;transition:transform var(--rise) var(--campus-ease),bottom var(--rise) var(--campus-ease),color 160ms}
+.campus-people{bottom:125px;font-size:43px;font-weight:900;line-height:1.15;color:#fff;white-space:nowrap;opacity:0;visibility:hidden;text-shadow:0 3px 4px #16335b99}
+.campus-home .campus-seat[aria-checked='true'] .campus-back.rest{transform:translateY(-59px) scale(1.27,1.214)}.campus-home .campus-seat[aria-checked='true'] .campus-lip.rest{transform:scale(1.315,1.712)}
+.campus-home .campus-seat[aria-checked='true'] .rest{opacity:0}.campus-home .campus-seat[aria-checked='true'] .campus-bird.rest{transform:translateY(-45px) scale(1.1)}
+.campus-home .campus-seat[aria-checked='true'] .on{opacity:1;transform:none}.campus-home .campus-seat[aria-checked='true'] .campus-bird.on{transition:opacity 120ms linear 65ms,transform 360ms cubic-bezier(.2,.88,.31,1.1)}
+.campus-home .campus-seat[aria-checked='true'] .campus-people{visibility:visible;opacity:1;transition-delay:130ms}.campus-home .campus-seat[aria-checked='true'] .campus-label{bottom:51px;color:#ffe29a;transform:scale(1.24);text-shadow:0 2px #ae8046,0 4px #78572e,0 6px 5px #122e567a}
+.campus-flash{bottom:520px;width:65px;left:40px;opacity:0}.campus-flash.right{left:414px;bottom:341px;width:56px}.campus-seat[aria-checked='true'] .campus-flash{animation:campus-shine 490ms 130ms both}.campus-seat[aria-checked='true'] .campus-flash.right{animation-delay:210ms}@keyframes campus-shine{0%,100%{opacity:0;transform:scale(.32)}48%{opacity:.48;transform:scale(1) translateY(-15px)}}
+.campus-home .campus-tag{top:531px;left:351px;right:auto;translate:none;width:106px;height:89px;min-width:0;padding:11px 0 0;display:grid;grid-template:44px/100%;justify-items:center;align-items:center;font-size:37px}.campus-home .campus-tag img{inset:0;width:100%;height:100%}.campus-tag-line{display:flex;align-items:baseline;gap:3px;max-width:96px;white-space:nowrap}.campus-home .campus-tag b{font-size:clamp(18px,3vw,37px);font-weight:900}.campus-home .campus-tag small{font-size:23px}.campus-home .campus-seat[aria-checked='true'] .campus-tag{visibility:hidden}
+.campus-review-art{aspect-ratio:1}.campus-review-art.on{aspect-ratio:418/539}.campus-review-art>img{position:absolute;inset:0;width:100%;height:100%}.campus-review-paper{position:absolute;inset:0;width:100%;height:100%}
+.campus-review-number,.campus-review-mark{position:absolute;display:grid;place-items:center;line-height:1}.campus-review-number{left:62.2%;top:58.1%;width:18.66%;height:7.05%;transform:rotate(-8deg);font-size:33px;font-weight:900;letter-spacing:-1px;color:#d74328;white-space:nowrap}
+.campus-review-mark.idle{left:48.54%;top:66.02%;width:8%;height:8%}.campus-review-mark.focused{left:34.21%;top:63.45%;width:12.44%;height:8.35%}.campus-review-mark img{position:static;width:100%;height:100%;object-fit:contain}
+.campus-seat[data-review-state='clear'] .campus-tag b,.campus-seat[data-review-state='clear'] .campus-review-number{color:#0f944e}
+@media(prefers-reduced-motion:reduce){.campus-flash{animation:none!important}}
+
 /* 目标台阶沿用独有卡面与文案，对齐数字配置页标题、卡组和焦点底沿。 */
 .lake-setup[data-kind='target']{display:block;padding:0}
 .lake-setup[data-kind='target'] .lake-head{position:absolute;inset:131px 0 auto;gap:18px}

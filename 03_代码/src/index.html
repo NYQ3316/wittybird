@@ -358,7 +358,7 @@ body.touch.portrait #rotateHint{display:flex}
 #pauseMenu button:focus{outline:none;border-color:#df9a32;background:#fff0bf}
 </style>
 <link rel="stylesheet" href="./assets/fonts/core.css">
-<link rel="stylesheet" href="./ui/lake-lobby.css?v=2.00">
+<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.107">
 </head>
 <body>
 <!-- 答题期间的秒表走时声使用公共音效。
@@ -438,7 +438,7 @@ body.touch.portrait #rotateHint{display:flex}
 
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
 <script src="./ui/review-store.js?v=1"></script>
-<script src="./ui/lake-lobby.js?v=1.103"></script>
+<script src="./ui/lake-lobby.js?v=1.107"></script>
 <script src="./ui/game-audio.js?v=1.93"></script>
 <script src="./ui/page06-selection.js?v=1.96"></script>
 <script src="./ui/bird-sequences.js?v=1.96"></script>
@@ -1714,7 +1714,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.106',         // 更换开场视频
+  VERSION: '1.107',         // 校园舞台与四入口更新
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -2388,7 +2388,7 @@ const LOBBY_MODES = [
 ];
 const QUIZ_MODE = 1;
 // 首发仅提供后三个入口，模式索引及原玩法实现保持不变。
-const HOME_MODE_INDICES = [0, 1, 2, 3];
+const HOME_MODE_INDICES = [3, 1, 2, 0];
 const LOBBY_GRADES = [1,2,3,4,5,6];
 const LAKE_STEPS = new Set(['target','rounds','grade','players']);
 const HEIGHT_TARGETS = [[6,'展翅高飞'],[12,'扶摇直上'],[23,'飞上云霄']]; // 暂定档位，仅配置，不接冲顶对局。
@@ -2489,8 +2489,7 @@ const Lobby = {
         try {
           const bankById = new Map(BANK.map(q => [String(q.id), q]));
           const count = ReviewStore.create(localStorage).read().filter(r => ReviewStore.generate(r, bankById.get(r.question), () => 0)).length;
-          const badge=this.screen.querySelector('[data-action="mode"][data-index="0"] .lake-review-count');
-          if (badge) {badge.querySelector('b').textContent=count?`-${count}`:'0';badge.classList.toggle('long',count>=100);badge.setAttribute('aria-label',`待回顾错题 ${count} 题`);}
+          LakeLobby.setReviewCount(this.screen,count);
         } catch(error) { console.warn('错题数量读取失败',error); }
         this.screen.removeAttribute('aria-labelledby');
         this.screen.setAttribute('aria-label','玩法');

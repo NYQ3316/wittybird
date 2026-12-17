@@ -92,6 +92,7 @@ const RESOURCES = [
     {id:`FACE-${role.toUpperCase()}-SAD`,name:`${({yellow:'黄色',teal:'青绿色',blue:'蓝色',purple:'紫色'})[role]}角色·答错表情`,category:'expression',role,source:'游戏代码：b9Head(mood="sad") / b9MoodIcon()',format:'程序绘制',path:'../index.html',status:'待确认',previewKind:'无独立预览',note:'答错表情及头顶乌云由代码绘制；当前无单独表情文件。'}
   ]),
   {id:'SCENE-LOBBY-LAKE',name:'局前湖畔背景',category:'scene',source:'PAGE-01 正式素材 · 修正版',format:'PNG · 2816 × 1584',path:'../assets/shared/backgrounds/lake-day-stage.png',preview:'../assets/shared/backgrounds/lake-day-stage.png',status:'已接入',reviewBase:'fc08449ff010a06973ec14145dbd18e9e3e9a6e2',previewKind:'正式素材',note:'开场、局前与 v1.55 知识抢答对局复用此运行背景；原图 2816 × 1584，舞台设计尺寸为 1920 × 1080。'},
+  {id:'SCENE-CAMPUS-HOME',name:'主界面·校园舞台分层素材',category:'scene',source:'PAGE-01 校园舞台·弧面一体台·四入口错题回顾版',format:'JPG / PNG 分层',path:'../assets/ui/page-01/campus-stage/舞台/campus.jpg',preview:'../assets/ui/page-01/campus-stage/舞台/campus.jpg',status:'已接入',previewKind:'正式素材',note:'v1.107 主界面使用校园背景、弧面台、四入口双态与错题勾叉；页面动态效果待核验。'},
   {id:'SCENE-TITLE-COVER',name:'开场 Logo 素材',category:'scene',source:'PAGE-01 正式素材',format:'PNG · 透明图层',path:'../assets/ui/page-01/login/login-logo.png',preview:'../assets/ui/page-01/login/login-logo.png',status:'已接入',reviewBase:'fc08449ff010a06973ec14145dbd18e9e3e9a6e2',previewKind:'正式素材',note:'开场由湖景、Logo、四鸟、装饰与按钮分层装配；Logo 已由游戏开场引用。'},
   ...[
     ['SCENE-01','清晨的草地','morning'],['SCENE-02','正午的湖畔','noon'],['SCENE-03','黄昏的山谷','dusk'],['SCENE-04','傍晚的海边','evening'],['SCENE-05','雪后的原野','snow']

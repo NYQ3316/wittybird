@@ -7,7 +7,7 @@ const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto
 });
 // 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
 WORKBENCH_INVENTORY?.catch(() => {});
-const LIVE_GAME = { version: '1.106', label: '网页 PC v1.106（线上待验）', commit: '替换开场视频，保留有声播放及登录音乐；线上动态待核验', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+const LIVE_GAME = { version: '1.107', label: '网页 PC v1.107（线上待验）', commit: '主界面更新校园舞台及四入口顺序，错题回顾绑定真实数量；线上动态待核验', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: LIVE_GAME.version,
@@ -102,7 +102,7 @@ const UI_PAGE_COMPONENT_NOTES = {
 
 // PC 上线证据与正式制作口径分开：页面标记不代表真机或正式动画验收。
 const LIVE_LOBBY_UI = {
-  'PAGE-01': 'v1.101 主界面聚焦展示各玩法人数，错题回顾使用原型书签展示本机可回顾题数；v1.106 替换启动视频，保留有声播放及结束后登录音乐，浏览器限制自动播放时使用现有开始键。线上动态待验。',
+  'PAGE-01': 'v1.107 使用校园舞台及弧面一体台素材，入口从左至右为组队竞答、知识抢答、升学挑战、错题回顾；错题数按本机有效记录同步书签与纸面状态。v1.106 替换有声启动视频，登录页播放 B01；线上动态待验。',
   'PAGE-02': 'v1.33 使用正式 PNG 数字卡；12／24／36／60 题，默认 24 题。',
   'PAGE-03': 'v1.21 代码改用正式 PNG 年级卡及科目图标，最多四张完整卡片、焦点卡侧挂实际题库学科；配音未接入，线上验收待完成。',
   'PAGE-04': '知识抢答选择 2～4 人，默认 4 人；原冲顶入口已由错题回顾替代。',
@@ -184,7 +184,7 @@ const ITEMS = [
 const REQUIREMENT_TREE = [
   { title: '1. 游戏入口与主界面', items: [
     ['启动游戏后进入主界面', '已实现'],
-    ['四个模式入口及横向顺序', '已实现', '错题回顾 → 知识抢答 → 升学挑战 → 组队竞答；原冲顶入口已替换。'],
+    ['四个模式入口及横向顺序', '已实现', '组队竞答 → 知识抢答 → 升学挑战 → 错题回顾；原冲顶入口已替换。'],
     ['首次进入默认选中知识抢答', '已实现'],
     ['开场及局前正式素材', '部分实现', 'v1.48 原站已观察开场、四席及知识抢答局前画面；采用 PNG 分层素材，按键、鼠标与触屏的完整回归仍待核验。'],
     ['入口选中与未选中状态表现', '部分实现', '四席使用正式 PNG 双态；角色静态图随焦点变化，正式 M1 动作待制作。'],

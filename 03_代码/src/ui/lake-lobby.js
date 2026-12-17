@@ -27,19 +27,50 @@ const LakeLobby = (() => {
   function birdImage([id,size,full,crop,feet,dx,fx]) {
     return `<img class="lake-bird" src="${GameAssets.character(id)}" alt="" draggable="false" style="--size:${size}px;--full:${full}px;--crop:${crop}px;--feet:${feet}px;--dx:${dx}px;--fx:${fx}px">`;
   }
-  // 首发只展示三种玩法，保留原模式索引以免影响已有流程。
+  // 显示顺序按原型，data-index 保持业务模式索引，避免入口跳错。
   function home(modes) {
-    return `<div class="lake-stage">${image('menu/lobby-deck','lake-deck-png')}
-      <div class="lake-seats" role="radiogroup" aria-label="玩法">${seatArt.map((art,i) => ({art,i})).map(({art:[id,icon,view,x,iconSize,characters],i}) => `
-        <button type="button" class="lake-seat" role="radio" aria-checked="false" tabindex="-1" data-action="mode" data-index="${i}" style="--x:${x}px">
-          ${pair('menu/seat-'+id+'-back','lake-seat-back')}
-          <span class="lake-scene" aria-hidden="true">${image('menu/seat-shadow-'+(id==='teams'?'duo':'single'),'lake-seat-shadow')}${characters.map(birdImage).join('')}</span>
-          ${pair('menu/seat-front','lake-seat-front')}
-          <span class="lake-sign">${pair('menu/entry-label','lake-entry-label')}${pair('menu/entry-'+id+'-icon','lake-entry-icon')}<span class="lake-sign-text">${modes[i].name}</span></span>
-          ${i===0 ? `<span class="lake-review-count" aria-label="待回顾错题数量读取中">${image('menu/review-flag')}<b>—</b><small>题</small></span>` : ''}
-          <span class="lake-player-count">${modes[i].fixedPlayers===1?'1人':modes[i].theme==='team'?'2 vs 2':`${modes[i].minPlayers ?? 2}～4人`}</span>
-        </button>`).join('')}</div>${image('menu/lobby-deck-highlight','lake-deck-highlight')}
-    </div>`;
+    const art = [
+      {index:3, arch:'team', x:270, idle:334, focus:422},
+      {index:1, arch:'quiz', x:730, idle:326, focus:422},
+      {index:2, arch:'school', x:1190, idle:326, focus:416},
+      {index:0, arch:'review', x:1650, idle:326, focus:388}
+    ];
+    const src = file => `./assets/ui/page-01/campus-stage/${file}`;
+    const pic = (file, cls) => `<img class="${cls}" src="${src(file)}" alt="" draggable="false">`;
+    const layer = (file, cls) => pic(`舞台/${file}.png`, cls);
+    return `<div class="lake-stage campus-home">${pic('舞台/campus.jpg','campus-bg')}${layer('track','campus-track')}
+      <div class="lake-seats" role="radiogroup" aria-label="玩法">${art.map(({index,arch,x,idle,focus}) => {
+        const mode = modes[index], review = arch === 'review';
+        const bird = (state, cls) => pic(`${state}/${mode.name}.png`,cls);
+        const mark = cls => `<span class="campus-review-mark ${cls}"></span>`;
+        return `<button type="button" class="lake-seat campus-seat" role="radio" aria-checked="false" tabindex="-1" data-action="mode" data-index="${index}" data-mode="${arch}" style="--x:${x}px;--iw:${idle}px;--fw:${focus}px">
+          <span class="campus-body">${layer('arch-'+arch,'campus-back rest')}${layer('arch-gold','campus-back on')}
+          ${review ? `<span class="campus-bird rest campus-review-art">${bird('待机','') }<span class="campus-review-paper idle">${mark('idle')}</span></span><span class="campus-bird on campus-review-art">${bird('选中','')}<span class="campus-review-paper focused"><span class="campus-review-number">—</span>${mark('focused')}</span></span>` : bird('待机','campus-bird rest')+bird('选中','campus-bird on')}
+          ${layer('lip-idle','campus-lip rest')}${layer('lip-focus','campus-lip on')}
+          <span class="campus-people">${mode.fixedPlayers===1?'1人':mode.theme==='team'?'2 vs 2':`${mode.minPlayers ?? 2}～4人`}</span><span class="campus-label">${mode.name}</span>
+          ${review ? `<span class="lake-review-count campus-tag" aria-label="待回顾错题数量读取中">${layer('bookmark','')}<span class="campus-tag-line"><b>—</b><small>题</small></span></span>` : ''}
+          ${layer('spark-left','campus-flash')}${layer('spark-right','campus-flash right')}</span></button>`;
+      }).join('')}</div></div>`;
+  }
+
+  function setReviewCount(screen, count) {
+    if (!Number.isSafeInteger(count) || count < 0) return false;
+    const seat = screen.querySelector('[data-mode="review"]');
+    if (!seat) return false;
+    const text = count ? `-${count}` : '0';
+    seat.dataset.reviewState = count ? 'pending' : 'clear';
+    seat.querySelector('.lake-review-count b').textContent = text;
+    seat.querySelector('.campus-review-number').textContent = text;
+    seat.querySelector('.lake-review-count').setAttribute('aria-label',`待回顾错题 ${count} 题`);
+    seat.setAttribute('aria-label',`错题回顾，${count}题，1人`);
+    seat.querySelectorAll('.campus-review-mark').forEach(el => {
+      const file = count ? (el.classList.contains('idle') ? 'review-cross-idle' : 'review-cross') : 'review-check';
+      el.replaceChildren();
+      const img = document.createElement('img'); img.alt = ''; img.draggable = false;
+      img.src = `./assets/ui/page-01/campus-stage/舞台/${file}.png`;
+      el.append(img);
+    });
+    return true;
   }
 
   // 学科从真实题库传入，仅切换显示资源，不改变新增判定。
@@ -253,5 +284,5 @@ const LakeLobby = (() => {
     for (const grade of grades) if (available(grade).includes(subject)) return grade;
     return null;
   }
-  return {home,setup,ready,focus,cover,action,firstCoveredGrade};
+  return {home,setReviewCount,setup,ready,focus,cover,action,firstCoveredGrade};
 })();
