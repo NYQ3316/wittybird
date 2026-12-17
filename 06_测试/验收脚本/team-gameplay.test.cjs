@@ -16,6 +16,9 @@ test('正式入口舞台占满父级且握手限定同源子页面', () => {
   assert.match(host, /event\.origin === location\.origin\s*&&\s*event\.source === team\?\.contentWindow\s*&&\s*event\.data\?\.type === 'team-ready'/);
   assert.match(host, /type:'team-start',\s*grade:Lobby\.config\(\)\.grade/);
 });
+test('嵌入页面根元素与舞台都有完整高度', () => {
+  assert.match(source, /html,body,main\{margin:0;padding:0;width:100%;height:100%;max-width:none\}/);
+});
 test('嵌入页资源就绪后握手、入场绘制并进入首题', async () => {
   const listeners = {}, posts = [], frames = [], nodes = {};
   const gradient = {addColorStop(){}};
