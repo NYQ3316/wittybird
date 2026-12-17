@@ -59,7 +59,9 @@
 .rank-card .flowers.grey{filter:grayscale(1);opacity:.90}
 .rank-board .actions{bottom:60px}
 .rank-board .actions .stage-button.primary{filter:sepia(.42) saturate(1.25);color:#162d45}
-.rank-board .actions .stage-button:focus{outline:none;box-shadow:inset 0 0 0 8px #0446d5}
+.rank-board .actions .stage-button{position:relative;outline:none;box-shadow:none}
+.rank-board .actions .stage-button:focus,.rank-board .actions .stage-button:focus-visible{outline:none;box-shadow:none}
+.rank-board .actions .stage-button:focus::after{content:'';position:absolute;inset:6px 6px 3px;border:7px solid #0446d5;border-radius:25px;pointer-events:none}
 @media(max-width:720px){.review{padding:12px}.head h1{font-size:17px}.controls .fullscreen{margin-left:0}.head{gap:4px}.controls{gap:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important}.clap-tick{display:none}.delta{animation:none!important}}
 /* 宽幅远景按原始尺寸取景，舞台只裁切它，不与脚下石台一起推近。 */
@@ -719,6 +721,32 @@ function flowers(value,unit){
 }
 // 名次牌只保留一个名次读数；同分使用相同序号，不补写冠军标签。
 function rankStamp(rank){return `${rank}${({1:'st',2:'nd',3:'rd'})[rank]??'th'}`;}
+// 排名卡使用各席位正式登场帧，完整播放后切换该角色待机。
+function playBoardBirds(root){
+  const birds=[...root.querySelectorAll('.rank-card')].map(card=>({img:card.querySelector('.rank-card-bird'),id:Number(card.dataset.player)}));
+  const roles=['naonao','pipi','congcong','lele'];
+  const urls=(id,action,count)=>Array.from({length:count},(_,i)=>{
+    const first=id===1&&action==='entrance'?1:0, digits=id===1&&action==='entrance'?3:4;
+    const folder=id===1&&action==='idle'?'idle-12':action;
+    return new URL(`../assets/characters/${roles[id-1]}-sequences/${folder}/frame_${String(i+first).padStart(digits,'0')}.png`,location.href).href;
+  });
+  Promise.all(birds.map(async bird=>{
+    bird.entrance=urls(bird.id,'entrance',36);bird.idle=urls(bird.id,'idle',12);
+    await Promise.all([...bird.entrance,...bird.idle].map(src=>new Promise((resolve,reject)=>{
+      const image=new Image();image.onload=resolve;image.onerror=()=>reject(new Error(src));image.src=src;
+    })));
+  })).then(()=>{
+    if(!root.isConnected)return;
+    const start=performance.now();
+    function tick(now){
+      if(!root.isConnected)return;
+      const elapsed=Math.max(0,now-start),frame=Math.floor(elapsed*12/1000);
+      for(const bird of birds){const src=frame<36?bird.entrance[frame]:bird.idle[(frame-36)%12];if(bird.img.src!==src)bird.img.src=src;}
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }).catch(error=>console.error('成绩页角色动画加载失败',error));
+}
 function boardMarkup(s){
   const unit=Math.max(10,Math.floor(s.rows[0].score/10));
   const cards=s.rows.map(p=>{
@@ -854,7 +882,7 @@ function render(s){
     stopReels();
     layer.firstElementChild.dataset.scene='swap';
   }else if(s.phase==='board'){
-    if(lastPhase!=='board'||previousRows!==s.rows)layer.innerHTML=boardMarkup(s);
+    if(lastPhase!=='board'||previousRows!==s.rows){layer.innerHTML=boardMarkup(s);playBoardBirds(layer.firstElementChild);}
     if(s.enabled){const nav=layer.querySelector('.actions');nav.removeAttribute('aria-hidden');for(const btn of nav.querySelectorAll('button'))btn.disabled=false;nav.firstElementChild.focus({preventScroll:true});}
   }else if(s.phase==='ready'){
     readyIds=new Set();layer.innerHTML=readyMarkup(s.players);layer.querySelector('button').focus({preventScroll:true});

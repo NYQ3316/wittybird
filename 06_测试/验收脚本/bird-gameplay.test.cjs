@@ -91,8 +91,10 @@ test('真实答题状态在换题、再次失败和答对后按席位更新',()=
 
 test('结算按钮焦点沿按钮轮廓显示通用蓝色选中态',()=>{
   const html=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/quiz-settlement.html'),'utf8');
-  assert.match(html,/\.rank-board \.actions \.stage-button:focus\{outline:none;box-shadow:inset 0 0 0 8px #0446d5\}/);
-  assert.doesNotMatch(html,/\.rank-board \.actions \.stage-button:focus\{[^}]*outline-offset/);
+  assert.match(html,/\.rank-board \.actions \.stage-button:focus::after\{[^}]*border:7px solid #0446d5;border-radius:25px/);
+  assert.match(html,/\.stage-button:focus-visible\{outline:none;box-shadow:none\}/);
+  assert.match(html,/playBoardBirds\(layer\.firstElementChild\)/);
+  assert.match(html,/frame<36\?bird\.entrance\[frame\]:bird\.idle\[\(frame-36\)%12\]/);
 });
 
 test('结算同分占位、冠军队列固定并播放完才上榜',()=>{
