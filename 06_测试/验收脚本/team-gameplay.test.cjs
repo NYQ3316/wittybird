@@ -9,6 +9,20 @@ const script = source.match(/<script>\(\(\) => \{[\s\S]*?<\/script>/)[0].replace
 const context = {};
 vm.runInNewContext(script, context);
 const rules = context.Page09Rules;
+test('启动视频结束或无法播放时恢复登录页输入', async () => {
+  const lobbySource=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
+  for (const rejected of [false,true]) {
+    const events={}, button={inert:false,focus(){},addEventListener(){}}, screen={}, cover={dataset:{}};
+    const video={hidden:false,addEventListener(name,fn){events[name]=fn;},pause(){},play(){return rejected?Promise.reject(new Error('blocked')):Promise.resolve();}};
+    const win={setTimeout(){return 1;},clearTimeout(){},addEventListener(){}};
+    const ctx={window:win,document:{getElementById:()=>video},matchMedia:()=>({matches:true}),console};
+    vm.runInNewContext(lobbySource+'\nthis.lobby=LakeLobby;',ctx);
+    const api=ctx.lobby.cover(screen,cover,button,()=>{},async()=>{});
+    assert.equal(button.inert,true);assert.equal(api.active(),true);
+    if(rejected) await new Promise(resolve=>setImmediate(resolve)); else events.ended();
+    assert.equal(video.hidden,true);assert.equal(button.inert,false);
+  }
+});
 const bank = [{grade:3, stem:'题目', correct:['对1','对2','对3','对4'], wrong:['错1','错2','错3','错4']}];
 test('正式入口舞台占满父级且握手限定同源子页面', () => {
   const host = fs.readFileSync(path.resolve(__dirname, '../../03_代码/src/index.html'), 'utf8');

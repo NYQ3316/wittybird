@@ -7,7 +7,7 @@ const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto
 });
 // 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
 WORKBENCH_INVENTORY?.catch(() => {});
-const LIVE_GAME = { version: '1.94', label: '网页 PC v1.94（线上待验）', commit: '组队页面舞台定位与渲染失败处理；完整对局、试听和线上核验待完成', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+const LIVE_GAME = { version: '1.95', label: '网页 PC v1.95（线上待验）', commit: '校园登录页与启动视频；视频兼容性和线上流程待核验', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: LIVE_GAME.version,
@@ -485,7 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const stateClass = { '已存在': 'present', '部分存在': 'partial', '缺失': 'missing', '待确认': 'unknown' }[page.status] || 'unknown';
     const extra = page.extra ? `<div class="ui-page-extra"><strong>${page.extra.title}</strong>${uiPreview(page.extra)}<div>${page.extra.note}</div></div>` : '';
     const coverPreview = '<img class="ui-state-snapshot" src="./previews/page01-cover-v126.png" alt="游戏 v1.26 开场封面快照" loading="lazy" decoding="async">';
-    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'游戏 v1.26 开场状态快照；版本号位于登录页。'],['lake-modes','四席主界面',lakePagePreview('modes'),'游戏 v1.26 实际主界面状态快照，不显示版本号。']])
+    const states = page.id === 'PAGE-01' ? renderStates('入口状态', [['title-cover','开场封面',coverPreview,'游戏 v1.26 旧封面快照，不代表 v1.95 校园登录页；新实机快照待更新。'],['lake-modes','四席主界面',lakePagePreview('modes'),'游戏 v1.26 实际主界面状态快照，不显示版本号。']])
       : page.id === 'PAGE-02' ? renderStates('题量配置', [['lake-rounds','题目数量',lakePagePreview('rounds'),'游戏 v1.33 线上实际页面快照。']])
       : page.id === 'PAGE-04' ? renderStates('人数配置', [['lake-players','人数选择',lakePagePreview('players'),'游戏 v1.33 线上实际页面快照。']])
       : page.id === 'PAGE-05' ? renderStates('体感准备', [

@@ -357,7 +357,7 @@ body.touch.portrait #rotateHint{display:flex}
 #pauseMenu button:focus{outline:none;border-color:#df9a32;background:#fff0bf}
 </style>
 <link rel="stylesheet" href="./assets/fonts/core.css">
-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.90">
+<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.95">
 </head>
 <body>
 <!-- 答题期间的秒表走时声使用公共音效。
@@ -403,16 +403,9 @@ body.touch.portrait #rotateHint{display:flex}
     <section id="lobbyScreen" tabindex="-1" inert aria-label="玩法"></section>
     <section id="lakeCover" class="lake-cover" aria-label="年级答题秀开场">
       <div id="verTag"></div>
-      <img class="lake-login-art" src="./assets/ui/page-01/login/login-logo.png" style="--x:465;--y:84;--w:736;--h:424" alt="年级答题秀" fetchpriority="high" draggable="false">
-      <img class="lake-login-art" src="./assets/ui/page-01/login/login-spark-left.png" style="--x:398;--y:177;--w:100;--h:110" alt="" draggable="false">
-      <img class="lake-login-art" src="./assets/ui/page-01/login/login-spark-right.png" style="--x:1175;--y:178;--w:99;--h:111" alt="" draggable="false">
-      <img class="lake-login-art" src="./assets/ui/page-01/login/login-bird-yellow.png" style="--x:216;--y:383;--w:271;--h:436" alt="" draggable="false">
-      <img class="lake-login-art" src="./assets/ui/page-01/login/login-bird-teal.png" style="--x:543;--y:418;--w:237;--h:401" alt="" draggable="false">
-      <img class="lake-login-art" src="./assets/ui/page-01/login/login-bird-blue.png" style="--x:852;--y:417;--w:254;--h:402" alt="" draggable="false">
-      <img class="lake-login-art" src="./assets/ui/page-01/login/login-bird-purple.png" style="--x:1143;--y:458;--w:278;--h:368" alt="" draggable="false">
-      <img class="lake-login-art" src="./assets/ui/page-01/login/login-start.png" style="--x:459;--y:808;--w:736;--h:109" alt="" draggable="false">
-      <img class="lake-login-art lake-login-pressed" src="./assets/ui/page-01/login/login-start-pressed.png" style="--x:459;--y:808;--w:736;--h:109" alt="" draggable="false">
-      <button id="lakeStart" class="lake-start" type="button" aria-label="按任意键开始"><span>按任意键开始</span></button>
+      <img class="campus-logo" src="./assets/ui/page-01/login/campus-logo.png" alt="年级答题秀" fetchpriority="high" draggable="false">
+      <button id="lakeStart" class="lake-start" type="button" aria-label="按任意键开始游戏"><span>按任意键开始游戏</span></button>
+      <video id="startupVideo" class="startup-video" src="./assets/ui/page-01/login/startup.mp4" muted playsinline preload="auto" aria-label="启动视频"></video>
     </section>
   </div>
 
@@ -444,7 +437,7 @@ body.touch.portrait #rotateHint{display:flex}
 
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
 <script src="./ui/review-store.js?v=1"></script>
-<script src="./ui/lake-lobby.js?v=1.90.1"></script>
+<script src="./ui/lake-lobby.js?v=1.95"></script>
 <script src="./ui/game-audio.js?v=1.93"></script>
 <script src="./ui/page06-selection.js?v=1.93"></script>
 <script src="./ui/bird-sequences.js?v=1.92"></script>
@@ -1720,7 +1713,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.94',         // 组队舞台修复
+  VERSION: '1.95',         // 校园登录页与启动视频
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干

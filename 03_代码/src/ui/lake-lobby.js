@@ -146,8 +146,28 @@ const LakeLobby = (() => {
   // 封面独占输入；持续按住用于开场的键，不会在主界面再次生效。
   function cover(screen, coverNode, button, onFinish, onStart) {
     const held = new Set();
-    let phase = 'cover';
+    const video = document.getElementById('startupVideo');
+    let phase = video ? 'video' : 'cover';
     let leaveTimer = null;
+    if (video) {
+      button.inert = true;
+      let startupTimer = window.setTimeout(endVideo, 12000);
+      function endVideo() {
+        if (phase !== 'video') return;
+        window.clearTimeout(startupTimer);
+        video.pause();
+        video.hidden = true;
+        button.inert = false;
+        phase = 'cover';
+        button.focus({preventScroll:true});
+      }
+      video.addEventListener('stalled', () => { window.clearTimeout(startupTimer); startupTimer = window.setTimeout(endVideo, 12000); });
+      video.addEventListener('playing', () => window.clearTimeout(startupTimer));
+      video.addEventListener('ended', endVideo, {once:true});
+      video.addEventListener('error', endVideo, {once:true});
+      try { const playing = video.play(); if (playing?.catch) playing.catch(endVideo); }
+      catch (error) { endVideo(); }
+    }
     let generation = 0;
     const keyId = event => event.code && event.code !== 'Unidentified' ? event.code : (event.keyCode || event.key);
     const finish = () => {
@@ -191,6 +211,7 @@ const LakeLobby = (() => {
         const id = keyId(event);
         if (held.has(id)) { event.preventDefault(); return true; }
         if (phase === 'done') return false;
+        if (phase === 'video') { event.preventDefault(); return true; }
         if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing || event.keyCode === 229) return true;
         event.preventDefault();
         const remote = action(event);
