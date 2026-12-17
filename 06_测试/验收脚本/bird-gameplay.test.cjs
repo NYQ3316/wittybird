@@ -33,6 +33,12 @@ test('年级月份窗口覆盖跨年、学前、旧题和科目限制',()=>{
   assert.match(source,/showDebug \? ' · ' \+ \(q\.month == null \? '未知'/);
 });
 
+test('题数和人数选中切换保留底图且不做透明交叉淡化',()=>{
+  const css=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.css'),'utf8');
+  assert.match(css,/\.lake-count-card>\.lake-idle\{opacity:1!important;transition:none\}/);
+  assert.match(css,/\.lake-count-card>\.lake-focused\{transition:none\}/);
+});
+
 test('准备剪影地址相对页面解析而非样式表',()=>{
   const ui=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
   const lobby=vm.runInNewContext(ui+';LakeLobby',{matchMedia:()=>({matches:false}),URL,document:{baseURI:'https://example.test/wittybird/'},GameAssets:{lobby:p=>'./assets/ui/page-01/'+p+'.png',character:i=>'./assets/shared/characters/character-'+i+'.png'}});
