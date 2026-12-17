@@ -595,7 +595,8 @@ function syncFlow(){
  while(flowCount<count){hostAudio?.beginFlow();flowCount++;}
  while(flowCount>count){hostAudio?.endFlow();flowCount--;}
 }
-function loop(now){if(last===null)last=now;const dt=Math.max(0,now-last);last=now;
+function fail(error){console.error('[组队竞答]',error);stopTimerAudio();stopQuestionAudio();while(flowCount>0){hostAudio?.endFlow();flowCount--;}change('error');show('<h2>组队竞答暂时无法启动</h2><p>按 Esc 返回大厅后重新进入。</p>');}
+function loop(now){try{if(last===null)last=now;const dt=Math.max(0,now-last);last=now;
  if(demo)demoFrame(document.hidden?0:dt);
  else if(!paused){t+=dt;
   if(phase==='entry'&&t>=spans.entry)next();
@@ -604,14 +605,14 @@ function loop(now){if(last===null)last=now;const dt=Math.max(0,now-last);last=no
   else if(phase==='reveal'&&t>=revealSpan()){if(result.clash)hostAudio?.effect('cancelEnergy');else if(result.target!==null)hostAudio?.effect('glove');change('gap',result.clash?'两队拳击抵消；其他伤害照常结算。':'答案箱已清场。');}
   else if(phase==='gap'&&t>=spans.gap){if(g.result)change('final','比赛结束。');else if(r.n===24)decision();else next();}
   else if(phase==='final'&&t>=spans.final)report();}
- if(!demo){syncFlow();syncDropSound();}draw();requestAnimationFrame(loop);}
-window.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;if(e.key==='Escape'&&!document.fullscreenElement){if(demo){e.preventDefault();demoExit();}else togglePause();return;}if(demo)return;const i=keys.indexOf(e.key.toLowerCase());if(i<0)return;if(phase==='read'&&!paused){e.preventDefault();act(i);}});
+ if(!demo){syncFlow();syncDropSound();}draw();requestAnimationFrame(loop);}catch(error){fail(error);}}
+window.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;if(e.key==='Escape'&&!document.fullscreenElement){if(phase==='error'&&window.parent!==window){e.preventDefault();parent.postMessage({type:'team-close'},location.origin);}else if(demo){e.preventDefault();demoExit();}else togglePause();return;}if(demo)return;const i=keys.indexOf(e.key.toLowerCase());if(i<0)return;if(phase==='read'&&!paused){e.preventDefault();act(i);}});
 canvas.addEventListener('pointerdown',e=>{const b=canvas.getBoundingClientRect(), x=(e.clientX-b.left)*1920/b.width,y=(e.clientY-b.top)*1080/b.height;if(y>=420&&y<=620){const i=X.findIndex(cx=>Math.abs(cx-x)<=154);if(i!==-1)act(i);}});
 $('pause').onclick=$('floatPause').onclick=togglePause;$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('stage').requestFullscreen();}catch{$('status').textContent='当前预览不支持全屏，可在本地浏览器打开。';}};
 document.addEventListener('visibilitychange',()=>{if(demo)last=performance.now();else if(document.hidden&&!paused)togglePause();});
 function image(src){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error('美术资源未载入'));im.src=src;});}
 (async()=>{const pack=JSON.parse($('assets').textContent);$('assets').remove();const object=async a=>({...a,image:await image(a.src)});const vals=await Promise.all([image(pack.scene),image(pack.shell),image(pack.paper),...['board','red','blue'].map(k=>object(pack[k])),...['rescuePlates','traps','hearts','birds','gloves'].map(k=>Promise.all(pack[k].map(image)))]);A=Object.fromEntries(['scene','shell','paper','board','red','blue','rescuePlates','traps','hearts','birds','gloves'].map((k,i)=>[k,vals[i]]));A.heads=pack.heads;[A.guides,A.heartFaces,A.answerPieces,A.answerMarks]=await Promise.all([Promise.all(pack.guides.map(object)),Promise.all(pack.heartFaces.map(object)),Promise.all(pack.answerPieces.map(image)),Promise.all(pack.answerMarks.map(image))]);fit();
  window.page09Mode={get state(){return {phase,paused,grade,n:g?.n??0,hp:g?.hp.slice(),energy:g&&picks(g),boxes:r?.options.map(Boolean),inputs:r?.inputs.slice(),result:g?.result};}};
- if(window.parent!==window){window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='team-start'||phase!=='loading')return;grade=Number(event.data.grade);start();});parent.postMessage({type:'team-ready'},location.origin);}else menu();$('previewToggle').disabled=false;requestAnimationFrame(loop);
-})().catch(()=>{change('error');show('<h2>试玩资源载入失败</h2><p>请重新打开本地 HTML 文件。</p>');});
+ if(window.parent!==window){window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='team-start'||phase!=='loading')return;grade=Number(event.data.grade);try{start();}catch(error){fail(error);}});parent.postMessage({type:'team-ready'},location.origin);}else menu();$('previewToggle').disabled=false;requestAnimationFrame(loop);
+})().catch(fail);
 </script></body></html>

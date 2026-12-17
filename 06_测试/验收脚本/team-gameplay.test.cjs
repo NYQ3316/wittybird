@@ -10,6 +10,34 @@ const context = {};
 vm.runInNewContext(script, context);
 const rules = context.Page09Rules;
 const bank = [{grade:3, stem:'题目', correct:['对1','对2','对3','对4'], wrong:['错1','错2','错3','错4']}];
+test('正式入口舞台占满父级且握手限定同源子页面', () => {
+  const host = fs.readFileSync(path.resolve(__dirname, '../../03_代码/src/index.html'), 'utf8');
+  assert.match(host, /#lobbyScreen\[data-phase="team"\][^{]*\{[^}]*position:absolute;inset:0;width:1280px;height:720px/);
+  assert.match(host, /event\.origin === location\.origin\s*&&\s*event\.source === team\?\.contentWindow\s*&&\s*event\.data\?\.type === 'team-ready'/);
+  assert.match(host, /type:'team-start',\s*grade:Lobby\.config\(\)\.grade/);
+});
+test('嵌入页资源就绪后握手、入场绘制并进入首题', async () => {
+  const listeners = {}, posts = [], frames = [], nodes = {};
+  const gradient = {addColorStop(){}};
+  const canvasContext = new Proxy({}, {get(obj, key){ if (key in obj) return obj[key]; if (key === 'measureText') return s => ({width: String(s).length * 15}); if (String(key).startsWith('create')) return () => gradient; return () => {}; }, set(obj,key,value){obj[key]=value;return true;}});
+  const assetText = source.match(/<script id="assets" type="application\/json">([\s\S]*?)<\/script>/)[1];
+  function node(id){return nodes[id] ??= {id, hidden:false, disabled:false, textContent:id === 'assets' ? assetText : '', style:{}, setAttribute(){}, remove(){}, addEventListener(){}, querySelector(){return null;}, getBoundingClientRect(){return {width:1280,height:720};}, getContext(){return canvasContext;}};}
+  const parent = {reviewQuestionBank:bank,GameAudio:{track(){},voice(){},effect(){},beginFlow(){},endFlow(){}},postMessage(data,origin){posts.push({data,origin});}};
+  class FakeImage {set src(value){queueMicrotask(()=>this.onload());}}
+  const document = {hidden:false, getElementById:node, createElement(){return node('style');}, head:{append(){}},addEventListener(){}};
+  const ctx = {document,parent,location:{origin:'https://example.test'},performance:{now:()=>0},Image:FakeImage,Audio:class {play(){return Promise.resolve();} addEventListener(){} pause(){} removeAttribute(){} load(){}},requestAnimationFrame:fn=>frames.push(fn),setTimeout,clearTimeout,console,queueMicrotask};
+  ctx.window=ctx;ctx.devicePixelRatio=1;ctx.matchMedia=()=>({matches:false});ctx.addEventListener=(name,fn)=>{(listeners[name]??=[]).push(fn);};
+  vm.createContext(ctx);vm.runInContext(script,ctx);
+  const app = source.match(/<\/script><script>\s*'use strict';([\s\S]*?)<\/script><\/body>/)[1];
+  vm.runInContext("'use strict';"+app,ctx);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(posts[0].data.type,'team-ready');assert.equal(posts[0].origin,'https://example.test');
+  listeners.message[0]({origin:'https://example.test',source:parent,data:{type:'team-start',grade:3}});
+  assert.equal(ctx.page09Mode.state.phase,'entry');
+  assert.ok(frames.length);frames.shift()(0);assert.equal(ctx.page09Mode.state.phase,'entry');
+  frames.shift()(10000);assert.equal(ctx.page09Mode.state.phase,'slide');assert.equal(ctx.page09Mode.state.n,1);
+  frames.shift()(20000);assert.equal(ctx.page09Mode.state.phase,'read');
+});
 test('正式题库各年级可生成纯文字四人题目', () => {
   const formal = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../04_配置/游戏配置/question-bank.json'), 'utf8')).questions;
   const eligible = formal.filter(q => Array.isArray(q.correct) && Array.isArray(q.wrong) && q.type !== 'image' && !q.stemImage && !q.pic && !q.optionImages && !q.imageOnly && [...q.correct, ...q.wrong].every(v => typeof v === 'string'));
