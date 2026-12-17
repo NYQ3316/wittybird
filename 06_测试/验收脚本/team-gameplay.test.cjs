@@ -95,10 +95,20 @@ test('组队语音按题号选择并在退出时停止', () => {
   const audios=[];
   class FakeAudio { constructor(src){this.src=src;this.paused=true;this.handlers={};audios.push(this);} addEventListener(name,fn){(this.handlers[name]??=[]).push(fn);} play(){this.paused=false;return Promise.resolve();} pause(){this.paused=true;} removeAttribute(){this.src='';} load(){} }
   const parent={QUESTION_VOICE_IDS:new Set(['101001001'])};
-  const ctx={window:{parent},Audio:FakeAudio,paused:false,hostAudio:null};vm.runInNewContext(snippet+'\nthis.playVoice=playQuestionAudio;this.stopVoice=stopQuestionAudio;this.startTimer=startTimerAudio;this.stopTimer=stopTimerAudio;',ctx);
-  ctx.playVoice(101001001);assert.match(audios[0].src,/Q101001001\.ogg$/);audios[0].handlers.error.forEach(fn=>fn());assert.match(audios[0].src,/fallback-answer\.ogg$/);
+  const ctx={window:{parent},Audio:FakeAudio,paused:false,hostAudio:null,setTimeout:()=>1,clearTimeout(){}};vm.runInNewContext(snippet+'\nthis.playVoice=playQuestionAudio;this.stopVoice=stopQuestionAudio;this.startTimer=startTimerAudio;this.stopTimer=stopTimerAudio;',ctx);
+  assert.match(source,/readMs=6000,grade=3/);let done=0;
+  ctx.playVoice(101001001,()=>done++);assert.match(audios[0].src,/Q101001001\.ogg$/);audios[0].handlers.error.forEach(fn=>fn());assert.match(audios[0].src,/fallback-answer\.ogg$/);assert.equal(done,0);audios[0].handlers.ended.forEach(fn=>fn());assert.equal(done,1);audios[0].handlers.ended.forEach(fn=>fn());assert.equal(done,1);
   ctx.playVoice(101001002);assert.equal(audios[0].paused,true);assert.match(audios[1].src,/fallback-answer\.ogg$/);
   ctx.startTimer();assert.equal(audios[2].loop,true);assert.equal(audios[2].volume,.75);ctx.stopTimer();ctx.startTimer(true);assert.equal(audios[3].volume,1);ctx.stopTimer();ctx.stopVoice();assert.ok(audios.every(a=>a.paused));
+});
+test('语音结束前可作答且六秒倒计时完整保留',()=>{
+  const snippet=source.match(/function startReadCountdown\(\)\{[\s\S]*?\n\}/)[0];
+  let now=5000,starts=[];const r={n:25,inputs:[1000,null,3200,null]};
+  const ctx={phase:'read',paused:false,voiceDonePending:false,t:4000,last:4000,r,performance:{now:()=>now},startTimerAudio:x=>starts.push(x)};
+  vm.runInNewContext(snippet+'\nthis.begin=startReadCountdown;',ctx);ctx.begin();
+  assert.equal(ctx.t,0);assert.equal(ctx.last,5000);assert.deepEqual(Array.from(r.inputs),[-4000,null,-1800,null]);assert.deepEqual(starts,[true]);
+  assert.match(source,/phase==='read'&&!voiceWaiting&&!voiceDonePending&&t>=readMs/);
+  assert.match(source,/voiceWaiting\|\|at<readMs/);
 });
 test('四人对局初始化及重复输入限制', () => {
   const game = rules.create(bank, 3, () => .2), round = rules.prepare(game);

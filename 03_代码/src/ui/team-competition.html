@@ -83,13 +83,24 @@ const colors=['#f18363','#72bff4'], ease=x=>x*x*(3-2*x), clamp=x=>Math.max(0,Mat
 const moving=!(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 const bank=window.parent!==window && Array.isArray(window.parent.reviewQuestionBank) ? window.parent.reviewQuestionBank.filter(q=>Array.isArray(q.correct)&&Array.isArray(q.wrong)&&q.type!=='image'&&!q.stemImage&&!q.pic&&!q.optionImages&&!q.imageOnly&&[...q.correct,...q.wrong].every(v=>typeof v==='string')) : JSON.parse($('bank').textContent);$('bank').remove();
 const hostAudio=window.parent.GameAudio;
-let timerAudio=null, timerWasPlaying=false, questionVoice=null, voiceWasPlaying=false;
-function stopQuestionAudio(){if(questionVoice){questionVoice.pause();questionVoice.removeAttribute('src');questionVoice.load();questionVoice=null;}hostAudio?.voice?.(false);voiceWasPlaying=false;}
-function playQuestionAudio(id){if(window.parent===window)return;stopQuestionAudio();const voiceId=String(id??'');const file=/^\d{9}$/.test(voiceId)&&window.parent.QUESTION_VOICE_IDS?.has(voiceId)?`Q${voiceId}.ogg`:'fallback-answer.ogg';const audio=questionVoice=new Audio('../assets/shared/audio/questions/'+file);audio.addEventListener('playing',()=>{if(questionVoice===audio)hostAudio?.voice?.(true);});audio.addEventListener('ended',()=>{if(questionVoice===audio)hostAudio?.voice?.(false);});audio.addEventListener('error',()=>{if(questionVoice===audio)hostAudio?.voice?.(false);});const start=()=>{if(questionVoice!==audio||paused)return;const p=audio.play();if(p?.catch)p.catch(()=>{});};if(file!=='fallback-answer.ogg')audio.addEventListener('error',()=>{if(questionVoice!==audio)return;audio.src='../assets/shared/audio/questions/fallback-answer.ogg';if(paused)voiceWasPlaying=true;else start();}, {once:true});start();}
+let timerAudio=null, timerWasPlaying=false, questionVoice=null, voiceWasPlaying=false, voiceWaiting=false, voiceDonePending=false, voiceTimeout=null, voiceFinish=null;
+function stopQuestionAudio(){voiceWaiting=false;voiceDonePending=false;voiceFinish=null;clearTimeout(voiceTimeout);voiceTimeout=null;if(questionVoice){const old=questionVoice;questionVoice=null;old.pause();old.removeAttribute('src');old.load();}hostAudio?.voice?.(false);voiceWasPlaying=false;}
+function playQuestionAudio(id,done=()=>{}){
+ if(window.parent===window){done();return;}
+ stopQuestionAudio();voiceWaiting=true;
+ const voiceId=String(id??''),file=/^\d{9}$/.test(voiceId)&&window.parent.QUESTION_VOICE_IDS?.has(voiceId)?`Q${voiceId}.ogg`:'fallback-answer.ogg';
+ const audio=questionVoice=new Audio('../assets/shared/audio/questions/'+file);let fallback=file==='fallback-answer.ogg',finished=false;
+ const finish=()=>{if(finished||questionVoice!==audio)return;finished=true;clearTimeout(voiceTimeout);voiceTimeout=null;voiceWaiting=false;hostAudio?.voice?.(false);if(!audio.paused)audio.pause();done();};
+ const start=()=>{if(questionVoice!==audio||paused)return;try{const p=audio.play();if(p?.catch)p.catch(finish);}catch(_){finish();}};
+ audio.addEventListener('playing',()=>{if(questionVoice===audio){clearTimeout(voiceTimeout);voiceTimeout=null;hostAudio?.voice?.(true);}});
+ audio.addEventListener('ended',finish);
+ audio.addEventListener('error',()=>{if(questionVoice!==audio||finished)return;if(!fallback){fallback=true;audio.src='../assets/shared/audio/questions/fallback-answer.ogg';if(paused)voiceWasPlaying=true;else start();}else finish();});
+ voiceFinish=finish;voiceTimeout=setTimeout(finish,8000);start();
+}
 function startTimerAudio(decisive=false){if(window.parent===window)return;timerAudio=new Audio('../assets/shared/audio/timer-loop.mp3');timerAudio.loop=true;timerAudio.volume=decisive?1:.75;const p=timerAudio.play();if(p?.catch)p.catch(()=>{});}
 function stopTimerAudio(){if(timerAudio){timerAudio.pause();timerAudio.currentTime=0;timerAudio=null;}timerWasPlaying=false;}
 if(window.parent!==window){const style=document.createElement('style');style.textContent='html,body,main{margin:0;padding:0;width:100%;height:100%;max-width:none}header,.toolbar,.caption,#previewTools{display:none!important}.stage{width:100%;height:100%;aspect-ratio:auto}.screen{width:min(100vw,177.77778vh);height:min(100vh,56.25vw);position:absolute;inset:0;margin:auto}';document.head.append(style);}
-let A,g=null,r=null,result=null,phase='loading',paused=false,last=null,t=0,readMs=12000,grade=3,demo=null;
+let A,g=null,r=null,result=null,phase='loading',paused=false,last=null,t=0,readMs=6000,grade=3,demo=null;
 const demoNames={Grow:'拳套 0→5 格',Punch:'单拳命中',Clash:'双方满能抵消',Charge:'收集与传输',Wrong:'撞错扣命',Rescue:'待救援',Board:'题板展开'};
 function previewPanel(open){$('previewTools').hidden=!open;$('previewToggle').setAttribute('aria-expanded',String(open));}
 function demoPlay(key){
@@ -144,17 +155,24 @@ const show=(html)=>{$('veil').hidden=!html;if(html){$('panel').innerHTML=html;$(
 function change(p,message=''){phase=p;t=0;last=performance.now();$('status').textContent=message;const live=['entry','slide','read','reveal','gap','final'].includes(p);$('pause').disabled=!live;$('floatPause').hidden=!live;}
 function menu(){stopTimerAudio();stopQuestionAudio();if(window.parent!==window){hostAudio?.leave();window.parent.postMessage({type:'team-close'},location.origin);return;}g=null;r=null;result=null;paused=false;change('menu');show('<div class="eyebrow">WITTYBIRD / 同屏四人</div><h2>组队竞答</h2><p>两人一队，各有三点生命。同题各自判断，只撞自己头顶的答案。先让对手全队归零的一方获胜。</p><div class="actions"><button class="primary" id="choose">选择年级</button></div>');$('choose').onclick=config;}
 function config(){change('config');show(`<div class="eyebrow">开局 · 年级</div><h2>选好年级再入场</h2><p><label>题库年级 <select id="grade">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${n===grade?'selected':''}>${n} 年级</option>`).join('')}</select></label></p><p><label>每题读题时长 <select id="speed"><option value="12000" ${readMs===12000?'selected':''}>12 秒 · 常规试玩</option><option value="6000" ${readMs===6000?'selected':''}>6 秒 · 快速试玩</option></select></label></p><div class="actions"><button class="primary" id="setup">开始对局</button><button id="back">返回</button></div>`);$('setup').onclick=()=>{grade=+$('grade').value;readMs=+$('speed').value;start();};$('back').onclick=menu;}
-function start(){stopTimerAudio();stopQuestionAudio();hostAudio?.track('quiz');g=R.create(bank,grade);r=null;result=null;paused=false;show('');change('entry','双方入场，三点生命。');}
+function start(){stopTimerAudio();stopQuestionAudio();if(window.parent!==window)readMs=6000;hostAudio?.track('quiz');g=R.create(bank,grade);r=null;result=null;paused=false;show('');change('entry','双方入场，三点生命。');}
 function next(){dropSoundPlayed=false;result=null;r=R.prepare(g);if(!r){change('error','题目未能生成，本题未计入。');show('<h2>题目未生成</h2><p>当前题没有计号，也没有计入机会统计。</p><div class="actions"><button id="again" class="primary">重新取题</button><button id="back">退出对局</button></div>');$('again').onclick=()=>{hostAudio?.effect('confirm');show('');next();};$('back').onclick=()=>{if(window.parent===window)hostAudio?.effect('back');menu();};return;}if(r.revived.some(i=>i!==null))hostAudio?.effect('revive');change('slide','题板下滑中，尚未公布题目。');}
 function decision(){change('decision','决胜阶段 · 第 25 题起');show('<div class="eyebrow">决胜阶段 · 25 题起</div><h2>正确答案会掉下来</h2><p>正确答案不撞掉，倒计时结束会掉下来！只有未撞掉的正确箱会砸伤正下方玩家。读题时长不变。</p><div class="actions"><button id="continue" class="primary">进入第 25 题</button></div>');$('continue').onclick=()=>{hostAudio?.effect('confirm');show('');next();};}
 function report(){hostAudio?.track('result');hostAudio?.effect('score');change('report','本局已结束。');const label=g.result==='draw'?'双方平局':g.result==='red'?'红队获胜':'蓝队获胜';
  show(`<div class="eyebrow">战报 / ${g.n} 题 · ${grade} 年级</div><h2>${label}</h2><div class="report">${g.teams.map((a,k)=>`<section class="team"><h3 class="${k?'blue':'red'}">${k?'蓝队':'红队'} · ${g.result==='draw'?'平局':g.result===(k?'blue':'red')?'胜':'负'}</h3><small style="color:#69503d">出拳 ${a.triggered} · 命中 ${a.hits} · 抵消 ${a.cancelled} · 救援 ${a.rescues}</small><br><small style="color:#69503d">有效机会 ${a.opportunities}/${a.participated} 题 · 正确位 ${a.positions}</small>${[k*2,k*2+1].map(i=>{const p=g.players[i];return `<div class="person"><b>${names[i]} · ${keys[i].toUpperCase()} · ${g.hp[i]} 命</b><br>答对 ${p.correct} · 撞错 ${p.wrong} · 未撞 ${p.unanswered} · 复活 ${p.revives}<br><small style="color:#69503d">受伤：撞错 ${p.wrongDamage} / 掉落 ${p.dropDamage} / 拳击 ${p.punchDamage} · 正确机会 ${p.opportunities}/${p.participated}</small></div>`;}).join('')}</section>`).join('')}</div><div class="actions"><button id="rematch" class="primary">再玩一局</button><button id="back">返回首页</button></div>`);$('rematch').onclick=()=>{hostAudio?.effect('confirm');start();};$('back').onclick=()=>{if(window.parent===window)hostAudio?.effect('back',true);menu();};}
 function togglePause(){if(!['entry','slide','read','reveal','gap','final'].includes(phase))return;
- paused=!paused;if(paused){timerWasPlaying=!!timerAudio&&!timerAudio.paused;if(timerWasPlaying)timerAudio.pause();voiceWasPlaying=!!questionVoice&&!questionVoice.paused;if(voiceWasPlaying)questionVoice.pause();hostAudio?.pause();hostAudio?.effect('back',true);show('<div class="eyebrow">暂停 / 计时已冻结</div><h2>休息一下</h2><div class="actions"><button id="resume" class="primary">继续对局</button><button id="leave">退出本局</button></div>');$('resume').onclick=togglePause;$('leave').onclick=()=>{hostAudio?.effect('back',true);show('<h2>退出本局？</h2><p>本局不会生成胜负或战报。</p><div class="actions"><button id="confirm">确认退出</button><button id="resume" class="primary">继续对局</button></div>');$('confirm').onclick=()=>{if(window.parent===window)hostAudio?.effect('confirm',true);menu();};$('resume').onclick=togglePause;};}else {if(timerWasPlaying&&timerAudio){const p=timerAudio.play();if(p?.catch)p.catch(()=>{});}timerWasPlaying=false;if(voiceWasPlaying&&questionVoice){const p=questionVoice.play();if(p?.catch)p.catch(()=>{});}voiceWasPlaying=false;hostAudio?.resume();hostAudio?.effect('confirm');last=performance.now();show('');}}
+ paused=!paused;if(paused){timerWasPlaying=!!timerAudio&&!timerAudio.paused;if(timerWasPlaying)timerAudio.pause();voiceWasPlaying=!!questionVoice&&!questionVoice.paused;if(voiceWasPlaying)questionVoice.pause();hostAudio?.pause();hostAudio?.effect('back',true);show('<div class="eyebrow">暂停 / 计时已冻结</div><h2>休息一下</h2><div class="actions"><button id="resume" class="primary">继续对局</button><button id="leave">退出本局</button></div>');$('resume').onclick=togglePause;$('leave').onclick=()=>{hostAudio?.effect('back',true);show('<h2>退出本局？</h2><p>本局不会生成胜负或战报。</p><div class="actions"><button id="confirm">确认退出</button><button id="resume" class="primary">继续对局</button></div>');$('confirm').onclick=()=>{if(window.parent===window)hostAudio?.effect('confirm',true);menu();};$('resume').onclick=togglePause;};}else {if(timerWasPlaying&&timerAudio){const p=timerAudio.play();if(p?.catch)p.catch(()=>{});}timerWasPlaying=false;if(voiceWasPlaying&&questionVoice){const audio=questionVoice,finish=voiceFinish;try{const p=audio.play();if(p?.catch)p.catch(()=>{if(questionVoice===audio)finish?.();});}catch(_){if(questionVoice===audio)finish?.();}}voiceWasPlaying=false;hostAudio?.resume();hostAudio?.effect('confirm');last=performance.now();if(voiceDonePending)startReadCountdown();show('');}}
 function reveal(){stopTimerAudio();stopQuestionAudio();hostAudio?.effect('timeup');result=R.settle(g);change('reveal','时间到，统一揭示和结算。');}
 let dropSoundPlayed=false;
 function syncDropSound(){if(phase==='reveal'&&!dropSoundPlayed&&t>=720&&result?.damage.some(d=>d.drop)){dropSoundPlayed=true;for(const d of result.damage)if(d.drop)hostAudio?.effect('incorrect');}}
-function act(i){if(demo||paused||phase!=='read')return;const at=t+Math.max(0,performance.now()-last);if(at<readMs&&R.press(g,i,at)){if(window.parent!==window)window.parent.teamJumpSound?.();hostAudio?.effect(r.options[i].correct?'correct':'incorrect');if(r.options[i].correct)hostAudio?.effect('collect');}}
+function startReadCountdown(){
+ if(phase!=='read')return;
+ if(paused){voiceDonePending=true;return;}
+ const elapsed=t+Math.max(0,performance.now()-last);
+ r.inputs=r.inputs.map(value=>value===null?null:value-elapsed);
+ t=0;last=performance.now();voiceDonePending=false;startTimerAudio(r.n>=25);
+}
+function act(i){if(demo||paused||phase!=='read')return;const at=t+Math.max(0,performance.now()-last);if((voiceWaiting||at<readMs)&&R.press(g,i,at)){if(window.parent!==window)window.parent.teamJumpSound?.();hostAudio?.effect(r.options[i].correct?'correct':'incorrect');if(r.options[i].correct)hostAudio?.effect('collect');}}
 function rr(x,y,w,h,rad,fill,stroke,width=1){c.beginPath();c.roundRect(x,y,w,h,rad);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}}
 function text(s,x,y,n,fill='#20304a',weight=700,align='center'){c.font=`${weight} ${n}px "Microsoft YaHei",system-ui,sans-serif`;c.textAlign=align;c.textBaseline='middle';c.fillStyle=fill;c.fillText(s,x,y);}
 function wrap(s,w,size,lim,min){for(let n=size;n>=min;n-=2){c.font=`700 ${n}px "Microsoft YaHei",system-ui,sans-serif`;const lines=[''];for(const ch of s.replace(/\s+/g,' ')){const l=lines.length-1;if(lines[l]&&c.measureText(lines[l]+ch).width>w){lines.push(ch);}else lines[l]+=ch;}if(lines.length<=lim)return [lines,n];}return [[s],min];}
@@ -457,7 +475,7 @@ function drawQuestionBoard(){
  for(const x of [373,1547])bolt(x,y+21);
  rr(493,y+11,917,19,9.5,'#d79f67');
  rr(493,y+10,917,18,9,'#573c30','#875539',1.6);
- const rem=phase==='read'?clamp(1-t/readMs):0;
+ const rem=phase==='read'?(voiceWaiting||voiceDonePending?1:clamp(1-t/readMs)):0;
  if(rem>0)metal(501,y+13,902*rem,12,6,[[0,'#ffebad'],[1,'#eb9b46']],'#633e2d');
  rr(472,y+3,36,36,18,'#855537',edge,2);
  rr(476,y+6,28,28,14,'#f8e4bd');
@@ -600,8 +618,8 @@ function loop(now){try{if(last===null)last=now;const dt=Math.max(0,now-last);las
  if(demo)demoFrame(document.hidden?0:dt);
  else if(!paused){t+=dt;
   if(phase==='entry'&&t>=spans.entry)next();
-  else if(phase==='slide'&&t>=spans.slide){hostAudio?.effect('question');playQuestionAudio(r.id);startTimerAudio(r.n>=25);change('read','题目已公布。现在可以撞箱。');}
-  else if(phase==='read'&&t>=readMs)reveal();
+  else if(phase==='slide'&&t>=spans.slide){hostAudio?.effect('question');change('read','题目已公布。现在可以撞箱。');playQuestionAudio(r.id,startReadCountdown);}
+  else if(phase==='read'&&!voiceWaiting&&!voiceDonePending&&t>=readMs)reveal();
   else if(phase==='reveal'&&t>=revealSpan()){if(result.clash)hostAudio?.effect('cancelEnergy');else if(result.target!==null)hostAudio?.effect('glove');change('gap',result.clash?'两队拳击抵消；其他伤害照常结算。':'答案箱已清场。');}
   else if(phase==='gap'&&t>=spans.gap){if(g.result)change('final','比赛结束。');else if(r.n===24)decision();else next();}
   else if(phase==='final'&&t>=spans.final)report();}
