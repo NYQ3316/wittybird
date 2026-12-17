@@ -38,7 +38,7 @@ const sandbox = { matchMedia: () => ({ matches: false }), console, URL, document
 vm.createContext(sandbox);
 vm.runInContext(js + '\nthis.__qa = { GameAssets, LakeLobby };', sandbox);
 const { GameAssets, LakeLobby } = sandbox.__qa;
-const markupSamples = [LakeLobby.home([{name:'a'},{name:'b'},{name:'c'},{name:'d'}]),
+const markupSamples = [LakeLobby.home([{name:'错题回顾',fixedPlayers:1},{name:'知识抢答',minPlayers:2},{name:'升学挑战',fixedPlayers:1},{name:'组队竞答',fixedPlayers:4,theme:'team'}]),
   ...['target','rounds','players','grade'].map(phase => LakeLobby.setup(phase, 'test', [[1,'1'],[2,'2']], () => ['chinese','math','science','morals','english','computer','extra'].map(id => ({id,label:id,isNew:true})))),
   LakeLobby.ready(false,4), LakeLobby.ready(true,4)];
 for (const text of markupSamples) for (const match of text.matchAll(/\bsrc="([^"]+)"/g)) check(htmlPath, match[1]);
