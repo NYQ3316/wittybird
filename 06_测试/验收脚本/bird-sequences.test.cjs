@@ -60,7 +60,7 @@ test('按人数计算入局时间，结果阅读与动作并行', () => {
     const t=api.opening(count); assert.equal(t.entranceStarts.length,count);
     assert.equal(t.rollStart,350); assert.equal(t.rollEnd,350);
     for(let i=0;i<count;i++) assert.equal(t.entranceStarts[i],350+200*i);
-    assert.equal(t.jumpStart,350+200*(count-1)+3000);
+    assert.equal(t.jumpStart,350+200*(count-1)+3000+800);
     assert.equal(t.jumpEnd,t.jumpStart+200); assert.equal(t.revealAt,t.jumpEnd+1200);
   }
   for(const x of [0,5,-1,1.5,NaN,'2',null]) assert.throws(()=>api.opening(x));

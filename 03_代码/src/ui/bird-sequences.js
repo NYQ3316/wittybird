@@ -83,7 +83,8 @@ const BirdSequences = (() => {
     if (!Number.isInteger(count) || count < 1 || count > 4) throw new RangeError('人数须为1至4');
     const rollStart = 350, rollEnd = rollStart;
     const entranceStarts = Array.from({length: count}, (_, index) => rollEnd + index * 200);
-    const jumpStart = entranceStarts[count - 1] + 3000;
+    // 末位角色登场播完后定格尾帧 800ms（frame 非循环自动钳制末帧），再统一跳入待机。
+    const jumpStart = entranceStarts[count - 1] + 3000 + 800;
     const jumpEnd = jumpStart + 200;
     return {rollStart, rollEnd, entranceStarts, jumpStart, jumpEnd, revealAt: jumpEnd + 1200};
   }

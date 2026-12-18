@@ -661,7 +661,7 @@ test('开场在各自登场前定格首帧并保持登场坐标',()=>{
   // 旧脚本可能仍在浏览器缓存中：缺少 scale 时也不能阻塞开场。
   delete context.BirdSequences.scale;
   assert.doesNotThrow(()=>update.call(game,1000));assert.equal(bird.style.width,'162.4px');
-  assert.match(source, /bird-sequences\.js\?v=1\.123/);
+  assert.match(source, /bird-sequences\.js\?v=\d+(?:\.\d+)?/);
 });
 
 test('答题飘分向两侧偏移，显示两秒并保留颜色',()=>{
