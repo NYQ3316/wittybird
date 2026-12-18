@@ -1,0 +1,30 @@
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index b11c6ea3..16b04b60 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -9,6 +9,25 @@ const runInNewContext = vm.runInNewContext;
+ vm.runInNewContext = (code, context = {}, ...args) => runInNewContext(code, {GameAudio:{effect(){},track(){},pause(){},resume(){},leave(){}}, ...context}, ...args);
+ const source = fs.readFileSync(path.resolve(__dirname, '../../03_代码/src/index.html'), 'utf8');
+ 
++test('场景底图加载兼容已完成、异步完成及加载失败', async () => {
++  const start = source.indexOf('let gameplayBackgroundLoading;');
++  const end = source.indexOf("const blocksEl =", start);
++  assert.ok(start >= 0 && end > start);
++  const code = source.slice(start, end);
++  for (const state of ['loaded', 'pending-success', 'failed', 'pending-failure']) {
++    const image = {complete: state === 'loaded' || state === 'failed', naturalWidth: state === 'loaded' ? 100 : 0, src: 'scene.png'};
++    const load = vm.runInNewContext(code + ';loadGameplayBackground', {SCENE_BACKGROUNDS: [image]});
++    const result = load();
++    if (state === 'pending-success') { image.naturalWidth = 100; image.onload(); }
++    if (state === 'pending-failure') image.onerror();
++    if (state === 'failed' || state === 'pending-failure') {
++      await assert.rejects(result, /对局背景加载失败/);
++    } else {
++      await result;
++    }
++  }
++});
++
+ test('新版冠军演出覆盖单冠和多种并列并正常结束',async()=>{
+   const dir=path.resolve(__dirname,'../../03_代码/src');
+   const script=fs.readFileSync(path.join(dir,'ui/award-finale.js'),'utf8');
