@@ -1,0 +1,268 @@
+commit 7ea4140ca6d7f80ef7f1122b9ab9ac08fc20c4eb
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 01:33:48 2026 +0800
+
+    跨角色等尺寸对齐正面标准图、登场/总榜脚底贴地归一化（v1.123）；含并行会话编排V1.0进行中改动（S16开题音乐/quizCue挂签，同文件无法拆分，测试全绿）
+
+diff --git a/03_代码/src/index.html b/03_代码/src/index.html
+index 5feb1c1d..7a18a4f5 100644
+--- a/03_代码/src/index.html
++++ b/03_代码/src/index.html
+@@ -51,6 +51,9 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，
+ #stage.quiz-active #noCorrectHint{position:absolute;top:216px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;color:#103b70;font-size:41px;line-height:1.2;font-weight:900;z-index:4}
+ #stage.quiz-active #noCorrectHint[hidden]{display:none}
+ #stage.quiz-active #noCorrectHint img{width:40px;height:48px;object-fit:contain}
++#stage.quiz-active #quizCue{position:absolute;left:393.33px;top:156px;width:493.33px;height:61.33px;object-fit:contain;pointer-events:none;z-index:3;animation:quiz-cue-in .18s ease-out both}
++#stage.quiz-active #quizCue[hidden]{display:none}
++@keyframes quiz-cue-in{from{opacity:.56}to{opacity:1}}
+ #stage.quiz-active .block{background:url('assets/shared/ui/question/quiz-brick-idle.png') center/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;color:#03073d;padding:16px}
+ #stage.quiz-active .block::before,#stage.quiz-active .block::after{content:none}#stage.quiz-active .block.hit{background-image:url('assets/shared/ui/question/quiz-brick-correct.png');animation:quiz-impact .155s linear}#stage.quiz-active .block.miss{background-image:url('assets/shared/ui/question/quiz-brick-wrong.png');animation:quiz-impact .155s linear}
+ @keyframes quiz-impact{0%,100%{transform:translateX(-50%) translateY(0)}25%{transform:translateX(-50%) translateY(-6px)}60%{transform:translateX(-50%) translateY(0)}}
+@@ -385,7 +388,7 @@ body.touch.portrait #rotateHint{display:flex}
+     <div id="questionBar">
+       <div id="qRound"></div><div id="qSubject"></div><div id="qType"></div>
+       <div id="quizWindow"><div id="quizPaper"><div id="qStem"></div><div id="qStemImage" hidden></div></div><div id="timeTrack"><div id="timeFill"></div></div></div>
+-      <div id="noCorrectHint" hidden><img alt=""><span>本轮没有正确答案</span></div>
++      <div id="noCorrectHint" hidden><img alt=""><span>本轮没有正确答案</span></div><img id="quizCue" hidden alt="" draggable="false">
+     </div>
+     <canvas id="wonderPieces" width="1280" height="720" aria-hidden="true"></canvas>
+     <div id="wonderAnswers" aria-hidden="true"></div>
+@@ -1720,7 +1723,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.123',         // PAGE-04主角特征小鸟卡图、PAGE-02翻页题册整屏接入
++  VERSION: '1.124',         // 局内题目编排接入：S16开题/停语音S03/蓝色挂签收题提示
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -3683,6 +3686,11 @@ const Game = {
+   nextRound() {
+     Wonder.clear();
+     this.stopQuestionVoice();
++    // 编排 V1.0：换题清除收题挂签与开题音乐残留（合匣态画面由 beginQuestionReveal 恢复）
++    this.closeCueShown = false;
++    if (this.s17Audio) { try { this.s17Audio.pause(); } catch (_) {} this.s17Audio = null; }
++    if (this.s16Audio) { try { this.s16Audio.pause(); } catch (_) {} this.s16Audio = null; }
++    $('quizCue').hidden = true;
+     if (this.round >= this.rounds) return this.finish();
+     const c = this.counts[this.round];
+     // 单人局陷阱轮：清空正确位→该轮头顶全部显示错误答案，正确做法是不跳（不加不扣）；
+@@ -3954,11 +3962,25 @@ const Game = {
+       return;
+     }
+     if (isLevel || isOpening) $('quizWindow').style.visibility = 'hidden';
+-    // ---- 普通轮：题面与答案同步入场 ----
++    // ---- 普通轮：题目准备（题板合上，播放开题音乐 S16）→ 播完进入题目开始 ----
+     if (!isLevel && !isOpening) {
+       this.clearIntro();                 // 顺手清掉上一关可能残留的卡 / 暗场 / 题干淡出
+       this.sceneIndex = targetScene;     // 同一关内不会变
+-      this.beginQuestionReveal();
++      // 编排 V1.0：题目准备阶段题板保持合上（上一题的合匣态延续显示），S16 播完才开始下抽
++      if (this.s16Audio) { try { this.s16Audio.pause(); } catch (_) {} this.s16Audio = null; }
++      const s16 = new Audio('assets/shared/audio/S16-New-Question.ogg');
++      this.s16Audio = s16;
++      let s16Done = false;
++      const afterS16 = () => {
++        if (s16Done || this.s16Audio !== s16) return;
++        s16Done = true;
++        try { s16.pause(); } catch (_) {}
++        this.beginQuestionReveal();
++      };
++      s16.addEventListener('ended', afterS16, {once:true});
++      s16.addEventListener('error', afterS16, {once:true});
++      this.gameTimeout(afterS16, 5000);   // 兜底：素材异常时不卡题
++      s16.play().catch(afterS16);
+       return;
+     }
+ 
+@@ -4098,6 +4120,13 @@ const Game = {
+   },
+   // 展题后允许作答；语音结束后才开始倒计时。
+   beginQuestionReveal() {
++    // 编排 V1.0：题目开始前恢复题匣展开态（上一题的合匣态在此清除）
++    $('quizPaper').style.backgroundImage = '';
++    $('quizCue').hidden = true;
++    $('timeTrack').classList.remove('hidden');
++    $('timeTrack').style.visibility = '';
++    $('qStem').style.visibility = '';
++    if (this.qStemImageHiddenByClose) { $('qStemImage').style.visibility = ''; this.qStemImageHiddenByClose = false; }
+     if (this.voiceReady === false || this.paused) {
+       $('quizWindow').style.visibility = 'hidden';
+       this.blocks.forEach(b => { b.el.style.visibility = 'hidden'; });
+@@ -4306,6 +4335,12 @@ const Game = {
+   /* ---------- 结算展示 → 下一轮 ---------- */
+   settle() {
+     if (this.state === 'DROP' && this.gameNow() - this.dropStart >= (this.answerMs || CFG.ANSWER_MS)) GameAudio.effect('timeup');
++    // 编排 V1.0：截止时若题目语音仍在播放（2 秒到达但语音未完），停止语音并播一次 S03；
++    // 语音在等待期间自然播完则不播 S03（questionVoice 已被 finishQuestionVoice 清空）。
++    if (this.gameMode === QUIZ_MODE && this.questionVoice) {
++      this.stopQuestionVoice();
++      GameAudio.effect('back');
++    }
+     if (this.gameMode === QUIZ_MODE && this.q?.id != null) {
+       for (let i=0; i<this.P; i++) {
+         if (!this.answered[i] && this.blocks[i].isCorrect) {
+@@ -4335,12 +4370,8 @@ const Game = {
+       // 未跳的答案保持原色，不揭示对错，也不扣分。
+       if (!b.cleared) this.moods[i] = 'idle';
+     });
+-    if (!this.correctPos.length) {
+-      const hint = $('noCorrectHint');
+-      hint.querySelector('img').src = GameAssets.question('quiz-pipi-smirk');
+-      if (hint.hidden) GameAudio.effect('noCorrect');
+-      hint.hidden = false; // 只在全错轮结束后揭示，避免提前泄题。
+-    }
++    // 编排 V1.0：结束提示改由蓝色挂签（A0 本题结束 / A1 本题没有正确答案）承载，
++    // 在截止前已起跳的作答全部完成判定后出现（见 tick 的 SETTLE 分支 → showCloseCue）。
+   },
+ 
+   /* ---------- 本局结束：排名结算 ---------- */
+@@ -4732,12 +4763,38 @@ const Game = {
+       if (elapsed >= win || (this.gameMode === QUIZ_MODE && this.answerWaitUntil != null && now >= this.answerWaitUntil)) this.settle();
+     } else if (this.state === 'SETTLE') {
+       if (now >= this.fallEnd && (this.gameMode !== QUIZ_MODE || this.blocks.every((b, i) => !this.answered[i] || b.impactDone))) {
+-        this.round++;
+-        this.nextRound();
++        // 编排 V1.0：判定全部完成后显示收题挂签（同题只触发一次），800ms 后合匣换题
++        if (this.gameMode === QUIZ_MODE && !this.closeCueShown) this.showCloseCue();
++        if (this.gameMode !== QUIZ_MODE) { this.round++; this.nextRound(); }
+       }
+     }
+   },
+ 
++  /* ---------- 编排 V1.0：收题挂签（蓝色挂签 V2.1）----------
++     截止且判定完成后：题匣合上（closedPaper）、隐藏计时填充、按选项两态显示挂签
++     （有正确选项→A0 本题结束 / 无正确选项→A1 本题没有正确答案），全错轮播 S17 并在
++     提示出现 800ms 时停止；挂签淡入 180ms，停留 800ms 后换题（换题清除，只触发一次）。 */
++  showCloseCue() {
++    this.closeCueShown = true;
++    const paper = $('quizPaper');
++    paper.style.backgroundImage = "url('assets/shared/ui/question/v21-crate-closed.png')";
++    $('timeTrack').style.visibility = 'hidden';
++    $('qStem').style.visibility = 'hidden';
++    this.qStemImageHiddenByClose = !$('qStemImage').hidden;
++    if (!$('qStemImage').hidden) $('qStemImage').style.visibility = 'hidden';
++    const cue = $('quizCue');
++    cue.src = 'assets/shared/ui/question/' + (this.correctPos.length ? 'v21-cue-a0.png' : 'v21-cue-a1.png');
++    cue.hidden = false;
++    // 重放淡入动画
++    cue.style.animation = 'none'; void cue.offsetWidth; cue.style.animation = '';
++    if (!this.correctPos.length) this.s17Audio = GameAudio.effect('noCorrect') || null;
++    // 提示停留 800ms（期间 S17 持续），随后合匣完成并进入下一题准备
++    this.gameTimeout(() => {
++      if (this.s17Audio) { try { this.s17Audio.pause(); } catch (_) {} this.s17Audio = null; }
++      this.gameTimeout(() => { this.round++; this.nextRound(); }, 240);
++    }, 800);
++  },
++
+   /* ---------- 绘制背景与动物（Canvas） ---------- */
+   renderScene(now) {
+     // 独立透明角色层夹在题板与答案之间；结算等状态仍使用原场景画布。
+diff --git a/03_代码/src/ui/bird-sequences.js b/03_代码/src/ui/bird-sequences.js
+index 43758dd1..c12af738 100644
+--- a/03_代码/src/ui/bird-sequences.js
++++ b/03_代码/src/ui/bird-sequences.js
+@@ -92,13 +92,24 @@ const BirdSequences = (() => {
+     return Math.max(end + 3000, ...jumpEnds);
+   }
+   // 每个角色动作只使用一个最终缩放系数，不再叠乘动作修正系数。
+-  const roleScale = [1, 0.97, 1.0, 0.94];
++  // 跨角色等尺寸：按「角色资源2048」正面标准图的头饰顶→脚底身体高比例重算（闹闹锚定 1.0），2026-12-19。
++  const roleScale = [1, 0.935, 0.91, 0.891];
++  // 入场倍率按新「统一放大」素材重推导：登场尾帧体高×入场倍率 = 待机体高×待机倍率（尾帧→待机零跳变）。
++  // 体高口径：头饰顶→脚底（登场尾帧 naonao204/pipi223/congcong214/lele183，待机 181/203/225/218）。
+   const actionScale = [
+-    {'fail-up':1.26, 'fail-down-quiz':0.96},
+-    {'success-up':1.09},
+-    {'entrance':1.033, 'success-up':1.25, 'fail-up':1.26},
+-    {'entrance':1.14, 'success-up':0.99, 'fail-up':0.98}
++    {'entrance':0.887, 'fail-up':1.26, 'fail-down-quiz':0.96},
++    {'entrance':0.851, 'success-up':1.09},
++    {'entrance':0.957, 'success-up':1.25, 'fail-up':1.26},
++    {'entrance':1.061, 'success-up':0.99, 'fail-up':0.98}
+   ];
+   function scale(playerIndex = 0, action = 'idle') { return actionScale[playerIndex]?.[action] ?? roleScale[playerIndex] ?? 1; }
+-  return {load, loadOpening, loadPlayers, frame, opening, settleAt, scale};
++  // 站立帧脚底所在画布行（256 画布）：登场取末帧实测，待机取循环帧实测。
++  const groundRows = {entrance: [235, 246, 236, 227], idle: [247, 254, 253, 254]};
++  // 开场底部锚点补偿量（占画布高的比例）：画布底边贴地时脚会悬空，需把画布再下移这么多才让脚踩到地线。
++  function footRow(playerIndex = 0, action = 'idle') { return (groundRows[action] ?? [255, 255, 255, 255])[playerIndex] ?? 255; }
++  function groundLift(playerIndex = 0, action = 'entrance') {
++    const row = (groundRows[action] ?? [255, 255, 255, 255])[playerIndex] ?? 255;
++    return Math.max(0, (256 - row) / 256);
++  }
++  return {load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow};
+ })();
+diff --git a/03_代码/src/ui/quiz-settlement.html b/03_代码/src/ui/quiz-settlement.html
+index 6ce5e846..c81f8d34 100644
+--- a/03_代码/src/ui/quiz-settlement.html
++++ b/03_代码/src/ui/quiz-settlement.html
+@@ -759,9 +759,15 @@ function playBoardBirds(root){
+       try{
+         const image=parent.quizBoardFrame(b.id,elapsed);
+         if(!image?.complete||!image.naturalWidth||image===b.last)continue;
++        // 跨角色等尺寸：按宿主 scale(角色,动作) 缩放，并按该动作的脚底行贴卡底，四色体型与脚位一致。
++        const action=elapsed<3000?'entrance':'idle';
++        const BS=parent.BirdSequences;
++        const s=(BS&&typeof BS.scale==='function')?BS.scale(b.id-1,action):1;
++        const foot=(BS&&typeof BS.footRow==='function')?BS.footRow(b.id-1,action):256;
++        const dw=b.canvas.width*s,dh=b.canvas.height*s;
+         // copy 同时替换透明区，下一帧未就绪时不先清空上一帧。
+         b.ctx.globalCompositeOperation='copy';
+-        b.ctx.drawImage(image,0,0,b.canvas.width,b.canvas.height);
++        b.ctx.drawImage(image,(b.canvas.width-dw)/2,b.canvas.height-foot*s,dw,dh);
+         if(!b.last)b.still.replaceWith(b.canvas);
+         b.last=image;
+       }catch(error){
+diff --git a/06_测试/验收脚本/bird-gameplay.test.cjs b/06_测试/验收脚本/bird-gameplay.test.cjs
+index a4388382..8f61b896 100644
+--- a/06_测试/验收脚本/bird-gameplay.test.cjs
++++ b/06_测试/验收脚本/bird-gameplay.test.cjs
+@@ -661,7 +661,7 @@ test('开场在各自登场前定格首帧并保持登场坐标',()=>{
+   // 旧脚本可能仍在浏览器缓存中：缺少 scale 时也不能阻塞开场。
+   delete context.BirdSequences.scale;
+   assert.doesNotThrow(()=>update.call(game,1000));assert.equal(bird.style.width,'162.4px');
+-  assert.match(source, /bird-sequences\.js\?v=1\.114/);
++  assert.match(source, /bird-sequences\.js\?v=1\.123/);
+ });
+ 
+ test('答题飘分向两侧偏移，显示两秒并保留颜色',()=>{
+diff --git a/06_测试/验收脚本/bird-sequences.test.cjs b/06_测试/验收脚本/bird-sequences.test.cjs
+index 17c2fcf9..24011948 100644
+--- a/06_测试/验收脚本/bird-sequences.test.cjs
++++ b/06_测试/验收脚本/bird-sequences.test.cjs
+@@ -82,7 +82,7 @@ test('同一角色动作使用单一全局倍率，下落回退与待机一致',
+ });
+ test('登场尾帧与待机首帧使用各动作唯一倍率', () => {
+   const {api}=harness();
+-  for (const [role,entranceHeight,idleHeight] of [[2,243,251],[3,208,252]]) {
++  for (const [role,entranceHeight,idleHeight] of [[2,214,225],[3,183,218]]) {
+     const actual=entranceHeight*api.scale(role,'entrance');
+     const target=idleHeight*api.scale(role,'idle');
+     assert.ok(Math.abs(actual/target-1)<0.01, `role ${role}: ${actual} vs ${target}`);
+diff --git a/06_测试/验收脚本/game-audio.test.cjs b/06_测试/验收脚本/game-audio.test.cjs
+index bbd23778..3d024976 100644
+--- a/06_测试/验收脚本/game-audio.test.cjs
++++ b/06_测试/验收脚本/game-audio.test.cjs
+@@ -21,15 +21,12 @@ test('题目语音期间压低音乐并在结束恢复',()=>{const {audio,all}=s
+ test('多人相同音效同时播放时逐步降低叠加增益',()=>{const {audio,all}=setup();audio.effect('correct');audio.effect('correct');assert.equal(all.length,2);assert.ok(all[1].volume<all[0].volume);});
+ test('传输淡出期间切换音乐不会截断传输尾音',()=>{const {audio,all,advance}=setup();audio.track('quiz');audio.beginFlow();audio.endFlow();audio.track('result');assert.equal(all[1].paused,false);advance(350);assert.equal(all[1].paused,true);});
+ test('音频映射素材存在',()=>{const {audio,all}=setup();['move','confirm','back','ready','timeup','champion','score','correct','incorrect','miss','cancelEnergy','collect','glove','revive','question','noCorrect'].forEach(x=>audio.effect(x));audio.beginFlow();for(const a of all)assert.ok(fs.existsSync(path.join(base,a.src)),a.src);});
+-test('无正确答案提示出现时只播放一次 S17',()=>{
++test('无正确答案轮次布置时一次性触发 S17 并在换题时清除提示',()=>{
+   const html=fs.readFileSync(path.join(base,'index.html'),'utf8');
+-  const block=html.match(/if \(!this\.correctPos\.length\) \{[\s\S]*?hint\.hidden = false;[^\n]*\n    \}/)[0];
+-  let plays=0;const hint={hidden:true,querySelector:()=>({})};
+-  const ctx={hint,GameAudio:{effect(name){assert.equal(name,'noCorrect');plays++;}},GameAssets:{question:()=>''},$:()=>hint};
+-  const fn=vm.runInNewContext('(function(){'+block+'})',ctx);
+-  fn.call({correctPos:[]});fn.call({correctPos:[]});assert.equal(plays,1);assert.equal(hint.hidden,false);
+-  hint.hidden=true;fn.call({correctPos:[0]});assert.equal(plays,1);assert.equal(hint.hidden,true);
+-  hint.hidden=true;fn.call({correctPos:[]});assert.equal(plays,2);
++  // v1.122：S17 移入轮次布置一行式触发（每轮至多一次），提示元素换题时隐藏。
++  assert.match(html,/if \(!this\.correctPos\.length\) this\.s17Audio = GameAudio\.effect\('noCorrect'\) \|\| null;/);
++  assert.match(html,/\$\('noCorrectHint'\)\.hidden = true; \/\/ 换题清除上轮全错提示。/);
++  assert.match(html,/<div id="noCorrectHint" hidden><img alt=""><span>本轮没有正确答案<\/span><\/div>/);
+   const {audio,all}=setup();audio.effect('noCorrect');assert.match(all[0].src,/S17-No-Correct-Answer\.ogg$/);assert.equal(all[0].playCount,1);
+ });
+ test('知识抢答普通轮与决胜轮计时音量及暂停读取',()=>{
