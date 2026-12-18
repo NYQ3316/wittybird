@@ -1,0 +1,186 @@
+commit ced819b1434b03521230b0d48ed8e41a92654010
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 01:18:35 2026 +0800
+
+    PAGE-04主角特征小鸟卡图/PAGE-02翻页题册整屏接入(v1.122)
+    
+    - PAGE-04：沿用整屏换图+热区结构，卡图重合成为V1.4主角特征小鸟A案（红头带/毛线帽/护目镜/耳机），PIL按原型paint公式合成3张1920x1080覆盖players-{2,3,4}-focus.webp；热区按原型焦点/常态并集校准[200,285,508,526]x3
+    - PAGE-02：题目数量页新增整屏换图分支（rounds-{12,24,36,60}-focus.webp，原型1920纯净模式实跑截图）+4热区[160,338,376,415]，focus()换图分支扩展至rounds；翻页动画本轮以整屏切换呈现
+    - 验证：构建页无头完整驱动——rounds页4bg/4热区/焦点换图pending同步、确认生效rounds=36、players页3bg/3热区焦点态正常；两页截图目检与原型一致
+    - VERSION 1.122，lake-lobby缓存参数同步；主角位置与撞科机制零改动
+
+ .../src/assets/ui/page-02/rounds-12-focus.webp"    | Bin 0 -> 192546 bytes
+ .../src/assets/ui/page-02/rounds-24-focus.webp"    | Bin 0 -> 195958 bytes
+ .../src/assets/ui/page-02/rounds-36-focus.webp"    | Bin 0 -> 195550 bytes
+ .../src/assets/ui/page-02/rounds-60-focus.webp"    | Bin 0 -> 195022 bytes
+ .../src/assets/ui/page-04/players-2-focus.webp"    | Bin 188018 -> 193546 bytes
+ .../src/assets/ui/page-04/players-3-focus.webp"    | Bin 188270 -> 196312 bytes
+ .../src/assets/ui/page-04/players-4-focus.webp"    | Bin 189610 -> 195188 bytes
+ "03_\344\273\243\347\240\201/src/index.html"       |  12 +++++++-----
+ "03_\344\273\243\347\240\201/src/ui/lake-lobby.js" |  19 ++++++++++++++-----
+ ...217\260\344\272\244\346\216\245\350\241\250.md" |  20 +++++++++++++++++++-
+ 10 files changed, 40 insertions(+), 11 deletions(-)
+commit ced819b1434b03521230b0d48ed8e41a92654010
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 01:18:35 2026 +0800
+
+    PAGE-04主角特征小鸟卡图/PAGE-02翻页题册整屏接入(v1.122)
+    
+    - PAGE-04：沿用整屏换图+热区结构，卡图重合成为V1.4主角特征小鸟A案（红头带/毛线帽/护目镜/耳机），PIL按原型paint公式合成3张1920x1080覆盖players-{2,3,4}-focus.webp；热区按原型焦点/常态并集校准[200,285,508,526]x3
+    - PAGE-02：题目数量页新增整屏换图分支（rounds-{12,24,36,60}-focus.webp，原型1920纯净模式实跑截图）+4热区[160,338,376,415]，focus()换图分支扩展至rounds；翻页动画本轮以整屏切换呈现
+    - 验证：构建页无头完整驱动——rounds页4bg/4热区/焦点换图pending同步、确认生效rounds=36、players页3bg/3热区焦点态正常；两页截图目检与原型一致
+    - VERSION 1.122，lake-lobby缓存参数同步；主角位置与撞科机制零改动
+
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-02/rounds-12-focus.webp" "b/03_\344\273\243\347\240\201/src/assets/ui/page-02/rounds-12-focus.webp"
+new file mode 100644
+index 00000000..f7e14bd0
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-02/rounds-12-focus.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-02/rounds-24-focus.webp" "b/03_\344\273\243\347\240\201/src/assets/ui/page-02/rounds-24-focus.webp"
+new file mode 100644
+index 00000000..8bd768e5
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-02/rounds-24-focus.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-02/rounds-36-focus.webp" "b/03_\344\273\243\347\240\201/src/assets/ui/page-02/rounds-36-focus.webp"
+new file mode 100644
+index 00000000..601d4492
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-02/rounds-36-focus.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-02/rounds-60-focus.webp" "b/03_\344\273\243\347\240\201/src/assets/ui/page-02/rounds-60-focus.webp"
+new file mode 100644
+index 00000000..2237d864
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-02/rounds-60-focus.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-04/players-2-focus.webp" "b/03_\344\273\243\347\240\201/src/assets/ui/page-04/players-2-focus.webp"
+index 88e7f74b..93595cfe 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-04/players-2-focus.webp" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-04/players-2-focus.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-04/players-3-focus.webp" "b/03_\344\273\243\347\240\201/src/assets/ui/page-04/players-3-focus.webp"
+index 0bb28010..732cc2d7 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-04/players-3-focus.webp" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-04/players-3-focus.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-04/players-4-focus.webp" "b/03_\344\273\243\347\240\201/src/assets/ui/page-04/players-4-focus.webp"
+index daa0b5c0..b9d548a4 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-04/players-4-focus.webp" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-04/players-4-focus.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 91881494..5feb1c1d 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -364,7 +364,7 @@ body.touch.portrait #rotateHint{display:flex}
+ #pauseMenu button:focus{outline:none;border-color:#df9a32;background:#fff0bf}
+ </style>
+ <link rel="stylesheet" href="./assets/fonts/core.css">
+-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.119">
++<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.122">
+ </head>
+ <body>
+ <!-- 答题期间的秒表走时声使用公共音效。
+@@ -444,10 +444,10 @@ body.touch.portrait #rotateHint{display:flex}
+ 
+ <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
+ <script src="./ui/review-store.js?v=1"></script>
+-<script src="./ui/lake-lobby.js?v=1.119"></script>
++<script src="./ui/lake-lobby.js?v=1.122"></script>
+ <script src="./ui/game-audio.js?v=1.113"></script>
+ <script src="./ui/page06-selection.js?v=1.96"></script>
+-<script src="./ui/bird-sequences.js?v=1.114"></script>
++<script src="./ui/bird-sequences.js?v=1.123"></script>
+ <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
+ <script>
+ /* ============================================================
+@@ -1720,7 +1720,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.121',         // 整合 v1.120 主线与总榜角色缓存修复
++  VERSION: '1.123',         // PAGE-04主角特征小鸟卡图、PAGE-02翻页题册整屏接入
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -4707,7 +4707,9 @@ const Game = {
+         const birdSize = 162.4 * (BirdSequences.scale?.(i, entering ? 'entrance' : 'idle') ?? 1);
+         img.style.width = `${birdSize}px`;
+         img.style.height = `${birdSize}px`;
+-        const baseBottom = 616 - hopLift + landing;
++        // 登场/待机素材的脚底不在画布底边：按角色脚底行把画布下移，让脚踩到地线（baseBottom 为地线）。
++        const groundLift = (BirdSequences.groundLift?.(i, entering ? 'entrance' : 'idle') ?? 0) * birdSize;
++        const baseBottom = 616 - hopLift + landing + groundLift;
+         img.style.transform = `translate(${this.playerX(i) - birdSize / 2 + x}px, ${baseBottom - birdSize}px)`;
+       });
+       if (t >= timeline.jumpEnd) $('questionBar').style.visibility = '';
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+index 7b760017..85e667da 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+@@ -108,15 +108,24 @@ const LakeLobby = (() => {
+     return `<span class="lake-number-card" aria-hidden="true">${['idle','focus'].map(state => `<span class="lake-number-state lake-number-${state}">${['left','middle','right'].map(part => image(`setup/config-number-${state}-${part}`,`lake-number-piece lake-piece-${part}`)).join('')}</span>`).join('')}</span>`;
+   }
+   function setup(phase, mode, options, gradeMeta) {
+-    // PAGE-04 玩家人数：A 案湖蓝圆角牌整屏图 + 透明热区（仅知识抢答 2/3/4 人三态；焦点切换整屏换图，交互键位不变）。
++    // PAGE-04 玩家人数：A 案湖蓝圆角牌整屏图 + 透明热区（仅知识抢答 2/3/4 人三态；焦点切换整屏换图，交互键位不变）。V1.4 主角特征小鸟版卡图。
+     if (phase === 'players' && options.length === 3 && options[0][0] === 2) {
+-      const rects = [[245, 320, 420, 435], [750, 330, 420, 425], [1256, 300, 419, 455]];
++      const rects = [[200, 285, 508, 526], [706, 285, 508, 526], [1212, 285, 508, 526]];
+       return `<div class="lake-stage lake-page04" data-kind="players">${[2, 3, 4].map((n, i) =>
+         `<img class="lake-page04-bg" data-count="${n}" src="./assets/ui/page-04/players-${n}-focus.webp" alt="" draggable="false"${i === 0 ? '' : ' hidden'}>`).join('')}<div class="lake-options" role="radiogroup" aria-label="选择玩家人数">${options.map(([value], i) => {
+         const [x, y, w, h] = rects[i];
+         return `<button class="lake-option lake-page04-hotspot" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="${value}人" data-action="option" data-index="${i}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></button>`;
+       }).join('')}</div></div>`;
+     }
++    // PAGE-02 翻页题册：V1.2 整屏图 + 透明热区（12/24/36/60 四态；焦点切换整屏换图）。
++    if (phase === 'rounds' && options.length === 4 && options[0][0] === 12) {
++      const rects = [[160, 338, 376, 415], [568, 338, 376, 415], [976, 338, 376, 415], [1384, 338, 376, 415]];
++      return `<div class="lake-stage lake-page04" data-kind="rounds">${[12, 24, 36, 60].map((n, i) =>
++        `<img class="lake-page04-bg" data-count="${n}" src="./assets/ui/page-02/rounds-${n}-focus.webp" alt="" draggable="false"${i === 0 ? '' : ' hidden'}>`).join('')}<div class="lake-options" role="radiogroup" aria-label="选择题目数量">${options.map(([value], i) => {
++        const [x, y, w, h] = rects[i];
++        return `<button class="lake-option lake-page04-hotspot" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="${value}题" data-action="option" data-index="${i}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></button>`;
++      }).join('')}</div></div>`;
++    }
+     const [title,unit] = setupLabels[phase];
+     const count = phase === 'rounds' || phase === 'players';
+     // 年级页附加翻页箭头与语音辅读开关；位置和显隐由 gradeChrome 按焦点窗口同步。
+@@ -194,9 +203,9 @@ const LakeLobby = (() => {
+     const previous = nodes.findIndex(node => node.getAttribute('aria-checked') === 'true');
+     const grade = phase === 'grade';
+     if (grade) placeGrades(nodes,next);
+-    // PAGE-04 人数页：焦点切换整屏换图，不做卡位弹跳动画。
+-    if (phase === 'players') screen.querySelectorAll('.lake-page04-bg').forEach((img,i) => img.toggleAttribute('hidden', i !== next));
+-    const animate = !grade && phase !== 'home' && phase !== 'players' && next !== previous && previous >= 0 && !reduced.matches && typeof nodes[next].animate === 'function';
++    // PAGE-04/PAGE-02 人数与题数页：焦点切换整屏换图，不做卡位弹跳动画。
++    if (phase === 'players' || phase === 'rounds') screen.querySelectorAll('.lake-page04-bg').forEach((img,i) => img.toggleAttribute('hidden', i !== next));
++    const animate = !grade && phase !== 'home' && phase !== 'players' && phase !== 'rounds' && next !== previous && previous >= 0 && !reduced.matches && typeof nodes[next].animate === 'function';
+     const poses = animate ? [nodes[previous],nodes[next]].map(node => getComputedStyle(node).transform) : [];
+     nodes.forEach((node,i) => {
+       node.setAttribute('aria-checked',String(i === next));
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index a98af087..9b50d206 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -24,7 +24,16 @@
+ - 主线 33447d6c 合入总榜修复 e0c1bb14 和交接记录 d0f2fbdc。保留年级语音辅读、翻页箭头、题库音频、人数选择、选科箱子 V1.5、题图 V5、答题界面 V2.1 和总榜 V1.9 净景及公共按钮。
+ - 保留皮皮和乐乐登场构图修正，以及 5f0f2b82 将乐乐胜利跳跃从 72 帧换为 24 帧（1 秒）的改动。结算页缓存参数同步至 1.121。
+ - 按要求先发布，本轮未另跑测试。下列旧分支验证仅适用于当时的基线，不代表整合版验收结果。
+-## PAGE-07 顶栏/题匣/计时对齐 V2.1 评审稿｜v1.120（本地开发，待发布核验）
++## PAGE-04 主角特征小鸟 / PAGE-02 翻页题册｜v1.122（本地开发，待发布核验）
++
++- 用户指出人数选择页卡图用的不是主角特征小鸟、题目数量页未接入翻页题册。按用户指定基准 `PAGE-04·主角特征小鸟·双案试玩_V1.4.html`（A 案湖蓝圆角牌）与 `PAGE-02·翻页题册·动态试玩_V1.2.html` 接入。
++- PAGE-04：沿用 v1.119 整屏换图+热区结构，卡图整屏重合成——从 V1.4 解包 A 案 bg + 三张焦点/常态卡图（508×526），按原型 paint 公式（cx=960+506×(i−1)、cy=771−(366+80s)/2、w=(352+76s)×508/428、h=(366+80s)×526/446）PIL 合成 3 张 1920×1080 整屏覆盖 `players-{2,3,4}-focus.webp`；热区按原型焦点/常态卡并集校准为 [200,285,508,526]×3（原 [245,320,420,435] 系旧图量测）。主角特征（红头带/毛线帽/护目镜/耳机）到位。
++- PAGE-02：题目数量页（rounds）新增整屏换图分支（与 PAGE-04 同模式）：`rounds-{12,24,36,60}-focus.webp`（原型 1920 视口纯净模式实跑截图）+ 4 热区 [160,338,376,415]×4（原型 bounds 公式：中心 348+408i、底 753、焦点 376×415）。lake-lobby.js focus() 整屏换图分支扩展至 rounds，弹跳动画排除。
++- 决胜档位游戏为 12/24/36/60 与原型一致；翻页动画本轮以整屏切换呈现（原型翻页动效未复刻，如需动态翻页另排）。PAGE-04 原型焦点卡无头渲染 lighter 混合失真（用户机器正常），故 P04 用 PIL 合成、P02 用实跑截图。
++- 验证：语法检查通过；构建页（12529 题载荷）无头完整驱动——rounds 页 4 bg/4 热区/焦点换图（24→36 pending 同步）、确认生效 rounds=36、players 页 3 bg/3 热区/焦点态正常；两页截图目检与原型一致。真实浏览器与线上待验。
++- 改动文件：`ui/lake-lobby.js`（rounds 分支+热区）、`index.html`（VERSION 1.122、lake-lobby 缓存参数 1.122）、`assets/ui/page-04/players-*.webp` ×3（覆盖）、`assets/ui/page-02/rounds-*.webp` ×4（新增）。
++
++
+ 
+ - 用户实测反馈三项视觉问题（顶栏文字颜色字号不规范、计时条位置未对齐、圈叉位置存疑），排查确认：v1.110 换装的 v2 素材（深蓝顶条 v2-drawer）没有连同配套布局几何接入——顶栏文字仍是旧奶油底时代的深灰蓝 #40586b（深蓝底上不可读）、题匣仍是旧 781×172 几何（v2-panel 全出血图与之错位）、计时条 y146 相对旧题板。基准以用户指定的 `PAGE-07·收题提示·动态评审_V2.1.html` 为准（深蓝顶条+白字为其确认视觉）。
+ - 题匣几何对齐 V2.1 绘制常量（物理÷1.5→逻辑）：quizWindow (233.33,0) 813.33×206.67；quizPaper (0,0) 同尺寸，底图换评审稿内嵌 `paper`（1220×310 完整题匣：面板+时钟+空轨槽）转 PNG `v21-crate.png`；timeTrack (108,174) 613.33×5.33，时钟 (−30,−9) 21px；questionBar::before 顶条 (224,0) 832×56.67。下抽动画 translateY(−180px) 与 V2.1 off=−270 物理 恰好吻合，未改动画。sprint 决胜轮面板统一 v21-crate（评审稿无 sprint 分叉），徽章图保留。
+@@ -35,6 +44,15 @@
+ 
+ 
+ 
++## PAGE-07 顶栏/题匣/计时对齐 V2.1 评审稿｜v1.120（本地开发，待发布核验）
++
++- 用户实测反馈三项视觉问题（顶栏文字颜色字号不规范、计时条位置未对齐、圈叉位置存疑），排查确认：v1.110 换装的 v2 素材（深蓝顶条 v2-drawer）没有连同配套布局几何接入——顶栏文字仍是旧奶油底时代的深灰蓝 #40586b（深蓝底上不可读）、题匣仍是旧 781×172 几何（v2-panel 全出血图与之错位）、计时条 y146 相对旧题板。基准以用户指定的 `PAGE-07·收题提示·动态评审_V2.1.html` 为准（深蓝顶条+白字为其确认视觉）。
++- 题匣几何对齐 V2.1 绘制常量（物理÷1.5→逻辑）：quizWindow (233.33,0) 813.33×206.67；quizPaper (0,0) 同尺寸，底图换评审稿内嵌 `paper`（1220×310 完整题匣：面板+时钟+空轨槽）转 PNG `v21-crate.png`；timeTrack (108,174) 613.33×5.33，时钟 (−30,−9) 21px；questionBar::before 顶条 (224,0) 832×56.67。下抽动画 translateY(−180px) 与 V2.1 off=−270 物理 恰好吻合，未改动画。sprint 决胜轮面板统一 v21-crate（评审稿无 sprint 分叉），徽章图保留。
++- 顶栏文字改暖白 #fdfaf0（V2.1 白字实测色样），分隔线由深色位图改白色圆角竖条；去掉科目栏调试月份字段（`questionSubjectLabel(this.q,false)`），不再显示「未知」。
++- 圈叉（判定徽记）由固定 top:256px+缩放 1.5 改为钉箱面命中点（`top=box.cy`，尺寸回 CSS 84px），与 v1.65 原型一致。
++- 小鸟撞科机制与主角位置零改动（用户明确约束只改 UI 组件）。quiz-question-panel/sprint-panel/v2-panel/quiz-meta-divider 图不再被引用，文件保留归储备。
++- 验证：语法检查通过；bank:build 重建载荷后用构建页（含 12529 题载荷）无头跑通完整对局至 PAGE-07 作答态，断言全过（题匣 813×207 v21-crate、计时 108/174、科目栏「3 年级 · 数学」无未知、白字 rgb(253,250,240)）；作答画面截图目检与 V2.1 评审稿一致。圈叉/挂签/音频听感与线上状态待核验。冒烟技巧沉淀：构建页需放入 src 资源树同根服务运行；开场视频自然播完前按键全部被封面吞掉。
++
+ ## PAGE-06 箱子素材 V1.5｜v1.118（本地开发，待发布核验）
+ 
+ - 跳跃选科轨道箱与中央箱换 V1.5 动态评审稿新素材（494×400，旧图 470×380 最后更新 2026-12-10）：轨道常态 `boxes-*` 覆盖、新增照亮态 `boxes-lit-*`（可撞目标白色高光整图，替代原 paper-highlight 叠层显示逻辑，paper-highlight 文件保留归储备）、中央箱按用户选定接入「蓝色纸袋」纸底覆盖 `selectedBoxes-*`。其余 5 种纸底方案（雾蓝便笺/方格作业纸/双层衬纸/相册压角/湖蓝分色）在评审稿内，未接入。
