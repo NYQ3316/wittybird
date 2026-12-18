@@ -21,15 +21,12 @@ test('题目语音期间压低音乐并在结束恢复',()=>{const {audio,all}=s
 test('多人相同音效同时播放时逐步降低叠加增益',()=>{const {audio,all}=setup();audio.effect('correct');audio.effect('correct');assert.equal(all.length,2);assert.ok(all[1].volume<all[0].volume);});
 test('传输淡出期间切换音乐不会截断传输尾音',()=>{const {audio,all,advance}=setup();audio.track('quiz');audio.beginFlow();audio.endFlow();audio.track('result');assert.equal(all[1].paused,false);advance(350);assert.equal(all[1].paused,true);});
 test('音频映射素材存在',()=>{const {audio,all}=setup();['move','confirm','back','ready','timeup','champion','score','correct','incorrect','miss','cancelEnergy','collect','glove','revive','question','noCorrect'].forEach(x=>audio.effect(x));audio.beginFlow();for(const a of all)assert.ok(fs.existsSync(path.join(base,a.src)),a.src);});
-test('无正确答案提示出现时只播放一次 S17',()=>{
+test('无正确答案轮次布置时一次性触发 S17 并在换题时清除提示',()=>{
   const html=fs.readFileSync(path.join(base,'index.html'),'utf8');
-  const block=html.match(/if \(!this\.correctPos\.length\) \{[\s\S]*?hint\.hidden = false;[^\n]*\n    \}/)[0];
-  let plays=0;const hint={hidden:true,querySelector:()=>({})};
-  const ctx={hint,GameAudio:{effect(name){assert.equal(name,'noCorrect');plays++;}},GameAssets:{question:()=>''},$:()=>hint};
-  const fn=vm.runInNewContext('(function(){'+block+'})',ctx);
-  fn.call({correctPos:[]});fn.call({correctPos:[]});assert.equal(plays,1);assert.equal(hint.hidden,false);
-  hint.hidden=true;fn.call({correctPos:[0]});assert.equal(plays,1);assert.equal(hint.hidden,true);
-  hint.hidden=true;fn.call({correctPos:[]});assert.equal(plays,2);
+  // v1.122：S17 移入轮次布置一行式触发（每轮至多一次），提示元素换题时隐藏。
+  assert.match(html,/if \(!this\.correctPos\.length\) this\.s17Audio = GameAudio\.effect\('noCorrect'\) \|\| null;/);
+  assert.match(html,/\$\('noCorrectHint'\)\.hidden = true; \/\/ 换题清除上轮全错提示。/);
+  assert.match(html,/<div id="noCorrectHint" hidden><img alt=""><span>本轮没有正确答案<\/span><\/div>/);
   const {audio,all}=setup();audio.effect('noCorrect');assert.match(all[0].src,/S17-No-Correct-Answer\.ogg$/);assert.equal(all[0].playCount,1);
 });
 test('知识抢答普通轮与决胜轮计时音量及暂停读取',()=>{

@@ -82,7 +82,7 @@ test('同一角色动作使用单一全局倍率，下落回退与待机一致',
 });
 test('登场尾帧与待机首帧使用各动作唯一倍率', () => {
   const {api}=harness();
-  for (const [role,entranceHeight,idleHeight] of [[2,243,251],[3,208,252]]) {
+  for (const [role,entranceHeight,idleHeight] of [[2,214,225],[3,183,218]]) {
     const actual=entranceHeight*api.scale(role,'entrance');
     const target=idleHeight*api.scale(role,'idle');
     assert.ok(Math.abs(actual/target-1)<0.01, `role ${role}: ${actual} vs ${target}`);

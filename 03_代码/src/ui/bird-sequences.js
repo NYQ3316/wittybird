@@ -92,13 +92,24 @@ const BirdSequences = (() => {
     return Math.max(end + 3000, ...jumpEnds);
   }
   // 每个角色动作只使用一个最终缩放系数，不再叠乘动作修正系数。
-  const roleScale = [1, 0.97, 1.0, 0.94];
+  // 跨角色等尺寸：按「角色资源2048」正面标准图的头饰顶→脚底身体高比例重算（闹闹锚定 1.0），2026-12-19。
+  const roleScale = [1, 0.935, 0.91, 0.891];
+  // 入场倍率按新「统一放大」素材重推导：登场尾帧体高×入场倍率 = 待机体高×待机倍率（尾帧→待机零跳变）。
+  // 体高口径：头饰顶→脚底（登场尾帧 naonao204/pipi223/congcong214/lele183，待机 181/203/225/218）。
   const actionScale = [
-    {'fail-up':1.26, 'fail-down-quiz':0.96},
-    {'success-up':1.09},
-    {'entrance':1.033, 'success-up':1.25, 'fail-up':1.26},
-    {'entrance':1.14, 'success-up':0.99, 'fail-up':0.98}
+    {'entrance':0.887, 'fail-up':1.26, 'fail-down-quiz':0.96},
+    {'entrance':0.851, 'success-up':1.09},
+    {'entrance':0.957, 'success-up':1.25, 'fail-up':1.26},
+    {'entrance':1.061, 'success-up':0.99, 'fail-up':0.98}
   ];
   function scale(playerIndex = 0, action = 'idle') { return actionScale[playerIndex]?.[action] ?? roleScale[playerIndex] ?? 1; }
-  return {load, loadOpening, loadPlayers, frame, opening, settleAt, scale};
+  // 站立帧脚底所在画布行（256 画布）：登场取末帧实测，待机取循环帧实测。
+  const groundRows = {entrance: [235, 246, 236, 227], idle: [247, 254, 253, 254]};
+  // 开场底部锚点补偿量（占画布高的比例）：画布底边贴地时脚会悬空，需把画布再下移这么多才让脚踩到地线。
+  function footRow(playerIndex = 0, action = 'idle') { return (groundRows[action] ?? [255, 255, 255, 255])[playerIndex] ?? 255; }
+  function groundLift(playerIndex = 0, action = 'entrance') {
+    const row = (groundRows[action] ?? [255, 255, 255, 255])[playerIndex] ?? 255;
+    return Math.max(0, (256 - row) / 256);
+  }
+  return {load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow};
 })();
