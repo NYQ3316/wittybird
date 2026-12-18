@@ -46,6 +46,7 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 #stage.quiz-active #qType,#stage.quiz-active #qSubject::after{display:none}
 #stage.quiz-active #questionBar.sprint::before{background-image:url('assets/shared/ui/question/quiz-drawer-sprint.png')}
 #stage.quiz-active #questionBar.sprint #qRound{padding-left:0;box-sizing:border-box;font-size:22px;white-space:nowrap;gap:6px}
+#stage.quiz-active #questionBar.sprint #qRound::after,#stage.quiz-active #questionBar.sprint #qSubject::after{background:#75421b;opacity:.4}
 #stage.quiz-active #questionBar.sprint #qRound::before{content:'';position:static;flex:0 0 82.67px;width:82.67px;height:32px;background:url('assets/shared/ui/question/quiz-decisive-badge.png') center/contain no-repeat}
 #stage.quiz-active #noCorrectHint{position:absolute;top:216px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;color:#103b70;font-size:41px;line-height:1.2;font-weight:900;z-index:4}
 #stage.quiz-active #noCorrectHint[hidden]{display:none}
@@ -176,9 +177,9 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 #questionBar.intro{opacity:0;filter:blur(4px)}
 #questionBar.sprint{background:linear-gradient(180deg,rgba(255,232,160,.92),rgba(255,214,102,0));
   box-shadow:0 6px 22px rgba(224,165,43,.28);padding-bottom:8px}
-#questionBar.sprint #qRound{color:#8a5a00;font-weight:700}
+#questionBar.sprint #qRound{color:#75421b;font-weight:700}
 #questionBar.sprint #qStem{color:#5a3a00;text-shadow:0 2px 0 #fff5d6}
-#questionBar.sprint #qSubject{color:#8a5a00}
+#questionBar.sprint #qSubject{color:#75421b}
 #questionBar.sprint #timeFill{background:linear-gradient(90deg,#e0a52b,#f7c948)}
 
 /* ---------- 1.1 转场：普通轮"扫一下" / 关卡轮"停一下" ----------
@@ -1721,7 +1722,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.126',         // 总榜标题恢复官方横幅图层
+  VERSION: '1.127',         // 总榜标题恢复官方横幅图层
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
