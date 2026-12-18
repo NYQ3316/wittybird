@@ -166,13 +166,16 @@ test('真实答题状态在换题、再次失败和答对后按席位更新',()=
   game.jumpAt[0]=8000;now=8033;game.applyAnswer(0,true);game.drawAnimal(0,now);assert.equal(calls[3].action,'idle');assert.equal(game.sadIdle[1],false);
 });
 
-test('结算总榜按 V1.8.1 使用两张原比例按钮，返回选中时再来一局变灰',()=>{
+test('结算总榜按钮 v1.121 复用公共素材：两态图齐全、焦点自动选中',()=>{
   const html=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/quiz-settlement.html'),'utf8');
-  assert.match(html,/\.rank-board \.actions\{inset:922px 0 auto;display:block;height:122px/);
-  assert.match(html,/\[data-action='again'\]\{left:595px;width:368px;[^}]*btn0\.webp/);
-  assert.match(html,/\[data-action='back'\]\{left:1012px;width:318px;[^}]*btn1\.webp/);
-  assert.match(html,/\[data-action='back'\]\[data-chosen\]\{outline:7px solid #16498f;[^}]*sepia\(\.66\) saturate\(2\.3\)/);
-  assert.match(html,/\[data-action='again'\]:enabled:not\(\[data-chosen\]\)\{filter:grayscale\(\.85\) brightness\(1\.06\)/);
+  assert.match(html,/\.rank-board \.actions\{inset:909px 0 auto;display:block;height:148px/);
+  assert.match(html,/\[data-action='again'\]\{left:595px;width:368px\}/);
+  assert.match(html,/\[data-action='back'\]\{left:987px;width:368px\}/);
+  assert.match(html,/\[data-action='again'\]\[data-chosen\]\{background-image:url\('\.\.\/assets\/ui\/team-result\/common\/retry_focus\.png'\)\}/);
+  assert.match(html,/\[data-action='again'\]:not\(\[data-chosen\]\)\{background-image:url\('\.\.\/assets\/ui\/team-result\/common\/retry_normal\.png'\)\}/);
+  assert.match(html,/\[data-action='back'\]\[data-chosen\]\{background-image:url\('\.\.\/assets\/ui\/team-result\/common\/home_focus\.png'\)\}/);
+  assert.match(html,/\[data-action='back'\]:not\(\[data-chosen\]\)\{background-image:url\('\.\.\/assets\/ui\/team-result\/common\/home_normal\.png'\)\}/);
+  assert.doesNotMatch(html,/btn0\.webp|btn1\.webp/);
   assert.doesNotMatch(html,/\.rank-board \.actions [^{]*\{[^}]*scale\(1\.075\)/);
   assert.match(html,/btn\.onfocus=\(\)=>choose\(btn\)/);
   assert.match(html,/choose\(buttons\[0\]\);buttons\[0\]\.focus/);
@@ -324,7 +327,7 @@ test('读题完整下载后展示，失败超时及旧题回调安全处理',asy
   class AudioMock { constructor(){this.events={};this.paused=true;this.plays=0;audios.push(this)} addEventListener(n,f){this.events[n]=f} play(){this.plays++;this.paused=false;return Promise.resolve()} pause(){this.paused=true} removeAttribute(){this.src=''} load(){} }
   const el=()=>({style:{},classList:{add(){},remove(){}},offsetWidth:1});
   let ticks=0;
-  const context={window:{QUESTION_VOICE_IDS:new Set(['101001001','201001001'])},CFG:cfg,QUIZ_MODE:1,GameAudio:{voice(){},effect(){}},Audio:AudioMock,AbortController,URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}},fetch:(url)=>new Promise((resolve,reject)=>requests.push({url,resolve,reject})),setTimeout:fn=>(timeouts.push(fn),timeouts.length),clearTimeout(){},$:id=>nodes[id]||=el(),matchMedia:()=>({matches:false}),Sfx:{startTimerLoop(){ticks++}}};
+  const context={window:{QUESTION_VOICE_IDS:new Set(['101001001','201001001'])},CFG:cfg,QUIZ_MODE:1,Lobby:{config:()=>({voice:true})},GameAudio:{voice(){},effect(){}},Audio:AudioMock,AbortController,URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}},fetch:(url)=>new Promise((resolve,reject)=>requests.push({url,resolve,reject})),setTimeout:fn=>(timeouts.push(fn),timeouts.length),clearTimeout(){},$:id=>nodes[id]||=el(),matchMedia:()=>({matches:false}),Sfx:{startTimerLoop(){ticks++}}};
   const methods=vm.runInNewContext(`({${method('prepareQuestionVoice')},${method('stopQuestionVoice')},${method('finishQuestionVoice')},${method('startQuestionCountdown')},${method('beginQuestionReveal')}})`,context);
   const timers=[],g={...methods,q:{id:101001001},blocks:[{el:el()}],P:1,clearGameTimer(){},gameTimeout(fn){timers.push(fn)},gameNow:()=>42};
   g.prepareQuestionVoice();assert.equal(requests[0].url,'assets/shared/audio/questions/Q101001001.ogg');g.beginQuestionReveal();
@@ -373,7 +376,7 @@ test('题干编号开关覆盖文字题和数图题且不修改原题',()=>{
   assert.equal(label({grade:5,subjectLabel:'数学',month:10},true),'5 年级 · 数学 · 10月');
   assert.equal(label({grade:0,subjectLabel:'语文'},true),'学前 · 语文 · 未知');
   assert.equal(label({grade:5,subjectLabel:'数学',month:10},false),'5 年级 · 数学');
-  assert.match(source,/\$\('qSubject'\)\.textContent = questionSubjectLabel\(this\.q, true\)/);
+  assert.match(source,/\$\('qSubject'\)\.textContent = questionSubjectLabel\(this\.q, false\)/);
   assert.match(source,/#qStem \.stemId\{font-size:20px/);
   assert.ok(source.indexOf('<div id="questionBar">') < source.indexOf('<canvas id="birdLayer"'));
   assert.ok(source.indexOf('<canvas id="birdLayer"') < source.indexOf('<div id="blocks">'));
