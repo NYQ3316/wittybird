@@ -1,0 +1,94 @@
+commit 5ff520a51c35c70e48ecdcc7463a77da7a4988c4
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Fri Dec 18 23:27:54 2026 +0800
+
+    接入PAGE-04玩家人数选择（A案湖蓝圆角牌整屏图+热区，v1.119）
+
+diff --git a/03_代码/src/assets/ui/page-04/players-2-focus.webp b/03_代码/src/assets/ui/page-04/players-2-focus.webp
+new file mode 100644
+index 00000000..88e7f74b
+Binary files /dev/null and b/03_代码/src/assets/ui/page-04/players-2-focus.webp differ
+diff --git a/03_代码/src/assets/ui/page-04/players-3-focus.webp b/03_代码/src/assets/ui/page-04/players-3-focus.webp
+new file mode 100644
+index 00000000..0bb28010
+Binary files /dev/null and b/03_代码/src/assets/ui/page-04/players-3-focus.webp differ
+diff --git a/03_代码/src/assets/ui/page-04/players-4-focus.webp b/03_代码/src/assets/ui/page-04/players-4-focus.webp
+new file mode 100644
+index 00000000..daa0b5c0
+Binary files /dev/null and b/03_代码/src/assets/ui/page-04/players-4-focus.webp differ
+diff --git a/03_代码/src/index.html b/03_代码/src/index.html
+index 2bcd77f0..eea0f290 100644
+--- a/03_代码/src/index.html
++++ b/03_代码/src/index.html
+@@ -365,7 +365,7 @@ body.touch.portrait #rotateHint{display:flex}
+ #pauseMenu button:focus{outline:none;border-color:#df9a32;background:#fff0bf}
+ </style>
+ <link rel="stylesheet" href="./assets/fonts/core.css">
+-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.114">
++<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.119">
+ </head>
+ <body>
+ <!-- 答题期间的秒表走时声使用公共音效。
+@@ -445,7 +445,7 @@ body.touch.portrait #rotateHint{display:flex}
+ 
+ <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
+ <script src="./ui/review-store.js?v=1"></script>
+-<script src="./ui/lake-lobby.js?v=1.114"></script>
++<script src="./ui/lake-lobby.js?v=1.119"></script>
+ <script src="./ui/game-audio.js?v=1.113"></script>
+ <script src="./ui/page06-selection.js?v=1.96"></script>
+ <script src="./ui/bird-sequences.js?v=1.114"></script>
+@@ -1721,7 +1721,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.118',         // PAGE-06 箱子素材 V1.5：照亮态与蓝色纸袋
++  VERSION: '1.119',         // PAGE-06 箱子素材 V1.5：照亮态与蓝色纸袋
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+diff --git a/03_代码/src/ui/lake-lobby.css b/03_代码/src/ui/lake-lobby.css
+index 7702385b..046957c6 100644
+--- a/03_代码/src/ui/lake-lobby.css
++++ b/03_代码/src/ui/lake-lobby.css
+@@ -224,3 +224,9 @@
+ .lake-ready-team-heading{position:absolute;left:0;right:0;top:4px;height:65px;margin:0;display:grid;place-items:center;font-size:40px;font-weight:850;line-height:1}
+ .lake-ready-team .lake-ready-slots{left:20px;top:148px;transform:none}
+ .lake-ready-vs,.lake-ready-vs-text{position:absolute;left:897px;top:487px;width:126px;height:112px}.lake-ready-vs-text{display:grid;place-items:center;font-size:54px;font-weight:900;color:#193a6d}
++/* PAGE-04 玩家人数：A 案湖蓝圆角牌整屏图 + 透明热区（沿用 grade 页绝对定位覆盖模式） */
++.lake-stage.lake-page04{position:absolute;inset:0;padding:0;background:#bfe3f2}
++.lake-page04 .lake-page04-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
++.lake-page04 .lake-options{position:absolute;inset:0;display:block}
++.lake-page04 .lake-page04-hotspot{position:absolute;padding:0;border:0;border-radius:0;background:none;box-shadow:none;outline:0;transform:none;transition:none;display:block}
++.lake-page04 .lake-page04-hotspot[aria-checked='true']{outline:0;transform:none}
+diff --git a/03_代码/src/ui/lake-lobby.js b/03_代码/src/ui/lake-lobby.js
+index 2cf3cf92..7b760017 100644
+--- a/03_代码/src/ui/lake-lobby.js
++++ b/03_代码/src/ui/lake-lobby.js
+@@ -108,6 +108,15 @@ const LakeLobby = (() => {
+     return `<span class="lake-number-card" aria-hidden="true">${['idle','focus'].map(state => `<span class="lake-number-state lake-number-${state}">${['left','middle','right'].map(part => image(`setup/config-number-${state}-${part}`,`lake-number-piece lake-piece-${part}`)).join('')}</span>`).join('')}</span>`;
+   }
+   function setup(phase, mode, options, gradeMeta) {
++    // PAGE-04 玩家人数：A 案湖蓝圆角牌整屏图 + 透明热区（仅知识抢答 2/3/4 人三态；焦点切换整屏换图，交互键位不变）。
++    if (phase === 'players' && options.length === 3 && options[0][0] === 2) {
++      const rects = [[245, 320, 420, 435], [750, 330, 420, 425], [1256, 300, 419, 455]];
++      return `<div class="lake-stage lake-page04" data-kind="players">${[2, 3, 4].map((n, i) =>
++        `<img class="lake-page04-bg" data-count="${n}" src="./assets/ui/page-04/players-${n}-focus.webp" alt="" draggable="false"${i === 0 ? '' : ' hidden'}>`).join('')}<div class="lake-options" role="radiogroup" aria-label="选择玩家人数">${options.map(([value], i) => {
++        const [x, y, w, h] = rects[i];
++        return `<button class="lake-option lake-page04-hotspot" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="${value}人" data-action="option" data-index="${i}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></button>`;
++      }).join('')}</div></div>`;
++    }
+     const [title,unit] = setupLabels[phase];
+     const count = phase === 'rounds' || phase === 'players';
+     // 年级页附加翻页箭头与语音辅读开关；位置和显隐由 gradeChrome 按焦点窗口同步。
+@@ -185,7 +194,9 @@ const LakeLobby = (() => {
+     const previous = nodes.findIndex(node => node.getAttribute('aria-checked') === 'true');
+     const grade = phase === 'grade';
+     if (grade) placeGrades(nodes,next);
+-    const animate = !grade && phase !== 'home' && next !== previous && previous >= 0 && !reduced.matches && typeof nodes[next].animate === 'function';
++    // PAGE-04 人数页：焦点切换整屏换图，不做卡位弹跳动画。
++    if (phase === 'players') screen.querySelectorAll('.lake-page04-bg').forEach((img,i) => img.toggleAttribute('hidden', i !== next));
++    const animate = !grade && phase !== 'home' && phase !== 'players' && next !== previous && previous >= 0 && !reduced.matches && typeof nodes[next].animate === 'function';
+     const poses = animate ? [nodes[previous],nodes[next]].map(node => getComputedStyle(node).transform) : [];
+     nodes.forEach((node,i) => {
+       node.setAttribute('aria-checked',String(i === next));
