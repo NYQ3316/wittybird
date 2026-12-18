@@ -36,6 +36,7 @@ window.GameAudio = (() => {
     el.addEventListener('ended', discard, {once:true});
     el.addEventListener('error', discard, {once:true});
     try { const p=el.play(); if(p && p.catch)p.catch(discard); } catch (_) { discard(); }
+    return el;   // 返回引用供调用方做提前停止（如 S17 在提示 800ms 时截断）
   }
   function track(name) {
     if (!tracks[name]) return;
