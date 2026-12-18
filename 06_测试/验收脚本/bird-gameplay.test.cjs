@@ -177,8 +177,33 @@ test('结算总榜按 V1.8.1 使用两张原比例按钮，返回选中时再来
   assert.match(html,/btn\.onfocus=\(\)=>choose\(btn\)/);
   assert.match(html,/choose\(buttons\[0\]\);buttons\[0\]\.focus/);
   assert.match(html,/playBoardBirds\(layer\.firstElementChild\)/);
-  assert.match(html,/frame<72\?bird\.entrance\[frame\]:bird\.idle\[\(frame-72\)%bird\.idle\.length\]/);
-  assert.match(html,/frame=Math\.floor\(elapsed\*24\/1000\)/);
+});
+
+test('总榜直接绘制本局缓存：名次不改变角色、单帧失败保留画面、离场停止',async()=>{
+  const dir=path.resolve(__dirname,'../../03_代码/src/ui');
+  const html=fs.readFileSync(path.join(dir,'quiz-settlement.html'),'utf8');
+  const play=html.slice(html.indexOf('function playBoardBirds('),html.indexOf('function boardMarkup('));
+  const host=source.match(/window\.quizBoardFrame = [\s\S]*?\n\};/)[0];
+  let loads=0,raf;
+  class Image { set src(url){loads++;this.url=url;this.naturalWidth=256;this.complete=true;queueMicrotask(()=>this.onload());} }
+  const parent={},Game={P:4,state:'RESULT'};
+  const api=vm.runInNewContext(fs.readFileSync(path.join(dir,'bird-sequences.js'),'utf8')+'\n'+host+'\nBirdSequences',{Image,window:parent,Game,setTimeout,clearTimeout});
+  await api.loadOpening(4);assert.equal(loads,398);
+  const cards=[2,4,1,3].map(id=>({dataset:{player:id},querySelector(){return {className:'rank-card-bird',replaceWith:canvas=>this.canvas=canvas};}}));
+  const root={isConnected:true,querySelectorAll:()=>cards};
+  const context={parent,window:{},performance:{now:()=>0},console:{warn(){}},reduce:false,requestAnimationFrame:fn=>raf=fn,
+    document:{createElement:()=>({setAttribute(){},getContext(){return {drawImage:img=>this.url=img.url};}})}};
+  const frame=parent.quizBoardFrame;
+  parent.quizBoardFrame=(id,t)=>{if(id===4&&t===0)return null;if(id===1&&t===42)throw Error('missing');return frame(id,t);};
+  vm.runInNewContext(play+';playBoardBirds',context)(root);
+  assert.ok(!cards[1].canvas);assert.match(cards[0].canvas.url,/pipi-sequences\/entrance\/frame_0000/);
+  raf(42);assert.match(cards[2].canvas.url,/naonao-sequences\/entrance\/frame_0000/);
+  assert.match(cards[1].canvas.url,/lele-sequences\/entrance\/frame_0001/);
+  raf(2999);for(const c of cards)assert.match(c.canvas.url,/entrance\/frame_0071/);
+  raf(3000);for(const c of cards)assert.match(c.canvas.url,/idle\/frame_0000/);
+  raf(4000);for(const [i,n] of [0,24,24,24].entries())assert.ok(cards[i].canvas.url.endsWith(`idle/frame_${String(n).padStart(4,'0')}.png`));
+  assert.equal(loads,398);const next=raf;root.isConnected=false;raf=null;next(4100);assert.equal(raf,null);
+  Game.state='MENU';assert.equal(frame(1,0),null);
 });
 
 test('结算同分占位、冠军队列固定并播放完才上榜',()=>{

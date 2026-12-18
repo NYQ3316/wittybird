@@ -1721,7 +1721,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.115',         // PAGE-01、03、07、11 原型对齐
+  VERSION: '1.116',         // 结算总榜复用局内角色帧
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -4360,7 +4360,7 @@ const Game = {
       $('result').style.display = 'none';
       const frame = $('quizSettlement');
       frame.hidden = false;
-      frame.src = './ui/quiz-settlement.html?v=1.115';
+      frame.src = './ui/quiz-settlement.html?v=1.116';
       return;
     }
     this.startFinale(order);
@@ -4980,6 +4980,14 @@ const Game = {
     });
     c.globalAlpha = 1;
   }
+};
+
+/* 成绩卡按玩家 ID 取本局缓存，不把榜单排序当成席位。 */
+window.quizBoardFrame = (id, elapsed) => {
+  if (!Number.isInteger(id) || id < 1 || id > Game.P || Game.state !== 'RESULT') return null;
+  return elapsed < 3000
+    ? BirdSequences.frame('entrance', elapsed, false, id - 1)
+    : BirdSequences.frame('idle', elapsed - 3000, true, id - 1);
 };
 
 /* 启动 */
