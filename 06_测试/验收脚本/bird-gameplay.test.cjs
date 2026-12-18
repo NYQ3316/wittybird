@@ -290,7 +290,7 @@ test('题干编号开关覆盖文字题和数图题且不修改原题',()=>{
   assert.equal(label({grade:5,subjectLabel:'数学',month:10},true),'5 年级 · 数学 · 10月');
   assert.equal(label({grade:0,subjectLabel:'语文'},true),'学前 · 语文 · 未知');
   assert.equal(label({grade:5,subjectLabel:'数学',month:10},false),'5 年级 · 数学');
-  assert.match(source,/\$\('qSubject'\)\.textContent = questionSubjectLabel\(this\.q, CFG\.SHOW_QUESTION_ID\)/);
+  assert.match(source,/\$\('qSubject'\)\.textContent = questionSubjectLabel\(this\.q, true\)/);
   assert.match(source,/#qStem \.stemId\{font-size:20px/);
   assert.ok(source.indexOf('<div id="questionBar">') < source.indexOf('<canvas id="birdLayer"'));
   assert.ok(source.indexOf('<canvas id="birdLayer"') < source.indexOf('<div id="blocks">'));

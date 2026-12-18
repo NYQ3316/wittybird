@@ -3716,7 +3716,7 @@ const Game = {
     // 「多选」只在题目本身有多答案时标（multi 两正确项 / feature 全对轮）。
     // 原来写的是 c>1（本轮正确位数>1），但 3 人局"2 对 1 错"、4 人局"2 对 2 错"的 c 本来就是 2，
     // 单答案题也会被标成「多选」——等于把"本轮有两个正确方块"写在标题上，泄漏答案数量。
-    $('qSubject').textContent = questionSubjectLabel(this.q, CFG.SHOW_QUESTION_ID);
+    $('qSubject').textContent = questionSubjectLabel(this.q, true);
     $('qType').textContent = ({multi:'多选题', feature:'多选题', image:'看图题', fill:'填空题', pinyin:'拼音题'})[this.q.type] || '单选题';
     // 题目一出现即作答：立即显示进度条并归位满格，update() 下一帧就开始递减；无读题暂停
     $('timeTrack').classList.remove('hidden');
