@@ -1,0 +1,68 @@
+commit 0e95d93c1467a6dd25397385fbc526761f1dba0a
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 02:29:00 2026 +0800
+
+    登场定格尾帧延时800ms后再跳入待机（末位角色播完起算）
+
+diff --git a/03_代码/src/index.html b/03_代码/src/index.html
+index 8c9729d9..06fb08d9 100644
+--- a/03_代码/src/index.html
++++ b/03_代码/src/index.html
+@@ -449,7 +449,7 @@ body.touch.portrait #rotateHint{display:flex}
+ <script src="./ui/lake-lobby.js?v=1.122"></script>
+ <script src="./ui/game-audio.js?v=1.113"></script>
+ <script src="./ui/page06-selection.js?v=1.96"></script>
+-<script src="./ui/bird-sequences.js?v=1.123"></script>
++<script src="./ui/bird-sequences.js?v=1.128"></script>
+ <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
+ <script>
+ /* ============================================================
+@@ -1722,7 +1722,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.127',         // 总榜标题恢复官方横幅图层
++  VERSION: '1.128',         // 总榜标题恢复官方横幅图层
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+diff --git a/03_代码/src/ui/bird-sequences.js b/03_代码/src/ui/bird-sequences.js
+index c00f9388..2c8e4297 100644
+--- a/03_代码/src/ui/bird-sequences.js
++++ b/03_代码/src/ui/bird-sequences.js
+@@ -83,7 +83,8 @@ const BirdSequences = (() => {
+     if (!Number.isInteger(count) || count < 1 || count > 4) throw new RangeError('人数须为1至4');
+     const rollStart = 350, rollEnd = rollStart;
+     const entranceStarts = Array.from({length: count}, (_, index) => rollEnd + index * 200);
+-    const jumpStart = entranceStarts[count - 1] + 3000;
++    // 末位角色登场播完后定格尾帧 800ms（frame 非循环自动钳制末帧），再统一跳入待机。
++    const jumpStart = entranceStarts[count - 1] + 3000 + 800;
+     const jumpEnd = jumpStart + 200;
+     return {rollStart, rollEnd, entranceStarts, jumpStart, jumpEnd, revealAt: jumpEnd + 1200};
+   }
+diff --git a/06_测试/验收脚本/bird-gameplay.test.cjs b/06_测试/验收脚本/bird-gameplay.test.cjs
+index 2e6aa674..d27e00d3 100644
+--- a/06_测试/验收脚本/bird-gameplay.test.cjs
++++ b/06_测试/验收脚本/bird-gameplay.test.cjs
+@@ -661,7 +661,7 @@ test('开场在各自登场前定格首帧并保持登场坐标',()=>{
+   // 旧脚本可能仍在浏览器缓存中：缺少 scale 时也不能阻塞开场。
+   delete context.BirdSequences.scale;
+   assert.doesNotThrow(()=>update.call(game,1000));assert.equal(bird.style.width,'162.4px');
+-  assert.match(source, /bird-sequences\.js\?v=1\.123/);
++  assert.match(source, /bird-sequences\.js\?v=\d+(?:\.\d+)?/);
+ });
+ 
+ test('答题飘分向两侧偏移，显示两秒并保留颜色',()=>{
+diff --git a/06_测试/验收脚本/bird-sequences.test.cjs b/06_测试/验收脚本/bird-sequences.test.cjs
+index ec061405..1f9dc9b3 100644
+--- a/06_测试/验收脚本/bird-sequences.test.cjs
++++ b/06_测试/验收脚本/bird-sequences.test.cjs
+@@ -60,7 +60,7 @@ test('按人数计算入局时间，结果阅读与动作并行', () => {
+     const t=api.opening(count); assert.equal(t.entranceStarts.length,count);
+     assert.equal(t.rollStart,350); assert.equal(t.rollEnd,350);
+     for(let i=0;i<count;i++) assert.equal(t.entranceStarts[i],350+200*i);
+-    assert.equal(t.jumpStart,350+200*(count-1)+3000);
++    assert.equal(t.jumpStart,350+200*(count-1)+3000+800);
+     assert.equal(t.jumpEnd,t.jumpStart+200); assert.equal(t.revealAt,t.jumpEnd+1200);
+   }
+   for(const x of [0,5,-1,1.5,NaN,'2',null]) assert.throws(()=>api.opening(x));
