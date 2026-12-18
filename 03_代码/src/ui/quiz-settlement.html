@@ -63,6 +63,21 @@
 .rank-board .actions .stage-button[data-chosen],.rank-board .actions .stage-button.primary[data-chosen]{background:#ffd639;color:#03073d;border-color:#fff3ad;box-shadow:0 0 0 6px #193a6d,0 0 0 10px #fff8e5,0 13px 0 5px #87522d;transform:translateY(-6px) scale(1.075)}
 .rank-board .actions .stage-button:active{transform:translateY(3px) scale(.98)}
 @media(prefers-reduced-motion:reduce){.rank-board .actions .stage-button{transition:none}}
+/* PAGE-11 V1.4 运动会总榜，沿用真实成绩与既有逐项揭示时序。 */
+.rank-board{background:center/100% 100% no-repeat url('../assets/ui/page-11/sports.webp')}
+.rank-board h2{visibility:hidden}
+.rank-card-grid{top:190px;gap:25px}
+.rank-card{width:360px;height:727px;border:0;border-radius:0;background:none;box-shadow:none}
+.sports-stand{position:absolute;inset:0;width:360px;height:727px}
+.sports-portrait{position:absolute;left:114px;top:7px;width:132px;height:auto}
+.sports-band{position:absolute;left:70px;top:106px;width:220px;height:auto}
+.rank-card-avatar{top:7px;width:132px;height:132px;z-index:3}
+.rank-card-score{top:164px}
+.rank-card-portrait{top:244px;height:315px}
+.rank-card .flowers{bottom:25px}
+.rank-board .actions .stage-button,.rank-board .actions .stage-button.primary{background:center/100% 100% no-repeat url('../assets/ui/page-11/btn0.webp');border:0;box-shadow:none;color:transparent}
+.rank-board .actions .stage-button[data-action='back']{background-image:url('../assets/ui/page-11/btn1.webp')}
+.rank-board .actions .stage-button[data-chosen],.rank-board .actions .stage-button.primary[data-chosen]{background-color:transparent;color:transparent;border:0;box-shadow:none;filter:drop-shadow(0 0 5px #193a6d) drop-shadow(0 0 3px #193a6d);transform:translateY(-6px) scale(1.075)}
 @media(max-width:720px){.review{padding:12px}.head h1{font-size:17px}.controls .fullscreen{margin-left:0}.head{gap:4px}.controls{gap:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important}.clap-tick{display:none}.delta{animation:none!important}}
 /* 宽幅远景按原始尺寸取景，舞台只裁切它，不与脚下石台一起推近。 */
@@ -754,7 +769,7 @@ function boardMarkup(s){
     const points=score(p.score);
     // 分数沿统一基线；极长数字只收字号，不省略真分。
     const size=points.length<=5?64:Math.max(15,Math.floor(440/(points.length+1)));
-    return `<li class="rank-card" data-rank="${p.rank}" data-player="${p.id}">${playerCameraMarkup(p,'board')}<div class="rank-card-rank" aria-label="第 ${p.rank} 名">${rankStamp(p.rank)}</div><div class="rank-card-score" style="--point-size:${size}px"><span class="rank-card-points"><b>${points}</b></span><span class="rank-card-unit">分</span></div><div class="rank-card-portrait">${bird(p,'rank-card-bird')}</div>${flowers(p.score,unit)}</li>`;
+    return `<li class="rank-card" data-rank="${p.rank}" data-player="${p.id}"><img class="sports-stand" src="../assets/ui/page-11/stand${p.rank}.webp" alt=""><img class="sports-portrait" src="../assets/ui/page-11/portrait${p.id}.png" alt="">${p.cameraAvatar ? playerCameraMarkup(p,'board') : ''}<img class="sports-band" src="../assets/ui/page-11/band${p.rank}.png" alt=""><div class="rank-card-score" style="--point-size:${size}px"><span class="rank-card-points"><b>${points}</b></span><span class="rank-card-unit">分</span></div><div class="rank-card-portrait">${bird(p,'rank-card-bird')}</div>${flowers(p.score,unit)}</li>`;
   }).join('');
   return `<section class="board rank-board"${s.enabled?'':' data-reveal aria-busy="true"'} aria-label="本局成绩"><h2>本局成绩</h2><ol class="rank-card-grid" role="list">${cards}</ol><div class="actions" aria-hidden="true"><button type="button" class="stage-button primary" data-action="again" disabled>再来一局</button><button type="button" class="stage-button" data-action="back" disabled>返回</button></div></section>`;
 }

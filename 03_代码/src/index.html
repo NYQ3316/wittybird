@@ -60,6 +60,13 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 #stage.quiz-active #bottomBar{height:104px;border:0;border-radius:0;background:url('assets/shared/ui/question/quiz-score-deck.png') center/100% 100% no-repeat}
 #stage.quiz-active .scoreTag{top:636px;width:201px;height:59px;border:0;border-radius:0;box-shadow:none;padding:4px 8px;display:flex;align-items:center;background:url('assets/shared/ui/question/quiz-score-plate.png') center/100% 100% no-repeat}
 #stage.quiz-active .scoreAvatar{width:51px;height:51px;object-fit:contain;flex:none}#stage.quiz-active .scoreValRow{flex:1;justify-content:center}#stage.quiz-active .scoreVal{font-size:60px;line-height:1}
+/* PAGE-07 V2 可复用分层；决胜状态沿用既有独立素材。 */
+#stage.quiz-active #questionBar:not(.sprint)::before{background-image:url('assets/shared/ui/question/v2-drawer.png')}
+#stage.quiz-active #questionBar:not(.sprint) #quizPaper{background-image:url('assets/shared/ui/question/v2-panel.png')}
+#stage.quiz-active #timeTrack{background-image:url('assets/shared/ui/question/v2-timer.png')}
+#stage.quiz-active #timeTrack::before{background-image:url('assets/shared/ui/question/v2-clock.png')}
+#stage.quiz-active #bottomBar{background-image:url('assets/shared/ui/question/v2-deck.png')}
+#stage.quiz-active .scoreTag{background-image:url('assets/shared/ui/question/v2-score.png')}
 /* PAGE-07 木箱、碎片与答案面采用独立图层；文字与题库图片保留原色。 */
 #wonderPieces,#wonderAnswers,#wonderMarks{position:absolute;inset:0;width:1280px;height:720px;pointer-events:none}
 #stage.quiz-active .block.wonder-ready{background-image:none;padding:12px 20px}
@@ -1714,7 +1721,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.109',         // 默认隐藏题目 ID
+  VERSION: '1.110',         // 默认隐藏题目 ID
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干

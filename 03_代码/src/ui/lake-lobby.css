@@ -99,6 +99,10 @@
 .lake-number,.lake-sub{position:relative}
 .lake-grade-face,.lake-option[aria-checked='true'] .lake-grade-face{overflow:visible;border-radius:0;background:none;box-shadow:none}
 .lake-grade-card{inset:-32px}
+/* 六个年级使用各自的完整卡面；切换仍由真实按钮和焦点状态驱动。 */
+.lake-grade-art,.lake-grade-art img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lake-grade-art img{opacity:0;transition:opacity 170ms var(--lake-ease)}
+.lake-option:not([aria-checked='true']) .lake-grade-idle,.lake-option[aria-checked='true'] .lake-grade-focus{opacity:1}
 .lake-option[aria-checked='true'] .lake-grade-foot{background:none;border-radius:0}
 .lake-option[aria-checked='true'] .lake-ok{display:block;bottom:-57px;width:114px;height:114px;border:0;border-radius:0;background:none;box-shadow:none}
 .lake-option[aria-checked='true'] .lake-subjects{border-radius:0;background:none;box-shadow:none}

@@ -76,7 +76,8 @@ const LakeLobby = (() => {
   // 学科从真实题库传入，仅切换显示资源，不改变新增判定。
   function gradeCard(number, grade, meta) {
     const subjects = meta.map(({id,isNew}) => `<span class="lake-subject" data-subject="${id}">${image('setup/subject-'+subjectFiles[id],'lake-subject-icon')}${isNew ? image('setup/subject-new','lake-new') : ''}</span>`).join('');
-    return `<span class="lake-grade-face">${pair('setup/grade-card','lake-grade-card')}${image('setup/grade-shadow','lake-grade-foot')}${number}${characterImage(3,'lake-mascot')}</span>
+    const cardArt = `<span class="lake-grade-art" aria-hidden="true"><img class="lake-grade-idle" src="./assets/ui/page-03/grade-${grade}-idle.png" alt="" draggable="false"><img class="lake-grade-focus" src="./assets/ui/page-03/grade-${grade}-focus.png" alt="" draggable="false"></span>`;
+    return `<span class="lake-grade-face">${cardArt}</span>
       ${image('setup/grade-confirm','lake-ok')}${subjects ? `<span class="lake-subjects" aria-hidden="true">${image('setup/grade-subject-panel','lake-panel-img')}${subjects}</span><span hidden id="lake-subjects-${grade}">答题科目：${meta.map(({label,isNew}) => `${isNew ? '新增' : ''}${label}`).join('、')}</span>` : ''}`;
   }
   // 数字卡的左右端固定，仅中段横向伸缩。
