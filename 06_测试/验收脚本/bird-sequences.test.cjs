@@ -7,7 +7,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '../../03_代码/src');
 const source = fs.readFileSync(path.join(root, 'ui/bird-sequences.js'), 'utf8');
-const specs = {idle:[12,0,4], 'sad-idle':[12,0,4], entrance:[36,1,3], 'success-up':[6,0,4], 'fail-up':[6,0,4], 'success-down':[6,0,4], 'fail-down':[6,0,4], 'fail-down-quiz':[12,0,4]};
+const specs = {idle:[26,24,34,26], 'sad-idle':[26,25,26,26], entrance:[72,72,72,72], 'success-up':[12,12,24,72], 'fail-up':[12,12,12,12], 'success-down':[24,24,24,24], 'fail-down':[24,24,24,24], 'fail-down-quiz':[24,24,24,24]};
+const roles=['naonao','pipi','congcong','lele'];
 function harness(fail) {
   const attempts = new Map(); let active = 0, max = 0;
   class Image {
@@ -22,19 +23,23 @@ function harness(fail) {
   vm.runInContext(source, context);
   return {api:vm.runInContext('BirdSequences', context), attempts, max:()=>max};
 }
-test('96 张正式序列帧存在', () => {
-  let total = 0;
-  for (const [name, [count, first, digits]] of Object.entries(specs)) for (let i=0;i<count;i++) {
-    const file = path.join(root, 'assets/characters/naonao-sequences', name === 'idle' ? 'idle-12' : name === 'sad-idle' ? 'sad-idle-12' : name === 'fail-down-quiz' ? 'fail-down-12' : name.endsWith('-up') || name.endsWith('-down') ? name + '-6' : name, `frame_${String(first+i).padStart(digits,'0')}.png`);
-    assert.ok(fs.existsSync(file), file); total++;
+test('四个角色实际加载的每一张序列帧都存在', async () => {
+  const h=harness();await h.api.load();
+  for(const url of h.attempts.keys())assert.ok(fs.existsSync(path.join(root,url)),url);
+  for(const [i,role] of roles.entries()){
+    for(const [name,counts] of Object.entries(specs)){
+      const folder=name==='success-down'?'success-down-v187':name.startsWith('fail-down')?'fail-down-v187':name;
+      const prefix=`assets/characters/${role}-sequences/${folder}/`;
+      assert.equal([...h.attempts.keys()].filter(url=>url.startsWith(prefix)).length,counts[i],prefix);
+    }
   }
-  assert.equal(total, 96);
 });
 test('新增角色序列和结算图集尺寸完整', () => {
   const pngSize = file => { const bytes=fs.readFileSync(file); assert.equal(bytes.subarray(1,4).toString(), 'PNG'); return [bytes.readUInt32BE(16),bytes.readUInt32BE(20)]; };
   for (const role of ['pipi','congcong','lele']) {
     const dir=path.join(root,'assets/characters',`${role}-sequences`);
-    const counts={idle:12,'sad-idle':role==='lele'?13:12,entrance:36,'success-up':15,'fail-up':6,victory:36,applause:36};
+    const counts={entrance:72,'fail-up':12,victory:72,applause:72,'success-down-v187':24,'fail-down-v187':24};
+    for(const key of ['idle','sad-idle','success-up'])counts[key]=specs[key][roles.indexOf(role)];
     for (const [action,count] of Object.entries(counts)) {
       const folder=path.join(dir,action);
       const files=fs.readdirSync(folder).filter(name=>/^frame_\d{4}\.png$/.test(name)).sort();
@@ -86,37 +91,20 @@ test('登场尾帧与待机首帧使用各动作唯一倍率', () => {
   assert.match(game,/BirdSequences\.frame\('idle', Math\.max\(0, t - timeline\.jumpEnd\), true, i\)/);
 });
 
-test('加载共享缓存，失败可重试，最多并发八张，12fps 定格及循环', async () => {
-  const fail='assets/characters/naonao-sequences/idle-12/frame_0000.png';
-  const h=harness(fail); await assert.rejects(h.api.load()); await h.api.load();
-  assert.equal(h.attempts.size,412); assert.equal(h.attempts.get(fail),2); assert.ok(h.max()<=8);
-  assert.match(h.api.frame('sad-idle',999,true).src,/sad-idle-12\/frame_0011\.png$/);
-  assert.match(h.api.frame('sad-idle',1000,true).src,/sad-idle-12\/frame_0000\.png$/);
-  assert.match(h.api.frame('fail-down-quiz',999).src,/fail-down-v187\/frame_0011\.png$/);
-  for (let i=1;i<4;i++) {
-    const role=['','pipi','congcong','lele'][i];
-    assert.match(h.api.frame('idle',0,false,i).src,new RegExp(role+'-sequences/idle/frame_0000.png$'));
-    for (const action of ['success-down','fail-down','fail-down-quiz']) {
-      const folder=action==='success-down'?'success-down-v187':'fail-down-v187';
-      assert.match(h.api.frame(action,0,false,i).src,new RegExp(role+'-sequences/'+folder+'/frame_0000.png$'));
-      assert.match(h.api.frame(action,999,false,i).src,new RegExp(role+'-sequences/'+folder+'/frame_0011.png$'));
+test('共享缓存、失败重试、并发上限和 24fps 定格与循环', async () => {
+  const fail='assets/characters/naonao-sequences/idle/frame_0000.png';
+  const h=harness(fail);await assert.rejects(h.api.load(),/idle\/frame_0000/);await h.api.load();
+  assert.equal(h.attempts.get(fail),2);assert.ok(h.max()<=8);
+  for(const [url,n] of h.attempts)if(url!==fail)assert.equal(n,1,url);
+  for(const [i,role] of roles.entries())for(const [name,counts] of Object.entries(specs)){
+    const folder=name==='success-down'?'success-down-v187':name.startsWith('fail-down')?'fail-down-v187':name;
+    const url=n=>`assets/characters/${role}-sequences/${folder}/frame_${String(n).padStart(4,'0')}.png`;
+    const count=counts[i];
+    for(const ms of [0,41,42,84,417,500,999,1000,2000,3001]){
+      const f=Math.floor(ms*24/1000);
+      assert.equal(h.api.frame(name,ms,false,i).src,url(Math.min(f,count-1)));
+      assert.equal(h.api.frame(name,ms,true,i).src,url(f%count));
     }
-    assert.match(h.api.frame('success-up',2000,false,i).src,/frame_0014.png$/);
   }
-  assert.match(h.api.frame('sad-idle',1000,true,3).src,/frame_0012.png$/);
-  assert.match(h.api.frame('idle',0).src,/frame_0000\.png$/);
-  assert.match(h.api.frame('idle',84).src,/frame_0001\.png$/);
-  assert.match(h.api.frame('idle',999,true).src,/frame_0011\.png$/);
-  assert.match(h.api.frame('idle',1000,true).src,/frame_0000\.png$/);
-  assert.match(h.api.frame('idle',1000).src,/frame_0011\.png$/);
-  assert.match(h.api.frame('success-up',0).src,/frame_0000\.png$/);
-  assert.match(h.api.frame('success-up',500).src,/frame_0005\.png$/);
-  for (const action of ['success-down','fail-down']) {
-    assert.match(h.api.frame(action,0).src,new RegExp(action+'-v187/frame_0000\\.png$'));
-    assert.match(h.api.frame(action,417).src,/frame_0005\.png$/);
-    assert.match(h.api.frame(action,999).src,/frame_0011\.png$/);
-    assert.match(h.api.frame(action,2000).src,/frame_0011\.png$/);
-  }
-  assert.match(h.api.frame('fail-up',417).src,/frame_0005\.png$/);
   assert.throws(()=>h.api.frame('missing',0));
 });

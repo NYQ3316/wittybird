@@ -36,7 +36,7 @@ const BirdSequences = (() => {
   function loadGroup(count, actions) {
     const key = `${count}:${actions.join(',')}`;
     if (pendingGroups.has(key)) return pendingGroups.get(key);
-    const urls = [...new Set(roleActions.slice(0,count).flatMap((_, playerIndex) =>
+    const urls = [...new Set(roleNames.slice(0,count).flatMap((_, playerIndex) =>
       actions.flatMap(name => Array.from({length: spec(name, playerIndex).count}, (_, index) => path(name, index, playerIndex)))))];
     const promise = (async () => {
       let next = 0;

@@ -45,7 +45,7 @@ const LakeLobby = (() => {
         const mark = cls => `<span class="campus-review-mark ${cls}"></span>`;
         return `<button type="button" class="lake-seat campus-seat" role="radio" aria-checked="false" tabindex="-1" data-action="mode" data-index="${index}" data-mode="${arch}" style="--x:${x}px;--iw:${idle}px;--fw:${focus}px">
           <span class="campus-body">${layer('arch-'+arch,'campus-back rest')}${layer('arch-gold','campus-back on')}
-          ${review ? `<span class="campus-bird rest campus-review-art">${bird('待机','') }<span class="campus-review-paper idle">${mark('idle')}</span></span><span class="campus-bird on campus-review-art">${bird('选中','')}<span class="campus-review-paper focused"><span class="campus-review-number">—</span>${mark('focused')}</span></span>` : bird('待机','campus-bird rest')+bird('选中','campus-bird on')}
+          ${review ? `<span class="campus-bird rest campus-review-art">${bird('待机','') }<span class="campus-review-paper idle">${mark('idle')}</span></span><span class="campus-bird on campus-review-art">${bird('选中','')}<span class="campus-review-paper focused"><span class="campus-review-number"><span>—</span></span>${mark('focused')}</span></span>` : bird('待机','campus-bird rest')+bird('选中','campus-bird on')}
           ${layer('lip-idle','campus-lip rest')}${layer('lip-focus','campus-lip on')}
           <span class="campus-people">${mode.fixedPlayers===1?'1人':mode.theme==='team'?'2 vs 2':`${mode.minPlayers ?? 2}～4人`}</span><span class="campus-label">${mode.name}</span>
           ${review ? `<span class="lake-review-count campus-tag" aria-label="待回顾错题数量读取中">${layer('bookmark','')}<span class="campus-tag-line"><b>—</b><small>题</small></span></span>` : ''}
@@ -60,7 +60,20 @@ const LakeLobby = (() => {
     const text = count ? `-${count}` : '0';
     seat.dataset.reviewState = count ? 'pending' : 'clear';
     seat.querySelector('.lake-review-count b').textContent = text;
-    seat.querySelector('.campus-review-number').textContent = text;
+    const number = seat.querySelector('.campus-review-number span');
+    number.textContent = text;
+    const fit = (node, width, height) => {
+      node.style.transform = '';
+      if (node.offsetWidth && node.offsetHeight) node.style.transform = `scale(${Math.min(1,width/node.offsetWidth,height/node.offsetHeight)})`;
+    };
+    const align = () => {
+      if (!seat.isConnected) return;
+      fit(seat.querySelector('.campus-tag-line'),96,48);
+      const slot = number.parentElement;
+      fit(number,slot.clientWidth,slot.clientHeight);
+    };
+    requestAnimationFrame(align);
+    if (document.fonts?.ready) document.fonts.ready.then(align);
     seat.querySelector('.lake-review-count').setAttribute('aria-label',`待回顾错题 ${count} 题`);
     seat.setAttribute('aria-label',`错题回顾，${count}题，1人`);
     seat.querySelectorAll('.campus-review-mark').forEach(el => {
@@ -115,21 +128,18 @@ const LakeLobby = (() => {
     return `<div class="lake-stage lake-ready" data-layout="${teams ? 'teams' : 'normal'}"><h1 id="lobbyTitle" class="lake-ready-title">${teams ? '组队竞答<span class="lake-ready-title-subtitle">体感准备</span>' : '体感准备'}</h1>${teams ? team('red','红队',[0,1])+team('blue','蓝队',[2,3])+image('ready/ready-versus','lake-ready-vs')+'<span class="lake-ready-vs-text">VS</span>' : slots(Array.from({length:count},(_,i)=>i))}</div>`;
   }
 
-  // 四张完整年级卡共用底沿；只为当前焦点预留挂件宽度。
-  function placeGrades(group, nodes, next, previous) {
-    const count = Math.min(4,nodes.length), side = 244, main = 314, panel = 211, join = 0, gap = 72;
-    const startFor = i => Math.max(0,Math.min(i-1,nodes.length-count));
-    const start = startFor(next), changed = previous < 0 || start !== startFor(previous);
-    if (changed) group.classList.add('lake-page-swap');
-    let x = (1920 - main - side*(count-1) - join - panel - gap*(count-1))/2;
+  // V1.9 六个状态：焦点卡、非焦点卡和侧页分别按原画尺寸摆放。
+  const gradeRows = [
+    [188,846,1210,1506], [189,519,1210,1506], [189,519,1210,1506],
+    [189,519,1210,1506], [189,485,816,1506], [189,485,781,1160]
+  ];
+  function placeGrades(nodes,next) {
+    const start = Math.max(0,Math.min(next-1,nodes.length-4));
+    const row = gradeRows[next];
     nodes.forEach((node,i) => {
-      node.hidden = i < start || i >= start + count;
-      node.classList.toggle('lake-panel-swap', !changed && i === next);
-      if (node.hidden) return;
-      node.style.setProperty('--grade-x', `${x}px`);
-      x += (i === next ? main+join+panel : side) + gap;
+      node.hidden = i < start || i >= start+4;
+      if (!node.hidden) node.style.setProperty('--grade-x',`${row[i-start]}px`);
     });
-    return changed ? (previous < 0 ? 0 : Math.sign(start-startFor(previous))) : 0;
   }
 
   // 交接焦点时从当前帧接续回弹，连按不会排队。
@@ -151,23 +161,14 @@ const LakeLobby = (() => {
     const nodes = [...screen.querySelectorAll('button[role="radio"]')];
     if (!nodes[next]) return;
     const previous = nodes.findIndex(node => node.getAttribute('aria-checked') === 'true');
-    const group = nodes[next].parentElement;
     const grade = phase === 'grade';
-    const direction = grade && next !== previous ? placeGrades(group,nodes,next,previous) : 0;
+    if (grade) placeGrades(nodes,next);
     const animate = !grade && phase !== 'home' && next !== previous && previous >= 0 && !reduced.matches && typeof nodes[next].animate === 'function';
     const poses = animate ? [nodes[previous],nodes[next]].map(node => getComputedStyle(node).transform) : [];
     nodes.forEach((node,i) => {
       node.setAttribute('aria-checked',String(i === next));
       node.tabIndex = Number(i === next) - 1;
     });
-    if (group.classList.contains('lake-page-swap')) {
-      void group.offsetWidth;
-      group.classList.remove('lake-page-swap');
-      if (direction && !reduced.matches && typeof group.animate === 'function') {
-        for (const motion of group.getAnimations()) motion.cancel();
-        group.animate([{transform:`translateX(${direction*46}px)`},{transform:'translateX(0)'}],{duration:230,easing:'cubic-bezier(.2,.72,.26,1)'});
-      }
-    }
     if (animate) {
       bounce(nodes[previous],poses[0],false);
       bounce(nodes[next],poses[1],true);

@@ -16,18 +16,50 @@ test('新版冠军演出覆盖单冠和多种并列并正常结束',async()=>{
   for(const count of [1,2,3,4]){
     let raf,completed=0,error,draws=[];
     class ImageMock{set src(v){this.url=v;this.complete=true;this.naturalWidth=100;queueMicrotask(()=>this.onload?.());}decode(){return Promise.resolve();}}
-    const context=new Proxy({drawImage(im){draws.push(im.url);},createRadialGradient(){return {addColorStop(){}};}},{get(t,k){return k in t?t[k]:()=>{};},set(t,k,v){t[k]=v;return true;}});
+    const first=new Map();let clock=0,landings=0;
+    const context=new Proxy({drawImage(im){draws.push(im.url);if(!first.has(im.url))first.set(im.url,clock);},ellipse(){landings++;},createRadialGradient(){return {addColorStop(){}};}},{get(t,k){return k in t?t[k]:()=>{};},set(t,k,v){t[k]=v;return true;}});
     const sandbox={Image:ImageMock,fetch:async()=>({ok:true,json:async()=>params}),document:{hidden:false,addEventListener(){},removeEventListener(){}},window:{parent:{GameAudio:{effect(){}}}},requestAnimationFrame:fn=>(raf=fn,1),cancelAnimationFrame(){raf=null;},console};
     const api=vm.runInNewContext(script+';AwardFinale',sandbox);
     const players=Array.from({length:4},(_,i)=>({id:i+1,score:100}));
     api.start({getContext:()=>context},{winners:players.slice(0,count),clappers:players.slice(count)},null,null,()=>completed++,e=>error=e);
     await new Promise(resolve=>setImmediate(resolve));
-    for(let t=0;t<9000&&raf;t+=50){const next=raf;raf=null;next(t);}
+    for(let t=0;t<9000&&raf;t+=25){const next=raf;raf=null;clock=t;next(t);}
     assert.equal(error,undefined);assert.equal(completed,1);
+    const firstAt=key=>first.get('../assets/ui/page-11/award-'+key+'.png');
+    const title=firstAt(count===1?'pennant':'tieTitle'),avatar=firstAt('stripBlue'),digits=firstAt('digits2');
+    assert.ok(Math.abs(avatar-title-130)<=25 && Math.abs(digits-title-280)<=25);
+    assert.ok(landings>0);
     for(const [i,key] of ['win','winPipi','win3','win4'].entries())assert.equal(draws.some(v=>v.endsWith('award-'+key+'.webp')),i<count);
     if(count===4)assert.equal(draws.some(v=>v.includes('cheer18_')),false);
     else assert.ok(draws.some(v=>v.endsWith('award-cheer18_'+(4-count)+'.png')));
   }
+});
+
+test('六个年级逐一切换，始终保留四张完整卡片与一个选中项',()=>{
+  const ui=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
+  const lobby=vm.runInNewContext(ui+';LakeLobby',{matchMedia:()=>({matches:false})});
+  const cards=Array.from({length:6},()=>({style:{setProperty(k,v){this[k]=v;}},setAttribute(k,v){this[k]=v;},getAttribute(k){return this[k];}}));
+  for(const i of [0,1,2,3,4,5,2,0]){
+    lobby.focus({querySelectorAll:()=>cards},'grade',i,false);
+    const visible=cards.filter(c=>!c.hidden);
+    assert.equal(visible.length,4);assert.ok(visible.includes(cards[i]));
+    assert.equal(cards.filter(c=>c['aria-checked']==='true').length,1);
+    assert.equal(cards[i].style['--grade-x'],[188,519,519,519,816,1160][i]+'px');
+  }
+});
+
+test('V2.0 两类木箱大小固定，题匣、木箱与题干由游戏时钟分段推进',async()=>{
+  const block=source.slice(source.indexOf('const Wonder = (() => {'),source.indexOf('\n/* ============================================================\n   游戏主对象'));
+  const nodes={},urls=[];
+  const api=vm.runInNewContext(block+';Wonder',{$:id=>nodes[id]??={style:{},getContext:()=>({})},Image:class{set src(url){urls.push(url);this.onload();}}});
+  await api.load();assert.equal(new Set(urls).size,17);
+  for(const url of urls){assert.match(url,/question\/v2-/);assert.ok(fs.existsSync(path.resolve(__dirname,'../../03_代码/src',url)));}
+  for(const image of [true,false]){const {w,h}=api.size(image);assert.equal(w*1.5,image?208:308);assert.equal(h*1.5,185);assert.equal(518/1.5+h/2,407);}
+  const el={style:{}},g={blocks:[{el}],drawerStart:100,drawerDuration:360};
+  api.reveal(g,100);assert.equal(nodes.quizPaper.style.transform,'translateY(-180px)');
+  api.reveal(g,154);assert.equal(el.style.opacity,'0');
+  api.reveal(g,160);assert.ok(+el.style.opacity>0);assert.equal(nodes.qStem.style.opacity,'0');
+  api.reveal(g,460);assert.equal(+el.style.opacity,1);assert.equal(+nodes.qStem.style.opacity,1);
 });
 
 test('年级月份窗口覆盖跨年、学前、旧题和科目限制',()=>{
@@ -87,9 +119,9 @@ test('错题回顾替代冲顶并按四入口顺序导航',()=>{
 
 test('错题数两态同步及异常值保护',()=>{
   const ui=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
-  const lobby=vm.runInNewContext(ui+';LakeLobby',{matchMedia:()=>({matches:false}),document:{createElement:()=>({})}});
+  const lobby=vm.runInNewContext(ui+';LakeLobby',{matchMedia:()=>({matches:false}),requestAnimationFrame:()=>{},document:{createElement:()=>({})}});
   const badgeText={}, number={}, badge={setAttribute(k,v){this[k]=v}}, marks=['idle','focused'].map(p=>({classList:{contains:v=>v===p},replaceChildren(){this.child=null},append(c){this.child=c}}));
-  const seat={dataset:{},setAttribute(k,v){this[k]=v},querySelector(s){return {' .unused':null,'.lake-review-count b':badgeText,'.campus-review-number':number,'.lake-review-count':badge}[s]},querySelectorAll:()=>marks};
+  const seat={dataset:{},setAttribute(k,v){this[k]=v},querySelector(s){return {' .unused':null,'.lake-review-count b':badgeText,'.campus-review-number span':number,'.lake-review-count':badge}[s]},querySelectorAll:()=>marks};
   const screen={querySelector:()=>seat};
   for(const count of [12,0,1,10,123,0]){
     assert.equal(lobby.setReviewCount(screen,count),true);
@@ -134,14 +166,19 @@ test('真实答题状态在换题、再次失败和答对后按席位更新',()=
   game.jumpAt[0]=8000;now=8033;game.applyAnswer(0,true);game.drawAnimal(0,now);assert.equal(calls[3].action,'idle');assert.equal(game.sadIdle[1],false);
 });
 
-test('结算按钮焦点沿按钮轮廓显示通用蓝色选中态',()=>{
+test('结算总榜按 V1.8.1 使用两张原比例按钮，返回选中时再来一局变灰',()=>{
   const html=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/quiz-settlement.html'),'utf8');
-  assert.match(html,/\.stage-button\[data-chosen\][^{]*\{background:#ffd639;color:#03073d;border-color:#fff3ad/);
-  assert.match(html,/box-shadow:0 0 0 6px #193a6d,0 0 0 10px #fff8e5,0 13px 0 5px #87522d/);
+  assert.match(html,/\.rank-board \.actions\{inset:922px 0 auto;display:block;height:122px/);
+  assert.match(html,/\[data-action='again'\]\{left:595px;width:368px;[^}]*btn0\.webp/);
+  assert.match(html,/\[data-action='back'\]\{left:1012px;width:318px;[^}]*btn1\.webp/);
+  assert.match(html,/\[data-action='back'\]\[data-chosen\]\{outline:7px solid #16498f;[^}]*sepia\(\.66\) saturate\(2\.3\)/);
+  assert.match(html,/\[data-action='again'\]:enabled:not\(\[data-chosen\]\)\{filter:grayscale\(\.85\) brightness\(1\.06\)/);
+  assert.doesNotMatch(html,/\.rank-board \.actions [^{]*\{[^}]*scale\(1\.075\)/);
   assert.match(html,/btn\.onfocus=\(\)=>choose\(btn\)/);
   assert.match(html,/choose\(buttons\[0\]\);buttons\[0\]\.focus/);
   assert.match(html,/playBoardBirds\(layer\.firstElementChild\)/);
-  assert.match(html,/frame<36\?bird\.entrance\[frame\]:bird\.idle\[\(frame-36\)%12\]/);
+  assert.match(html,/frame<72\?bird\.entrance\[frame\]:bird\.idle\[\(frame-72\)%bird\.idle\.length\]/);
+  assert.match(html,/frame=Math\.floor\(elapsed\*24\/1000\)/);
 });
 
 test('结算同分占位、冠军队列固定并播放完才上榜',()=>{
@@ -596,7 +633,7 @@ test('开场在各自登场前定格首帧并保持登场坐标',()=>{
   // 旧脚本可能仍在浏览器缓存中：缺少 scale 时也不能阻塞开场。
   delete context.BirdSequences.scale;
   assert.doesNotThrow(()=>update.call(game,1000));assert.equal(bird.style.width,'162.4px');
-  assert.match(source, /bird-sequences\.js\?v=1\.108/);
+  assert.match(source, /bird-sequences\.js\?v=1\.114/);
 });
 
 test('答题飘分向两侧偏移，显示两秒并保留颜色',()=>{
