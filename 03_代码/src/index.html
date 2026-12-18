@@ -441,7 +441,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/lake-lobby.js?v=1.107"></script>
 <script src="./ui/game-audio.js?v=1.93"></script>
 <script src="./ui/page06-selection.js?v=1.96"></script>
-<script src="./ui/bird-sequences.js?v=1.96"></script>
+<script src="./ui/bird-sequences.js?v=1.108"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
 <script>
 /* ============================================================
@@ -1714,7 +1714,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.107',         // 校园舞台与四入口更新
+  VERSION: '1.108',         // 组队结算更新
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: true,  // 调试定位题目；关闭后仅显示原题干
@@ -2695,7 +2695,7 @@ const Lobby = {
   startTeam() {
     this.page = 'team';
     this.screen.dataset.phase = 'team';
-    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.105" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.108" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
     this.screen.querySelector('iframe').focus();
   },
 
@@ -3114,6 +3114,10 @@ const Game = {
       if (event.origin === location.origin && event.source === review?.contentWindow && event.data?.type === 'review-close') { Lobby.home(); return; }
       const team = Lobby.screen.querySelector('iframe[title="组队竞答"]');
       if (event.origin === location.origin && event.source === team?.contentWindow && event.data?.type === 'team-ready') { team.contentWindow.postMessage({type:'team-start',grade:Lobby.config().grade},location.origin); team.focus(); return; }
+      if (event.origin === location.origin && event.source === team?.contentWindow && event.data?.type === 'team-rematch') {
+        GameAudio.track('lobby'); Lobby.mode = 3; Lobby.replay = false; Lobby.page = 'setup';
+        Lobby.step = LOBBY_MODES[3].steps.indexOf('ready'); Lobby.resetReady(); Lobby.render(); return;
+      }
       if (event.origin === location.origin && event.source === team?.contentWindow && event.data?.type === 'team-close') { GameAudio.leave(); Lobby.home(); GameAudio.effect('back'); return; }
       const frame = $('quizSettlement');
       if (event.origin !== location.origin || event.source !== frame.contentWindow || event.data?.type !== 'wittybird-settlement') return;
@@ -4571,9 +4575,8 @@ const Game = {
   update(now) {
     if (this.state === 'OPENING') {
       const t = now - this.openingStart, timeline = this.openingTimeline;
-      const progress = Math.max(0, Math.min(1, (t - timeline.rollStart) / (timeline.rollEnd - timeline.rollStart)));
-      const smooth = progress * progress * (3 - 2 * progress);
-      const x = -50 * (1 - smooth);
+      // 驶入距离与时长均为零，角色和台面直接处于原有目标位置。
+      const x = 0;
       $('bottomBar').style.transform = `translateX(${x}px)`;
       scoreLayer.style.transform = `translateX(${x}px)`;
       // 齐跳腾空后切换到计分台后方，落位不改变正式对局层级。

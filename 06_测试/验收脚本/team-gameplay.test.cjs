@@ -52,7 +52,7 @@ test('嵌入页资源就绪后握手、入场绘制并进入首题', async () =>
   const gradient = {addColorStop(){}};
   const canvasContext = new Proxy({}, {get(obj, key){ if (key in obj) return obj[key]; if (key === 'measureText') return s => ({width: String(s).length * 15}); if (String(key).startsWith('create')) return () => gradient; return () => {}; }, set(obj,key,value){obj[key]=value;return true;}});
   const assetText = source.match(/<script id="assets" type="application\/json">([\s\S]*?)<\/script>/)[1];
-  function node(id){return nodes[id] ??= {id, hidden:false, disabled:false, textContent:id === 'assets' ? assetText : '', style:{}, setAttribute(){}, remove(){}, addEventListener(){}, querySelector(){return null;}, getBoundingClientRect(){return {width:1280,height:720};}, getContext(){return canvasContext;}};}
+  function node(id){return nodes[id] ??= {id, hidden:false, disabled:false, textContent:id === 'assets' ? assetText : '', style:{}, classList:{add(){},remove(){}}, setAttribute(){}, remove(){}, addEventListener(){}, querySelector(){return null;}, getBoundingClientRect(){return {width:1280,height:720};}, getContext(){return canvasContext;}};}
   const parent = {reviewQuestionBank:bank,GameAudio:{track(){},voice(){},effect(){},beginFlow(){},endFlow(){}},postMessage(data,origin){posts.push({data,origin});}};
   class FakeImage {set src(value){queueMicrotask(()=>this.onload());}}
   const document = {hidden:false, getElementById:node, createElement(){return node('style');}, head:{append(){}},addEventListener(){}};
@@ -136,4 +136,59 @@ test('双方同时满格时互相抵消', () => {
   rules.press(game, 0, 100); rules.press(game, 2, 100);
   const result = rules.settle(game);
   assert.equal(result.clash, true); assert.equal(result.target, null);
+});
+test('四格能量同题答对两次后出拳并保留一格', () => {
+  const game=rules.create(bank,3,()=>.2), round=rules.prepare(game);
+  game.teams[0].energy=4; round.options[0].correct=true; round.options[1].correct=true;
+  rules.press(game,0,10); rules.press(game,1,10); const result=rules.settle(game);
+  assert.equal(result.fired[0],true); assert.equal(game.teams[0].energy,1);
+});
+test('双方满能抵消时错误伤害仍结算', () => {
+  const game=rules.create(bank,3,()=>.2), round=rules.prepare(game);
+  game.teams[0].energy=4; game.teams[1].energy=4;
+  round.options[0].correct=true; round.options[2].correct=true; round.options[1].correct=false;
+  for(const i of [0,1,2]) rules.press(game,i,10);
+  const result=rules.settle(game); assert.equal(result.clash,true); assert.equal(game.hp[1],2);
+});
+test('双方最后生命同时撞错判平局', () => {
+  const game=rules.create(bank,3,()=>.2); game.hp=[1,0,1,0];
+  const round=rules.prepare(game); round.options[0].correct=false; round.options[2].correct=false;
+  rules.press(game,0,10); rules.press(game,2,10); rules.settle(game); assert.equal(game.result,'draw');
+});
+test('第二次救援需要三次答对并在下题恢复', () => {
+  const game=rules.create(bank,3,()=>.2); game.hp[0]=0; game.teams[0].rescues=1;
+  for(let i=0;i<3;i++) {
+    const round=rules.prepare(game); round.options[1].correct=true;
+    rules.press(game,1,10); const result=rules.settle(game);
+    if(i<2) assert.equal(result.nextRescues[0],null);
+    else assert.equal(result.nextRescues[0],0);
+  }
+  const round=rules.prepare(game); assert.equal(round.revived[0],0); assert.equal(game.hp[0],1);
+});
+test('第24题未撞正确箱不伤', () => {
+  const game=rules.create(bank,3,()=>.2); game.n=23;
+  const round=rules.prepare(game); round.options[0].correct=true;
+  const result=rules.settle(game); assert.equal(result.damage[0].drop,0); assert.equal(game.hp[0],3);
+});
+test('结算按胜负而非分数选择画面，重玩默认选中并发出消息', () => {
+  const report=source.match(/function report\(\)\{[\s\S]*?\n\}/)[0];
+  for(const winner of ['red','blue','draw']) {
+    const nodes={},posts=[]; let html='';
+    function node(id){return nodes[id]??={image:{src:''},querySelector(){return this.image;},classList:{add(){}},toggleAttribute(name,on){this[name]=on;},focus(){this.onfocus?.();},click(){this.onclick?.();}};}
+    const parent={postMessage(message){posts.push(message);}};
+    const ctx={phase:'report',g:{result:winner,players:[{correct:1},{correct:1},{correct:9},{correct:9}]},hostAudio:null,change(){},show(value){html=value;},$:node,window:{parent},location:{origin:'https://example.test'},stopTimerAudio(){},stopQuestionAudio(){},menu(){},start(){}};
+    vm.runInNewContext(report+'\nthis.report=report;',ctx);ctx.report();
+    assert.match(html,new RegExp(winner+'/podium\\.png'));assert.match(html,/>20<small>分/);assert.match(html,/>180<small>分/);
+    assert.equal(html.includes('/fx.png'),winner!=='draw');
+    assert.equal(nodes.rematch['data-chosen'],true);assert.equal(nodes.back['data-chosen'],false);
+    nodes.panel.onkeydown({key:'ArrowLeft',preventDefault(){}});assert.equal(nodes.back['data-chosen'],true);assert.match(nodes.back.image.src,/home_focus\.png$/);assert.match(nodes.rematch.image.src,/retry_normal\.png$/);
+    nodes.panel.onkeydown({key:'ArrowRight',preventDefault(){}}); nodes.rematch.click(); assert.equal(posts[0].type,'team-rematch');
+  }
+});
+test('结算资源和同源策略及重玩消息已连接', () => {
+  const host=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/index.html'),'utf8');
+  assert.match(source,/img-src 'self' data:/); assert.match(source,/g\.players\[k\*2\]\.correct\+g\.players\[k\*2\+1\]\.correct\)\*10/);
+  assert.match(source,/type:'team-rematch'/); assert.match(host,/event\.data\?\.type === 'team-rematch'/);
+  for(const name of ['lake.jpg','WB.woff2','common/tint.png',...['home','retry'].flatMap(n=>['normal','focus'].map(s=>`common/${n}_${s}.png`)),...['red','blue','draw'].flatMap(w=>['podium.png','shadow.png','title.png',...[1,2,3,4].map(i=>`role_${i}.png`),...(w==='draw'?[]:['fx.png'])].map(n=>`${w}/${n}`))])
+    assert.ok(fs.statSync(path.resolve(__dirname,'../../03_代码/src/assets/ui/team-result',name)).size>0,name);
 });

@@ -1,0 +1,9 @@
+<svg class="podium" aria-hidden="true" viewBox="0 0 1458 288" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="maple" x2="0" y2="1"><stop stop-color="#ffdda0"/><stop offset=".53" stop-color="#f7c583"/><stop offset="1" stop-color="#d79a59"/></linearGradient>
+<linearGradient id="topwood" x2="0" y2="1"><stop stop-color="#edb976"/><stop offset="1" stop-color="#ffebbb"/></linearGradient>
+<linearGradient id="corner"><stop stop-color="#a56431" stop-opacity="0"/><stop offset="1" stop-color="#925127" stop-opacity=".56"/></linearGradient>
+<filter id="grain30" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .16" numOctaves="3" seed="32"/><feColorMatrix type="saturate" values="0"/></filter>
+<radialGradient id="contact"><stop stop-color="#673315" stop-opacity=".58"/><stop offset="1" stop-color="#74390a" stop-opacity="0"/></radialGradient>
+<path id="front30" d="M3 138 Q3 133 10 133 H718 Q729 133 729 122 V37 Q729 29 738 29 H1447 Q1455 29 1455 38 V268 Q1455 285 1438 285 H20 Q3 285 3 268Z"/>
+<clipPath id="clip30"><use href="#front30"/></clipPath></defs><rect x="3" y="105" width="1452" height="180" rx="17" fill="url(#maple)" stroke="#86502e" stroke-width="5"/><rect x="6" y="107" width="1446" height="27" rx="11" fill="url(#topwood)"/></svg>

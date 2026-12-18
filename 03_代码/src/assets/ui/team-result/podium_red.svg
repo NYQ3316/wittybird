@@ -1,0 +1,16 @@
+<svg class="podium" aria-hidden="true" viewBox="0 0 1458 288" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="maple" x2="0" y2="1"><stop stop-color="#ffdda0"/><stop offset=".53" stop-color="#f7c583"/><stop offset="1" stop-color="#d79a59"/></linearGradient>
+<linearGradient id="topwood" x2="0" y2="1"><stop stop-color="#edb976"/><stop offset="1" stop-color="#ffebbb"/></linearGradient>
+<linearGradient id="corner"><stop stop-color="#a56431" stop-opacity="0"/><stop offset="1" stop-color="#925127" stop-opacity=".56"/></linearGradient>
+<filter id="grain30" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .16" numOctaves="3" seed="32"/><feColorMatrix type="saturate" values="0"/></filter>
+<radialGradient id="contact"><stop stop-color="#673315" stop-opacity=".58"/><stop offset="1" stop-color="#74390a" stop-opacity="0"/></radialGradient>
+<path id="front30" d="M3 138 Q3 133 10 133 H718 Q729 133 729 122 V37 Q729 29 738 29 H1447 Q1455 29 1455 38 V268 Q1455 285 1438 285 H20 Q3 285 3 268Z"/>
+<clipPath id="clip30"><use href="#front30"/></clipPath></defs><g transform="translate(1458 0) scale(-1 1)">
+<path d="M3 141 Q3 132 10 128 L39 108 Q44 105 53 105 H729 V32 Q729 24 736 18 L752 5 Q757 2 765 2 H1408 Q1417 2 1423 7 L1450 26 Q1455 30 1455 39 V268 Q1455 285 1438 285 H20 Q3 285 3 268Z" fill="url(#maple)" stroke="#86502e" stroke-width="5"/>
+<path d="M6 135L41 110Q46 107 53 107H733V137Z" fill="url(#topwood)"/>
+<path d="M731 34L754 7Q757 4 766 4H1409Q1416 4 1422 9L1452 31Z" fill="url(#topwood)"/>
+<path d="M619 107H729V133H584Z" fill="url(#corner)"/>
+<g fill="url(#contact)"><ellipse cx="227" cy="120" rx="88" ry="10"/><ellipse cx="492" cy="120" rx="87" ry="10"/><ellipse cx="958" cy="17" rx="85" ry="10" opacity=".65"/><ellipse cx="1232" cy="17" rx="76" ry="9" opacity=".42"/></g>
+<use href="#front30" fill="url(#maple)"/>
+<g clip-path="url(#clip30)"><rect width="1458" height="288" opacity=".16" filter="url(#grain30)" style="mix-blend-mode:multiply"/><path d="M3 271Q5 281 20 281H1438Q1453 281 1455 268" fill="none" stroke="#94592e" opacity=".45" stroke-width="7"/><path d="M7 136H718Q732 136 732 122V38Q732 32 740 32H1451" stroke="#fff0c7" stroke-width="5" opacity=".8" fill="none"/></g></g></svg>

@@ -7,7 +7,7 @@ const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto
 });
 // 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
 WORKBENCH_INVENTORY?.catch(() => {});
-const LIVE_GAME = { version: '1.107', label: '网页 PC v1.107（线上待验）', commit: '主界面更新校园舞台及四入口顺序，错题回顾绑定真实数量；线上动态待核验', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+const LIVE_GAME = { version: '1.108', label: '网页 PC v1.108（待发布核验）', commit: '组队结算接入红胜、蓝胜与平局素材；胜负按生命、队分按答对次数×10；动态及线上待核验', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: LIVE_GAME.version,
@@ -109,7 +109,7 @@ const LIVE_LOBBY_UI = {
   'PAGE-05': 'v1.90 取景框内叠加模拟画面、举手剪影填充及准备角色；Q／R／U／P 模拟入场、重复按键撤销，满色停留后锁定。知识抢答全员准备后进入选科或重开对局；真实摄像、人体追踪及抱臂识别未接入。',
   'PAGE-06': 'v1.96 对照 PAGE-06 动作引导原型调整空跳上冲至箱体中线、落地问号和命中判定；结果展示两秒后切游戏画面，优先加载当前人数的登场与待机，其余动作在开场期间加载。真实设备与线上时序待验。',
   'PAGE-07': 'v1.67 知识抢答使用文字／图片木箱，答对碎开飘落、答错去饱和下坠；按各自撞击时间落地。v1.66 按完整题号加载清单内语音；线上动态和实际发声待验。',
-  'PAGE-19': 'v1.92 入场驶入距离 50px、时长 2000ms，登场错峰 200ms，全部播放结束后齐跳 200ms，落位后统一从待机首帧开始；保留聪聪、乐乐 v1.91 登场倍率及席位坐标。线上动态待核验。',
+  'PAGE-19': 'v1.108 入场驶入距离 0px、时长 0ms，保留起始等待 350ms、登场错峰 200ms、3 秒登场动作和齐跳；席位坐标不变。线上动态待核验。',
   'PAGE-11': 'v1.102（此前误标 v2.01）成绩页按钮按按钮同步原型使用黄底选中态与圆角描边，焦点切换与鼠标指向同步；角色动作和成绩流程保持不变。线上动态待验。',
   'PAGE-17': 'v1.21 代码使用正式 PNG 三段数字卡；独立选择 6／12／23 级，默认 12 级；未接冲顶对局，线上验收待完成。'
 };
@@ -140,7 +140,7 @@ const UI_PAGE_OVERVIEW = [
   { id: 'PAGE-25', title: '学段毕业证与评级', type: '流程提示', modes: '升学挑战', status: '缺失', preview: 'graduation', path: '毕业考通过 → 毕业证与评级 → 确认 → 路线升学／大学成长记录', note: '毕业证与评级同屏；确认后进入路线升学，大学学士证书确认后进入成长记录。', source: `${UI_SOURCES.school}；2026-12-09 已确认需求` },
   { id: 'PAGE-28', title: '升学挑战 · 成绩单', type: '结果页', modes: '升学挑战', status: '缺失', preview: 'schoolResult', path: '年级结算／毕业考止步 → 成绩单', note: '成绩单按科目、评价、正确率三列呈现；年级结算不颁年级证书。静态稿与正式游戏接入分开。', source: `${UI_SOURCES.school}；2026-12-09 已确认需求` },
   { id: 'PAGE-29', title: '第 25 题前 · 决胜规则提示', type: '对局中流程提示', modes: '组队竞答', status: '缺失', preview: 'decisive', path: '第 24 题结束且比赛继续 → 提示新规则 → 第 25 题', note: '说明正常未撞掉的正确方块会掉落。一次性提示单列，持续阶段标识仍挂对局；全屏、覆盖层或页内条幅待定。', source: `${UI_SOURCES.teams} §7.2、§11–12` },
-  { id: 'PAGE-30', title: '组队竞答结算 · 队伍战报', type: '结果页', modes: '组队竞答', status: '缺失', preview: 'teamResult', path: '胜负表演 → 淡入队伍／个人战报 → 按原配置重新体感准备或返回', note: '两队同题全灭显示平局、两队同为胜利方；区分进攻触发／抵消／命中、救援与三类伤害，另列个人作答、剩余生命和复活。', source: `${UI_SOURCES.end} §2、§3、§5.3` },
+  { id: 'PAGE-30', title: '组队竞答结算', type: '结果页', modes: '组队竞答', status: '已存在', preview: 'teamResult', path: '终局过渡 → 红胜／蓝胜／平局 → 返回主界面或重新体感准备', note: 'v1.108 本地按 V2 PAGE30 坐标接入红胜／蓝胜／平局素材及按钮焦点图，角色为静帧；胜负按存活生命，队分为队员累计答对次数×10，仅显示队分；重玩保留年级并重置准备。真实动态与线上待核验。', source: 'TeamQuiz-DevKit-261218-v2、组队竞答-状态对照说明；用户确认队分口径' },
   { id: 'PAGE-31', title: '冲顶大战胜负表演', type: '结算前过场', modes: '答题冲顶', status: '缺失', preview: 'summitFinale', path: '同题全员落稳并判胜 → 胜负表演 → 淡入级数榜', note: '冠军（可并列）庆祝，其余玩家做不情愿的庆祝；时长和具体编排待表现设计。', source: `${UI_SOURCES.end} §3、§5.2` },
   { id: 'PAGE-32', title: '组队竞答胜负表演', type: '结算前过场', modes: '组队竞答', status: '缺失', preview: 'teamFinale', path: '同题伤害结算并判胜／平局 → 胜负表演 → 淡入队伍战报', note: '胜队两人庆祝，败队做不情愿的庆祝；同题双方全灭时，两队共同庆祝。时长和具体编排待表现设计。', source: `${UI_SOURCES.end} §3、§5.3；${UI_SOURCES.teams} §10.1` }
 ];

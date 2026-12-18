@@ -53,6 +53,7 @@ const plannedResources = (category, group, source, entries) => entries.map(([id,
   id, name, category, group, source, note, format:format || PLANNED_RESOURCE_FORMATS[category], status:'缺失', planningGap:true, previewKind:'无独立预览'
 }));
 const RESOURCES = [
+  { id:'SCENE-TEAM-RESULT-261218', name:'组队竞答结算素材', category:'scene', group:'组队竞答', source:'TeamQuiz-DevKit-261218-v2 / 30_result / PAGE30', format:'JPG、PNG、WOFF2', type:'结算场景与四色角色静帧', path:'../assets/ui/team-result/lake.jpg', previews:[{label:'湖岸背景',path:'../assets/ui/team-result/lake.jpg'},{label:'红胜台',path:'../assets/ui/team-result/red/podium.png'},{label:'蓝胜台',path:'../assets/ui/team-result/blue/podium.png'},{label:'平局台',path:'../assets/ui/team-result/draw/podium.png'},{label:'返回焦点',path:'../assets/ui/team-result/common/home_focus.png'},{label:'重玩焦点',path:'../assets/ui/team-result/common/retry_focus.png'}], status:'待确认', note:'v1.108 本地接入 V2 三态台面、角色静帧、特效、按钮焦点图和字体；按 PAGE30 坐标布局，动态及线上状态以实际核验为准。' },
   ...[
     ['CHAR-BIRD-YELLOW', 'yellow'],
     ['CHAR-BIRD-TEAL', 'teal'],

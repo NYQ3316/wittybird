@@ -562,7 +562,8 @@ test('开场在各自登场前定格首帧并保持登场坐标',()=>{
   const context={Math,$:element,scoreLayer:{style:{}},BirdSequences:{scale:()=>1,frame:(...a)=>{frames.push(a);return {src:a.join(':')}}}};
   const update=vm.runInNewContext(`({${method('update')}}).update`,context);
   const bird={style:{},src:''};
-  const game={state:'OPENING',openingStart:0,openingTimeline:{rollStart:-4000,rollEnd:-2000,jumpStart:4000,jumpEnd:4200,revealAt:5400,entranceStarts:[1000]},openingLayer:{style:{}},openingBirds:[bird],playerX:()=>640};
+  const game={state:'OPENING',openingStart:0,openingTimeline:{rollStart:350,rollEnd:350,jumpStart:4000,jumpEnd:4200,revealAt:5400,entranceStarts:[1000]},openingLayer:{style:{}},openingBirds:[bird],playerX:()=>640};
+  update.call(game,0);assert.equal(element('bottomBar').style.transform,'translateX(0px)');assert.equal(context.scoreLayer.style.transform,'translateX(0px)');assert.ok(!bird.style.transform.includes('NaN'));
   update.call(game,999);assert.deepEqual(frames.pop(),['entrance',0,false,0]);const before=bird.style.transform;assert.equal(bird.style.width,'162.4px');assert.ok(before.endsWith(`, ${616-162.4}px)`));
   const debug=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/bird-debug.html'),'utf8');const defaults=debug.match(/^function singleDefaults\([^\n]+/m)[0];const entrance=vm.runInNewContext(`${defaults}\nsingleDefaults('entrance')`);assert.equal(entrance.startY,616);assert.equal(entrance.endY,616);assert.equal(entrance.scale,1);
   update.call(game,1000);assert.deepEqual(frames.pop(),['entrance',0,false,0]);assert.equal(bird.style.transform,before);
@@ -574,7 +575,7 @@ test('开场在各自登场前定格首帧并保持登场坐标',()=>{
   // 旧脚本可能仍在浏览器缓存中：缺少 scale 时也不能阻塞开场。
   delete context.BirdSequences.scale;
   assert.doesNotThrow(()=>update.call(game,1000));assert.equal(bird.style.width,'162.4px');
-  assert.match(source, /bird-sequences\.js\?v=1\.96/);
+  assert.match(source, /bird-sequences\.js\?v=1\.108/);
 });
 
 test('答题飘分向两侧偏移，显示两秒并保留颜色',()=>{
