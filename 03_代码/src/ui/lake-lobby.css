@@ -224,3 +224,9 @@
 .lake-ready-team-heading{position:absolute;left:0;right:0;top:4px;height:65px;margin:0;display:grid;place-items:center;font-size:40px;font-weight:850;line-height:1}
 .lake-ready-team .lake-ready-slots{left:20px;top:148px;transform:none}
 .lake-ready-vs,.lake-ready-vs-text{position:absolute;left:897px;top:487px;width:126px;height:112px}.lake-ready-vs-text{display:grid;place-items:center;font-size:54px;font-weight:900;color:#193a6d}
+/* PAGE-04 玩家人数：A 案湖蓝圆角牌整屏图 + 透明热区（沿用 grade 页绝对定位覆盖模式） */
+.lake-stage.lake-page04{position:absolute;inset:0;padding:0;background:#bfe3f2}
+.lake-page04 .lake-page04-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.lake-page04 .lake-options{position:absolute;inset:0;display:block}
+.lake-page04 .lake-page04-hotspot{position:absolute;padding:0;border:0;border-radius:0;background:none;box-shadow:none;outline:0;transform:none;transition:none;display:block}
+.lake-page04 .lake-page04-hotspot[aria-checked='true']{outline:0;transform:none}
