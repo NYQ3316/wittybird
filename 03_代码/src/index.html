@@ -1723,7 +1723,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.134',         // 挂签两态互斥语义注释固化
+  VERSION: '1.135',         // 答题场景底图进包：5 关各一张按关卡切换（秋日/天空入库备用）
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -1801,16 +1801,20 @@ const $ = id => document.getElementById(id);
 const scene = $('scene');
 let ctx = scene.getContext('2d');
 const birdCtx = $('birdLayer').getContext('2d');
-// 对局复用开场湖景原图；开始前确保图片加载完毕。
-const gameplayBackground = new Image();
+// 对局答题场景底图（答题场景底图需求 V1.0）：5 关各一张，与 SCENES 顺序对应
+// （清晨草地/正午湖畔/黄昏山谷/傍晚海边/雪后原野）；秋日丰收（升学毕业考试）与
+// 天空竞答场（组队竞答）已入库备用，随各自玩法接入接线。
+const SCENE_BACKGROUNDS = ['scene-morning.png', 'scene-noon-lake.png', 'scene-dusk-valley.png', 'scene-evening-sea.png', 'scene-snow-field.png']
+  .map(f => { const im = new Image(); im.src = 'assets/shared/backgrounds/' + f + '?v=1.135'; return im; });
+// 兼容旧引用：gameplayBackground 即第一关（清晨草地）。
+const gameplayBackground = SCENE_BACKGROUNDS[0];
 let gameplayBackgroundLoading;
 function loadGameplayBackground() {
   if (!gameplayBackgroundLoading) {
-    gameplayBackgroundLoading = new Promise((resolve, reject) => {
-      gameplayBackground.onload = resolve;
-      gameplayBackground.onerror = () => { gameplayBackgroundLoading = null; reject(new Error('对局背景加载失败')); };
-      gameplayBackground.src = 'assets/shared/backgrounds/lake-day-stage.png?v=1.55';
-    });
+    gameplayBackgroundLoading = Promise.all(SCENE_BACKGROUNDS.map(im => new Promise((resolve, reject) => {
+      im.onload = resolve;
+      im.onerror = () => { gameplayBackgroundLoading = null; reject(new Error('对局背景加载失败: ' + im.src)); };
+    }))).catch(e => { gameplayBackgroundLoading = null; throw e; });
   }
   return gameplayBackgroundLoading;
 }
@@ -4822,8 +4826,10 @@ const Game = {
     // 1.2 冠军表演期间接管整个画面：结算页此时是 dimmed（透明但占位），看到的正是这一层
     if (this.finale) { this.drawFinale(now); return; }
     // 背景就绪后直接绘制用户指定的正式湖景；仅加载前保留原场景作回退。
-    if (gameplayBackground.complete && gameplayBackground.naturalWidth) {
-      c.drawImage(gameplayBackground, 0, 0, CFG.W, CFG.H);
+    // 答题场景底图按当前关卡（sceneIndex）切换；底图未就绪时回退 canvas 场景绘制。
+    const sceneBg = SCENE_BACKGROUNDS[this.sceneIndex] || SCENE_BACKGROUNDS[0];
+    if (sceneBg.complete && sceneBg.naturalWidth) {
+      c.drawImage(sceneBg, 0, 0, CFG.W, CFG.H);
     } else {
     // 场景配色跟关卡走：清晨草地 → 正午湖畔 → 黄昏山谷 → 傍晚海边 → 雪后原野
     const sc = SCENES[this.sceneIndex] || SCENES[0];
