@@ -87,6 +87,7 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 #stage.quiz-active #quizPaper.entering,#stage.quiz-active #timeTrack.entering{animation:quiz-drawer-enter .36s cubic-bezier(.2,.72,.22,1) both}
 #stage.quiz-active .block.entering{animation:quiz-answer-enter .36s ease both}
 @keyframes quiz-drawer-enter{from{transform:translateY(-180px)}to{transform:translateY(0)}}
+@keyframes quiz-drawer-close{from{transform:translateY(0)}to{transform:translateY(-180px)}}
 @keyframes quiz-answer-enter{from{opacity:0;transform:translateX(-50%)}to{opacity:1;transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){#stage.quiz-active #quizPaper.entering,#stage.quiz-active #timeTrack.entering,#stage.quiz-active .block.entering{animation-duration:0.001ms}}
 /* 题目栏 */
@@ -1722,7 +1723,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.128',         // 总榜标题恢复官方横幅图层
+  VERSION: '1.130',         // 收题挂签守卫生命周期修正：修复S16期间重入跳题
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -3688,7 +3689,8 @@ const Game = {
     Wonder.clear();
     this.stopQuestionVoice();
     // 编排 V1.0：换题清除收题挂签与开题音乐残留（合匣态画面由 beginQuestionReveal 恢复）
-    this.closeCueShown = false;
+    // 注意：closeCueShown 在此不清除——S16 播放期间 state 仍为 SETTLE，重置会让 tick 立即重入挂签链跳题；
+    // 它由 beginQuestionReveal（下一题真正开始）复位。
     if (this.s17Audio) { try { this.s17Audio.pause(); } catch (_) {} this.s17Audio = null; }
     if (this.s16Audio) { try { this.s16Audio.pause(); } catch (_) {} this.s16Audio = null; }
     $('quizCue').hidden = true;
@@ -3968,6 +3970,9 @@ const Game = {
       this.clearIntro();                 // 顺手清掉上一关可能残留的卡 / 暗场 / 题干淡出
       this.sceneIndex = targetScene;     // 同一关内不会变
       // 编排 V1.0：题目准备阶段题板保持合上（上一题的合匣态延续显示），S16 播完才开始下抽
+      $('quizPaper').style.backgroundImage = "url('assets/shared/ui/question/v21-crate-closed.png')";
+      $('qStem').style.visibility = 'hidden';
+      $('timeTrack').style.visibility = 'hidden';
       if (this.s16Audio) { try { this.s16Audio.pause(); } catch (_) {} this.s16Audio = null; }
       const s16 = new Audio('assets/shared/audio/S16-New-Question.ogg');
       this.s16Audio = s16;
@@ -4121,8 +4126,11 @@ const Game = {
   },
   // 展题后允许作答；语音结束后才开始倒计时。
   beginQuestionReveal() {
-    // 编排 V1.0：题目开始前恢复题匣展开态（上一题的合匣态在此清除）
+    // 编排 V1.0：题目开始前恢复题匣展开态（上一题的合匣态在此清除，含收起动画残留），
+    // 并复位收题挂签守卫——下一题结束时挂签流程才能重新触发
+    this.closeCueShown = false;
     $('quizPaper').style.backgroundImage = '';
+    $('quizPaper').style.animation = '';
     $('quizCue').hidden = true;
     $('timeTrack').classList.remove('hidden');
     $('timeTrack').style.visibility = '';
@@ -4378,6 +4386,7 @@ const Game = {
   /* ---------- 本局结束：排名结算 ---------- */
   finish() {
     Wonder.clear();
+    this.closeCueShown = false;
     $('stage').classList.remove('quiz-active');
     this.state = 'RESULT';
     Sfx.stopTimerLoop();   // 整局结束兜底停走时声（正常已在 settle 停过）
@@ -4789,10 +4798,15 @@ const Game = {
     // 重放淡入动画
     cue.style.animation = 'none'; void cue.offsetWidth; cue.style.animation = '';
     if (!this.correctPos.length) this.s17Audio = GameAudio.effect('noCorrect') || null;
-    // 提示停留 800ms（期间 S17 持续），随后合匣完成并进入下一题准备
+    // 提示停留 800ms（期间 S17 持续），随后播放合匣动画（面板收回窗口）——
+    // 收回完成切合匣贴图，进入下一题准备；开题音效 S16 在合匣完成后才播放（nextRound 普通轮段）。
     this.gameTimeout(() => {
       if (this.s17Audio) { try { this.s17Audio.pause(); } catch (_) {} this.s17Audio = null; }
-      this.gameTimeout(() => { this.round++; this.nextRound(); }, 240);
+      paper.classList.remove('entering');
+      paper.style.animation = 'quiz-drawer-close .3s ease-in both';
+      this.gameTimeout(() => {
+        this.gameTimeout(() => { this.round++; this.nextRound(); }, 200);
+      }, 300);
     }, 800);
   },
 
