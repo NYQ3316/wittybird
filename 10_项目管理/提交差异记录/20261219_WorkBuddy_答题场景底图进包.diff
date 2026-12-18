@@ -1,0 +1,151 @@
+commit 2d3f2ce0d32d93c6604ecb187d07df16b3f633ad
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 03:35:49 2026 +0800
+
+    答题场景底图进包(v1.135)：5关各一张按关卡切换，秋日/天空入库备用
+    
+    - 素材：scene-morning/noon-lake/dusk-valley/evening-sea/snow-field/autumn-harvest/sky-arena.png x7 (1920x1080)；01/03/05取等高河流柔光定稿，其余原版
+    - 接线：SCENE_BACKGROUNDS数组与SCENES顺序对应，renderScene按sceneIndex(关卡轮换)切换绘制，底图未就绪回退canvas绘制；loadGameplayBackground全量预加载，gameplayBackground兼容引用=第一关
+    - scene-noon-lake替代lake-day-stage单图(旧图与quiz-clock等保留归储备)；秋日丰收(升学毕业)/天空竞答场(组队)入库备用待玩法接入
+    - 验证：构建页冒烟5张全部加载(1920x1080)+清晨草地渲染目检正确；VERSION 1.135
+
+ .../shared/backgrounds/scene-autumn-harvest.png"   | Bin 0 -> 1817119 bytes
+ .../shared/backgrounds/scene-dusk-valley.png"      | Bin 0 -> 1834804 bytes
+ .../shared/backgrounds/scene-evening-sea.png"      | Bin 0 -> 1755399 bytes
+ .../assets/shared/backgrounds/scene-morning.png"   | Bin 0 -> 1995201 bytes
+ .../assets/shared/backgrounds/scene-noon-lake.png" | Bin 0 -> 1907126 bytes
+ .../assets/shared/backgrounds/scene-sky-arena.png" | Bin 0 -> 1480697 bytes
+ .../shared/backgrounds/scene-snow-field.png"       | Bin 0 -> 1924977 bytes
+ "03_\344\273\243\347\240\201/src/index.html"       |  26 +++++++++++++--------
+ ...217\260\344\272\244\346\216\245\350\241\250.md" |  19 ++++++++++++++-
+ 9 files changed, 34 insertions(+), 11 deletions(-)
+commit 2d3f2ce0d32d93c6604ecb187d07df16b3f633ad
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 03:35:49 2026 +0800
+
+    答题场景底图进包(v1.135)：5关各一张按关卡切换，秋日/天空入库备用
+    
+    - 素材：scene-morning/noon-lake/dusk-valley/evening-sea/snow-field/autumn-harvest/sky-arena.png x7 (1920x1080)；01/03/05取等高河流柔光定稿，其余原版
+    - 接线：SCENE_BACKGROUNDS数组与SCENES顺序对应，renderScene按sceneIndex(关卡轮换)切换绘制，底图未就绪回退canvas绘制；loadGameplayBackground全量预加载，gameplayBackground兼容引用=第一关
+    - scene-noon-lake替代lake-day-stage单图(旧图与quiz-clock等保留归储备)；秋日丰收(升学毕业)/天空竞答场(组队)入库备用待玩法接入
+    - 验证：构建页冒烟5张全部加载(1920x1080)+清晨草地渲染目检正确；VERSION 1.135
+
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-autumn-harvest.png" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-autumn-harvest.png"
+new file mode 100644
+index 00000000..ae76027f
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-autumn-harvest.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-dusk-valley.png" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-dusk-valley.png"
+new file mode 100644
+index 00000000..72a4a468
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-dusk-valley.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-evening-sea.png" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-evening-sea.png"
+new file mode 100644
+index 00000000..e925ca8c
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-evening-sea.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-morning.png" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-morning.png"
+new file mode 100644
+index 00000000..8980ecb6
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-morning.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-noon-lake.png" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-noon-lake.png"
+new file mode 100644
+index 00000000..3ce6c404
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-noon-lake.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-sky-arena.png" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-sky-arena.png"
+new file mode 100644
+index 00000000..2df194eb
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-sky-arena.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-snow-field.png" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-snow-field.png"
+new file mode 100644
+index 00000000..7b1565dc
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/scene-snow-field.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 3f232c7c..ab313ba9 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1723,7 +1723,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.134',         // 挂签两态互斥语义注释固化
++  VERSION: '1.135',         // 答题场景底图进包：5 关各一张按关卡切换（秋日/天空入库备用）
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -1801,16 +1801,20 @@ const $ = id => document.getElementById(id);
+ const scene = $('scene');
+ let ctx = scene.getContext('2d');
+ const birdCtx = $('birdLayer').getContext('2d');
+-// 对局复用开场湖景原图；开始前确保图片加载完毕。
+-const gameplayBackground = new Image();
++// 对局答题场景底图（答题场景底图需求 V1.0）：5 关各一张，与 SCENES 顺序对应
++// （清晨草地/正午湖畔/黄昏山谷/傍晚海边/雪后原野）；秋日丰收（升学毕业考试）与
++// 天空竞答场（组队竞答）已入库备用，随各自玩法接入接线。
++const SCENE_BACKGROUNDS = ['scene-morning.png', 'scene-noon-lake.png', 'scene-dusk-valley.png', 'scene-evening-sea.png', 'scene-snow-field.png']
++  .map(f => { const im = new Image(); im.src = 'assets/shared/backgrounds/' + f + '?v=1.135'; return im; });
++// 兼容旧引用：gameplayBackground 即第一关（清晨草地）。
++const gameplayBackground = SCENE_BACKGROUNDS[0];
+ let gameplayBackgroundLoading;
+ function loadGameplayBackground() {
+   if (!gameplayBackgroundLoading) {
+-    gameplayBackgroundLoading = new Promise((resolve, reject) => {
+-      gameplayBackground.onload = resolve;
+-      gameplayBackground.onerror = () => { gameplayBackgroundLoading = null; reject(new Error('对局背景加载失败')); };
+-      gameplayBackground.src = 'assets/shared/backgrounds/lake-day-stage.png?v=1.55';
+-    });
++    gameplayBackgroundLoading = Promise.all(SCENE_BACKGROUNDS.map(im => new Promise((resolve, reject) => {
++      im.onload = resolve;
++      im.onerror = () => { gameplayBackgroundLoading = null; reject(new Error('对局背景加载失败: ' + im.src)); };
++    }))).catch(e => { gameplayBackgroundLoading = null; throw e; });
+   }
+   return gameplayBackgroundLoading;
+ }
+@@ -4822,8 +4826,10 @@ const Game = {
+     // 1.2 冠军表演期间接管整个画面：结算页此时是 dimmed（透明但占位），看到的正是这一层
+     if (this.finale) { this.drawFinale(now); return; }
+     // 背景就绪后直接绘制用户指定的正式湖景；仅加载前保留原场景作回退。
+-    if (gameplayBackground.complete && gameplayBackground.naturalWidth) {
+-      c.drawImage(gameplayBackground, 0, 0, CFG.W, CFG.H);
++    // 答题场景底图按当前关卡（sceneIndex）切换；底图未就绪时回退 canvas 场景绘制。
++    const sceneBg = SCENE_BACKGROUNDS[this.sceneIndex] || SCENE_BACKGROUNDS[0];
++    if (sceneBg.complete && sceneBg.naturalWidth) {
++      c.drawImage(sceneBg, 0, 0, CFG.W, CFG.H);
+     } else {
+     // 场景配色跟关卡走：清晨草地 → 正午湖畔 → 黄昏山谷 → 傍晚海边 → 雪后原野
+     const sc = SCENES[this.sceneIndex] || SCENES[0];
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index 21dd77f2..af840cb6 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -24,7 +24,15 @@
+ - 主线 33447d6c 合入总榜修复 e0c1bb14 和交接记录 d0f2fbdc。保留年级语音辅读、翻页箭头、题库音频、人数选择、选科箱子 V1.5、题图 V5、答题界面 V2.1 和总榜 V1.9 净景及公共按钮。
+ - 保留皮皮和乐乐登场构图修正，以及 5f0f2b82 将乐乐胜利跳跃从 72 帧换为 24 帧（1 秒）的改动。结算页缓存参数同步至 1.121。
+ - 按要求先发布，本轮未另跑测试。下列旧分支验证仅适用于当时的基线，不代表整合版验收结果。
+-## S16 单播 / 去 timeup / 挂签立即显示｜v1.131（本地开发，待发布核验）
++## 答题场景底图进包｜v1.135（本地开发，待发布核验）
++
++- 按《答题场景底图需求 V1.0》接入 7 张 1920×1080 场景底图（源：用户游戏场景目录；01/03/05 取等高河流柔光定稿，02/04/06/07 取原版）：清晨草地/正午湖畔/黄昏山谷/傍晚海边/雪后原野/秋日丰收湖畔/天空竞答场。
++- **知识抢答 5 关接线**：SCENE_BACKGROUNDS 5 张底图数组与 SCENES 顺序对应，renderScene 按 sceneIndex（关卡轮换）切换绘制，底图未就绪回退 canvas 场景绘制；loadGameplayBackground 改为全量预加载（兼容旧引用 gameplayBackground=第一关）。scene-noon-lake 替代原 lake-day-stage.png 单图（该图与 quiz-clock 等不再被引用，文件保留归储备）。
++- **入库备用**：scene-autumn-harvest（升学挑战毕业考试）、scene-sky-arena（组队竞答）随各自玩法接入时接线，本轮仅入库。
++- 验证：语法检查通过；构建页冒烟——SCENE_BACKGROUNDS 5 张全部加载（1920×1080）、清晨草地底图渲染目检正确。5 关逐关切换的实际画面、真机与线上待验。
++- 素材入库：`assets/shared/backgrounds/scene-*.png` ×7。改动文件：`index.html`（SCENE_BACKGROUNDS/加载器/renderScene/VERSION 1.135）。
++
++
+ 
+ - 用户实测反馈开题音效播两遍；并新增指令：倒计时结束音效不播、倒计时结束立即显示「题目结束/没有答案」挂签（不等判定完成）。
+ - **S16 双播根因**（调用栈实测）：S16 有两个播放点——v1.124 准备段 `beginRoundIntro`（新增）+ 既有 `beginQuestionReveal` REVEAL 处 `GameAudio.effect('question')`（音效映射表里 `question:'S16-New-Question.ogg'`，即 S16 本就作为出题音效接入过）。修复：删除 REVEAL 处旧播点，S16 仅由题目准备段播放（每题一次，实测 3 周期 3 实例、间隔 8.7s 题目节奏）。
+@@ -50,6 +58,15 @@
+ - 主角位置与撞科机制零改动。quiz-pipi-smirk 图不再被引用，文件保留。
+ - 验证：语法检查通过；bank:build 重建载荷后构建页无头完整对局——第一题截止后 A0 挂签/合匣/题干隐藏/旧提示不显示全过，换题后 S16 段实测 1806ms 恢复、第二题题匣回展开态；收题画面截图目检与 V2.1 增量包整屏效果图一致。S16/S17/S03 实际听感、全错轮 A1 实拍、挂签停留时长手感、真机待验。
+ 
++## S16 单播 / 去 timeup / 挂签立即显示｜v1.131（本地开发，待发布核验）
++
++- 用户实测反馈开题音效播两遍；并新增指令：倒计时结束音效不播、倒计时结束立即显示「题目结束/没有答案」挂签（不等判定完成）。
++- S16 双播根因（调用栈实测）：S16 有两个播放点——v1.124 准备段 beginRoundIntro（新增）+ 既有 beginQuestionReveal REVEAL 处 GameAudio.effect('question')（音效映射表里 question:'S16-New-Question.ogg'，即 S16 本就作为出题音效接入过）。修复：删除 REVEAL 处旧播点，S16 仅由题目准备段播放（每题一次，实测 3 周期 3 实例、间隔 8.7s 题目节奏）。
++- 去 timeup：settle 开头 GameAudio.effect('timeup') 移除（倒计时结束不再播提示音）。
++- 挂签立即显示：SETTLE 分支去掉 fallEnd（判定完成）等待条件——倒计时/两秒等待结束时立即 showCloseCue；判定与落定动画继续进行，不受影响。
++- 验证：构建页无头对局带调用栈追踪——S16 实例 3 个（3 题周期）全部来自 beginRoundIntro ← nextRound ← 挂签链，无双播；语法检查通过。听感与真机待验。
++- 改动文件：index.html（REVEAL 播点删除、timeup 删除、SETTLE 分支、VERSION 1.131）。
++
+ ## 收题合匣动画 + 跳题修复｜v1.129/v1.130（本地开发，待发布核验）
+ 
+ - 用户实测反馈：①题目结束题板不会收起；②未到下一题就播放开题音效；③默认第 2 题一定被跳过。三个问题同链：
