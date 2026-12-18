@@ -1,0 +1,70 @@
+commit d0f2fbdcafdf858a2223463c4601e71cf56645fd
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Fri Dec 18 21:44:34 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Fri Dec 18 21:44:34 2026 +0800
+
+    Record verified v1.115 assets and local v1.116 scorecard checks
+---
+ 03_代码/src/workbench/data.js           |  4 ++--
+ 03_代码/src/workbench/index.html        |  2 +-
+ 10_项目管理/游戏版本更新工作台交接表.md | 11 +++++++++++
+ 3 files changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/03_代码/src/workbench/data.js b/03_代码/src/workbench/data.js
+index e65b48b3..12c15c18 100644
+--- a/03_代码/src/workbench/data.js
++++ b/03_代码/src/workbench/data.js
+@@ -7,7 +7,7 @@ const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto
+ });
+ // 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
+ WORKBENCH_INVENTORY?.catch(() => {});
+-const LIVE_GAME = { version: '1.114', label: '网页 PC v1.114（待发布核验）', commit: '按 HTML 原型修正错题书签、年级侧页、局内木箱及结算演出与按钮', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
++const LIVE_GAME = { version: '1.115', label: '网页 PC v1.115（原站版本已核验）', commit: '8cb98e74 · 冠军演出换用 72 帧图集及 24fps 时序；动作校准待验', run: 'https://github.com/NYQ3316/wittybird/actions/runs/50303065660' };
+ const PROJECT_META = {
+   name: '跳跃答题体感游戏',
+   gameVersion: LIVE_GAME.version,
+@@ -110,7 +110,7 @@ const LIVE_LOBBY_UI = {
+   'PAGE-06': 'v1.96 对照 PAGE-06 动作引导原型调整空跳上冲至箱体中线、落地问号和命中判定；结果展示两秒后切游戏画面，优先加载当前人数的登场与待机，其余动作在开场期间加载。真实设备与线上时序待验。',
+   'PAGE-07': 'v1.114 按 V2.0 接入无字木箱、原位便笺、两组各六张碎木和圈叉，题干与答案按同一时钟入场；保留真实题库、读题与六秒答题规则。v1.113 无正确答案仅揭晓时播放 S17。',
+   'PAGE-19': 'v1.108 入场驶入距离 0px、时长 0ms，保留起始等待 350ms、登场错峰 200ms、3 秒登场动作和齐跳；席位坐标不变。线上动态待核验。',
+-  'PAGE-11': 'v1.114 采用 V1.8.1 锦旗、头像与分数分段显示，补落地波纹、彩纸与转场。总榜两张按钮分别为 368×122、318×122，返回选中时再来一局变灰。',
++  'PAGE-11': 'v1.116 本地修复：总榜按玩家 ID 复用局内登场与待机帧，单卡缺帧保留有效画面。v1.115 四色胜利及鼓掌共 8 张图集，每组 72 帧、24fps；镜头、影子和石环仍待实画校准。v1.114 采用 V1.8.1 锦旗、头像与分数分段显示，补落地波纹、彩纸与转场。总榜两张按钮分别为 368×122、318×122，返回选中时再来一局变灰。',
+   'PAGE-17': 'v1.21 代码使用正式 PNG 三段数字卡；独立选择 6／12／23 级，默认 12 级；未接冲顶对局，线上验收待完成。'
+ };
+ 
+diff --git a/03_代码/src/workbench/index.html b/03_代码/src/workbench/index.html
+index 7b8c7f63..5441bb7a 100644
+--- a/03_代码/src/workbench/index.html
++++ b/03_代码/src/workbench/index.html
+@@ -79,7 +79,7 @@
+ 
+     <footer class="footer"><span>数据来源：03_代码/src/workbench/data.js</span><span>状态变更请修改数据文件并提交 Git</span></footer>
+   </main>
+-  <script src="./data.js?v=0.2.46"></script>
++  <script src="./data.js?v=0.2.47"></script>
+   <script src="./resource-data.js?v=0.2.32"></script>
+   <script src="./resource-view.js?v=0.2.30"></script>
+   <script type="module" src="./bank-manager.mjs"></script>
+diff --git a/10_项目管理/游戏版本更新工作台交接表.md b/10_项目管理/游戏版本更新工作台交接表.md
+index ce2989d6..c56aca5a 100644
+--- a/10_项目管理/游戏版本更新工作台交接表.md
++++ b/10_项目管理/游戏版本更新工作台交接表.md
+@@ -19,6 +19,17 @@
+ | 资源盘点 | 已上线局部依赖细分，历史状态未批量改写 | 完善其余依赖细分及回归，依据证据逐项复核待确认资源 |
+ 
+ 
++## 总榜角色显示｜v1.116（基线 8cb98e74，游戏提交 e0c1bb14，未发布）
++
++- PAGE-11 总榜按玩家 ID 复用当前对局已加载的登场与待机帧，不再整批重载四人共 398 张图片。首帧不可用时保留内嵌立绘，缺帧时各卡独立保留上一帧。保留按钮、人物横坐标及原始帧，不改 PAGE-06。
++- 隔离浏览器：v1.116 直达总榜，四张卡均有角色像素，默认再来一局、右键选返回；保留宿主节点复测采样空白 0、异常 0。另一隔离对局用 v1.114 正式题库跑到第 12 题结算，不能视作 v1.116 原站端到端验收。
++- 本地自动回归：角色及玩法 54、音效 12、组队 21、错题 6、题库 38、盘点 8 项通过，素材引用检查通过。新增运行态检查覆盖错序排名、单卡缺帧、3 秒切换待机和离场停止。旧版破图的具体触发条件未复现，不把整批加载失败等同于已确认唯一根因。
++
++## 24fps 冠军演出｜v1.115（8cb98e74，原站已核验）
++
++- [部署 50303065660](https://github.com/NYQ3316/wittybird/actions/runs/50303065660) 成功，原站返回 1.115；八张胜利／鼓掌图集及动作参数逐字节匹配。四角色九类动作共 1437 帧；八组结算参数均为 72 帧、24fps、12 行。前序 e3a6bf70 对应 v1.114（部署 50297765853），非 v1.113；原站已看过错题书签和三年级学科面板。
++- 依 261218 交接保留待验：乐乐胜利跳跃 72 帧、聪聪待机 34 帧，闹闹登场及失落待机，镜头／影子／石环、皮皮定格、各动作缩放及深浅底细节。未合并备份分支，未擅改动作时长或比例。
++
+ ## 四页原型对齐｜v1.114（基线 88ca0a2b，游戏提交 9a2d0bd1）
+ 
+ - 发布前检查：角色与玩法 53、音效 12、组队 21、错题 6、题库 38、盘点 8 项通过；资源路径检查通过。原站部署和视觉核验另记。

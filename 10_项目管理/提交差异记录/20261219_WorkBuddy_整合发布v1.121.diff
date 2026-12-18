@@ -1,0 +1,240 @@
+commit eca982c22a4a0aa60b955b6e9f21f625cc41efef
+Merge: 33447d6c d0f2fbdc
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Sat Dec 19 00:18:30 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Sat Dec 19 00:18:30 2026 +0800
+
+    发布 v1.121：整合并行任务，总榜复用局内角色帧并逐卡保留有效画面
+---
+ 03_代码/src/index.html                  | 12 +++++++--
+ 03_代码/src/ui/quiz-settlement.html     | 45 ++++++++++++++++++++-------------
+ 03_代码/src/workbench/data.js           | 14 +++++-----
+ 03_代码/src/workbench/index.html        |  2 +-
+ 06_测试/验收脚本/bird-gameplay.test.cjs | 29 +++++++++++++++++++--
+ 10_项目管理/游戏版本更新工作台交接表.md | 16 ++++++++++++
+ 6 files changed, 88 insertions(+), 30 deletions(-)
+
+diff --git a/03_代码/src/index.html b/03_代码/src/index.html
+index 5392512f..91881494 100644
+--- a/03_代码/src/index.html
++++ b/03_代码/src/index.html
+@@ -1720,7 +1720,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.120',         // PAGE-07 顶栏白字、题匣与计时对齐V2.1评审稿、圈叉钉箱面
++  VERSION: '1.121',         // 整合 v1.120 主线与总榜角色缓存修复
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -4383,7 +4383,7 @@ const Game = {
+       $('result').style.display = 'none';
+       const frame = $('quizSettlement');
+       frame.hidden = false;
+-      frame.src = './ui/quiz-settlement.html?v=1.117';
++      frame.src = './ui/quiz-settlement.html?v=1.121';
+       return;
+     }
+     this.startFinale(order);
+@@ -5005,6 +5005,14 @@ const Game = {
+   }
+ };
+ 
++/* 成绩卡按玩家 ID 取本局缓存，不把榜单排序当成席位。 */
++window.quizBoardFrame = (id, elapsed) => {
++  if (!Number.isInteger(id) || id < 1 || id > Game.P || Game.state !== 'RESULT') return null;
++  return elapsed < 3000
++    ? BirdSequences.frame('entrance', elapsed, false, id - 1)
++    : BirdSequences.frame('idle', elapsed - 3000, true, id - 1);
++};
++
+ /* 启动 */
+ Game.init();
+ </script>
+diff --git a/03_代码/src/ui/quiz-settlement.html b/03_代码/src/ui/quiz-settlement.html
+index 0fd3f34f..6ce5e846 100644
+--- a/03_代码/src/ui/quiz-settlement.html
++++ b/03_代码/src/ui/quiz-settlement.html
+@@ -743,26 +743,35 @@ function flowers(value,unit){
+ function rankStamp(rank){return `${rank}${({1:'st',2:'nd',3:'rd'})[rank]??'th'}`;}
+ // 排名卡使用各席位正式登场帧，完整播放后切换该角色待机。
+ function playBoardBirds(root){
+-  const birds=[...root.querySelectorAll('.rank-card')].map(card=>({img:card.querySelector('.rank-card-bird'),id:Number(card.dataset.player)}));
+-  const roles=['naonao','pipi','congcong','lele'];
+-  const urls=(id,action,count)=>Array.from({length:count},(_,i)=>
+-    new URL(`../assets/characters/${roles[id-1]}-sequences/${action}/frame_${String(i).padStart(4,'0')}.png`,location.href).href);
+-  Promise.all(birds.map(async bird=>{
+-    bird.entrance=urls(bird.id,'entrance',72);bird.idle=urls(bird.id,'idle',[26,24,34,26][bird.id-1]);
+-    await Promise.all([...bird.entrance,...bird.idle].map(src=>new Promise((resolve,reject)=>{
+-      const image=new Image();image.onload=resolve;image.onerror=()=>reject(new Error(src));image.src=src;
+-    })));
+-  })).then(()=>{
++  // 同源正式对局已加载登场与待机帧。独立预览没有宿主时保留各自的内嵌立绘。
++  if(parent===window||typeof parent.quizBoardFrame!=='function')return;
++  const birds=[...root.querySelectorAll('.rank-card')].map(card=>{
++    const still=card.querySelector('.rank-card-bird'),canvas=document.createElement('canvas');
++    canvas.width=canvas.height=256;canvas.className=still.className;canvas.setAttribute('aria-hidden','true');
++    return {id:Number(card.dataset.player),still,canvas,ctx:canvas.getContext('2d'),last:null};
++  });
++  const start=performance.now();
++  function tick(now){
+     if(!root.isConnected)return;
+-    const start=performance.now();
+-    function tick(now){
+-      if(!root.isConnected)return;
+-      const elapsed=Math.max(0,now-start),frame=Math.floor(elapsed*24/1000);
+-      for(const bird of birds){const src=frame<72?bird.entrance[frame]:bird.idle[(frame-72)%bird.idle.length];if(bird.img.src!==src)bird.img.src=src;}
+-      requestAnimationFrame(tick);
++    const elapsed=reduce?3000:Math.max(0,now-start);
++    for(const b of birds){
++      if(!b.ctx)continue;
++      try{
++        const image=parent.quizBoardFrame(b.id,elapsed);
++        if(!image?.complete||!image.naturalWidth||image===b.last)continue;
++        // copy 同时替换透明区，下一帧未就绪时不先清空上一帧。
++        b.ctx.globalCompositeOperation='copy';
++        b.ctx.drawImage(image,0,0,b.canvas.width,b.canvas.height);
++        if(!b.last)b.still.replaceWith(b.canvas);
++        b.last=image;
++      }catch(error){
++        if(!b.warned)console.warn('总榜角色保留有效画面',b.id,error);
++        b.warned=true;
++      }
+     }
+-    requestAnimationFrame(tick);
+-  }).catch(error=>console.error('成绩页角色动画加载失败',error));
++    if(!reduce)requestAnimationFrame(tick);
++  }
++  tick(start);
+ }
+ function boardMarkup(s){
+   const unit=Math.max(10,Math.floor(s.rows[0].score/10));
+diff --git a/03_代码/src/workbench/data.js b/03_代码/src/workbench/data.js
+index e65b48b3..1fb8df42 100644
+--- a/03_代码/src/workbench/data.js
++++ b/03_代码/src/workbench/data.js
+@@ -7,7 +7,7 @@ const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto
+ });
+ // 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
+ WORKBENCH_INVENTORY?.catch(() => {});
+-const LIVE_GAME = { version: '1.114', label: '网页 PC v1.114（待发布核验）', commit: '按 HTML 原型修正错题书签、年级侧页、局内木箱及结算演出与按钮', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
++const LIVE_GAME = { version: '1.121', label: '网页 PC v1.121（待原站核验）', commit: '整合 v1.120 主线与总榜角色缓存修复，保留 V1.9 净景及公共按钮', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+ const PROJECT_META = {
+   name: '跳跃答题体感游戏',
+   gameVersion: LIVE_GAME.version,
+@@ -95,7 +95,7 @@ const UI_ANIMATION_CUES = {
+ const UI_PAGE_COMPONENT_NOTES = {
+   'PAGE-01': '选中入口底框抬高，切换时旧入口复位；从首个配置环节返回时恢复原焦点。主界面支持返回开场封面并保留配置。',
+   'PAGE-02': '局前选项区分未选中、聚焦、已确认三种状态，其他配置页复用。',
+-  'PAGE-07': 'C1 题匣、计时细轨、答案砖、玩家头像积分牌与撞击飘分随对局页维护；题号留在题干；顶部原有年级科目栏在题号调试开关开启时追加教学月份，未配置显示未知，关闭时仍保留年级和科目。',
++  'PAGE-07': 'C1 题匣、计时细轨、答案砖、玩家头像积分牌与撞击飘分随对局页维护；题号留在题干；顶部年级科目栏只显示年级和科目，不追加调试月份。',
+   'PAGE-09': '在原位置显示队伍标识、救援进度与门槛，区分在场、待救援和下一题待回归。待救援者不生成可作答方块；决胜阶段保留标识，并区分掉落与进攻伤害。',
+   'PAGE-10': '左右两项答案；跳跃提交一次，超时反馈不撞砖；毕业考试共用此选答口径。'
+ };
+@@ -104,13 +104,13 @@ const UI_PAGE_COMPONENT_NOTES = {
+ const LIVE_LOBBY_UI = {
+   'PAGE-01': 'v1.114 恢复错题书签中心定位，待机和选中纸面按实际数量适配文字。v1.107 使用校园舞台及弧面一体台素材，入口从左至右为组队竞答、知识抢答、升学挑战、错题回顾；错题数按本机有效记录同步书签与纸面状态。v1.106 替换有声启动视频，登录页播放 B01；线上动态待验。',
+   'PAGE-02': 'v1.33 使用正式 PNG 数字卡；12／24／36／60 题，默认 24 题。',
+-  'PAGE-03': 'v1.114 按 V1.9 六个画面直接切换，选中卡 334×536，待机卡 260×362；学科侧页 211×422，题库不同时按实际科目装配。',
+-  'PAGE-04': '知识抢答选择 2～4 人，默认 4 人；原冲顶入口已由错题回顾替代。',
++  'PAGE-03': 'v1.116 在 V1.9 年级卡下增加语音辅读开关，并补齐左右翻页箭头。1～2 年级默认开启，3～6 年级默认关闭。选中卡 334×536，待机卡 260×362；学科侧页 211×422，按实际科目装配。',
++  'PAGE-04': 'v1.119 接入湖蓝圆角牌整屏图及选择热区，知识抢答可选择 2～4 人。',
+   'PAGE-05': 'v1.90 取景框内叠加模拟画面、举手剪影填充及准备角色；Q／R／U／P 模拟入场、重复按键撤销，满色停留后锁定。知识抢答全员准备后进入选科或重开对局；真实摄像、人体追踪及抱臂识别未接入。',
+-  'PAGE-06': 'v1.96 对照 PAGE-06 动作引导原型调整空跳上冲至箱体中线、落地问号和命中判定；结果展示两秒后切游戏画面，优先加载当前人数的登场与待机，其余动作在开场期间加载。真实设备与线上时序待验。',
+-  'PAGE-07': 'v1.114 按 V2.0 接入无字木箱、原位便笺、两组各六张碎木和圈叉，题干与答案按同一时钟入场；保留真实题库、读题与六秒答题规则。v1.113 无正确答案仅揭晓时播放 S17。',
++  'PAGE-06': 'v1.118 接入 V1.5 常态与照亮态选科箱，中央箱用蓝色纸袋。保留跳跃判定和选科引导；结果展示两秒后切游戏画面，优先加载当前人数的登场与待机。',
++  'PAGE-07': 'v1.120 按 V2.1 对齐顶栏白字、题匣与计时条，圈叉定位到箱面。采用 V5 题图，保留 V2.0 木箱、便笺与碎木，题干与答案按同一时钟入场；保留真实题库、读题与六秒答题规则。无正确答案仅揭晓时播放 S17。',
+   'PAGE-19': 'v1.108 入场驶入距离 0px、时长 0ms，保留起始等待 350ms、登场错峰 200ms、3 秒登场动作和齐跳；席位坐标不变。线上动态待核验。',
+-  'PAGE-11': 'v1.114 采用 V1.8.1 锦旗、头像与分数分段显示，补落地波纹、彩纸与转场。总榜两张按钮分别为 368×122、318×122，返回选中时再来一局变灰。',
++  'PAGE-11': 'v1.121 总榜按玩家 ID 复用局内登场与待机帧，单卡缺帧保留有效画面。沿用 v1.117 的 V1.9 净景和两张 368×148 公共按钮，默认选中再来一局。冠军演出采用 8 张胜利及鼓掌图集，每组 72 帧、24fps；镜头、影子和石环仍待实画校准。',
+   'PAGE-17': 'v1.21 代码使用正式 PNG 三段数字卡；独立选择 6／12／23 级，默认 12 级；未接冲顶对局，线上验收待完成。'
+ };
+ 
+diff --git a/03_代码/src/workbench/index.html b/03_代码/src/workbench/index.html
+index 7b8c7f63..0fed70d8 100644
+--- a/03_代码/src/workbench/index.html
++++ b/03_代码/src/workbench/index.html
+@@ -79,7 +79,7 @@
+ 
+     <footer class="footer"><span>数据来源：03_代码/src/workbench/data.js</span><span>状态变更请修改数据文件并提交 Git</span></footer>
+   </main>
+-  <script src="./data.js?v=0.2.46"></script>
++  <script src="./data.js?v=0.2.48"></script>
+   <script src="./resource-data.js?v=0.2.32"></script>
+   <script src="./resource-view.js?v=0.2.30"></script>
+   <script type="module" src="./bank-manager.mjs"></script>
+diff --git a/06_测试/验收脚本/bird-gameplay.test.cjs b/06_测试/验收脚本/bird-gameplay.test.cjs
+index cefdf393..c41bfacf 100644
+--- a/06_测试/验收脚本/bird-gameplay.test.cjs
++++ b/06_测试/验收脚本/bird-gameplay.test.cjs
+@@ -177,8 +177,33 @@ test('结算总榜按 V1.8.1 使用两张原比例按钮，返回选中时再来
+   assert.match(html,/btn\.onfocus=\(\)=>choose\(btn\)/);
+   assert.match(html,/choose\(buttons\[0\]\);buttons\[0\]\.focus/);
+   assert.match(html,/playBoardBirds\(layer\.firstElementChild\)/);
+-  assert.match(html,/frame<72\?bird\.entrance\[frame\]:bird\.idle\[\(frame-72\)%bird\.idle\.length\]/);
+-  assert.match(html,/frame=Math\.floor\(elapsed\*24\/1000\)/);
++});
++
++test('总榜直接绘制本局缓存：名次不改变角色、单帧失败保留画面、离场停止',async()=>{
++  const dir=path.resolve(__dirname,'../../03_代码/src/ui');
++  const html=fs.readFileSync(path.join(dir,'quiz-settlement.html'),'utf8');
++  const play=html.slice(html.indexOf('function playBoardBirds('),html.indexOf('function boardMarkup('));
++  const host=source.match(/window\.quizBoardFrame = [\s\S]*?\n\};/)[0];
++  let loads=0,raf;
++  class Image { set src(url){loads++;this.url=url;this.naturalWidth=256;this.complete=true;queueMicrotask(()=>this.onload());} }
++  const parent={},Game={P:4,state:'RESULT'};
++  const api=vm.runInNewContext(fs.readFileSync(path.join(dir,'bird-sequences.js'),'utf8')+'\n'+host+'\nBirdSequences',{Image,window:parent,Game,setTimeout,clearTimeout});
++  await api.loadOpening(4);assert.equal(loads,398);
++  const cards=[2,4,1,3].map(id=>({dataset:{player:id},querySelector(){return {className:'rank-card-bird',replaceWith:canvas=>this.canvas=canvas};}}));
++  const root={isConnected:true,querySelectorAll:()=>cards};
++  const context={parent,window:{},performance:{now:()=>0},console:{warn(){}},reduce:false,requestAnimationFrame:fn=>raf=fn,
++    document:{createElement:()=>({setAttribute(){},getContext(){return {drawImage:img=>this.url=img.url};}})}};
++  const frame=parent.quizBoardFrame;
++  parent.quizBoardFrame=(id,t)=>{if(id===4&&t===0)return null;if(id===1&&t===42)throw Error('missing');return frame(id,t);};
++  vm.runInNewContext(play+';playBoardBirds',context)(root);
++  assert.ok(!cards[1].canvas);assert.match(cards[0].canvas.url,/pipi-sequences\/entrance\/frame_0000/);
++  raf(42);assert.match(cards[2].canvas.url,/naonao-sequences\/entrance\/frame_0000/);
++  assert.match(cards[1].canvas.url,/lele-sequences\/entrance\/frame_0001/);
++  raf(2999);for(const c of cards)assert.match(c.canvas.url,/entrance\/frame_0071/);
++  raf(3000);for(const c of cards)assert.match(c.canvas.url,/idle\/frame_0000/);
++  raf(4000);for(const [i,n] of [0,24,24,24].entries())assert.ok(cards[i].canvas.url.endsWith(`idle/frame_${String(n).padStart(4,'0')}.png`));
++  assert.equal(loads,398);const next=raf;root.isConnected=false;raf=null;next(4100);assert.equal(raf,null);
++  Game.state='MENU';assert.equal(frame(1,0),null);
+ });
+ 
+ test('结算同分占位、冠军队列固定并播放完才上榜',()=>{
+diff --git a/10_项目管理/游戏版本更新工作台交接表.md b/10_项目管理/游戏版本更新工作台交接表.md
+index 13a92d2a..a98af087 100644
+--- a/10_项目管理/游戏版本更新工作台交接表.md
++++ b/10_项目管理/游戏版本更新工作台交接表.md
+@@ -19,6 +19,11 @@
+ | 资源盘点 | 已上线局部依赖细分，历史状态未批量改写 | 完善其余依赖细分及回归，依据证据逐项复核待确认资源 |
+ 
+ 
++## 并行任务整合｜v1.121（待原站核验）
++
++- 主线 33447d6c 合入总榜修复 e0c1bb14 和交接记录 d0f2fbdc。保留年级语音辅读、翻页箭头、题库音频、人数选择、选科箱子 V1.5、题图 V5、答题界面 V2.1 和总榜 V1.9 净景及公共按钮。
++- 保留皮皮和乐乐登场构图修正，以及 5f0f2b82 将乐乐胜利跳跃从 72 帧换为 24 帧（1 秒）的改动。结算页缓存参数同步至 1.121。
++- 按要求先发布，本轮未另跑测试。下列旧分支验证仅适用于当时的基线，不代表整合版验收结果。
+ ## PAGE-07 顶栏/题匣/计时对齐 V2.1 评审稿｜v1.120（本地开发，待发布核验）
+ 
+ - 用户实测反馈三项视觉问题（顶栏文字颜色字号不规范、计时条位置未对齐、圈叉位置存疑），排查确认：v1.110 换装的 v2 素材（深蓝顶条 v2-drawer）没有连同配套布局几何接入——顶栏文字仍是旧奶油底时代的深灰蓝 #40586b（深蓝底上不可读）、题匣仍是旧 781×172 几何（v2-panel 全出血图与之错位）、计时条 y146 相对旧题板。基准以用户指定的 `PAGE-07·收题提示·动态评审_V2.1.html` 为准（深蓝顶条+白字为其确认视觉）。
+@@ -55,6 +60,17 @@
+ - 改动文件：`index.html`（CFG.VERSION 1.116、Lobby 语音暂存/门控/按键）、`ui/lake-lobby.js`（grade 页附加层与 gradeChrome）、`ui/lake-lobby.css`（箭头与开关定位）、`ui/team-competition.html`（voice 门控）。
+ - 验证：三文件语法检查通过；无头浏览器功能冒烟通过（默认态 1～2 开 3～6 关、上下反转、切年级不误触、按年级暂存恢复、确认提交 voice、窗口两端箭头显隐、开关随焦点卡移动等 16 项断言）。标题文字、真实浏览器视觉、音频实际播放与线上状态待核验；冒烟环境题库未注入（BANK=0），学科侧页显示未在冒烟中覆盖。
+ 
++## 总榜角色显示｜v1.121 合入（基线 8cb98e74，游戏提交 e0c1bb14，原分支候选号 v1.116，非主线 v1.116）
++
++- PAGE-11 总榜按玩家 ID 复用当前对局已加载的登场与待机帧，不再整批重载四人共 398 张图片。首帧不可用时保留内嵌立绘，缺帧时各卡独立保留上一帧。保留按钮、人物横坐标及原始帧，不改 PAGE-06。
++- 隔离浏览器：v1.116 直达总榜，四张卡均有角色像素，默认再来一局、右键选返回；保留宿主节点复测采样空白 0、异常 0。另一隔离对局用 v1.114 正式题库跑到第 12 题结算，不能视作 v1.116 原站端到端验收。
++- 本地自动回归：角色及玩法 54、音效 12、组队 21、错题 6、题库 38、盘点 8 项通过，素材引用检查通过。新增运行态检查覆盖错序排名、单卡缺帧、3 秒切换待机和离场停止。旧版破图的具体触发条件未复现，不把整批加载失败等同于已确认唯一根因。
++
++## 24fps 冠军演出｜v1.115（8cb98e74，原站已核验）
++
++- [部署 50303065660](https://github.com/NYQ3316/wittybird/actions/runs/50303065660) 成功，原站返回 1.115；八张胜利／鼓掌图集及动作参数逐字节匹配。四角色九类动作共 1437 帧；八组结算参数均为 72 帧、24fps、12 行。前序 e3a6bf70 对应 v1.114（部署 50297765853），非 v1.113；原站已看过错题书签和三年级学科面板。
++- 依 261218 交接保留待验：乐乐胜利跳跃 72 帧、聪聪待机 34 帧，闹闹登场及失落待机，镜头／影子／石环、皮皮定格、各动作缩放及深浅底细节。未合并备份分支，未擅改动作时长或比例。
++
+ ## 四页原型对齐｜v1.114（基线 88ca0a2b，游戏提交 9a2d0bd1）
+ 
+ - 发布前检查：角色与玩法 53、音效 12、组队 21、错题 6、题库 38、盘点 8 项通过；资源路径检查通过。原站部署和视觉核验另记。

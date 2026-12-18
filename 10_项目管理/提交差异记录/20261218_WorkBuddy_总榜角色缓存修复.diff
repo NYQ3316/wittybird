@@ -1,0 +1,148 @@
+commit e0c1bb1485edeffef5aa9b5afd4a8480a8d6d9ea
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Fri Dec 18 21:35:22 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Fri Dec 18 21:35:22 2026 +0800
+
+    Reuse gameplay frames on scorecards and isolate missing frames per player
+---
+ 03_代码/src/index.html                  | 12 +++++++--
+ 03_代码/src/ui/quiz-settlement.html     | 45 ++++++++++++++++++++-------------
+ 06_测试/验收脚本/bird-gameplay.test.cjs | 29 +++++++++++++++++++--
+ 3 files changed, 64 insertions(+), 22 deletions(-)
+
+diff --git a/03_代码/src/index.html b/03_代码/src/index.html
+index 0cf0ebb7..a5f1174b 100644
+--- a/03_代码/src/index.html
++++ b/03_代码/src/index.html
+@@ -1721,7 +1721,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.115',         // PAGE-01、03、07、11 原型对齐
++  VERSION: '1.116',         // 结算总榜复用局内角色帧
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -4360,7 +4360,7 @@ const Game = {
+       $('result').style.display = 'none';
+       const frame = $('quizSettlement');
+       frame.hidden = false;
+-      frame.src = './ui/quiz-settlement.html?v=1.115';
++      frame.src = './ui/quiz-settlement.html?v=1.116';
+       return;
+     }
+     this.startFinale(order);
+@@ -4982,6 +4982,14 @@ const Game = {
+   }
+ };
+ 
++/* 成绩卡按玩家 ID 取本局缓存，不把榜单排序当成席位。 */
++window.quizBoardFrame = (id, elapsed) => {
++  if (!Number.isInteger(id) || id < 1 || id > Game.P || Game.state !== 'RESULT') return null;
++  return elapsed < 3000
++    ? BirdSequences.frame('entrance', elapsed, false, id - 1)
++    : BirdSequences.frame('idle', elapsed - 3000, true, id - 1);
++};
++
+ /* 启动 */
+ Game.init();
+ </script>
+diff --git a/03_代码/src/ui/quiz-settlement.html b/03_代码/src/ui/quiz-settlement.html
+index 3a7bf080..6c34bb57 100644
+--- a/03_代码/src/ui/quiz-settlement.html
++++ b/03_代码/src/ui/quiz-settlement.html
+@@ -743,26 +743,35 @@ function flowers(value,unit){
+ function rankStamp(rank){return `${rank}${({1:'st',2:'nd',3:'rd'})[rank]??'th'}`;}
+ // 排名卡使用各席位正式登场帧，完整播放后切换该角色待机。
+ function playBoardBirds(root){
+-  const birds=[...root.querySelectorAll('.rank-card')].map(card=>({img:card.querySelector('.rank-card-bird'),id:Number(card.dataset.player)}));
+-  const roles=['naonao','pipi','congcong','lele'];
+-  const urls=(id,action,count)=>Array.from({length:count},(_,i)=>
+-    new URL(`../assets/characters/${roles[id-1]}-sequences/${action}/frame_${String(i).padStart(4,'0')}.png`,location.href).href);
+-  Promise.all(birds.map(async bird=>{
+-    bird.entrance=urls(bird.id,'entrance',72);bird.idle=urls(bird.id,'idle',[26,24,34,26][bird.id-1]);
+-    await Promise.all([...bird.entrance,...bird.idle].map(src=>new Promise((resolve,reject)=>{
+-      const image=new Image();image.onload=resolve;image.onerror=()=>reject(new Error(src));image.src=src;
+-    })));
+-  })).then(()=>{
++  // 同源正式对局已加载登场与待机帧。独立预览没有宿主时保留各自的内嵌立绘。
++  if(parent===window||typeof parent.quizBoardFrame!=='function')return;
++  const birds=[...root.querySelectorAll('.rank-card')].map(card=>{
++    const still=card.querySelector('.rank-card-bird'),canvas=document.createElement('canvas');
++    canvas.width=canvas.height=256;canvas.className=still.className;canvas.setAttribute('aria-hidden','true');
++    return {id:Number(card.dataset.player),still,canvas,ctx:canvas.getContext('2d'),last:null};
++  });
++  const start=performance.now();
++  function tick(now){
+     if(!root.isConnected)return;
+-    const start=performance.now();
+-    function tick(now){
+-      if(!root.isConnected)return;
+-      const elapsed=Math.max(0,now-start),frame=Math.floor(elapsed*24/1000);
+-      for(const bird of birds){const src=frame<72?bird.entrance[frame]:bird.idle[(frame-72)%bird.idle.length];if(bird.img.src!==src)bird.img.src=src;}
+-      requestAnimationFrame(tick);
++    const elapsed=reduce?3000:Math.max(0,now-start);
++    for(const b of birds){
++      if(!b.ctx)continue;
++      try{
++        const image=parent.quizBoardFrame(b.id,elapsed);
++        if(!image?.complete||!image.naturalWidth||image===b.last)continue;
++        // copy 同时替换透明区，下一帧未就绪时不先清空上一帧。
++        b.ctx.globalCompositeOperation='copy';
++        b.ctx.drawImage(image,0,0,b.canvas.width,b.canvas.height);
++        if(!b.last)b.still.replaceWith(b.canvas);
++        b.last=image;
++      }catch(error){
++        if(!b.warned)console.warn('总榜角色保留有效画面',b.id,error);
++        b.warned=true;
++      }
+     }
+-    requestAnimationFrame(tick);
+-  }).catch(error=>console.error('成绩页角色动画加载失败',error));
++    if(!reduce)requestAnimationFrame(tick);
++  }
++  tick(start);
+ }
+ function boardMarkup(s){
+   const unit=Math.max(10,Math.floor(s.rows[0].score/10));
+diff --git a/06_测试/验收脚本/bird-gameplay.test.cjs b/06_测试/验收脚本/bird-gameplay.test.cjs
+index cefdf393..c41bfacf 100644
+--- a/06_测试/验收脚本/bird-gameplay.test.cjs
++++ b/06_测试/验收脚本/bird-gameplay.test.cjs
+@@ -177,8 +177,33 @@ test('结算总榜按 V1.8.1 使用两张原比例按钮，返回选中时再来
+   assert.match(html,/btn\.onfocus=\(\)=>choose\(btn\)/);
+   assert.match(html,/choose\(buttons\[0\]\);buttons\[0\]\.focus/);
+   assert.match(html,/playBoardBirds\(layer\.firstElementChild\)/);
+-  assert.match(html,/frame<72\?bird\.entrance\[frame\]:bird\.idle\[\(frame-72\)%bird\.idle\.length\]/);
+-  assert.match(html,/frame=Math\.floor\(elapsed\*24\/1000\)/);
++});
++
++test('总榜直接绘制本局缓存：名次不改变角色、单帧失败保留画面、离场停止',async()=>{
++  const dir=path.resolve(__dirname,'../../03_代码/src/ui');
++  const html=fs.readFileSync(path.join(dir,'quiz-settlement.html'),'utf8');
++  const play=html.slice(html.indexOf('function playBoardBirds('),html.indexOf('function boardMarkup('));
++  const host=source.match(/window\.quizBoardFrame = [\s\S]*?\n\};/)[0];
++  let loads=0,raf;
++  class Image { set src(url){loads++;this.url=url;this.naturalWidth=256;this.complete=true;queueMicrotask(()=>this.onload());} }
++  const parent={},Game={P:4,state:'RESULT'};
++  const api=vm.runInNewContext(fs.readFileSync(path.join(dir,'bird-sequences.js'),'utf8')+'\n'+host+'\nBirdSequences',{Image,window:parent,Game,setTimeout,clearTimeout});
++  await api.loadOpening(4);assert.equal(loads,398);
++  const cards=[2,4,1,3].map(id=>({dataset:{player:id},querySelector(){return {className:'rank-card-bird',replaceWith:canvas=>this.canvas=canvas};}}));
++  const root={isConnected:true,querySelectorAll:()=>cards};
++  const context={parent,window:{},performance:{now:()=>0},console:{warn(){}},reduce:false,requestAnimationFrame:fn=>raf=fn,
++    document:{createElement:()=>({setAttribute(){},getContext(){return {drawImage:img=>this.url=img.url};}})}};
++  const frame=parent.quizBoardFrame;
++  parent.quizBoardFrame=(id,t)=>{if(id===4&&t===0)return null;if(id===1&&t===42)throw Error('missing');return frame(id,t);};
++  vm.runInNewContext(play+';playBoardBirds',context)(root);
++  assert.ok(!cards[1].canvas);assert.match(cards[0].canvas.url,/pipi-sequences\/entrance\/frame_0000/);
++  raf(42);assert.match(cards[2].canvas.url,/naonao-sequences\/entrance\/frame_0000/);
++  assert.match(cards[1].canvas.url,/lele-sequences\/entrance\/frame_0001/);
++  raf(2999);for(const c of cards)assert.match(c.canvas.url,/entrance\/frame_0071/);
++  raf(3000);for(const c of cards)assert.match(c.canvas.url,/idle\/frame_0000/);
++  raf(4000);for(const [i,n] of [0,24,24,24].entries())assert.ok(cards[i].canvas.url.endsWith(`idle/frame_${String(n).padStart(4,'0')}.png`));
++  assert.equal(loads,398);const next=raf;root.isConnected=false;raf=null;next(4100);assert.equal(raf,null);
++  Game.state='MENU';assert.equal(frame(1,0),null);
+ });
+ 
+ test('结算同分占位、冠军队列固定并播放完才上榜',()=>{
