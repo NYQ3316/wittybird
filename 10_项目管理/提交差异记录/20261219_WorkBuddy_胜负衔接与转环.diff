@@ -1,0 +1,92 @@
+commit bc2034ccbe71e649b1a6eb289bbbe563038e4024
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 03:40:05 2026 +0800
+
+    胜利跳/落衔接改整体宽传导（闹闹/皮皮等四角色尺寸连续）；石台转环扩展到闹闹reel（转体33-54帧映射0-360度）；同步并行会话v1.135底图改名后的测试口径
+
+diff --git a/03_代码/src/ui/bird-sequences.js b/03_代码/src/ui/bird-sequences.js
+index 2c8e4297..055116cb 100644
+--- a/03_代码/src/ui/bird-sequences.js
++++ b/03_代码/src/ui/bird-sequences.js
+@@ -99,11 +99,13 @@ const BirdSequences = (() => {
+   // 体高口径：头饰顶→脚底（登场尾帧 naonao204/pipi223/congcong214/lele183，待机 181/203/225/218）。
+   // 关系链传导（2026-12-19）：登场→待机→胜利起跳→胜利落下→待机→失败起跳→失败落下，
+   // 每个衔接用头壳宽比值传导（首尾帧等大），待机锚定正面标准图系数。
++  // 胜利下落倍率按衔接整体内容宽传导（胜跳尾帧与下落首帧同姿态等大）：
++  // sd = su × (胜跳尾内容宽 161/141/101/129 ÷ 下落首内容宽 119/117/117/137)。
+   const actionScale = [
+-    {'entrance':1.173, 'success-up':0.958, 'success-down':1.11, 'fail-up':1.223, 'fail-down-quiz':1.163},
+-    {'entrance':1.024, 'success-up':1.06, 'success-down':1.178, 'fail-up':1.263, 'fail-down-quiz':1.153},
+-    {'entrance':0.971, 'success-up':1.073, 'success-down':1.096, 'fail-up':1.019, 'fail-down-quiz':1.17},
+-    {'entrance':0.862, 'success-up':0.869, 'success-down':0.883, 'fail-up':0.81, 'fail-down-quiz':0.785}
++    {'entrance':1.173, 'success-up':0.958, 'success-down':1.296, 'fail-up':1.223, 'fail-down-quiz':1.163},
++    {'entrance':1.024, 'success-up':1.06, 'success-down':1.278, 'fail-up':1.263, 'fail-down-quiz':1.153},
++    {'entrance':0.971, 'success-up':1.073, 'success-down':0.926, 'fail-up':1.019, 'fail-down-quiz':1.17},
++    {'entrance':0.862, 'success-up':0.869, 'success-down':0.818, 'fail-up':0.81, 'fail-down-quiz':0.785}
+   ];
+   function scale(playerIndex = 0, action = 'idle') { return actionScale[playerIndex]?.[action] ?? roleScale[playerIndex] ?? 1; }
+   // 站立帧脚底所在画布行（256 画布）：登场取末帧实测，待机取循环帧实测。
+diff --git a/03_代码/src/ui/quiz-settlement.html b/03_代码/src/ui/quiz-settlement.html
+index ac838566..7547f58d 100644
+--- a/03_代码/src/ui/quiz-settlement.html
++++ b/03_代码/src/ui/quiz-settlement.html
+@@ -492,10 +492,12 @@ const platformLoaded=roundPlatform.decode().then(()=>{platformState='ready';},()
+ const ringLoaded=stoneRing.decode().then(()=>{ringState='ready';},()=>{ringState='failed';});
+ // 朝向是目视标定：正面→向画面右侧→背面→向左侧→回正。图集中正相位使前缘向右走。
+ const PIPI_RING_KEYS=[[40,0],[42,48],[44,98],[46,157],[48,189],[50,231],[52,274],[54,310],[56,340],[58,360]];
++const RING_KEYS={winPipi:PIPI_RING_KEYS,win:[[33,0],[36,60],[39,120],[42,180],[45,240],[48,300],[51,360],[54,360]]};
+ function stoneRingAt(progress,name,reduceMotion){
+-  if(name!=='winPipi'||reduceMotion||progress<=40||progress>=58)return 0;
+-  const i=Math.min(PIPI_RING_KEYS.length-2,Math.floor(progress)-40);
+-  const [a,x]=PIPI_RING_KEYS[i],[b,y]=PIPI_RING_KEYS[i+1];
++  const keys=RING_KEYS[name];
++  if(!keys||reduceMotion||progress<=keys[0][0]||progress>=keys[keys.length-1][0])return 0;
++  const i=Math.min(keys.length-2,Math.floor(progress)-keys[0][0]);
++  const [a,x]=keys[i],[b,y]=keys[i+1];
+   return Math.round(lerp(x,y,(progress-a)/(b-a))/10)%36;
+ }
+ // 闹闹只让石台走连续地面轨迹：去掉开场采样跳变，跨过抬腿帧，保留 F17/F22 落地实测点。
+@@ -575,7 +577,7 @@ function paintVictoryGround(root,frame,name,{near,ready,focusOpacity,scale=1,pro
+       platform=document.createElement('div');
+       platform.setAttribute('aria-hidden','true');platform.className='finale-platform';
+       const art=roundPlatform.cloneNode();art.alt='';art.draggable=false;art.className='finale-platform-base';platform.append(art);
+-      if(name==='winPipi'&&!reduceMotion&&ringState==='ready'){
++      if((name==='winPipi'||name==='win')&&!reduceMotion&&ringState==='ready'){
+         const ring=document.createElement('div');ring.className='finale-platform-ring';
+         ring.style.backgroundImage=`url(${stoneRing.src})`;platform.append(ring);
+       }
+diff --git a/06_测试/验收脚本/bird-gameplay.test.cjs b/06_测试/验收脚本/bird-gameplay.test.cjs
+index d27e00d3..b11c6ea3 100644
+--- a/06_测试/验收脚本/bird-gameplay.test.cjs
++++ b/06_测试/验收脚本/bird-gameplay.test.cjs
+@@ -385,7 +385,7 @@ test('题干编号开关覆盖文字题和数图题且不修改原题',()=>{
+ test('对局各关卡绘制正式湖景且保留角色层',()=>{
+   const draws=[], cleared=[], background={complete:true,naturalWidth:2816};
+   const scene={drawImage:(...args)=>draws.push(args)};
+-  const context={ctx:scene,birdCtx:{clearRect:(...args)=>cleared.push(args),globalAlpha:1},gameplayBackground:background,CFG:{W:1280,H:720}};
++  const context={ctx:scene,birdCtx:{clearRect:(...args)=>cleared.push(args),globalAlpha:1},gameplayBackground:background,SCENE_BACKGROUNDS:[background,background,background,background,background],CFG:{W:1280,H:720}};
+   const render=vm.runInNewContext(`({${method('renderScene')}}).renderScene`,context);
+   for (let sceneIndex=0;sceneIndex<5;sceneIndex++) {
+     let birds=0;
+@@ -395,7 +395,7 @@ test('对局各关卡绘制正式湖景且保留角色层',()=>{
+   }
+   assert.equal(cleared.length,5);
+   assert.match(source,/loadQuizFont\(\), loadGameplayBackground\(\)/);
+-  assert.match(source,/assets\/shared\/backgrounds\/lake-day-stage\.png/);
++  assert.match(source,/scene-noon-lake\.png/);
+ });
+ 
+ test('最后时刻起跳在到时后仍完成撞击计分',()=>{
+diff --git a/06_测试/验收脚本/bird-sequences.test.cjs b/06_测试/验收脚本/bird-sequences.test.cjs
+index 1f9dc9b3..ae7e76b8 100644
+--- a/06_测试/验收脚本/bird-sequences.test.cjs
++++ b/06_测试/验收脚本/bird-sequences.test.cjs
+@@ -77,7 +77,7 @@ test('同一角色动作使用单一全局倍率，下落回退与待机一致',
+       for(const elapsed of [0,84,499,1000]) assert.equal(api.scale(role,action),scale,`${role}/${action}/${elapsed}`);
+     }
+     // 关系链传导等大：待机→胜跳→胜落、待机→败跳→败落（头壳宽为姿态不变量）
+-    const W={idle:[115,127,112,120], su0:[120,112,95,123], suL:[110,110,96,126], sd0:[95,99,94,124], fu0:[94,94,100,132], fuL:[96,94,101,126], fd0:[101,103,88,130]};
++    const W={idle:[115,127,112,120], su0:[120,112,95,123], suL:[161,141,101,129], sd0:[119,117,117,137], fu0:[94,94,100,132], fuL:[96,94,101,126], fd0:[101,103,88,130]};
+     const near=(a,b)=>Math.abs(a/b-1)<0.02;
+     assert.ok(near(api.scale(role,'success-up')*W.su0[role], api.scale(role,'idle')*W.idle[role]), `${role} 待机→胜跳`);
+     assert.ok(near(api.scale(role,'success-down')*W.sd0[role], api.scale(role,'success-up')*W.suL[role]), `${role} 胜跳→胜落`);
