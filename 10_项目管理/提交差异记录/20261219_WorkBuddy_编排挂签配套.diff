@@ -1,0 +1,49 @@
+commit ed72115ead6284e864bfb914f82e69642aea29ce
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 01:38:02 2026 +0800
+
+    编排V1.0配套：挂签素材入库与S17可截断引用（v1.124补齐）
+    
+    - 蓝色挂签素材入库：v21-crate-closed.png（收题合匣1220x310）、v21-cue-a0/a1.png（本题结束/本题没有正确答案740x92）
+    - game-audio.js effect() 返回音频引用，供S17在提示800ms时截断（编排需求§5.4）
+    - 配套 index.html 编排改动（S16开题/停语音S03/quizCue挂签时序）已随 7ea4140c 入库
+
+ .../src/assets/shared/ui/question/v21-crate-closed.png" | Bin 0 -> 29700 bytes
+ .../src/assets/shared/ui/question/v21-cue-a0.png"       | Bin 0 -> 26061 bytes
+ .../src/assets/shared/ui/question/v21-cue-a1.png"       | Bin 0 -> 39404 bytes
+ "03_\344\273\243\347\240\201/src/ui/game-audio.js"      |   1 +
+ 4 files changed, 1 insertion(+)
+commit ed72115ead6284e864bfb914f82e69642aea29ce
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 01:38:02 2026 +0800
+
+    编排V1.0配套：挂签素材入库与S17可截断引用（v1.124补齐）
+    
+    - 蓝色挂签素材入库：v21-crate-closed.png（收题合匣1220x310）、v21-cue-a0/a1.png（本题结束/本题没有正确答案740x92）
+    - game-audio.js effect() 返回音频引用，供S17在提示800ms时截断（编排需求§5.4）
+    - 配套 index.html 编排改动（S16开题/停语音S03/quizCue挂签时序）已随 7ea4140c 入库
+
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/ui/question/v21-crate-closed.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/v21-crate-closed.png"
+new file mode 100644
+index 00000000..8ccf97bb
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/v21-crate-closed.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/ui/question/v21-cue-a0.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/v21-cue-a0.png"
+new file mode 100644
+index 00000000..b5f036d8
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/v21-cue-a0.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/ui/question/v21-cue-a1.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/v21-cue-a1.png"
+new file mode 100644
+index 00000000..63b1cc36
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/v21-cue-a1.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/ui/game-audio.js" "b/03_\344\273\243\347\240\201/src/ui/game-audio.js"
+index 8ede3359..aeca6778 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/game-audio.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/game-audio.js"
+@@ -36,6 +36,7 @@ window.GameAudio = (() => {
+     el.addEventListener('ended', discard, {once:true});
+     el.addEventListener('error', discard, {once:true});
+     try { const p=el.play(); if(p && p.catch)p.catch(discard); } catch (_) { discard(); }
++    return el;   // 返回引用供调用方做提前停止（如 S17 在提示 800ms 时截断）
+   }
+   function track(name) {
+     if (!tracks[name]) return;
