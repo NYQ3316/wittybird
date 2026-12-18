@@ -743,26 +743,35 @@ function flowers(value,unit){
 function rankStamp(rank){return `${rank}${({1:'st',2:'nd',3:'rd'})[rank]??'th'}`;}
 // 排名卡使用各席位正式登场帧，完整播放后切换该角色待机。
 function playBoardBirds(root){
-  const birds=[...root.querySelectorAll('.rank-card')].map(card=>({img:card.querySelector('.rank-card-bird'),id:Number(card.dataset.player)}));
-  const roles=['naonao','pipi','congcong','lele'];
-  const urls=(id,action,count)=>Array.from({length:count},(_,i)=>
-    new URL(`../assets/characters/${roles[id-1]}-sequences/${action}/frame_${String(i).padStart(4,'0')}.png`,location.href).href);
-  Promise.all(birds.map(async bird=>{
-    bird.entrance=urls(bird.id,'entrance',72);bird.idle=urls(bird.id,'idle',[26,24,34,26][bird.id-1]);
-    await Promise.all([...bird.entrance,...bird.idle].map(src=>new Promise((resolve,reject)=>{
-      const image=new Image();image.onload=resolve;image.onerror=()=>reject(new Error(src));image.src=src;
-    })));
-  })).then(()=>{
+  // 同源正式对局已加载登场与待机帧。独立预览没有宿主时保留各自的内嵌立绘。
+  if(parent===window||typeof parent.quizBoardFrame!=='function')return;
+  const birds=[...root.querySelectorAll('.rank-card')].map(card=>{
+    const still=card.querySelector('.rank-card-bird'),canvas=document.createElement('canvas');
+    canvas.width=canvas.height=256;canvas.className=still.className;canvas.setAttribute('aria-hidden','true');
+    return {id:Number(card.dataset.player),still,canvas,ctx:canvas.getContext('2d'),last:null};
+  });
+  const start=performance.now();
+  function tick(now){
     if(!root.isConnected)return;
-    const start=performance.now();
-    function tick(now){
-      if(!root.isConnected)return;
-      const elapsed=Math.max(0,now-start),frame=Math.floor(elapsed*24/1000);
-      for(const bird of birds){const src=frame<72?bird.entrance[frame]:bird.idle[(frame-72)%bird.idle.length];if(bird.img.src!==src)bird.img.src=src;}
-      requestAnimationFrame(tick);
+    const elapsed=reduce?3000:Math.max(0,now-start);
+    for(const b of birds){
+      if(!b.ctx)continue;
+      try{
+        const image=parent.quizBoardFrame(b.id,elapsed);
+        if(!image?.complete||!image.naturalWidth||image===b.last)continue;
+        // copy 同时替换透明区，下一帧未就绪时不先清空上一帧。
+        b.ctx.globalCompositeOperation='copy';
+        b.ctx.drawImage(image,0,0,b.canvas.width,b.canvas.height);
+        if(!b.last)b.still.replaceWith(b.canvas);
+        b.last=image;
+      }catch(error){
+        if(!b.warned)console.warn('总榜角色保留有效画面',b.id,error);
+        b.warned=true;
+      }
     }
-    requestAnimationFrame(tick);
-  }).catch(error=>console.error('成绩页角色动画加载失败',error));
+    if(!reduce)requestAnimationFrame(tick);
+  }
+  tick(start);
 }
 function boardMarkup(s){
   const unit=Math.max(10,Math.floor(s.rows[0].score/10));
