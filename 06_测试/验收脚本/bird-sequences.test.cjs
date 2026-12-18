@@ -50,8 +50,8 @@ test('新增角色序列和结算图集尺寸完整', () => {
         assert.deepEqual(pngSize(path.join(folder,files[i])),[size,size]);
       }
     }
-    assert.deepEqual(pngSize(path.join(dir,'victory-atlas.png')),[3072,3072]);
-    assert.deepEqual(pngSize(path.join(dir,'applause-atlas.png')),[1536,1536]);
+    assert.deepEqual(pngSize(path.join(dir,'victory-atlas.png')),[3072,6144]);
+    assert.deepEqual(pngSize(path.join(dir,'applause-atlas.png')),[1536,3072]);
   }
 });
 test('按人数计算入局时间，结果阅读与动作并行', () => {

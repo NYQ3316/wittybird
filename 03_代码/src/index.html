@@ -1721,7 +1721,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.114',         // PAGE-01、03、07、11 原型对齐
+  VERSION: '1.115',         // PAGE-01、03、07、11 原型对齐
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2806,7 +2806,7 @@ const Wonder = (() => {
     {amp:31,hz:.69,phase:3.86,rot:5.7,rhz:.42,rphase:2.95,life:2200},
     {amp:27,hz:.77,phase:5.40,rot:8.2,rhz:.37,rphase:4.50,life:2340}
   ];
-  const heads = {'success-up':[53,50,45,41,43,37], 'success-down':[38,38,42,57,60,58], 'fail-up':[82,82,83,83,82,82], 'fail-down':[41,50,109,107,93,86]};
+  const heads = {'success-up':[53,51.5,50,47.5,45,43.0,41,42.0,43,40.0,37,37.0], 'success-down':[38,38.0,38,40.0,42,49.5,57,58.5,60,59.0,58,58.0], 'fail-up':[82,82.0,82,82.5,83,83.0,83,82.5,82,82.0,82,82.0], 'fail-down':[41,45.5,50,79.5,109,108.0,107,100.0,93,89.5,86,86.0]};
   let loading;
   // 只在知识抢答开始前加载所需素材，失败允许下次重新尝试。
   function load() {
@@ -3020,7 +3020,7 @@ const Wonder = (() => {
       const progress=key==='success-up'?clamp(elapsed/300):0;
       return size*(1-(points[0]+(points[1]-points[0])*progress)/256);
     }
-    const n=Math.min(5,Math.floor(Math.max(0,elapsed)*12/1000));return size*(1-(heads[action]?.[n]||0)/256);
+    const n=Math.min(11,Math.floor(Math.max(0,elapsed)*24/1000));return size*(1-(heads[action]?.[n]||0)/256);
   }
   // 碰箱前轨迹完全一致；以每帧呆毛根与头壳交界为接触锚点。
   function birdPose(contact,jumpAge,hitAge,correct,playerIndex=0) {
@@ -4360,7 +4360,7 @@ const Game = {
       $('result').style.display = 'none';
       const frame = $('quizSettlement');
       frame.hidden = false;
-      frame.src = './ui/quiz-settlement.html?v=1.114';
+      frame.src = './ui/quiz-settlement.html?v=1.115';
       return;
     }
     this.startFinale(order);

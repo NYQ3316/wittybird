@@ -210,14 +210,14 @@ test('四色庆祝逐帧地面和台面缩放保持有效',()=>{
   const ground=html.slice(html.indexOf('function makeNaonaoGroundAxis('),html.indexOf('function paintVictoryGround('));
   const api=vm.runInNewContext('const ease01=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};\n'+motion+'\n'+ground+'\n;({WIN_MOTION,nearGroundShadow,victoryCameraAt})');
   for(const name of ['win','winPipi','win3','win4']){
-    assert.equal(api.WIN_MOTION[name].soleY.length,36);
-    for(let frame=0;frame<36;frame++){
+    assert.equal(api.WIN_MOTION[name].soleY.length,72);
+    for(let frame=0;frame<72;frame++){
       const ground=api.nearGroundShadow(frame,name),scale=api.victoryCameraAt(name)(frame);
       for(const v of [ground.groundX,ground.groundY,ground.scale,ground.opacity,scale])assert.ok(Number.isFinite(v),`${name} F${frame}`);
       assert.ok(scale>=1&&scale<1.25,`${name} F${frame} scale`);
     }
   }
-  assert.ok(api.nearGroundShadow(31,'win4').groundY>1003.845-(512-336)*1.05);
+  assert.ok(api.nearGroundShadow(62,'win4').groundY>1003.845-(512-357)*1.05);
   assert.match(html,/congcong.*victory-atlas|action}-atlas\.png/);
 });
 
