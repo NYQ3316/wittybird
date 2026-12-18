@@ -1723,7 +1723,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.135',         // 答题场景底图进包：5 关各一张按关卡切换（秋日/天空入库备用）
+  VERSION: '1.139',         // 题目结束时清掉答案箱
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -1812,6 +1812,12 @@ let gameplayBackgroundLoading;
 function loadGameplayBackground() {
   if (!gameplayBackgroundLoading) {
     gameplayBackgroundLoading = Promise.all(SCENE_BACKGROUNDS.map(im => new Promise((resolve, reject) => {
+      // 场景底图在脚本解析时就开始加载：游戏开局再挂 onload 时图片可能已完成，事件永不触发会卡在 LOADING。
+      if (im.complete) {
+        if (im.naturalWidth > 0) resolve();
+        else { gameplayBackgroundLoading = null; reject(new Error('对局背景加载失败: ' + im.src)); }
+        return;
+      }
       im.onload = resolve;
       im.onerror = () => { gameplayBackgroundLoading = null; reject(new Error('对局背景加载失败: ' + im.src)); };
     }))).catch(e => { gameplayBackgroundLoading = null; throw e; });
@@ -4136,6 +4142,9 @@ const Game = {
     this.closeCueShown = false;
     $('quizPaper').style.backgroundImage = '';
     $('quizPaper').style.animation = '';
+    $('blocks').style.visibility = '';
+    $('wonderAnswers').style.visibility = '';
+    $('wonderMarks').style.visibility = '';
     $('quizCue').hidden = true;
     $('timeTrack').classList.remove('hidden');
     $('timeTrack').style.visibility = '';
@@ -4799,6 +4808,10 @@ const Game = {
     $('qStem').style.visibility = 'hidden';
     this.qStemImageHiddenByClose = !$('qStemImage').hidden;
     if (!$('qStemImage').hidden) $('qStemImage').style.visibility = 'hidden';
+    // 编排 V1.0：题目结束时清掉答案箱——答案盒、落定答案面与圈叉一并隐藏（下一题开始恢复）
+    $('blocks').style.visibility = 'hidden';
+    $('wonderAnswers').style.visibility = 'hidden';
+    $('wonderMarks').style.visibility = 'hidden';
     const cue = $('quizCue');
     cue.src = 'assets/shared/ui/question/' + (this.correctPos.length ? 'v21-cue-a0.png' : 'v21-cue-a1.png');
     cue.hidden = false;
