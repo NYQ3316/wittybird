@@ -1,0 +1,384 @@
+=== 点名行 ===
+404003001 | None | 水蒸气直接<strong>变成冰叫</strong>？
+504003005 | None | 水蒸气直接<strong>变成冰叫</strong>？
+604003008 | None | 水蒸气直接<strong>变成冰叫</strong>？
+
+=== A 类 stress 块以「叫」结尾 ===
+数量: 229
+2807 | None | None | 有固定形状和体积<strong>的物体叫</strong>？
+2808 | None | None | 水从液态变成气态<strong>的过程叫</strong>？
+2810 | None | None | 弹簧被拉长后松手会恢复原状，<strong>这种力叫</strong>？
+2811 | None | None | 声音<strong>的高低叫</strong>？
+2812 | None | None | 容易导电<strong>的物体叫</strong>？
+2822 | None | None | 没有固定形状但有一定<strong>体积的叫</strong>？
+2823 | None | None | 水蒸气遇冷变成水<strong>的过程叫</strong>？
+2827 | None | None | 物体在水中受到的向上<strong>托的力叫</strong>？
+2828 | None | None | 声音<strong>的强弱叫</strong>？
+2830 | None | None | 不容易导电<strong>的物体叫</strong>？
+2840 | None | None | 既没有固定形状也没有固定<strong>体积的叫</strong>？
+2875 | None | None | 地球上物体都受到向下的力，[breath]<strong>叫</strong>？
+2877 | None | None | 磁铁上磁性最强<strong>的部分叫</strong>？
+2888 | None | None | 阳光通过三棱镜会分成多种颜色，[breath]<strong>这叫</strong>？
+2991 | None | None | 植物开<strong>出花朵叫</strong>？
+2994 | None | None | 兔子秋天长<strong>出厚毛叫</strong>？
+2995 | None | None | 水烧开、大<strong>量冒泡叫</strong>？
+3008 | None | None | 种子开<strong>始长芽叫</strong>？
+3011 | None | None | 变色龙随环<strong>境变色叫</strong>？
+3012 | None | None | 冰<strong>变成水叫</strong>？
+3023 | None | None | 光在真空中的传<strong>播速度叫</strong>？
+3025 | None | None | 花粉从花药<strong>到柱头叫</strong>？
+3027 | None | None | 松鼠秋天<strong>藏松果叫</strong>？
+3028 | None | None | 糖放进水里<strong>不见了叫</strong>？
+3040 | None | None | 植物散<strong>失水分叫</strong>？
+3042 | None | None | 燕子衔<strong>泥做窝叫</strong>？
+3043 | None | None | 水慢慢变干、变成<strong>水蒸气叫</strong>？
+3051 | None | None | 光碰到<strong>表面弹回叫</strong>？
+3053 | None | None | 吸入氧气释<strong>放能量叫</strong>？
+3055 | None | None | 青蛙冬天睡<strong>在泥里叫</strong>？
+3066 | None | None | 秋天树叶<strong>掉下来叫</strong>？
+3068 | None | None | 蝉长大脱<strong>掉硬壳叫</strong>？
+3069 | None | None | 木柴<strong>烧成灰叫</strong>？
+3077 | None | None | 壁虎断了尾巴再<strong>长出来叫</strong>？
+3078 | None | None | 水<strong>变成冰叫</strong>？
+3084 | None | None | 大雁秋天飞<strong>往南方叫</strong>？
+3085 | None | None | 碘直接变<strong>成气体叫</strong>？
+3091 | None | None | 水蒸气遇冷变成<strong>小水滴叫</strong>？
+3097 | None | None | 铁钉放久了变<strong>红棕色叫</strong>？
+3153 | None | None | 水在自然界中不断循环，这<strong>个过程叫</strong>？
+3336 | None | None | 秋天树叶<strong>掉下来叫</strong>？
+3344 | None | None | 光在真空中的传<strong>播速度叫</strong>？
+3347 | None | None | 糖放进水里<strong>不见了叫</strong>？
+3353 | None | None | 植物散<strong>失水分叫</strong>？
+3364 | None | None | 水烧开、大<strong>量冒泡叫</strong>？
+3370 | None | None | 花粉从花药<strong>到柱头叫</strong>？
+3379 | None | None | 水蒸气遇冷变成<strong>小水滴叫</strong>？
+3384 | None | None | 种子开<strong>始长芽叫</strong>？
+3393 | None | None | 水<strong>变成冰叫</strong>？
+3397 | None | None | 吸入氧气释<strong>放能量叫</strong>？
+3401 | None | None | 光碰到<strong>表面弹回叫</strong>？
+3404 | None | None | 木柴<strong>烧成灰叫</strong>？
+3407 | None | None | 植物开<strong>出花朵叫</strong>？
+3413 | None | None | 冰<strong>变成水叫</strong>？
+3419 | None | None | 水慢慢变干、变成<strong>水蒸气叫</strong>？
+3424 | None | None | 碘直接变<strong>成气体叫</strong>？
+3429 | None | None | 铁钉放久了变<strong>红棕色叫</strong>？
+3464 | None | None | 物质发生变化时没有产生新物质，这<strong>种变化叫</strong>？
+3479 | None | None | 物质发生变化时产生了新物质，这<strong>种变化叫</strong>？
+3489 | None | None | 用扦插、嫁接等<strong>方式繁殖叫</strong>？
+3508 | None | None | 动物体色与环境相似，这种保<strong>护方式叫</strong>？
+3525 | None | None | 有毒动物用鲜艳颜色警告天敌，[breath]<strong>这叫</strong>？
+3532 | None | None | 物体由于运动而具有<strong>的能量叫</strong>？
+3537 | None | None | 动物外形像另一种生物或物体，[breath]<strong>这叫</strong>？
+3544 | None | None | 物体由于被举高而具有<strong>的能量叫</strong>？
+3643 | None | None | 植物开<strong>出花朵叫</strong>？
+3650 | None | None | 水蒸气遇冷变成<strong>小水滴叫</strong>？
+3654 | None | None | 光碰到<strong>表面弹回叫</strong>？
+3660 | None | None | 植物散<strong>失水分叫</strong>？
+3667 | None | None | 碘直接变<strong>成气体叫</strong>？
+3676 | None | None | 吸入氧气释<strong>放能量叫</strong>？
+3682 | None | None | 水慢慢变干、变成<strong>水蒸气叫</strong>？
+3691 | None | None | 秋天树叶<strong>掉下来叫</strong>？
+3696 | None | None | 冰<strong>变成水叫</strong>？
+3704 | None | None | 花粉从花药<strong>到柱头叫</strong>？
+3715 | None | None | 种子开<strong>始长芽叫</strong>？
+3718 | None | None | 铁钉放久了变<strong>红棕色叫</strong>？
+3721 | None | None | 光在真空中的传<strong>播速度叫</strong>？
+3726 | None | None | 木柴<strong>烧成灰叫</strong>？
+3732 | None | None | 糖放进水里<strong>不见了叫</strong>？
+3737 | None | None | 水<strong>变成冰叫</strong>？
+3742 | None | None | 水烧开、大<strong>量冒泡叫</strong>？
+3959 | None | None | 秋天树叶<strong>掉下来叫</strong>？
+3960 | None | None | 冰<strong>变成水叫</strong>？
+3976 | None | None | 种子开<strong>始长芽叫</strong>？
+3977 | None | None | 水<strong>变成冰叫</strong>？
+3990 | None | None | 光碰到<strong>表面弹回叫</strong>？
+3993 | None | None | 吸入氧气释<strong>放能量叫</strong>？
+3994 | None | None | 碘直接变<strong>成气体叫</strong>？
+4008 | None | None | 花粉从花药<strong>到柱头叫</strong>？
+4009 | None | None | 水蒸气遇冷变成<strong>小水滴叫</strong>？
+4018 | None | None | 光在真空中的传<strong>播速度叫</strong>？
+4021 | None | None | 植物开<strong>出花朵叫</strong>？
+4022 | None | None | 水烧开、大<strong>量冒泡叫</strong>？
+4031 | None | None | 植物散<strong>失水分叫</strong>？
+4032 | None | None | 水慢慢变干、变成<strong>水蒸气叫</strong>？
+4039 | None | None | 糖放进水里<strong>不见了叫</strong>？
+4050 | None | None | 铁钉放久了变<strong>红棕色叫</strong>？
+4055 | None | None | 木柴<strong>烧成灰叫</strong>？
+4136 | None | None | 自己做的事自己负责，出了问题不推给别<strong>人，这叫</strong>？
+4151 | None | None | 答应别人的事按时做<strong>到，这叫</strong>？
+4252 | None | None | 起床把被子<strong>叠整齐叫</strong>？
+4267 | None | None | 用抹布把桌子<strong>擦干净叫</strong>？
+4282 | None | None | 饭后把餐具<strong>洗干净叫</strong>？
+4293 | None | None | 给老人<strong>让座位叫</strong>？
+4294 | None | None | 给<strong>花浇水叫</strong>？
+4305 | None | None | 用扫帚把地<strong>弄干净叫</strong>？
+4314 | None | None | 用拖把把地<strong>擦一遍叫</strong>？
+4322 | None | None | 严格遵<strong>守校规叫</strong>？
+4323 | None | None | 把洗好的衣服<strong>挂起来叫</strong>？
+4331 | None | None | 按时到校、<strong>不迟到叫</strong>？
+4332 | None | None | 把生米做<strong>成饭菜叫</strong>？
+4340 | None | None | 别人讲话时<strong>不打断叫</strong>？
+4571 | None | None | 给老人<strong>让座位叫</strong>？
+4604 | None | None | 别人讲话时<strong>不打断叫</strong>？
+4632 | None | None | 严格遵<strong>守校规叫</strong>？
+4639 | None | None | 按时到校、<strong>不迟到叫</strong>？
+4867 | None | None | 按时到校、<strong>不迟到叫</strong>？
+4901 | None | None | 给老人<strong>让座位叫</strong>？
+4917 | None | None | 别人讲话时<strong>不打断叫</strong>？
+4931 | None | None | 严格遵<strong>守校规叫</strong>？
+5169 | None | None | 别人讲话时<strong>不打断叫</strong>？
+5193 | None | None | 严格遵<strong>守校规叫</strong>？
+5202 | None | None | 给老人<strong>让座位叫</strong>？
+5218 | None | None | 按时到校、<strong>不迟到叫</strong>？
+6702 | None | None | 解决问题的一步步清楚的操作步骤，[breath]<strong>叫</strong>？
+6703 | None | None | 空调达到设定温度就自动停机，这种控<strong>制方式叫</strong>？
+6704 | None | None | AI 从大量数据里自己找出规律，这<strong>个过程叫</strong>？
+6707 | None | None | 程序里让某段指令重复执行<strong>的结构叫</strong>？
+6712 | None | None | 把文字变成计算机能存的零和一，这<strong>个过程叫</strong>？
+6713 | None | None | 程序里如果[breath]就[breath]这样<strong>的结构叫</strong>？
+6717 | None | None | 图片放大后出现的一个个<strong>小方格叫</strong>？
+6721 | None | None | 语音助手把你说的话变成文字，这<strong>项技术叫</strong>？
+6755 | None | None | 能根据一句话写文章、画图片<strong>的程序叫</strong>？
+6758 | None | None | 用摄像头和大数据统一管理红绿灯<strong>的城市叫</strong>？
+6760 | None | None | 向 AI 提要求时输入的那<strong>段文字叫</strong>？
+6761 | None | None | 汽车能自己保持车道、自动刹车，[breath]<strong>这叫</strong>？
+6766 | None | None | AI 编出看起来很真、其实是错的内容，[breath]<strong>这叫</strong>？
+6901 | None | None | 秦朝统一使用的长度、容量、<strong>重量标准叫</strong>？
+7603 | None | None | 下面<strong>哪些会叫</strong>？
+8137 | None | None | <strong>什么会喵喵叫</strong>？
+9024 | None | None | 下面<strong>哪些会叫</strong>？
+9048 | None | None | <strong>什么动物会汪汪叫</strong>？
+9049 | None | None | <strong>什么动物会喵喵叫</strong>？
+201011004 | None | None | 下面<strong>哪些会叫</strong>？
+201013003 | None | None | 下面<strong>什么动物会汪汪叫</strong>？
+201014002 | None | None | 图里<strong>什么会汪汪叫</strong>？
+404003001 | None | None | 水蒸气直接<strong>变成冰叫</strong>？
+404003002 | None | None | 糖放进水里<strong>不见了叫</strong>？
+404003003 | None | None | 水烧开、大<strong>量冒泡叫</strong>？
+404003004 | None | None | 水蒸气遇冷变成<strong>小水滴叫</strong>？
+404003005 | None | None | 水<strong>变成冰叫</strong>？
+404003006 | None | None | 木柴<strong>烧成灰叫</strong>？
+404003007 | None | None | 冰<strong>变成水叫</strong>？
+404003008 | None | None | 水慢慢变干、变成<strong>水蒸气叫</strong>？
+404003009 | None | None | 碘直接变<strong>成气体叫</strong>？
+404003010 | None | None | 铁钉放久了变<strong>红棕色叫</strong>？
+404006002 | None | None | 光在真空中的传<strong>播速度叫</strong>？
+404006006 | None | None | 光碰到<strong>表面弹回叫</strong>？
+404014001 | None | None | 秋天树叶<strong>掉下来叫</strong>？
+404014002 | None | None | 植物散<strong>失水分叫</strong>？
+404014003 | None | None | 花粉从花药<strong>到柱头叫</strong>？
+404014004 | None | None | 种子开<strong>始长芽叫</strong>？
+404014005 | None | None | 吸入氧气释<strong>放能量叫</strong>？
+404014006 | None | None | 植物开<strong>出花朵叫</strong>？
+405012003 | None | None | 给老人<strong>让座位叫</strong>？
+405012010 | None | None | 严格遵<strong>守校规叫</strong>？
+405012011 | None | None | 按时到校、<strong>不迟到叫</strong>？
+504003001 | None | None | 水蒸气遇冷变成<strong>小水滴叫</strong>？
+504003002 | None | None | 碘直接变<strong>成气体叫</strong>？
+504003003 | None | None | 水慢慢变干、变成<strong>水蒸气叫</strong>？
+504003004 | None | None | 冰<strong>变成水叫</strong>？
+504003005 | None | None | 水蒸气直接<strong>变成冰叫</strong>？
+504003006 | None | None | 铁钉放久了变<strong>红棕色叫</strong>？
+504003007 | None | None | 木柴<strong>烧成灰叫</strong>？
+504003008 | None | None | 糖放进水里<strong>不见了叫</strong>？
+504003009 | None | None | 水<strong>变成冰叫</strong>？
+504003010 | None | None | 水烧开、大<strong>量冒泡叫</strong>？
+504006001 | None | None | 光碰到<strong>表面弹回叫</strong>？
+504006006 | None | None | 光在真空中的传<strong>播速度叫</strong>？
+504014001 | None | None | 植物开<strong>出花朵叫</strong>？
+504014002 | None | None | 植物散<strong>失水分叫</strong>？
+504014003 | None | None | 吸入氧气释<strong>放能量叫</strong>？
+504014004 | None | None | 秋天树叶<strong>掉下来叫</strong>？
+504014005 | None | None | 花粉从花药<strong>到柱头叫</strong>？
+504014006 | None | None | 种子开<strong>始长芽叫</strong>？
+505010002 | None | None | 按时到校、<strong>不迟到叫</strong>？
+505010005 | None | None | 给老人<strong>让座位叫</strong>？
+505010009 | None | None | 严格遵<strong>守校规叫</strong>？
+604003001 | None | None | 冰<strong>变成水叫</strong>？
+604003002 | None | None | 水<strong>变成冰叫</strong>？
+604003004 | None | None | 水蒸气遇冷变成<strong>小水滴叫</strong>？
+604003005 | None | None | 水烧开、大<strong>量冒泡叫</strong>？
+604003006 | None | None | 水慢慢变干、变成<strong>水蒸气叫</strong>？
+604003007 | None | None | 糖放进水里<strong>不见了叫</strong>？
+604003008 | None | None | 水蒸气直接<strong>变成冰叫</strong>？
+604003009 | None | None | 铁钉放久了变<strong>红棕色叫</strong>？
+604003010 | None | None | 木柴<strong>烧成灰叫</strong>？
+604006003 | None | None | 光碰到<strong>表面弹回叫</strong>？
+604006005 | None | None | 光在真空中的传<strong>播速度叫</strong>？
+604014001 | None | None | 秋天树叶<strong>掉下来叫</strong>？
+604014002 | None | None | 种子开<strong>始长芽叫</strong>？
+604014003 | None | None | 吸入氧气释<strong>放能量叫</strong>？
+604014005 | None | None | 植物开<strong>出花朵叫</strong>？
+604014006 | None | None | 植物散<strong>失水分叫</strong>？
+605010004 | None | None | 严格遵<strong>守校规叫</strong>？
+605010007 | None | None | 按时到校、<strong>不迟到叫</strong>？
+101017011 | None | None | 谁常在水边跳来跳去<strong>，还会叫</strong>？
+107002071 | None | None | <strong>什么小动物会飞，也常站在树上叫</strong>？
+107002077 | None | None | <strong>什么常在田边跳，也常在水边叫</strong>？
+107002080 | None | None | <strong>什么动物常在一大早大声叫</strong>？
+107002092 | None | None | 夏夜在水边常会听<strong>到谁在叫</strong>？
+401027023 | None | None | 七夕民间故事里，牛郎织女相会<strong>用的桥叫</strong>？
+404003018 | None | None | 干冰在室温下直接变成气体，这<strong>个过程叫</strong>？
+407006017 | None | None | 苏州古典园林的漏窗可以把窗外风景框起<strong>来。这叫</strong>？
+407009020 | None | None | 球员结束运球后未传球、未投篮，又开始运<strong>球。这叫</strong>？
+504003013 | None | None | 冬天窗玻璃内侧出现冰花，是水蒸气直接变成了小冰<strong>晶，这叫</strong>？
+504008013 | None | None | 用手电筒照向镜面，光会改变方向，这<strong>种现象叫</strong>？
+504012030 | None | None | 用手压弹簧，弹簧变短；松手后弹簧恢复原状，弹簧产生的<strong>这种力叫</strong>？
+504013022 | None | None | 把一株植物的枝条插入湿润的沙土中，过些天它长出了新根，这种繁<strong>殖方式叫</strong>？
+504013023 | None | None | 把月季的枝条接到另一株月季上，让它们长在一起，这种繁<strong>殖方式叫</strong>？
+504016026 | None | None | 青蛙、蛇在寒冷的冬季会钻进洞里不吃不动，这<strong>种现象叫</strong>？
+504024008 | None | None | 拖着长长尾巴、绕太阳运行<strong>的天体叫</strong>？
+504024013 | None | None | 月球表面布满的大大小小的圆<strong>形凹坑叫</strong>？
+504031017 | None | None | 巴斯德通过实验证明食物腐败是微生物引起的，他发明的消<strong>毒方法叫</strong>？
+602023012 | None | None | “勾三股四弦五”描述的是直角三角形三边的关系，这<strong>个定理叫</strong>？
+604010025 | None | None | 把两个小灯泡首尾相连接入电路，这种连<strong>接方式叫</strong>？
+604017011 | None | None | 蝴蝶的一生要经过卵、幼虫、蛹和成虫阶段，这样<strong>的发育叫</strong>？
+604023030 | None | None | 我国第一辆在月球上行驶的<strong>月球车叫</strong>？
+
+=== B 类 stress 块以其他动词结尾（叫除外） ===
+数量: 3885
+块尾分布: {'的英文是': 665, '怎么做': 246, '的作者是': 138, '的毛病是': 89, '的意思是': 89, '反义词是': 88, '要贡献是': 74, '近义词是': 72, '下一句是': 69, '的月份是': 57, '文拼写是': 55, '数形式是': 55, '围成的是': 36, '英文说是': 33, ' 的数是': 31, '的偏旁是': 30, '的器官是': 30, '文明行为': 28, '的做法是': 27, '整数比是': 26}
+2 | None | None | '近义词是' | 湿润的<strong>近义词是</strong>？
+4 | None | None | '比喻的是' | 井底之蛙<strong>比喻的是</strong>？
+6 | None | None | '的关系是' | 如果[breath]就表示<strong>的关系是</strong>？
+7 | None | None | '这句话的毛病是' | 我大约用了一小时左右。<strong>这句话的毛病是</strong>？
+13 | None | None | '这句话的毛病是' | “我看见了美丽的花香。”<strong>这句话的毛病是</strong>？
+14 | None | None | '下一句是' | 日照香炉生紫烟的<strong>下一句是</strong>？
+16 | None | None | '下一句是' | 远上寒山石径斜的<strong>下一句是</strong>？
+18 | None | None | '近义词是' | 忽然的<strong>近义词是</strong>？
+21 | None | None | '近义词是' | 坚固的<strong>近义词是</strong>？
+22 | None | None | '的道理是' | 守株待兔告诉我们<strong>的道理是</strong>？
+25 | None | None | '的关系是' | 只要[breath]就表示<strong>的关系是</strong>？
+26 | None | None | '这句话的毛病是' | 他的成绩基本上全部及格。<strong>这句话的毛病是</strong>？
+27 | None | None | '的标点是' | 句子中表示解释说明<strong>的标点是</strong>？
+32 | None | None | '下一句是' | 飞流直下三千尺的<strong>下一句是</strong>？
+34 | None | None | '的作者是' | 卖火柴的小女孩<strong>的作者是</strong>？
+35 | None | None | '下一句是' | 荷尽已无擎雨盖的<strong>下一句是</strong>？
+37 | None | None | '反义词是' | 整齐的<strong>反义词是</strong>？
+41 | None | None | '比喻的是' | 画蛇添足<strong>比喻的是</strong>？
+44 | None | None | '的关系是' | 宁可[breath]也不表示<strong>的关系是</strong>？
+45 | None | None | '这句话的毛病是' | 我们要养成认真读书。<strong>这句话的毛病是</strong>？
+46 | None | None | '的标点是' | 表示话没说完、内容省略<strong>的标点是</strong>？
+51 | None | None | '的作者是' | 望庐山瀑布<strong>的作者是</strong>？
+54 | None | None | '下一句是' | 萧萧梧叶送寒声的<strong>下一句是</strong>？
+56 | None | None | '反义词是' | 仔细的<strong>反义词是</strong>？
+57 | None | None | '的意思是' | 亡羊补牢<strong>的意思是</strong>？
+62 | None | None | '关联词是' | 他不但学习好，而且乐于助人中的<strong>关联词是</strong>？
+63 | None | None | '这句话的毛病是' | 通过这次活动，使我明白了道理。<strong>这句话的毛病是</strong>？
+64 | None | None | '的标点是' | 句子中并列分句之间，为了分清层次常用<strong>的标点是</strong>？
+66 | None | None | '下一句是' | 停车坐爱枫林晚的<strong>下一句是</strong>？
+69 | None | None | '的办法是' | 司马光砸缸中司马光救人<strong>的办法是</strong>？
+72 | None | None | '近义词是' | 骄傲的<strong>近义词是</strong>？
+73 | None | None | '的人物是' | 完璧归赵讲<strong>的人物是</strong>？
+77 | None | None | '的关系是' | 只有[breath]才表示<strong>的关系是</strong>？
+78 | None | None | '这句话的毛病是' | 小明穿着一件红上衣和一顶蓝帽子。<strong>这句话的毛病是</strong>？
+81 | None | None | '下一句是' | 遥知兄弟登高处的<strong>下一句是</strong>？
+82 | None | None | '的作者是' | 稻草人<strong>的作者是</strong>？
+86 | None | None | '出来的是' | 以下字中，表示拉<strong>出来的是</strong>？
+93 | None | None | '这句话的毛病是' | 谁也不能否认地球不是圆的。<strong>这句话的毛病是</strong>？
+96 | None | None | '的作者是' | 所见<strong>的作者是</strong>？
+105 | None | None | '这句话的毛病是' | 我大概用了大约十分钟。<strong>这句话的毛病是</strong>？
+119 | None | None | '这句话的毛病是' | 我们要养成讲卫生。<strong>这句话的毛病是</strong>？
+133 | None | None | '这句话的毛病是' | 他的写作水平明显改进了。<strong>这句话的毛病是</strong>？
+147 | None | None | '这句话的毛病是' | 我把作业做完了，还剩一半。<strong>这句话的毛病是</strong>？
+198 | None | None | '的偏旁是' | 树、林、枝<strong>的偏旁是</strong>？
+199 | None | None | '生机，是' | 形容冬天过后恢复<strong>生机，是</strong>？
+200 | None | None | '反义词是' | 温暖的<strong>反义词是</strong>？
+201 | None | None | '的作者是' | 小荷才露尖尖角<strong>的作者是</strong>？
+212 | None | None | '的偏旁是' | 家、安、字<strong>的偏旁是</strong>？
+213 | None | None | '开放，是' | 形容许多花一起<strong>开放，是</strong>？
+214 | None | None | '反义词是' | 危险的<strong>反义词是</strong>？
+215 | None | None | '的作者是' | 但愿人长久<strong>的作者是</strong>？
+217 | None | None | '片白，是' | 形容大雪后一<strong>片白，是</strong>？
+226 | None | None | '的偏旁是' | 你、他、们<strong>的偏旁是</strong>？
+227 | None | None | '飞舞，是' | 形容小草生长、黄莺<strong>飞舞，是</strong>？
+228 | None | None | '反义词是' | 崭新的<strong>反义词是</strong>？
+229 | None | None | '的作者是' | 举头望明月<strong>的作者是</strong>？
+231 | None | None | '闪烁，是' | 形容星星<strong>闪烁，是</strong>？
+238 | None | None | '的偏旁是' | 花、草、菜<strong>的偏旁是</strong>？
+239 | None | None | '飘香，是' | 形容鸟儿鸣叫、花儿<strong>飘香，是</strong>？
+240 | None | None | '反义词是' | 明亮的<strong>反义词是</strong>？
+
+=== C 类 stress 块无任何疑问词的问句（残缺问法全普查） ===
+数量: 5144
+块尾三字分布: {'英文是': 669, '义词是': 159, '作者是': 139, '意思是': 107, '毛病是': 95, '形式是': 76, '贡献是': 74, '一句是': 71, '器官是': 70, '拼写是': 58, '月份是': 57, '成的是': 43, '的数是': 37, '动物是': 33, '做法是': 33, '文说是': 33, '者是谁': 32, '他应该': 32, '偏旁是': 30, '，应该': 29, '数比是': 26, '学家是': 23, '你应该': 23, '热线是': 22, '的是谁': 22, '关系是': 21, '燃料是': 21, '节属于': 20, '行的是': 19, '电话是': 19}
+2 | None | None | '近义词是' | 湿润的<strong>近义词是</strong>？
+4 | None | None | '比喻的是' | 井底之蛙<strong>比喻的是</strong>？
+6 | None | None | '的关系是' | 如果[breath]就表示<strong>的关系是</strong>？
+7 | None | None | '这句话的毛病是' | 我大约用了一小时左右。<strong>这句话的毛病是</strong>？
+13 | None | None | '这句话的毛病是' | “我看见了美丽的花香。”<strong>这句话的毛病是</strong>？
+14 | None | None | '下一句是' | 日照香炉生紫烟的<strong>下一句是</strong>？
+16 | None | None | '下一句是' | 远上寒山石径斜的<strong>下一句是</strong>？
+18 | None | None | '近义词是' | 忽然的<strong>近义词是</strong>？
+21 | None | None | '近义词是' | 坚固的<strong>近义词是</strong>？
+22 | None | None | '的道理是' | 守株待兔告诉我们<strong>的道理是</strong>？
+25 | None | None | '的关系是' | 只要[breath]就表示<strong>的关系是</strong>？
+26 | None | None | '这句话的毛病是' | 他的成绩基本上全部及格。<strong>这句话的毛病是</strong>？
+27 | None | None | '的标点是' | 句子中表示解释说明<strong>的标点是</strong>？
+32 | None | None | '下一句是' | 飞流直下三千尺的<strong>下一句是</strong>？
+34 | None | None | '的作者是' | 卖火柴的小女孩<strong>的作者是</strong>？
+35 | None | None | '下一句是' | 荷尽已无擎雨盖的<strong>下一句是</strong>？
+37 | None | None | '反义词是' | 整齐的<strong>反义词是</strong>？
+41 | None | None | '比喻的是' | 画蛇添足<strong>比喻的是</strong>？
+44 | None | None | '的关系是' | 宁可[breath]也不表示<strong>的关系是</strong>？
+45 | None | None | '这句话的毛病是' | 我们要养成认真读书。<strong>这句话的毛病是</strong>？
+46 | None | None | '的标点是' | 表示话没说完、内容省略<strong>的标点是</strong>？
+51 | None | None | '的作者是' | 望庐山瀑布<strong>的作者是</strong>？
+54 | None | None | '下一句是' | 萧萧梧叶送寒声的<strong>下一句是</strong>？
+56 | None | None | '反义词是' | 仔细的<strong>反义词是</strong>？
+57 | None | None | '的意思是' | 亡羊补牢<strong>的意思是</strong>？
+62 | None | None | '关联词是' | 他不但学习好，而且乐于助人中的<strong>关联词是</strong>？
+63 | None | None | '这句话的毛病是' | 通过这次活动，使我明白了道理。<strong>这句话的毛病是</strong>？
+64 | None | None | '的标点是' | 句子中并列分句之间，为了分清层次常用<strong>的标点是</strong>？
+66 | None | None | '下一句是' | 停车坐爱枫林晚的<strong>下一句是</strong>？
+69 | None | None | '的办法是' | 司马光砸缸中司马光救人<strong>的办法是</strong>？
+72 | None | None | '近义词是' | 骄傲的<strong>近义词是</strong>？
+73 | None | None | '的人物是' | 完璧归赵讲<strong>的人物是</strong>？
+77 | None | None | '的关系是' | 只有[breath]才表示<strong>的关系是</strong>？
+78 | None | None | '这句话的毛病是' | 小明穿着一件红上衣和一顶蓝帽子。<strong>这句话的毛病是</strong>？
+81 | None | None | '下一句是' | 遥知兄弟登高处的<strong>下一句是</strong>？
+82 | None | None | '的作者是' | 稻草人<strong>的作者是</strong>？
+86 | None | None | '出来的是' | 以下字中，表示拉<strong>出来的是</strong>？
+93 | None | None | '这句话的毛病是' | 谁也不能否认地球不是圆的。<strong>这句话的毛病是</strong>？
+96 | None | None | '的作者是' | 所见<strong>的作者是</strong>？
+105 | None | None | '这句话的毛病是' | 我大概用了大约十分钟。<strong>这句话的毛病是</strong>？
+119 | None | None | '这句话的毛病是' | 我们要养成讲卫生。<strong>这句话的毛病是</strong>？
+133 | None | None | '这句话的毛病是' | 他的写作水平明显改进了。<strong>这句话的毛病是</strong>？
+147 | None | None | '这句话的毛病是' | 我把作业做完了，还剩一半。<strong>这句话的毛病是</strong>？
+198 | None | None | '的偏旁是' | 树、林、枝<strong>的偏旁是</strong>？
+199 | None | None | '生机，是' | 形容冬天过后恢复<strong>生机，是</strong>？
+200 | None | None | '反义词是' | 温暖的<strong>反义词是</strong>？
+201 | None | None | '的作者是' | 小荷才露尖尖角<strong>的作者是</strong>？
+212 | None | None | '的偏旁是' | 家、安、字<strong>的偏旁是</strong>？
+213 | None | None | '开放，是' | 形容许多花一起<strong>开放，是</strong>？
+214 | None | None | '反义词是' | 危险的<strong>反义词是</strong>？
+215 | None | None | '的作者是' | 但愿人长久<strong>的作者是</strong>？
+217 | None | None | '片白，是' | 形容大雪后一<strong>片白，是</strong>？
+226 | None | None | '的偏旁是' | 你、他、们<strong>的偏旁是</strong>？
+227 | None | None | '飞舞，是' | 形容小草生长、黄莺<strong>飞舞，是</strong>？
+228 | None | None | '反义词是' | 崭新的<strong>反义词是</strong>？
+229 | None | None | '的作者是' | 举头望明月<strong>的作者是</strong>？
+231 | None | None | '闪烁，是' | 形容星星<strong>闪烁，是</strong>？
+238 | None | None | '的偏旁是' | 花、草、菜<strong>的偏旁是</strong>？
+239 | None | None | '飘香，是' | 形容鸟儿鸣叫、花儿<strong>飘香，是</strong>？
+240 | None | None | '反义词是' | 明亮的<strong>反义词是</strong>？
+241 | None | None | '的作者是' | 碧玉妆成一树高<strong>的作者是</strong>？
+242 | None | None | '颜色，是' | 形容麦苗的<strong>颜色，是</strong>？
+247 | None | None | '的偏旁是' | 江、河、海<strong>的偏旁是</strong>？
+248 | None | None | '吹拂，是' | 形容春风轻轻<strong>吹拂，是</strong>？
+249 | None | None | '反义词是' | 喧闹的<strong>反义词是</strong>？
+250 | None | None | '的作者是' | 野火烧不尽<strong>的作者是</strong>？
+256 | None | None | '的偏旁是' | 行、往、很<strong>的偏旁是</strong>？
+257 | None | None | '明朗，是' | 形容春天阳光<strong>明朗，是</strong>？
+258 | None | None | '反义词是' | 复杂的<strong>反义词是</strong>？
+259 | None | None | '的作者是' | 白日依山尽<strong>的作者是</strong>？
+265 | None | None | '的偏旁是' | 猫、狗、狼<strong>的偏旁是</strong>？
+266 | None | None | '叶绿，是' | 形容桃花红、柳<strong>叶绿，是</strong>？
+267 | None | None | '反义词是' | 沉重的<strong>反义词是</strong>？
+268 | None | None | '的作者是' | 两个黄鹂鸣翠柳<strong>的作者是</strong>？
+274 | None | None | '的偏旁是' | 打、拍、提<strong>的偏旁是</strong>？
+275 | None | None | '转机，是' | 比喻绝境中出现<strong>转机，是</strong>？
+276 | None | None | '反义词是' | 宽阔的<strong>反义词是</strong>？
+277 | None | None | '的作者是' | 独在异乡为异客<strong>的作者是</strong>？
+278 | None | None | '有光，是' | 形容夜里没<strong>有光，是</strong>？
+283 | None | None | '的偏旁是' | 情、怕、快<strong>的偏旁是</strong>？

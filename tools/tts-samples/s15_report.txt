@@ -1,0 +1,403 @@
+备份: 题库朗读转译对照表_v6.bak_s15.csv
+修复 130 行，跳过 8 行
+
+2552(6math)
+  乱: 要表示各部分数量的<strong>多少，用什么统计图最合</strong>[breath]<strong>计图最合适</strong>？
+  修: 要表示各部分数量的多少，用<strong>什么统计图最合适</strong>？
+2940(3science)
+  乱: 把电磁铁的线圈多绕<strong>几圈，它吸起的回形针</strong>[breath]<strong>回形针会</strong>？
+  修: 把电磁铁的线圈多绕<strong>几圈，它吸起的回形针会</strong>？
+6705(5computer)
+  乱: 搜索时想把<strong>几个字当成一个整体，可以给它们加</strong>[breath]<strong>整体，可以给它们加上</strong>？
+  修: 搜索时想把<strong>几个字当成一个整体，可以给它们加上</strong>？
+6728(5computer)
+  乱: 搜索时想把<strong>几个字当成一个整体，可以给它们加</strong>[breath]<strong>整体，可以给它们加上</strong>？
+  修: 搜索时想把<strong>几个字当成一个整体，可以给它们加上</strong>？
+8308(2science)
+  乱: 图里<strong>什么有树干，叶子也是绿</strong>[breath]<strong>子也是绿的</strong>？
+  修: 图里<strong>什么有树干，叶子也是绿的</strong>？
+8315(2science)
+  乱: <strong>什么会把花蜜带回家，做成蜂</strong>[breath]<strong>回家，做成蜂蜜</strong>？
+  修: <strong>什么会把花蜜带回家，做成蜂蜜</strong>？
+9075(2extra)
+  乱: <strong>什么鸟白天爱睡觉，夜里才出来找吃</strong>[breath]<strong>觉，夜里才出来找吃的</strong>？
+  修: <strong>什么鸟白天爱睡觉，夜里才出来找吃的</strong>？
+201014021(2语文)
+  乱: 图里<strong>什么有门有窗，是给人住</strong>[breath]<strong>是给人住的</strong>？
+  修: 图里<strong>什么有门有窗，是给人住的</strong>？
+301018019(3语文)
+  乱: 下面<strong>哪些标点用在句子中间，表示句子内部的一般停</strong>[breath]<strong>子中间，表示句子内部的一般停顿</strong>？
+  修: 下面<strong>哪些标点用在句子中间，表示句子内部的一般停顿</strong>？
+303020020(3英语)
+  乱: 下面<strong>哪些英文短语表示在</strong>[breath]<strong>上面或在里面</strong>？
+  修: 下面<strong>哪些英文短语表示在里面</strong>？
+303022020(3英语)
+  乱: 下面<strong>哪些英文句子的意思是这是我</strong>[breath]<strong>意思是这是我的</strong>？
+  修: 下面<strong>哪些英文句子的意思是这是我的</strong>？
+303022022(3英语)
+  乱: 下面<strong>哪些英文句子说的是我喜</strong>[breath]<strong>的是我喜欢</strong>？
+  修: 下面<strong>哪些英文句子说的是我喜欢</strong>？
+101002099(1语文)
+  乱: <strong>哪些词中，里的字读 xiàn</strong>[breath]<strong>字读 xiàng</strong>？
+  修: <strong>哪些词中，里的字读 xiàng</strong>？
+101004116(1语文)
+  乱: <strong>哪些字先写外边和里边，最后写下</strong>[breath]<strong>和里边，最后写下边</strong>？
+  修: <strong>哪些字先写外边和里边，最后写下边</strong>？
+101012026(1语文)
+  乱: 一条后面加<strong>什么词，能说出水里的动</strong>[breath]<strong>水里的动物</strong>？
+  修: 一条后面加<strong>什么词，能说出水里的动物</strong>？
+101013027(1语文)
+  乱: <strong>哪些句子是在问别人，句尾要</strong>[breath]<strong>别人，句尾要写</strong>？
+  修: <strong>哪些句子是在问别人，句尾要写</strong>？
+101013028(1语文)
+  乱: <strong>哪些句子读起来着急、高兴，句尾用</strong>[breath]<strong>着急、高兴，句尾用！</strong>？
+  修: <strong>哪些句子读起来着急、高兴，句尾用！</strong>？
+101013029(1语文)
+  乱: <strong>哪些句子只说一件事，句尾用</strong>[breath]<strong>件事，句尾用。</strong>？
+  修: <strong>哪些句子只说一件事，句尾用。</strong>？
+101017019(1语文)
+  乱: <strong>哪些动物会在地面上跑，又有尾</strong>[breath]<strong>面上跑，又有尾巴</strong>？
+  修: <strong>哪些动物会在地面上跑，又有尾巴</strong>？
+101019036(1语文)
+  乱: <strong>什么能在水面上走，人还能坐在上</strong>[breath]<strong>走，人还能坐在上面</strong>？
+  修: <strong>什么能在水面上走，人还能坐在上面</strong>？
+102003049(1数学)
+  乱: <strong>什么数比六十三大，十位还是</strong>[breath]<strong>大，十位还是六</strong>？
+  修: <strong>什么数比六十三大，十位还是六</strong>？
+102003054(1数学)
+  乱: 小明有八本书。小红有<strong>几本时，两人一样</strong>[breath]<strong>样多</strong>？
+  修: 小明有八本书。小红有<strong>几本时，两人一样多</strong>？
+102004013(1数学)
+  乱: 下面<strong>什么数是单数，加一后是双</strong>[breath]<strong>加一后是双数</strong>？
+  修: 下面<strong>什么数是单数，加一后是双数</strong>？
+102004014(1数学)
+  乱: <strong>哪些数的个位是双数，十位是单</strong>[breath]<strong>双数，十位是单数</strong>？
+  修: <strong>哪些数的个位是双数，十位是单数</strong>？
+102008046(1数学)
+  乱: ○○△△△什么<strong>什么，○和△一共几</strong>[breath]<strong>共几个</strong>？
+  修: ○○△△△什么什么，○和△一共<strong>几个</strong>？
+102008047(1数学)
+  乱: ○○○和什么什么什么<strong>什么，哪些算式能算一共几</strong>[breath]<strong>能算一共几个</strong>？
+  修: ○○○和什么什么什么什么，<strong>哪些算式能算一共几个</strong>？
+102008048(1数学)
+  乱: 什么什么什么什么什么去掉<strong>几个，就和什么什么一样</strong>[breath]<strong>什么一样多</strong>？
+  修: 什么什么什么什么什么去掉几个，就和<strong>什么什么一样多</strong>？
+102008063(1数学)
+  乱: ○○○加<strong>几个○，和●●●●●一样</strong>[breath]<strong>●●●一样多</strong>？
+  修: ○○○加<strong>几个○，和●●●●●一样多</strong>？
+102008066(1数学)
+  乱: 什么什么<strong>什么和△△△，两边都加一个，一共几</strong>[breath]<strong>两边都加一个，一共几个</strong>？
+  修: 什么什么什么和△△△，两边都加一个，一共<strong>几个</strong>？
+102008068(1数学)
+  乱: △△○什么什么<strong>什么●， 三加二 算谁和谁的总</strong>[breath]<strong>二 算谁和谁的总数</strong>？
+  修: △△○什么什么什么●， 三加二 算<strong>谁和谁的总数</strong>？
+102009017(1数学)
+  乱: 把<strong>什么转个方向，它还有几条</strong>[breath]<strong>它还有几条边</strong>？
+  修: 把什么转个方向，它还有<strong>几条边</strong>？
+104001033(1科学)
+  乱: 河面<strong>怎样时，能看清水里的树</strong>[breath]<strong>水里的树影</strong>？
+  修: 河面<strong>怎样时，能看清水里的树影</strong>？
+104002022(1科学)
+  乱: 下面<strong>哪些东西能自己亮起来，不用别的光</strong>[breath]<strong>亮起来，不用别的光照</strong>？
+  修: 下面<strong>哪些东西能自己亮起来，不用别的光照</strong>？
+104003037(1科学)
+  乱: 想知道树下有<strong>几片落叶，要数什</strong>[breath]<strong>什么</strong>？
+  修: 想知道树下有几片落叶，要数<strong>什么</strong>？
+104003044(1科学)
+  乱: 想数一朵红花有<strong>几片红片片，要数花的哪</strong>[breath]<strong>数花的哪里</strong>？
+  修: 想数一朵红花有几片红片片，要数花的<strong>哪里</strong>？
+104003047(1科学)
+  乱: 想知道有<strong>多少豆子长出小苗，要数什</strong>[breath]<strong>苗，要数什么</strong>？
+  修: 想知道有多少豆子长出小苗，要数<strong>什么</strong>？
+104004043(1科学)
+  乱: <strong>什么小动物脸圆圆的，嘴边有长长的胡</strong>[breath]<strong>圆的，嘴边有长长的胡须</strong>？
+  修: <strong>什么小动物脸圆圆的，嘴边有长长的胡须</strong>？
+104004045(1科学)
+  乱: <strong>什么小动物的头又黄又圆，嘴巴扁扁</strong>[breath]<strong>又黄又圆，嘴巴扁扁的</strong>？
+  修: <strong>什么小动物的头又黄又圆，嘴巴扁扁的</strong>？
+104004046(1科学)
+  乱: <strong>哪些动物在地上走时，要用四只爪</strong>[breath]<strong>走时，要用四只爪子</strong>？
+  修: <strong>哪些动物在地上走时，要用四只爪子</strong>？
+104006046(1科学)
+  乱: 想比月亮这<strong>几天的样子，每天要做什</strong>[breath]<strong>天要做什么</strong>？
+  修: 想比月亮这几天的样子，每天要做<strong>什么</strong>？
+104007037(1科学)
+  乱: <strong>什么东西圆圆的，下边还有一条细</strong>[breath]<strong>，下边还有一条细绳</strong>？
+  修: <strong>什么东西圆圆的，下边还有一条细绳</strong>？
+104007039(1科学)
+  乱: <strong>什么东西圆圆的，外面有几大块不一样的</strong>[breath]<strong>，外面有几大块不一样的色</strong>？
+  修: 什么东西圆圆的，外面有<strong>几大块不一样的色</strong>？
+104007041(1科学)
+  乱: 想看纸风车有风和没风<strong>怎么转，要做哪些</strong>[breath]<strong>些事</strong>？
+  修: 想看纸风车有风和没风怎么转，要做<strong>哪些事</strong>？
+104007046(1科学)
+  乱: 比两只纸船能装<strong>几块石子，哪些做法</strong>[breath]<strong>做法好</strong>？
+  修: 比两只纸船能装几块石子，<strong>哪些做法好</strong>？
+107002068(1课外知识)
+  乱: <strong>什么动物长得大，会用牙咬青</strong>[breath]<strong>，会用牙咬青草</strong>？
+  修: <strong>什么动物长得大，会用牙咬青草</strong>？
+107002071(1课外知识)
+  乱: <strong>什么小动物会飞，也常站在树上</strong>[breath]<strong>，也常站在树上叫</strong>？
+  修: <strong>什么小动物会飞，也常站在树上叫</strong>？
+107002077(1课外知识)
+  乱: <strong>什么常在田边跳，也常在水边</strong>[breath]<strong>，也常在水边叫</strong>？
+  修: <strong>什么常在田边跳，也常在水边叫</strong>？
+107002084(1课外知识)
+  乱: <strong>什么动物常在水里游，也能上地面</strong>[breath]<strong>里游，也能上地面走</strong>？
+  修: <strong>什么动物常在水里游，也能上地面走</strong>？
+107002087(1课外知识)
+  乱: 燕子身上有<strong>什么，小金鱼身上没</strong>[breath]<strong>上没有</strong>？
+  修: 燕子身上有<strong>什么，小金鱼身上没有</strong>？
+107002089(1课外知识)
+  乱: <strong>什么动物身上有毛，毛能做毛</strong>[breath]<strong>毛，毛能做毛衣</strong>？
+  修: <strong>什么动物身上有毛，毛能做毛衣</strong>？
+107003030(1课外知识)
+  乱: 上学时，要装好<strong>几本书，用什么来</strong>[breath]<strong>来装</strong>？
+  修: 上学时，要装好几本书，用<strong>什么来装</strong>？
+201009020(2语文)
+  乱: <strong>什么符号常放在一句话中间，让人停一小会</strong>[breath]<strong>一句话中间，让人停一小会儿</strong>？
+  修: <strong>什么符号常放在一句话中间，让人停一小会儿</strong>？
+201014029(2语文)
+  乱: 图里<strong>什么小动物长耳朵，一跳就能向前</strong>[breath]<strong>朵，一跳就能向前走</strong>？
+  修: 图里<strong>什么小动物长耳朵，一跳就能向前走</strong>？
+201014031(2语文)
+  乱: <strong>什么小动物长着扁嘴，爱在池里游</strong>[breath]<strong>扁嘴，爱在池里游水</strong>？
+  修: <strong>什么小动物长着扁嘴，爱在池里游水</strong>？
+201014034(2语文)
+  乱: <strong>什么动物没有脚，摆动尾巴就能游</strong>[breath]<strong>，摆动尾巴就能游走</strong>？
+  修: <strong>什么动物没有脚，摆动尾巴就能游走</strong>？
+201014038(2语文)
+  乱: 图里<strong>什么外皮常是黄色，样子弯弯</strong>[breath]<strong>色，样子弯弯的</strong>？
+  修: 图里<strong>什么外皮常是黄色，样子弯弯的</strong>？
+201014039(2语文)
+  乱: <strong>什么长在土里，拔出来的根能当菜</strong>[breath]<strong>拔出来的根能当菜吃</strong>？
+  修: <strong>什么长在土里，拔出来的根能当菜吃</strong>？
+201014040(2语文)
+  乱: 风把<strong>什么吹得在天上走，变黑时可能带来</strong>[breath]<strong>走，变黑时可能带来雨</strong>？
+  修: 风把<strong>什么吹得在天上走，变黑时可能带来雨</strong>？
+201014041(2语文)
+  乱: <strong>什么有又细又绿的花枝，枝头能开</strong>[breath]<strong>的花枝，枝头能开花</strong>？
+  修: <strong>什么有又细又绿的花枝，枝头能开花</strong>？
+201017018(2语文)
+  乱: <strong>哪些词像又香又甜一样，把两种特点放一</strong>[breath]<strong>甜一样，把两种特点放一起</strong>？
+  修: <strong>哪些词像又香又甜一样，把两种特点放一起</strong>？
+202004026(2数学)
+  乱: 四十八 加上<strong>几，个位会变成 零</strong>[breath]<strong>零</strong>？
+  修: 四十八 加上<strong>几，个位会变成 零</strong>？
+202004036(2数学)
+  乱: 三十六加<strong>什么，个位相加要向十位进</strong>[breath]<strong>要向十位进一</strong>？
+  修: 三十六加<strong>什么，个位相加要向十位进一</strong>？
+202004038(2数学)
+  乱: 五十三加上<strong>什么数，得数是整十</strong>[breath]<strong>整十数</strong>？
+  修: 五十三加上<strong>什么数，得数是整十数</strong>？
+202005026(2数学)
+  乱: 七十一减<strong>什么，个位上的一不够</strong>[breath]<strong>一不够减</strong>？
+  修: 七十一减<strong>什么，个位上的一不够减</strong>？
+202006051(2数学)
+  乱: 六乘以八可换成<strong>什么乘法，得数不</strong>[breath]<strong>不变</strong>？
+  修: 六乘以八可换成<strong>什么乘法，得数不变</strong>？
+204001077(2科学)
+  乱: 想比冷水和温水<strong>哪边的糖化得快，两份糖该怎</strong>[breath]<strong>，两份糖该怎样</strong>？
+  修: 想比冷水和温水哪边的糖化得快，两份糖该<strong>怎样</strong>？
+204003030(2科学)
+  乱: <strong>什么长在地里，我们吃的是它长大的</strong>[breath]<strong>我们吃的是它长大的根</strong>？
+  修: <strong>什么长在地里，我们吃的是它长大的根</strong>？
+204003031(2科学)
+  乱: <strong>什么果子外面绿，切开常能看见红色果</strong>[breath]<strong>，切开常能看见红色果肉</strong>？
+  修: <strong>什么果子外面绿，切开常能看见红色果肉</strong>？
+204003036(2科学)
+  乱: 想知道一朵花开了<strong>几天，每天要记下什</strong>[breath]<strong>下什么</strong>？
+  修: 想知道一朵花开了几天，每天要记下<strong>什么</strong>？
+204003040(2科学)
+  乱: 要知道豆苗一周长高<strong>多少，带什么更有</strong>[breath]<strong>有用</strong>？
+  修: 要知道豆苗一周长高多少，带<strong>什么更有用</strong>？
+204004030(2科学)
+  乱: 鸭脚的<strong>几个指头间有皮连着，有什么</strong>[breath]<strong>连着，有什么用</strong>？
+  修: 鸭脚的几个指头间有皮连着，有<strong>什么用</strong>？
+204004040(2科学)
+  乱: 想看蚂蚁<strong>怎样搬食物，哪些做法合</strong>[breath]<strong>些做法合适</strong>？
+  修: 想看蚂蚁怎样搬食物，<strong>哪些做法合适</strong>？
+204004042(2科学)
+  乱: 想知道小鸟是<strong>怎么吃东西的，要看它的哪</strong>[breath]<strong>要看它的哪里</strong>？
+  修: 想知道小鸟是怎么吃东西的，要看它的<strong>哪里</strong>？
+204006058(2科学)
+  乱: 天上<strong>什么可能有小水滴，小水滴变大能落成</strong>[breath]<strong>滴，小水滴变大能落成雨</strong>？
+  修: 天上<strong>什么可能有小水滴，小水滴变大能落成雨</strong>？
+205001066(2道德与法治)
+  乱: 前一晚做好<strong>哪些事，早上出门会快一</strong>[breath]<strong>门会快一些</strong>？
+  修: 前一晚做好<strong>哪些事，早上出门会快一些</strong>？
+205003010(2道德与法治)
+  乱: 想问同学<strong>几点放学，怎么开口</strong>[breath]<strong>开口好</strong>？
+  修: 想问同学几点放学，<strong>怎么开口好</strong>？
+205004093(2道德与法治)
+  乱: 两人<strong>怎么也说不清，可以找谁帮</strong>[breath]<strong>可以找谁帮忙</strong>？
+  修: 两人怎么也说不清，可以找<strong>谁帮忙</strong>？
+205007073(2道德与法治)
+  乱: 学校里遇到<strong>哪些事，该马上告诉老</strong>[breath]<strong>告诉老师</strong>？
+  修: 学校里遇到<strong>哪些事，该马上告诉老师</strong>？
+205007075(2道德与法治)
+  乱: 出门前做<strong>哪些准备，走散了会有</strong>[breath]<strong>了会有用</strong>？
+  修: 出门前做<strong>哪些准备，走散了会有用</strong>？
+205008051(2道德与法治)
+  乱: 想知道家乡<strong>怎么过节，可以做哪些</strong>[breath]<strong>做哪些事</strong>？
+  修: 想知道家乡怎么过节，可以做<strong>哪些事</strong>？
+207001058(2课外知识)
+  乱: 看到<strong>哪些现象，能知道雪正在化成</strong>[breath]<strong>道雪正在化成水</strong>？
+  修: 看到<strong>哪些现象，能知道雪正在化成水</strong>？
+207002035(2课外知识)
+  乱: <strong>什么动物小时只能在水里，长大还能上</strong>[breath]<strong>能在水里，长大还能上岸</strong>？
+  修: <strong>什么动物小时只能在水里，长大还能上岸</strong>？
+207002039(2课外知识)
+  乱: <strong>什么动物身上有硬刺，一受惊就团成</strong>[breath]<strong>硬刺，一受惊就团成球</strong>？
+  修: <strong>什么动物身上有硬刺，一受惊就团成球</strong>？
+207004021(2课外知识)
+  乱: 想知道大熊猫住在<strong>哪儿，翻什么书更有</strong>[breath]<strong>更有用</strong>？
+  修: 想知道大熊猫住在哪儿，翻<strong>什么书更有用</strong>？
+207005059(2课外知识)
+  乱: <strong>哪些东西装水后能盖严，拿走也不</strong>[breath]<strong>能盖严，拿走也不漏</strong>？
+  修: <strong>哪些东西装水后能盖严，拿走也不漏</strong>？
+207007026(2课外知识)
+  乱: <strong>为什么长城在山上一会儿高，一会儿</strong>[breath]<strong>上一会儿高，一会儿低</strong>？
+  修: 为<strong>什么长城在山上一会儿高，一会儿低</strong>？
+401004012(4语文)
+  乱: 下面<strong>哪些词语前一部分修饰后一部分，表示“怎样的事物</strong>[breath]<strong>分修饰后一部分，表示“怎样的事物”</strong>？
+  修: 下面哪些词语前一部分修饰后一部分，表示“<strong>怎样的事物”</strong>？
+401005009(4语文)
+  乱: 下面<strong>哪些说法中既有数目，也有计量单</strong>[breath]<strong>数目，也有计量单位</strong>？
+  修: 下面<strong>哪些说法中既有数目，也有计量单位</strong>？
+401009017(4语文)
+  乱: “花坛里增添了<strong>几盆花”的“增添”，反义词</strong>[breath]<strong>添”，反义词是</strong>？
+  修: “花坛里增添了<strong>几盆花”的“增添”，反义词是</strong>？
+401015024(4语文)
+  乱: “这件事他想了<strong>几天也拿不定主意”，可</strong>[breath]<strong>意”，可用</strong>？
+  修: “这件事他想了<strong>几天也拿不定主意”，可用</strong>？
+401019016(4语文)
+  乱: “好一场大雨<strong>什么”句末用来突出感叹，应</strong>[breath]<strong>突出感叹，应填</strong>？
+  修: “好一场大雨<strong>什么”句末用来突出感叹，应填</strong>？
+401028005(4语文)
+  乱: 下面<strong>哪些是传统节日，而不是节</strong>[breath]<strong>，而不是节气</strong>？
+  修: 下面<strong>哪些是传统节日，而不是节气</strong>？
+402002010(4数学)
+  乱: 一百三十八 至少拿走<strong>几个，就变成小于它的整十</strong>[breath]<strong>于它的整十数</strong>？
+  修: 一百三十八 至少拿走<strong>几个，就变成小于它的整十数</strong>？
+402009009(4数学)
+  乱: <strong>哪些是 十二 的倍数，又小于 四十</strong>[breath]<strong>的倍数，又小于 四十</strong>？
+  修: <strong>哪些是 十二 的倍数，又小于 四十</strong>？
+402009014(4数学)
+  乱: <strong>哪些数既是 二 的倍数，又是 五 的倍</strong>[breath]<strong>的倍数，又是 五 的倍数</strong>？
+  修: <strong>哪些数既是 二 的倍数，又是 五 的倍数</strong>？
+402010008(4数学)
+  乱: 找 六十五 比 四十八 多<strong>多少，这一步用什</strong>[breath]<strong>什么</strong>？
+  修: 找 六十五 比 四十八 多多少，这一步用<strong>什么</strong>？
+402011006(4数学)
+  乱: 四十六 什么 六十四 的什么填<strong>什么符号，大小关系才</strong>[breath]<strong>关系才对</strong>？
+  修: 四十六 <strong>什么 六十四 的什么填什么符号，大小关系才对</strong>？
+402015037(4数学)
+  乱: 要算每人平均采<strong>多少果，分母该用什</strong>[breath]<strong>用什么</strong>？
+  修: 要算每人平均采多少果，分母该用<strong>什么</strong>？
+402020012(4数学)
+  乱: <strong>哪些立体图形有曲面，却没有平的</strong>[breath]<strong>曲面，却没有平的面</strong>？
+  修: <strong>哪些立体图形有曲面，却没有平的面</strong>？
+403010016(4英语)
+  乱: 下面<strong>哪些词既是学科名称，又是一种语</strong>[breath]<strong>名称，又是一种语言</strong>？
+  修: 下面<strong>哪些词既是学科名称，又是一种语言</strong>？
+403013006(4英语)
+  乱: 下面<strong>哪些单词属于衣服，而不属于鞋帽或配</strong>[breath]<strong>服，而不属于鞋帽或配饰</strong>？
+  修: 下面<strong>哪些单词属于衣服，而不属于鞋帽或配饰</strong>？
+404017006(4科学)
+  乱: 想知道蚂蚁偏爱<strong>哪类食物，公平试验需怎么</strong>[breath]<strong>试验需怎么做</strong>？
+  修: 想知道蚂蚁偏爱哪类食物，公平试验需<strong>怎么做</strong>？
+405003031(4道德与法治)
+  乱: 任务有好<strong>几项，怎样避免漏做约好的</strong>[breath]<strong>漏做约好的事</strong>？
+  修: 任务有好几项，<strong>怎样避免漏做约好的事</strong>？
+405013013(4道德与法治)
+  乱: 操场共用饮水点有<strong>几人等着，应怎么接</strong>[breath]<strong>么接水</strong>？
+  修: 操场共用饮水点有几人等着，应<strong>怎么接水</strong>？
+405016035(4道德与法治)
+  乱: 发现好<strong>几个车轮挡在无障碍坡道，该怎样反</strong>[breath]<strong>障碍坡道，该怎样反映</strong>？
+  修: 发现好几个车轮挡在无障碍坡道，该<strong>怎样反映</strong>？
+407004016(4课外知识)
+  乱: 吸入的空气到达<strong>什么器官后，主要在那儿交换气</strong>[breath]<strong>要在那儿交换气体</strong>？
+  修: 吸入的空气到达<strong>什么器官后，主要在那儿交换气体</strong>？
+101016023(1语文)
+  乱: 图中<strong>什么长在土里，是兔子爱吃的</strong>[breath]<strong>是兔子爱吃的菜</strong>？
+  修: 图中<strong>什么长在土里，是兔子爱吃的菜</strong>？
+101017022(1语文)
+  乱: 图中<strong>什么小动物会爬树，还爱吃小</strong>[breath]<strong>树，还爱吃小鱼</strong>？
+  修: 图中<strong>什么小动物会爬树，还爱吃小鱼</strong>？
+101017023(1语文)
+  乱: 图中<strong>什么小动物原来是小虫，后来会</strong>[breath]<strong>是小虫，后来会飞</strong>？
+  修: 图中<strong>什么小动物原来是小虫，后来会飞</strong>？
+101017024(1语文)
+  乱: 图中<strong>什么小动物会游水，走起路来摇摇摆</strong>[breath]<strong>水，走起路来摇摇摆摆</strong>？
+  修: 图中<strong>什么小动物会游水，走起路来摇摇摆摆</strong>？
+101018022(1语文)
+  乱: 图中<strong>什么水果黄黄的，弯弯的像小</strong>[breath]<strong>，弯弯的像小船</strong>？
+  修: 图中<strong>什么水果黄黄的，弯弯的像小船</strong>？
+101019040(1语文)
+  乱: 图中<strong>什么小动物身上黑黄两色，爱在花上</strong>[breath]<strong>黑黄两色，爱在花上飞</strong>？
+  修: 图中<strong>什么小动物身上黑黄两色，爱在花上飞</strong>？
+101019041(1语文)
+  乱: 图中<strong>什么小动物常跟人一起走，还会看</strong>[breath]<strong>人一起走，还会看家</strong>？
+  修: 图中<strong>什么小动物常跟人一起走，还会看家</strong>？
+101019042(1语文)
+  乱: 图中<strong>什么一节连着一节，在路上跑得飞</strong>[breath]<strong>节，在路上跑得飞快</strong>？
+  修: 图中<strong>什么一节连着一节，在路上跑得飞快</strong>？
+101019043(1语文)
+  乱: 图中<strong>什么有四个轮子，在马路上开得飞</strong>[breath]<strong>，在马路上开得飞快</strong>？
+  修: 图中<strong>什么有四个轮子，在马路上开得飞快</strong>？
+101019045(1语文)
+  乱: 图中<strong>什么身上有羽毛，还会在天上</strong>[breath]<strong>，还会在天上飞</strong>？
+  修: 图中<strong>什么身上有羽毛，还会在天上飞</strong>？
+101019047(1语文)
+  乱: 图中<strong>什么个子高高的，有树干和满树的绿</strong>[breath]<strong>，有树干和满树的绿叶</strong>？
+  修: 图中<strong>什么个子高高的，有树干和满树的绿叶</strong>？
+101019048(1语文)
+  乱: 图中<strong>什么在天上，白白的，风一吹就会</strong>[breath]<strong>白的，风一吹就会走</strong>？
+  修: 图中<strong>什么在天上，白白的，风一吹就会走</strong>？
+101019050(1语文)
+  乱: 图中<strong>什么有红红的花，还有绿绿的叶</strong>[breath]<strong>，还有绿绿的叶子</strong>？
+  修: 图中<strong>什么有红红的花，还有绿绿的叶子</strong>？
+201014044(2语文)
+  乱: 图中<strong>什么小动物见到主人会摇尾巴，还爱吃骨</strong>[breath]<strong>主人会摇尾巴，还爱吃骨头</strong>？
+  修: 图中<strong>什么小动物见到主人会摇尾巴，还爱吃骨头</strong>？
+201014046(2语文)
+  乱: 图中<strong>什么小动物小的时候在水里游，长大后会跳上</strong>[breath]<strong>时候在水里游，长大后会跳上岸</strong>？
+  修: 图中<strong>什么小动物小的时候在水里游，长大后会跳上岸</strong>？
+501016025(5语文)
+  乱: 连接走到<strong>哪里忘不了家乡，表示无条件，应</strong>[breath]<strong>，表示无条件，应选</strong>？
+  修: 连接走到<strong>哪里忘不了家乡，表示无条件，应选</strong>？
+502019012(5数学)
+  乱: 要表示学校各年级学生人数的<strong>多少，用什么统计图合</strong>[breath]<strong>计图合适</strong>？
+  修: 要表示学校各年级学生人数的多少，用<strong>什么统计图合适</strong>？
+502020003(5数学)
+  乱: 求 五 和 三 一共是<strong>多少，应使用的运算符号</strong>[breath]<strong>运算符号是</strong>？
+  修: 求 五 和 三 一共是<strong>多少，应使用的运算符号是</strong>？
+504001025(5科学)
+  乱: 下面<strong>几种现象中，没有产生新物质的</strong>[breath]<strong>有产生新物质的是</strong>？
+  修: 下面<strong>几种现象中，没有产生新物质的是</strong>？
+504002008(5科学)
+  乱: 下面<strong>几种物质中，既没有固定形状也没有固定体积的</strong>[breath]<strong>没有固定形状也没有固定体积的是</strong>？
+  修: 下面<strong>几种物质中，既没有固定形状也没有固定体积的是</strong>？
+506002017(5计算机)
+  乱: 流程图问盒子空<strong>吗？盒里有物品，应沿哪条出口</strong>[breath]<strong>，应沿哪条出口走</strong>？
+  修: 流程图问盒子空吗？盒里有物品，应沿<strong>哪条出口走</strong>？
+506004013(5计算机)
+  乱: 想查校图书馆周六<strong>几点开门，搜索时输入什么更合</strong>[breath]<strong>时输入什么更合适</strong>？
+  修: 想查校图书馆周六几点开门，搜索时输入<strong>什么更合适</strong>？
+506005015(5计算机)
+  乱: 想知道一张照片里每个足球在<strong>哪里，用什么功能最合</strong>[breath]<strong>能最合适</strong>？
+  修: 想知道一张照片里每个足球在哪里，用<strong>什么功能最合适</strong>？
+602022005(6数学)
+  乱: 计量水杯能装<strong>多少水，常用的单位</strong>[breath]<strong>单位是</strong>？
+  修: 计量水杯能装<strong>多少水，常用的单位是</strong>？
+
+== 跳过(需人工) ==
+5649: 询问对方想去<strong>什么地方，应该</strong>[breath]<strong>说</strong>？  [无可重叠后缀]
+5784: 询问对方想去<strong>什么地方，应该</strong>[breath]<strong>说</strong>？  [无可重叠后缀]
+101017012: 小鱼左右摆动<strong>什么，就能往前</strong>[breath]<strong>游</strong>？  [无可重叠后缀]
+202009049: 五十四 颗糖平分到 九 盒。算每盒<strong>几颗，用什么算</strong>[breath]<strong>式</strong>？  [无可重叠后缀]
+204006050: 想知道同一棵树从春天到秋天有<strong>什么变化，怎么</strong>[breath]<strong>做</strong>？  [无可重叠后缀]
+205001056: 今天的作业有好<strong>几样，怎样开始</strong>[breath]<strong>做</strong>？  [无可重叠后缀]
+205001084: 没听清老师说明天带<strong>什么，怎样问清</strong>[breath]<strong>楚</strong>？  [无可重叠后缀]
+207005046: 想在杯外看清水到<strong>哪儿，用什么杯</strong>[breath]<strong>子</strong>？  [无可重叠后缀]

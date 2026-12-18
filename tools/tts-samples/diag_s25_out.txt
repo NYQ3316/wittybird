@@ -1,0 +1,79 @@
+=== A 类 切词残余（S21 词表外）===
+数量: 8
+3839 | science | 词:数量 | 生态平衡是指生态系统中的生物数<strong>量和比例</strong>？
+5302 | english | 词:小写 | 字母B的小<strong>写形式是</strong>？
+5319 | english | 词:大写 | 字母G的大<strong>写形式是</strong>？
+5405 | english | 词:小写 | 字母A的小<strong>写形式是</strong>？
+5427 | english | 词:大写 | 字母d的大<strong>写形式是</strong>？
+102008049 | 数学 | 词:一样 | 下面○和△一<strong>样多的是</strong>？
+403001038 | 英语 | 词:大写 | 小写字母 q 对应的大<strong>写字母是</strong>？
+504001030 | 科学 | 词:密度 | 同体积的铝块和木块相比，铝块质量更大，说明铝的密<strong>度比木头</strong>？
+
+=== B 类 字母X…stress（点名族全貌）===
+数量: 2
+5676 | english | 单词 cake 中字母 a <strong>的发音是</strong>？
+5728 | english | 单词 bike 中字母 i <strong>的发音是</strong>？
+
+=== C 类 字母+的 行（对照）===
+数量: 61（截取60）
+5302 | english | 字母B的小<strong>写形式是</strong>？
+5306 | english | book 的<strong>复数形式是</strong>？
+5310 | english | 字母 B 的小写形式是b，<strong>对吗</strong>？
+5314 | english | cat 的<strong>复数形式是</strong>？
+5319 | english | 字母G的大<strong>写形式是</strong>？
+5324 | english | 单词 Good morning的<strong>中文意思是</strong>？
+5329 | english | 单词 Thank <strong>you的回应是</strong>？
+5340 | english | cat的复数形式是cats，<strong>对吗</strong>？
+5343 | english | box 的<strong>复数形式是</strong>？
+5350 | english | cat 的复数形式是cats，<strong>对吗</strong>？
+5363 | english | bus 的<strong>复数形式是</strong>？
+5379 | english | baby 的<strong>复数形式是</strong>？
+5400 | english | 字母 A 的小写形式是a，<strong>对吗</strong>？
+5405 | english | 字母A的小<strong>写形式是</strong>？
+5409 | english | book 的<strong>复数形式是</strong>？
+5419 | english | box 的<strong>复数形式是</strong>？
+5422 | english | baby的复数形式是babies，<strong>对吗</strong>？
+5427 | english | 字母d的大<strong>写形式是</strong>？
+5429 | english | apple 的<strong>复数形式是</strong>？
+5440 | english | cat 的<strong>复数形式是</strong>？
+5640 | english | child 的<strong>复数形式是</strong>？
+5648 | english | I am 的<strong>缩写形式是</strong>？
+5653 | english | sit down 的<strong>中文意思是</strong>？
+5660 | english | man 的<strong>复数形式是</strong>？
+5674 | english | family 的复数形式是 familiess ，<strong>对吗</strong>？
+5680 | english | foot 的<strong>复数形式是</strong>？
+5699 | english | box 的<strong>复数形式是</strong>？
+5715 | english | family 的<strong>复数形式是</strong>？
+5731 | english | knife 的<strong>复数形式是</strong>？
+5743 | english | 单词make中字母 a 的读音与<strong>什么单词相同</strong>？
+5746 | english | child 的<strong>复数形式是</strong>？
+5749 | english | man的复数形式是men，<strong>对吗</strong>？
+5753 | english | 单词bike中字母 i 的读音与<strong>什么单词相同</strong>？
+5755 | english | box 的复数不改 s 而[breath]<strong>加什么</strong>？
+5767 | english | man 的<strong>复数形式是</strong>？
+5775 | english | 单词book中 oo 的读音与<strong>什么单词相同</strong>？
+5800 | english | 单词cake中字母 a 的发音是/iː/，<strong>对吗</strong>？
+5947 | english | 单词make中字母 a 的读音与<strong>什么单词相同</strong>？
+5949 | english | box 的复数不改 s 而[breath]<strong>加什么</strong>？
+5953 | english | 单词bike中字母 i 的读音与<strong>什么单词相同</strong>？
+5965 | english | 单词book中 oo 的读音与<strong>什么单词相同</strong>？
+5973 | english | tomato 的<strong>复数形式是</strong>？
+5982 | english | by bike 的<strong>中文意思是</strong>？
+5993 | english | potato 的<strong>复数形式是</strong>？
+5997 | english | on Monday 的<strong>中文意思是</strong>？
+5998 | english | potato 的复数形式是 potatoes ，<strong>对吗</strong>？
+6008 | english | knife 的复数形式是knifes，<strong>对吗</strong>？
+6013 | english | sheep 的<strong>复数形式是</strong>？
+6021 | english | go 的<strong>过去式是</strong>？
+6032 | english | woman 的<strong>复数形式是</strong>？
+6036 | english | big的比较级是bigger，<strong>对吗</strong>？
+6038 | english | look 的现在分<strong>词形式是</strong>？
+6039 | english | big 的<strong>比较级是</strong>？
+6048 | english | mouse 的<strong>复数形式是</strong>？
+6050 | english | I的形容词性物<strong>主代词是</strong>？
+6054 | english | run 的现在分<strong>词形式是</strong>？
+6055 | english | tall 的<strong>比较级是</strong>？
+6060 | english | important 的意思是重要的，<strong>对吗</strong>？
+6064 | english | photo 的<strong>复数形式是</strong>？
+6066 | english | he 的宾<strong>格形式是</strong>？
+6070 | english | good 的<strong>比较级是</strong>？

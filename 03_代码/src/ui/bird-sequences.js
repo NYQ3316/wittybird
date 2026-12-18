@@ -1,29 +1,29 @@
 // 正式角色序列按角色和动作加载，缓存可供对应席位复用。
+// 24fps 资源库：四色目录命名统一（entrance/idle/sad-idle/success-up/fail-up/…-v187），仅帧数不同。
 const BirdSequences = (() => {
+  // 每秒帧数：由 12fps 切换为 24fps，动作时长（秒）保持不变。
+  const FPS = 24;
   const definitions = {
-    idle: [12, 0, 4], 'sad-idle': [12, 0, 4], entrance: [36, 1, 3],
-    'success-up': [6, 0, 4], 'fail-up': [6, 0, 4],
-    'success-down': [12, 0, 4], 'fail-down': [12, 0, 4], 'fail-down-quiz': [12, 0, 4]
+    idle: [26, 0, 4], 'sad-idle': [26, 0, 4], entrance: [72, 0, 4],
+    'success-up': [12, 0, 4], 'fail-up': [12, 0, 4],
+    'success-down': [24, 0, 4], 'fail-down': [24, 0, 4], 'fail-down-quiz': [24, 0, 4]
   };
-  // 四色胜负下落均使用各自的正式 12 帧动作。
+  // 各角色实际帧数（24帧资源库实测；success-down/fail-down 四色均为 24 帧）。
   const roleNames = ['naonao', 'pipi', 'congcong', 'lele'];
-  const roleActions = [{}, ...['pipi', 'congcong', 'lele'].map((role, index) => {
-    const directory = `${role}-sequences`;
-    const counts = {idle:12, 'sad-idle':index === 2 ? 13 : 12, entrance:36, 'success-up':15, 'fail-up':6};
-    return Object.fromEntries(Object.entries(counts).map(([name, count]) => [name, {directory, action:name, count}]));
-  })];
-  const fallbackDirectory = 'naonao-sequences';
+  const roleCounts = [
+    {idle:26, 'sad-idle':26, entrance:72, 'success-up':12, 'fail-up':12},
+    {idle:24, 'sad-idle':25, entrance:72, 'success-up':12, 'fail-up':12},
+    {idle:34, 'sad-idle':26, entrance:72, 'success-up':24, 'fail-up':12},
+    {idle:26, 'sad-idle':26, entrance:72, 'success-up':72, 'fail-up':12}
+  ];
   function spec(name, playerIndex) {
+    const role = roleNames[playerIndex] || roleNames[0];
     if (['success-down', 'fail-down', 'fail-down-quiz'].includes(name)) {
-      return {directory:`${roleNames[playerIndex] || roleNames[0]}-sequences`, action:name === 'success-down' ? 'success-down-v187' : 'fail-down-v187', count:12, first:0, digits:4};
+      return {directory:`${role}-sequences`, action:name === 'success-down' ? 'success-down-v187' : 'fail-down-v187', count:24, first:0, digits:4};
     }
-    const role = roleActions[playerIndex];
-    if (role && playerIndex > 0) {
-      if (role[name]) return {...role[name], first:0, digits:4};
-    }
+    const counts = roleCounts[playerIndex] || roleCounts[0];
     const [count, first, digits] = definitions[name];
-    const action = name === 'idle' ? 'idle-12' : name === 'sad-idle' ? 'sad-idle-12' : name === 'fail-down-quiz' ? 'fail-down-12' : name.endsWith('-up') || name.endsWith('-down') ? name + '-6' : name;
-    return {directory:fallbackDirectory, action, count, first, digits};
+    return {directory:`${role}-sequences`, action:name, count:counts[name] ?? count, first, digits};
   }
   const cache = new Map();
   let pending = null;
@@ -69,11 +69,11 @@ const BirdSequences = (() => {
     if (!pending) pending=loadGroup(4,Object.keys(definitions)).catch(error=>{pending=null;throw error;});
     return pending;
   }
-  // 12 帧每秒选择帧，非循环动作在末帧保持。
+  // 按当前 FPS 选择帧，非循环动作在末帧保持。
   function frame(name, elapsed, loop = false, playerIndex = 0) {
     if (!definitions[name]) throw new Error(`未知角色动作：${name}`);
     const count = spec(name, playerIndex).count;
-    let index = Math.floor(Math.max(0, elapsed) * 12 / 1000);
+    let index = Math.floor(Math.max(0, elapsed) * FPS / 1000);
     index = loop ? index % count : Math.min(index, count - 1);
     const image = cache.get(path(name, index, playerIndex));
     if (!image) throw new Error(`角色序列未加载：${name} ${index}`);

@@ -1,0 +1,515 @@
+=== E1 句首英单词（待加气口）=== 数量: 455
+科目分布: {'english': 274, '英语': 168, '计算机': 13}
+5303 | english | apple 是<strong>什么意思</strong>？
+5306 | english | book 的<strong>复数形式是</strong>？
+5309 | english | apple 前面的<strong>不定冠词是</strong>？
+5314 | english | cat 的<strong>复数形式是</strong>？
+5322 | english | dog 是<strong>什么意思</strong>？
+5338 | english | red 是<strong>什么意思</strong>？
+5339 | english | apple[breath]前面的不定冠词是什么
+5340 | english | cat的复数形式是cats，<strong>对吗</strong>？
+5343 | english | box 的<strong>复数形式是</strong>？
+5344 | english | cat的复数形式是什么
+5349 | english | book的复数形式是什么
+5350 | english | cat 的复数形式是cats，<strong>对吗</strong>？
+5358 | english | book 是<strong>什么意思</strong>？
+5360 | english | I后面应该跟的 be 动词是is，<strong>对吗</strong>？
+5363 | english | bus 的<strong>复数形式是</strong>？
+5375 | english | milk 是<strong>什么意思</strong>？
+5379 | english | baby 的<strong>复数形式是</strong>？
+5381 | english | she 后面应该跟的 <strong>be 动词是</strong>？
+5391 | english | teacher 是<strong>什么意思</strong>？
+5395 | english | box变复数时词尾[breath]<strong>加什么</strong>？
+5397 | english | they 后面应该跟的 <strong>be 动词是</strong>？
+5409 | english | book 的<strong>复数形式是</strong>？
+5410 | english | book 前面应该用<strong>什么不定冠词</strong>？
+5419 | english | box 的<strong>复数形式是</strong>？
+5420 | english | apple 前面应该用<strong>什么不定冠词</strong>？
+5422 | english | baby的复数形式是babies，<strong>对吗</strong>？
+5429 | english | apple 的<strong>复数形式是</strong>？
+5440 | english | cat 的<strong>复数形式是</strong>？
+5441 | english | book 前面应该用<strong>什么不定冠词</strong>？
+5449 | english | apple是<strong>什么意思</strong>？
+5460 | english | dog是<strong>什么意思</strong>？
+5468 | english | Which are <strong>school things</strong>？
+5474 | english | Which are <strong>drinks</strong>？
+5479 | english | Which are <strong>directions</strong>？
+5481 | english | Which are <strong>animals</strong>？
+5487 | english | Which are <strong>family members</strong>？
+5491 | english | Which are <strong>numbers</strong>？
+5492 | english | Which are <strong>feelings</strong>？
+5494 | english | Which are <strong>colours</strong>？
+5500 | english | Which are <strong>clothes</strong>？
+5505 | english | Which are <strong>actions</strong>？
+5507 | english | Which are <strong>foods</strong>？
+5513 | english | Which are <strong>body parts</strong>？
+5517 | english | Which are <strong>months</strong>？
+5518 | english | Which are <strong>weather words</strong>？
+5563 | english | red是<strong>什么意思</strong>？
+5568 | english | box的复数形式是什么
+5571 | english | twelve[breath]<strong>表示什么</strong>？
+5576 | english | book是<strong>什么意思</strong>？
+5578 | english | bus的复数形式是什么
+5580 | english | I后面应该跟的 be 动词是什么
+5586 | english | milk是<strong>什么意思</strong>？
+5588 | english | baby的复数形式是什么
+5590 | english | she[breath]后面应该跟的 be 动词是什么
+5596 | english | teacher是<strong>什么意思</strong>？
+5598 | english | box变复数时词尾[breath]<strong>加什么</strong>？
+5599 | english | an用在<strong>什么音素开头的单词前</strong>？
+5600 | english | they[breath]后面应该跟的 be 动词是什么
+5607 | english | book 的复数形式是什么
+5608 | english | book 前面应该用<strong>什么不定冠词</strong>？
+5615 | english | box 的复数形式是什么
+5616 | english | apple 前面应该用<strong>什么不定冠词</strong>？
+5622 | english | apple 的复数形式是什么
+5629 | english | cat 的复数形式是什么
+5630 | english | book 前面应该用<strong>什么不定冠词</strong>？
+5640 | english | child 的<strong>复数形式是</strong>？
+5653 | english | sit down 的<strong>中文意思是</strong>？
+5657 | english | library 是<strong>什么意思</strong>？
+5660 | english | man 的<strong>复数形式是</strong>？
+5674 | english | family 的复数形式是 familiess ，<strong>对吗</strong>？
+5677 | english | playground 是<strong>什么意思</strong>？
+5680 | english | foot 的<strong>复数形式是</strong>？
+5683 | english | sit down的中文意思是什么
+5697 | english | winter 是<strong>什么意思</strong>？
+5699 | english | box 的<strong>复数形式是</strong>？
+5713 | english | doctor 是<strong>什么意思</strong>？
+5715 | english | family 的<strong>复数形式是</strong>？
+5729 | english | elephant 是<strong>什么意思</strong>？
+5731 | english | knife 的<strong>复数形式是</strong>？
+5746 | english | child 的<strong>复数形式是</strong>？
+5749 | english | man的复数形式是men，<strong>对吗</strong>？
+5755 | english | box 的复数不改 s 而[breath]<strong>加什么</strong>？
+5758 | english | hour 前面用<strong>什么不定冠词</strong>？
+5765 | english | school <strong>的意思是</strong>？
+5767 | english | man 的<strong>复数形式是</strong>？
+5768 | english | egg 前面应该用<strong>什么不定冠词</strong>？
+5776 | english | teacher <strong>的意思是</strong>？
+5778 | english | child的复数形式是什么
+5790 | english | man的复数形式是什么
+5799 | english | library是<strong>什么意思</strong>？
+5804 | english | Which are <strong>months</strong>？
+5807 | english | Which are <strong>actions</strong>？
+5808 | english | Which are <strong>family members</strong>？
+5810 | english | Which are <strong>animals</strong>？
+5817 | english | Which are <strong>numbers</strong>？
+5820 | english | Which are <strong>feelings</strong>？
+5821 | english | Which are <strong>clothes</strong>？
+5823 | english | Which are <strong>school things</strong>？
+5833 | english | Which are <strong>directions</strong>？
+5834 | english | Which are <strong>body parts</strong>？
+5836 | english | Which are <strong>colours</strong>？
+5846 | english | Which are <strong>weather words</strong>？
+5847 | english | Which are <strong>drinks</strong>？
+5849 | english | Which are <strong>foods</strong>？
+5901 | english | foot的复数形式是什么
+5909 | english | playground是<strong>什么意思</strong>？
+5911 | english | box的复数形式是什么
+5919 | english | winter是<strong>什么意思</strong>？
+5921 | english | family的复数形式是什么
+5922 | english | a用在<strong>什么音素开头的单词前</strong>？
+5929 | english | doctor是<strong>什么意思</strong>？
+5931 | english | knife的复数形式是什么
+5939 | english | elephant是<strong>什么意思</strong>？
+5941 | english | child 的复数形式是什么
+5949 | english | box 的复数不改 s 而[breath]<strong>加什么</strong>？
+5950 | english | hour 前面用<strong>什么不定冠词</strong>？
+5955 | english | man 的复数形式是什么
+5956 | english | university 前面用<strong>什么不定冠词</strong>？
+5961 | english | school 的意思是什么
+5966 | english | teacher 的意思是什么
+5970 | english | library 是<strong>什么意思</strong>？
+5973 | english | tomato 的<strong>复数形式是</strong>？
+5990 | english | weather 是<strong>什么意思</strong>？
+5993 | english | potato 的<strong>复数形式是</strong>？
+5998 | english | potato 的复数形式是 potatoes ，<strong>对吗</strong>？
+6008 | english | knife 的复数形式是knifes，<strong>对吗</strong>？
+6010 | english | vegetable 是<strong>什么意思</strong>？
+6013 | english | sheep 的<strong>复数形式是</strong>？
+6030 | english | difficult 是<strong>什么意思</strong>？
+6032 | english | woman 的<strong>复数形式是</strong>？
+6036 | english | big的比较级是bigger，<strong>对吗</strong>？
+6038 | english | look 的现在<strong>分词形式是</strong>？
+6039 | english | big 的<strong>比较级是</strong>？
+6046 | english | because 是<strong>什么意思</strong>？
+6048 | english | mouse 的<strong>复数形式是</strong>？
+6050 | english | I的形容词性<strong>物主代词是</strong>？
+6054 | english | run 的现在<strong>分词形式是</strong>？
+6055 | english | tall 的<strong>比较级是</strong>？
+6060 | english | important 的意思是重要的，<strong>对吗</strong>？
+6062 | english | tomorrow 是<strong>什么意思</strong>？
+6064 | english | photo 的<strong>复数形式是</strong>？
+6069 | english | now常与<strong>什么时态连用</strong>？
+6070 | english | good 的<strong>比较级是</strong>？
+6075 | english | mouse的复数形式是mice，<strong>对吗</strong>？
+6079 | english | tooth 的<strong>复数形式是</strong>？
+6089 | english | beautiful <strong>的意思是</strong>？
+6093 | english | foot 的<strong>复数形式是</strong>？
+6101 | english | difficult <strong>的意思是</strong>？
+6103 | english | knife 的<strong>复数形式是</strong>？
+6105 | english | go的过去式是went，<strong>对吗</strong>？
+6112 | english | important <strong>的意思是</strong>？
+6115 | english | tomato的复数形式是什么
+6123 | english | library是<strong>什么意思</strong>？
+6125 | english | potato的复数形式是什么
+6134 | english | tomato 的复数形式是 tomatoss ，<strong>对吗</strong>？
+6135 | english | Which are <strong>feelings</strong>？
+6139 | english | Which are <strong>foods</strong>？
+6140 | english | Which are <strong>drinks</strong>？
+6146 | english | Which are <strong>numbers</strong>？
+6148 | english | Which are <strong>directions</strong>？
+6152 | english | Which are <strong>colours</strong>？
+6153 | english | Which are <strong>clothes</strong>？
+6159 | english | Which are <strong>months</strong>？
+6161 | english | Which are <strong>weather words</strong>？
+6165 | english | Which are <strong>animals</strong>？
+6166 | english | Which are <strong>family members</strong>？
+6174 | english | Which are <strong>actions</strong>？
+6178 | english | Which are <strong>school things</strong>？
+6179 | english | Which are <strong>body parts</strong>？
+6235 | english | weather是<strong>什么意思</strong>？
+6237 | english | sheep的复数形式是什么
+6242 | english | go的过去式是什么
+6245 | english | vegetable是<strong>什么意思</strong>？
+6247 | english | woman的复数形式是什么
+6251 | english | look的现在分词形式是什么
+6252 | english | big的比较级是什么
+6255 | english | difficult是<strong>什么意思</strong>？
+6257 | english | mouse的复数形式是什么
+6261 | english | run的现在分词形式是什么
+6262 | english | tall的比较级是什么
+6265 | english | because是<strong>什么意思</strong>？
+6267 | english | photo的复数形式是什么
+6269 | english | I的形容词性物主代词是什么
+6271 | english | now常与<strong>什么时态连用</strong>？
+6272 | english | good的比较级是什么
+6275 | english | tomorrow是<strong>什么意思</strong>？
+6276 | english | tooth 的复数形式是什么
+6278 | english | he的宾格形式是什么
+6285 | english | foot 的复数形式是什么
+6290 | english | beautiful 的意思是什么
+6292 | english | knife 的复数形式是什么
+6297 | english | difficult 的意思是什么
+6301 | english | important 的意思是什么
+6305 | english | environment 是<strong>什么意思</strong>？
+6308 | english | hero 的<strong>复数形式是</strong>？
+6313 | english | environment 的意思是文化，<strong>对吗</strong>？
+6325 | english | technology 是<strong>什么意思</strong>？
+6327 | english | turn left 的<strong>中文意思是</strong>？
+6328 | english | country 的<strong>复数形式是</strong>？
+6343 | english | tooth的复数形式是teth，<strong>对吗</strong>？
+6345 | english | improve 是<strong>什么意思</strong>？
+6348 | english | leaf 的<strong>复数形式是</strong>？
+6350 | english | ours <strong>的意思是</strong>？
+6352 | english | expensive的反义词是什么
+6355 | english | swim 的现在<strong>分词形式是</strong>？
+6356 | english | see 的<strong>过去式是</strong>？
+6357 | english | turn left的中文意思是什么
+6365 | english | important 是<strong>什么意思</strong>？
+6367 | english | deer 的<strong>复数形式是</strong>？
+6373 | english | write 的现在<strong>分词形式是</strong>？
+6379 | english | good的比较级是best，<strong>对吗</strong>？
+6381 | english | communicate 是<strong>什么意思</strong>？
+6383 | english | piano 的<strong>复数形式是</strong>？
+6386 | english | does not 后面的动<strong>词应该用</strong>？
+6390 | english | tall 的<strong>最高级是</strong>？
+6397 | english | society 是<strong>什么意思</strong>？
+6399 | english | tooth 的<strong>复数形式是</strong>？
+6405 | english | good 的<strong>最高级是</strong>？
+6410 | english | piano的复数形式是pianos，<strong>对吗</strong>？
+6412 | english | environment <strong>的意思是</strong>？
+6413 | english | environment 的意思是环境，<strong>对吗</strong>？
+6414 | english | mouse 的<strong>复数形式是</strong>？
+6424 | english | experience <strong>的意思是</strong>？
+6428 | english | sheep 的<strong>复数形式是</strong>？
+6437 | english | necessary <strong>的意思是</strong>？
+6439 | english | photo 的<strong>复数形式是</strong>？
+6440 | english | good的最高级是more good，<strong>对吗</strong>？
+6450 | english | protect <strong>的意思是</strong>？
+6452 | english | woman 的<strong>复数形式是</strong>？
+6458 | english | good 的<strong>比较级是</strong>？
+6461 | english | improve <strong>的意思是</strong>？
+6464 | english | hero的复数形式是什么
+6469 | english | deer的复数形式是deerz，<strong>对吗</strong>？
+6477 | english | Which are <strong>colours</strong>？
+6478 | english | Which are <strong>feelings</strong>？
+6479 | english | Which are <strong>clothes</strong>？
+6481 | english | Which are <strong>numbers</strong>？
+6490 | english | Which are <strong>school things</strong>？
+6491 | english | Which are <strong>directions</strong>？
+6492 | english | Which are <strong>family members</strong>？
+6503 | english | Which are <strong>foods</strong>？
+6504 | english | Which are <strong>actions</strong>？
+6505 | english | Which are <strong>body parts</strong>？
+6516 | english | Which are <strong>animals</strong>？
+6517 | english | Which are <strong>weather words</strong>？
+6518 | english | Which are <strong>drinks</strong>？
+6520 | english | Which are <strong>months</strong>？
+6573 | english | environment是<strong>什么意思</strong>？
+6575 | english | country的复数形式是什么
+6583 | english | technology是<strong>什么意思</strong>？
+6585 | english | leaf的复数形式是什么
+6589 | english | swim的现在分词形式是什么
+6590 | english | see的过去式是什么
+6593 | english | improve是<strong>什么意思</strong>？
+6595 | english | deer的复数形式是什么
+6599 | english | write的现在分词形式是什么
+6603 | english | important是<strong>什么意思</strong>？
+6605 | english | piano的复数形式是什么
+6608 | english | does not[breath]后面的动词应该<strong>用什么</strong>？
+6610 | english | tall的最高级是什么
+6613 | english | communicate是<strong>什么意思</strong>？
+6615 | english | tooth的复数形式是什么
+6620 | english | good的最高级是什么
+6623 | english | society是<strong>什么意思</strong>？
+6625 | english | mouse 的复数形式是什么
+6629 | english | environment 的意思是什么
+6630 | english | sheep 的复数形式是什么
+6634 | english | experience 的意思是什么
+6636 | english | photo 的复数形式是什么
+6637 | english | necessary 的意思是什么
+6639 | english | woman 的复数形式是什么
+6642 | english | good的比较级是什么
+6643 | english | protect 的意思是什么
+6645 | english | improve 的意思是什么
+303003018 | 英语 | apple 属于<strong>什么类</strong>？
+303003019 | 英语 | cat 属于<strong>什么类</strong>？
+303003020 | 英语 | red 属于<strong>什么类</strong>？
+303003021 | 英语 | pen 属于<strong>什么类</strong>？
+303003022 | 英语 | sunny 属于<strong>什么类</strong>？
+303003023 | 英语 | teacher 属于<strong>什么类</strong>？
+403003014 | 英语 | Which are <strong>animals</strong>？
+403003015 | 英语 | Which are <strong>school things</strong>？
+403003016 | 英语 | Which are <strong>colours</strong>？
+403003017 | 英语 | Which are <strong>foods</strong>？
+403008015 | 英语 | Which are <strong>months</strong>？
+403008016 | 英语 | Which are <strong>numbers</strong>？
+403008017 | 英语 | Which are <strong>time words</strong>？
+403008018 | 英语 | Which are <strong>weekdays</strong>？
+403010001 | 英语 | Which are <strong>things at home</strong>？
+403010002 | 英语 | Which are <strong>subjects</strong>？
+403010003 | 英语 | Which are <strong>fruits</strong>？
+403010004 | 英语 | Which are <strong>vehicles</strong>？
+403013001 | 英语 | Which are <strong>family members</strong>？
+403013002 | 英语 | Which are <strong>clothes</strong>？
+403013003 | 英语 | Which are <strong>body parts</strong>？
+403013004 | 英语 | Which are <strong>drinks</strong>？
+403016001 | 英语 | Which are <strong>actions</strong>？
+403016002 | 英语 | Which are <strong>feelings</strong>？
+403016003 | 英语 | Which are <strong>directions</strong>？
+403016004 | 英语 | Which are <strong>weather words</strong>？
+403017005 | 英语 | box的<strong>复数形式是</strong>？
+403017015 | 英语 | box的复数形式是什么
+503002014 | 英语 | Which are <strong>foods</strong>？
+503002015 | 英语 | Which are <strong>colours</strong>？
+503002016 | 英语 | Which are <strong>animals</strong>？
+503002017 | 英语 | Which are <strong>school things</strong>？
+503003001 | 英语 | library是<strong>什么意思</strong>？
+503003022 | 英语 | library是<strong>什么意思</strong>？
+503007001 | 英语 | Which are <strong>numbers</strong>？
+503007002 | 英语 | Which are <strong>months</strong>？
+503007003 | 英语 | Which are <strong>weekdays</strong>？
+503007004 | 英语 | Which are <strong>time words</strong>？
+503009001 | 英语 | Which are <strong>things at home</strong>？
+503009002 | 英语 | Which are <strong>subjects</strong>？
+503009003 | 英语 | Which are <strong>vehicles</strong>？
+503009004 | 英语 | Which are <strong>fruits</strong>？
+503012001 | 英语 | Which are <strong>drinks</strong>？
+503012002 | 英语 | Which are <strong>clothes</strong>？
+503012003 | 英语 | Which are <strong>family members</strong>？
+503012004 | 英语 | Which are <strong>body parts</strong>？
+503015001 | 英语 | Which are <strong>feelings</strong>？
+503015002 | 英语 | Which are <strong>directions</strong>？
+503015003 | 英语 | Which are <strong>weather words</strong>？
+503015004 | 英语 | Which are <strong>actions</strong>？
+603002014 | 英语 | Which are <strong>colours</strong>？
+603002015 | 英语 | Which are <strong>school things</strong>？
+603002016 | 英语 | Which are <strong>foods</strong>？
+603002017 | 英语 | Which are <strong>animals</strong>？
+603007001 | 英语 | Which are <strong>numbers</strong>？
+603007002 | 英语 | Which are <strong>weekdays</strong>？
+603007003 | 英语 | Which are <strong>time words</strong>？
+603007004 | 英语 | Which are <strong>months</strong>？
+603009001 | 英语 | Which are <strong>things at home</strong>？
+603009002 | 英语 | Which are <strong>fruits</strong>？
+603009003 | 英语 | Which are <strong>subjects</strong>？
+603009004 | 英语 | Which are <strong>vehicles</strong>？
+603012001 | 英语 | Which are <strong>clothes</strong>？
+603012002 | 英语 | Which are <strong>family members</strong>？
+603012003 | 英语 | Which are <strong>body parts</strong>？
+603012004 | 英语 | Which are <strong>drinks</strong>？
+603015001 | 英语 | Which are <strong>feelings</strong>？
+603015002 | 英语 | Which are <strong>directions</strong>？
+603015003 | 英语 | Which are <strong>actions</strong>？
+603015004 | 英语 | Which are <strong>weather words</strong>？
+603024016 | 英语 | good的<strong>比较级是</strong>？
+603024023 | 英语 | good的比较级是什么
+606001013 | 计算机 | AI说照片里有本书，<strong>怎么核对</strong>？
+606001018 | 计算机 | AI总把黑猫认成黑狗，最值得查<strong>什么训练图</strong>？
+606001024 | 计算机 | AI帮写通知，发现日期不对，应<strong>怎么做</strong>？
+606001025 | 计算机 | AI帮整理书单，漏掉了一本，应该<strong>怎么办</strong>？
+606001027 | 计算机 | AI给的计算结果有疑问，<strong>怎样核对</strong>？
+606002012 | 计算机 | AI把周四写成周五，<strong>怎么要求它只改这一处</strong>？
+606002013 | 计算机 | AI说引文在某书第十二页，<strong>怎样核对出处</strong>？
+606002014 | 计算机 | AI把三条通知合成一条，<strong>怎样查是否漏事</strong>？
+606002018 | 计算机 | AI写的两条班规互相矛盾，提交前<strong>怎么办</strong>？
+606005015 | 计算机 | AI只按男女推荐社团，<strong>什么做法更合适</strong>？
+606005017 | 计算机 | AI把同学的故事写成我的亲历，<strong>怎样改才诚实</strong>？
+606005018 | 计算机 | AI建议给组员低分，应该依据<strong>什么评分</strong>？
+606005019 | 计算机 | AI有作业提示，你还没做，<strong>怎样用更能练本领</strong>？
+403001030 | 英语 | ship 开头的两<strong>个字母是</strong>？
+403006015 | 英语 | the soup 作为菜单菜名，[breath]<strong>指</strong>？
+403007015 | 英语 | orange 一词可以[breath]<strong>表示什么</strong>？
+403008029 | 英语 | half past eight 指<strong>什么时间</strong>？
+403008043 | 英语 | twenty <strong>minutes 是多久</strong>？
+503002020 | 英语 | coat和hat都属于服装类单词，<strong>对吗</strong>？
+503002025 | 英语 | winter和summer都是季节类单词，<strong>对吗</strong>？
+503003032 | 英语 | usually这个词<strong>的意思是</strong>？
+503003034 | 英语 | delicious表示美味的，<strong>对吗</strong>？
+503003036 | 英语 | weekend的中文意思是什么
+503003038 | 英语 | take <strong>photos的意思是</strong>？
+503003040 | 英语 | have a picnic的意思是去野餐，<strong>对吗</strong>？
+503003043 | 英语 | supermarket的中文意思是什么
+503003044 | 英语 | post <strong>office的意思是</strong>？
+503003045 | 英语 | turn <strong>left的意思是</strong>？
+503003046 | 英语 | post office的意思是警察局，<strong>对吗</strong>？
+503003047 | 英语 | listen to music的<strong>中文意思是</strong>？
+503003049 | 英语 | sometimes的中文意思是什么
+503003051 | 英语 | careful的意思是小心的，<strong>对吗</strong>？
+503005013 | 英语 | salad的意思是沙拉，<strong>对吗</strong>？
+503006014 | 英语 | white表示<strong>什么颜色</strong>？
+503006015 | 英语 | orange除了表示橙子，还可以表示<strong>什么颜色</strong>？
+503006016 | 英语 | pink表示<strong>什么颜色</strong>？
+503006018 | 英语 | black的意思是白色，<strong>对吗</strong>？
+503008012 | 英语 | glue的意思是胶水，<strong>对吗</strong>？
+503008016 | 英语 | pencil的意思是钢笔，<strong>对吗</strong>？
+503009012 | 英语 | train的意思是公交车，<strong>对吗</strong>？
+503010013 | 英语 | parents的意思是父母，<strong>对吗</strong>？
+503010016 | 英语 | uncle的意思是阿姨，<strong>对吗</strong>？
+503011013 | 英语 | tooth的意思是牙齿，<strong>对吗</strong>？
+503011017 | 英语 | face的意思是头发，<strong>对吗</strong>？
+503012007 | 英语 | shoes的意思是袜子，<strong>对吗</strong>？
+503012013 | 英语 | dress的<strong>中文意思是</strong>？
+503012014 | 英语 | milk和juice都属于饮料，<strong>对吗</strong>？
+503013013 | 英语 | listen的意思是听，<strong>对吗</strong>？
+503013017 | 英语 | cook的意思是吃，<strong>对吗</strong>？
+503014011 | 英语 | weather的<strong>中文意思是</strong>？
+503014013 | 英语 | snowy表示下雪的，<strong>对吗</strong>？
+503014017 | 英语 | windy的意思是下雨的，<strong>对吗</strong>？
+503015008 | 英语 | angry表示生气的，<strong>对吗</strong>？
+503015011 | 英语 | up的意思是向下，<strong>对吗</strong>？
+503015015 | 英语 | dance的中文意思是什么
+503016023 | 英语 | box的<strong>复数形式是</strong>？
+503016024 | 英语 | city的<strong>复数形式是</strong>？
+503016025 | 英语 | man的复数形式是mans，<strong>对吗</strong>？
+503016026 | 英语 | child的复数形式是什么
+503016027 | 英语 | leaf的<strong>复数形式是</strong>？
+503016029 | 英语 | foot的复数形式是feet，<strong>对吗</strong>？
+503016030 | 英语 | watch的<strong>复数形式是</strong>？
+503016031 | 英语 | baby的复数形式是什么
+503016032 | 英语 | shelf的<strong>复数形式是</strong>？
+503016033 | 英语 | story的复数形式是storys，<strong>对吗</strong>？
+503016034 | 英语 | family的<strong>复数形式是</strong>？
+503016035 | 英语 | man的复数形式是什么
+503016036 | 英语 | class的<strong>复数形式是</strong>？
+503016037 | 英语 | photo的复数形式是photoes，<strong>对吗</strong>？
+503017026 | 英语 | I的<strong>宾格形式是</strong>？
+503021010 | 英语 | tomorrow常与一般将来时连用，<strong>对吗</strong>？
+503023023 | 英语 | swim的现在<strong>分词形式是</strong>？
+503023025 | 英语 | make的现在分词形式是什么
+503023027 | 英语 | write的现在<strong>分词形式是</strong>？
+503024018 | 英语 | eat的过去式是ate，<strong>对吗</strong>？
+503024019 | 英语 | buy的过去式是什么
+503024022 | 英语 | swim的过去式是swimed，<strong>对吗</strong>？
+503024023 | 英语 | happy的比较级是什么
+603003041 | 英语 | collect的意思是什么
+603003042 | 英语 | waste的意思是浪费，<strong>对吗</strong>？
+603003043 | 英语 | follow的意思是跟随，<strong>对吗</strong>？
+603003044 | 英语 | different的<strong>反义词是</strong>？
+603003045 | 英语 | heavy的<strong>反义词是</strong>？
+603003046 | 英语 | early的<strong>反义词是</strong>？
+603003048 | 英语 | give <strong>up的意思是</strong>？
+603003049 | 英语 | look <strong>after的意思是</strong>？
+603003050 | 英语 | take part in的意思是什么
+603016024 | 英语 | child的<strong>复数形式是</strong>？
+603016025 | 英语 | man的<strong>复数形式是</strong>？
+603016026 | 英语 | foot的<strong>复数形式是</strong>？
+603016027 | 英语 | goose的复数形式是什么
+603016028 | 英语 | tomato的<strong>复数形式是</strong>？
+603016029 | 英语 | potato的<strong>复数形式是</strong>？
+603016030 | 英语 | knife的复数形式是knifes，<strong>对吗</strong>？
+603016031 | 英语 | wife的复数形式是什么
+603016032 | 英语 | wolf的<strong>复数形式是</strong>？
+603016033 | 英语 | shelf的<strong>复数形式是</strong>？
+603016034 | 英语 | story的<strong>复数形式是</strong>？
+603016035 | 英语 | city的复数形式是什么
+603016036 | 英语 | box的<strong>复数形式是</strong>？
+603016037 | 英语 | watch的<strong>复数形式是</strong>？
+603016038 | 英语 | bus的复数形式是buses，<strong>对吗</strong>？
+603023020 | 英语 | run的现在<strong>分词形式是</strong>？
+603023021 | 英语 | sit的现在分词形式是什么
+603023022 | 英语 | get的现在<strong>分词形式是</strong>？
+603023023 | 英语 | dance的现在<strong>分词形式是</strong>？
+603023024 | 英语 | make的现在分词形式是什么
+603023030 | 英语 | swim的现在分词是swiming，<strong>对吗</strong>？
+603025026 | 英语 | I'm sorry.的恰当回答可以是That's all right，<strong>对吗</strong>？
+
+=== E2 已有 breath 前缀 === 数量: 0
+
+=== E3 单字母/变量/拼写 === 数量: 54
+5365 | I 后面应该跟的 <strong>be 动词是</strong>？
+5396 | an 后面的单词，读音一般以<strong>什么开头</strong>？
+5411 | I 对应的 <strong>be 动词是</strong>？
+5430 | a 用在以辅音音素开头的单词前，<strong>对吗</strong>？
+5437 | I 对应的 be 动词是am，<strong>对吗</strong>？
+5609 | I 对应的 be 动词是什么
+5648 | I am 的<strong>缩写形式是</strong>？
+5678 | I am的缩写形式是什么
+5942 | an 用在<strong>什么读音开头的单词前</strong>？
+5982 | by bike 的<strong>中文意思是</strong>？
+5997 | on Monday 的<strong>中文意思是</strong>？
+6012 | by bike的中文意思是什么
+6021 | go 的<strong>过去式是</strong>？
+6027 | on Monday的中文意思是什么
+6066 | he 的<strong>宾格形式是</strong>？
+6332 | be good at 的<strong>中文意思是</strong>？
+6362 | be good at的中文意思是什么
+6370 | I go to school every day.的时态<strong>表示的是</strong>？
+6371 | I go to school every day.的时态表示的是假设的动作，<strong>对吗</strong>？
+6598 | I go to school every day.的时态表示的是什么
+6704 | AI 从大量数据里自己找出规律，这个过程[breath]<strong>叫什么</strong>？
+6710 | AI 学得好不好，很大程度<strong>上取决于</strong>？
+6715 | AI 从成百上千张猫的照片里，找<strong>的是猫的</strong>？
+6726 | AI 从大量数据里自己找出规律，这个过程[breath]<strong>叫什么</strong>？
+6732 | AI 学得好不好，很大程度上取决于是<strong>什么</strong>？
+6738 | AI 从成百上千张猫的照片里，找的是猫的是<strong>什么</strong>？
+6765 | AI 识别一张图片前，要把它<strong>变成一串</strong>？
+6766 | AI 编出看起来很真、其实是错的内容，[breath]<strong>这叫什么</strong>？
+6774 | AI 总给你推同一类视频，是因为它记<strong>住了你的</strong>？
+6776 | AI 每次回答的内容都不完全一样，因为生<strong>成时带有</strong>？
+6787 | AI 识别一张图片前，要把它变成一串是<strong>什么</strong>？
+6788 | AI 编出看起来很真、其实是错的内容，这[breath]<strong>叫什么</strong>？
+6796 | AI 总给你推同一类视频，是因为它记住了你的是<strong>什么</strong>？
+6798 | AI 每次回答的内容都不完全一样，因为生成时带有是<strong>什么</strong>？
+403005014 | A cow is on the farm. 提到<strong>什么动物</strong>？
+403005015 | A bear is under a tree. 树下是<strong>什么动物</strong>？
+403006013 | a glass of <strong>milk 是指</strong>？
+403010008 | I have an Art lesson. 说的是上<strong>什么课</strong>？
+403010014 | a box of pears [breath]<strong>指什么</strong>？
+403016009 | I feel sad. <strong>说话人觉得</strong>？
+403019032 | a yellow apple 里，冠词后紧接的是 yellow，<strong>对吗</strong>？
+403023011 | I often 什么 football. [breath]play[breath]
+403023012 | I 什么 football every Sunday. [breath]play[breath]
+406005014 | AI 把玩具猫认成真猫，<strong>说明了什么</strong>？
+406005015 | AI 推荐一首歌，可能参考了<strong>什么</strong>？
+406003021 | U 盘还在拷贝文件时，直接把它拔下来也不会损坏里面的文件，<strong>对吗</strong>？
+503003037 | go shopping的<strong>中文意思是</strong>？
+503003039 | go to bed的<strong>中文意思是</strong>？
+503003041 | in front of的<strong>中文意思是</strong>？
+503023024 | I am reading a story book.用的是现在进行时，<strong>对吗</strong>？
+603003051 | on time的意思是准时，<strong>对吗</strong>？
+603018030 | I often play the piano.中的the用对了，<strong>对吗</strong>？
+606001030 | AI 能认出照片里的猫，是因为学习过很多猫的图片，<strong>对吗</strong>？
+606001031 | AI 分辨垃圾邮件，不用学习以往的邮件，<strong>对吗</strong>？

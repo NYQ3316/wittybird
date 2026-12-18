@@ -1,0 +1,245 @@
+=== R2 括号模板行数 ===
+203
+
+=== R1 原题「词语」的「字」读什么 === 数量: 30
+8 | chinese | 「假装」的「假」读什么？ | 假装的假[breath]<strong>读什么</strong>？
+712 | chinese | 「宁可」的「宁」读什么？ | 宁可的宁[breath]<strong>读什么</strong>？
+742 | chinese | 「宁可」的「宁」读什么？（　） | 宁可的宁[breath]<strong>读什么</strong>？
+1052 | chinese | 「刚正不阿」的「阿」读什么？ | 刚正不阿的阿[breath]<strong>读什么</strong>？
+1082 | chinese | 「刚正不阿」的「阿」读什么？（　） | 刚正不阿的阿[breath]<strong>读什么</strong>？
+101005004 | 语文 | 「清早」的「清」读什么？ | 清早的清[breath]<strong>读什么</strong>？
+101001050 | 语文 | 「开车」的「车」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001058 | 语文 | 「睡觉」的「觉」读什么？ | 睡觉的觉[breath]<strong>读什么</strong>？
+101001060 | 语文 | 「种树」的「种」读什么？ | 种树的种[breath]<strong>读什么</strong>？
+101002064 | 语文 | 「喝水」的「水」读什么？ | 喝水的水[breath]<strong>读什么</strong>？
+101002069 | 语文 | 「中间」的「中」读什么？ | 中间的中[breath]<strong>读什么</strong>？
+101002073 | 语文 | 给「灯光」的「灯」找读音。 | 给灯光的灯找读音。
+101002074 | 语文 | 「北京」的「京」读什么？ | 北京的京[breath]<strong>读什么</strong>？
+101002075 | 语文 | 「树林」的「林」读什么？ | 树林的林[breath]<strong>读什么</strong>？
+101002076 | 语文 | 把「回来」的「来」写成拼音。 | 把回来的来写成拼音。
+101002078 | 语文 | 看「牛奶」的「奶」，什么读音对？ | 看牛奶的奶，<strong>什么读音对</strong>？
+101002082 | 语文 | 「大树」的「树」读什么？ | 大树的树[breath]<strong>读什么</strong>？
+101002094 | 语文 | 「小牛」的「牛」跟什么字的拼音开头一样？ | 小牛的牛跟<strong>什么字的拼音开头一样</strong>？
+101002101 | 语文 | 「学校」的「校」和什么字读音一样？ | 学校的校和<strong>什么字读音一样</strong>？
+201001040 | 语文 | 「山羊」的「山」，拼音要怎么写？ | 山羊的山，拼音要<strong>怎么写</strong>？
+201001041 | 语文 | 「朋友」的「朋」，拼音要怎么写？ | 朋友的朋，拼音要<strong>怎么写</strong>？
+201001047 | 语文 | 「走了」和「了解」的「了」读音一样。 | 走了和了解的了读音一样，<strong>对吗</strong>？
+201002036 | 语文 | 哪些字和「公园」的「园」读音相同？ | <strong>哪些字和公园的园读音相同</strong>？
+301001028 | 语文 | 「银行」的「行」读什么？ | 银行的行[breath]<strong>读什么</strong>？
+301001029 | 语文 | 「长大」的「长」读什么？ | 长大的长[breath]<strong>读什么</strong>？
+301001030 | 语文 | 「音乐」的「乐」读什么？ | 音乐的乐[breath]<strong>读什么</strong>？
+301001031 | 语文 | 「数学」的「数」读什么？ | 数学的数[breath]<strong>读什么</strong>？
+301001032 | 语文 | 「分开」的「分」读什么？ | 分开的分[breath]<strong>读什么</strong>？
+301002014 | 语文 | 「蜜蜂」的「蜜」和「秘密」的「密」读音不同。 | 蜜蜂的蜜和秘密的密读音不同，<strong>对吗</strong>？
+401001034 | 语文 | 「隐藏款」的「藏」跟下面词语的「藏」读音相同的是（　）。 | 括号中应该<strong>填什么关联词</strong>？
+
+=== R3 转译 X的Y+读什么 形态 === 数量: 209
+1 | chinese | 「假」在「假如」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+17 | chinese | 「更」在「更加」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+36 | chinese | 「泊」在「停泊」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+55 | chinese | 「朝」在「朝霞」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+349 | chinese | 「乘」在「乘车」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+357 | chinese | 「乘」在「乘车」中的读音是cèng。 | 括号中的字[breath]<strong>怎么读</strong>？
+365 | chinese | 「兴」在「兴奋」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+384 | chinese | 「载」在「记载」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+403 | chinese | 「屏」在「屏幕」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+419 | chinese | 「间」在「间隔」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+434 | chinese | 「薄」在「薄雾」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+447 | chinese | 「乘」在「乘车」中的读音是cèng。 | 括号中的字[breath]<strong>怎么读</strong>？
+502 | chinese | 「乘」在「乘车」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+511 | chinese | 「乘」在「乘车」中的读音是chēng。 | 括号中的字[breath]<strong>怎么读</strong>？
+670 | chinese | 「兴」在「兴奋」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+680 | chinese | 「载」在「记载」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+690 | chinese | 「屏」在「屏幕」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+701 | chinese | 「间」在「间隔」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+705 | chinese | 「冠」在「冠军」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+713 | chinese | 「冠」在「冠军」中的读音是guān。 | 括号中的字[breath]<strong>怎么读</strong>？
+721 | chinese | 「劲」在「劲头」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+740 | chinese | 「咽」在「咽喉」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+759 | chinese | 「差」在「差劲」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+775 | chinese | 「处」在「处理」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+790 | chinese | 「闷」在「闷热」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+803 | chinese | 「冠」在「冠军」中的读音是guàn。 | 括号中的字[breath]<strong>怎么读</strong>？
+857 | chinese | 「冠」在「冠军」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+977 | chinese | 「劲」在「劲头」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+1026 | chinese | 「咽」在「咽喉」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+1037 | chinese | 「差」在「差劲」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+1047 | chinese | 「处」在「处理」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+1050 | chinese | 「参」在「参差」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+1058 | chinese | 「参」在「参差」中的读音是cēn。 | 括号中的字[breath]<strong>怎么读</strong>？
+1066 | chinese | 「属」在「属意」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+1085 | chinese | 「恶」在「厌恶」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+1104 | chinese | 「强」在「勉强」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+1120 | chinese | 「畜」在「牲畜」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+1135 | chinese | 「累」在「劳累」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+1146 | chinese | 「参」在「参差」中的读音是cēng。 | 括号中的字[breath]<strong>怎么读</strong>？
+1190 | chinese | 「参」在「参差」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+1203 | chinese | 「属」在「属意」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+1314 | chinese | 「恶」在「厌恶」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+1371 | chinese | 「强」在「勉强」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+1382 | chinese | 「畜」在「牲畜」中的读音是 __ | 括号中的字[breath]<strong>怎么读</strong>？
+7308 | chinese | 「妈」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7309 | chinese | 「花」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7310 | chinese | 「鸟」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7311 | chinese | 「鱼」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7312 | chinese | 「水」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7313 | chinese | 「火」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7314 | chinese | 「山」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7315 | chinese | 「田」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7316 | chinese | 「土」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7317 | chinese | 「手」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7318 | chinese | 「口」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7319 | chinese | 「日」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7320 | chinese | 「月」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7321 | chinese | 「云」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7322 | chinese | 「雨」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7323 | chinese | 「风」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7324 | chinese | 「马」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7325 | chinese | 「牛」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7326 | chinese | 「羊」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7327 | chinese | 「大」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7463 | chinese | 「花」的读音是 huā。 | 括号中的字[breath]<strong>怎么读</strong>？
+7464 | chinese | 「快乐」里的「乐」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7465 | chinese | 「长大」里的「长」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7466 | chinese | 「睡觉」里的「觉」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7467 | chinese | 「数学」里的「数」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7468 | chinese | 「银行」里的「行」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7469 | chinese | 「因为」里的「为」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7470 | chinese | 「一只」里的「只」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7471 | chinese | 「种花」里的「种」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7472 | chinese | 「头发」里的「发」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7473 | chinese | 「好学」里的「好」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7474 | chinese | 「音乐」里的「乐」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7475 | chinese | 「长短」里的「长」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7476 | chinese | 「晴」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7477 | chinese | 「睛」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7478 | chinese | 「园」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7479 | chinese | 「桥」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7480 | chinese | 「群」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7481 | chinese | 「旗」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7482 | chinese | 「铜」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7483 | chinese | 「领」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7484 | chinese | 「杨」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7485 | chinese | 「枫」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7486 | chinese | 「松」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7487 | chinese | 「桂」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7488 | chinese | 「湖」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7489 | chinese | 「莲」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+7490 | chinese | 「黑」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001026 | 语文 | 「长」在「长大」里念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001027 | 语文 | 「长」在「长短」里念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001028 | 语文 | 「乐」在「快乐」里念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001029 | 语文 | 「兴」在「高兴」里念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001030 | 语文 | 「地」在「大地」里念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001031 | 语文 | 「数」在「数学」里念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001032 | 语文 | 「行」在「行走」里念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001033 | 语文 | 「觉」在「睡觉」里念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001034 | 语文 | 「觉」在「觉得」里念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001035 | 语文 | 「种」在「种子」里念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001036 | 语文 | 「种」在「种树」里念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002001 | 语文 | 「妈」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002002 | 语文 | 「爸」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002003 | 语文 | 「日」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002004 | 语文 | 「水」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002005 | 语文 | 「山」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002006 | 语文 | 「三」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002007 | 语文 | 「四」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002008 | 语文 | 「十」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002009 | 语文 | 「是」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002010 | 语文 | 「书」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002011 | 语文 | 「吃」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002012 | 语文 | 「草」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002013 | 语文 | 「出」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002014 | 语文 | 「中」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002015 | 语文 | 「早」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002016 | 语文 | 「字」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002017 | 语文 | 「生」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002018 | 语文 | 「身」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002019 | 语文 | 「星」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002020 | 语文 | 「心」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002021 | 语文 | 「灯」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002022 | 语文 | 「今」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002023 | 语文 | 「京」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002024 | 语文 | 「门」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002025 | 语文 | 「林」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002026 | 语文 | 「你」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002027 | 语文 | 「来」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002028 | 语文 | 「蓝」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002029 | 语文 | 「牛」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002030 | 语文 | 「奶」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002031 | 语文 | 「路」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002032 | 语文 | 「男」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002054 | 语文 | 「已经」的「已」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002060 | 语文 | 「雨」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101005017 | 语文 | 「青草」的「青」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101005019 | 语文 | 「场」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001044 | 语文 | 月光的「月」读什么？ | 月光的月[breath]<strong>读什么</strong>？
+101001056 | 语文 | 「飞快地跑」的「地」念什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001057 | 语文 | 「数一数」开头的「数」读什么？ | 数一数开头的数[breath]<strong>读什么</strong>？
+101001059 | 语文 | 「觉得」开头的字读什么？ | 觉得开头的字[breath]<strong>读什么</strong>？
+101002068 | 语文 | 「出门」开头的字读什么？ | 出门开头的字[breath]<strong>读什么</strong>？
+101002077 | 语文 | 「蓝天」开头的字读什么？ | 蓝天开头的字[breath]<strong>读什么</strong>？
+101002079 | 语文 | 「男生」开头的字读什么？ | 男生开头的字[breath]<strong>读什么</strong>？
+201001030 | 语文 | 爸爸在路边「等着」我，「着」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001031 | 语文 | 船还「没」到，我再等会儿，「没」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001032 | 语文 | 小华把书「还」给我，「还」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001033 | 语文 | 小车「转」了个弯，「转」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001034 | 语文 | 小猫「朝」我走来，「朝」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001035 | 语文 | 姐姐在院里「扫」地，「扫」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001036 | 语文 | 小东「背」着书包跳过去，「背」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001037 | 语文 | 我「教」你画纸船，「教」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001038 | 语文 | 吃完饭我拿了小「勺子」，「子」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001039 | 语文 | 屋里很「安宁」，「宁」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001042 | 语文 | 我把书放在「桌」上，「桌」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001043 | 语文 | 窗前的「细」雨还在下，「细」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001044 | 语文 | 弟弟突然大「笑」，「笑」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001045 | 语文 | 我的书桌靠着「门」，「门」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001046 | 语文 | 我和小乐坐得很「近」，「近」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201016018 | 语文 | 「河」不知道怎么读，用部首查先找什么？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001061 | 语文 | 妈妈的「包」里有青菜。「包」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001062 | 语文 | 我在本子上用「笔」写字。「笔」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001063 | 语文 | 下雨了，出门要打「伞」。「伞」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001064 | 语文 | 早上，小「钟」叫我起床。「钟」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001065 | 语文 | 小河里有只小「船」。「船」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001066 | 语文 | 院子里的「桃」熟了。「桃」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001067 | 语文 | 小「兔」最爱吃青菜。「兔」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001068 | 语文 | 我在「纸」上画了红花。「纸」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001069 | 语文 | 下「雪」了，地上全白了。「雪」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001070 | 语文 | 冬天，小池里结了「冰」。「冰」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101001071 | 语文 | 乌鸦喝水的「喝」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002103 | 语文 | 小河边长着「柳」树。「柳」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002104 | 语文 | 妈妈做的「肉」真香。「肉」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002105 | 语文 | 妈妈「让」我早点睡。「让」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002106 | 语文 | 春天来了，燕子飞回来了。「春」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002107 | 语文 | 院子里种着「竹」子。「竹」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002108 | 语文 | 树叶上有一条小「虫」。「虫」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002109 | 语文 | 月光下，树有「影子」。「影」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002110 | 语文 | 「江」南的春天很美。「江」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002111 | 语文 | 「湖」水里能看见小鱼。「湖」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+101002112 | 语文 | 雨后的树叶更「绿」了。「绿」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001048 | 语文 | 妈妈在厨房「切」菜。「切」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001049 | 语文 | 奶奶把西瓜「分」给大家。「分」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001050 | 语文 | 树上有一「只」小鸟在唱歌。「只」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001051 | 语文 | 「因为」天冷，我穿上了棉衣。「为」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001052 | 语文 | 河水刚没过小马的小腿，「没」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+201001053 | 语文 | 狐狸把肉叼走了，「叼」怎么读？ | 括号中的字[breath]<strong>怎么读</strong>？
+301001036 | 语文 | 值日时，我在教室角落发现一把雨伞。「角落」里的「角」读什么？ | 值日时，我在教室角落发现一把雨伞。角落里的角[breath]<strong>读什么</strong>？
+501001022 | 语文 | 「计划」中「划」的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+501001023 | 语文 | 「勉强」中「强」的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+501001024 | 语文 | 「埋怨」中「埋」的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+501001025 | 语文 | 「单薄」中「薄」的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+501001026 | 语文 | 「兴奋」中「兴」的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+501001027 | 语文 | 「提供」中「供」的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+501001028 | 语文 | 「瞻仰」中「瞻」的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+501001029 | 语文 | 「破绽」中「绽」的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+501001030 | 语文 | 「刹那间」中「刹」的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+501001031 | 语文 | 「一模一样」中「模」的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+601001019 | 语文 | 「差」在「差遣」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+601001020 | 语文 | 「屏」在「屏息」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+601001021 | 语文 | 「提」在「提防」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+601001022 | 语文 | 「称」在「称心」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+601001023 | 语文 | 「模」在「模样」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+601001024 | 语文 | 「含情脉脉」中「脉」的读音是（　）。 | 括号中的字[breath]<strong>怎么读</strong>？
+601001027 | 语文 | 「应」在「应接不暇」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+601001030 | 语文 | 「埋」在「埋怨」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
+601001031 | 语文 | 「着」在「着落」中的读音是？ | 括号中的字[breath]<strong>怎么读</strong>？
