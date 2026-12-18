@@ -385,7 +385,7 @@ test('题干编号开关覆盖文字题和数图题且不修改原题',()=>{
 test('对局各关卡绘制正式湖景且保留角色层',()=>{
   const draws=[], cleared=[], background={complete:true,naturalWidth:2816};
   const scene={drawImage:(...args)=>draws.push(args)};
-  const context={ctx:scene,birdCtx:{clearRect:(...args)=>cleared.push(args),globalAlpha:1},gameplayBackground:background,CFG:{W:1280,H:720}};
+  const context={ctx:scene,birdCtx:{clearRect:(...args)=>cleared.push(args),globalAlpha:1},gameplayBackground:background,SCENE_BACKGROUNDS:[background,background,background,background,background],CFG:{W:1280,H:720}};
   const render=vm.runInNewContext(`({${method('renderScene')}}).renderScene`,context);
   for (let sceneIndex=0;sceneIndex<5;sceneIndex++) {
     let birds=0;
@@ -395,7 +395,7 @@ test('对局各关卡绘制正式湖景且保留角色层',()=>{
   }
   assert.equal(cleared.length,5);
   assert.match(source,/loadQuizFont\(\), loadGameplayBackground\(\)/);
-  assert.match(source,/assets\/shared\/backgrounds\/lake-day-stage\.png/);
+  assert.match(source,/scene-noon-lake\.png/);
 });
 
 test('最后时刻起跳在到时后仍完成撞击计分',()=>{

@@ -492,10 +492,12 @@ const platformLoaded=roundPlatform.decode().then(()=>{platformState='ready';},()
 const ringLoaded=stoneRing.decode().then(()=>{ringState='ready';},()=>{ringState='failed';});
 // 朝向是目视标定：正面→向画面右侧→背面→向左侧→回正。图集中正相位使前缘向右走。
 const PIPI_RING_KEYS=[[40,0],[42,48],[44,98],[46,157],[48,189],[50,231],[52,274],[54,310],[56,340],[58,360]];
+const RING_KEYS={winPipi:PIPI_RING_KEYS,win:[[33,0],[36,60],[39,120],[42,180],[45,240],[48,300],[51,360],[54,360]]};
 function stoneRingAt(progress,name,reduceMotion){
-  if(name!=='winPipi'||reduceMotion||progress<=40||progress>=58)return 0;
-  const i=Math.min(PIPI_RING_KEYS.length-2,Math.floor(progress)-40);
-  const [a,x]=PIPI_RING_KEYS[i],[b,y]=PIPI_RING_KEYS[i+1];
+  const keys=RING_KEYS[name];
+  if(!keys||reduceMotion||progress<=keys[0][0]||progress>=keys[keys.length-1][0])return 0;
+  const i=Math.min(keys.length-2,Math.floor(progress)-keys[0][0]);
+  const [a,x]=keys[i],[b,y]=keys[i+1];
   return Math.round(lerp(x,y,(progress-a)/(b-a))/10)%36;
 }
 // 闹闹只让石台走连续地面轨迹：去掉开场采样跳变，跨过抬腿帧，保留 F17/F22 落地实测点。
@@ -575,7 +577,7 @@ function paintVictoryGround(root,frame,name,{near,ready,focusOpacity,scale=1,pro
       platform=document.createElement('div');
       platform.setAttribute('aria-hidden','true');platform.className='finale-platform';
       const art=roundPlatform.cloneNode();art.alt='';art.draggable=false;art.className='finale-platform-base';platform.append(art);
-      if(name==='winPipi'&&!reduceMotion&&ringState==='ready'){
+      if((name==='winPipi'||name==='win')&&!reduceMotion&&ringState==='ready'){
         const ring=document.createElement('div');ring.className='finale-platform-ring';
         ring.style.backgroundImage=`url(${stoneRing.src})`;platform.append(ring);
       }

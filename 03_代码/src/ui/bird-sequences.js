@@ -99,11 +99,13 @@ const BirdSequences = (() => {
   // 体高口径：头饰顶→脚底（登场尾帧 naonao204/pipi223/congcong214/lele183，待机 181/203/225/218）。
   // 关系链传导（2026-12-19）：登场→待机→胜利起跳→胜利落下→待机→失败起跳→失败落下，
   // 每个衔接用头壳宽比值传导（首尾帧等大），待机锚定正面标准图系数。
+  // 胜利下落倍率按衔接整体内容宽传导（胜跳尾帧与下落首帧同姿态等大）：
+  // sd = su × (胜跳尾内容宽 161/141/101/129 ÷ 下落首内容宽 119/117/117/137)。
   const actionScale = [
-    {'entrance':1.173, 'success-up':0.958, 'success-down':1.11, 'fail-up':1.223, 'fail-down-quiz':1.163},
-    {'entrance':1.024, 'success-up':1.06, 'success-down':1.178, 'fail-up':1.263, 'fail-down-quiz':1.153},
-    {'entrance':0.971, 'success-up':1.073, 'success-down':1.096, 'fail-up':1.019, 'fail-down-quiz':1.17},
-    {'entrance':0.862, 'success-up':0.869, 'success-down':0.883, 'fail-up':0.81, 'fail-down-quiz':0.785}
+    {'entrance':1.173, 'success-up':0.958, 'success-down':1.296, 'fail-up':1.223, 'fail-down-quiz':1.163},
+    {'entrance':1.024, 'success-up':1.06, 'success-down':1.278, 'fail-up':1.263, 'fail-down-quiz':1.153},
+    {'entrance':0.971, 'success-up':1.073, 'success-down':0.926, 'fail-up':1.019, 'fail-down-quiz':1.17},
+    {'entrance':0.862, 'success-up':0.869, 'success-down':0.818, 'fail-up':0.81, 'fail-down-quiz':0.785}
   ];
   function scale(playerIndex = 0, action = 'idle') { return actionScale[playerIndex]?.[action] ?? roleScale[playerIndex] ?? 1; }
   // 站立帧脚底所在画布行（256 画布）：登场取末帧实测，待机取循环帧实测。
