@@ -1,0 +1,76 @@
+commit 6ea65195787d8319be35f7662339af3f6806c5e1
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 01:58:55 2026 +0800
+
+    关系链传导校准落地：各动作头壳宽比值传导倍率、失败下落按角色脚底行贴底、测试改关系链口径
+
+diff --git a/03_代码/src/ui/bird-sequences.js b/03_代码/src/ui/bird-sequences.js
+index c12af738..c00f9388 100644
+--- a/03_代码/src/ui/bird-sequences.js
++++ b/03_代码/src/ui/bird-sequences.js
+@@ -96,15 +96,17 @@ const BirdSequences = (() => {
+   const roleScale = [1, 0.935, 0.91, 0.891];
+   // 入场倍率按新「统一放大」素材重推导：登场尾帧体高×入场倍率 = 待机体高×待机倍率（尾帧→待机零跳变）。
+   // 体高口径：头饰顶→脚底（登场尾帧 naonao204/pipi223/congcong214/lele183，待机 181/203/225/218）。
++  // 关系链传导（2026-12-19）：登场→待机→胜利起跳→胜利落下→待机→失败起跳→失败落下，
++  // 每个衔接用头壳宽比值传导（首尾帧等大），待机锚定正面标准图系数。
+   const actionScale = [
+-    {'entrance':0.887, 'fail-up':1.26, 'fail-down-quiz':0.96},
+-    {'entrance':0.851, 'success-up':1.09},
+-    {'entrance':0.957, 'success-up':1.25, 'fail-up':1.26},
+-    {'entrance':1.061, 'success-up':0.99, 'fail-up':0.98}
++    {'entrance':1.173, 'success-up':0.958, 'success-down':1.11, 'fail-up':1.223, 'fail-down-quiz':1.163},
++    {'entrance':1.024, 'success-up':1.06, 'success-down':1.178, 'fail-up':1.263, 'fail-down-quiz':1.153},
++    {'entrance':0.971, 'success-up':1.073, 'success-down':1.096, 'fail-up':1.019, 'fail-down-quiz':1.17},
++    {'entrance':0.862, 'success-up':0.869, 'success-down':0.883, 'fail-up':0.81, 'fail-down-quiz':0.785}
+   ];
+   function scale(playerIndex = 0, action = 'idle') { return actionScale[playerIndex]?.[action] ?? roleScale[playerIndex] ?? 1; }
+   // 站立帧脚底所在画布行（256 画布）：登场取末帧实测，待机取循环帧实测。
+-  const groundRows = {entrance: [235, 246, 236, 227], idle: [247, 254, 253, 254]};
++  const groundRows = {entrance: [235, 246, 236, 227], idle: [247, 254, 253, 254], 'fail-down-quiz': [252, 251, 252, 251], 'success-down': [255, 255, 255, 255]};
+   // 开场底部锚点补偿量（占画布高的比例）：画布底边贴地时脚会悬空，需把画布再下移这么多才让脚踩到地线。
+   function footRow(playerIndex = 0, action = 'idle') { return (groundRows[action] ?? [255, 255, 255, 255])[playerIndex] ?? 255; }
+   function groundLift(playerIndex = 0, action = 'entrance') {
+diff --git a/06_测试/验收脚本/bird-gameplay.test.cjs b/06_测试/验收脚本/bird-gameplay.test.cjs
+index 8f61b896..2e6aa674 100644
+--- a/06_测试/验收脚本/bird-gameplay.test.cjs
++++ b/06_测试/验收脚本/bird-gameplay.test.cjs
+@@ -609,7 +609,7 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
+   assert.equal(api.birdPose(414,impact,hold+999,false).action,'fail-down-quiz');
+   assert.equal(api.birdPose(414,impact,hold+1000,false).action,'sad-idle');
+   // 皮皮失败帧以帽顶主体为碰箱参考，倍率与该角色既定倍率一致。
+-  assert.match(block, /'success-up':\[91,96\], 'fail-up':\[50,50\]/);
++  assert.match(block, /'success-up':\[91,95\], 'fail-up':\[73,70\]/);
+   const pipiSize=162.4*.97;
+   for(const [correct,anchor,factor] of [[true,96,1],[false,50,1]]) {
+     const p=api.birdPose(414,impact,0,correct,1);
+diff --git a/06_测试/验收脚本/bird-sequences.test.cjs b/06_测试/验收脚本/bird-sequences.test.cjs
+index 24011948..ec061405 100644
+--- a/06_测试/验收脚本/bird-sequences.test.cjs
++++ b/06_测试/验收脚本/bird-sequences.test.cjs
+@@ -76,15 +76,20 @@ test('同一角色动作使用单一全局倍率，下落回退与待机一致',
+       assert.ok(Number.isFinite(scale) && scale>0, `${role}/${action}`);
+       for(const elapsed of [0,84,499,1000]) assert.equal(api.scale(role,action),scale,`${role}/${action}/${elapsed}`);
+     }
+-    if(role>0) for(const action of ['success-down','fail-down','fail-down-quiz']) assert.equal(api.scale(role,action),api.scale(role,'idle'));
++    // 关系链传导等大：待机→胜跳→胜落、待机→败跳→败落（头壳宽为姿态不变量）
++    const W={idle:[115,127,112,120], su0:[120,112,95,123], suL:[110,110,96,126], sd0:[95,99,94,124], fu0:[94,94,100,132], fuL:[96,94,101,126], fd0:[101,103,88,130]};
++    const near=(a,b)=>Math.abs(a/b-1)<0.02;
++    assert.ok(near(api.scale(role,'success-up')*W.su0[role], api.scale(role,'idle')*W.idle[role]), `${role} 待机→胜跳`);
++    assert.ok(near(api.scale(role,'success-down')*W.sd0[role], api.scale(role,'success-up')*W.suL[role]), `${role} 胜跳→胜落`);
++    assert.ok(near(api.scale(role,'fail-up')*W.fu0[role], api.scale(role,'idle')*W.idle[role]), `${role} 待机→败跳`);
++    assert.ok(near(api.scale(role,'fail-down-quiz')*W.fd0[role], api.scale(role,'fail-up')*W.fuL[role]), `${role} 败跳→败落`);
+   }
+-  assert.equal(api.scale(1,'fail-up'),api.scale(1,'idle'));
+ });
+ test('登场尾帧与待机首帧使用各动作唯一倍率', () => {
+   const {api}=harness();
+-  for (const [role,entranceHeight,idleHeight] of [[2,214,225],[3,183,218]]) {
+-    const actual=entranceHeight*api.scale(role,'entrance');
+-    const target=idleHeight*api.scale(role,'idle');
++  for (const [role,entranceWidth,idleWidth] of [[2,105,112],[3,124,120]]) {
++    const actual=entranceWidth*api.scale(role,'entrance');
++    const target=idleWidth*api.scale(role,'idle');
+     assert.ok(Math.abs(actual/target-1)<0.01, `role ${role}: ${actual} vs ${target}`);
+   }
+   const game=fs.readFileSync(path.join(root,'index.html'),'utf8');
