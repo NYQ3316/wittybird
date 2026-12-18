@@ -14,7 +14,7 @@ const BirdSequences = (() => {
     {idle:26, 'sad-idle':26, entrance:72, 'success-up':12, 'fail-up':12},
     {idle:24, 'sad-idle':25, entrance:72, 'success-up':12, 'fail-up':12},
     {idle:34, 'sad-idle':26, entrance:72, 'success-up':24, 'fail-up':12},
-    {idle:26, 'sad-idle':26, entrance:72, 'success-up':72, 'fail-up':12}
+    {idle:26, 'sad-idle':26, entrance:72, 'success-up':24, 'fail-up':12}
   ];
   function spec(name, playerIndex) {
     const role = roleNames[playerIndex] || roleNames[0];

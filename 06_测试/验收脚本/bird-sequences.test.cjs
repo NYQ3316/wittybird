@@ -7,7 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '../../03_代码/src');
 const source = fs.readFileSync(path.join(root, 'ui/bird-sequences.js'), 'utf8');
-const specs = {idle:[26,24,34,26], 'sad-idle':[26,25,26,26], entrance:[72,72,72,72], 'success-up':[12,12,24,72], 'fail-up':[12,12,12,12], 'success-down':[24,24,24,24], 'fail-down':[24,24,24,24], 'fail-down-quiz':[24,24,24,24]};
+const specs = {idle:[26,24,34,26], 'sad-idle':[26,25,26,26], entrance:[72,72,72,72], 'success-up':[12,12,24,24], 'fail-up':[12,12,12,12], 'success-down':[24,24,24,24], 'fail-down':[24,24,24,24], 'fail-down-quiz':[24,24,24,24]};
 const roles=['naonao','pipi','congcong','lele'];
 function harness(fail) {
   const attempts = new Map(); let active = 0, max = 0;
