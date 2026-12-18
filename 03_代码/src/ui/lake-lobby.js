@@ -110,6 +110,8 @@ const LakeLobby = (() => {
   function setup(phase, mode, options, gradeMeta) {
     const [title,unit] = setupLabels[phase];
     const count = phase === 'rounds' || phase === 'players';
+    // 年级页附加翻页箭头与语音辅读开关；位置和显隐由 gradeChrome 按焦点窗口同步。
+    const gradeExtras = phase === 'grade' ? `<img class="lake-page-arrow lake-arrow-left" src="./assets/ui/page-03/arrow-left.png" alt="" draggable="false" hidden><img class="lake-page-arrow lake-arrow-right" src="./assets/ui/page-03/arrow-right.png" alt="" draggable="false" hidden><img class="lake-voice" src="./assets/ui/page-03/voice-off.png" alt="" aria-hidden="true" draggable="false" hidden>` : '';
     return `<div class="lake-stage lake-setup${count ? ' lake-count' : ''}" data-kind="${phase}"><header class="lake-head"><p class="lake-mode">${mode}</p><h1 id="lobbyTitle">${title}</h1></header>
       <div class="lake-options" role="radiogroup" aria-labelledby="lobbyTitle">${options.map(([value,label],i) => {
         const number = `<span class="lake-number">${value}<small>${unit}</small></span>`;
@@ -117,7 +119,7 @@ const LakeLobby = (() => {
         const meta = phase === 'grade' ? gradeMeta(value) : [];
         const description = meta.length ? ` aria-describedby="lake-subjects-${value}"` : '';
         return `<button class="lake-option" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="${value}${unit}${phase === 'target' ? ` · ${label}` : ''}"${description} data-action="option" data-index="${i}">${phase === 'grade' ? gradeCard(number,value,meta) : (count ? pair('setup/count-card','lake-count-card') : numberCard())+number+detail}</button>`;
-      }).join('')}</div></div>`;
+      }).join('')}</div>${gradeExtras}</div>`;
   }
 
 
@@ -140,6 +142,26 @@ const LakeLobby = (() => {
       node.hidden = i < start || i >= start+4;
       if (!node.hidden) node.style.setProperty('--grade-x',`${row[i-start]}px`);
     });
+    return start;
+  }
+
+  // 年级页附加层：翻页箭头按窗口显隐，语音辅读开关跟随焦点卡中心（1920 坐标）。
+  function gradeChrome(screen,next,voiceOn) {
+    const nodes = [...screen.querySelectorAll('button[role="radio"]')];
+    if (!nodes[next]) return;
+    const start = Math.max(0,Math.min(next-1,nodes.length-4));
+    const left = screen.querySelector('.lake-arrow-left');
+    const right = screen.querySelector('.lake-arrow-right');
+    if (left) left.hidden = start === 0;
+    if (right) right.hidden = start+4 >= nodes.length;
+    const voice = screen.querySelector('.lake-voice');
+    if (voice) {
+      voice.hidden = false;
+      // 开关跟随焦点卡中心：焦点卡 x 为 row[next-start]，卡宽 334，开关 272 宽居中其下。
+      const focusX = gradeRows[next][next-start];
+      voice.style.setProperty('--voice-x',`${focusX+31}px`);
+      voice.src = `./assets/ui/page-03/voice-${voiceOn ? 'on' : 'off'}.png`;
+    }
   }
 
   // 交接焦点时从当前帧接续回弹，连按不会排队。
@@ -182,6 +204,8 @@ const LakeLobby = (() => {
     switch (event.key) {
       case 'ArrowLeft': return 'left';
       case 'ArrowRight': return 'right';
+      case 'ArrowUp': return 'up';
+      case 'ArrowDown': return 'down';
       case 'Enter': case 'OK': case 'Accept': case 'Select': case ' ': case 'Space': case 'Spacebar': return 'confirm';
       case 'Escape': case 'Backspace': case 'BrowserBack': case 'GoBack': case 'Back': case 'Return': return 'back';
       default: return ({37:'left',39:'right',13:'confirm',32:'confirm',8:'back',27:'back',461:'back',10009:'back'})[event.keyCode] || null;
@@ -296,5 +320,5 @@ const LakeLobby = (() => {
     for (const grade of grades) if (available(grade).includes(subject)) return grade;
     return null;
   }
-  return {home,setReviewCount,setup,ready,focus,cover,action,firstCoveredGrade};
+  return {home,setReviewCount,setup,ready,focus,gradeChrome,cover,action,firstCoveredGrade};
 })();

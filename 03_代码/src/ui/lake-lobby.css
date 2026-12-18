@@ -118,6 +118,11 @@
 .lake-option[aria-checked='true'] .lake-subjects-dynamic{padding:36px 17px;grid-template-columns:repeat(2,78px);grid-template-rows:repeat(4,78px);gap:7px 12px;grid-auto-flow:row;align-content:center}
 .lake-subjects-dynamic .lake-subject,.lake-subjects-dynamic .lake-subject-icon{width:78px;height:78px}
 .lake-subjects-dynamic .lake-subject-icon{object-fit:contain}
+/* PAGE-03 翻页箭头与语音辅读开关：1920 坐标，锚点对齐 V1.9 参考图（箭头蓝芯中心 y559；开关中心 y825）。 */
+.lake-page-arrow{position:absolute;z-index:1;top:495px;width:95px;height:130px;pointer-events:none}
+.lake-arrow-left{left:68px}
+.lake-arrow-right{left:1790px}
+.lake-voice{position:absolute;z-index:1;top:797px;left:var(--voice-x,549px);width:272px;height:56px;pointer-events:none}
 /* 开场图层按 1672×941 原画坐标映射至 1920×1080。 */
 .lake-cover{background:center/cover no-repeat url('../assets/shared/backgrounds/lake-day-stage.png?v=1.36')}
 .lake-cover img.lake-login-art{inset:auto;width:auto;height:auto;object-fit:fill;left:calc(var(--x) * 100% / 1672);top:calc(var(--y) * 100% / 941);width:calc(var(--w) * 100% / 1672);height:calc(var(--h) * 100% / 941)}

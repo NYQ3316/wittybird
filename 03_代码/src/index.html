@@ -1721,7 +1721,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.115',         // PAGE-01、03、07、11 原型对齐
+  VERSION: '1.117',         // PAGE-11 总榜净景与公共按钮
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2409,6 +2409,7 @@ const Lobby = {
   recognized: new Set(),
   ready: new Set(),
   selection: null,
+  voiceStage: null,       // 本次选级各年级的手动语音辅读暂存；进入模式时重建，退出即清除
 
   // 从运行态题库取实际覆盖，不把只有配置标签而没有题的科目显示在年级卡或滚动区。
   available(grade) {
@@ -2538,6 +2539,7 @@ const Lobby = {
     if (phase === 'home' || LAKE_STEPS.has(phase)) {
       const next = phase === 'home' ? HOME_MODE_INDICES.indexOf(this.mode) : this.options().findIndex(([v]) => v === this.pending);
       LakeLobby.focus(this.screen,phase,next,!this.cover.active());
+      if (phase === 'grade') LakeLobby.gradeChrome(this.screen,next,this.voiceFor(this.pending));
       return;
     }
     this.screen.querySelectorAll('button[data-action="option"]').forEach(button => {
@@ -2554,6 +2556,19 @@ const Lobby = {
     const phase = this.current();
     if (LAKE_STEPS.has(phase)) this.pending = option[0];
     else this.config()[phase] = option[0];
+  },
+  // 语音辅读：1～2 年级默认开启，3～6 年级默认关闭；本次选级期间手动值按年级暂存。
+  voiceFor(grade) {
+    if (this.voiceStage?.has(grade)) return this.voiceStage.get(grade);
+    return grade <= 2;
+  },
+  // 上/下键反转当前年级的语音辅读；不改变年级，长按重复事件已在外层拦截。
+  toggleVoice() {
+    if (this.page !== 'setup' || this.current() !== 'grade') return;
+    if (!this.voiceStage) this.voiceStage = new Map();
+    this.voiceStage.set(this.pending, !this.voiceFor(this.pending));
+    GameAudio.effect('move');
+    this.highlight();
   },
   move(delta) {
     GameAudio.effect('move');
@@ -2596,6 +2611,8 @@ const Lobby = {
     const timer = Sfx.getTimerEl();
     if (timer && timer.preload === 'none') { timer.preload = 'auto'; timer.load(); }
     this.replay = false;
+    // 每次进入模式重建语音辅读暂存：重新进入按年级默认值初始化（1～2 开、3～6 关）。
+    this.voiceStage = new Map();
     this.page = 'setup';
     this.step = 0;
     this.render();
@@ -2606,6 +2623,8 @@ const Lobby = {
     GameAudio.effect('confirm');
     const phase = this.current();
     if (LAKE_STEPS.has(phase)) this.config()[phase] = this.pending;
+    // 确认选级时同步提交该年级的语音辅读布尔值；局内题干朗读读取同一值。
+    if (phase === 'grade') this.config().voice = this.voiceFor(this.pending);
     this.step++;
     if (this.current() === 'ready') this.resetReady();
     this.render();
@@ -2762,6 +2781,10 @@ const Lobby = {
       if (!action) return;
       event.preventDefault();
       if (action === 'left' || action === 'right') this.move(action === 'left' ? -1 : 1);
+      // 上下键仅在年级页反转语音辅读；长按重复不触发，松开后可再次切换。
+      else if (action === 'up' || action === 'down') {
+        if (this.page === 'setup' && this.current() === 'grade' && !event.repeat) this.toggleVoice();
+      }
       else if (!event.repeat) action === 'back' ? this.back() : this.confirm();
       return;
     }
@@ -3191,7 +3214,7 @@ const Game = {
       const review = Lobby.screen.querySelector('iframe[title="错题回顾"]');
       if (event.origin === location.origin && event.source === review?.contentWindow && event.data?.type === 'review-close') { Lobby.home(); return; }
       const team = Lobby.screen.querySelector('iframe[title="组队竞答"]');
-      if (event.origin === location.origin && event.source === team?.contentWindow && event.data?.type === 'team-ready') { team.contentWindow.postMessage({type:'team-start',grade:Lobby.config().grade},location.origin); team.focus(); return; }
+      if (event.origin === location.origin && event.source === team?.contentWindow && event.data?.type === 'team-ready') { team.contentWindow.postMessage({type:'team-start',grade:Lobby.config().grade,voice:Lobby.config().voice !== false},location.origin); team.focus(); return; }
       if (event.origin === location.origin && event.source === team?.contentWindow && event.data?.type === 'team-rematch') {
         GameAudio.track('lobby'); Lobby.mode = 3; Lobby.replay = false; Lobby.page = 'setup';
         Lobby.step = LOBBY_MODES[3].steps.indexOf('ready'); Lobby.resetReady(); Lobby.render(); return;
@@ -3995,7 +4018,8 @@ const Game = {
   prepareQuestionVoice() {
     // 题号没有对应录音时使用通用提示；已有题号录音优先。
     const voiceId = String(this.q?.id ?? '');
-    if (!CFG.QUESTION_VOICE) return;
+    // 选级页的语音辅读开关关闭时整体跳过题干朗读（CFG.QUESTION_VOICE 仍为总闸）。
+    if (!CFG.QUESTION_VOICE || Lobby.config().voice === false) return;
     const voiceUrl = /^\d{9}$/.test(voiceId) && window.QUESTION_VOICE_IDS?.has(voiceId)
       ? `assets/shared/audio/questions/Q${voiceId}.ogg`
       : 'assets/shared/audio/questions/fallback-answer.ogg';
@@ -4360,7 +4384,7 @@ const Game = {
       $('result').style.display = 'none';
       const frame = $('quizSettlement');
       frame.hidden = false;
-      frame.src = './ui/quiz-settlement.html?v=1.115';
+      frame.src = './ui/quiz-settlement.html?v=1.117';
       return;
     }
     this.startFinale(order);
