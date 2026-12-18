@@ -7,7 +7,7 @@ const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto
 });
 // 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
 WORKBENCH_INVENTORY?.catch(() => {});
-const LIVE_GAME = { version: '1.114', label: '网页 PC v1.114（待发布核验）', commit: '按 HTML 原型修正错题书签、年级侧页、局内木箱及结算演出与按钮', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+const LIVE_GAME = { version: '1.115', label: '网页 PC v1.115（原站版本已核验）', commit: '8cb98e74 · 冠军演出换用 72 帧图集及 24fps 时序；动作校准待验', run: 'https://github.com/NYQ3316/wittybird/actions/runs/50303065660' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: LIVE_GAME.version,
@@ -110,7 +110,7 @@ const LIVE_LOBBY_UI = {
   'PAGE-06': 'v1.96 对照 PAGE-06 动作引导原型调整空跳上冲至箱体中线、落地问号和命中判定；结果展示两秒后切游戏画面，优先加载当前人数的登场与待机，其余动作在开场期间加载。真实设备与线上时序待验。',
   'PAGE-07': 'v1.114 按 V2.0 接入无字木箱、原位便笺、两组各六张碎木和圈叉，题干与答案按同一时钟入场；保留真实题库、读题与六秒答题规则。v1.113 无正确答案仅揭晓时播放 S17。',
   'PAGE-19': 'v1.108 入场驶入距离 0px、时长 0ms，保留起始等待 350ms、登场错峰 200ms、3 秒登场动作和齐跳；席位坐标不变。线上动态待核验。',
-  'PAGE-11': 'v1.114 采用 V1.8.1 锦旗、头像与分数分段显示，补落地波纹、彩纸与转场。总榜两张按钮分别为 368×122、318×122，返回选中时再来一局变灰。',
+  'PAGE-11': 'v1.116 本地修复：总榜按玩家 ID 复用局内登场与待机帧，单卡缺帧保留有效画面。v1.115 四色胜利及鼓掌共 8 张图集，每组 72 帧、24fps；镜头、影子和石环仍待实画校准。v1.114 采用 V1.8.1 锦旗、头像与分数分段显示，补落地波纹、彩纸与转场。总榜两张按钮分别为 368×122、318×122，返回选中时再来一局变灰。',
   'PAGE-17': 'v1.21 代码使用正式 PNG 三段数字卡；独立选择 6／12／23 级，默认 12 级；未接冲顶对局，线上验收待完成。'
 };
 
