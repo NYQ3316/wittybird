@@ -7,7 +7,7 @@ const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto
 });
 // 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
 WORKBENCH_INVENTORY?.catch(() => {});
-const LIVE_GAME = { version: '1.113', label: '网页 PC v1.113（待发布核验）', commit: '接入无正确答案揭示音效 S17', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+const LIVE_GAME = { version: '1.114', label: '网页 PC v1.114（待发布核验）', commit: '按 HTML 原型修正错题书签、年级侧页、局内木箱及结算演出与按钮', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: LIVE_GAME.version,
@@ -102,15 +102,15 @@ const UI_PAGE_COMPONENT_NOTES = {
 
 // PC 上线证据与正式制作口径分开：页面标记不代表真机或正式动画验收。
 const LIVE_LOBBY_UI = {
-  'PAGE-01': 'v1.107 使用校园舞台及弧面一体台素材，入口从左至右为组队竞答、知识抢答、升学挑战、错题回顾；错题数按本机有效记录同步书签与纸面状态。v1.106 替换有声启动视频，登录页播放 B01；线上动态待验。',
+  'PAGE-01': 'v1.114 恢复错题书签中心定位，待机和选中纸面按实际数量适配文字。v1.107 使用校园舞台及弧面一体台素材，入口从左至右为组队竞答、知识抢答、升学挑战、错题回顾；错题数按本机有效记录同步书签与纸面状态。v1.106 替换有声启动视频，登录页播放 B01；线上动态待验。',
   'PAGE-02': 'v1.33 使用正式 PNG 数字卡；12／24／36／60 题，默认 24 题。',
-  'PAGE-03': 'v1.21 代码改用正式 PNG 年级卡及科目图标，最多四张完整卡片、焦点卡侧挂实际题库学科；配音未接入，线上验收待完成。',
+  'PAGE-03': 'v1.114 按 V1.9 六个画面直接切换，选中卡 334×536，待机卡 260×362；学科侧页 211×422，题库不同时按实际科目装配。',
   'PAGE-04': '知识抢答选择 2～4 人，默认 4 人；原冲顶入口已由错题回顾替代。',
   'PAGE-05': 'v1.90 取景框内叠加模拟画面、举手剪影填充及准备角色；Q／R／U／P 模拟入场、重复按键撤销，满色停留后锁定。知识抢答全员准备后进入选科或重开对局；真实摄像、人体追踪及抱臂识别未接入。',
   'PAGE-06': 'v1.96 对照 PAGE-06 动作引导原型调整空跳上冲至箱体中线、落地问号和命中判定；结果展示两秒后切游戏画面，优先加载当前人数的登场与待机，其余动作在开场期间加载。真实设备与线上时序待验。',
-  'PAGE-07': 'v1.109 默认关闭题目 ID 调试显示，保留科目栏月份及配置开关，不改题库及语音匹配。知识抢答使用文字／图片木箱，答对碎开飘落、答错去饱和下坠；按各自撞击时间落地。',
+  'PAGE-07': 'v1.114 按 V2.0 接入无字木箱、原位便笺、两组各六张碎木和圈叉，题干与答案按同一时钟入场；保留真实题库、读题与六秒答题规则。v1.113 无正确答案仅揭晓时播放 S17。',
   'PAGE-19': 'v1.108 入场驶入距离 0px、时长 0ms，保留起始等待 350ms、登场错峰 200ms、3 秒登场动作和齐跳；席位坐标不变。线上动态待核验。',
-  'PAGE-11': 'v1.102（此前误标 v2.01）成绩页按钮按按钮同步原型使用黄底选中态与圆角描边，焦点切换与鼠标指向同步；角色动作和成绩流程保持不变。线上动态待验。',
+  'PAGE-11': 'v1.114 采用 V1.8.1 锦旗、头像与分数分段显示，补落地波纹、彩纸与转场。总榜两张按钮分别为 368×122、318×122，返回选中时再来一局变灰。',
   'PAGE-17': 'v1.21 代码使用正式 PNG 三段数字卡；独立选择 6／12／23 级，默认 12 级；未接冲顶对局，线上验收待完成。'
 };
 
@@ -121,13 +121,13 @@ const UI_PAGE_OVERVIEW = [
   { id: 'PAGE-04', title: '人数选择', type: '配置页', modes: '冲顶、知识抢答', status: '已存在', preview: 'players', path: '确认起始年级 → 确认人数 → 体感准备', note: '升学固定一人，合伙固定四人，均不经过人数选择页。', source: `${UI_SOURCES.setup} §3.5` },
   { id: 'PAGE-05', title: '体感准备', type: '独立页面', modes: '四模式共用', status: '已存在', preview: 'ready', path: '最后一个配置页 → 按键模拟识别 → 约 1 秒锁定 → 知识抢答选科／重开进局或组队对局', note: '知识抢答与组队竞答已接准备后的交接；真实摄像与体感待移植，组队完整流程待线上验证。不设分队或角色选择页。', source: `${UI_SOURCES.setup} §4–7` },
   { id: 'PAGE-06', title: '体感选科', type: '互动场景', modes: '知识抢答', status: '部分存在', preview: 'subjects', path: '知识抢答首次全员锁定 → 跳跃选科 → 结果 → 共用入场', note: 'v1.68 调整选科及角色纵向坐标并替换语文选中箱；无人手选随机同科，部分手选无放回补齐，全员手选自动结算。真实摄像及体感待验；旧预览不代表当前画面。', source: 'f90efe5；游戏版本更新工作台交接表 v1.62' },
-  { id: 'PAGE-07', title: '知识抢答对局', type: '游戏场景', modes: '知识抢答', status: '已存在', preview: 'game', path: '开局或换关 → 出题／作答／揭晓 → 下一题、换关或冠军表演', note: '题干栏可显示文字；配图题在题干下方预留独立大图区，按比例完整显示，不挤占计时和答案区。答案使用文字或图片木箱；v1.67 答对碎开飘落、答错原箱去饱和下坠。需求要求题目出现后自动播一次预录题干音频并计入计时，不提供重播；v1.87 优先加载题号专属语音，未收录时播放通用“请看题目作答”；音频加载失败或超时则无声出题。题干与答案同步入场，到位后按题目阅读量计算作答时间，并有答题结果反馈。线上实际读题及语音内容待核验。', source: `${UI_SOURCES.quiz} §2、§6–7；${UI_SOURCES.questions} §3–4、§6–7；${UI_SOURCES.base} DROP/SETTLE` },
+  { id: 'PAGE-07', title: '知识抢答对局', type: '游戏场景', modes: '知识抢答', status: '已存在', preview: 'game', path: '开局或换关 → 出题／作答／揭晓 → 下一题、换关或冠军表演', note: '题干栏可显示文字；配图题在题干下方预留独立大图区，按比例完整显示，不挤占计时和答案区。v1.114 题干与答案在 360ms 内分段入场，使用 V2.0 无字文字箱、图片箱与独立便笺。按题号优先播放预录语音，无专属录音时回退通用录音，失败或超时无声出题；可作答后，待语音结束开始六秒倒计时。线上实际读题及语音内容待核验。', source: `${UI_SOURCES.quiz} §2、§6–7；${UI_SOURCES.questions} §3–4、§6–7；${UI_SOURCES.base} DROP/SETTLE` },
   { id: 'PAGE-08', title: '冲顶大战对局', type: '游戏场景', modes: '答题冲顶', status: '缺失', preview: 'summit', path: '台阶答题 → 同题全员落稳后判胜 → 下一题或胜负表演', note: '含台阶、全员同屏镜头、级数、起步引导及距目标 2／1 级提示。同题多人达标并列第一，不按跳跃先后或识别速度分胜负。', source: `${UI_SOURCES.summit} §4–5、§7–9；${UI_SOURCES.end} §5.2` },
   { id: 'PAGE-09', title: '组队竞答对局', type: '游戏场景', modes: '组队竞答', status: '部分存在', preview: 'teams', path: '四人准备完成 → 同题统一结算 → 下一题、决胜提示或胜负表演', note: '已按 PAGE-09 接入组队规则及音频，完整对局、混音与线上交互待验证；图片题暂不纳入组队题池，真实体感断流处理待移植。', source: `${UI_SOURCES.teams} §5–7、§9–12；${UI_SOURCES.end} 第四节「体感断流」` },
   { id: 'PAGE-10', title: '普通年级挑战', type: '游戏场景', modes: '升学挑战', status: '缺失', preview: 'progress', path: '年级准备 → 答题揭晓 → 下一题／升年级／考试／止步结算', note: '进度上限按年级从 10 增至 25 格，新年级进度归 0。答对 +1、答错或超时 −1；1→0 仍继续，扣前为 0 再答错或超时止步。', source: `${UI_SOURCES.school} §4–6、§8` },
-  { id: 'PAGE-11', title: '知识抢答结算 · 小红花榜', type: '结果页', modes: '知识抢答', status: '部分存在', preview: 'results', path: '冠军表演结束 → 小红花榜 → 重新准备或返回主界面', note: 'v1.112 使用 V1.8.1 冠军锦旗与并列斜切演出，非冠军同步鼓掌，演出后进入原总榜；完整对局和动态布局待核验。', source: `${UI_SOURCES.end} §2、§5.1；${LIVE_GAME.label} #result` },
+  { id: 'PAGE-11', title: '知识抢答结算 · 小红花榜', type: '结果页', modes: '知识抢答', status: '部分存在', preview: 'results', path: '冠军表演结束 → 小红花榜 → 重新准备或返回主界面', note: 'v1.114 使用 V1.8.1 冠军锦旗与并列斜切演出，补齐头像、分数、波纹与总榜转场；总榜按钮按各自尺寸和选中状态显示。', source: `${UI_SOURCES.end} §2、§5.1；${LIVE_GAME.label} #result` },
   { id: 'PAGE-12', title: '暂停菜单', type: '覆盖层', modes: '四模式共用', status: '部分存在', preview: 'pause', path: '局内按 Esc → 回到游戏或退出游戏', note: 'v1.60 知识抢答对局入场、出题、答题及换题支持暂停，默认选中回到游戏；主机按键和其他模式待移植或接入。', source: `${UI_SOURCES.end} 第四节「主动暂停」；1737475` },
-  { id: 'PAGE-14', title: '冠军表演', type: '结算前过场', modes: '知识抢答', status: '已存在', preview: 'champion', path: '末题结算 → 并列冠军逐位演出 → 排名', note: 'v1.87 冠军演出接入聪聪新版 36 帧胜利动作，四色使用各自庆祝素材；聪聪、乐乐按逐帧脚底校准底台并按动作变化调整台面比例，背景保持既有取景。并列冠军逐位演出；动态及体感设备待验。', source: `${UI_SOURCES.end} §3、§5.1；${UI_SOURCES.quiz} §6；${UI_SOURCES.base} #finale` },
+  { id: 'PAGE-14', title: '冠军表演', type: '结算前过场', modes: '知识抢答', status: '已存在', preview: 'champion', path: '末题结算 → 单冠锦旗或并列同屏 → 排名', note: 'v1.114 冠军动作保持逐帧锚点，落地显示波纹；锦旗、头像与分数依次揭示，非冠军同步鼓掌，330ms 渐入总榜。', source: `${UI_SOURCES.end} §3、§5.1；${UI_SOURCES.quiz} §6；${UI_SOURCES.base} #finale` },
   { id: 'PAGE-15', title: '换关过场', type: '对局中过场', modes: '知识抢答', status: '已存在', preview: 'transition', path: '做完每组 12 题且仍有后续题 → 换场景与关卡标题 → 继续答题', note: '原型为约 2.6 秒的换关表现；与开场可共用程序模板，不等同于其他模式的阶段提示。', source: `${UI_SOURCES.quiz} §6；${UI_SOURCES.base} #roundCard / LEVEL_INTRO_MS` },
   { id: 'PAGE-17', title: '胜利数量选择', type: '配置页', modes: '答题冲顶', status: '已存在', preview: 'options3', path: '确认答题冲顶 → 选择目标台阶数 → 起始年级', note: '目标档位已可选；局长及档位数值待试玩，冲顶对局未开放。', source: `${UI_SOURCES.setup} §3.2` },
   { id: 'PAGE-18', title: '冲顶大战结算 · 级数榜', type: '结果页', modes: '答题冲顶', status: '缺失', preview: 'summitResult', path: '胜负表演 → 淡入级数榜 → 按原配置重新体感准备或返回', note: '达标者同为第一，其余按最终级数排名，同级并列。显示名次、级数、答对／答错次数、目标级数和完成题数。', source: `${UI_SOURCES.end} §2、§3、§5.2` },
