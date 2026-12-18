@@ -1,0 +1,185 @@
+commit 8691bc4ba5a1899a88cdf14d4bbc718e657bdf0f
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Fri Dec 18 22:55:02 2026 +0800
+
+    PAGE-06箱子素材更新为V1.5评审稿(v1.118)：照亮态+蓝色纸袋
+    
+    - 素材：boxes-*覆盖为V1.5轨道常态(494x400)，新增boxes-lit-*照亮态7张，selectedBoxes-*覆盖为用户选定的蓝色纸袋纸底；webp转PNG入库共21张
+    - 渲染层最小改动：page06-selection.js轨道img常态/照亮二选一显示(替代paper-highlight叠层，文件保留归储备)，asset缓存参数统一?v=1.118；小鸟撞科机制与撞选字引导代码零改动
+    - index.html预载清单加boxes-lit-*，CFG.VERSION 1.118；交接表登记v1.118
+    - 冒烟：直连Page06Selection实例验证轨道14img三态切换、撞中中央箱蓝色纸袋、引导收起，全过
+
+ .../src/assets/ui/page-06/boxes-chinese.png"       | Bin 194962 -> 293615 bytes
+ .../src/assets/ui/page-06/boxes-computer.png"      | Bin 200057 -> 291510 bytes
+ .../src/assets/ui/page-06/boxes-english.png"       | Bin 194284 -> 289786 bytes
+ .../src/assets/ui/page-06/boxes-extra.png"         | Bin 200163 -> 298808 bytes
+ .../src/assets/ui/page-06/boxes-lit-chinese.png"   | Bin 0 -> 282342 bytes
+ .../src/assets/ui/page-06/boxes-lit-computer.png"  | Bin 0 -> 280206 bytes
+ .../src/assets/ui/page-06/boxes-lit-english.png"   | Bin 0 -> 278606 bytes
+ .../src/assets/ui/page-06/boxes-lit-extra.png"     | Bin 0 -> 287644 bytes
+ .../src/assets/ui/page-06/boxes-lit-math.png"      | Bin 0 -> 281980 bytes
+ .../src/assets/ui/page-06/boxes-lit-morals.png"    | Bin 0 -> 288911 bytes
+ .../src/assets/ui/page-06/boxes-lit-science.png"   | Bin 0 -> 279549 bytes
+ .../src/assets/ui/page-06/boxes-math.png"          | Bin 198396 -> 293053 bytes
+ .../src/assets/ui/page-06/boxes-morals.png"        | Bin 210288 -> 300529 bytes
+ .../src/assets/ui/page-06/boxes-science.png"       | Bin 182489 -> 290715 bytes
+ .../assets/ui/page-06/selectedBoxes-chinese.png"   | Bin 196566 -> 291001 bytes
+ .../assets/ui/page-06/selectedBoxes-computer.png"  | Bin 202783 -> 289699 bytes
+ .../assets/ui/page-06/selectedBoxes-english.png"   | Bin 197267 -> 288422 bytes
+ .../src/assets/ui/page-06/selectedBoxes-extra.png" | Bin 202743 -> 296254 bytes
+ .../src/assets/ui/page-06/selectedBoxes-math.png"  | Bin 200347 -> 290709 bytes
+ .../assets/ui/page-06/selectedBoxes-morals.png"    | Bin 213136 -> 298003 bytes
+ .../assets/ui/page-06/selectedBoxes-science.png"   | Bin 183434 -> 288154 bytes
+ "03_\344\273\243\347\240\201/src/index.html"       |   4 ++--
+ .../src/ui/page06-selection.js"                    |   9 +++++----
+ ...217\260\344\272\244\346\216\245\350\241\250.md" |   7 +++++++
+ 24 files changed, 14 insertions(+), 6 deletions(-)
+commit 8691bc4ba5a1899a88cdf14d4bbc718e657bdf0f
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Fri Dec 18 22:55:02 2026 +0800
+
+    PAGE-06箱子素材更新为V1.5评审稿(v1.118)：照亮态+蓝色纸袋
+    
+    - 素材：boxes-*覆盖为V1.5轨道常态(494x400)，新增boxes-lit-*照亮态7张，selectedBoxes-*覆盖为用户选定的蓝色纸袋纸底；webp转PNG入库共21张
+    - 渲染层最小改动：page06-selection.js轨道img常态/照亮二选一显示(替代paper-highlight叠层，文件保留归储备)，asset缓存参数统一?v=1.118；小鸟撞科机制与撞选字引导代码零改动
+    - index.html预载清单加boxes-lit-*，CFG.VERSION 1.118；交接表登记v1.118
+    - 冒烟：直连Page06Selection实例验证轨道14img三态切换、撞中中央箱蓝色纸袋、引导收起，全过
+
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-chinese.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-chinese.png"
+index 5be491bf..df04550c 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-chinese.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-chinese.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-computer.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-computer.png"
+index 942b4b84..2c3f5fd4 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-computer.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-computer.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-english.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-english.png"
+index 4127b2da..d81d5ad0 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-english.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-english.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-extra.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-extra.png"
+index 8eeee411..4f68d637 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-extra.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-extra.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-chinese.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-chinese.png"
+new file mode 100644
+index 00000000..509c7b5e
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-chinese.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-computer.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-computer.png"
+new file mode 100644
+index 00000000..4a32c75d
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-computer.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-english.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-english.png"
+new file mode 100644
+index 00000000..12e97c16
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-english.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-extra.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-extra.png"
+new file mode 100644
+index 00000000..befbd2a4
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-extra.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-math.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-math.png"
+new file mode 100644
+index 00000000..9ed8091e
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-math.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-morals.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-morals.png"
+new file mode 100644
+index 00000000..37ce8326
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-morals.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-science.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-science.png"
+new file mode 100644
+index 00000000..82e092d4
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-lit-science.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-math.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-math.png"
+index 5ff32734..8038b32f 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-math.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-math.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-morals.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-morals.png"
+index 4c17d396..303eacfa 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-morals.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-morals.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-science.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-science.png"
+index 3ec0ecd4..26b2128b 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-science.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/boxes-science.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-chinese.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-chinese.png"
+index 5d5e76c1..2199166b 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-chinese.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-chinese.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-computer.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-computer.png"
+index 39f122f0..a31d3609 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-computer.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-computer.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-english.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-english.png"
+index 60a4219e..1bf33eeb 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-english.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-english.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-extra.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-extra.png"
+index 07403dc0..bbd2cd68 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-extra.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-extra.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-math.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-math.png"
+index 1dfd3811..3fee8c0b 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-math.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-math.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-morals.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-morals.png"
+index 5506d96f..20c594e8 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-morals.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-morals.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-science.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-science.png"
+index c770c142..91033b6d 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-science.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/selectedBoxes-science.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index de3daf25..2bcd77f0 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1721,7 +1721,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.117',         // PAGE-11 总榜净景与公共按钮
++  VERSION: '1.118',         // PAGE-06 箱子素材 V1.5：照亮态与蓝色纸袋
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -2604,7 +2604,7 @@ const Lobby = {
+     if (this.mode === QUIZ_MODE && !this.selectionImages) {
+       // 配置期间预取本年级可能使用的选科图，不阻塞首屏或申请摄像权限。
+       const names = ['paper-highlight', ...Array.from({length:4},(_,i)=>`bird-${i}`),
+-        ...['chinese','math','science','morals','english','computer','extra'].flatMap(id=>[`boxes-${id}`,`selectedBoxes-${id}`])];
++        ...['chinese','math','science','morals','english','computer','extra'].flatMap(id=>[`boxes-${id}`,`boxes-lit-${id}`,`selectedBoxes-${id}`])];
+       this.selectionImages = names.map(name=>{ const image = new Image(); image.src = `assets/ui/page-06/${name}.png`; return image; });
+     }
+     // 开始配置后提前准备计时音频，不占用开场资源带宽。
+diff --git "a/03_\344\273\243\347\240\201/src/ui/page06-selection.js" "b/03_\344\273\243\347\240\201/src/ui/page06-selection.js"
+index 809af55f..50fedb77 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/page06-selection.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/page06-selection.js"
+@@ -31,8 +31,9 @@ window.Page06Selection = class {
+     };
+     this.stage = root.querySelector('.p06-stage'); this.title = root.querySelector('.p06-title');
+     const image = (parent,src)=>{const el=document.createElement('img');el.className='p06-sprite';el.draggable=false;el.alt='';el.src=src;parent.append(el);return el;};
+-    const asset = name=>'assets/ui/page-06/'+name+'.png';
+-    this.track = ids.map(id=>({image:image(root.querySelector('.p06-rail'),asset('boxes-'+id)),highlight:image(root.querySelector('.p06-rail'),asset('paper-highlight'))}));
++    const asset = name=>'assets/ui/page-06/'+name+'.png?v=1.118';
++    // V1.5 箱子素材：轨道常态与照亮态为两张整图，命中目标箱由 paint 按窗口切换显示。
++    this.track = ids.map(id=>({image:image(root.querySelector('.p06-rail'),asset('boxes-'+id)),lit:image(root.querySelector('.p06-rail'),asset('boxes-lit-'+id))}));
+     this.groups = Array.from({length:count},(_,i)=>({bird:image(root.querySelector('.p06-birds'),asset('bird-'+i)),box:image(root.querySelector('.p06-boxes'),asset('boxes-'+ids[0])),seat:document.createElement('div'),miss:document.createElement('span')}));
+     this.groups.forEach(g=>{g.seat.className='p06-seat';g.seat.innerHTML='<span class="p06-seat-empty">+</span>';root.querySelector('.p06-seats').append(g.seat);g.miss.className='p06-miss';g.miss.textContent='？';g.miss.setAttribute('aria-hidden','true');root.querySelector('.p06-birds').append(g.miss);});
+     this.paint(this.startAt);
+@@ -78,9 +79,9 @@ window.Page06Selection = class {
+   paint(now) {
+     const elapsed=Math.max(0,now-this.startAt);if(this.phase==='playing')this.advance(elapsed);
+     const windows=this.positions.map((_,i)=>this.phase==='playing'&&!this.confirming&&!this.picks[i]&&!this.jumps[i]?this.target(i,now+174):null);
+-    this.track.forEach((item,i)=>{const x=this.phase==='playing'?this.trackX(i,elapsed):null;item.image.hidden=x===null;item.highlight.hidden=x===null||!windows.some(w=>w&&w.index===i);if(x!==null){this.place(item.image,x,this.top,222,this.height);this.place(item.highlight,x,this.top,222,this.height);}});
++    this.track.forEach((item,i)=>{const x=this.phase==='playing'?this.trackX(i,elapsed):null;const lit=x!==null&&windows.some(w=>w&&w.index===i);item.image.hidden=x===null||lit;item.lit.hidden=!lit;if(x!==null)this.place(lit?item.lit:item.image,x,this.top,222,this.height);});
+     const ratios=[207/440,220/440,221/440,300/437];
+-    this.groups.forEach((g,i)=>{const pose=this.phase==='result'?this.inResult(i,now):this.onTrack(i,now);this.place(g.bird,pose.x,pose.foot-pose.bh,pose.bh*ratios[i],pose.bh);g.miss.hidden=pose.miss==null;if(!g.miss.hidden){this.place(g.miss,pose.x,pose.foot-pose.bh-89-8*pose.miss,88,84);g.miss.style.opacity=String(1-Math.max(0,Math.min(1,(pose.miss-.7)/.3)));}g.seat.hidden=!pose.seat;if(pose.seat)this.place(g.seat,pose.x,975,82,82);g.box.hidden=!pose.box;if(pose.box){const box=pose.box,key=(pose.marked?'selectedBoxes-':'boxes-')+box.id;if(g.box.dataset.key!==key){g.box.dataset.key=key;g.box.src='assets/ui/page-06/'+key+'.png'+(key==='selectedBoxes-chinese'?'?v=1.68':'');}this.place(g.box,box.x,box.y,box.w,box.w*380/470);}});
++    this.groups.forEach((g,i)=>{const pose=this.phase==='result'?this.inResult(i,now):this.onTrack(i,now);this.place(g.bird,pose.x,pose.foot-pose.bh,pose.bh*ratios[i],pose.bh);g.miss.hidden=pose.miss==null;if(!g.miss.hidden){this.place(g.miss,pose.x,pose.foot-pose.bh-89-8*pose.miss,88,84);g.miss.style.opacity=String(1-Math.max(0,Math.min(1,(pose.miss-.7)/.3)));}g.seat.hidden=!pose.seat;if(pose.seat)this.place(g.seat,pose.x,975,82,82);g.box.hidden=!pose.box;if(pose.box){const box=pose.box,key=(pose.marked?'selectedBoxes-':'boxes-')+box.id;if(g.box.dataset.key!==key){g.box.dataset.key=key;g.box.src='assets/ui/page-06/'+key+'.png?v=1.118';}this.place(g.box,box.x,box.y,box.w,box.w*380/470);}});
+     this.stage.dataset.phase=this.phase;
+     this.stage.dataset.guide=String(this.phase==='playing'&&!this.picks.some(p=>p&&p.source==='manual'));
+   }
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index 4df27760..9a642fbb 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -19,6 +19,13 @@
+ | 资源盘点 | 已上线局部依赖细分，历史状态未批量改写 | 完善其余依赖细分及回归，依据证据逐项复核待确认资源 |
+ 
+ 
++## PAGE-06 箱子素材 V1.5｜v1.118（本地开发，待发布核验）
++
++- 跳跃选科轨道箱与中央箱换 V1.5 动态评审稿新素材（494×400，旧图 470×380 最后更新 2026-12-10）：轨道常态 `boxes-*` 覆盖、新增照亮态 `boxes-lit-*`（可撞目标白色高光整图，替代原 paper-highlight 叠层显示逻辑，paper-highlight 文件保留归储备）、中央箱按用户选定接入「蓝色纸袋」纸底覆盖 `selectedBoxes-*`。其余 5 种纸底方案（雾蓝便笺/方格作业纸/双层衬纸/相册压角/湖蓝分色）在评审稿内，未接入。
++- 渲染层最小改动：page06-selection.js 仅 asset 缓存参数（?v=1.118 统一，移除 selectedBoxes-chinese 1.68 特判）、轨道 img 三态切换、中央箱 src 拼接；小鸟撞科机制（跳跃判定/放宽容差/撞中时序/中央重排/补选）、撞「选」字引导（引导小鸟、触字上弹、首个手选命中收起）全部未动。index.html 预载清单加 boxes-lit-*，CFG.VERSION 1.118。
++- 素材入库 21 张 PNG：boxes-* 7、boxes-lit-* 7、selectedBoxes-* 7（源为评审稿内嵌 webp 转 PNG）。
++- 验证：语法检查通过；无头浏览器直连 Page06Selection 实例冒烟——轨道 14 img（照亮 4 显/常态 3 显随窗口切换）、引导 true、跳跃撞中后中央箱 selectedBoxes、引导收起，全过；轨道态与撞中态截图目检通过。真实浏览器、四席连跳与补选时序、线上状态待核验。冒烟环境题库未注入（BANK=0），宿主全流程选科未覆盖。
++
+ ## PAGE-11 总榜净景与公共按钮｜v1.117（本地开发，待发布核验）
+ 
+ - 总榜背景换 V1.9 净景 `sports-clean.png`（1920×1080，无横幅无角色），总榜底层与冠军演出转总榜的转场覆盖层（`.showcase[data-scene="swap"]::after`）引用同一张图同一取景，330ms 转场不变；冠军演出场景 `award-arena.webp` 不替换。未直接覆盖旧 `sports.webp`。
