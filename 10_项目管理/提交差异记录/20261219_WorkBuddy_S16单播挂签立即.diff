@@ -1,0 +1,72 @@
+commit 4fbd0d0e6f3c7b2b19513aed80ac67dc7e30be34
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 03:00:47 2026 +0800
+
+    S16单播/去timeup/挂签立即显示(v1.131)
+    
+    - S16双播根因(调用栈实测)：REVEAL处GameAudio.effect('question')旧播点映射S16文件+新增准备段=每题两遍；删除REVEAL旧播点，S16仅由beginRoundIntro准备段播放(实测3周期3实例间隔8.7s题目节奏)
+    - 倒计时结束不再播timeup音效
+    - SETTLE去掉fallEnd等待：倒计时/两秒结束立即显示收题挂签(用户指令)，判定与落定动画在挂签期间继续
+    - VERSION 1.131
+
+ "03_\344\273\243\347\240\201/src/index.html" | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+commit 4fbd0d0e6f3c7b2b19513aed80ac67dc7e30be34
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 03:00:47 2026 +0800
+
+    S16单播/去timeup/挂签立即显示(v1.131)
+    
+    - S16双播根因(调用栈实测)：REVEAL处GameAudio.effect('question')旧播点映射S16文件+新增准备段=每题两遍；删除REVEAL旧播点，S16仅由beginRoundIntro准备段播放(实测3周期3实例间隔8.7s题目节奏)
+    - 倒计时结束不再播timeup音效
+    - SETTLE去掉fallEnd等待：倒计时/两秒结束立即显示收题挂签(用户指令)，判定与落定动画在挂签期间继续
+    - VERSION 1.131
+
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index c8be1a2c..98f4db57 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1723,7 +1723,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.130',         // 收题挂签守卫生命周期修正：修复S16期间重入跳题
++  VERSION: '1.131',         // S16单播（去REVEAL旧播点）/去timeup/挂签立即显示
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -4149,7 +4149,7 @@ const Game = {
+     this.state = 'REVEAL';
+     $('quizWindow').style.visibility = '';
+     this.blocks.forEach(b => { b.el.style.visibility = ''; });
+-    GameAudio.effect('question');
++    // S16 已在题目准备段（beginRoundIntro）播放，REVEAL 处不再重复播（修复每题开题音效两遍）
+     this.dropStart = null;
+     this.voiceCountdownPending = false;
+     this.voiceCountdownWaiting = this.voiceReady === 'ready' && !!this.questionVoice;
+@@ -4343,7 +4343,6 @@ const Game = {
+ 
+   /* ---------- 结算展示 → 下一轮 ---------- */
+   settle() {
+-    if (this.state === 'DROP' && this.gameNow() - this.dropStart >= (this.answerMs || CFG.ANSWER_MS)) GameAudio.effect('timeup');
+     // 编排 V1.0：截止时若题目语音仍在播放（2 秒到达但语音未完），停止语音并播一次 S03；
+     // 语音在等待期间自然播完则不播 S03（questionVoice 已被 finishQuestionVoice 清空）。
+     if (this.gameMode === QUIZ_MODE && this.questionVoice) {
+@@ -4772,10 +4771,13 @@ const Game = {
+       // 作答窗口结束 → 本轮结算（无论玩家是否跳过）
+       if (elapsed >= win || (this.gameMode === QUIZ_MODE && this.answerWaitUntil != null && now >= this.answerWaitUntil)) this.settle();
+     } else if (this.state === 'SETTLE') {
+-      if (now >= this.fallEnd && (this.gameMode !== QUIZ_MODE || this.blocks.every((b, i) => !this.answered[i] || b.impactDone))) {
+-        // 编排 V1.0：判定全部完成后显示收题挂签（同题只触发一次），800ms 后合匣换题
+-        if (this.gameMode === QUIZ_MODE && !this.closeCueShown) this.showCloseCue();
+-        if (this.gameMode !== QUIZ_MODE) { this.round++; this.nextRound(); }
++      // 编排 V1.0（修订）：倒计时/两秒等待结束时立即显示收题挂签（不等判定完成）；
++      // 判定与落定动画继续进行，挂签停留 800ms 后合匣换题。
++      if (this.gameMode === QUIZ_MODE) {
++        if (!this.closeCueShown) this.showCloseCue();
++      } else if (now >= this.fallEnd && this.blocks.every((b, i) => !this.answered[i] || b.impactDone)) {
++        this.round++;
++        this.nextRound();
+       }
+     }
+   },
