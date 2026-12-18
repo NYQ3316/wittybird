@@ -30,8 +30,8 @@ test('知识抢答普通轮与决胜轮计时音量及暂停读取',()=>{
   ctx.sfx.startTimerLoop(true);assert.equal(el.volume,1);
   assert.match(html,/Sfx\.startTimerLoop\(this\.round >= this\.rounds - Math\.max\(1, Math\.round\(this\.rounds \* CFG\.SPRINT_RATIO\)\)\)/);
 });
-test('B04 在冠军队列结束进入榜单时启动',()=>{
+test('B04 在冠军同屏表演结束进入榜单时启动',()=>{
   const html=fs.readFileSync(path.join(base,'ui/quiz-settlement.html'),'utf8');
-  assert.match(html,/if\(s\.cursor\+1<s\.winners\.length\)[\s\S]*?else board\(\)/);
+  assert.match(html,/enter\('swap'\);schedule\(ms\.swap,board\)/);
   assert.match(html,/function playBoardReveal\(s,complete\)\{\s*if\(window\.parent!==window\) window\.parent\.GameAudio\?\.track\('result'\)/);
 });
