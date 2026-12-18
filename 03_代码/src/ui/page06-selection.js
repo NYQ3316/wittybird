@@ -31,8 +31,9 @@ window.Page06Selection = class {
     };
     this.stage = root.querySelector('.p06-stage'); this.title = root.querySelector('.p06-title');
     const image = (parent,src)=>{const el=document.createElement('img');el.className='p06-sprite';el.draggable=false;el.alt='';el.src=src;parent.append(el);return el;};
-    const asset = name=>'assets/ui/page-06/'+name+'.png';
-    this.track = ids.map(id=>({image:image(root.querySelector('.p06-rail'),asset('boxes-'+id)),highlight:image(root.querySelector('.p06-rail'),asset('paper-highlight'))}));
+    const asset = name=>'assets/ui/page-06/'+name+'.png?v=1.118';
+    // V1.5 箱子素材：轨道常态与照亮态为两张整图，命中目标箱由 paint 按窗口切换显示。
+    this.track = ids.map(id=>({image:image(root.querySelector('.p06-rail'),asset('boxes-'+id)),lit:image(root.querySelector('.p06-rail'),asset('boxes-lit-'+id))}));
     this.groups = Array.from({length:count},(_,i)=>({bird:image(root.querySelector('.p06-birds'),asset('bird-'+i)),box:image(root.querySelector('.p06-boxes'),asset('boxes-'+ids[0])),seat:document.createElement('div'),miss:document.createElement('span')}));
     this.groups.forEach(g=>{g.seat.className='p06-seat';g.seat.innerHTML='<span class="p06-seat-empty">+</span>';root.querySelector('.p06-seats').append(g.seat);g.miss.className='p06-miss';g.miss.textContent='？';g.miss.setAttribute('aria-hidden','true');root.querySelector('.p06-birds').append(g.miss);});
     this.paint(this.startAt);
@@ -78,9 +79,9 @@ window.Page06Selection = class {
   paint(now) {
     const elapsed=Math.max(0,now-this.startAt);if(this.phase==='playing')this.advance(elapsed);
     const windows=this.positions.map((_,i)=>this.phase==='playing'&&!this.confirming&&!this.picks[i]&&!this.jumps[i]?this.target(i,now+174):null);
-    this.track.forEach((item,i)=>{const x=this.phase==='playing'?this.trackX(i,elapsed):null;item.image.hidden=x===null;item.highlight.hidden=x===null||!windows.some(w=>w&&w.index===i);if(x!==null){this.place(item.image,x,this.top,222,this.height);this.place(item.highlight,x,this.top,222,this.height);}});
+    this.track.forEach((item,i)=>{const x=this.phase==='playing'?this.trackX(i,elapsed):null;const lit=x!==null&&windows.some(w=>w&&w.index===i);item.image.hidden=x===null||lit;item.lit.hidden=!lit;if(x!==null)this.place(lit?item.lit:item.image,x,this.top,222,this.height);});
     const ratios=[207/440,220/440,221/440,300/437];
-    this.groups.forEach((g,i)=>{const pose=this.phase==='result'?this.inResult(i,now):this.onTrack(i,now);this.place(g.bird,pose.x,pose.foot-pose.bh,pose.bh*ratios[i],pose.bh);g.miss.hidden=pose.miss==null;if(!g.miss.hidden){this.place(g.miss,pose.x,pose.foot-pose.bh-89-8*pose.miss,88,84);g.miss.style.opacity=String(1-Math.max(0,Math.min(1,(pose.miss-.7)/.3)));}g.seat.hidden=!pose.seat;if(pose.seat)this.place(g.seat,pose.x,975,82,82);g.box.hidden=!pose.box;if(pose.box){const box=pose.box,key=(pose.marked?'selectedBoxes-':'boxes-')+box.id;if(g.box.dataset.key!==key){g.box.dataset.key=key;g.box.src='assets/ui/page-06/'+key+'.png'+(key==='selectedBoxes-chinese'?'?v=1.68':'');}this.place(g.box,box.x,box.y,box.w,box.w*380/470);}});
+    this.groups.forEach((g,i)=>{const pose=this.phase==='result'?this.inResult(i,now):this.onTrack(i,now);this.place(g.bird,pose.x,pose.foot-pose.bh,pose.bh*ratios[i],pose.bh);g.miss.hidden=pose.miss==null;if(!g.miss.hidden){this.place(g.miss,pose.x,pose.foot-pose.bh-89-8*pose.miss,88,84);g.miss.style.opacity=String(1-Math.max(0,Math.min(1,(pose.miss-.7)/.3)));}g.seat.hidden=!pose.seat;if(pose.seat)this.place(g.seat,pose.x,975,82,82);g.box.hidden=!pose.box;if(pose.box){const box=pose.box,key=(pose.marked?'selectedBoxes-':'boxes-')+box.id;if(g.box.dataset.key!==key){g.box.dataset.key=key;g.box.src='assets/ui/page-06/'+key+'.png?v=1.118';}this.place(g.box,box.x,box.y,box.w,box.w*380/470);}});
     this.stage.dataset.phase=this.phase;
     this.stage.dataset.guide=String(this.phase==='playing'&&!this.picks.some(p=>p&&p.source==='manual'));
   }

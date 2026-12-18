@@ -1721,7 +1721,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.117',         // PAGE-11 总榜净景与公共按钮
+  VERSION: '1.118',         // PAGE-06 箱子素材 V1.5：照亮态与蓝色纸袋
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2604,7 +2604,7 @@ const Lobby = {
     if (this.mode === QUIZ_MODE && !this.selectionImages) {
       // 配置期间预取本年级可能使用的选科图，不阻塞首屏或申请摄像权限。
       const names = ['paper-highlight', ...Array.from({length:4},(_,i)=>`bird-${i}`),
-        ...['chinese','math','science','morals','english','computer','extra'].flatMap(id=>[`boxes-${id}`,`selectedBoxes-${id}`])];
+        ...['chinese','math','science','morals','english','computer','extra'].flatMap(id=>[`boxes-${id}`,`boxes-lit-${id}`,`selectedBoxes-${id}`])];
       this.selectionImages = names.map(name=>{ const image = new Image(); image.src = `assets/ui/page-06/${name}.png`; return image; });
     }
     // 开始配置后提前准备计时音频，不占用开场资源带宽。
