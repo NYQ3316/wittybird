@@ -1723,7 +1723,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.131',         // S16单播（去REVEAL旧播点）/去timeup/挂签立即显示
+  VERSION: '1.132',         // 挂签与题板收起同点消失
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -4804,6 +4804,7 @@ const Game = {
     // 收回完成切合匣贴图，进入下一题准备；开题音效 S16 在合匣完成后才播放（nextRound 普通轮段）。
     this.gameTimeout(() => {
       if (this.s17Audio) { try { this.s17Audio.pause(); } catch (_) {} this.s17Audio = null; }
+      $('quizCue').hidden = true;   // 挂签与题板收起同点消失（收匣动画启动时一并撤下）
       paper.classList.remove('entering');
       paper.style.animation = 'quiz-drawer-close .3s ease-in both';
       this.gameTimeout(() => {
