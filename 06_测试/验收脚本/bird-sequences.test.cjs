@@ -76,15 +76,20 @@ test('同一角色动作使用单一全局倍率，下落回退与待机一致',
       assert.ok(Number.isFinite(scale) && scale>0, `${role}/${action}`);
       for(const elapsed of [0,84,499,1000]) assert.equal(api.scale(role,action),scale,`${role}/${action}/${elapsed}`);
     }
-    if(role>0) for(const action of ['success-down','fail-down','fail-down-quiz']) assert.equal(api.scale(role,action),api.scale(role,'idle'));
+    // 关系链传导等大：待机→胜跳→胜落、待机→败跳→败落（头壳宽为姿态不变量）
+    const W={idle:[115,127,112,120], su0:[120,112,95,123], suL:[110,110,96,126], sd0:[95,99,94,124], fu0:[94,94,100,132], fuL:[96,94,101,126], fd0:[101,103,88,130]};
+    const near=(a,b)=>Math.abs(a/b-1)<0.02;
+    assert.ok(near(api.scale(role,'success-up')*W.su0[role], api.scale(role,'idle')*W.idle[role]), `${role} 待机→胜跳`);
+    assert.ok(near(api.scale(role,'success-down')*W.sd0[role], api.scale(role,'success-up')*W.suL[role]), `${role} 胜跳→胜落`);
+    assert.ok(near(api.scale(role,'fail-up')*W.fu0[role], api.scale(role,'idle')*W.idle[role]), `${role} 待机→败跳`);
+    assert.ok(near(api.scale(role,'fail-down-quiz')*W.fd0[role], api.scale(role,'fail-up')*W.fuL[role]), `${role} 败跳→败落`);
   }
-  assert.equal(api.scale(1,'fail-up'),api.scale(1,'idle'));
 });
 test('登场尾帧与待机首帧使用各动作唯一倍率', () => {
   const {api}=harness();
-  for (const [role,entranceHeight,idleHeight] of [[2,214,225],[3,183,218]]) {
-    const actual=entranceHeight*api.scale(role,'entrance');
-    const target=idleHeight*api.scale(role,'idle');
+  for (const [role,entranceWidth,idleWidth] of [[2,105,112],[3,124,120]]) {
+    const actual=entranceWidth*api.scale(role,'entrance');
+    const target=idleWidth*api.scale(role,'idle');
     assert.ok(Math.abs(actual/target-1)<0.01, `role ${role}: ${actual} vs ${target}`);
   }
   const game=fs.readFileSync(path.join(root,'index.html'),'utf8');

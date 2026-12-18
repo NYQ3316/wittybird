@@ -96,15 +96,17 @@ const BirdSequences = (() => {
   const roleScale = [1, 0.935, 0.91, 0.891];
   // 入场倍率按新「统一放大」素材重推导：登场尾帧体高×入场倍率 = 待机体高×待机倍率（尾帧→待机零跳变）。
   // 体高口径：头饰顶→脚底（登场尾帧 naonao204/pipi223/congcong214/lele183，待机 181/203/225/218）。
+  // 关系链传导（2026-12-19）：登场→待机→胜利起跳→胜利落下→待机→失败起跳→失败落下，
+  // 每个衔接用头壳宽比值传导（首尾帧等大），待机锚定正面标准图系数。
   const actionScale = [
-    {'entrance':0.887, 'fail-up':1.26, 'fail-down-quiz':0.96},
-    {'entrance':0.851, 'success-up':1.09},
-    {'entrance':0.957, 'success-up':1.25, 'fail-up':1.26},
-    {'entrance':1.061, 'success-up':0.99, 'fail-up':0.98}
+    {'entrance':1.173, 'success-up':0.958, 'success-down':1.11, 'fail-up':1.223, 'fail-down-quiz':1.163},
+    {'entrance':1.024, 'success-up':1.06, 'success-down':1.178, 'fail-up':1.263, 'fail-down-quiz':1.153},
+    {'entrance':0.971, 'success-up':1.073, 'success-down':1.096, 'fail-up':1.019, 'fail-down-quiz':1.17},
+    {'entrance':0.862, 'success-up':0.869, 'success-down':0.883, 'fail-up':0.81, 'fail-down-quiz':0.785}
   ];
   function scale(playerIndex = 0, action = 'idle') { return actionScale[playerIndex]?.[action] ?? roleScale[playerIndex] ?? 1; }
   // 站立帧脚底所在画布行（256 画布）：登场取末帧实测，待机取循环帧实测。
-  const groundRows = {entrance: [235, 246, 236, 227], idle: [247, 254, 253, 254]};
+  const groundRows = {entrance: [235, 246, 236, 227], idle: [247, 254, 253, 254], 'fail-down-quiz': [252, 251, 252, 251], 'success-down': [255, 255, 255, 255]};
   // 开场底部锚点补偿量（占画布高的比例）：画布底边贴地时脚会悬空，需把画布再下移这么多才让脚踩到地线。
   function footRow(playerIndex = 0, action = 'idle') { return (groundRows[action] ?? [255, 255, 255, 255])[playerIndex] ?? 255; }
   function groundLift(playerIndex = 0, action = 'entrance') {

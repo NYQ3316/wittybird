@@ -609,7 +609,7 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
   assert.equal(api.birdPose(414,impact,hold+999,false).action,'fail-down-quiz');
   assert.equal(api.birdPose(414,impact,hold+1000,false).action,'sad-idle');
   // 皮皮失败帧以帽顶主体为碰箱参考，倍率与该角色既定倍率一致。
-  assert.match(block, /'success-up':\[91,96\], 'fail-up':\[50,50\]/);
+  assert.match(block, /'success-up':\[91,95\], 'fail-up':\[73,70\]/);
   const pipiSize=162.4*.97;
   for(const [correct,anchor,factor] of [[true,96,1],[false,50,1]]) {
     const p=api.birdPose(414,impact,0,correct,1);
