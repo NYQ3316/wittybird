@@ -20,7 +20,18 @@ test('重叠传输共用循环直到最后一个结束',()=>{const {audio,all,ad
 test('题目语音期间压低音乐并在结束恢复',()=>{const {audio,all}=setup();audio.track('quiz');assert.equal(all[0].volume,.12);audio.voice(true);assert.equal(all[0].volume,.12*.35);audio.voice(false);assert.equal(all[0].volume,.12);});
 test('多人相同音效同时播放时逐步降低叠加增益',()=>{const {audio,all}=setup();audio.effect('correct');audio.effect('correct');assert.equal(all.length,2);assert.ok(all[1].volume<all[0].volume);});
 test('传输淡出期间切换音乐不会截断传输尾音',()=>{const {audio,all,advance}=setup();audio.track('quiz');audio.beginFlow();audio.endFlow();audio.track('result');assert.equal(all[1].paused,false);advance(350);assert.equal(all[1].paused,true);});
-test('音频映射素材存在',()=>{const {audio,all}=setup();['move','confirm','back','ready','timeup','champion','score','correct','incorrect','miss','cancelEnergy','collect','glove','revive','question'].forEach(x=>audio.effect(x));audio.beginFlow();for(const a of all)assert.ok(fs.existsSync(path.join(base,a.src)),a.src);});
+test('音频映射素材存在',()=>{const {audio,all}=setup();['move','confirm','back','ready','timeup','champion','score','correct','incorrect','miss','cancelEnergy','collect','glove','revive','question','noCorrect'].forEach(x=>audio.effect(x));audio.beginFlow();for(const a of all)assert.ok(fs.existsSync(path.join(base,a.src)),a.src);});
+test('无正确答案提示出现时只播放一次 S17',()=>{
+  const html=fs.readFileSync(path.join(base,'index.html'),'utf8');
+  const block=html.match(/if \(!this\.correctPos\.length\) \{[\s\S]*?hint\.hidden = false;[^\n]*\n    \}/)[0];
+  let plays=0;const hint={hidden:true,querySelector:()=>({})};
+  const ctx={hint,GameAudio:{effect(name){assert.equal(name,'noCorrect');plays++;}},GameAssets:{question:()=>''},$:()=>hint};
+  const fn=vm.runInNewContext('(function(){'+block+'})',ctx);
+  fn.call({correctPos:[]});fn.call({correctPos:[]});assert.equal(plays,1);assert.equal(hint.hidden,false);
+  hint.hidden=true;fn.call({correctPos:[0]});assert.equal(plays,1);assert.equal(hint.hidden,true);
+  hint.hidden=true;fn.call({correctPos:[]});assert.equal(plays,2);
+  const {audio,all}=setup();audio.effect('noCorrect');assert.match(all[0].src,/S17-No-Correct-Answer\.ogg$/);assert.equal(all[0].playCount,1);
+});
 test('知识抢答普通轮与决胜轮计时音量及暂停读取',()=>{
   const html=fs.readFileSync(path.join(base,'index.html'),'utf8');
   const snippet=html.match(/  timerEl: null,[\s\S]*?  \/\/ 1\.1 连对/)[0].replace(/  \/\/ 1\.1 连对$/, '');
