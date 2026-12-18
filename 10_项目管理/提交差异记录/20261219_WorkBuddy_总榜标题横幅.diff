@@ -1,0 +1,82 @@
+commit 8c0d2a1b80af5a486088dd6c4ae44023d7cbdd5a
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 02:00:46 2026 +0800
+
+    总榜标题恢复官方横幅图层(v1.126)：V1.9包自带sports_title.png(544x148透明布幔)
+    
+    - 用户指出总榜标题应为美术横幅（此前接入时误用h2文字替代）；横幅图在V1.9包01_总榜背景/sports_title.png（与净景同目录，此前盘点遗漏）
+    - quiz-settlement.html：rank-board内加.rank-banner图层(684,0)544x148（整屏对照图模板匹配实测），h2文字恢复隐藏；移除文字标题的@font-face
+    - VERSION 1.126，结算iframe缓存参数1.126；构建页结算预览台断言横幅显示/位置/h2隐藏全过
+
+ .../src/assets/ui/page-11/sports-title.png"             | Bin 0 -> 97280 bytes
+ "03_\344\273\243\347\240\201/src/index.html"            |   4 ++--
+ .../src/ui/quiz-settlement.html"                        |   7 ++++---
+ 3 files changed, 6 insertions(+), 5 deletions(-)
+commit 8c0d2a1b80af5a486088dd6c4ae44023d7cbdd5a
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 02:00:46 2026 +0800
+
+    总榜标题恢复官方横幅图层(v1.126)：V1.9包自带sports_title.png(544x148透明布幔)
+    
+    - 用户指出总榜标题应为美术横幅（此前接入时误用h2文字替代）；横幅图在V1.9包01_总榜背景/sports_title.png（与净景同目录，此前盘点遗漏）
+    - quiz-settlement.html：rank-board内加.rank-banner图层(684,0)544x148（整屏对照图模板匹配实测），h2文字恢复隐藏；移除文字标题的@font-face
+    - VERSION 1.126，结算iframe缓存参数1.126；构建页结算预览台断言横幅显示/位置/h2隐藏全过
+
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/sports-title.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/sports-title.png"
+new file mode 100644
+index 00000000..68e0fa67
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/sports-title.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 22f41752..6e9b944a 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1721,7 +1721,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.125',         // 移除计时条DOM时钟（V2.1题匣图自带烙印时钟，修复组件重复）
++  VERSION: '1.126',         // 总榜标题恢复官方横幅图层
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -4414,7 +4414,7 @@ const Game = {
+       $('result').style.display = 'none';
+       const frame = $('quizSettlement');
+       frame.hidden = false;
+-      frame.src = './ui/quiz-settlement.html?v=1.121';
++      frame.src = './ui/quiz-settlement.html?v=1.126';
+       return;
+     }
+     this.startFinale(order);
+diff --git "a/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html" "b/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html"
+index c81f8d34..ac838566 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html"
++++ "b/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html"
+@@ -29,7 +29,8 @@
+ .shade[data-mode="board"]{opacity:.06}
+ .rank-board{left:0;top:0;width:100%;height:100%;color:#18334a;animation:none}
+ .rank-board[data-reveal] :is(.rank-card,.rank-card-score,.rank-flower){opacity:0}
+-.rank-board h2{padding-top:59px;font-size:69px;line-height:1.15;letter-spacing:.06em;font-family:"WittyBird Game Sans","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-weight:900}
++.rank-board h2{visibility:hidden}
++.rank-banner{position:absolute;left:684px;top:0;width:544px;height:148px;pointer-events:none}
+ .rank-card-grid{position:absolute;top:234px;left:0;right:0;display:flex;justify-content:center;gap:30px;margin:0;padding:0;list-style:none}
+ .rank-card{position:relative;width:358px;height:642px;flex:none;border:2px solid var(--plate-edge);border-radius:24px;background:linear-gradient(168deg,var(--plate-top) 4%,var(--plate-bottom) 100%);box-shadow:inset 0 2px #ffffffb8,0 5px 0 #27343424,0 12px 22px #10272225}
+ /* 同名次同卡色。头像缺省色按席位独立，不能改变名次色。 */
+@@ -68,7 +69,7 @@
+ .rank-board .actions .stage-button:active:not(:disabled){transform:translateY(5px)}
+ /* PAGE-11 V1.4 运动会总榜，沿用真实成绩与既有逐项揭示时序。 */
+ .rank-board{background:center/100% 100% no-repeat url('../assets/ui/page-11/sports-clean.png')}
+-@font-face{font-family:"WittyBird Game Sans";src:url("../assets/fonts/wittybird-sans-900-core.woff2") format("woff2");font-weight:900;font-display:swap}
++
+ .rank-card-grid{top:158px;gap:25px}
+ .rank-card-grid:has(> :nth-child(4)){left:12px;gap:25.333333px}
+ .rank-card{width:360px;height:727px;border:0;border-radius:0;background:none;box-shadow:none}
+@@ -787,7 +788,7 @@ function boardMarkup(s){
+     const size=points.length<=5?64:Math.max(15,Math.floor(440/(points.length+1)));
+     return `<li class="rank-card" data-rank="${p.rank}" data-player="${p.id}"><img class="sports-stand" src="../assets/ui/page-11/stand${p.rank}.webp" alt=""><img class="sports-portrait" src="../assets/ui/page-11/portrait${p.id}.png" alt="">${p.cameraAvatar ? playerCameraMarkup(p,'board') : ''}<img class="sports-band" src="../assets/ui/page-11/band${p.rank}.png" alt=""><div class="rank-card-score" style="--point-size:${size}px"><span class="rank-card-points"><b>${points}</b></span><span class="rank-card-unit">分</span></div><div class="rank-card-portrait">${bird(p,'rank-card-bird')}</div>${flowers(p.score,unit)}</li>`;
+   }).join('');
+-  return `<section class="board rank-board"${s.enabled?'':' data-reveal aria-busy="true"'} aria-label="本局成绩"><h2>本局成绩</h2><ol class="rank-card-grid" role="list">${cards}</ol><div class="actions" aria-hidden="true"><button type="button" class="stage-button primary" data-action="again" disabled>再来一局</button><button type="button" class="stage-button" data-action="back" disabled>返回</button></div></section>`;
++  return `<section class="board rank-board"${s.enabled?'':' data-reveal aria-busy="true"'} aria-label="本局成绩"><img class="rank-banner" src="../assets/ui/page-11/sports-title.png" alt="本局成绩" draggable="false"><h2>本局成绩</h2><ol class="rank-card-grid" role="list">${cards}</ol><div class="actions" aria-hidden="true"><button type="button" class="stage-button primary" data-action="again" disabled>再来一局</button><button type="button" class="stage-button" data-action="back" disabled>返回</button></div></section>`;
+ }
+ // 先认人，再比真分，最后贴花。并列同拍，多人的贴花时间不相加。
+ // 落点固定间隔；只有上一朵收尾与下一朵起势交接，换行也沿用同拍。
