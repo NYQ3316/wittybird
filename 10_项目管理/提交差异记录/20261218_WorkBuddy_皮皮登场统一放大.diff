@@ -1,0 +1,222 @@
+commit 0ce579af22de6cdba74e9a31f0ec591e53117586
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Fri Dec 18 22:42:51 2026 +0800
+
+    皮皮登场序列替换为统一放大版（72帧构图修正）
+
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0000.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0000.png
+index 2e6ac14c..d5005be1 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0000.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0000.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0001.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0001.png
+index ad0eca2d..37af591a 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0001.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0001.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0002.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0002.png
+index 5398d4b9..56eef769 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0002.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0002.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0003.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0003.png
+index dc60ac80..a27f7361 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0003.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0003.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0004.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0004.png
+index 755e028f..6f459b28 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0004.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0004.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0005.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0005.png
+index e104a22a..e1ce78fe 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0005.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0005.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0006.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0006.png
+index 3080446b..62708681 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0006.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0006.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0007.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0007.png
+index a0e42760..86211da5 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0007.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0007.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0008.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0008.png
+index ba66cf6c..b98b7b10 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0008.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0008.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0009.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0009.png
+index f2b88e53..887dcdb7 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0009.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0009.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0010.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0010.png
+index 0fd1779a..27dee87b 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0010.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0010.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0011.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0011.png
+index 24543146..bfcf3889 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0011.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0011.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0012.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0012.png
+index 5c289712..f624a744 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0012.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0012.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0013.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0013.png
+index 20ade418..ebc67cab 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0013.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0013.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0014.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0014.png
+index 00a70cff..115c9c6c 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0014.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0014.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0015.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0015.png
+index 68e633f3..c5e491bb 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0015.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0015.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0016.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0016.png
+index 63ebf0de..5d67dcc5 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0016.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0016.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0017.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0017.png
+index 1d82ace6..4f67956a 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0017.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0017.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0018.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0018.png
+index 3a7f5320..809db24b 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0018.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0018.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0019.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0019.png
+index 024748fb..7cc1d2e0 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0019.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0019.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0020.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0020.png
+index 7e107b65..2e39cc2d 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0020.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0020.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0021.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0021.png
+index 87f1da8b..6e7f3d26 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0021.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0021.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0022.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0022.png
+index 52446cbd..b3146e30 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0022.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0022.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0023.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0023.png
+index 0019bf8b..c1105daa 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0023.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0023.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0024.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0024.png
+index aebc60c6..e766efae 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0024.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0024.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0025.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0025.png
+index 88c75ab0..6f700ce4 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0025.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0025.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0026.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0026.png
+index 6feeb82a..69e48fca 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0026.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0026.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0027.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0027.png
+index 0e2938e2..101ffae6 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0027.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0027.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0028.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0028.png
+index 6fe9c493..9a85faa6 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0028.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0028.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0029.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0029.png
+index 48e7b2d7..e9b119d8 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0029.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0029.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0030.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0030.png
+index 2a270f3c..5d7b6956 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0030.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0030.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0031.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0031.png
+index 0535909b..50aaaacb 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0031.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0031.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0032.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0032.png
+index 68cee644..b9b757bf 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0032.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0032.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0033.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0033.png
+index 36bea4d6..f7bce9f1 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0033.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0033.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0034.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0034.png
+index 2c7699a4..91b7b88e 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0034.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0034.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0035.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0035.png
+index 6acf742e..4bff4b02 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0035.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0035.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0036.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0036.png
+index 8042d17c..88d3549f 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0036.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0036.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0037.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0037.png
+index f9b1ba4e..9b340efc 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0037.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0037.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0038.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0038.png
+index 62377f3f..4b8f3f30 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0038.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0038.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0039.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0039.png
+index e110145c..fa50f290 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0039.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0039.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0040.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0040.png
+index f70740bb..863bc619 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0040.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0040.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0041.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0041.png
+index 972b92a8..91aaf7af 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0041.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0041.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0042.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0042.png
+index f673e57d..f57f12a3 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0042.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0042.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0043.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0043.png
+index a1194742..5acfe463 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0043.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0043.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0044.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0044.png
+index d8e50408..a096754b 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0044.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0044.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0045.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0045.png
+index e132d129..deb24c18 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0045.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0045.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0046.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0046.png
+index 6950f356..7d6320e7 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0046.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0046.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0047.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0047.png
+index 3d04a4aa..3718a5a7 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0047.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0047.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0048.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0048.png
+index b63d90bc..0e0a1638 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0048.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0048.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0049.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0049.png
+index 4b35b5b7..826c8024 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0049.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0049.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0050.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0050.png
+index 1adf9b3f..5ae99110 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0050.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0050.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0051.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0051.png
+index 3471e7fd..699933ce 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0051.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0051.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0052.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0052.png
+index 874ea28e..93b51a32 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0052.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0052.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0053.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0053.png
+index 334acedf..188cc991 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0053.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0053.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0054.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0054.png
+index ebadb591..d7084def 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0054.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0054.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0055.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0055.png
+index bf1731ab..c86b4a15 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0055.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0055.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0056.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0056.png
+index d0724b9a..1961a1f6 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0056.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0056.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0057.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0057.png
+index e596e86a..df204eec 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0057.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0057.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0058.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0058.png
+index 3a51ba8e..b0362791 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0058.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0058.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0059.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0059.png
+index c0b845d9..257925bb 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0059.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0059.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0060.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0060.png
+index 6262ad1b..1dd06e78 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0060.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0060.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0061.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0061.png
+index 9d1fb823..530e184d 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0061.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0061.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0062.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0062.png
+index 6c8270b6..796708ca 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0062.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0062.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0063.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0063.png
+index 12b6e3c5..4adb642b 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0063.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0063.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0064.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0064.png
+index 1228cf76..4f9a6628 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0064.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0064.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0065.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0065.png
+index a76ced59..1a9b74dd 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0065.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0065.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0066.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0066.png
+index a86f77fa..ac691996 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0066.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0066.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0067.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0067.png
+index 8a3789e6..5e78b7a5 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0067.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0067.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0068.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0068.png
+index 47e209b1..4516338e 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0068.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0068.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0069.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0069.png
+index 090b6c68..44c01538 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0069.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0069.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0070.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0070.png
+index 6cc4657a..07c8b3e5 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0070.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0070.png differ
+diff --git a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0071.png b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0071.png
+index d4cc8e70..589e6aad 100644
+Binary files a/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0071.png and b/03_代码/src/assets/characters/pipi-sequences/entrance/frame_0071.png differ
