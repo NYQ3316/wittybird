@@ -108,13 +108,22 @@ const LakeLobby = (() => {
     return `<span class="lake-number-card" aria-hidden="true">${['idle','focus'].map(state => `<span class="lake-number-state lake-number-${state}">${['left','middle','right'].map(part => image(`setup/config-number-${state}-${part}`,`lake-number-piece lake-piece-${part}`)).join('')}</span>`).join('')}</span>`;
   }
   function setup(phase, mode, options, gradeMeta) {
-    // PAGE-04 玩家人数：A 案湖蓝圆角牌整屏图 + 透明热区（仅知识抢答 2/3/4 人三态；焦点切换整屏换图，交互键位不变）。
+    // PAGE-04 玩家人数：A 案湖蓝圆角牌整屏图 + 透明热区（仅知识抢答 2/3/4 人三态；焦点切换整屏换图，交互键位不变）。V1.4 主角特征小鸟版卡图。
     if (phase === 'players' && options.length === 3 && options[0][0] === 2) {
-      const rects = [[245, 320, 420, 435], [750, 330, 420, 425], [1256, 300, 419, 455]];
+      const rects = [[200, 285, 508, 526], [706, 285, 508, 526], [1212, 285, 508, 526]];
       return `<div class="lake-stage lake-page04" data-kind="players">${[2, 3, 4].map((n, i) =>
         `<img class="lake-page04-bg" data-count="${n}" src="./assets/ui/page-04/players-${n}-focus.webp" alt="" draggable="false"${i === 0 ? '' : ' hidden'}>`).join('')}<div class="lake-options" role="radiogroup" aria-label="选择玩家人数">${options.map(([value], i) => {
         const [x, y, w, h] = rects[i];
         return `<button class="lake-option lake-page04-hotspot" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="${value}人" data-action="option" data-index="${i}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></button>`;
+      }).join('')}</div></div>`;
+    }
+    // PAGE-02 翻页题册：V1.2 整屏图 + 透明热区（12/24/36/60 四态；焦点切换整屏换图）。
+    if (phase === 'rounds' && options.length === 4 && options[0][0] === 12) {
+      const rects = [[160, 338, 376, 415], [568, 338, 376, 415], [976, 338, 376, 415], [1384, 338, 376, 415]];
+      return `<div class="lake-stage lake-page04" data-kind="rounds">${[12, 24, 36, 60].map((n, i) =>
+        `<img class="lake-page04-bg" data-count="${n}" src="./assets/ui/page-02/rounds-${n}-focus.webp" alt="" draggable="false"${i === 0 ? '' : ' hidden'}>`).join('')}<div class="lake-options" role="radiogroup" aria-label="选择题目数量">${options.map(([value], i) => {
+        const [x, y, w, h] = rects[i];
+        return `<button class="lake-option lake-page04-hotspot" type="button" role="radio" aria-checked="false" tabindex="-1" aria-label="${value}题" data-action="option" data-index="${i}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></button>`;
       }).join('')}</div></div>`;
     }
     const [title,unit] = setupLabels[phase];
@@ -194,9 +203,9 @@ const LakeLobby = (() => {
     const previous = nodes.findIndex(node => node.getAttribute('aria-checked') === 'true');
     const grade = phase === 'grade';
     if (grade) placeGrades(nodes,next);
-    // PAGE-04 人数页：焦点切换整屏换图，不做卡位弹跳动画。
-    if (phase === 'players') screen.querySelectorAll('.lake-page04-bg').forEach((img,i) => img.toggleAttribute('hidden', i !== next));
-    const animate = !grade && phase !== 'home' && phase !== 'players' && next !== previous && previous >= 0 && !reduced.matches && typeof nodes[next].animate === 'function';
+    // PAGE-04/PAGE-02 人数与题数页：焦点切换整屏换图，不做卡位弹跳动画。
+    if (phase === 'players' || phase === 'rounds') screen.querySelectorAll('.lake-page04-bg').forEach((img,i) => img.toggleAttribute('hidden', i !== next));
+    const animate = !grade && phase !== 'home' && phase !== 'players' && phase !== 'rounds' && next !== previous && previous >= 0 && !reduced.matches && typeof nodes[next].animate === 'function';
     const poses = animate ? [nodes[previous],nodes[next]].map(node => getComputedStyle(node).transform) : [];
     nodes.forEach((node,i) => {
       node.setAttribute('aria-checked',String(i === next));
