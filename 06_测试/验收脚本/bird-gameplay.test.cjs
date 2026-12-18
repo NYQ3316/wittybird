@@ -9,6 +9,27 @@ const runInNewContext = vm.runInNewContext;
 vm.runInNewContext = (code, context = {}, ...args) => runInNewContext(code, {GameAudio:{effect(){},track(){},pause(){},resume(){},leave(){}}, ...context}, ...args);
 const source = fs.readFileSync(path.resolve(__dirname, '../../03_代码/src/index.html'), 'utf8');
 
+test('新版冠军演出覆盖单冠和多种并列并正常结束',async()=>{
+  const dir=path.resolve(__dirname,'../../03_代码/src');
+  const script=fs.readFileSync(path.join(dir,'ui/award-finale.js'),'utf8');
+  const params=JSON.parse(fs.readFileSync(path.join(dir,'assets/ui/page-11/award-motion-v1.8.1.json'),'utf8'));
+  for(const count of [1,2,3,4]){
+    let raf,completed=0,error,draws=[];
+    class ImageMock{set src(v){this.url=v;this.complete=true;this.naturalWidth=100;queueMicrotask(()=>this.onload?.());}decode(){return Promise.resolve();}}
+    const context=new Proxy({drawImage(im){draws.push(im.url);},createRadialGradient(){return {addColorStop(){}};}},{get(t,k){return k in t?t[k]:()=>{};},set(t,k,v){t[k]=v;return true;}});
+    const sandbox={Image:ImageMock,fetch:async()=>({ok:true,json:async()=>params}),document:{hidden:false,addEventListener(){},removeEventListener(){}},window:{parent:{GameAudio:{effect(){}}}},requestAnimationFrame:fn=>(raf=fn,1),cancelAnimationFrame(){raf=null;},console};
+    const api=vm.runInNewContext(script+';AwardFinale',sandbox);
+    const players=Array.from({length:4},(_,i)=>({id:i+1,score:100}));
+    api.start({getContext:()=>context},{winners:players.slice(0,count),clappers:players.slice(count)},null,null,()=>completed++,e=>error=e);
+    await new Promise(resolve=>setImmediate(resolve));
+    for(let t=0;t<9000&&raf;t+=50){const next=raf;raf=null;next(t);}
+    assert.equal(error,undefined);assert.equal(completed,1);
+    for(const [i,key] of ['win','winPipi','win3','win4'].entries())assert.equal(draws.some(v=>v.endsWith('award-'+key+'.webp')),i<count);
+    if(count===4)assert.equal(draws.some(v=>v.includes('cheer18_')),false);
+    else assert.ok(draws.some(v=>v.endsWith('award-cheer18_'+(4-count)+'.png')));
+  }
+});
+
 test('年级月份窗口覆盖跨年、学前、旧题和科目限制',()=>{
   const section=source.slice(source.indexOf('function teachingWindow('),source.indexOf('/* ============================================================\n   公平性分配模块'));
   const questions=[
@@ -133,8 +154,8 @@ test('结算同分占位、冠军队列固定并播放完才上榜',()=>{
   flow.startOfficial([{id:1,score:100},{id:2,score:100},{id:3,score:30},{id:4,score:0}]);
   assert.deepEqual(Array.from(flow.state().rows,p=>p.rank),[1,1,3,4]);
   assert.equal(randomCalls,1);assert.equal(flow.state().phase,'show');
-  assert.equal(callbacks[0].s.champion.id,2);callbacks[0].done();pending.shift()();
-  assert.equal(callbacks[1].s.champion.id,1);callbacks[1].done();pending.shift()();
+  assert.equal(callbacks[0].s.champion.id,2);assert.equal(callbacks[0].s.winners.length,2);callbacks[0].done();pending.shift()();
+  assert.equal(callbacks.length,1);
   assert.equal(flow.state().phase,'board');assert.equal(flow.state().enabled,false);
   pending.shift()();assert.equal(flow.state().enabled,true);assert.equal(randomCalls,1);
 });
@@ -172,8 +193,8 @@ test('结算覆盖不同人数、全零并列与单冠军',()=>{
     const flow=createFlow({emit:()=>{},playRound:(s,done)=>played.push({id:s.champion.id,done}),wait:fn=>{pending.push(fn);return fn},clear:()=>{},rng:()=>0});
     flow.startOfficial(scores.map((score,i)=>({id:i+1,score})));
     const expected=scores.filter(n=>n===Math.max(...scores)).length;
-    for(let i=0;i<expected;i++){assert.equal(flow.state().phase,'show');played[i].done();pending.shift()();}
-    assert.equal(new Set(played.map(p=>p.id)).size,expected);
+    assert.equal(flow.state().phase,'show');assert.equal(flow.state().winners.length,expected);played[0].done();pending.shift()();
+    assert.equal(played.length,1);
     assert.equal(flow.state().phase,'board');pending.shift()();assert.equal(flow.state().enabled,true);
   }
 });

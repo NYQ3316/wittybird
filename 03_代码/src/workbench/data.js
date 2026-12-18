@@ -7,7 +7,7 @@ const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto
 });
 // 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
 WORKBENCH_INVENTORY?.catch(() => {});
-const LIVE_GAME = { version: '1.111', label: '网页 PC v1.111（待发布核验）', commit: '修正起始年级页新版背景、学科侧页与确认样式', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+const LIVE_GAME = { version: '1.112', label: '网页 PC v1.112（待发布核验）', commit: '调整知识抢答冠军锦旗、并列斜切及同步鼓掌表演', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: LIVE_GAME.version,
@@ -125,7 +125,7 @@ const UI_PAGE_OVERVIEW = [
   { id: 'PAGE-08', title: '冲顶大战对局', type: '游戏场景', modes: '答题冲顶', status: '缺失', preview: 'summit', path: '台阶答题 → 同题全员落稳后判胜 → 下一题或胜负表演', note: '含台阶、全员同屏镜头、级数、起步引导及距目标 2／1 级提示。同题多人达标并列第一，不按跳跃先后或识别速度分胜负。', source: `${UI_SOURCES.summit} §4–5、§7–9；${UI_SOURCES.end} §5.2` },
   { id: 'PAGE-09', title: '组队竞答对局', type: '游戏场景', modes: '组队竞答', status: '部分存在', preview: 'teams', path: '四人准备完成 → 同题统一结算 → 下一题、决胜提示或胜负表演', note: '已按 PAGE-09 接入组队规则及音频，完整对局、混音与线上交互待验证；图片题暂不纳入组队题池，真实体感断流处理待移植。', source: `${UI_SOURCES.teams} §5–7、§9–12；${UI_SOURCES.end} 第四节「体感断流」` },
   { id: 'PAGE-10', title: '普通年级挑战', type: '游戏场景', modes: '升学挑战', status: '缺失', preview: 'progress', path: '年级准备 → 答题揭晓 → 下一题／升年级／考试／止步结算', note: '进度上限按年级从 10 增至 25 格，新年级进度归 0。答对 +1、答错或超时 −1；1→0 仍继续，扣前为 0 再答错或超时止步。', source: `${UI_SOURCES.school} §4–6、§8` },
-  { id: 'PAGE-11', title: '知识抢答结算 · 小红花榜', type: '结果页', modes: '知识抢答', status: '部分存在', preview: 'results', path: '冠军表演结束 → 小红花榜 → 重新准备或返回主界面', note: 'v1.110 使用运动会总榜背景、奖台、绶带和按钮素材；保留真实分数、同分占位及原冠军演出。完整对局和动态布局待核验。', source: `${UI_SOURCES.end} §2、§5.1；${LIVE_GAME.label} #result` },
+  { id: 'PAGE-11', title: '知识抢答结算 · 小红花榜', type: '结果页', modes: '知识抢答', status: '部分存在', preview: 'results', path: '冠军表演结束 → 小红花榜 → 重新准备或返回主界面', note: 'v1.112 使用 V1.8.1 冠军锦旗与并列斜切演出，非冠军同步鼓掌，演出后进入原总榜；完整对局和动态布局待核验。', source: `${UI_SOURCES.end} §2、§5.1；${LIVE_GAME.label} #result` },
   { id: 'PAGE-12', title: '暂停菜单', type: '覆盖层', modes: '四模式共用', status: '部分存在', preview: 'pause', path: '局内按 Esc → 回到游戏或退出游戏', note: 'v1.60 知识抢答对局入场、出题、答题及换题支持暂停，默认选中回到游戏；主机按键和其他模式待移植或接入。', source: `${UI_SOURCES.end} 第四节「主动暂停」；1737475` },
   { id: 'PAGE-14', title: '冠军表演', type: '结算前过场', modes: '知识抢答', status: '已存在', preview: 'champion', path: '末题结算 → 并列冠军逐位演出 → 排名', note: 'v1.87 冠军演出接入聪聪新版 36 帧胜利动作，四色使用各自庆祝素材；聪聪、乐乐按逐帧脚底校准底台并按动作变化调整台面比例，背景保持既有取景。并列冠军逐位演出；动态及体感设备待验。', source: `${UI_SOURCES.end} §3、§5.1；${UI_SOURCES.quiz} §6；${UI_SOURCES.base} #finale` },
   { id: 'PAGE-15', title: '换关过场', type: '对局中过场', modes: '知识抢答', status: '已存在', preview: 'transition', path: '做完每组 12 题且仍有后续题 → 换场景与关卡标题 → 继续答题', note: '原型为约 2.6 秒的换关表现；与开场可共用程序模板，不等同于其他模式的阶段提示。', source: `${UI_SOURCES.quiz} §6；${UI_SOURCES.base} #roundCard / LEVEL_INTRO_MS` },

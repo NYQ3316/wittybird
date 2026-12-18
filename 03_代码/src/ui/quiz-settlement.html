@@ -274,9 +274,7 @@ function createFlow({emit,playRound,playBoard,wait=setTimeout,clear=clearTimeout
     // 由分镜时钟在动作实际播完后确认本轮结束，而非用独立计时器抢切。
     playRound(state(),()=>{
       if(key!==token||s.phase!=='show')return;
-      enter('swap');schedule(ms.swap,()=>{
-        if(s.cursor+1<s.winners.length){s={...s,cursor:s.cursor+1};round();}else board();
-      });
+      enter('swap');schedule(ms.swap,board);
     });
   };
   const freezeScores=()=>{
@@ -304,6 +302,7 @@ function createFlow({emit,playRound,playBoard,wait=setTimeout,clear=clearTimeout
   };
 }
 </script>
+<script src="./award-finale.js?v=1.112"></script>
 <script id="view">
 'use strict';
 const assets=JSON.parse(document.querySelector('#assets').textContent);
@@ -877,7 +876,7 @@ function render(s){
   scenario.disabled=!idle;for(const {button} of focusFields.values())button.disabled=!idle;
   $('start').disabled=!idle;$('board-preview').disabled=!idle||active()==='exit';$('abort').hidden=s.phase!=='settle';
   stage.dataset.phase=s.phase;$('shade').dataset.mode=s.phase;
-  const label={home:s.reason==='aborted'?'已作废 · 未进入结算':s.reason==='returned'?'已返回 · 知识抢答入口':'点击「播放选中场景」开始',settle:'末题反馈与积分结清',exit:'题面退场',show:`冠军演出 ${s.cursor+1} / ${s.winners.length}`,pose:`${s.champion?.name||''}亮相${s.clappers.length?' · 非冠军同拍鼓掌':''}`,swap:'本轮退场',board:s.enabled?'成绩汇总 · 已开放操作':'成绩汇总',ready:'体感准备 · 点击各角色模拟锁定，沿用上局配置',round1:'新局首题 · 已清零；本草稿不模拟整局答题'};
+  const label={home:s.reason==='aborted'?'已作废 · 未进入结算':s.reason==='returned'?'已返回 · 知识抢答入口':'点击「播放选中场景」开始',settle:'末题反馈与积分结清',exit:'题面退场',show:s.winners.length>1?`${s.winners.length}位并列冠军同屏演出`:'冠军演出',pose:`${s.champion?.name||''}亮相${s.clappers.length?' · 非冠军同拍鼓掌':''}`,swap:'本轮退场',board:s.enabled?'成绩汇总 · 已开放操作':'成绩汇总',ready:'体感准备 · 点击各角色模拟锁定，沿用上局配置',round1:'新局首题 · 已清零；本草稿不模拟整局答题'};
   $('review-phase').textContent=label[s.phase];
   if(s.phase==='home'){
     layer.innerHTML=homeMarkup();if(s.reason)layer.querySelector('button').focus({preventScroll:true});
@@ -894,9 +893,9 @@ function render(s){
     layer.firstElementChild.classList.add('is-out');
   }else if(s.phase==='show'){
     setVictoryFar();
-    layer.innerHTML=stageMarkup(s);
+    layer.innerHTML='<section class="showcase" data-scene="show" aria-label="冠军演出"><canvas class="award-final" width="1920" height="1080" style="position:absolute;inset:0;width:100%;height:100%"></canvas></section>';
   }else if(s.phase==='swap'){
-    stopReels();
+    awardStop?.();awardStop=null;stopReels();
     layer.firstElementChild.dataset.scene='swap';
   }else if(s.phase==='board'){
     if(lastPhase!=='board'||previousRows!==s.rows){layer.innerHTML=boardMarkup(s);playBoardBirds(layer.firstElementChild);}
@@ -917,7 +916,18 @@ function render(s){
   lastPhase=s.phase;
 }
 // 回放只占用独立展示层；不改变题目、冠军队列、榜单或重开状态。
-const flow=createFlow({emit:render,playRound:playFinale,playBoard:playBoardReveal});
+let awardStop=null;
+function playAwardFinale(s,complete){
+  awardStop?.();
+  const canvas=layer.querySelector('.award-final');
+  awardStop=AwardFinale.start(canvas,s,reelAssets,reelCache,complete,error=>{
+    console.error('[冠军演出]',error);
+    $('review-phase').textContent='新版冠军演出资源加载失败，播放备用演出';
+    layer.innerHTML=stageMarkup(s);
+    playFinale(s,complete);
+  });
+}
+const flow=createFlow({emit:render,playRound:playAwardFinale,playBoard:playBoardReveal});
 function canPreviewFinale(s){return ['home','round1'].includes(s.phase)||s.phase==='board'&&s.enabled;}
 function endFocusPreview(restoreStatus=true){
   if(focusPreview.hidden)return;
