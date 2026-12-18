@@ -1,0 +1,27 @@
+commit c4b73b2c3c166513aa3a7d1be922a15b54510b6a
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 03:16:37 2026 +0800
+
+    挂签两态互斥语义注释固化(v1.134)：A0/A1按选项二选一，唯一显示载体任一时刻只显示其一
+
+ "03_\344\273\243\347\240\201/src/index.html" | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+commit c4b73b2c3c166513aa3a7d1be922a15b54510b6a
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 03:16:37 2026 +0800
+
+    挂签两态互斥语义注释固化(v1.134)：A0/A1按选项二选一，唯一显示载体任一时刻只显示其一
+
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 966c0a90..3f232c7c 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1723,7 +1723,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.133',         // 挂签与题板收起同点消失
++  VERSION: '1.134',         // 挂签两态互斥语义注释固化
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
