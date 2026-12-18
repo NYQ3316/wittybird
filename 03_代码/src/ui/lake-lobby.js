@@ -74,11 +74,21 @@ const LakeLobby = (() => {
   }
 
   // 学科从真实题库传入，仅切换显示资源，不改变新增判定。
+  const prototypeSubjects = {
+    1:['chinese','extra','math','morals','science'], 2:['chinese','extra','math','morals','science'],
+    3:['chinese','english','extra','math','morals','science'],
+    4:['chinese','computer','english','extra','math','morals','science'],
+    5:['chinese','computer','english','extra','math','morals','science'],
+    6:['chinese','computer','english','extra','math','morals','science']
+  };
   function gradeCard(number, grade, meta) {
-    const subjects = meta.map(({id,isNew}) => `<span class="lake-subject" data-subject="${id}">${image('setup/subject-'+subjectFiles[id],'lake-subject-icon')}${isNew ? image('setup/subject-new','lake-new') : ''}</span>`).join('');
+    const ids = meta.map(({id}) => id).sort();
+    const matches = ids.join(',') === [...prototypeSubjects[grade]].sort().join(',');
+    const subjects = meta.map(({id,isNew}) => `<span class="lake-subject" data-subject="${id}"><img class="lake-subject-icon" src="./assets/ui/page-03/subject-${id}.png" alt="" draggable="false">${isNew ? image('setup/subject-new','lake-new') : ''}</span>`).join('');
     const cardArt = `<span class="lake-grade-art" aria-hidden="true"><img class="lake-grade-idle" src="./assets/ui/page-03/grade-${grade}-idle.png" alt="" draggable="false"><img class="lake-grade-focus" src="./assets/ui/page-03/grade-${grade}-focus.png" alt="" draggable="false"></span>`;
+    const panel = matches ? `<span class="lake-subjects lake-subjects-v19" aria-hidden="true"><img src="./assets/ui/page-03/subjects-${grade}.png" alt="" draggable="false"></span>` : `<span class="lake-subjects lake-subjects-dynamic" aria-hidden="true"><img class="lake-panel-img" src="./assets/ui/page-03/subjects-blank.png" alt="" draggable="false">${subjects}</span>`;
     return `<span class="lake-grade-face">${cardArt}</span>
-      ${image('setup/grade-confirm','lake-ok')}${subjects ? `<span class="lake-subjects" aria-hidden="true">${image('setup/grade-subject-panel','lake-panel-img')}${subjects}</span><span hidden id="lake-subjects-${grade}">答题科目：${meta.map(({label,isNew}) => `${isNew ? '新增' : ''}${label}`).join('、')}</span>` : ''}`;
+      ${meta.length ? `${panel}<span hidden id="lake-subjects-${grade}">答题科目：${meta.map(({label,isNew}) => `${isNew ? '新增' : ''}${label}`).join('、')}</span>` : ''}`;
   }
   // 数字卡的左右端固定，仅中段横向伸缩。
   function numberCard() {
@@ -107,7 +117,7 @@ const LakeLobby = (() => {
 
   // 四张完整年级卡共用底沿；只为当前焦点预留挂件宽度。
   function placeGrades(group, nodes, next, previous) {
-    const count = Math.min(4,nodes.length), side = 244, main = 314, panel = 245, join = 31, gap = 72;
+    const count = Math.min(4,nodes.length), side = 244, main = 314, panel = 211, join = 0, gap = 72;
     const startFor = i => Math.max(0,Math.min(i-1,nodes.length-count));
     const start = startFor(next), changed = previous < 0 || start !== startFor(previous);
     if (changed) group.classList.add('lake-page-swap');

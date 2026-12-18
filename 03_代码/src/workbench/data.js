@@ -7,7 +7,7 @@ const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto
 });
 // 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
 WORKBENCH_INVENTORY?.catch(() => {});
-const LIVE_GAME = { version: '1.110', label: '网页 PC v1.110（待发布核验）', commit: '更新起始年级卡、知识抢答界面分层和运动会总榜素材', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+const LIVE_GAME = { version: '1.111', label: '网页 PC v1.111（待发布核验）', commit: '修正起始年级页新版背景、学科侧页与确认样式', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: LIVE_GAME.version,
@@ -117,7 +117,7 @@ const LIVE_LOBBY_UI = {
 const UI_PAGE_OVERVIEW = [
   { id: 'PAGE-01', title: '主界面／模式选择', type: '独立页面', modes: '四模式共用', status: '已存在', preview: 'modes', path: '启动游戏 → 选择模式 → 对应首个配置页', note: '正式角色动作与真机遥控器不在 PC 页面完成范围。', source: UI_SOURCES.entry },
   { id: 'PAGE-02', title: '题目数量选择', type: '配置页', modes: '知识抢答', status: '已存在', preview: 'options', path: '确认知识抢答 → 选择题数 → 起始年级', note: '独立配置页；不设计题量不足提示或自动降档。', source: `${UI_SOURCES.setup} §3.1` },
-  { id: 'PAGE-03', title: '起始年级选择', type: '配置页', modes: '四模式共用', status: '已存在', preview: 'grades', path: '进入年级配置 → 确认 → 按模式到人数选择或体感准备', note: '年级卡采用 V1.9 六款聪聪双态，科目图标按题库动态生成；线上动态待核验。', source: `${UI_SOURCES.setup} §3.3；${UI_SOURCES.school} §3.1；${UI_SOURCES.questions} §4` },
+  { id: 'PAGE-03', title: '起始年级选择', type: '配置页', modes: '四模式共用', status: '已存在', preview: 'grades', path: '进入年级配置 → 确认 → 按模式到人数选择或体感准备', note: '年级页采用 V1.9 背景、六款聪聪双态及学科侧页；科目按题库覆盖展示，保留原年级确认操作。', source: `${UI_SOURCES.setup} §3.3；${UI_SOURCES.school} §3.1；${UI_SOURCES.questions} §4` },
   { id: 'PAGE-04', title: '人数选择', type: '配置页', modes: '冲顶、知识抢答', status: '已存在', preview: 'players', path: '确认起始年级 → 确认人数 → 体感准备', note: '升学固定一人，合伙固定四人，均不经过人数选择页。', source: `${UI_SOURCES.setup} §3.5` },
   { id: 'PAGE-05', title: '体感准备', type: '独立页面', modes: '四模式共用', status: '已存在', preview: 'ready', path: '最后一个配置页 → 按键模拟识别 → 约 1 秒锁定 → 知识抢答选科／重开进局或组队对局', note: '知识抢答与组队竞答已接准备后的交接；真实摄像与体感待移植，组队完整流程待线上验证。不设分队或角色选择页。', source: `${UI_SOURCES.setup} §4–7` },
   { id: 'PAGE-06', title: '体感选科', type: '互动场景', modes: '知识抢答', status: '部分存在', preview: 'subjects', path: '知识抢答首次全员锁定 → 跳跃选科 → 结果 → 共用入场', note: 'v1.68 调整选科及角色纵向坐标并替换语文选中箱；无人手选随机同科，部分手选无放回补齐，全员手选自动结算。真实摄像及体感待验；旧预览不代表当前画面。', source: 'f90efe5；游戏版本更新工作台交接表 v1.62' },
