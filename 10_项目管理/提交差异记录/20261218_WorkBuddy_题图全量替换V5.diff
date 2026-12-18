@@ -1,0 +1,141 @@
+commit 8f316d815a71f65a71225f1f277b078c4d2dc829
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Fri Dec 18 22:18:08 2026 +0800
+
+    题图全量替换为PAGE07-V5-256方案(256px纸艺模切贴)
+    
+    - option 14张 + shared 16张共30张全部替换，文件名与question-image-index.json登记一致，索引不改
+    - 规格由512x512统一为256x256 RGBA；游戏侧按CSS固定尺寸显示，索引与题库字段不变
+    - 题图同次提交，按约定归档diff记录
+
+ .../question-images/option/option-bee.png"          | Bin 32133 -> 71278 bytes
+ .../question-images/option/option-boat.png"         | Bin 18235 -> 50828 bytes
+ .../question-images/option/option-book.png"         | Bin 13934 -> 58838 bytes
+ .../question-images/option/option-butterfly.png"    | Bin 26136 -> 71706 bytes
+ .../question-images/option/option-car.png"          | Bin 23187 -> 51337 bytes
+ .../question-images/option/option-duck.png"         | Bin 30070 -> 55405 bytes
+ .../question-images/option/option-frog.png"         | Bin 32580 -> 79667 bytes
+ .../question-images/option/option-house.png"        | Bin 18106 -> 51881 bytes
+ .../question-images/option/option-moon.png"         | Bin 28020 -> 43482 bytes
+ .../question-images/option/option-pencil.png"       | Bin 12634 -> 47903 bytes
+ .../question-images/option/option-plane.png"        | Bin 27031 -> 45014 bytes
+ .../question-images/option/option-sun.png"          | Bin 25567 -> 55233 bytes
+ .../question-images/option/option-train.png"        | Bin 22682 -> 53535 bytes
+ .../question-images/option/option-watermelon.png"   | Bin 25553 -> 57545 bytes
+ .../question-images/shared/shared-apple.png"        | Bin 29880 -> 65370 bytes
+ .../question-images/shared/shared-ball.png"         | Bin 33290 -> 54447 bytes
+ .../question-images/shared/shared-balloon.png"      | Bin 23113 -> 60154 bytes
+ .../question-images/shared/shared-banana.png"       | Bin 26338 -> 46361 bytes
+ .../question-images/shared/shared-bird.png"         | Bin 31324 -> 57744 bytes
+ .../question-images/shared/shared-carrot.png"       | Bin 24900 -> 58569 bytes
+ .../question-images/shared/shared-cat.png"          | Bin 31576 -> 73471 bytes
+ .../question-images/shared/shared-cloud.png"        | Bin 23483 -> 49408 bytes
+ .../question-images/shared/shared-dog.png"          | Bin 35845 -> 55744 bytes
+ .../question-images/shared/shared-fish.png"         | Bin 28986 -> 58495 bytes
+ .../question-images/shared/shared-flower.png"       | Bin 34891 -> 59809 bytes
+ .../question-images/shared/shared-panda.png"        | Bin 32530 -> 71523 bytes
+ .../question-images/shared/shared-rabbit.png"       | Bin 36245 -> 40667 bytes
+ .../question-images/shared/shared-star.png"         | Bin 25629 -> 45020 bytes
+ .../question-images/shared/shared-tree.png"         | Bin 23832 -> 70713 bytes
+ .../question-images/shared/shared-umbrella.png"     | Bin 26764 -> 54467 bytes
+ 30 files changed, 0 insertions(+), 0 deletions(-)
+commit 8f316d815a71f65a71225f1f277b078c4d2dc829
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Fri Dec 18 22:18:08 2026 +0800
+
+    题图全量替换为PAGE07-V5-256方案(256px纸艺模切贴)
+    
+    - option 14张 + shared 16张共30张全部替换，文件名与question-image-index.json登记一致，索引不改
+    - 规格由512x512统一为256x256 RGBA；游戏侧按CSS固定尺寸显示，索引与题库字段不变
+    - 题图同次提交，按约定归档diff记录
+
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-bee.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-bee.png"
+index e5dd061d..b313d575 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-bee.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-bee.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-boat.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-boat.png"
+index 16a1a71f..721bcb0f 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-boat.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-boat.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-book.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-book.png"
+index c4fa5a01..64e2441d 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-book.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-book.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-butterfly.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-butterfly.png"
+index b4314e5f..6858df3a 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-butterfly.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-butterfly.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-car.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-car.png"
+index 5b8a724c..ec8ac20e 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-car.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-car.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-duck.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-duck.png"
+index fc2f1c5e..4eba4e42 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-duck.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-duck.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-frog.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-frog.png"
+index 0a8b3101..0e12f818 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-frog.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-frog.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-house.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-house.png"
+index 06a17cfb..f5dbb644 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-house.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-house.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-moon.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-moon.png"
+index e80bd60c..0dc6e00a 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-moon.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-moon.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-pencil.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-pencil.png"
+index 1db48cb2..0da7088c 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-pencil.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-pencil.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-plane.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-plane.png"
+index be28fca5..5214554d 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-plane.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-plane.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-sun.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-sun.png"
+index 7b819f6f..b4d1d3d8 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-sun.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-sun.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-train.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-train.png"
+index 9964a8ea..cb903996 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-train.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-train.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-watermelon.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-watermelon.png"
+index fbe237d4..15494d74 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-watermelon.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-watermelon.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-apple.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-apple.png"
+index 8e84de73..6d991496 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-apple.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-apple.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-ball.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-ball.png"
+index 0f410ae3..d450df82 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-ball.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-ball.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-balloon.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-balloon.png"
+index 644ae2de..f8943006 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-balloon.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-balloon.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-banana.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-banana.png"
+index a199a12d..6fdc0ca7 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-banana.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-banana.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-bird.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-bird.png"
+index 9ef1d18b..fec67387 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-bird.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-bird.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-carrot.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-carrot.png"
+index 8d051383..ca207da5 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-carrot.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-carrot.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-cat.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-cat.png"
+index 2ea91d67..b42ab988 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-cat.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-cat.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-cloud.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-cloud.png"
+index 8a233cb8..12a13f2b 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-cloud.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-cloud.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-dog.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-dog.png"
+index 33bd81d9..8f0b3bcb 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-dog.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-dog.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-fish.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-fish.png"
+index e21c2f97..f474a050 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-fish.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-fish.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-flower.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-flower.png"
+index 21aaf497..a98a3679 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-flower.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-flower.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-panda.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-panda.png"
+index 44556a0f..452d864d 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-panda.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-panda.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-rabbit.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-rabbit.png"
+index ac820f0c..da5aa022 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-rabbit.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-rabbit.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-star.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-star.png"
+index 43d67f2f..df714be3 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-star.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-star.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-tree.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-tree.png"
+index f6f486c9..65e6701d 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-tree.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-tree.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-umbrella.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-umbrella.png"
+index d0b274b4..de551b11 100644
+Binary files "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-umbrella.png" and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-umbrella.png" differ
