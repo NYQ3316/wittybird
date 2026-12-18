@@ -284,7 +284,7 @@ test('题干编号开关覆盖文字题和数图题且不修改原题',()=>{
   cfg.SHOW_QUESTION_ID=false;el.children=[];render(text);assert.equal(el.children[0].textContent,'题目？');
   cfg.SHOW_QUESTION_ID=true;el.children=[];render({id:456,stem:'几个？',subjectLabel:'语文',grade:0,pic:{assetId:'apple',n:2}});assert.equal(el.children[0].textContent,'Q456 ');
   cfg.SHOW_QUESTION_ID=false;el.children=[];render({id:456,stem:'几个？',subjectLabel:'语文',grade:0,pic:{assetId:'apple',n:2}});assert.notEqual(el.children[0].textContent,'Q456 ');
-  assert.match(source,/SHOW_QUESTION_ID:\s*true/);
+  assert.match(source,/SHOW_QUESTION_ID:\s*false/);
   const labelSource=source.match(/function questionSubjectLabel\(q, showDebug\) \{[\s\S]*?\n\}/)[0];
   const label=vm.runInNewContext(`(${labelSource})`);
   assert.equal(label({grade:5,subjectLabel:'数学',month:10},true),'5 年级 · 数学 · 10月');

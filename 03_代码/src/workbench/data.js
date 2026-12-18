@@ -7,7 +7,7 @@ const WORKBENCH_INVENTORY = location.protocol === 'file:' ? null : fetch('./auto
 });
 // 提前接住失败，避免使用方尚未订阅时产生未处理的拒绝。
 WORKBENCH_INVENTORY?.catch(() => {});
-const LIVE_GAME = { version: '1.108', label: '网页 PC v1.108（待发布核验）', commit: '组队结算接入红胜、蓝胜与平局素材；胜负按生命、队分按答对次数×10；动态及线上待核验', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
+const LIVE_GAME = { version: '1.109', label: '网页 PC v1.109（待发布核验）', commit: '默认关闭题目 ID 调试显示；保留配置以便按需恢复', run: 'https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml?query=branch%3Amain' };
 const PROJECT_META = {
   name: '跳跃答题体感游戏',
   gameVersion: LIVE_GAME.version,
@@ -108,7 +108,7 @@ const LIVE_LOBBY_UI = {
   'PAGE-04': '知识抢答选择 2～4 人，默认 4 人；原冲顶入口已由错题回顾替代。',
   'PAGE-05': 'v1.90 取景框内叠加模拟画面、举手剪影填充及准备角色；Q／R／U／P 模拟入场、重复按键撤销，满色停留后锁定。知识抢答全员准备后进入选科或重开对局；真实摄像、人体追踪及抱臂识别未接入。',
   'PAGE-06': 'v1.96 对照 PAGE-06 动作引导原型调整空跳上冲至箱体中线、落地问号和命中判定；结果展示两秒后切游戏画面，优先加载当前人数的登场与待机，其余动作在开场期间加载。真实设备与线上时序待验。',
-  'PAGE-07': 'v1.67 知识抢答使用文字／图片木箱，答对碎开飘落、答错去饱和下坠；按各自撞击时间落地。v1.66 按完整题号加载清单内语音；线上动态和实际发声待验。',
+  'PAGE-07': 'v1.109 默认关闭题目 ID 调试显示（并隐藏调试月份），保留开关按用户需求恢复，不改题库及语音匹配。知识抢答使用文字／图片木箱，答对碎开飘落、答错去饱和下坠；按各自撞击时间落地。',
   'PAGE-19': 'v1.108 入场驶入距离 0px、时长 0ms，保留起始等待 350ms、登场错峰 200ms、3 秒登场动作和齐跳；席位坐标不变。线上动态待核验。',
   'PAGE-11': 'v1.102（此前误标 v2.01）成绩页按钮按按钮同步原型使用黄底选中态与圆角描边，焦点切换与鼠标指向同步；角色动作和成绩流程保持不变。线上动态待验。',
   'PAGE-17': 'v1.21 代码使用正式 PNG 三段数字卡；独立选择 6／12／23 级，默认 12 级；未接冲顶对局，线上验收待完成。'
