@@ -1,0 +1,260 @@
+commit 5229e5b5f20c1347792da8fedb36348e23c0c362
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Sat Dec 19 20:29:57 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Sat Dec 19 20:29:57 2026 +0800
+
+    v1.146 科目图标精修替换与年级/选科分层渲染
+
+ .../src/assets/ui/page-03/subject-computer.png"    | Bin 9551 -> 6125 bytes
+ .../src/assets/ui/page-06/empty-lit.png"           | Bin 0 -> 263678 bytes
+ .../src/assets/ui/page-06/empty-normal.png"        | Bin 0 -> 275918 bytes
+ .../src/assets/ui/page-06/empty-selected.png"      | Bin 0 -> 274969 bytes
+ .../src/assets/ui/page-06/subjects/chinese.png"    | Bin 0 -> 25568 bytes
+ .../src/assets/ui/page-06/subjects/computer.png"   | Bin 0 -> 332894 bytes
+ .../src/assets/ui/page-06/subjects/english.png"    | Bin 0 -> 13570 bytes
+ .../src/assets/ui/page-06/subjects/extra.png"      | Bin 0 -> 29486 bytes
+ .../src/assets/ui/page-06/subjects/math.png"       | Bin 0 -> 19822 bytes
+ .../src/assets/ui/page-06/subjects/morals.png"     | Bin 0 -> 26330 bytes
+ .../src/assets/ui/page-06/subjects/science.png"    | Bin 0 -> 21566 bytes
+ "03_\344\273\243\347\240\201/src/index.html"       |  12 ++++--
+ .../src/ui/lake-lobby.css"                         |   4 ++
+ "03_\344\273\243\347\240\201/src/ui/lake-lobby.js" |  13 +++++-
+ .../src/ui/page06-selection.js"                    |  48 ++++++++++++++++++---
+ ...217\260\344\272\244\346\216\245\350\241\250.md" |   9 ++++
+ 16 files changed, 74 insertions(+), 12 deletions(-)
+
+commit 5229e5b5f20c1347792da8fedb36348e23c0c362
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Sat Dec 19 20:29:57 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Sat Dec 19 20:29:57 2026 +0800
+
+    v1.146 科目图标精修替换与年级/选科分层渲染
+
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-03/subject-computer.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-03/subject-computer.png"
+index 4d63384a..f294bb2a 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-03/subject-computer.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-03/subject-computer.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-lit.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-lit.png"
+new file mode 100644
+index 00000000..b9b0ad94
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-lit.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-normal.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-normal.png"
+new file mode 100644
+index 00000000..26b5e5cc
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-normal.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-selected.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-selected.png"
+new file mode 100644
+index 00000000..871bfb92
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-selected.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/chinese.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/chinese.png"
+new file mode 100644
+index 00000000..07a86fd8
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/chinese.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/computer.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/computer.png"
+new file mode 100644
+index 00000000..bb9d463c
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/computer.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/english.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/english.png"
+new file mode 100644
+index 00000000..7a349fb5
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/english.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/extra.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/extra.png"
+new file mode 100644
+index 00000000..9cd300de
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/extra.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/math.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/math.png"
+new file mode 100644
+index 00000000..aff24a42
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/math.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/morals.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/morals.png"
+new file mode 100644
+index 00000000..09f06e78
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/morals.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/science.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/science.png"
+new file mode 100644
+index 00000000..2b3bcb25
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/subjects/science.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 0145c20c..f5fa1f68 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -314,6 +314,12 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，
+ @keyframes p06-guide-hit{0%,30%,62%,100%{transform:translateY(0)}30%{animation-timing-function:cubic-bezier(.12,.55,.34,1)}42%{transform:translateY(-40px);animation-timing-function:ease-in}}
+ @media(prefers-reduced-motion:reduce){.p06-guide-bird,.p06-stage[data-guide="true"] .p06-title-select{animation:none}}
+ .p06-rail,.p06-birds,.p06-boxes,.p06-seats{position:absolute;inset:0;pointer-events:none}.p06-sprite,.p06-seat{position:absolute;left:0;top:0;display:block;transform-origin:0 0;pointer-events:none}.p06-sprite[hidden],.p06-seat[hidden]{display:none}
++/* C3 空箱分层：底板、独立科目图标与思源黑体 900 实时文字，坐标基于 494×400 原箱。 */
++.p06-box-art{position:absolute;left:0;top:0;width:494px;height:400px;transform-origin:0 0}
++.p06-box-base,.p06-box-icon{position:absolute;left:0;top:0;display:block;pointer-events:none}
++.p06-box-base{width:494px;height:400px}
++.p06-box-icon{left:169px;top:92px;width:156px;height:151px;object-fit:contain}
++.p06-box-label{position:absolute;left:247px;top:285px;transform:translate(-50%,-50%);max-width:310px;white-space:nowrap;line-height:1;letter-spacing:0;font-family:var(--game-font);font-weight:900;text-shadow:none;-webkit-text-stroke:0}
+ .p06-seat{display:grid;place-items:center;border:3px solid #f9f1dc;border-radius:50%;background:#23374e;color:#dbe9f0;overflow:hidden}.p06-seat-empty{width:44%;height:44%;border:2px solid #acc3d5;border-radius:5px;display:grid;place-items:center;font:500 20px/1 sans-serif}
+ .p06-miss{position:absolute;left:0;top:0;display:grid;place-items:center;pointer-events:none;color:#172c4b;font:900 84px/1 "Microsoft YaHei UI",sans-serif;-webkit-text-stroke:7px #fff9e8;paint-order:stroke fill}.p06-miss[hidden]{display:none}
+ @media(prefers-reduced-motion:reduce){.p06-background{transition:none}}
+@@ -463,7 +469,7 @@ body.touch.portrait #rotateHint{display:flex}
+ <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
+ <script src="./ui/review-store.js?v=1"></script>
+ <script src="./ui/lake-lobby.js?v=1.122"></script>
+-<script src="./ui/page-05-ready.js?v=1.145"></script>
++<script src="./ui/page-05-ready.js?v=1.146"></script>
+ <script src="./ui/game-audio.js?v=1.113"></script>
+ <script src="./ui/page06-selection.js?v=1.96"></script>
+ <script src="./ui/bird-sequences.js?v=1.144"></script>
+@@ -1739,7 +1745,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.145',         // PAGE-05 V1.7 玻璃取景窗体感准备
++  VERSION: '1.146',         // 科目图标精修替换 + 年级/选科分层渲染
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -4488,7 +4494,7 @@ const Game = {
+       $('result').style.display = 'none';
+       const frame = $('quizSettlement');
+       frame.hidden = false;
+-      frame.src = './ui/quiz-settlement.html?v=1.145';
++      frame.src = './ui/quiz-settlement.html?v=1.146';
+       return;
+     }
+     this.startFinale(order);
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+index 046957c6..88e8d1e8 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+@@ -118,6 +118,10 @@
+ .lake-option[aria-checked='true'] .lake-subjects-dynamic{padding:36px 17px;grid-template-columns:repeat(2,78px);grid-template-rows:repeat(4,78px);gap:7px 12px;grid-auto-flow:row;align-content:center}
+ .lake-subjects-dynamic .lake-subject,.lake-subjects-dynamic .lake-subject-icon{width:78px;height:78px}
+ .lake-subjects-dynamic .lake-subject-icon{object-fit:contain}
++/* 含计算机与AI 的年级用底板 + 独立图标：中心坐标由原图实测，替换内嵌旧芯片的整图。 */
++.lake-option[aria-checked='true'] .lake-subjects-layered{padding:0;display:block}
++.lake-subjects-layered .lake-subject{position:absolute;left:var(--sx,50%);top:var(--sy,50%);width:78px;height:78px;transform:translate(-50%,-50%)}
++.lake-subjects-layered .lake-subject-icon{width:78px;height:78px;object-fit:contain}
+ /* PAGE-03 翻页箭头与语音辅读开关：1920 坐标，锚点对齐 V1.9 参考图（箭头蓝芯中心 y559；开关中心 y825）。 */
+ .lake-page-arrow{position:absolute;z-index:1;top:495px;width:95px;height:130px;pointer-events:none}
+ .lake-arrow-left{left:68px}
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+index 85e667da..1bf9c8d5 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+@@ -94,12 +94,21 @@ const LakeLobby = (() => {
+     5:['chinese','computer','english','extra','math','morals','science'],
+     6:['chinese','computer','english','extra','math','morals','science']
+   };
++  // 4～6 年级整图内嵌旧芯片；改为空白底板 + 独立图标，中心沿用 V1.9 原图实测坐标（211×422 面板）。
++  const layeredOrder = ['chinese','english','math','extra','science','morals','computer'];
++  const layeredCenters = [[65,73],[155,73],[65,166],[155,166],[65,258],[155,258],[105,353]];
+   function gradeCard(number, grade, meta) {
+     const ids = meta.map(({id}) => id).sort();
+     const matches = ids.join(',') === [...prototypeSubjects[grade]].sort().join(',');
+-    const subjects = meta.map(({id,isNew}) => `<span class="lake-subject" data-subject="${id}"><img class="lake-subject-icon" src="./assets/ui/page-03/subject-${id}.png" alt="" draggable="false">${isNew ? image('setup/subject-new','lake-new') : ''}</span>`).join('');
++    const layered = meta.some(({id}) => id === 'computer');
++    const subjects = meta.map(({id,isNew}) => {
++      const rank = layered ? layeredOrder.indexOf(id) : -1;
++      const pos = rank >= 0 ? ` style="--sx:${layeredCenters[rank][0]}px;--sy:${layeredCenters[rank][1]}px"` : '';
++      return `<span class="lake-subject" data-subject="${id}"${pos}><img class="lake-subject-icon" src="./assets/ui/page-03/subject-${id}.png" alt="" draggable="false">${isNew ? image('setup/subject-new','lake-new') : ''}</span>`;
++    }).join('');
+     const cardArt = `<span class="lake-grade-art" aria-hidden="true"><img class="lake-grade-idle" src="./assets/ui/page-03/grade-${grade}-idle.png" alt="" draggable="false"><img class="lake-grade-focus" src="./assets/ui/page-03/grade-${grade}-focus.png" alt="" draggable="false"></span>`;
+-    const panel = matches ? `<span class="lake-subjects lake-subjects-v19" aria-hidden="true"><img src="./assets/ui/page-03/subjects-${grade}.png" alt="" draggable="false"></span>` : `<span class="lake-subjects lake-subjects-dynamic" aria-hidden="true"><img class="lake-panel-img" src="./assets/ui/page-03/subjects-blank.png" alt="" draggable="false">${subjects}</span>`;
++    const blankPanel = `<span class="lake-subjects lake-subjects-dynamic${layered ? ' lake-subjects-layered' : ''}" aria-hidden="true"><img class="lake-panel-img" src="./assets/ui/page-03/subjects-blank.png" alt="" draggable="false">${subjects}</span>`;
++    const panel = layered ? blankPanel : matches ? `<span class="lake-subjects lake-subjects-v19" aria-hidden="true"><img src="./assets/ui/page-03/subjects-${grade}.png" alt="" draggable="false"></span>` : blankPanel;
+     return `<span class="lake-grade-face">${cardArt}</span>
+       ${meta.length ? `${panel}<span hidden id="lake-subjects-${grade}">答题科目：${meta.map(({label,isNew}) => `${isNew ? '新增' : ''}${label}`).join('、')}</span>` : ''}`;
+   }
+diff --git "a/03_\344\273\243\347\240\201/src/ui/page06-selection.js" "b/03_\344\273\243\347\240\201/src/ui/page06-selection.js"
+index 50fedb77..4f4c621c 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/page06-selection.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/page06-selection.js"
+@@ -1,5 +1,11 @@
+ 'use strict';
+ // PAGE-06：以原型坐标运行，所有状态随本次选科实例销毁。
++// 箱体改为「空箱底板 + 独立科目图标 + 实时文字」三层；文字规格来自 C3 空箱定版稿。
++const P06_LABELS = {
++  chinese:{text:'语文',size:76}, math:{text:'数学',size:76}, english:{text:'英语',size:76},
++  science:{text:'科学',size:76}, extra:{text:'课外知识',size:68},
++  morals:{text:'道德与法治',size:62}, computer:{text:'计算机与AI',size:62}
++};
+ window.Page06Selection = class {
+   constructor(root, ids, count, done) {
+     if (!Array.isArray(ids) || ids.length < count || new Set(ids).size !== ids.length) {
+@@ -31,10 +37,33 @@ window.Page06Selection = class {
+     };
+     this.stage = root.querySelector('.p06-stage'); this.title = root.querySelector('.p06-title');
+     const image = (parent,src)=>{const el=document.createElement('img');el.className='p06-sprite';el.draggable=false;el.alt='';el.src=src;parent.append(el);return el;};
+-    const asset = name=>'assets/ui/page-06/'+name+'.png?v=1.118';
+-    // V1.5 箱子素材：轨道常态与照亮态为两张整图，命中目标箱由 paint 按窗口切换显示。
+-    this.track = ids.map(id=>({image:image(root.querySelector('.p06-rail'),asset('boxes-'+id)),lit:image(root.querySelector('.p06-rail'),asset('boxes-lit-'+id))}));
+-    this.groups = Array.from({length:count},(_,i)=>({bird:image(root.querySelector('.p06-birds'),asset('bird-'+i)),box:image(root.querySelector('.p06-boxes'),asset('boxes-'+ids[0])),seat:document.createElement('div'),miss:document.createElement('span')}));
++    const asset = name=>'assets/ui/page-06/'+name+'.png?v=1.146';
++    const setBoxState = (box,state,id) => {
++      const key = state+'|'+id;
++      if (box.key === key) return;
++      box.key = key;
++      box.base.src = asset(state === 'lit' ? 'empty-lit' : state === 'selected' ? 'empty-selected' : 'empty-normal');
++      box.icon.src = asset('subjects/'+id);
++      const label = P06_LABELS[id];
++      box.label.textContent = label ? label.text : id;
++      box.label.style.fontSize = (label ? label.size : 62)+'px';
++      // 规格：常态/照亮 #203957，已选 #FFFDF0；照亮只改纸袋光效，不改字号与位置。
++      box.label.style.color = state === 'selected' ? '#FFFDF0' : '#203957';
++    };
++    const makeBox = (parent,id,state) => {
++      const rootBox = document.createElement('div');rootBox.className='p06-sprite p06-box-group';parent.append(rootBox);
++      const art = document.createElement('div');art.className='p06-box-art';rootBox.append(art);
++      const base = document.createElement('img');base.className='p06-box-base';base.draggable=false;base.alt='';art.append(base);
++      const icon = document.createElement('img');icon.className='p06-box-icon';icon.draggable=false;icon.alt='';art.append(icon);
++      const label = document.createElement('span');label.className='p06-box-label';art.append(label);
++      const box = {root:rootBox,art,base,icon,label,key:''};
++      setBoxState(box,state,id);
++      return box;
++    };
++    this.setBoxState = setBoxState;
++    // V1.5 箱子素材改为分层：轨道常态与照亮态各由空箱底板 + 独立图标 + 实时文字组成。
++    this.track = ids.map(id=>({normal:makeBox(root.querySelector('.p06-rail'),id,'normal'),lit:makeBox(root.querySelector('.p06-rail'),id,'lit')}));
++    this.groups = Array.from({length:count},(_,i)=>({bird:image(root.querySelector('.p06-birds'),asset('bird-'+i)),box:makeBox(root.querySelector('.p06-boxes'),ids[0],'normal'),seat:document.createElement('div'),miss:document.createElement('span')}));
+     this.groups.forEach(g=>{g.seat.className='p06-seat';g.seat.innerHTML='<span class="p06-seat-empty">+</span>';root.querySelector('.p06-seats').append(g.seat);g.miss.className='p06-miss';g.miss.textContent='？';g.miss.setAttribute('aria-hidden','true');root.querySelector('.p06-birds').append(g.miss);});
+     this.paint(this.startAt);
+   }
+@@ -75,13 +104,18 @@ window.Page06Selection = class {
+     const jump=this.jumps[i],age=jump?Math.max(0,now-jump.at):0,foot=age<=274?this.risingFoot(age):peak+(963-peak)*Math.pow(Math.max(0,Math.min(1,(age-274)/110)),1.55);return {x:this.positions[i],foot,bh:200,box:null,seat:true,miss:!jump&&now-this.missLandedAt[i]>=0&&now-this.missLandedAt[i]<700?(now-this.missLandedAt[i])/700:null};
+   }
+   inResult(i,now) {const from=this.ending.from[i],raw=Math.max(0,Math.min(1,(now-this.ending.at)/660)),t=raw*raw*(3-2*raw),x=960+(this.ending.rank[i]-(this.count-1)/2)*266,bh=from.bh+(182-from.bh)*t,head=[140/220,144/220,137/220,131/220][i],box=from.box;return {x:from.x+(x-from.x)*t,foot:from.foot+(512+182*(1-head)-from.foot)*t,bh,box:{id:this.picks[i].subject,x:box?box.x+(x-box.x)*t:x,y:box?box.y+(512-box.y)*t:1090+(512-1090)*t,w:box?box.w+(216-box.w)*t:216},marked:true,seat:false};}
+-  place(el,x,y,w,h) {el.style.width=w+'px';el.style.height=h+'px';el.style.transform=`translate3d(${x-w/2}px,${y}px,0)`;}
++  place(el,x,y,w,h) {
++    el.style.width=w+'px';el.style.height=h+'px';el.style.transform=`translate3d(${x-w/2}px,${y}px,0)`;
++    // 三层内容固定在 494×400 原箱画布，随箱体显示宽度整体缩放。
++    const art = el.querySelector && el.querySelector('.p06-box-art');
++    if (art) art.style.transform=`scale(${w/494})`;
++  }
+   paint(now) {
+     const elapsed=Math.max(0,now-this.startAt);if(this.phase==='playing')this.advance(elapsed);
+     const windows=this.positions.map((_,i)=>this.phase==='playing'&&!this.confirming&&!this.picks[i]&&!this.jumps[i]?this.target(i,now+174):null);
+-    this.track.forEach((item,i)=>{const x=this.phase==='playing'?this.trackX(i,elapsed):null;const lit=x!==null&&windows.some(w=>w&&w.index===i);item.image.hidden=x===null||lit;item.lit.hidden=!lit;if(x!==null)this.place(lit?item.lit:item.image,x,this.top,222,this.height);});
++    this.track.forEach((item,i)=>{const x=this.phase==='playing'?this.trackX(i,elapsed):null;const lit=x!==null&&windows.some(w=>w&&w.index===i);item.normal.root.hidden=x===null||lit;item.lit.root.hidden=!lit;if(x!==null)this.place(lit?item.lit.root:item.normal.root,x,this.top,222,this.height);});
+     const ratios=[207/440,220/440,221/440,300/437];
+-    this.groups.forEach((g,i)=>{const pose=this.phase==='result'?this.inResult(i,now):this.onTrack(i,now);this.place(g.bird,pose.x,pose.foot-pose.bh,pose.bh*ratios[i],pose.bh);g.miss.hidden=pose.miss==null;if(!g.miss.hidden){this.place(g.miss,pose.x,pose.foot-pose.bh-89-8*pose.miss,88,84);g.miss.style.opacity=String(1-Math.max(0,Math.min(1,(pose.miss-.7)/.3)));}g.seat.hidden=!pose.seat;if(pose.seat)this.place(g.seat,pose.x,975,82,82);g.box.hidden=!pose.box;if(pose.box){const box=pose.box,key=(pose.marked?'selectedBoxes-':'boxes-')+box.id;if(g.box.dataset.key!==key){g.box.dataset.key=key;g.box.src='assets/ui/page-06/'+key+'.png?v=1.118';}this.place(g.box,box.x,box.y,box.w,box.w*380/470);}});
++    this.groups.forEach((g,i)=>{const pose=this.phase==='result'?this.inResult(i,now):this.onTrack(i,now);this.place(g.bird,pose.x,pose.foot-pose.bh,pose.bh*ratios[i],pose.bh);g.miss.hidden=pose.miss==null;if(!g.miss.hidden){this.place(g.miss,pose.x,pose.foot-pose.bh-89-8*pose.miss,88,84);g.miss.style.opacity=String(1-Math.max(0,Math.min(1,(pose.miss-.7)/.3)));}g.seat.hidden=!pose.seat;if(pose.seat)this.place(g.seat,pose.x,975,82,82);g.box.hidden=!pose.box;if(pose.box){const box=pose.box;this.setBoxState(g.box,pose.marked?'selected':'normal',box.id);this.place(g.box.root,box.x,box.y,box.w,box.w*380/470);}});
+     this.stage.dataset.phase=this.phase;
+     this.stage.dataset.guide=String(this.phase==='playing'&&!this.picks.some(p=>p&&p.source==='manual'));
+   }
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index d4399249..793db585 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -25,6 +25,15 @@
+ - 保留皮皮和乐乐登场构图修正，以及 5f0f2b82 将乐乐胜利跳跃从 72 帧换为 24 帧（1 秒）的改动。结算页缓存参数同步至 1.121。
+ - 按要求先发布，本轮未另跑测试。下列旧分支验证仅适用于当时的基线，不代表整合版验收结果。
+ 
++## 科目图标精修与年级/选科分层｜v1.146（本地开发，待发布核验）
++
++- 用户要求：科目相关环节（年级选择、科目选择）替换 AI 芯片图标；明确改为「底板 + 科目图标，由前端摆位」，同步替换定版库；空箱四件一并入库；箱体文字按工作台规格用工程随包思源黑体实时排版。
++- **定版库**：`designs/wittybird/AI-薄荷双层芯片-精修01.png`（800×824，SHA256 `4fa845f3…c57a`）覆盖 `UIoutput/02_图标/学科/计算机与AI.png`；`PAGE06-C3-空箱四件` 的四张 494×400 PNG 入库 `UIoutput/03_功能专属/06_跳跃选科/空箱/`。`页面装配.json` 06 新增「空箱｜常态/照亮/已选、纯木箱底板｜默认」四条唯一路径；`资源索引.json` 功能专属 166→170、总件数 246→250，预览页与取用说明统计同步，回读哈希/尺寸/路径均一致。旧芯片原图备份为 `designs/wittybird/AI-薄荷双层芯片-原定版-261219.png`。
++- **年级选择**：4～6 年级侧挂面板不再用内嵌旧芯片的 `subjects-N.png`，改为 `subjects-blank.png` + 7 枚独立图标；中心坐标按原图实测（65,73）/（155,73）/（65,166）/（155,166）/（65,258）/（155,258）/（105,353），新增角标沿用原逻辑。1～3 年级无芯片，整图保持不变。工程 `subject-computer.png` 用精修图缩到原 100×95 画布。
++- **跳跃选科**：轨道常态/照亮与撞击箱三态统一改为「空箱底板 + 独立图标 + 实时文字」三层，原箱 494×400 画布随显示宽度整体缩放，位置、尺寸、撞箱补选与小鸟动作全部沿用原逻辑。图标取定版库独立学科图（工程副本 `assets/ui/page-06/subjects/`），文字中心 (247,285)、最大宽 310px、单行不换行、字距 0、900 字重、无描边无阴影；语文/数学/英语/科学 76px，课外知识 68px，道德与法治/计算机与AI 62px；常态与照亮 `#203957`，已选 `#FFFDF0`。PAGE-19 入场仍沿用原已选整箱图，未改。
++- 验证：`npm run assets:test`（216 项）、`npm run bird:test`（55/55）、`npm run bank:build` 通过；构建页无头实画——五年级分层面板图标全部加载且位置正确、4/6 年级同样分层，选科轨道三种状态文字与底座正确，计算机箱常态/照亮深蓝字、已选白字且底板蓝带一致，控制台无错误。截图 `output/grade5_layered_v1.146.png`、`selection_layered_v1.146.png`、`computer_box_states_v1.146.png`。工作台维护方需据此更新 PAGE-03／PAGE-06 状态快照与资源条目，勿重复计数；真机与线上待验。
++- 改动文件：`03_代码/src/index.html`（分层样式、`CFG.VERSION=1.146`、模块与结算 iframe 参数同步）、`ui/lake-lobby.js`、`ui/lake-lobby.css`、`ui/page06-selection.js`、`assets/ui/page-03/subject-computer.png`、新增 `assets/ui/page-06/empty-{normal,lit,selected}.png` 与 `assets/ui/page-06/subjects/`（7 件）。
++
+ ## PAGE-05 玻璃取景窗体感准备｜v1.145（本地开发，待发布核验）
+ 
+ - 按《PAGE-05·体感准备·C轻盈玻璃取景窗动态试玩_V1.7》接入正式游戏。用户确认：非组队模式全部接入、完整接入识别状态机；组队竞答保持原双队准备卡片不变。
