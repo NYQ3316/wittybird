@@ -1,0 +1,151 @@
+commit f68b4b75e89398582c770fab2a26ec70d1f7bf9f
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Sat Dec 19 20:56:26 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Sat Dec 19 20:56:26 2026 +0800
+
+    v1.148 空箱底板改用 222×179 轨道显示尺寸素材
+
+ .../src/assets/ui/page-06/empty-lit.png"           | Bin 263678 -> 53774 bytes
+ .../src/assets/ui/page-06/empty-normal.png"        | Bin 275918 -> 55765 bytes
+ .../src/assets/ui/page-06/empty-selected.png"      | Bin 274969 -> 56671 bytes
+ "03_\344\273\243\347\240\201/src/index.html"       |  16 ++++++++--------
+ .../src/ui/page06-selection.js"                    |  17 +++++++++--------
+ ...217\260\344\272\244\346\216\245\350\241\250.md" |   8 ++++++++
+ 6 files changed, 25 insertions(+), 16 deletions(-)
+
+commit f68b4b75e89398582c770fab2a26ec70d1f7bf9f
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Sat Dec 19 20:56:26 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Sat Dec 19 20:56:26 2026 +0800
+
+    v1.148 空箱底板改用 222×179 轨道显示尺寸素材
+
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-lit.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-lit.png"
+index b9b0ad94..fcb60f42 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-lit.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-lit.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-normal.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-normal.png"
+index 26b5e5cc..fd7dc3fe 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-normal.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-normal.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-selected.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-selected.png"
+index 871bfb92..0e12060c 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-selected.png" and "b/03_\344\273\243\347\240\201/src/assets/ui/page-06/empty-selected.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 4417d498..08218ce1 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -314,12 +314,12 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，
+ @keyframes p06-guide-hit{0%,30%,62%,100%{transform:translateY(0)}30%{animation-timing-function:cubic-bezier(.12,.55,.34,1)}42%{transform:translateY(-40px);animation-timing-function:ease-in}}
+ @media(prefers-reduced-motion:reduce){.p06-guide-bird,.p06-stage[data-guide="true"] .p06-title-select{animation:none}}
+ .p06-rail,.p06-birds,.p06-boxes,.p06-seats{position:absolute;inset:0;pointer-events:none}.p06-sprite,.p06-seat{position:absolute;left:0;top:0;display:block;transform-origin:0 0;pointer-events:none}.p06-sprite[hidden],.p06-seat[hidden]{display:none}
+-/* C3 空箱分层：底板、独立科目图标与思源黑体 900 实时文字，坐标基于 494×400 原箱。 */
+-.p06-box-art{position:absolute;left:0;top:0;width:494px;height:400px;transform-origin:0 0}
++/* C3 空箱分层：底板按 222×179 轨道显示尺寸输出，图标/文字坐标由 494×400 稿等比换算。 */
++.p06-box-art{position:absolute;left:0;top:0;width:222px;height:179px;transform-origin:0 0}
+ .p06-box-base,.p06-box-icon{position:absolute;left:0;top:0;display:block;pointer-events:none}
+-.p06-box-base{width:494px;height:400px}
+-.p06-box-icon{left:169px;top:92px;width:156px;height:151px;object-fit:contain}
+-.p06-box-label{position:absolute;left:247px;top:285px;transform:translate(-50%,calc(-50% - .056em));max-width:310px;white-space:nowrap;line-height:1;letter-spacing:0;font-family:var(--game-font);font-weight:900;text-shadow:none;-webkit-text-stroke:0}
++.p06-box-base{width:222px;height:179px}
++.p06-box-icon{left:76px;top:41px;width:70px;height:68px;object-fit:contain}
++.p06-box-label{position:absolute;left:111px;top:128px;transform:translate(-50%,calc(-50% - .056em));max-width:139px;white-space:nowrap;line-height:1;letter-spacing:0;font-family:var(--game-font);font-weight:900;text-shadow:none;-webkit-text-stroke:0}
+ .p06-seat{display:grid;place-items:center;border:3px solid #f9f1dc;border-radius:50%;background:#23374e;color:#dbe9f0;overflow:hidden}.p06-seat-empty{width:44%;height:44%;border:2px solid #acc3d5;border-radius:5px;display:grid;place-items:center;font:500 20px/1 sans-serif}
+ .p06-miss{position:absolute;left:0;top:0;display:grid;place-items:center;pointer-events:none;color:#172c4b;font:900 84px/1 "Microsoft YaHei UI",sans-serif;-webkit-text-stroke:7px #fff9e8;paint-order:stroke fill}.p06-miss[hidden]{display:none}
+ @media(prefers-reduced-motion:reduce){.p06-background{transition:none}}
+@@ -469,7 +469,7 @@ body.touch.portrait #rotateHint{display:flex}
+ <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
+ <script src="./ui/review-store.js?v=1"></script>
+ <script src="./ui/lake-lobby.js?v=1.122"></script>
+-<script src="./ui/page-05-ready.js?v=1.147"></script>
++<script src="./ui/page-05-ready.js?v=1.148"></script>
+ <script src="./ui/game-audio.js?v=1.113"></script>
+ <script src="./ui/page06-selection.js?v=1.96"></script>
+ <script src="./ui/bird-sequences.js?v=1.144"></script>
+@@ -1745,7 +1745,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.147',         // 科目图标精修替换 + 年级/选科分层渲染
++  VERSION: '1.148',         // 科目图标精修替换 + 年级/选科分层渲染
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -4494,7 +4494,7 @@ const Game = {
+       $('result').style.display = 'none';
+       const frame = $('quizSettlement');
+       frame.hidden = false;
+-      frame.src = './ui/quiz-settlement.html?v=1.147';
++      frame.src = './ui/quiz-settlement.html?v=1.148';
+       return;
+     }
+     this.startFinale(order);
+diff --git "a/03_\344\273\243\347\240\201/src/ui/page06-selection.js" "b/03_\344\273\243\347\240\201/src/ui/page06-selection.js"
+index 4f4c621c..b22f6e25 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/page06-selection.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/page06-selection.js"
+@@ -1,10 +1,11 @@
+ 'use strict';
+ // PAGE-06：以原型坐标运行，所有状态随本次选科实例销毁。
+-// 箱体改为「空箱底板 + 独立科目图标 + 实时文字」三层；文字规格来自 C3 空箱定版稿。
++// 箱体改为「空箱底板 + 独立科目图标 + 实时文字」三层。底板按轨道显示尺寸 222×179 输出，
++// 原 494×400 稿的字号 76/68/62 与坐标按 222/494 等比换算为 34/31/28，舞台观感不变。
+ const P06_LABELS = {
+-  chinese:{text:'语文',size:76}, math:{text:'数学',size:76}, english:{text:'英语',size:76},
+-  science:{text:'科学',size:76}, extra:{text:'课外知识',size:68},
+-  morals:{text:'道德与法治',size:62}, computer:{text:'计算机与AI',size:62}
++  chinese:{text:'语文',size:34}, math:{text:'数学',size:34}, english:{text:'英语',size:34},
++  science:{text:'科学',size:34}, extra:{text:'课外知识',size:31},
++  morals:{text:'道德与法治',size:28}, computer:{text:'计算机与AI',size:28}
+ };
+ window.Page06Selection = class {
+   constructor(root, ids, count, done) {
+@@ -37,7 +38,7 @@ window.Page06Selection = class {
+     };
+     this.stage = root.querySelector('.p06-stage'); this.title = root.querySelector('.p06-title');
+     const image = (parent,src)=>{const el=document.createElement('img');el.className='p06-sprite';el.draggable=false;el.alt='';el.src=src;parent.append(el);return el;};
+-    const asset = name=>'assets/ui/page-06/'+name+'.png?v=1.146';
++    const asset = name=>'assets/ui/page-06/'+name+'.png?v=1.148';
+     const setBoxState = (box,state,id) => {
+       const key = state+'|'+id;
+       if (box.key === key) return;
+@@ -46,7 +47,7 @@ window.Page06Selection = class {
+       box.icon.src = asset('subjects/'+id);
+       const label = P06_LABELS[id];
+       box.label.textContent = label ? label.text : id;
+-      box.label.style.fontSize = (label ? label.size : 62)+'px';
++      box.label.style.fontSize = (label ? label.size : 28)+'px';
+       // 规格：常态/照亮 #203957，已选 #FFFDF0；照亮只改纸袋光效，不改字号与位置。
+       box.label.style.color = state === 'selected' ? '#FFFDF0' : '#203957';
+     };
+@@ -106,9 +107,9 @@ window.Page06Selection = class {
+   inResult(i,now) {const from=this.ending.from[i],raw=Math.max(0,Math.min(1,(now-this.ending.at)/660)),t=raw*raw*(3-2*raw),x=960+(this.ending.rank[i]-(this.count-1)/2)*266,bh=from.bh+(182-from.bh)*t,head=[140/220,144/220,137/220,131/220][i],box=from.box;return {x:from.x+(x-from.x)*t,foot:from.foot+(512+182*(1-head)-from.foot)*t,bh,box:{id:this.picks[i].subject,x:box?box.x+(x-box.x)*t:x,y:box?box.y+(512-box.y)*t:1090+(512-1090)*t,w:box?box.w+(216-box.w)*t:216},marked:true,seat:false};}
+   place(el,x,y,w,h) {
+     el.style.width=w+'px';el.style.height=h+'px';el.style.transform=`translate3d(${x-w/2}px,${y}px,0)`;
+-    // 三层内容固定在 494×400 原箱画布，随箱体显示宽度整体缩放。
++    // 三层内容固定在 222×179 轨道显示画布，撞击与结果态随箱宽整体缩放。
+     const art = el.querySelector && el.querySelector('.p06-box-art');
+-    if (art) art.style.transform=`scale(${w/494})`;
++    if (art) art.style.transform=`scale(${w/222})`;
+   }
+   paint(now) {
+     const elapsed=Math.max(0,now-this.startAt);if(this.phase==='playing')this.advance(elapsed);
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index 7aafb46a..51c57aa5 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -25,6 +25,14 @@
+ - 保留皮皮和乐乐登场构图修正，以及 5f0f2b82 将乐乐胜利跳跃从 72 帧换为 24 帧（1 秒）的改动。结算页缓存参数同步至 1.121。
+ - 按要求先发布，本轮未另跑测试。下列旧分支验证仅适用于当时的基线，不代表整合版验收结果。
+ 
++## 空箱底板改用轨道显示尺寸｜v1.148（本地开发，待发布核验）
++
++- 美术方按 PAGE-06 正式工程轨道显示尺寸重出四件空箱：统一 **222×179 px、透明 PNG、顶边中心锚点**，替换此前误用的 494×400 美术源图尺寸稿。新稿经逐像素比对，与旧稿按 222×179 LANCZOS 缩小的结果完全一致，仅尺寸口径变化。
++- 定版库：`UIoutput/03_功能专属/06_跳跃选科/空箱/` 四件已覆盖，`资源索引.json` 的 size/bytes/sha256/pixelKey/display/version 同步为 222×179 与「轨道显示 222×179，顶边中心锚点」，预览页内嵌 rows 与归档核对说明同步，回读哈希尺寸一致。旧稿保留在 `designs/wittybird/PAGE06-C3-空箱四件/` 作溯源。
++- 工程：`assets/ui/page-06/empty-{normal,lit,selected}.png` 换用 222×179；分层画布由 494×400 改为 222×179，轨道态 scale=1，撞击/结果态仍按 `w/222` 缩放；图标画布 156×151@(169,92) 等比换算为 **70×68@(76,41)**（对应规格 70×68），文字中心 (247,285)→(111,128)、最大宽 310→139、字号 76/68/62→34/31/28，三态颜色与基线修正不变。箱图缓存参数同步 1.148。
++- 验证：`assets:test` 216 项、`bird:test` 56/56、`bank:build` 通过；无头逐元素实画——轨道箱 222×179、图标 70×68@(76,41)、文字 28px 深蓝，`计算机与AI` 常态/照亮 `#203957`、已选 `#FFFDF0`；与 v1.147 的 494 稿缩至 222 的对照图平均通道差 3.5/2.8/2.4（255 级），舞台观感无退化。截图 `output/verify_box_222_computer_v148.png`、`verify_box_222_selected_v148.png`。
++- 改动文件：`03_代码/src/index.html`（分层样式、`CFG.VERSION=1.148`、模块与结算参数）、`ui/page06-selection.js`、`assets/ui/page-06/empty-{normal,lit,selected}.png`、交接表；定版库四件及索引/预览/归档核对在 UIoutput 目录。
++
+ ## 分层位置与尺寸校对｜v1.147（本地开发，待发布核验）
+ 
+ - 用户追问效果图位置／尺寸是否核对。逐项按定版规格与整图原版做像素级复测，发现并修正 v1.146 两处偏差：
