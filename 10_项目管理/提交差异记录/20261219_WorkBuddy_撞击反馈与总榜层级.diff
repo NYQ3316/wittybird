@@ -1,0 +1,150 @@
+commit 2cdec29815dce7ec0f4ba35443cc9234f98e424a
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 11:36:32 2026 +0800
+
+    v1.141 保留截止撞击反馈并修正总榜头像层级
+
+ "03_\344\273\243\347\240\201/src/index.html"       | 54 ++++++++++++++++------
+ .../src/ui/quiz-settlement.html"                   |  4 +-
+ ...217\260\344\272\244\346\216\245\350\241\250.md" |  9 ++++
+ 3 files changed, 50 insertions(+), 17 deletions(-)
+commit 2cdec29815dce7ec0f4ba35443cc9234f98e424a
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 11:36:32 2026 +0800
+
+    v1.141 保留截止撞击反馈并修正总榜头像层级
+
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index fa971fe7..30a0756e 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1723,7 +1723,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.140',         // 四角色胜利下落节奏
++  VERSION: '1.141',         // 撞击反馈完整播放与总榜头像层级
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -3089,7 +3089,13 @@ const Wonder = (() => {
+     if(y>=Math.max(...quad.map(q=>q.y))){ctx.drawImage(img,x,y,size,size);return;}
+     ctx.save();ctx.beginPath();ctx.rect(0,0,CFG.W,CFG.H);ctx.moveTo(quad[0].x,quad[0].y);for(const q of quad.slice(1))ctx.lineTo(q.x,q.y);ctx.closePath();ctx.clip('evenodd');ctx.drawImage(img,x,y,size,size);ctx.restore();
+   }
+-  return {load,size,reveal,format,start,clear,render,displayBird,drawBird,birdPose,missedPose,paperPose,impactMs:IMPACT,landingMs:correct=>correct?WIN_AIR:2000};
++  // 撞击反馈（圈叉、碎片、答案纸）完整播完的游戏时钟时刻；该席尚未判定则记为 0。
++  function feedbackEnd(game,idx) {
++    const e=effects.get(idx);
++    if(!e||e.b!==game.blocks[idx])return 0;
++    return e.at+(e.correct?wind[idx%wind.length].life:MISS_HOLD+MISS_DROP+425);
++  }
++  return {load,size,reveal,format,start,clear,render,displayBird,drawBird,birdPose,missedPose,paperPose,feedbackEnd,impactMs:IMPACT,landingMs:correct=>correct?WIN_AIR:2000};
+ })();
+ 
+ /* ============================================================
+@@ -4437,7 +4443,7 @@ const Game = {
+       $('result').style.display = 'none';
+       const frame = $('quizSettlement');
+       frame.hidden = false;
+-      frame.src = './ui/quiz-settlement.html?v=1.126';
++      frame.src = './ui/quiz-settlement.html?v=1.141';
+       return;
+     }
+     this.startFinale(order);
+@@ -4803,31 +4809,49 @@ const Game = {
+   showCloseCue() {
+     this.closeCueShown = true;
+     const paper = $('quizPaper');
++    const round = this.round;
+     paper.style.backgroundImage = "url('assets/shared/ui/question/v21-crate-closed.png')";
+     $('timeTrack').style.visibility = 'hidden';
+     $('qStem').style.visibility = 'hidden';
+     this.qStemImageHiddenByClose = !$('qStemImage').hidden;
+     if (!$('qStemImage').hidden) $('qStemImage').style.visibility = 'hidden';
+-    // 编排 V1.0：题目结束时清掉答案箱——答案盒、落定答案面与圈叉一并隐藏（下一题开始恢复）
+-    $('blocks').style.visibility = 'hidden';
+-    $('wonderAnswers').style.visibility = 'hidden';
+-    $('wonderMarks').style.visibility = 'hidden';
++    // 题目结束时清掉答案箱，但要等本轮撞击反馈播完再清：截止瞬间才起跳的玩家
++    // 其圈叉、木片与答案纸仍在演出，提前隐藏会让对错表现整段消失。
++    const clearAnswerBox = () => {
++      $('blocks').style.visibility = 'hidden';
++      $('wonderAnswers').style.visibility = 'hidden';
++      $('wonderMarks').style.visibility = 'hidden';
++    };
+     const cue = $('quizCue');
+     cue.src = 'assets/shared/ui/question/' + (this.correctPos.length ? 'v21-cue-a0.png' : 'v21-cue-a1.png');
+     cue.hidden = false;
+     // 重放淡入动画
+     cue.style.animation = 'none'; void cue.offsetWidth; cue.style.animation = '';
+     if (!this.correctPos.length) this.s17Audio = GameAudio.effect('noCorrect') || null;
+-    // 提示停留 800ms（期间 S17 持续），随后播放合匣动画（面板收回窗口）——
+-    // 收回完成切合匣贴图，进入下一题准备；开题音效 S16 在合匣完成后才播放（nextRound 普通轮段）。
++    // 挂签在截止瞬间立即出现，S17 只响 800ms；合匣与清场则等撞击反馈走完，
++    // 避免最后几帧判定被抹掉。挂签与题板收起仍同点消失，收匣后才进入下一题。
+     this.gameTimeout(() => {
+       if (this.s17Audio) { try { this.s17Audio.pause(); } catch (_) {} this.s17Audio = null; }
+-      $('quizCue').hidden = true;   // 挂签与题板收起同点消失（收匣动画启动时一并撤下）
+-      paper.classList.remove('entering');
+-      paper.style.animation = 'quiz-drawer-close .3s ease-in both';
+-      this.gameTimeout(() => {
+-        this.gameTimeout(() => { this.round++; this.nextRound(); }, 200);
+-      }, 300);
++      const startClose = () => {
++        if (this.round !== round || this.state !== 'SETTLE') return;
++        clearAnswerBox();
++        $('quizCue').hidden = true;
++        paper.classList.remove('entering');
++        paper.style.animation = 'quiz-drawer-close .3s ease-in both';
++        this.gameTimeout(() => {
++          this.gameTimeout(() => { this.round++; this.nextRound(); }, 200);
++        }, 300);
++      };
++      let waited = 0;
++      const waitImpact = () => {
++        if (this.round !== round || this.state !== 'SETTLE') return;
++        const pending = this.answered.some((answered, i) => answered &&
++          (!this.blocks[i].impactDone || this.gameNow() < Wonder.feedbackEnd(this, i)));
++        // 兜底最多再等 5 秒，素材异常时不把整局卡在挂签上。
++        if (pending && waited < 100) { waited++; this.gameTimeout(waitImpact, 50); return; }
++        startClose();
++      };
++      waitImpact();
+     }, 800);
+   },
+ 
+diff --git "a/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html" "b/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html"
+index 7547f58d..ee4a1de4 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html"
++++ "b/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html"
+@@ -75,8 +75,8 @@
+ .rank-card{width:360px;height:727px;border:0;border-radius:0;background:none;box-shadow:none}
+ .sports-stand{position:absolute;inset:0;width:360px;height:727px}
+ .sports-portrait{position:absolute;left:114px;top:7px;width:132px;height:auto}
+-.sports-band{position:absolute;left:70px;top:106px;width:220px;height:auto}
+-.rank-card-avatar{top:7px;width:132px;height:132px;z-index:3}
++.sports-band{position:absolute;z-index:2;left:70px;top:106px;width:220px;height:auto}
++.rank-card-avatar{top:7px;width:132px;height:132px;z-index:1}
+ .rank-card-score{top:164px}
+ .rank-card-portrait{top:244px;height:315px}
+ .rank-card .flowers{bottom:25px}
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index af840cb6..0eb05e2a 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -24,6 +24,15 @@
+ - 主线 33447d6c 合入总榜修复 e0c1bb14 和交接记录 d0f2fbdc。保留年级语音辅读、翻页箭头、题库音频、人数选择、选科箱子 V1.5、题图 V5、答题界面 V2.1 和总榜 V1.9 净景及公共按钮。
+ - 保留皮皮和乐乐登场构图修正，以及 5f0f2b82 将乐乐胜利跳跃从 72 帧换为 24 帧（1 秒）的改动。结算页缓存参数同步至 1.121。
+ - 按要求先发布，本轮未另跑测试。下列旧分支验证仅适用于当时的基线，不代表整合版验收结果。
++
++## 撞击反馈保留与总榜头像层级｜v1.141（本地开发，待发布核验）
++
++- 用户反馈：截止节点附近撞击的对错表现有时不出现；全榜展示页摄像机头像比名次飘带高，遮住名次文字。
++- 根因：`showCloseCue()` 进入 SETTLE 后第一帧就隐藏 `#blocks`、`#wonderAnswers`、`#wonderMarks`，截止瞬间起跳的判定与圈叉／碎片／答案纸被同帧清掉；总榜 `.rank-card-avatar` 的 `z-index:3` 高于 `.sports-band`，摄像机头像压在名次飘带上。
++- 修复：挂签仍按既有规则在截止瞬间出现，S17 仍只响 800ms；清答案箱与收题板改为等待本轮全部作答判定完成、且 Wonder 撞击反馈按各席实际时长播完（异常兜底最多再等 5 秒），挂签与收匣仍同点消失。总榜保持“头像骑卡顶、名次叠头像”，把名次飘带设为 `z-index:2`、头像设为 `z-index:1`。
++- 验证：构建页无头实跑“截止前 700ms 起跳”，答对木片／答案纸／+10 与答错灰箱／失落表情／-5 均在挂签期间完整可见，换题前统一清场；总榜注入四席摄像机头像实拍修复前后，`1st` 由被遮挡改为完整显示。真机与线上待验。
++- 改动文件：`03_代码/src/index.html`（`Wonder.feedbackEnd`、`showCloseCue`、`CFG.VERSION=1.141`、结算 iframe 缓存参数）、`03_代码/src/ui/quiz-settlement.html`（头像与飘带层级）。构建页已按仓库约定本地 `bank:build` 重建用于验收，产物按 `.gitignore` 不入库。
++
+ ## 答题场景底图进包｜v1.135（本地开发，待发布核验）
+ 
+ - 按《答题场景底图需求 V1.0》接入 7 张 1920×1080 场景底图（源：用户游戏场景目录；01/03/05 取等高河流柔光定稿，02/04/06/07 取原版）：清晨草地/正午湖畔/黄昏山谷/傍晚海边/雪后原野/秋日丰收湖畔/天空竞答场。
