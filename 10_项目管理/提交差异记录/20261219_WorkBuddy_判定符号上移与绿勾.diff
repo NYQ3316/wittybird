@@ -1,0 +1,76 @@
+commit f5f4a93510354b98c7abf8927ac19d807e67d61f
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 15:52:23 2026 +0800
+
+    v1.142 判定符号上移与正确绿勾
+
+ .../assets/shared/ui/question/quiz-mark-correct.png" | Bin 12788 -> 3251 bytes
+ .../src/assets/shared/ui/question/v2-judge1.png"     | Bin 15162 -> 3251 bytes
+ "03_\344\273\243\347\240\201/src/index.html"         |   8 +++++---
+ ...5\217\260\344\272\244\346\216\245\350\241\250.md" |   9 +++++++++
+ 4 files changed, 14 insertions(+), 3 deletions(-)
+commit f5f4a93510354b98c7abf8927ac19d807e67d61f
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 15:52:23 2026 +0800
+
+    v1.142 判定符号上移与正确绿勾
+
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-mark-correct.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-mark-correct.png"
+index 42e6f879..062c8eb7 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-mark-correct.png" and "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/quiz-mark-correct.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/ui/question/v2-judge1.png" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/v2-judge1.png"
+index 4d7efefa..062c8eb7 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/shared/ui/question/v2-judge1.png" and "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/v2-judge1.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 30a0756e..93c3b68e 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1723,7 +1723,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.141',         // 撞击反馈完整播放与总榜头像层级
++  VERSION: '1.142',         // 判定符号上移与正确绿勾
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -2950,7 +2950,9 @@ const Wonder = (() => {
+       e.release={halfLane,side:Math.random()<.5?-1:1,angle:low+(safe-low)*(.08+.84*Math.random()),ramp:65+85*Math.random()};
+     }
+     const judge=images['judge'+Number(correct)];mark.src=judge.src;
+-    marks.append(mark);Object.assign(mark.style,{left:box.cx+'px',top:box.cy+'px'});
++    // A 方案「上判定」：符号中心用定版库 anchor 中心 Y384（1920 稿）折算的逻辑 256px，
++    // 落在答案箱顶（约 284px）上方；不再压在箱中央（box.cy≈345）。
++    marks.append(mark);Object.assign(mark.style,{left:box.cx+'px',top:(384/1.5)+'px'});
+     const child=visual.content.cloneNode(true);child.classList.add('wb-falling-answer');
+     const {w,h,x,y}=visual.face;
+     e.face={w,h,x:box.cx+x,y:box.cy+y};
+@@ -4443,7 +4445,7 @@ const Game = {
+       $('result').style.display = 'none';
+       const frame = $('quizSettlement');
+       frame.hidden = false;
+-      frame.src = './ui/quiz-settlement.html?v=1.141';
++      frame.src = './ui/quiz-settlement.html?v=1.142';
+       return;
+     }
+     this.startFinale(order);
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index 0eb05e2a..f381e107 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -25,6 +25,15 @@
+ - 保留皮皮和乐乐登场构图修正，以及 5f0f2b82 将乐乐胜利跳跃从 72 帧换为 24 帧（1 秒）的改动。结算页缓存参数同步至 1.121。
+ - 按要求先发布，本轮未另跑测试。下列旧分支验证仅适用于当时的基线，不代表整合版验收结果。
+ 
++## 判定符号上移与正确绿勾｜v1.142（本地开发，待发布核验）
++
++- 用户要求：核对局内对错符号与飘分位置是否符合 PAGE-07 正误反馈 V1.9 A 方案「上判定、下飘分」；将正确判定的圆圈换成 √，符号修正到答案箱上方；游戏素材只能取自 `f:\Users\Nicholas\Pictures\1099《笨鸟先飞》\UIoutput`，前端不得自制，缺件须向用户提问。
++- 核查结论：原判定符号中心实测 y≈345，压在答案箱中央，不符合 A「答案箱上方短暂显示」；正确符号仍是绿圈而非 √；飘分位于本人积分牌上方、未跨席，符合 A，保持不变。定版库 `02_图标/判定/` 仅有红叉与绿圈、无绿勾。
++- 修复：判定符号中心改用定版库 anchor「中心 Y384」（1920 稿）折算逻辑 y=256，落在答案箱顶（约 284px）上方，不再压箱中央。正确判定图改用 `02_图标/错题批改/答对勾.png`（99×92），同步覆盖 `v2-judge1.png` 与预加载 `quiz-mark-correct.png` 两处，确保实际调用与预加载一致；错误判定 `v2-judge0.png` 红叉不变。
++- **素材说明（需用户确认）**：`02_图标/判定/` 无专用绿勾，本轮跨用途复用错题批改的「答对勾」作为局内正确判定；若要求局内专用绿勾，需用户向 UIoutput 补入素材后再替换。
++- 验证：`npm run assets:test`、`npm run bird:test`（55/55）、`npm run bank:build` 均通过；构建页无头实画复验——绿勾/红叉元素顶 y≈214、答案箱顶 y=284，飘分 y≈599/601、积分牌 y=636，符合 A 上下分置且不跨席（截图 `output/pos_verify.png`）。真机与线上待验。
++- 改动文件：`03_代码/src/index.html`（判定符号定位、`CFG.VERSION=1.142`、结算 iframe 缓存参数同步至 1.142）、`03_代码/src/assets/shared/ui/question/v2-judge1.png`、`quiz-mark-correct.png`。
++
+ ## 撞击反馈保留与总榜头像层级｜v1.141（本地开发，待发布核验）
+ 
+ - 用户反馈：截止节点附近撞击的对错表现有时不出现；全榜展示页摄像机头像比名次飘带高，遮住名次文字。
