@@ -1723,7 +1723,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.141',         // 撞击反馈完整播放与总榜头像层级
+  VERSION: '1.142',         // 判定符号上移与正确绿勾
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2950,7 +2950,9 @@ const Wonder = (() => {
       e.release={halfLane,side:Math.random()<.5?-1:1,angle:low+(safe-low)*(.08+.84*Math.random()),ramp:65+85*Math.random()};
     }
     const judge=images['judge'+Number(correct)];mark.src=judge.src;
-    marks.append(mark);Object.assign(mark.style,{left:box.cx+'px',top:box.cy+'px'});
+    // A 方案「上判定」：符号中心用定版库 anchor 中心 Y384（1920 稿）折算的逻辑 256px，
+    // 落在答案箱顶（约 284px）上方；不再压在箱中央（box.cy≈345）。
+    marks.append(mark);Object.assign(mark.style,{left:box.cx+'px',top:(384/1.5)+'px'});
     const child=visual.content.cloneNode(true);child.classList.add('wb-falling-answer');
     const {w,h,x,y}=visual.face;
     e.face={w,h,x:box.cx+x,y:box.cy+y};
@@ -4443,7 +4445,7 @@ const Game = {
       $('result').style.display = 'none';
       const frame = $('quizSettlement');
       frame.hidden = false;
-      frame.src = './ui/quiz-settlement.html?v=1.141';
+      frame.src = './ui/quiz-settlement.html?v=1.142';
       return;
     }
     this.startFinale(order);
