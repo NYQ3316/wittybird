@@ -96,14 +96,18 @@ const LakeLobby = (() => {
   };
   // 4～6 年级整图内嵌旧芯片；改为空白底板 + 独立图标，中心沿用 V1.9 原图实测坐标（211×422 面板）。
   const layeredOrder = ['chinese','english','math','extra','science','morals','computer'];
-  const layeredCenters = [[65,73],[155,73],[65,166],[155,166],[65,258],[155,258],[105,353]];
+  // 此处是透明画布中心；独立图标透明边界不完全居中，已按原整图可见中心反补偏移。
+  const layeredCenters = [[61,73],[155,74],[60,165],[155,166],[60,260],[155,261],[105,355]];
+  // 画布按独立图标原尺寸摆放，可见图形才能与原整图一致；芯片按规格 57×59 可见尺寸反推画布。
+  const layeredSize = {chinese:[90,78],english:[90,78],math:[90,80],extra:[90,80],science:[90,85],morals:[90,85],computer:[106,101]};
   function gradeCard(number, grade, meta) {
     const ids = meta.map(({id}) => id).sort();
     const matches = ids.join(',') === [...prototypeSubjects[grade]].sort().join(',');
     const layered = meta.some(({id}) => id === 'computer');
     const subjects = meta.map(({id,isNew}) => {
       const rank = layered ? layeredOrder.indexOf(id) : -1;
-      const pos = rank >= 0 ? ` style="--sx:${layeredCenters[rank][0]}px;--sy:${layeredCenters[rank][1]}px"` : '';
+      const size = layered ? (layeredSize[id] || [90,78]) : null;
+      const pos = rank >= 0 ? ` style="--sx:${layeredCenters[rank][0]}px;--sy:${layeredCenters[rank][1]}px;--iw:${size[0]}px;--ih:${size[1]}px"` : '';
       return `<span class="lake-subject" data-subject="${id}"${pos}><img class="lake-subject-icon" src="./assets/ui/page-03/subject-${id}.png" alt="" draggable="false">${isNew ? image('setup/subject-new','lake-new') : ''}</span>`;
     }).join('');
     const cardArt = `<span class="lake-grade-art" aria-hidden="true"><img class="lake-grade-idle" src="./assets/ui/page-03/grade-${grade}-idle.png" alt="" draggable="false"><img class="lake-grade-focus" src="./assets/ui/page-03/grade-${grade}-focus.png" alt="" draggable="false"></span>`;

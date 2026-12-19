@@ -120,8 +120,9 @@
 .lake-subjects-dynamic .lake-subject-icon{object-fit:contain}
 /* 含计算机与AI 的年级用底板 + 独立图标：中心坐标由原图实测，替换内嵌旧芯片的整图。 */
 .lake-option[aria-checked='true'] .lake-subjects-layered{padding:0;display:block}
-.lake-subjects-layered .lake-subject{position:absolute;left:var(--sx,50%);top:var(--sy,50%);width:78px;height:78px;transform:translate(-50%,-50%)}
-.lake-subjects-layered .lake-subject-icon{width:78px;height:78px;object-fit:contain}
+.lake-subjects-layered .lake-subject{position:absolute;left:var(--sx,50%);top:var(--sy,50%);width:var(--iw,90px);height:var(--ih,78px);transform:translate(-50%,-50%)}
+.lake-subjects-layered .lake-subject-icon{width:100%;height:100%;object-fit:contain}
+.lake-subjects-layered .lake-new{left:auto;right:-8px;top:-6px}
 /* PAGE-03 翻页箭头与语音辅读开关：1920 坐标，锚点对齐 V1.9 参考图（箭头蓝芯中心 y559；开关中心 y825）。 */
 .lake-page-arrow{position:absolute;z-index:1;top:495px;width:95px;height:130px;pointer-events:none}
 .lake-arrow-left{left:68px}
