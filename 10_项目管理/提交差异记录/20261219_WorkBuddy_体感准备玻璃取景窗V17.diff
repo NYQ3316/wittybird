@@ -1,0 +1,503 @@
+commit adf179f7543e66b33a4c53da4202706a1766e69b
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 17:07:31 2026 +0800
+
+    v1.145 接入 PAGE-05 V1.7 玻璃取景窗体感准备
+
+ .../src/assets/ui/page-05/av0.png"                 | Bin 0 -> 15763 bytes
+ .../src/assets/ui/page-05/av1.png"                 | Bin 0 -> 15930 bytes
+ .../src/assets/ui/page-05/av2.png"                 | Bin 0 -> 16694 bytes
+ .../src/assets/ui/page-05/av3.png"                 | Bin 0 -> 17890 bytes
+ .../src/assets/ui/page-05/blue.png"                | Bin 0 -> 6766 bytes
+ .../src/assets/ui/page-05/campus.png"              | Bin 0 -> 2648316 bytes
+ .../src/assets/ui/page-05/check.png"               | Bin 0 -> 2632 bytes
+ .../src/assets/ui/page-05/empty.png"               | Bin 0 -> 23726 bytes
+ .../src/assets/ui/page-05/frost1155.png"           | Bin 0 -> 33593 bytes
+ .../src/assets/ui/page-05/frost1230.png"           | Bin 0 -> 35153 bytes
+ .../src/assets/ui/page-05/frost1397.png"           | Bin 0 -> 42604 bytes
+ .../src/assets/ui/page-05/frost1545.png"           | Bin 0 -> 46531 bytes
+ .../src/assets/ui/page-05/frost375.png"            | Bin 0 -> 53519 bytes
+ .../src/assets/ui/page-05/frost523.png"            | Bin 0 -> 42045 bytes
+ .../src/assets/ui/page-05/frost690.png"            | Bin 0 -> 36619 bytes
+ .../src/assets/ui/page-05/frost765.png"            | Bin 0 -> 36868 bytes
+ .../src/assets/ui/page-05/frost960.png"            | Bin 0 -> 33253 bytes
+ .../src/assets/ui/page-05/glass.png"               | Bin 0 -> 24239 bytes
+ .../src/assets/ui/page-05/green.png"               | Bin 0 -> 6638 bytes
+ .../src/assets/ui/page-05/lost0.png"               | Bin 0 -> 30109 bytes
+ .../src/assets/ui/page-05/lost1.png"               | Bin 0 -> 28554 bytes
+ .../src/assets/ui/page-05/lost2.png"               | Bin 0 -> 32464 bytes
+ .../src/assets/ui/page-05/lost3.png"               | Bin 0 -> 29777 bytes
+ .../src/assets/ui/page-05/role0.png"               | Bin 0 -> 35219 bytes
+ .../src/assets/ui/page-05/role1.png"               | Bin 0 -> 34300 bytes
+ .../src/assets/ui/page-05/role2.png"               | Bin 0 -> 38451 bytes
+ .../src/assets/ui/page-05/role3.png"               | Bin 0 -> 35391 bytes
+ .../src/assets/ui/page-05/shade.png"               | Bin 0 -> 8980 bytes
+ .../src/assets/ui/page-05/word0.png"               | Bin 0 -> 10477 bytes
+ .../src/assets/ui/page-05/word1.png"               | Bin 0 -> 14915 bytes
+ .../src/assets/ui/page-05/word2.png"               | Bin 0 -> 9906 bytes
+ .../src/assets/ui/page-05/word3.png"               | Bin 0 -> 12915 bytes
+ .../src/assets/ui/page-05/word4.png"               | Bin 0 -> 9200 bytes
+ .../src/assets/ui/page-05/word5.png"               | Bin 0 -> 11176 bytes
+ .../src/assets/ui/page-05/word6.png"               | Bin 0 -> 9624 bytes
+ "03_\344\273\243\347\240\201/src/index.html"       |  57 +++++++-
+ .../src/ui/page-05-ready.js"                       | 160 +++++++++++++++++++++
+ ...217\260\344\272\244\346\216\245\350\241\250.md" |   9 ++
+ 38 files changed, 219 insertions(+), 7 deletions(-)
+commit adf179f7543e66b33a4c53da4202706a1766e69b
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Sat Dec 19 17:07:31 2026 +0800
+
+    v1.145 接入 PAGE-05 V1.7 玻璃取景窗体感准备
+
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/av0.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/av0.png"
+new file mode 100644
+index 00000000..d8c17f5b
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/av0.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/av1.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/av1.png"
+new file mode 100644
+index 00000000..24f9d992
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/av1.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/av2.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/av2.png"
+new file mode 100644
+index 00000000..a24a71c9
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/av2.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/av3.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/av3.png"
+new file mode 100644
+index 00000000..2914828c
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/av3.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/blue.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/blue.png"
+new file mode 100644
+index 00000000..10911be7
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/blue.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/campus.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/campus.png"
+new file mode 100644
+index 00000000..7c4fdf41
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/campus.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/check.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/check.png"
+new file mode 100644
+index 00000000..a98e4660
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/check.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/empty.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/empty.png"
+new file mode 100644
+index 00000000..e68b1fd3
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/empty.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost1155.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost1155.png"
+new file mode 100644
+index 00000000..b63cd4dd
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost1155.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost1230.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost1230.png"
+new file mode 100644
+index 00000000..fc95eddd
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost1230.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost1397.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost1397.png"
+new file mode 100644
+index 00000000..954a7505
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost1397.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost1545.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost1545.png"
+new file mode 100644
+index 00000000..5de7b95a
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost1545.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost375.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost375.png"
+new file mode 100644
+index 00000000..7925bcf0
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost375.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost523.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost523.png"
+new file mode 100644
+index 00000000..5fa243a1
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost523.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost690.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost690.png"
+new file mode 100644
+index 00000000..d10c50bc
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost690.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost765.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost765.png"
+new file mode 100644
+index 00000000..2cc7bef2
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost765.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost960.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost960.png"
+new file mode 100644
+index 00000000..60a0f6d9
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/frost960.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/glass.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/glass.png"
+new file mode 100644
+index 00000000..2ac0c592
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/glass.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/green.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/green.png"
+new file mode 100644
+index 00000000..d817a55d
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/green.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/lost0.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/lost0.png"
+new file mode 100644
+index 00000000..abdcdf0d
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/lost0.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/lost1.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/lost1.png"
+new file mode 100644
+index 00000000..adb05e54
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/lost1.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/lost2.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/lost2.png"
+new file mode 100644
+index 00000000..c06bcf9c
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/lost2.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/lost3.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/lost3.png"
+new file mode 100644
+index 00000000..81278c36
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/lost3.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/role0.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/role0.png"
+new file mode 100644
+index 00000000..73242625
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/role0.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/role1.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/role1.png"
+new file mode 100644
+index 00000000..54a6fc9e
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/role1.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/role2.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/role2.png"
+new file mode 100644
+index 00000000..a71a1466
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/role2.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/role3.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/role3.png"
+new file mode 100644
+index 00000000..b328e8de
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/role3.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/shade.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/shade.png"
+new file mode 100644
+index 00000000..82c862e1
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/shade.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/word0.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/word0.png"
+new file mode 100644
+index 00000000..e32da523
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/word0.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/word1.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/word1.png"
+new file mode 100644
+index 00000000..c34627eb
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/word1.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/word2.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/word2.png"
+new file mode 100644
+index 00000000..d5b5729f
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/word2.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/word3.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/word3.png"
+new file mode 100644
+index 00000000..c17d456a
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/word3.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/word4.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/word4.png"
+new file mode 100644
+index 00000000..2a6b0db8
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/word4.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/word5.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/word5.png"
+new file mode 100644
+index 00000000..09204df0
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/word5.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-05/word6.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/word6.png"
+new file mode 100644
+index 00000000..31b142c8
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-05/word6.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 64a590bf..0145c20c 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -289,6 +289,21 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，
+ /* PAGE-06 沿用原型的1920舞台，以等比缩放接入正式游戏。 */
+ #lobbyScreen[data-phase="review"],#lobbyScreen[data-phase="team"]{position:absolute;inset:0;width:1280px;height:720px;min-height:0;display:block;overflow:hidden}
+ #lobbyScreen[data-phase="subjects"]{position:absolute;inset:0;width:1280px;height:720px;min-height:0;display:block;overflow:hidden}
++/* PAGE-05 V1.7 体感准备：非组队模式以 1920 舞台等比缩放接入。 */
++#lobbyScreen[data-phase="ready"]:not([data-ready="team"]){position:absolute;inset:0;width:1280px;height:720px;min-height:0;display:block;overflow:hidden}
++#menu:has(#lobbyScreen[data-phase="ready"]:not([data-ready="team"])){background:#24506e}
++.p05-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(0.666666667);transform-origin:0 0;overflow:hidden;isolation:isolate;color:#03073d}
++.p05-stage img{position:absolute;display:block}
++.p05-stage .p05-campus{inset:0;width:1920px;height:1080px}
++.p05-slot{position:absolute;top:0;width:316px;height:740px;padding:0;border:0;background:none;cursor:pointer;color:#03073d}
++.p05-slot:focus-visible{outline:4px solid #ffe28a;outline-offset:-4px}
++.p05-slot .p05-shade{width:380px;height:804px}.p05-slot .p05-frost,.p05-slot .p05-glass{width:316px;height:740px}
++.p05-slot .p05-avatar{width:116px;height:116px}
++.p05-slot .p05-feed{width:288px;height:512px}
++.p05-slot .p05-blue,.p05-slot .p05-green{width:185px;height:199px}
++.p05-slot .p05-actor{width:auto;height:auto;max-width:none;transform-origin:50% 100%}
++.p05-slot .p05-word,.p05-slot .p05-check{width:288px;height:70px}
++.p05-slot .p05-check[hidden],.p05-slot .p05-blue[hidden],.p05-slot .p05-green[hidden],.p05-slot .p05-actor[hidden]{display:none}
+ .p06-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(0.666666667);transform-origin:0 0;overflow:hidden;isolation:isolate;color:#03073d}
+ .p06-background{position:absolute;inset:0;width:100%;height:100%;transition:filter 280ms ease}.p06-stage[data-phase="result"] .p06-background{filter:saturate(.82) contrast(.94) brightness(1.03)}
+ #lobbyScreen .p06-title{position:absolute;z-index:5;top:50px;left:50%;transform:translateX(-50%);margin:0;color:#03073d;font-size:64px;font-weight:900;line-height:1.12;letter-spacing:.06em;text-shadow:none;white-space:nowrap}
+@@ -448,6 +463,7 @@ body.touch.portrait #rotateHint{display:flex}
+ <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
+ <script src="./ui/review-store.js?v=1"></script>
+ <script src="./ui/lake-lobby.js?v=1.122"></script>
++<script src="./ui/page-05-ready.js?v=1.145"></script>
+ <script src="./ui/game-audio.js?v=1.113"></script>
+ <script src="./ui/page06-selection.js?v=1.96"></script>
+ <script src="./ui/bird-sequences.js?v=1.144"></script>
+@@ -1723,7 +1739,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.144',         // 总榜与登场角色比例校准
++  VERSION: '1.145',         // PAGE-05 V1.7 玻璃取景窗体感准备
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -2500,8 +2516,9 @@ const Lobby = {
+     this.pending = LAKE_STEPS.has(phase) ? c[phase] : null;
+     if (phase === 'subjects') return;
+     if (lake) {
+-      this.screen.innerHTML = phase === 'home' ? LakeLobby.home(LOBBY_MODES) : phase === 'ready' ? LakeLobby.ready(m.theme === 'team',c.players) :
+-        LakeLobby.setup(phase,m.name,this.options(),grade => this.available(grade).map(id => ({
++      this.screen.dataset.ready = m.theme === 'team' ? 'team' : 'glass';
++      this.screen.innerHTML = phase === 'home' ? LakeLobby.home(LOBBY_MODES) : phase === 'ready' && m.theme === 'team' ? LakeLobby.ready(true,c.players) :
++        phase === 'ready' ? '' : LakeLobby.setup(phase,m.name,this.options(),grade => this.available(grade).map(id => ({
+           id, label:SUBJECTS[id].label,
+           isNew:grade > 1 && LakeLobby.firstCoveredGrade(id,LOBBY_GRADES,g => this.available(g)) === grade
+         })));
+@@ -2517,7 +2534,8 @@ const Lobby = {
+         this.screen.removeAttribute('aria-label');
+         this.screen.setAttribute('aria-labelledby','lobbyTitle');
+       }
+-      if (phase === 'ready') this.updateReady();
++      if (phase === 'ready' && m.theme !== 'team') this.mountGlassReady();
++      else if (phase === 'ready') this.updateReady();
+       else this.highlight();
+       return;
+     }
+@@ -2642,7 +2660,7 @@ const Lobby = {
+     this.render();
+   },
+   // 离开准备页时撤销尚未完成的识别计时。
+-  resetReady() { for (const timer of (this.readyTimers || new Map()).values()) clearTimeout(timer); this.readyTimers = new Map(); this.recognized.clear(); this.ready.clear(); },
++  resetReady() { for (const timer of (this.readyTimers || new Map()).values()) clearTimeout(timer); this.readyTimers = new Map(); this.recognized.clear(); this.ready.clear(); if (this.glassReady) { this.glassReady.destroy(); this.glassReady = null; } },
+ 
+   // 再来一局仍可返回；返回结算，不经由配置或选科。
+   back() {
+@@ -2700,8 +2718,32 @@ const Lobby = {
+       button.setAttribute('aria-label',`${i+1}P ${label}`);
+     });
+   },
++
++  // PAGE-05 V1.7：非组队模式以取景窗状态机接管准备页；键盘/点击都走同一 press。
++  mountGlassReady() {
++    if (this.glassReady) { this.glassReady.destroy(); this.glassReady = null; }
++    const done = () => {
++      if (this.page !== 'setup' || this.current() !== 'ready') return;
++      GameAudio.effect('ready');
++      const advance = () => {
++        if (this.page !== 'setup' || this.current() !== 'ready') return;
++        if (this.replay) this.startQuiz(this.lastGame);
++        else this.beginSubjects();
++      };
++      this.readyTimers = this.readyTimers || new Map();
++      const timer = setTimeout(advance,180); this.readyTimers.set('glass',timer);
++    };
++    this.glassReady = Page05Ready.mount(this.screen,this.config().players,done);
++    this.glassReady.focus(0);
++  },
+   prepare(i) {
+     if (!Number.isInteger(i) || i < 0 || i >= this.config().players) return;
++    if (this.screen?.dataset?.ready !== 'team' && this.glassReady) {
++      const action = this.glassReady.press(i);
++      if (action === 'enter') GameAudio.effect('confirm');
++      else if (action === 'out') GameAudio.effect('back');
++      return;
++    }
+     if (!this.readyTimers) this.readyTimers = new Map();
+     if (this.recognized.has(i) || this.ready.has(i)) {
+       clearTimeout(this.readyTimers.get(i)); this.readyTimers.delete(i);
+@@ -2783,7 +2825,8 @@ const Lobby = {
+       if (event.repeat) return;
+       if (action === 'back') this.back();
+       else if (action === 'confirm') {
+-        const next = Array.from({length:this.config().players},(_,i)=>i).find(i => !this.recognized.has(i) && !this.ready.has(i));
++        const next = this.screen?.dataset?.ready === 'team' ? Array.from({length:this.config().players},(_,i)=>i).find(i => !this.recognized.has(i) && !this.ready.has(i)) :
++          Array.from({length:this.config().players},(_,i)=>i).find(i => { const s = this.glassReady?.engine.slots[i]; return !s || (s.bound === null && s.state !== 'locked'); });
+         if (next !== undefined) this.prepare(next);
+       } else if (player >= 0) this.prepare(player);
+       return;
+@@ -4445,7 +4488,7 @@ const Game = {
+       $('result').style.display = 'none';
+       const frame = $('quizSettlement');
+       frame.hidden = false;
+-      frame.src = './ui/quiz-settlement.html?v=1.144';
++      frame.src = './ui/quiz-settlement.html?v=1.145';
+       return;
+     }
+     this.startFinale(order);
+diff --git "a/03_\344\273\243\347\240\201/src/ui/page-05-ready.js" "b/03_\344\273\243\347\240\201/src/ui/page-05-ready.js"
+new file mode 100644
+index 00000000..7c43748a
+--- /dev/null
++++ "b/03_\344\273\243\347\240\201/src/ui/page-05-ready.js"
+@@ -0,0 +1,160 @@
++/* PAGE-05 体感准备 C 轻盈玻璃取景窗 V1.7：正式游戏接入版。
++   时序、逐层坐标与状态规则取自定版动态试玩稿；全部贴图取自 UIoutput 定版库 05 slots。
++   模拟取景人形不属于定版资产，取景窗内按「无人空景 + 举手蓝绿填充 + 正式角色」实现。
++   识别信号统一来自局前按键，由 Lobby 桥接，不调用摄像头。 */
++const Page05Ready = (() => {
++  'use strict';
++  const BASE = './assets/ui/page-05/';
++  const NAMES = ['闹闹', '皮皮', '聪聪', '乐乐'];
++  // 1 人（升学挑战/错题回顾）取舞台中心 960；2/3/4 人按定版库 centerX。
++  const CENTER_X = {1:[960], 2:[690,1230], 3:[523,960,1397], 4:[375,765,1155,1545]};
++  const STATES = ['请入场', '站位识别中', '请举手', '保持举手', '已准备', '暂离画面', '已取消'];
++  // 与 V1.7 simulationMs 一致（60Hz 帧折算毫秒）。
++  const HOLD = 1000, GRACE = 1200, STABLE = 250, ENTRY = 1000/6, REJECT = 1000/15, COOLDOWN = 750, BEAT = 180, REVEAL = 240;
++  const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
++  const midpoint = ([a,b]) => (a+b)/2;
++  const img = (key, cls, left, top) => `<img class="p05-${cls}" src="${BASE}${key}" alt="" draggable="false" style="left:${left}px;top:${top}px">`;
++
++  // 席位识别状态机：与试玩稿 ReadySimulation 逐步等价。
++  class Simulation {
++    constructor(n) { this.reset(n); }
++    reset(n) {
++      this.n = n;
++      const bands = {
++        1: [[.42,.58]],
++        2: [[.325,.45],[.55,.675]],
++        3: [[.25,.375],[.425,.575],[.625,.75]],
++        4: [[.2,.325],[.35,.475],[.525,.65],[.675,.8]]
++      }[n];
++      this.people = bands.map((band,id) => ({id, x:midpoint(band), present:false, raised:false, crossed:false, crossedSince:null, cooldownUntil:0}));
++      this.slots = bands.map(band => ({band, center:midpoint(band), ...this.empty()}));
++    }
++    empty() { return {state:'waiting', candidate:null, seen:null, since:null, bound:null, lockedAt:null, lost:null}; }
++    release(s) { Object.assign(s, this.empty(), {center:midpoint(s.band)}); }
++    reject(p,s,now) { p.cooldownUntil = now + COOLDOWN; p.raised = false; this.release(s); }
++    progress(s,now) { return s.bound !== null ? 1 : s.since === null ? 0 : clamp((now-s.since)/HOLD,0,1); }
++    tick(now) {
++      for (const p of this.people) {
++        if (p.present && p.crossed) p.crossedSince ??= now; else p.crossedSince = null;
++        if (p.cooldownUntil && now >= p.cooldownUntil) p.cooldownUntil = 0;
++      }
++      const confirmed = p => p.crossedSince !== null && now - p.crossedSince >= REJECT;
++      const bound = new Set();
++      for (const s of this.slots) {
++        if (s.bound === null) continue;
++        const p = this.people[s.bound];
++        if (p.present) {
++          if (confirmed(p)) { this.reject(p,s,now); continue; }
++          s.state = 'locked'; s.lost = null; s.center = clamp(p.x,.08,.92); bound.add(p.id); continue;
++        }
++        s.lost ??= now;
++        if (now - s.lost < GRACE) { s.state = 'grace'; bound.add(p.id); continue; }
++        this.release(s);
++      }
++      for (const s of this.slots) {
++        if (s.bound !== null) continue;
++        const [a,b] = s.band, mid = midpoint(s.band);
++        const eligible = p => p.present && p.x >= a && p.x <= b && !bound.has(p.id) && now >= p.cooldownUntil;
++        const previous = this.people[s.candidate];
++        const p = previous && eligible(previous) ? previous : this.people.filter(q => eligible(q) && !q.crossed).sort((q,r) => Math.abs(q.x-mid)-Math.abs(r.x-mid) || q.id-r.id)[0];
++        if (!p) { this.release(s); continue; }
++        if (s.candidate !== p.id) { s.candidate = p.id; s.seen = now; s.since = null; }
++        if (confirmed(p)) { this.reject(p,s,now); continue; }
++        if (now - s.seen < STABLE) { s.state = 'marking'; continue; }
++        if (!p.raised || p.crossed || now - s.seen < STABLE + ENTRY) { s.state = 'readyPose'; s.since = null; continue; }
++        s.since ??= now;
++        if (now - s.since >= HOLD) { s.state = 'locked'; s.bound = p.id; s.lockedAt = now; s.center = clamp(p.x,.08,.92); bound.add(p.id); }
++        else s.state = 'recognizing';
++      }
++    }
++    get complete() { return this.slots.every(s => s.state === 'locked'); }
++  }
++  const showPose = (s,now) => s.bound === null || now - s.lockedAt < BEAT;
++  const phase = (s,t) => s.state === 'grace' ? 5 : s.state === 'locked' ? (showPose(s,t) ? 3 : 4) : ({waiting:0,marking:1,readyPose:2,recognizing:3})[s.state];
++
++  // 正式体感输入只有玩家键：一次按键 = 入场并举手；锁定后再按 = 离框（暂离→取消）。
++  function act(p, what) {
++    if (what === 'enter') { p.present = true; p.raised = true; p.crossed = false; }
++    else if (what === 'out') { p.present = false; p.raised = false; p.crossed = false; }
++  }
++
++  // host 传入 1280×720 的局前容器；内部 1920×1080 舞台等比缩放，坐标与试玩稿一致。
++  function mount(host, count, onComplete, onState) {
++    const stage = document.createElement('div');
++    stage.className = 'p05-stage';
++    stage.innerHTML = img('campus.png','campus',0,0);
++    const slots = [];
++    CENTER_X[count].forEach((x,i) => {
++      const slot = document.createElement('button');
++      slot.type = 'button'; slot.className = 'p05-slot'; slot.dataset.index = String(i);
++      slot.setAttribute('role','radio'); slot.setAttribute('aria-checked','false');
++      slot.setAttribute('aria-label',`${i+1}P ${NAMES[i]} 请入场`);
++      slot.style.left = (x-158)+'px';
++      slot.innerHTML = img('shade.png','shade',-32,-32) + img('frost'+x+'.png','frost',0,0) +
++        img('glass.png','glass',0,0) + img('av'+i+'.png','avatar',100,11) +
++        img('empty.png','feed',14,139) + img('blue.png','blue',66,452) + img('green.png','green',66,452) +
++        img('role'+i+'.png','actor',Math.floor((316-[104,108,108,130][i])/2),643-[219,215,212,189][i]) +
++        img('word0.png','word',14,657) + img('check.png','check',14,657);
++      stage.append(slot);
++      slots.push({slot, feed:slot.querySelector('.p05-feed'), blue:slot.querySelector('.p05-blue'), green:slot.querySelector('.p05-green'),
++        actor:slot.querySelector('.p05-actor'), word:slot.querySelector('.p05-word'), check:slot.querySelector('.p05-check')});
++    });
++    host.replaceChildren(stage);
++    const sim = new Simulation(count);
++    let now = 0, last = 0, completed = false, raf = 0, alive = true, pressed = new Set();
++
++    function swap(node,key) { const src = BASE+key+'.png'; if (node.getAttribute('src') !== src) node.src = src; }
++    function paint(u,k,pct,elapsed) {
++      const H = 199, filled = Math.round(H*clamp(pct,0,1)), isRole = k === 4 || k === 5;
++      u.blue.hidden = isRole || filled === H; u.green.hidden = isRole || filled === 0; u.actor.hidden = !isRole;
++      u.blue.style.clipPath = `inset(0 0 ${filled}px 0)`; u.green.style.clipPath = `inset(${H-filled}px 0 0 0)`;
++      const q = k === 5 ? 1 : 1-(1-clamp(elapsed/REVEAL,0,1))**3;
++      u.actor.style.transform = `scale(${.97+.03*q})`; u.actor.style.opacity = String(.65+.35*q);
++    }
++    function draw() {
++      let allReady = true;
++      sim.slots.forEach((s,i) => {
++        const p = sim.people[i], u = slots[i];
++        const k = now < p.cooldownUntil ? 6 : phase(s,now), pct = sim.progress(s,now), live = ![0,5,6].includes(k);
++        if (k !== 4 && k !== 3) allReady = false;
++        u.feed.hidden = false; // 无摄像头取景，定版无人空景常驻。
++        u.blue.hidden = u.green.hidden = !live;
++        swap(u.actor,(k === 5 ? 'lost' : 'role')+i);
++        paint(u,k,pct,now-s.lockedAt-BEAT);
++        swap(u.word,'word'+k); u.check.hidden = k !== 4;
++        const title = k === 6 ? STATES[6] : p.crossed ? '抱臂中' : k === 3 ? '举手 '+Math.round(pct*100)+'%' : STATES[k];
++        u.slot.setAttribute('aria-label',`${i+1}P ${NAMES[i]} ${title}`);
++        u.slot.setAttribute('aria-checked',String(k === 3 || k === 4));
++        u.slot.dataset.state = ['waiting','marking','readyPose','recognizing','locked','grace','cooldown'][k];
++      });
++      if (onState) onState(sim,now);
++      if (!completed && allReady && sim.complete) {
++        completed = true;
++        if (onComplete) onComplete();
++      }
++    }
++    function frame(t) {
++      if (!alive) return;
++      if (last) { now += clamp(t-last,0,100); sim.tick(now); draw(); }
++      last = t; raf = requestAnimationFrame(frame);
++    }
++    function press(i) {
++      if (!alive || !Number.isInteger(i) || i < 0 || i >= sim.n) return null;
++      const p = sim.people[i], locked = sim.slots[i].bound !== null || sim.slots[i].state === 'locked';
++      const action = locked ? 'out' : 'enter';
++      act(p, action);
++      sim.tick(now); draw();
++      return action;
++    }
++    function focus(i) {
++      const node = slots[i]?.slot; if (node) node.focus({preventScroll:true});
++    }
++    function destroy() { alive = false; cancelAnimationFrame(raf); stage.remove(); }
++    stage.addEventListener('click',event => {
++      const node = event.target.closest('.p05-slot'); if (node) press(Number(node.dataset.index));
++    });
++    raf = requestAnimationFrame(frame); draw();
++    return {press, focus, destroy, get complete() { return completed; }, get size() { return sim.n; }, get engine() { return sim; }};
++  }
++  return {mount, Simulation, CENTER_X, STATES, act};
++})();
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index bc01319f..d4399249 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -25,6 +25,15 @@
+ - 保留皮皮和乐乐登场构图修正，以及 5f0f2b82 将乐乐胜利跳跃从 72 帧换为 24 帧（1 秒）的改动。结算页缓存参数同步至 1.121。
+ - 按要求先发布，本轮未另跑测试。下列旧分支验证仅适用于当时的基线，不代表整合版验收结果。
+ 
++## PAGE-05 玻璃取景窗体感准备｜v1.145（本地开发，待发布核验）
++
++- 按《PAGE-05·体感准备·C轻盈玻璃取景窗动态试玩_V1.7》接入正式游戏。用户确认：非组队模式全部接入、完整接入识别状态机；组队竞答保持原双队准备卡片不变。
++- **素材**：按 `UIoutput/00_管理/页面装配.json` 05 slots 唯一路径导入 35 件定版素材到 `assets/ui/page-05/`（含标题背景、玻璃取景窗/阴影、9 张柔化背衬、4 平台头像、4 已准备+4 暂离角色、举手蓝/绿、7 状态字、准备完成勾、无人空景），尺寸逐件核对。
++- **状态机**：新增 `ui/page-05-ready.js`，逐条移植试玩稿 `ReadySimulation`——稳定 250ms、入场 167ms、举手保持 1000ms、满色短留 180ms、暂离宽限 1200ms、抱臂拒绝 267ms、冷却 750ms；蓝绿同原点互补裁切、锁定后角色以 240ms 缓动显现。席位中心按定版库 centerX（2/3/4 人），单人（升学挑战）取舞台中心 960 补位。按键一次＝入场并举手，锁定后再按＝离框暂离→超时释放；完成回调沿用原 180ms 进选科/重开流程。
++- **素材边界（需用户确认）**：定版库规则「模拟摄像内容不作为 UI 贴图交付」，试玩稿的模拟取景人形（idle/up/cross 及明暗复杂场景共 12 张）未入库；正式版取景窗内按「无人空景 + 举手蓝绿 + 锁定后正式角色图」实现，无灰色人影。另定版背景 `体感含标题背景.png` 烙有「知识抢答」字样，升学挑战单人页会沿用该标题，如需按玩法区分标题需补无字背景后再替换（前端不改定版素材内文字）。
++- 验证：`npm run assets:test`（216 项）、`npm run bird:test`（55/55）、`npm run bank:build` 通过；构建页无头实画——初始请入场、举手保持绿进度、锁定角色+已准备勾、离框后 word5 暂离+暂离角色、组队仍 4 旧卡 0 玻璃席、升学挑战单人居中 1 席，逐态截图（`output/p05_initial_145.png`、`p05_readypose_145.png`、`p05_locked_145.png`、`p05_solo_145.png`）。真机体感识别、听感与线上待验。
++- 改动文件：新增 `03_代码/src/ui/page-05-ready.js`、`src/assets/ui/page-05/`（35 件）；`src/index.html`（样式、模块引入、ready 分流桥接、`CFG.VERSION=1.145`、结算 iframe 参数同步）。
++
+ ## 判定专用绿勾入库｜v1.143（本地开发，待发布核验）
+ 
+ - 用户补入局内判定专用素材 `f:\Users\Nicholas\Pictures\1099《笨鸟先飞》\UIoutput\02_图标\判定\绿勾.png`（109×109，SHA256 `9241885bca308964709bad7dfe3e528380cd44d8d7c419e0a8056ac1c7467c9b`），闭环 v1.142 留下的「判定目录无绿勾、跨用途复用错题批改答对勾」待确认项。
