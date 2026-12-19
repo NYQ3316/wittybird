@@ -289,6 +289,21 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 /* PAGE-06 沿用原型的1920舞台，以等比缩放接入正式游戏。 */
 #lobbyScreen[data-phase="review"],#lobbyScreen[data-phase="team"]{position:absolute;inset:0;width:1280px;height:720px;min-height:0;display:block;overflow:hidden}
 #lobbyScreen[data-phase="subjects"]{position:absolute;inset:0;width:1280px;height:720px;min-height:0;display:block;overflow:hidden}
+/* PAGE-05 V1.7 体感准备：非组队模式以 1920 舞台等比缩放接入。 */
+#lobbyScreen[data-phase="ready"]:not([data-ready="team"]){position:absolute;inset:0;width:1280px;height:720px;min-height:0;display:block;overflow:hidden}
+#menu:has(#lobbyScreen[data-phase="ready"]:not([data-ready="team"])){background:#24506e}
+.p05-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(0.666666667);transform-origin:0 0;overflow:hidden;isolation:isolate;color:#03073d}
+.p05-stage img{position:absolute;display:block}
+.p05-stage .p05-campus{inset:0;width:1920px;height:1080px}
+.p05-slot{position:absolute;top:0;width:316px;height:740px;padding:0;border:0;background:none;cursor:pointer;color:#03073d}
+.p05-slot:focus-visible{outline:4px solid #ffe28a;outline-offset:-4px}
+.p05-slot .p05-shade{width:380px;height:804px}.p05-slot .p05-frost,.p05-slot .p05-glass{width:316px;height:740px}
+.p05-slot .p05-avatar{width:116px;height:116px}
+.p05-slot .p05-feed{width:288px;height:512px}
+.p05-slot .p05-blue,.p05-slot .p05-green{width:185px;height:199px}
+.p05-slot .p05-actor{width:auto;height:auto;max-width:none;transform-origin:50% 100%}
+.p05-slot .p05-word,.p05-slot .p05-check{width:288px;height:70px}
+.p05-slot .p05-check[hidden],.p05-slot .p05-blue[hidden],.p05-slot .p05-green[hidden],.p05-slot .p05-actor[hidden]{display:none}
 .p06-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(0.666666667);transform-origin:0 0;overflow:hidden;isolation:isolate;color:#03073d}
 .p06-background{position:absolute;inset:0;width:100%;height:100%;transition:filter 280ms ease}.p06-stage[data-phase="result"] .p06-background{filter:saturate(.82) contrast(.94) brightness(1.03)}
 #lobbyScreen .p06-title{position:absolute;z-index:5;top:50px;left:50%;transform:translateX(-50%);margin:0;color:#03073d;font-size:64px;font-weight:900;line-height:1.12;letter-spacing:.06em;text-shadow:none;white-space:nowrap}
@@ -448,6 +463,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
 <script src="./ui/review-store.js?v=1"></script>
 <script src="./ui/lake-lobby.js?v=1.122"></script>
+<script src="./ui/page-05-ready.js?v=1.145"></script>
 <script src="./ui/game-audio.js?v=1.113"></script>
 <script src="./ui/page06-selection.js?v=1.96"></script>
 <script src="./ui/bird-sequences.js?v=1.144"></script>
@@ -1723,7 +1739,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.144',         // 总榜与登场角色比例校准
+  VERSION: '1.145',         // PAGE-05 V1.7 玻璃取景窗体感准备
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2500,8 +2516,9 @@ const Lobby = {
     this.pending = LAKE_STEPS.has(phase) ? c[phase] : null;
     if (phase === 'subjects') return;
     if (lake) {
-      this.screen.innerHTML = phase === 'home' ? LakeLobby.home(LOBBY_MODES) : phase === 'ready' ? LakeLobby.ready(m.theme === 'team',c.players) :
-        LakeLobby.setup(phase,m.name,this.options(),grade => this.available(grade).map(id => ({
+      this.screen.dataset.ready = m.theme === 'team' ? 'team' : 'glass';
+      this.screen.innerHTML = phase === 'home' ? LakeLobby.home(LOBBY_MODES) : phase === 'ready' && m.theme === 'team' ? LakeLobby.ready(true,c.players) :
+        phase === 'ready' ? '' : LakeLobby.setup(phase,m.name,this.options(),grade => this.available(grade).map(id => ({
           id, label:SUBJECTS[id].label,
           isNew:grade > 1 && LakeLobby.firstCoveredGrade(id,LOBBY_GRADES,g => this.available(g)) === grade
         })));
@@ -2517,7 +2534,8 @@ const Lobby = {
         this.screen.removeAttribute('aria-label');
         this.screen.setAttribute('aria-labelledby','lobbyTitle');
       }
-      if (phase === 'ready') this.updateReady();
+      if (phase === 'ready' && m.theme !== 'team') this.mountGlassReady();
+      else if (phase === 'ready') this.updateReady();
       else this.highlight();
       return;
     }
@@ -2642,7 +2660,7 @@ const Lobby = {
     this.render();
   },
   // 离开准备页时撤销尚未完成的识别计时。
-  resetReady() { for (const timer of (this.readyTimers || new Map()).values()) clearTimeout(timer); this.readyTimers = new Map(); this.recognized.clear(); this.ready.clear(); },
+  resetReady() { for (const timer of (this.readyTimers || new Map()).values()) clearTimeout(timer); this.readyTimers = new Map(); this.recognized.clear(); this.ready.clear(); if (this.glassReady) { this.glassReady.destroy(); this.glassReady = null; } },
 
   // 再来一局仍可返回；返回结算，不经由配置或选科。
   back() {
@@ -2700,8 +2718,32 @@ const Lobby = {
       button.setAttribute('aria-label',`${i+1}P ${label}`);
     });
   },
+
+  // PAGE-05 V1.7：非组队模式以取景窗状态机接管准备页；键盘/点击都走同一 press。
+  mountGlassReady() {
+    if (this.glassReady) { this.glassReady.destroy(); this.glassReady = null; }
+    const done = () => {
+      if (this.page !== 'setup' || this.current() !== 'ready') return;
+      GameAudio.effect('ready');
+      const advance = () => {
+        if (this.page !== 'setup' || this.current() !== 'ready') return;
+        if (this.replay) this.startQuiz(this.lastGame);
+        else this.beginSubjects();
+      };
+      this.readyTimers = this.readyTimers || new Map();
+      const timer = setTimeout(advance,180); this.readyTimers.set('glass',timer);
+    };
+    this.glassReady = Page05Ready.mount(this.screen,this.config().players,done);
+    this.glassReady.focus(0);
+  },
   prepare(i) {
     if (!Number.isInteger(i) || i < 0 || i >= this.config().players) return;
+    if (this.screen?.dataset?.ready !== 'team' && this.glassReady) {
+      const action = this.glassReady.press(i);
+      if (action === 'enter') GameAudio.effect('confirm');
+      else if (action === 'out') GameAudio.effect('back');
+      return;
+    }
     if (!this.readyTimers) this.readyTimers = new Map();
     if (this.recognized.has(i) || this.ready.has(i)) {
       clearTimeout(this.readyTimers.get(i)); this.readyTimers.delete(i);
@@ -2783,7 +2825,8 @@ const Lobby = {
       if (event.repeat) return;
       if (action === 'back') this.back();
       else if (action === 'confirm') {
-        const next = Array.from({length:this.config().players},(_,i)=>i).find(i => !this.recognized.has(i) && !this.ready.has(i));
+        const next = this.screen?.dataset?.ready === 'team' ? Array.from({length:this.config().players},(_,i)=>i).find(i => !this.recognized.has(i) && !this.ready.has(i)) :
+          Array.from({length:this.config().players},(_,i)=>i).find(i => { const s = this.glassReady?.engine.slots[i]; return !s || (s.bound === null && s.state !== 'locked'); });
         if (next !== undefined) this.prepare(next);
       } else if (player >= 0) this.prepare(player);
       return;
@@ -4445,7 +4488,7 @@ const Game = {
       $('result').style.display = 'none';
       const frame = $('quizSettlement');
       frame.hidden = false;
-      frame.src = './ui/quiz-settlement.html?v=1.144';
+      frame.src = './ui/quiz-settlement.html?v=1.145';
       return;
     }
     this.startFinale(order);
