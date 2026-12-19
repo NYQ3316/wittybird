@@ -94,12 +94,21 @@ const LakeLobby = (() => {
     5:['chinese','computer','english','extra','math','morals','science'],
     6:['chinese','computer','english','extra','math','morals','science']
   };
+  // 4～6 年级整图内嵌旧芯片；改为空白底板 + 独立图标，中心沿用 V1.9 原图实测坐标（211×422 面板）。
+  const layeredOrder = ['chinese','english','math','extra','science','morals','computer'];
+  const layeredCenters = [[65,73],[155,73],[65,166],[155,166],[65,258],[155,258],[105,353]];
   function gradeCard(number, grade, meta) {
     const ids = meta.map(({id}) => id).sort();
     const matches = ids.join(',') === [...prototypeSubjects[grade]].sort().join(',');
-    const subjects = meta.map(({id,isNew}) => `<span class="lake-subject" data-subject="${id}"><img class="lake-subject-icon" src="./assets/ui/page-03/subject-${id}.png" alt="" draggable="false">${isNew ? image('setup/subject-new','lake-new') : ''}</span>`).join('');
+    const layered = meta.some(({id}) => id === 'computer');
+    const subjects = meta.map(({id,isNew}) => {
+      const rank = layered ? layeredOrder.indexOf(id) : -1;
+      const pos = rank >= 0 ? ` style="--sx:${layeredCenters[rank][0]}px;--sy:${layeredCenters[rank][1]}px"` : '';
+      return `<span class="lake-subject" data-subject="${id}"${pos}><img class="lake-subject-icon" src="./assets/ui/page-03/subject-${id}.png" alt="" draggable="false">${isNew ? image('setup/subject-new','lake-new') : ''}</span>`;
+    }).join('');
     const cardArt = `<span class="lake-grade-art" aria-hidden="true"><img class="lake-grade-idle" src="./assets/ui/page-03/grade-${grade}-idle.png" alt="" draggable="false"><img class="lake-grade-focus" src="./assets/ui/page-03/grade-${grade}-focus.png" alt="" draggable="false"></span>`;
-    const panel = matches ? `<span class="lake-subjects lake-subjects-v19" aria-hidden="true"><img src="./assets/ui/page-03/subjects-${grade}.png" alt="" draggable="false"></span>` : `<span class="lake-subjects lake-subjects-dynamic" aria-hidden="true"><img class="lake-panel-img" src="./assets/ui/page-03/subjects-blank.png" alt="" draggable="false">${subjects}</span>`;
+    const blankPanel = `<span class="lake-subjects lake-subjects-dynamic${layered ? ' lake-subjects-layered' : ''}" aria-hidden="true"><img class="lake-panel-img" src="./assets/ui/page-03/subjects-blank.png" alt="" draggable="false">${subjects}</span>`;
+    const panel = layered ? blankPanel : matches ? `<span class="lake-subjects lake-subjects-v19" aria-hidden="true"><img src="./assets/ui/page-03/subjects-${grade}.png" alt="" draggable="false"></span>` : blankPanel;
     return `<span class="lake-grade-face">${cardArt}</span>
       ${meta.length ? `${panel}<span hidden id="lake-subjects-${grade}">答题科目：${meta.map(({label,isNew}) => `${isNew ? '新增' : ''}${label}`).join('、')}</span>` : ''}`;
   }

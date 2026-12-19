@@ -314,6 +314,12 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 @keyframes p06-guide-hit{0%,30%,62%,100%{transform:translateY(0)}30%{animation-timing-function:cubic-bezier(.12,.55,.34,1)}42%{transform:translateY(-40px);animation-timing-function:ease-in}}
 @media(prefers-reduced-motion:reduce){.p06-guide-bird,.p06-stage[data-guide="true"] .p06-title-select{animation:none}}
 .p06-rail,.p06-birds,.p06-boxes,.p06-seats{position:absolute;inset:0;pointer-events:none}.p06-sprite,.p06-seat{position:absolute;left:0;top:0;display:block;transform-origin:0 0;pointer-events:none}.p06-sprite[hidden],.p06-seat[hidden]{display:none}
+/* C3 空箱分层：底板、独立科目图标与思源黑体 900 实时文字，坐标基于 494×400 原箱。 */
+.p06-box-art{position:absolute;left:0;top:0;width:494px;height:400px;transform-origin:0 0}
+.p06-box-base,.p06-box-icon{position:absolute;left:0;top:0;display:block;pointer-events:none}
+.p06-box-base{width:494px;height:400px}
+.p06-box-icon{left:169px;top:92px;width:156px;height:151px;object-fit:contain}
+.p06-box-label{position:absolute;left:247px;top:285px;transform:translate(-50%,-50%);max-width:310px;white-space:nowrap;line-height:1;letter-spacing:0;font-family:var(--game-font);font-weight:900;text-shadow:none;-webkit-text-stroke:0}
 .p06-seat{display:grid;place-items:center;border:3px solid #f9f1dc;border-radius:50%;background:#23374e;color:#dbe9f0;overflow:hidden}.p06-seat-empty{width:44%;height:44%;border:2px solid #acc3d5;border-radius:5px;display:grid;place-items:center;font:500 20px/1 sans-serif}
 .p06-miss{position:absolute;left:0;top:0;display:grid;place-items:center;pointer-events:none;color:#172c4b;font:900 84px/1 "Microsoft YaHei UI",sans-serif;-webkit-text-stroke:7px #fff9e8;paint-order:stroke fill}.p06-miss[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.p06-background{transition:none}}
@@ -463,7 +469,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
 <script src="./ui/review-store.js?v=1"></script>
 <script src="./ui/lake-lobby.js?v=1.122"></script>
-<script src="./ui/page-05-ready.js?v=1.145"></script>
+<script src="./ui/page-05-ready.js?v=1.146"></script>
 <script src="./ui/game-audio.js?v=1.113"></script>
 <script src="./ui/page06-selection.js?v=1.96"></script>
 <script src="./ui/bird-sequences.js?v=1.144"></script>
@@ -1739,7 +1745,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.145',         // PAGE-05 V1.7 玻璃取景窗体感准备
+  VERSION: '1.146',         // 科目图标精修替换 + 年级/选科分层渲染
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -4488,7 +4494,7 @@ const Game = {
       $('result').style.display = 'none';
       const frame = $('quizSettlement');
       frame.hidden = false;
-      frame.src = './ui/quiz-settlement.html?v=1.145';
+      frame.src = './ui/quiz-settlement.html?v=1.146';
       return;
     }
     this.startFinale(order);

@@ -1,5 +1,11 @@
 'use strict';
 // PAGE-06：以原型坐标运行，所有状态随本次选科实例销毁。
+// 箱体改为「空箱底板 + 独立科目图标 + 实时文字」三层；文字规格来自 C3 空箱定版稿。
+const P06_LABELS = {
+  chinese:{text:'语文',size:76}, math:{text:'数学',size:76}, english:{text:'英语',size:76},
+  science:{text:'科学',size:76}, extra:{text:'课外知识',size:68},
+  morals:{text:'道德与法治',size:62}, computer:{text:'计算机与AI',size:62}
+};
 window.Page06Selection = class {
   constructor(root, ids, count, done) {
     if (!Array.isArray(ids) || ids.length < count || new Set(ids).size !== ids.length) {
@@ -31,10 +37,33 @@ window.Page06Selection = class {
     };
     this.stage = root.querySelector('.p06-stage'); this.title = root.querySelector('.p06-title');
     const image = (parent,src)=>{const el=document.createElement('img');el.className='p06-sprite';el.draggable=false;el.alt='';el.src=src;parent.append(el);return el;};
-    const asset = name=>'assets/ui/page-06/'+name+'.png?v=1.118';
-    // V1.5 箱子素材：轨道常态与照亮态为两张整图，命中目标箱由 paint 按窗口切换显示。
-    this.track = ids.map(id=>({image:image(root.querySelector('.p06-rail'),asset('boxes-'+id)),lit:image(root.querySelector('.p06-rail'),asset('boxes-lit-'+id))}));
-    this.groups = Array.from({length:count},(_,i)=>({bird:image(root.querySelector('.p06-birds'),asset('bird-'+i)),box:image(root.querySelector('.p06-boxes'),asset('boxes-'+ids[0])),seat:document.createElement('div'),miss:document.createElement('span')}));
+    const asset = name=>'assets/ui/page-06/'+name+'.png?v=1.146';
+    const setBoxState = (box,state,id) => {
+      const key = state+'|'+id;
+      if (box.key === key) return;
+      box.key = key;
+      box.base.src = asset(state === 'lit' ? 'empty-lit' : state === 'selected' ? 'empty-selected' : 'empty-normal');
+      box.icon.src = asset('subjects/'+id);
+      const label = P06_LABELS[id];
+      box.label.textContent = label ? label.text : id;
+      box.label.style.fontSize = (label ? label.size : 62)+'px';
+      // 规格：常态/照亮 #203957，已选 #FFFDF0；照亮只改纸袋光效，不改字号与位置。
+      box.label.style.color = state === 'selected' ? '#FFFDF0' : '#203957';
+    };
+    const makeBox = (parent,id,state) => {
+      const rootBox = document.createElement('div');rootBox.className='p06-sprite p06-box-group';parent.append(rootBox);
+      const art = document.createElement('div');art.className='p06-box-art';rootBox.append(art);
+      const base = document.createElement('img');base.className='p06-box-base';base.draggable=false;base.alt='';art.append(base);
+      const icon = document.createElement('img');icon.className='p06-box-icon';icon.draggable=false;icon.alt='';art.append(icon);
+      const label = document.createElement('span');label.className='p06-box-label';art.append(label);
+      const box = {root:rootBox,art,base,icon,label,key:''};
+      setBoxState(box,state,id);
+      return box;
+    };
+    this.setBoxState = setBoxState;
+    // V1.5 箱子素材改为分层：轨道常态与照亮态各由空箱底板 + 独立图标 + 实时文字组成。
+    this.track = ids.map(id=>({normal:makeBox(root.querySelector('.p06-rail'),id,'normal'),lit:makeBox(root.querySelector('.p06-rail'),id,'lit')}));
+    this.groups = Array.from({length:count},(_,i)=>({bird:image(root.querySelector('.p06-birds'),asset('bird-'+i)),box:makeBox(root.querySelector('.p06-boxes'),ids[0],'normal'),seat:document.createElement('div'),miss:document.createElement('span')}));
     this.groups.forEach(g=>{g.seat.className='p06-seat';g.seat.innerHTML='<span class="p06-seat-empty">+</span>';root.querySelector('.p06-seats').append(g.seat);g.miss.className='p06-miss';g.miss.textContent='？';g.miss.setAttribute('aria-hidden','true');root.querySelector('.p06-birds').append(g.miss);});
     this.paint(this.startAt);
   }
@@ -75,13 +104,18 @@ window.Page06Selection = class {
     const jump=this.jumps[i],age=jump?Math.max(0,now-jump.at):0,foot=age<=274?this.risingFoot(age):peak+(963-peak)*Math.pow(Math.max(0,Math.min(1,(age-274)/110)),1.55);return {x:this.positions[i],foot,bh:200,box:null,seat:true,miss:!jump&&now-this.missLandedAt[i]>=0&&now-this.missLandedAt[i]<700?(now-this.missLandedAt[i])/700:null};
   }
   inResult(i,now) {const from=this.ending.from[i],raw=Math.max(0,Math.min(1,(now-this.ending.at)/660)),t=raw*raw*(3-2*raw),x=960+(this.ending.rank[i]-(this.count-1)/2)*266,bh=from.bh+(182-from.bh)*t,head=[140/220,144/220,137/220,131/220][i],box=from.box;return {x:from.x+(x-from.x)*t,foot:from.foot+(512+182*(1-head)-from.foot)*t,bh,box:{id:this.picks[i].subject,x:box?box.x+(x-box.x)*t:x,y:box?box.y+(512-box.y)*t:1090+(512-1090)*t,w:box?box.w+(216-box.w)*t:216},marked:true,seat:false};}
-  place(el,x,y,w,h) {el.style.width=w+'px';el.style.height=h+'px';el.style.transform=`translate3d(${x-w/2}px,${y}px,0)`;}
+  place(el,x,y,w,h) {
+    el.style.width=w+'px';el.style.height=h+'px';el.style.transform=`translate3d(${x-w/2}px,${y}px,0)`;
+    // 三层内容固定在 494×400 原箱画布，随箱体显示宽度整体缩放。
+    const art = el.querySelector && el.querySelector('.p06-box-art');
+    if (art) art.style.transform=`scale(${w/494})`;
+  }
   paint(now) {
     const elapsed=Math.max(0,now-this.startAt);if(this.phase==='playing')this.advance(elapsed);
     const windows=this.positions.map((_,i)=>this.phase==='playing'&&!this.confirming&&!this.picks[i]&&!this.jumps[i]?this.target(i,now+174):null);
-    this.track.forEach((item,i)=>{const x=this.phase==='playing'?this.trackX(i,elapsed):null;const lit=x!==null&&windows.some(w=>w&&w.index===i);item.image.hidden=x===null||lit;item.lit.hidden=!lit;if(x!==null)this.place(lit?item.lit:item.image,x,this.top,222,this.height);});
+    this.track.forEach((item,i)=>{const x=this.phase==='playing'?this.trackX(i,elapsed):null;const lit=x!==null&&windows.some(w=>w&&w.index===i);item.normal.root.hidden=x===null||lit;item.lit.root.hidden=!lit;if(x!==null)this.place(lit?item.lit.root:item.normal.root,x,this.top,222,this.height);});
     const ratios=[207/440,220/440,221/440,300/437];
-    this.groups.forEach((g,i)=>{const pose=this.phase==='result'?this.inResult(i,now):this.onTrack(i,now);this.place(g.bird,pose.x,pose.foot-pose.bh,pose.bh*ratios[i],pose.bh);g.miss.hidden=pose.miss==null;if(!g.miss.hidden){this.place(g.miss,pose.x,pose.foot-pose.bh-89-8*pose.miss,88,84);g.miss.style.opacity=String(1-Math.max(0,Math.min(1,(pose.miss-.7)/.3)));}g.seat.hidden=!pose.seat;if(pose.seat)this.place(g.seat,pose.x,975,82,82);g.box.hidden=!pose.box;if(pose.box){const box=pose.box,key=(pose.marked?'selectedBoxes-':'boxes-')+box.id;if(g.box.dataset.key!==key){g.box.dataset.key=key;g.box.src='assets/ui/page-06/'+key+'.png?v=1.118';}this.place(g.box,box.x,box.y,box.w,box.w*380/470);}});
+    this.groups.forEach((g,i)=>{const pose=this.phase==='result'?this.inResult(i,now):this.onTrack(i,now);this.place(g.bird,pose.x,pose.foot-pose.bh,pose.bh*ratios[i],pose.bh);g.miss.hidden=pose.miss==null;if(!g.miss.hidden){this.place(g.miss,pose.x,pose.foot-pose.bh-89-8*pose.miss,88,84);g.miss.style.opacity=String(1-Math.max(0,Math.min(1,(pose.miss-.7)/.3)));}g.seat.hidden=!pose.seat;if(pose.seat)this.place(g.seat,pose.x,975,82,82);g.box.hidden=!pose.box;if(pose.box){const box=pose.box;this.setBoxState(g.box,pose.marked?'selected':'normal',box.id);this.place(g.box.root,box.x,box.y,box.w,box.w*380/470);}});
     this.stage.dataset.phase=this.phase;
     this.stage.dataset.guide=String(this.phase==='playing'&&!this.picks.some(p=>p&&p.source==='manual'));
   }
