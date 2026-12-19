@@ -750,7 +750,9 @@ function playBoardBirds(root){
   if(parent===window||typeof parent.quizBoardFrame!=='function')return;
   const birds=[...root.querySelectorAll('.rank-card')].map(card=>{
     const still=card.querySelector('.rank-card-bird'),canvas=document.createElement('canvas');
-    canvas.width=canvas.height=256;canvas.className=still.className;canvas.setAttribute('aria-hidden','true');
+    // 扩展绘图画布而不是裁切大倍率动作；CSS 尺寸同比例扩展，保持原始舞台缩放。
+    canvas.width=canvas.height=320;canvas.className=still.className;
+    canvas.style.width='382.5px';canvas.style.height='381.25px';canvas.setAttribute('aria-hidden','true');
     return {id:Number(card.dataset.player),still,canvas,ctx:canvas.getContext('2d'),last:null};
   });
   const start=performance.now();
@@ -762,12 +764,11 @@ function playBoardBirds(root){
       try{
         const image=parent.quizBoardFrame(b.id,elapsed);
         if(!image?.complete||!image.naturalWidth||image===b.last)continue;
-        // 跨角色等尺寸：按宿主 scale(角色,动作) 缩放，并按该动作的脚底行贴卡底，四色体型与脚位一致。
+        // 通过宿主公开接口取得与局内一致的动作倍率和脚底锚点。
         const action=elapsed<3000?'entrance':'idle';
-        const BS=parent.BirdSequences;
-        const s=(BS&&typeof BS.scale==='function')?BS.scale(b.id-1,action):1;
-        const foot=(BS&&typeof BS.footRow==='function')?BS.footRow(b.id-1,action):256;
-        const dw=b.canvas.width*s,dh=b.canvas.height*s;
+        const metrics=typeof parent.quizBoardMetrics==='function'?parent.quizBoardMetrics(b.id,action):{scale:1,foot:256};
+        const {scale:s,foot}=metrics;
+        const dw=256*s,dh=256*s;
         // copy 同时替换透明区，下一帧未就绪时不先清空上一帧。
         b.ctx.globalCompositeOperation='copy';
         b.ctx.drawImage(image,(b.canvas.width-dw)/2,b.canvas.height-foot*s,dw,dh);

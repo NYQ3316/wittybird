@@ -1,0 +1,160 @@
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index e5eff372..64a590bf 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -450,7 +450,7 @@ body.touch.portrait #rotateHint{display:flex}
+ <script src="./ui/lake-lobby.js?v=1.122"></script>
+ <script src="./ui/game-audio.js?v=1.113"></script>
+ <script src="./ui/page06-selection.js?v=1.96"></script>
+-<script src="./ui/bird-sequences.js?v=1.140"></script>
++<script src="./ui/bird-sequences.js?v=1.144"></script>
+ <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
+ <script>
+ /* ============================================================
+@@ -1723,7 +1723,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.143',         // 局内判定改用定版库专用绿勾
++  VERSION: '1.144',         // 总榜与登场角色比例校准
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -4445,7 +4445,7 @@ const Game = {
+       $('result').style.display = 'none';
+       const frame = $('quizSettlement');
+       frame.hidden = false;
+-      frame.src = './ui/quiz-settlement.html?v=1.143';
++      frame.src = './ui/quiz-settlement.html?v=1.144';
+       return;
+     }
+     this.startFinale(order);
+@@ -5131,6 +5131,10 @@ const Game = {
+ };
+ 
+ /* 成绩卡按玩家 ID 取本局缓存，不把榜单排序当成席位。 */
++window.quizBoardMetrics = (id, action) => ({
++  scale: BirdSequences.scale(id - 1, action),
++  foot: BirdSequences.footRow(id - 1, action)
++});
+ window.quizBoardFrame = (id, elapsed) => {
+   if (!Number.isInteger(id) || id < 1 || id > Game.P || Game.state !== 'RESULT') return null;
+   return elapsed < 3000
+diff --git "a/03_\344\273\243\347\240\201/src/ui/bird-sequences.js" "b/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
+index 28034b42..f01513c2 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
+@@ -95,17 +95,17 @@ const BirdSequences = (() => {
+   // 每个角色动作只使用一个最终缩放系数，不再叠乘动作修正系数。
+   // 跨角色等尺寸：按「角色资源2048」正面标准图的头饰顶→脚底身体高比例重算（闹闹锚定 1.0），2026-12-19。
+   const roleScale = [1, 0.935, 0.91, 0.891];
+-  // 入场倍率按新「统一放大」素材重推导：登场尾帧体高×入场倍率 = 待机体高×待机倍率（尾帧→待机零跳变）。
+-  // 体高口径：头饰顶→脚底（登场尾帧 naonao204/pipi223/congcong214/lele183，待机 181/203/225/218）。
++  // 登场末帧和待机首帧按可见高度对齐，音乐符号不改变动作倍率。
++  // 高度：登场 204/223/214/183，待机 236/248/251/252（源画布像素）。
+   // 关系链传导（2026-12-19）：登场→待机→胜利起跳→胜利落下→待机→失败起跳→失败落下，
+   // 每个衔接用头壳宽比值传导（首尾帧等大），待机锚定正面标准图系数。
+   // 胜利下落倍率按衔接整体内容宽传导（胜跳尾帧与下落首帧同姿态等大）：
+   // sd = su × (胜跳尾内容宽 161/141/101/129 ÷ 下落首内容宽 119/117/117/137)。
+   const actionScale = [
+-    {'entrance':1.173, 'success-up':0.958, 'success-down':1.296, 'fail-up':1.223, 'fail-down-quiz':1.163},
+-    {'entrance':1.024, 'success-up':1.06, 'success-down':1.278, 'fail-up':1.263, 'fail-down-quiz':1.153},
+-    {'entrance':0.971, 'success-up':1.073, 'success-down':0.926, 'fail-up':1.019, 'fail-down-quiz':1.17},
+-    {'entrance':0.862, 'success-up':0.869, 'success-down':0.818, 'fail-up':0.81, 'fail-down-quiz':0.785}
++    {'entrance':1.157, 'success-up':0.958, 'success-down':1.296, 'fail-up':1.223, 'fail-down-quiz':1.163},
++    {'entrance':1.040, 'success-up':1.06, 'success-down':1.278, 'fail-up':1.263, 'fail-down-quiz':1.153},
++    {'entrance':1.067, 'success-up':1.073, 'success-down':0.926, 'fail-up':1.019, 'fail-down-quiz':1.17},
++    {'entrance':1.227, 'success-up':0.869, 'success-down':0.818, 'fail-up':0.81, 'fail-down-quiz':0.785}
+   ];
+   function scale(playerIndex = 0, action = 'idle') { return actionScale[playerIndex]?.[action] ?? roleScale[playerIndex] ?? 1; }
+   // 站立帧脚底所在画布行（256 画布）：登场取末帧实测，待机取循环帧实测。
+diff --git "a/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html" "b/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html"
+index ee4a1de4..aff0c963 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html"
++++ "b/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html"
+@@ -750,7 +750,9 @@ function playBoardBirds(root){
+   if(parent===window||typeof parent.quizBoardFrame!=='function')return;
+   const birds=[...root.querySelectorAll('.rank-card')].map(card=>{
+     const still=card.querySelector('.rank-card-bird'),canvas=document.createElement('canvas');
+-    canvas.width=canvas.height=256;canvas.className=still.className;canvas.setAttribute('aria-hidden','true');
++    // 扩展绘图画布而不是裁切大倍率动作；CSS 尺寸同比例扩展，保持原始舞台缩放。
++    canvas.width=canvas.height=320;canvas.className=still.className;
++    canvas.style.width='382.5px';canvas.style.height='381.25px';canvas.setAttribute('aria-hidden','true');
+     return {id:Number(card.dataset.player),still,canvas,ctx:canvas.getContext('2d'),last:null};
+   });
+   const start=performance.now();
+@@ -762,12 +764,11 @@ function playBoardBirds(root){
+       try{
+         const image=parent.quizBoardFrame(b.id,elapsed);
+         if(!image?.complete||!image.naturalWidth||image===b.last)continue;
+-        // 跨角色等尺寸：按宿主 scale(角色,动作) 缩放，并按该动作的脚底行贴卡底，四色体型与脚位一致。
++        // 通过宿主公开接口取得与局内一致的动作倍率和脚底锚点。
+         const action=elapsed<3000?'entrance':'idle';
+-        const BS=parent.BirdSequences;
+-        const s=(BS&&typeof BS.scale==='function')?BS.scale(b.id-1,action):1;
+-        const foot=(BS&&typeof BS.footRow==='function')?BS.footRow(b.id-1,action):256;
+-        const dw=b.canvas.width*s,dh=b.canvas.height*s;
++        const metrics=typeof parent.quizBoardMetrics==='function'?parent.quizBoardMetrics(b.id,action):{scale:1,foot:256};
++        const {scale:s,foot}=metrics;
++        const dw=256*s,dh=256*s;
+         // copy 同时替换透明区，下一帧未就绪时不先清空上一帧。
+         b.ctx.globalCompositeOperation='copy';
+         b.ctx.drawImage(image,(b.canvas.width-dw)/2,b.canvas.height-foot*s,dw,dh);
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index 6d56195a..4ed351c3 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -205,23 +205,33 @@ test('总榜直接绘制本局缓存：名次不改变角色、单帧失败保
+   const dir=path.resolve(__dirname,'../../03_代码/src/ui');
+   const html=fs.readFileSync(path.join(dir,'quiz-settlement.html'),'utf8');
+   const play=html.slice(html.indexOf('function playBoardBirds('),html.indexOf('function boardMarkup('));
+-  const host=source.match(/window\.quizBoardFrame = [\s\S]*?\n\};/)[0];
++  const host=source.match(/window\.quizBoardMetrics = [\s\S]*?\n\};/)[0]+'\n'+source.match(/window\.quizBoardFrame = [\s\S]*?\n\};/)[0];
+   let loads=0,raf;
+   class Image { set src(url){loads++;this.url=url;this.naturalWidth=256;this.complete=true;queueMicrotask(()=>this.onload());} }
+   const parent={},Game={P:4,state:'RESULT'};
+   const api=vm.runInNewContext(fs.readFileSync(path.join(dir,'bird-sequences.js'),'utf8')+'\n'+host+'\nBirdSequences',{Image,window:parent,Game,setTimeout,clearTimeout});
+   await api.loadOpening(4);assert.equal(loads,398);
++  for(let id=1;id<=4;id++)for(const action of ['entrance','idle']){
++    const metrics=parent.quizBoardMetrics(id,action);
++    assert.equal(metrics.scale,api.scale(id-1,action));
++    assert.equal(metrics.foot,api.footRow(id-1,action));
++  }
+   const cards=[2,4,1,3].map(id=>({dataset:{player:id},querySelector(){return {className:'rank-card-bird',replaceWith:canvas=>this.canvas=canvas};}}));
+   const root={isConnected:true,querySelectorAll:()=>cards};
+   const context={parent,window:{},performance:{now:()=>0},console:{warn(){}},reduce:false,requestAnimationFrame:fn=>raf=fn,
+-    document:{createElement:()=>({setAttribute(){},getContext(){return {drawImage:img=>this.url=img.url};}})}};
++    document:{createElement:()=>({style:{},setAttribute(){},getContext(){return {drawImage:(img,...args)=>{this.url=img.url;this.drawArgs=args;}};}})}};
+   const frame=parent.quizBoardFrame;
+   parent.quizBoardFrame=(id,t)=>{if(id===4&&t===0)return null;if(id===1&&t===42)throw Error('missing');return frame(id,t);};
+   vm.runInNewContext(play+';playBoardBirds',context)(root);
+   assert.ok(!cards[1].canvas);assert.match(cards[0].canvas.url,/pipi-sequences\/entrance\/frame_0000/);
+   raf(42);assert.match(cards[2].canvas.url,/naonao-sequences\/entrance\/frame_0000/);
+   assert.match(cards[1].canvas.url,/lele-sequences\/entrance\/frame_0001/);
+-  raf(2999);for(const c of cards)assert.match(c.canvas.url,/entrance\/frame_0071/);
++  raf(2999);for(const c of cards){
++    assert.match(c.canvas.url,/entrance\/frame_0071/);
++    const id=Number(c.dataset.player), scale=api.scale(id-1,'entrance');
++    assert.ok(Math.abs(c.canvas.drawArgs[2]-256*scale)<1e-7);
++    assert.ok(Math.abs(c.canvas.drawArgs[1]+api.footRow(id-1,'entrance')*scale-320)<1e-7);
++  }
+   raf(3000);for(const c of cards)assert.match(c.canvas.url,/idle\/frame_0000/);
+   raf(4000);for(const [i,n] of [0,24,24,24].entries())assert.ok(cards[i].canvas.url.endsWith(`idle/frame_${String(n).padStart(4,'0')}.png`));
+   assert.equal(loads,398);const next=raf;root.isConnected=false;raf=null;next(4100);assert.equal(raf,null);
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs"
+index ae7e76b8..98342606 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs"
+@@ -87,9 +87,9 @@ test('同一角色动作使用单一全局倍率，下落回退与待机一致',
+ });
+ test('登场尾帧与待机首帧使用各动作唯一倍率', () => {
+   const {api}=harness();
+-  for (const [role,entranceWidth,idleWidth] of [[2,105,112],[3,124,120]]) {
+-    const actual=entranceWidth*api.scale(role,'entrance');
+-    const target=idleWidth*api.scale(role,'idle');
++  for (const [role,entranceHeight,idleHeight] of [[0,204,236],[1,223,248],[2,214,251],[3,183,252]]) {
++    const actual=entranceHeight*api.scale(role,'entrance');
++    const target=idleHeight*api.scale(role,'idle');
+     assert.ok(Math.abs(actual/target-1)<0.01, `role ${role}: ${actual} vs ${target}`);
+   }
+   const game=fs.readFileSync(path.join(root,'index.html'),'utf8');

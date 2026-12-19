@@ -95,17 +95,17 @@ const BirdSequences = (() => {
   // 每个角色动作只使用一个最终缩放系数，不再叠乘动作修正系数。
   // 跨角色等尺寸：按「角色资源2048」正面标准图的头饰顶→脚底身体高比例重算（闹闹锚定 1.0），2026-12-19。
   const roleScale = [1, 0.935, 0.91, 0.891];
-  // 入场倍率按新「统一放大」素材重推导：登场尾帧体高×入场倍率 = 待机体高×待机倍率（尾帧→待机零跳变）。
-  // 体高口径：头饰顶→脚底（登场尾帧 naonao204/pipi223/congcong214/lele183，待机 181/203/225/218）。
+  // 登场末帧和待机首帧按可见高度对齐，音乐符号不改变动作倍率。
+  // 高度：登场 204/223/214/183，待机 236/248/251/252（源画布像素）。
   // 关系链传导（2026-12-19）：登场→待机→胜利起跳→胜利落下→待机→失败起跳→失败落下，
   // 每个衔接用头壳宽比值传导（首尾帧等大），待机锚定正面标准图系数。
   // 胜利下落倍率按衔接整体内容宽传导（胜跳尾帧与下落首帧同姿态等大）：
   // sd = su × (胜跳尾内容宽 161/141/101/129 ÷ 下落首内容宽 119/117/117/137)。
   const actionScale = [
-    {'entrance':1.173, 'success-up':0.958, 'success-down':1.296, 'fail-up':1.223, 'fail-down-quiz':1.163},
-    {'entrance':1.024, 'success-up':1.06, 'success-down':1.278, 'fail-up':1.263, 'fail-down-quiz':1.153},
-    {'entrance':0.971, 'success-up':1.073, 'success-down':0.926, 'fail-up':1.019, 'fail-down-quiz':1.17},
-    {'entrance':0.862, 'success-up':0.869, 'success-down':0.818, 'fail-up':0.81, 'fail-down-quiz':0.785}
+    {'entrance':1.157, 'success-up':0.958, 'success-down':1.296, 'fail-up':1.223, 'fail-down-quiz':1.163},
+    {'entrance':1.040, 'success-up':1.06, 'success-down':1.278, 'fail-up':1.263, 'fail-down-quiz':1.153},
+    {'entrance':1.067, 'success-up':1.073, 'success-down':0.926, 'fail-up':1.019, 'fail-down-quiz':1.17},
+    {'entrance':1.227, 'success-up':0.869, 'success-down':0.818, 'fail-up':0.81, 'fail-down-quiz':0.785}
   ];
   function scale(playerIndex = 0, action = 'idle') { return actionScale[playerIndex]?.[action] ?? roleScale[playerIndex] ?? 1; }
   // 站立帧脚底所在画布行（256 画布）：登场取末帧实测，待机取循环帧实测。

@@ -87,9 +87,9 @@ test('同一角色动作使用单一全局倍率，下落回退与待机一致',
 });
 test('登场尾帧与待机首帧使用各动作唯一倍率', () => {
   const {api}=harness();
-  for (const [role,entranceWidth,idleWidth] of [[2,105,112],[3,124,120]]) {
-    const actual=entranceWidth*api.scale(role,'entrance');
-    const target=idleWidth*api.scale(role,'idle');
+  for (const [role,entranceHeight,idleHeight] of [[0,204,236],[1,223,248],[2,214,251],[3,183,252]]) {
+    const actual=entranceHeight*api.scale(role,'entrance');
+    const target=idleHeight*api.scale(role,'idle');
     assert.ok(Math.abs(actual/target-1)<0.01, `role ${role}: ${actual} vs ${target}`);
   }
   const game=fs.readFileSync(path.join(root,'index.html'),'utf8');

@@ -205,23 +205,33 @@ test('总榜直接绘制本局缓存：名次不改变角色、单帧失败保�
   const dir=path.resolve(__dirname,'../../03_代码/src/ui');
   const html=fs.readFileSync(path.join(dir,'quiz-settlement.html'),'utf8');
   const play=html.slice(html.indexOf('function playBoardBirds('),html.indexOf('function boardMarkup('));
-  const host=source.match(/window\.quizBoardFrame = [\s\S]*?\n\};/)[0];
+  const host=source.match(/window\.quizBoardMetrics = [\s\S]*?\n\};/)[0]+'\n'+source.match(/window\.quizBoardFrame = [\s\S]*?\n\};/)[0];
   let loads=0,raf;
   class Image { set src(url){loads++;this.url=url;this.naturalWidth=256;this.complete=true;queueMicrotask(()=>this.onload());} }
   const parent={},Game={P:4,state:'RESULT'};
   const api=vm.runInNewContext(fs.readFileSync(path.join(dir,'bird-sequences.js'),'utf8')+'\n'+host+'\nBirdSequences',{Image,window:parent,Game,setTimeout,clearTimeout});
   await api.loadOpening(4);assert.equal(loads,398);
+  for(let id=1;id<=4;id++)for(const action of ['entrance','idle']){
+    const metrics=parent.quizBoardMetrics(id,action);
+    assert.equal(metrics.scale,api.scale(id-1,action));
+    assert.equal(metrics.foot,api.footRow(id-1,action));
+  }
   const cards=[2,4,1,3].map(id=>({dataset:{player:id},querySelector(){return {className:'rank-card-bird',replaceWith:canvas=>this.canvas=canvas};}}));
   const root={isConnected:true,querySelectorAll:()=>cards};
   const context={parent,window:{},performance:{now:()=>0},console:{warn(){}},reduce:false,requestAnimationFrame:fn=>raf=fn,
-    document:{createElement:()=>({setAttribute(){},getContext(){return {drawImage:img=>this.url=img.url};}})}};
+    document:{createElement:()=>({style:{},setAttribute(){},getContext(){return {drawImage:(img,...args)=>{this.url=img.url;this.drawArgs=args;}};}})}};
   const frame=parent.quizBoardFrame;
   parent.quizBoardFrame=(id,t)=>{if(id===4&&t===0)return null;if(id===1&&t===42)throw Error('missing');return frame(id,t);};
   vm.runInNewContext(play+';playBoardBirds',context)(root);
   assert.ok(!cards[1].canvas);assert.match(cards[0].canvas.url,/pipi-sequences\/entrance\/frame_0000/);
   raf(42);assert.match(cards[2].canvas.url,/naonao-sequences\/entrance\/frame_0000/);
   assert.match(cards[1].canvas.url,/lele-sequences\/entrance\/frame_0001/);
-  raf(2999);for(const c of cards)assert.match(c.canvas.url,/entrance\/frame_0071/);
+  raf(2999);for(const c of cards){
+    assert.match(c.canvas.url,/entrance\/frame_0071/);
+    const id=Number(c.dataset.player), scale=api.scale(id-1,'entrance');
+    assert.ok(Math.abs(c.canvas.drawArgs[2]-256*scale)<1e-7);
+    assert.ok(Math.abs(c.canvas.drawArgs[1]+api.footRow(id-1,'entrance')*scale-320)<1e-7);
+  }
   raf(3000);for(const c of cards)assert.match(c.canvas.url,/idle\/frame_0000/);
   raf(4000);for(const [i,n] of [0,24,24,24].entries())assert.ok(cards[i].canvas.url.endsWith(`idle/frame_${String(n).padStart(4,'0')}.png`));
   assert.equal(loads,398);const next=raf;root.isConnected=false;raf=null;next(4100);assert.equal(raf,null);

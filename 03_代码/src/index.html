@@ -450,7 +450,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/lake-lobby.js?v=1.122"></script>
 <script src="./ui/game-audio.js?v=1.113"></script>
 <script src="./ui/page06-selection.js?v=1.96"></script>
-<script src="./ui/bird-sequences.js?v=1.140"></script>
+<script src="./ui/bird-sequences.js?v=1.144"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
 <script>
 /* ============================================================
@@ -1723,7 +1723,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.143',         // 局内判定改用定版库专用绿勾
+  VERSION: '1.144',         // 总榜与登场角色比例校准
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -4445,7 +4445,7 @@ const Game = {
       $('result').style.display = 'none';
       const frame = $('quizSettlement');
       frame.hidden = false;
-      frame.src = './ui/quiz-settlement.html?v=1.143';
+      frame.src = './ui/quiz-settlement.html?v=1.144';
       return;
     }
     this.startFinale(order);
@@ -5131,6 +5131,10 @@ const Game = {
 };
 
 /* 成绩卡按玩家 ID 取本局缓存，不把榜单排序当成席位。 */
+window.quizBoardMetrics = (id, action) => ({
+  scale: BirdSequences.scale(id - 1, action),
+  foot: BirdSequences.footRow(id - 1, action)
+});
 window.quizBoardFrame = (id, elapsed) => {
   if (!Number.isInteger(id) || id < 1 || id > Game.P || Game.state !== 'RESULT') return null;
   return elapsed < 3000
