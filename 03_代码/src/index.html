@@ -1723,7 +1723,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.140',         // 四角色胜利下落节奏
+  VERSION: '1.141',         // 撞击反馈完整播放与总榜头像层级
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -3089,7 +3089,13 @@ const Wonder = (() => {
     if(y>=Math.max(...quad.map(q=>q.y))){ctx.drawImage(img,x,y,size,size);return;}
     ctx.save();ctx.beginPath();ctx.rect(0,0,CFG.W,CFG.H);ctx.moveTo(quad[0].x,quad[0].y);for(const q of quad.slice(1))ctx.lineTo(q.x,q.y);ctx.closePath();ctx.clip('evenodd');ctx.drawImage(img,x,y,size,size);ctx.restore();
   }
-  return {load,size,reveal,format,start,clear,render,displayBird,drawBird,birdPose,missedPose,paperPose,impactMs:IMPACT,landingMs:correct=>correct?WIN_AIR:2000};
+  // 撞击反馈（圈叉、碎片、答案纸）完整播完的游戏时钟时刻；该席尚未判定则记为 0。
+  function feedbackEnd(game,idx) {
+    const e=effects.get(idx);
+    if(!e||e.b!==game.blocks[idx])return 0;
+    return e.at+(e.correct?wind[idx%wind.length].life:MISS_HOLD+MISS_DROP+425);
+  }
+  return {load,size,reveal,format,start,clear,render,displayBird,drawBird,birdPose,missedPose,paperPose,feedbackEnd,impactMs:IMPACT,landingMs:correct=>correct?WIN_AIR:2000};
 })();
 
 /* ============================================================
@@ -4437,7 +4443,7 @@ const Game = {
       $('result').style.display = 'none';
       const frame = $('quizSettlement');
       frame.hidden = false;
-      frame.src = './ui/quiz-settlement.html?v=1.126';
+      frame.src = './ui/quiz-settlement.html?v=1.141';
       return;
     }
     this.startFinale(order);
@@ -4803,31 +4809,49 @@ const Game = {
   showCloseCue() {
     this.closeCueShown = true;
     const paper = $('quizPaper');
+    const round = this.round;
     paper.style.backgroundImage = "url('assets/shared/ui/question/v21-crate-closed.png')";
     $('timeTrack').style.visibility = 'hidden';
     $('qStem').style.visibility = 'hidden';
     this.qStemImageHiddenByClose = !$('qStemImage').hidden;
     if (!$('qStemImage').hidden) $('qStemImage').style.visibility = 'hidden';
-    // 编排 V1.0：题目结束时清掉答案箱——答案盒、落定答案面与圈叉一并隐藏（下一题开始恢复）
-    $('blocks').style.visibility = 'hidden';
-    $('wonderAnswers').style.visibility = 'hidden';
-    $('wonderMarks').style.visibility = 'hidden';
+    // 题目结束时清掉答案箱，但要等本轮撞击反馈播完再清：截止瞬间才起跳的玩家
+    // 其圈叉、木片与答案纸仍在演出，提前隐藏会让对错表现整段消失。
+    const clearAnswerBox = () => {
+      $('blocks').style.visibility = 'hidden';
+      $('wonderAnswers').style.visibility = 'hidden';
+      $('wonderMarks').style.visibility = 'hidden';
+    };
     const cue = $('quizCue');
     cue.src = 'assets/shared/ui/question/' + (this.correctPos.length ? 'v21-cue-a0.png' : 'v21-cue-a1.png');
     cue.hidden = false;
     // 重放淡入动画
     cue.style.animation = 'none'; void cue.offsetWidth; cue.style.animation = '';
     if (!this.correctPos.length) this.s17Audio = GameAudio.effect('noCorrect') || null;
-    // 提示停留 800ms（期间 S17 持续），随后播放合匣动画（面板收回窗口）——
-    // 收回完成切合匣贴图，进入下一题准备；开题音效 S16 在合匣完成后才播放（nextRound 普通轮段）。
+    // 挂签在截止瞬间立即出现，S17 只响 800ms；合匣与清场则等撞击反馈走完，
+    // 避免最后几帧判定被抹掉。挂签与题板收起仍同点消失，收匣后才进入下一题。
     this.gameTimeout(() => {
       if (this.s17Audio) { try { this.s17Audio.pause(); } catch (_) {} this.s17Audio = null; }
-      $('quizCue').hidden = true;   // 挂签与题板收起同点消失（收匣动画启动时一并撤下）
-      paper.classList.remove('entering');
-      paper.style.animation = 'quiz-drawer-close .3s ease-in both';
-      this.gameTimeout(() => {
-        this.gameTimeout(() => { this.round++; this.nextRound(); }, 200);
-      }, 300);
+      const startClose = () => {
+        if (this.round !== round || this.state !== 'SETTLE') return;
+        clearAnswerBox();
+        $('quizCue').hidden = true;
+        paper.classList.remove('entering');
+        paper.style.animation = 'quiz-drawer-close .3s ease-in both';
+        this.gameTimeout(() => {
+          this.gameTimeout(() => { this.round++; this.nextRound(); }, 200);
+        }, 300);
+      };
+      let waited = 0;
+      const waitImpact = () => {
+        if (this.round !== round || this.state !== 'SETTLE') return;
+        const pending = this.answered.some((answered, i) => answered &&
+          (!this.blocks[i].impactDone || this.gameNow() < Wonder.feedbackEnd(this, i)));
+        // 兜底最多再等 5 秒，素材异常时不把整局卡在挂签上。
+        if (pending && waited < 100) { waited++; this.gameTimeout(waitImpact, 50); return; }
+        startClose();
+      };
+      waitImpact();
     }, 800);
   },
 
