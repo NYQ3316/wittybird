@@ -1,10 +1,11 @@
 'use strict';
 // PAGE-06：以原型坐标运行，所有状态随本次选科实例销毁。
-// 箱体改为「空箱底板 + 独立科目图标 + 实时文字」三层；文字规格来自 C3 空箱定版稿。
+// 箱体改为「空箱底板 + 独立科目图标 + 实时文字」三层。底板按轨道显示尺寸 222×179 输出，
+// 原 494×400 稿的字号 76/68/62 与坐标按 222/494 等比换算为 34/31/28，舞台观感不变。
 const P06_LABELS = {
-  chinese:{text:'语文',size:76}, math:{text:'数学',size:76}, english:{text:'英语',size:76},
-  science:{text:'科学',size:76}, extra:{text:'课外知识',size:68},
-  morals:{text:'道德与法治',size:62}, computer:{text:'计算机与AI',size:62}
+  chinese:{text:'语文',size:34}, math:{text:'数学',size:34}, english:{text:'英语',size:34},
+  science:{text:'科学',size:34}, extra:{text:'课外知识',size:31},
+  morals:{text:'道德与法治',size:28}, computer:{text:'计算机与AI',size:28}
 };
 window.Page06Selection = class {
   constructor(root, ids, count, done) {
@@ -37,7 +38,7 @@ window.Page06Selection = class {
     };
     this.stage = root.querySelector('.p06-stage'); this.title = root.querySelector('.p06-title');
     const image = (parent,src)=>{const el=document.createElement('img');el.className='p06-sprite';el.draggable=false;el.alt='';el.src=src;parent.append(el);return el;};
-    const asset = name=>'assets/ui/page-06/'+name+'.png?v=1.146';
+    const asset = name=>'assets/ui/page-06/'+name+'.png?v=1.148';
     const setBoxState = (box,state,id) => {
       const key = state+'|'+id;
       if (box.key === key) return;
@@ -46,7 +47,7 @@ window.Page06Selection = class {
       box.icon.src = asset('subjects/'+id);
       const label = P06_LABELS[id];
       box.label.textContent = label ? label.text : id;
-      box.label.style.fontSize = (label ? label.size : 62)+'px';
+      box.label.style.fontSize = (label ? label.size : 28)+'px';
       // 规格：常态/照亮 #203957，已选 #FFFDF0；照亮只改纸袋光效，不改字号与位置。
       box.label.style.color = state === 'selected' ? '#FFFDF0' : '#203957';
     };
@@ -106,9 +107,9 @@ window.Page06Selection = class {
   inResult(i,now) {const from=this.ending.from[i],raw=Math.max(0,Math.min(1,(now-this.ending.at)/660)),t=raw*raw*(3-2*raw),x=960+(this.ending.rank[i]-(this.count-1)/2)*266,bh=from.bh+(182-from.bh)*t,head=[140/220,144/220,137/220,131/220][i],box=from.box;return {x:from.x+(x-from.x)*t,foot:from.foot+(512+182*(1-head)-from.foot)*t,bh,box:{id:this.picks[i].subject,x:box?box.x+(x-box.x)*t:x,y:box?box.y+(512-box.y)*t:1090+(512-1090)*t,w:box?box.w+(216-box.w)*t:216},marked:true,seat:false};}
   place(el,x,y,w,h) {
     el.style.width=w+'px';el.style.height=h+'px';el.style.transform=`translate3d(${x-w/2}px,${y}px,0)`;
-    // 三层内容固定在 494×400 原箱画布，随箱体显示宽度整体缩放。
+    // 三层内容固定在 222×179 轨道显示画布，撞击与结果态随箱宽整体缩放。
     const art = el.querySelector && el.querySelector('.p06-box-art');
-    if (art) art.style.transform=`scale(${w/494})`;
+    if (art) art.style.transform=`scale(${w/222})`;
   }
   paint(now) {
     const elapsed=Math.max(0,now-this.startAt);if(this.phase==='playing')this.advance(elapsed);
