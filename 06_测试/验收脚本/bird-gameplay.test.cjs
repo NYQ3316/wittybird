@@ -555,12 +555,13 @@ test('选科开场与循环首尾保持同一间距，运动不回跳',()=>{
 
 test('角色按独立坐标与时间完成起跳和下落',()=>{
   const frames=[], draws=[];
-  const context={QUIZ_MODE:1,BirdSequences:{frame:(...args)=>{frames.push(args);return {};}},ctx:{drawImage:(...args)=>draws.push(args)}};
+  const real=vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/bird-sequences.js'),'utf8')+';BirdSequences');
+  const context={QUIZ_MODE:1,BirdSequences:{successFallProgress:real.successFallProgress,frame:(...args)=>{frames.push(args);return {};}},ctx:{drawImage:(...args)=>draws.push(args)}};
   const draw=vm.runInNewContext(`({${method('drawAnimal')}}).drawAnimal`,context);
   const game={state:'DROP',answered:[true],jumpAt:[1000],blocks:[{isCorrect:true}],playerX:()=>640};
   const check=(now,action,bottom,scale)=>{draw.call(game,0,now);const args=draws.pop(),size=162.4*scale;assert.equal(frames.pop()[0],action);assert.ok(Math.abs(args[2]+size-bottom)<1e-7);assert.ok(Math.abs(args[3]-size)<1e-7);};
   check(1500,'success-up',345.96,1);check(2500,'success-up',345.96,1);
-  game.state='SETTLE';game.fallAt=3000;check(3000,'success-down',345.96,1);check(3916,'success-down',345.96,1);check(3917,'success-down',662.6,1);
+  game.state='SETTLE';game.fallAt=3000;check(3000,'success-down',345.96,1);check(3500,'success-down',345.96+(661.6-345.96)*real.successFallProgress(0,500),1);check(3880,'success-down',661.6,1);check(4000,'idle',661.6,1);
   game.blocks[0].isCorrect=false;game.state='DROP';check(1000,'fail-up',675.6,1);check(1335,'fail-up',540.5,1);game.state='SETTLE';check(3000,'fail-down',663.6,1);check(3250,'fail-down',663.6,1);
 });
 
@@ -608,7 +609,8 @@ test('知识抢答个人落地与三秒阅读并行，未答不等待',()=>{
 test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
   const block=source.slice(source.indexOf('const Wonder = (() => {'),source.indexOf('\n/* ============================================================\n   游戏主对象'));
   const canvas={getContext:()=>({clearRect(){}})};
-  const api=vm.runInNewContext(block+';Wonder',{ $:()=>canvas, CFG:{W:1280,H:720},BirdSequences:{scale:(i,action)=>i===0&&action==='fail-down-quiz'?.96:[1,.97,1,.94][i]},Math,Map,WeakMap });
+  const sequences=vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/bird-sequences.js'),'utf8')+';BirdSequences');
+  const api=vm.runInNewContext(block+';Wonder',{ $:()=>canvas, CFG:{W:1280,H:720},BirdSequences:{successFallProgress:sequences.successFallProgress,scale:(i,action)=>i===0&&action==='fail-down-quiz'?.96:[1,.97,1,.94][i]},Math,Map,WeakMap });
   const impact=api.impactMs,hold=1000-impact,fall=2800-impact-1000;
   const before=api.birdPose(414,impact/2,null,false),beforeOther=api.birdPose(414,impact/2,null,true);
   assert.equal(JSON.stringify(before),JSON.stringify(beforeOther));
@@ -621,8 +623,17 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
   assert.equal(end.bottom,661.6);
   const up=api.birdPose(414,impact,fall-0.001,true),dn=api.birdPose(414,impact,fall,true);
   assert.ok(Math.abs(up.top-(dn.bottom-size*(1-38/256)))<0.001);
-  const beforeLast=api.birdPose(414,impact,fall+916,true),last=api.birdPose(414,impact,fall+917,true);
-  assert.equal(beforeLast.bottom,dn.bottom);assert.equal(last.bottom,661.6);
+  for(let i=0;i<4;i++){
+    const first=api.birdPose(414,impact,fall,true,i);
+    let previous=first.bottom;
+    for(let age=0;age<=1000;age+=10){
+      const pose=api.birdPose(414,impact,fall+age,true,i);
+      assert.ok(pose.bottom>=previous-1e-7 && pose.bottom<=661.6+1e-7, `角色 ${i+1} 下落应连续向下`);
+      previous=pose.bottom;
+    }
+    assert.equal(api.birdPose(414,impact,fall+999,true,i).bottom,661.6);
+    assert.equal(api.birdPose(414,impact,fall+1000,true,i).action,'idle');
+  }
   assert.equal(api.birdPose(414,impact,hold-1,false).action,'fail-up');
   assert.equal(api.birdPose(414,impact,hold,false).action,'fail-down-quiz');
   assert.equal(api.birdPose(414,impact,hold+999,false).action,'fail-down-quiz');

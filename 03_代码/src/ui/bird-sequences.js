@@ -116,5 +116,17 @@ const BirdSequences = (() => {
     const row = (groundRows[action] ?? [255, 255, 255, 255])[playerIndex] ?? 255;
     return Math.max(0, (256 - row) / 256);
   }
-  return {load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow};
+  // 下落时保留短暂滞空，再平滑加速；落地后保留尾帧至 1 秒，衔接待机。
+  const successFallTiming = [
+    {hold:80, land:880},  // 闹闹：挥手后收势
+    {hold:120, land:900}, // 皮皮：舒展姿态略多停留
+    {hold:55, land:850},  // 聪聪：更轻快
+    {hold:100, land:920} // 乐乐：张臂动作略从容
+  ];
+  function successFallProgress(playerIndex, elapsed) {
+    const {hold, land} = successFallTiming[playerIndex] ?? successFallTiming[0];
+    const t = Math.max(0, Math.min(1, (elapsed - hold) / (land - hold)));
+    return t * t * (2 - t);
+  }
+  return {load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow, successFallProgress};
 })();

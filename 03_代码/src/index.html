@@ -450,7 +450,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/lake-lobby.js?v=1.122"></script>
 <script src="./ui/game-audio.js?v=1.113"></script>
 <script src="./ui/page06-selection.js?v=1.96"></script>
-<script src="./ui/bird-sequences.js?v=1.128"></script>
+<script src="./ui/bird-sequences.js?v=1.140"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
 <script>
 /* ============================================================
@@ -1723,7 +1723,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.139',         // 题目结束时清掉答案箱
+  VERSION: '1.140',         // 四角色胜利下落节奏
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -3064,7 +3064,7 @@ const Wonder = (() => {
     // 待机脚底约在源画布 255，起跳首帧与成功下落末帧触及 256；对齐可见脚底而非画布底。
     const ground=661.6-162.4/256;
     if(hitAge==null||hitAge<0){const t=clamp(jumpAge/IMPACT),start=ground-headToBottom('success-up',0,sizeFor('success-up'),playerIndex);return {action:'success-up',elapsed:300*t,top:start+(contact-start)*(t*(1.15-.15*t))};}
-    if(correct){const peak=Math.max(248,contact-72);if(hitAge<WIN_FALL){const p=clamp(hitAge/WIN_RISE);return {action:'success-up',elapsed:300+hitAge,top:contact+(peak-contact)*(1-(1-p)*(1-p))};}const age=hitAge-WIN_FALL;if(age>=WIN_DROP)return {action:'idle',elapsed:age-WIN_DROP,bottom:661.6};const startBottom=peak+headToBottom('success-down',0,sizeFor('success-down'),playerIndex);return {action:'success-down',elapsed:age,bottom:age>=11000/12?661.6:startBottom};}
+    if(correct){const peak=Math.max(248,contact-72);if(hitAge<WIN_FALL){const p=clamp(hitAge/WIN_RISE);return {action:'success-up',elapsed:300+hitAge,top:contact+(peak-contact)*(1-(1-p)*(1-p))};}const age=hitAge-WIN_FALL;if(age>=WIN_DROP)return {action:'idle',elapsed:age-WIN_DROP,bottom:661.6};const startBottom=peak+headToBottom('success-down',0,sizeFor('success-down'),playerIndex);const p=BirdSequences.successFallProgress(playerIndex,age);return {action:'success-down',elapsed:age,bottom:startBottom+(661.6-startBottom)*p};}
     // 缩放由动作资源配置统一提供，撞箱高度只由头部锚点决定。
     if(hitAge<MISS_HOLD)return {action:'fail-up',elapsed:499,top:contact};
     const age=Math.max(0,hitAge-MISS_HOLD);if(age+1e-7>=1000)return {action:'sad-idle',elapsed:Math.max(0,age-1000),bottom:662.234375};
@@ -5008,9 +5008,11 @@ const Game = {
           action = correct ? 'success-down' : 'fail-down';
           elapsed = now - this.fallAt;
           const fallStart = correct ? 345.96 : 563.5;
-          const end = correct ? 662.6 : 663.6;
-          // 成功下落前 11 帧保持原位、最后一帧到目标点；失败首帧到目标点。
-          bottom = correct && elapsed < 11000/12 ? fallStart : end;
+          const end = correct ? 661.6 : 663.6;
+          // 胜利下落按角色节奏平滑移动，失败动作沿用既有落点。
+          const p = correct ? BirdSequences.successFallProgress(i, elapsed) : 1;
+          bottom = fallStart + (end - fallStart) * p;
+          if (correct && elapsed >= 1000) { action = 'idle'; elapsed -= 1000; }
         }
       }
       const image = BirdSequences.frame(action, elapsed, action === 'idle' || action === 'sad-idle', i);
