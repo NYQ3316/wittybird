@@ -70,7 +70,8 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 #stage.quiz-active #bottomBar{background-image:url('assets/shared/ui/question/v2-deck.png')}
 #stage.quiz-active .scoreTag{background-image:url('assets/shared/ui/question/v2-score.png')}
 /* PAGE-07 木箱、碎片与答案面采用独立图层；文字与题库图片保留原色。 */
-#wonderPieces,#wonderAnswers,#wonderMarks{position:absolute;inset:0;width:1280px;height:720px;pointer-events:none}
+#wonderPieces,#wonderAnswers,#wonderMarks,#streakBack,#streakFront{position:absolute;inset:0;width:1280px;height:720px;pointer-events:none}
+#stage.quiz-active .comboTag,#stage.quiz-active .sprintTag{display:none!important}
 #stage.quiz-active .block.wonder-ready{background-image:none;padding:12px 20px}
 #stage.quiz-active .block.wonder-ready.hit,#stage.quiz-active .block.wonder-ready.miss{background-image:none;animation:none}
 #stage.quiz-active .block.wonder-ready.hit{visibility:hidden!important}
@@ -407,6 +408,7 @@ body.touch.portrait #rotateHint{display:flex}
   <canvas id="scene" width="1280" height="720"></canvas>
   <div id="flash"></div>
   <div id="ui">
+    <canvas id="streakBack" width="1280" height="720" aria-hidden="true"></canvas>
     <div id="questionBar">
       <div id="qRound"></div><div id="qSubject"></div><div id="qType"></div>
       <div id="quizWindow"><div id="quizPaper"><div id="qStem"></div><div id="qStemImage" hidden></div></div><div id="timeTrack"><div id="timeFill"></div></div></div>
@@ -429,6 +431,7 @@ body.touch.portrait #rotateHint{display:flex}
     <div id="scoreLayer"></div>
     <div id="keyLayer"></div>
     <div id="floatLayer"></div>
+    <canvas id="streakFront" width="1280" height="720" aria-hidden="true"></canvas>
   </div>
 
   <div id="menu" class="overlay" data-lake>
@@ -474,6 +477,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/game-audio.js?v=1.149"></script>
 <script src="./ui/page06-selection.js?v=1.96"></script>
 <script src="./ui/bird-sequences.js?v=1.144"></script>
+<script src="./ui/page07-streak.js?v=1"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
 <script>
 /* ============================================================
@@ -1746,7 +1750,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.149',         // PAGE-07 V1.6 收题及音效
+  VERSION: '1.150',         // PAGE-07 V5.1 连胜与托护
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -3148,12 +3152,12 @@ const Wonder = (() => {
     const n=Math.min(11,Math.floor(Math.max(0,elapsed)*24/1000));return size*(1-(heads[action]?.[n]||0)/256);
   }
   // 碰箱前轨迹完全一致；以每帧呆毛根与头壳交界为接触锚点。
-  function birdPose(contact,jumpAge,hitAge,correct,playerIndex=0) {
+  function birdPose(contact,jumpAge,hitAge,correct,playerIndex=0,extraHold=0) {
     const sizeFor=action=>162.4*(BirdSequences.scale?.(playerIndex,action)??1);
     // 待机脚底约在源画布 255，起跳首帧与成功下落末帧触及 256；对齐可见脚底而非画布底。
     const ground=661.6-162.4/256;
     if(hitAge==null||hitAge<0){const t=clamp(jumpAge/IMPACT),start=ground-headToBottom('success-up',0,sizeFor('success-up'),playerIndex);return {action:'success-up',elapsed:300*t,top:start+(contact-start)*(t*(1.15-.15*t))};}
-    if(correct){const peak=Math.max(248,contact-72);if(hitAge<WIN_FALL){const p=clamp(hitAge/WIN_RISE);return {action:'success-up',elapsed:300+hitAge,top:contact+(peak-contact)*(1-(1-p)*(1-p))};}const age=hitAge-WIN_FALL;if(age>=WIN_DROP)return {action:'idle',elapsed:age-WIN_DROP,bottom:661.6};const startBottom=peak+headToBottom('success-down',0,sizeFor('success-down'),playerIndex);const p=BirdSequences.successFallProgress(playerIndex,age);return {action:'success-down',elapsed:age,bottom:startBottom+(661.6-startBottom)*p};}
+    if(correct){const peak=Math.max(248,contact-72);if(hitAge<WIN_FALL+extraHold){const p=clamp(hitAge/WIN_RISE);return {action:'success-up',elapsed:300+hitAge,top:contact+(peak-contact)*(1-(1-p)*(1-p))};}const age=hitAge-WIN_FALL-extraHold;if(age>=WIN_DROP)return {action:'idle',elapsed:age-WIN_DROP,bottom:661.6};const startBottom=peak+headToBottom('success-down',0,sizeFor('success-down'),playerIndex);const p=BirdSequences.successFallProgress(playerIndex,age);return {action:'success-down',elapsed:age,bottom:startBottom+(661.6-startBottom)*p};}
     // 缩放由动作资源配置统一提供，撞箱高度只由头部锚点决定。
     if(hitAge<MISS_HOLD)return {action:'fail-up',elapsed:499,top:contact};
     const age=Math.max(0,hitAge-MISS_HOLD);if(age+1e-7>=1000)return {action:'sad-idle',elapsed:Math.max(0,age-1000),bottom:662.234375};
@@ -3165,7 +3169,7 @@ const Wonder = (() => {
   }
   function displayBird(game,i,now) {
     const el=game.blocks[i]?.el;if(!el||!game.answered[i])return null;
-    const hit=effects.get(i),p=birdPose(el.offsetTop+el.offsetHeight,now-game.jumpAt[i],hit?now-hit.at:null,hit?.correct,i);
+    const hit=effects.get(i),p=birdPose(el.offsetTop+el.offsetHeight,now-game.jumpAt[i],hit?now-hit.at:null,hit?.correct,i,Page07Streak.extraHold(i,WIN_FALL));
     return {...p,bottom:p.bottom??p.top+headToBottom(p.action,p.elapsed,162.4*(BirdSequences.scale?.(i,p.action) ?? 1),i)};
   }
   function drawBird(ctx,img,x,y,size,game,i,now) {
@@ -3465,7 +3469,7 @@ const Game = {
     $('ui').style.visibility = 'hidden';
     $('menu').style.display = 'none';
     $('result').style.display = 'none';
-    try { await Promise.all([BirdSequences.loadOpening(P), loadQuizFont(), loadGameplayBackground(), ...(mode === QUIZ_MODE ? [Wonder.load()] : [])]); }
+    try { await Promise.all([BirdSequences.loadOpening(P), loadQuizFont(), loadGameplayBackground(), ...(mode === QUIZ_MODE ? [Wonder.load(), Page07Streak.load()] : [])]); }
     catch (error) {
       if (this._startId === startId) {
         $('ui').style.visibility = '';
@@ -3580,6 +3584,7 @@ const Game = {
     scoreLayer.innerHTML = ''; keyLayer.innerHTML = '';
     this.correctGot = Array(this.P).fill(0);
     this.combo = Array(this.P).fill(0);       // 1.1：连对计数每局归零
+    Page07Streak.reset(this.P);
     this.jumpAt = Array(this.P).fill(-9999);
     this.moods = Array(this.P).fill('idle');
     // 每席独立保留上一次作答结果，未作答和换题不清除失落待机。
@@ -3793,6 +3798,7 @@ const Game = {
   /* ---------- 进入下一轮 ---------- */
   nextRound() {
     Wonder.clear();
+    Page07Streak.nextRound(this.P);
     this.stopQuestionVoice();
     // 编排 V1.0：换题清除收题挂签与开题音乐残留（合匣态画面由 beginQuestionReveal 恢复）
     // 注意：closeCueShown 在此不清除——S16 播放期间 state 仍为 SETTLE，重置会让 tick 立即重入挂签链跳题；
@@ -4357,6 +4363,7 @@ const Game = {
       try { ReviewStore.create(localStorage).collect({player:idx+1, question:this.q.id, source:'quiz', options:[this.blocks[idx].val], outcome:'wrong'}); }
       catch (error) { console.error('错题保存失败', error); this.showReviewStorageWarning(); }
     }
+    const streakBefore = {n:this.combo[idx] || 0, nextSprint:this.isSprint(this.correctGot[idx] + 1)};
     let delta, cm = 1, sm = 1;
     if (correct) {
       this.combo[idx] = (this.combo[idx] || 0) + 1;   // 连对 +1
@@ -4404,7 +4411,10 @@ const Game = {
     mark.src = GameAssets.question('quiz-mark-' + (correct ? 'correct' : 'wrong'));
     mark.alt = '';
     b.el.appendChild(mark);
-    if (this.gameMode === QUIZ_MODE) Wonder.start(this, idx, correct, mark);
+    if (this.gameMode === QUIZ_MODE) {
+      Wonder.start(this, idx, correct, mark);
+      Page07Streak.answer(this, idx, correct, streakBefore, delta, cm, sm);
+    }
     this.gameTimeout(() => mark.remove(), 360);
     // 只有开盒才喷出彩纸；撞错保留硬盒，不播放庆祝粒子
     // 原型不叠加彩纸，保留砖面及瞬时判定符号。
@@ -4415,7 +4425,7 @@ const Game = {
     ft.style.top = '594px';   // 飘分靠近该玩家的积分牌
     ft.textContent = (delta > 0 ? '+' : '') + delta;
     // 积分飘字略晚于撞击，避免与判定符号同时抢视线。
-    this.gameTimeout(() => {
+    if (this.gameMode !== QUIZ_MODE) this.gameTimeout(() => {
       if (this.blocks[idx] !== b || !['DROP', 'SETTLE'].includes(this.state)) return;
       floatLayer.appendChild(ft);
       // 按逻辑像素测宽，不受舞台缩放影响；随机选侧并远离角色中心。
@@ -4471,7 +4481,7 @@ const Game = {
     // 结果阅读与每位玩家独立动作并行；未作答不参与等待。
     if (this.gameMode === QUIZ_MODE) {
       const landings = this.jumpAt.flatMap((at, i) => this.answered[i]
-        ? [at + Wonder.landingMs(this.blocks[i].isCorrect)] : []);
+        ? [at + Wonder.landingMs(this.blocks[i].isCorrect) + (this.blocks[i].isCorrect ? Page07Streak.extraHold(i, 2800-1000/30-1000) : 0)] : []);
       this.fallAt = null;
       this.fallEnd = Math.max(this.phaseStart + 3000, ...landings);
     } else {
@@ -4532,7 +4542,7 @@ const Game = {
       $('result').style.display = 'none';
       const frame = $('quizSettlement');
       frame.hidden = false;
-      frame.src = './ui/quiz-settlement.html?v=1.149';
+      frame.src = './ui/quiz-settlement.html?v=1.150';
       return;
     }
     this.startFinale(order);
@@ -4932,7 +4942,8 @@ const Game = {
       const waitImpact = () => {
         if (this.round !== round || this.state !== 'SETTLE') return;
         const pending = this.answered.some((answered, i) => answered &&
-          (!this.blocks[i].impactDone || this.gameNow() < Wonder.feedbackEnd(this, i)));
+          (!this.blocks[i].impactDone || this.gameNow() < Math.max(Wonder.feedbackEnd(this, i), Page07Streak.endAt(i),
+            this.jumpAt[i] + Wonder.landingMs(this.blocks[i].isCorrect) + (this.blocks[i].isCorrect ? Page07Streak.extraHold(i, 2800-1000/30-1000) : 0))));
         // 兜底最多再等 5 秒，素材异常时不把整局卡在挂签上。
         if (pending && waited < 100) { waited++; this.gameTimeout(waitImpact, 50); return; }
         startClose();
@@ -4945,6 +4956,7 @@ const Game = {
   renderScene(now) {
     // 独立透明角色层夹在题板与答案之间；结算等状态仍使用原场景画布。
     birdCtx.clearRect(0, 0, CFG.W, CFG.H);
+    Page07Streak.clear();
     const c = ctx;
     // 1.2 冠军表演期间接管整个画面：结算页此时是 dimmed（透明但占位），看到的正是这一层
     if (this.finale) { this.drawFinale(now); return; }
@@ -5067,7 +5079,13 @@ const Game = {
         ctx = birdCtx;
         try {
           birdCtx.globalAlpha = a;
-          for (let i=0;i<this.P;i++) this.drawAnimal(i, now);
+          const streakLanes = Page07Streak.frame(this, now);
+          for (let i=0;i<this.P;i++) {
+            Page07Streak.drawSeat(streakLanes,i,false);
+            this.drawAnimal(i, now);
+            Page07Streak.drawSeat(streakLanes,i,true);
+          }
+          Page07Streak.finish(streakLanes);
         } finally {
           birdCtx.globalAlpha = 1;
           ctx = previous;

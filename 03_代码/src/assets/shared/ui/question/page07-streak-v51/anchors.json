@@ -1,0 +1,1249 @@
+{
+  "sourceSize": [
+    256,
+    256
+  ],
+  "alphaThresholdExclusive": 90,
+  "range": "[top, bottomExclusive)",
+  "trim": {
+    "0_success-down_0": [
+      31,
+      216
+    ],
+    "0_success-down_1": [
+      31,
+      216
+    ],
+    "0_success-down_2": [
+      30,
+      215
+    ],
+    "0_success-down_3": [
+      29,
+      215
+    ],
+    "0_success-down_4": [
+      28,
+      214
+    ],
+    "0_success-down_5": [
+      26,
+      213
+    ],
+    "0_success-down_6": [
+      25,
+      213
+    ],
+    "0_success-down_7": [
+      22,
+      212
+    ],
+    "0_success-down_8": [
+      20,
+      211
+    ],
+    "0_success-down_9": [
+      17,
+      212
+    ],
+    "0_success-down_10": [
+      13,
+      214
+    ],
+    "0_success-down_11": [
+      10,
+      216
+    ],
+    "0_success-down_12": [
+      6,
+      215
+    ],
+    "0_success-down_13": [
+      5,
+      213
+    ],
+    "0_success-down_14": [
+      4,
+      207
+    ],
+    "0_success-down_15": [
+      4,
+      206
+    ],
+    "0_success-down_16": [
+      4,
+      208
+    ],
+    "0_success-down_17": [
+      7,
+      211
+    ],
+    "0_success-down_18": [
+      16,
+      225
+    ],
+    "0_success-down_19": [
+      28,
+      247
+    ],
+    "0_success-down_20": [
+      48,
+      255
+    ],
+    "0_success-down_21": [
+      55,
+      255
+    ],
+    "0_success-down_22": [
+      56,
+      255
+    ],
+    "0_success-down_23": [
+      53,
+      255
+    ],
+    "0_success-up_0": [
+      3,
+      256
+    ],
+    "0_success-up_1": [
+      2,
+      256
+    ],
+    "0_success-up_2": [
+      6,
+      256
+    ],
+    "0_success-up_3": [
+      16,
+      255
+    ],
+    "0_success-up_4": [
+      17,
+      253
+    ],
+    "0_success-up_5": [
+      16,
+      250
+    ],
+    "0_success-up_6": [
+      15,
+      248
+    ],
+    "1_success-down_0": [
+      24,
+      219
+    ],
+    "1_success-down_1": [
+      21,
+      215
+    ],
+    "1_success-down_2": [
+      14,
+      208
+    ],
+    "1_success-down_3": [
+      6,
+      200
+    ],
+    "1_success-down_4": [
+      3,
+      195
+    ],
+    "1_success-down_5": [
+      6,
+      199
+    ],
+    "1_success-down_6": [
+      9,
+      203
+    ],
+    "1_success-down_7": [
+      14,
+      210
+    ],
+    "1_success-down_8": [
+      22,
+      222
+    ],
+    "1_success-down_9": [
+      34,
+      235
+    ],
+    "1_success-down_10": [
+      42,
+      245
+    ],
+    "1_success-down_11": [
+      54,
+      256
+    ],
+    "1_success-down_12": [
+      54,
+      256
+    ],
+    "1_success-down_13": [
+      49,
+      256
+    ],
+    "1_success-down_14": [
+      49,
+      256
+    ],
+    "1_success-down_15": [
+      51,
+      256
+    ],
+    "1_success-down_16": [
+      56,
+      256
+    ],
+    "1_success-down_17": [
+      61,
+      256
+    ],
+    "1_success-down_18": [
+      62,
+      256
+    ],
+    "1_success-down_19": [
+      62,
+      256
+    ],
+    "1_success-down_20": [
+      55,
+      255
+    ],
+    "1_success-down_21": [
+      41,
+      256
+    ],
+    "1_success-down_22": [
+      41,
+      256
+    ],
+    "1_success-down_23": [
+      41,
+      256
+    ],
+    "1_success-up_0": [
+      32,
+      255
+    ],
+    "1_success-up_1": [
+      28,
+      254
+    ],
+    "1_success-up_2": [
+      18,
+      249
+    ],
+    "1_success-up_3": [
+      10,
+      242
+    ],
+    "1_success-up_4": [
+      6,
+      238
+    ],
+    "1_success-up_5": [
+      13,
+      240
+    ],
+    "1_success-up_6": [
+      12,
+      239
+    ],
+    "2_success-down_0": [
+      6,
+      195
+    ],
+    "2_success-down_1": [
+      4,
+      193
+    ],
+    "2_success-down_2": [
+      4,
+      193
+    ],
+    "2_success-down_3": [
+      6,
+      195
+    ],
+    "2_success-down_4": [
+      10,
+      198
+    ],
+    "2_success-down_5": [
+      13,
+      201
+    ],
+    "2_success-down_6": [
+      17,
+      206
+    ],
+    "2_success-down_7": [
+      25,
+      213
+    ],
+    "2_success-down_8": [
+      35,
+      220
+    ],
+    "2_success-down_9": [
+      43,
+      227
+    ],
+    "2_success-down_10": [
+      50,
+      234
+    ],
+    "2_success-down_11": [
+      60,
+      246
+    ],
+    "2_success-down_12": [
+      65,
+      253
+    ],
+    "2_success-down_13": [
+      72,
+      255
+    ],
+    "2_success-down_14": [
+      69,
+      255
+    ],
+    "2_success-down_15": [
+      65,
+      255
+    ],
+    "2_success-down_16": [
+      66,
+      255
+    ],
+    "2_success-down_17": [
+      69,
+      255
+    ],
+    "2_success-down_18": [
+      71,
+      255
+    ],
+    "2_success-down_19": [
+      71,
+      255
+    ],
+    "2_success-down_20": [
+      70,
+      255
+    ],
+    "2_success-down_21": [
+      69,
+      255
+    ],
+    "2_success-down_22": [
+      66,
+      255
+    ],
+    "2_success-down_23": [
+      66,
+      255
+    ],
+    "2_success-up_0": [
+      70,
+      254
+    ],
+    "2_success-up_1": [
+      19,
+      217
+    ],
+    "2_success-up_2": [
+      20,
+      214
+    ],
+    "2_success-up_3": [
+      21,
+      215
+    ],
+    "2_success-up_4": [
+      21,
+      215
+    ],
+    "2_success-up_5": [
+      21,
+      216
+    ],
+    "2_success-up_6": [
+      21,
+      216
+    ],
+    "3_success-down_0": [
+      8,
+      193
+    ],
+    "3_success-down_1": [
+      8,
+      193
+    ],
+    "3_success-down_2": [
+      4,
+      193
+    ],
+    "3_success-down_3": [
+      3,
+      194
+    ],
+    "3_success-down_4": [
+      4,
+      199
+    ],
+    "3_success-down_5": [
+      8,
+      205
+    ],
+    "3_success-down_6": [
+      12,
+      209
+    ],
+    "3_success-down_7": [
+      21,
+      218
+    ],
+    "3_success-down_8": [
+      30,
+      228
+    ],
+    "3_success-down_9": [
+      39,
+      238
+    ],
+    "3_success-down_10": [
+      45,
+      245
+    ],
+    "3_success-down_11": [
+      55,
+      255
+    ],
+    "3_success-down_12": [
+      61,
+      256
+    ],
+    "3_success-down_13": [
+      69,
+      256
+    ],
+    "3_success-down_14": [
+      73,
+      255
+    ],
+    "3_success-down_15": [
+      78,
+      255
+    ],
+    "3_success-down_16": [
+      80,
+      255
+    ],
+    "3_success-down_17": [
+      78,
+      255
+    ],
+    "3_success-down_18": [
+      74,
+      255
+    ],
+    "3_success-down_19": [
+      68,
+      255
+    ],
+    "3_success-down_20": [
+      64,
+      255
+    ],
+    "3_success-down_21": [
+      61,
+      255
+    ],
+    "3_success-down_22": [
+      60,
+      255
+    ],
+    "3_success-down_23": [
+      60,
+      255
+    ],
+    "3_success-up_0": [
+      68,
+      254
+    ],
+    "3_success-up_1": [
+      65,
+      254
+    ],
+    "3_success-up_2": [
+      59,
+      253
+    ],
+    "3_success-up_3": [
+      49,
+      247
+    ],
+    "3_success-up_4": [
+      41,
+      240
+    ],
+    "3_success-up_5": [
+      37,
+      235
+    ],
+    "3_success-up_6": [
+      35,
+      233
+    ],
+    "0_success-up_7": [
+      13,
+      246
+    ],
+    "0_success-up_8": [
+      9,
+      244
+    ],
+    "0_success-up_9": [
+      3,
+      241
+    ],
+    "0_success-up_10": [
+      2,
+      250
+    ],
+    "0_success-up_11": [
+      3,
+      256
+    ],
+    "0_fail-down-quiz_0": [
+      15,
+      215
+    ],
+    "0_fail-down-quiz_1": [
+      13,
+      214
+    ],
+    "0_fail-down-quiz_2": [
+      11,
+      212
+    ],
+    "0_fail-down-quiz_3": [
+      8,
+      211
+    ],
+    "0_fail-down-quiz_4": [
+      5,
+      211
+    ],
+    "0_fail-down-quiz_5": [
+      26,
+      233
+    ],
+    "0_fail-down-quiz_6": [
+      64,
+      253
+    ],
+    "0_fail-down-quiz_7": [
+      64,
+      253
+    ],
+    "0_fail-down-quiz_8": [
+      66,
+      253
+    ],
+    "0_fail-down-quiz_9": [
+      64,
+      253
+    ],
+    "0_fail-down-quiz_10": [
+      63,
+      253
+    ],
+    "0_fail-down-quiz_11": [
+      63,
+      253
+    ],
+    "0_fail-down-quiz_12": [
+      63,
+      253
+    ],
+    "0_fail-down-quiz_13": [
+      64,
+      253
+    ],
+    "0_fail-down-quiz_14": [
+      62,
+      253
+    ],
+    "0_fail-down-quiz_15": [
+      57,
+      252
+    ],
+    "0_fail-down-quiz_16": [
+      54,
+      253
+    ],
+    "0_fail-down-quiz_17": [
+      58,
+      253
+    ],
+    "0_fail-down-quiz_18": [
+      55,
+      253
+    ],
+    "0_fail-down-quiz_19": [
+      50,
+      253
+    ],
+    "0_fail-down-quiz_20": [
+      42,
+      252
+    ],
+    "0_fail-down-quiz_21": [
+      34,
+      252
+    ],
+    "0_fail-down-quiz_22": [
+      31,
+      252
+    ],
+    "0_fail-down-quiz_23": [
+      29,
+      252
+    ],
+    "1_success-up_7": [
+      10,
+      238
+    ],
+    "1_success-up_8": [
+      9,
+      238
+    ],
+    "1_success-up_9": [
+      9,
+      238
+    ],
+    "1_success-up_10": [
+      8,
+      238
+    ],
+    "1_success-up_11": [
+      6,
+      241
+    ],
+    "1_fail-down-quiz_0": [
+      5,
+      203
+    ],
+    "1_fail-down-quiz_1": [
+      21,
+      216
+    ],
+    "1_fail-down-quiz_2": [
+      46,
+      236
+    ],
+    "1_fail-down-quiz_3": [
+      64,
+      252
+    ],
+    "1_fail-down-quiz_4": [
+      60,
+      251
+    ],
+    "1_fail-down-quiz_5": [
+      60,
+      251
+    ],
+    "1_fail-down-quiz_6": [
+      60,
+      252
+    ],
+    "1_fail-down-quiz_7": [
+      60,
+      252
+    ],
+    "1_fail-down-quiz_8": [
+      60,
+      252
+    ],
+    "1_fail-down-quiz_9": [
+      60,
+      252
+    ],
+    "1_fail-down-quiz_10": [
+      59,
+      252
+    ],
+    "1_fail-down-quiz_11": [
+      57,
+      252
+    ],
+    "1_fail-down-quiz_12": [
+      55,
+      251
+    ],
+    "1_fail-down-quiz_13": [
+      53,
+      252
+    ],
+    "1_fail-down-quiz_14": [
+      52,
+      252
+    ],
+    "1_fail-down-quiz_15": [
+      52,
+      252
+    ],
+    "1_fail-down-quiz_16": [
+      57,
+      252
+    ],
+    "1_fail-down-quiz_17": [
+      62,
+      252
+    ],
+    "1_fail-down-quiz_18": [
+      64,
+      252
+    ],
+    "1_fail-down-quiz_19": [
+      61,
+      252
+    ],
+    "1_fail-down-quiz_20": [
+      53,
+      252
+    ],
+    "1_fail-down-quiz_21": [
+      48,
+      252
+    ],
+    "1_fail-down-quiz_22": [
+      43,
+      252
+    ],
+    "1_fail-down-quiz_23": [
+      44,
+      252
+    ],
+    "2_success-up_7": [
+      20,
+      216
+    ],
+    "2_success-up_8": [
+      20,
+      216
+    ],
+    "2_success-up_9": [
+      16,
+      213
+    ],
+    "2_success-up_10": [
+      14,
+      211
+    ],
+    "2_success-up_11": [
+      11,
+      208
+    ],
+    "2_success-up_12": [
+      11,
+      208
+    ],
+    "2_success-up_13": [
+      6,
+      203
+    ],
+    "2_success-up_14": [
+      5,
+      201
+    ],
+    "2_success-up_15": [
+      3,
+      200
+    ],
+    "2_success-up_16": [
+      3,
+      200
+    ],
+    "2_success-up_17": [
+      3,
+      197
+    ],
+    "2_success-up_18": [
+      3,
+      196
+    ],
+    "2_success-up_19": [
+      3,
+      195
+    ],
+    "2_success-up_20": [
+      3,
+      195
+    ],
+    "2_success-up_21": [
+      3,
+      195
+    ],
+    "2_success-up_22": [
+      4,
+      194
+    ],
+    "2_success-up_23": [
+      4,
+      194
+    ],
+    "2_fail-down-quiz_0": [
+      4,
+      172
+    ],
+    "2_fail-down-quiz_1": [
+      88,
+      235
+    ],
+    "2_fail-down-quiz_2": [
+      110,
+      249
+    ],
+    "2_fail-down-quiz_3": [
+      110,
+      252
+    ],
+    "2_fail-down-quiz_4": [
+      110,
+      252
+    ],
+    "2_fail-down-quiz_5": [
+      108,
+      252
+    ],
+    "2_fail-down-quiz_6": [
+      107,
+      252
+    ],
+    "2_fail-down-quiz_7": [
+      106,
+      252
+    ],
+    "2_fail-down-quiz_8": [
+      105,
+      253
+    ],
+    "2_fail-down-quiz_9": [
+      104,
+      253
+    ],
+    "2_fail-down-quiz_10": [
+      103,
+      252
+    ],
+    "2_fail-down-quiz_11": [
+      102,
+      252
+    ],
+    "2_fail-down-quiz_12": [
+      98,
+      253
+    ],
+    "2_fail-down-quiz_13": [
+      97,
+      252
+    ],
+    "2_fail-down-quiz_14": [
+      94,
+      252
+    ],
+    "2_fail-down-quiz_15": [
+      90,
+      252
+    ],
+    "2_fail-down-quiz_16": [
+      88,
+      252
+    ],
+    "2_fail-down-quiz_17": [
+      84,
+      252
+    ],
+    "2_fail-down-quiz_18": [
+      82,
+      252
+    ],
+    "2_fail-down-quiz_19": [
+      80,
+      252
+    ],
+    "2_fail-down-quiz_20": [
+      79,
+      252
+    ],
+    "2_fail-down-quiz_21": [
+      76,
+      252
+    ],
+    "2_fail-down-quiz_22": [
+      75,
+      252
+    ],
+    "2_fail-down-quiz_23": [
+      74,
+      252
+    ],
+    "3_success-up_7": [
+      34,
+      232
+    ],
+    "3_success-up_8": [
+      33,
+      230
+    ],
+    "3_success-up_9": [
+      33,
+      224
+    ],
+    "3_success-up_10": [
+      34,
+      221
+    ],
+    "3_success-up_11": [
+      34,
+      221
+    ],
+    "3_success-up_12": [
+      37,
+      222
+    ],
+    "3_success-up_13": [
+      39,
+      224
+    ],
+    "3_success-up_14": [
+      40,
+      227
+    ],
+    "3_success-up_15": [
+      41,
+      234
+    ],
+    "3_success-up_16": [
+      39,
+      235
+    ],
+    "3_success-up_17": [
+      30,
+      228
+    ],
+    "3_success-up_18": [
+      7,
+      200
+    ],
+    "3_success-up_19": [
+      3,
+      191
+    ],
+    "3_success-up_20": [
+      3,
+      189
+    ],
+    "3_success-up_21": [
+      4,
+      189
+    ],
+    "3_success-up_22": [
+      4,
+      189
+    ],
+    "3_success-up_23": [
+      4,
+      189
+    ],
+    "3_fail-down-quiz_0": [
+      8,
+      240
+    ],
+    "3_fail-down-quiz_1": [
+      8,
+      240
+    ],
+    "3_fail-down-quiz_2": [
+      9,
+      239
+    ],
+    "3_fail-down-quiz_3": [
+      27,
+      246
+    ],
+    "3_fail-down-quiz_4": [
+      45,
+      253
+    ],
+    "3_fail-down-quiz_5": [
+      45,
+      253
+    ],
+    "3_fail-down-quiz_6": [
+      45,
+      253
+    ],
+    "3_fail-down-quiz_7": [
+      46,
+      253
+    ],
+    "3_fail-down-quiz_8": [
+      46,
+      253
+    ],
+    "3_fail-down-quiz_9": [
+      46,
+      253
+    ],
+    "3_fail-down-quiz_10": [
+      46,
+      252
+    ],
+    "3_fail-down-quiz_11": [
+      47,
+      253
+    ],
+    "3_fail-down-quiz_12": [
+      51,
+      252
+    ],
+    "3_fail-down-quiz_13": [
+      52,
+      252
+    ],
+    "3_fail-down-quiz_14": [
+      54,
+      252
+    ],
+    "3_fail-down-quiz_15": [
+      57,
+      251
+    ],
+    "3_fail-down-quiz_16": [
+      56,
+      251
+    ],
+    "3_fail-down-quiz_17": [
+      52,
+      251
+    ],
+    "3_fail-down-quiz_18": [
+      42,
+      251
+    ],
+    "3_fail-down-quiz_19": [
+      37,
+      251
+    ],
+    "3_fail-down-quiz_20": [
+      24,
+      251
+    ],
+    "3_fail-down-quiz_21": [
+      15,
+      251
+    ],
+    "3_fail-down-quiz_22": [
+      7,
+      251
+    ],
+    "3_fail-down-quiz_23": [
+      5,
+      251
+    ]
+  },
+  "leleEarCenters": {
+    "7": [
+      [
+        64,
+        99.0
+      ],
+      [
+        190,
+        99.0
+      ]
+    ],
+    "8": [
+      [
+        64,
+        99.0
+      ],
+      [
+        190,
+        99.0
+      ]
+    ],
+    "9": [
+      [
+        64,
+        98.5
+      ],
+      [
+        190,
+        98.0
+      ]
+    ],
+    "10": [
+      [
+        64,
+        98.0
+      ],
+      [
+        190,
+        98.0
+      ]
+    ],
+    "11": [
+      [
+        64,
+        99.0
+      ],
+      [
+        190,
+        98.5
+      ]
+    ],
+    "12": [
+      [
+        64,
+        100.0
+      ],
+      [
+        190,
+        100.5
+      ]
+    ],
+    "13": [
+      [
+        63,
+        103.0
+      ],
+      [
+        190,
+        103.0
+      ]
+    ],
+    "14": [
+      [
+        63,
+        106.5
+      ],
+      [
+        191,
+        107.5
+      ]
+    ],
+    "15": [
+      [
+        63,
+        109.5
+      ],
+      [
+        192,
+        108.5
+      ]
+    ],
+    "16": [
+      [
+        63,
+        107.0
+      ],
+      [
+        193,
+        107.5
+      ]
+    ],
+    "17": [
+      [
+        63,
+        97.5
+      ],
+      [
+        193,
+        99.0
+      ]
+    ],
+    "18": [
+      [
+        64,
+        75.0
+      ],
+      [
+        193,
+        76.0
+      ]
+    ],
+    "19": [
+      [
+        63,
+        93.0
+      ],
+      [
+        193,
+        69.5
+      ]
+    ],
+    "20": [
+      [
+        63,
+        92.5
+      ],
+      [
+        192,
+        68.0
+      ]
+    ],
+    "21": [
+      [
+        63,
+        92.5
+      ],
+      [
+        191,
+        68.0
+      ]
+    ],
+    "22": [
+      [
+        63,
+        92.5
+      ],
+      [
+        191,
+        68.5
+      ]
+    ],
+    "23": [
+      [
+        62,
+        92.5
+      ],
+      [
+        191,
+        68.0
+      ]
+    ]
+  },
+  "pipiBeak": {
+    "11": [
+      126,
+      104
+    ],
+    "other": [
+      128,
+      92
+    ]
+  },
+  "plumeRootOffset": 17
+}

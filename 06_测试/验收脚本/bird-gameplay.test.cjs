@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const runInNewContext = vm.runInNewContext;
-vm.runInNewContext = (code, context = {}, ...args) => runInNewContext(code, {GameAudio:{effect(){},track(){},pause(){},resume(){},leave(){}}, ...context}, ...args);
+vm.runInNewContext = (code, context = {}, ...args) => runInNewContext(code, {GameAudio:{effect(){},track(){},pause(){},resume(){},leave(){}}, Page07Streak:{load:async()=>{},reset(){},nextRound(){},answer(){},extraHold(){return 0},endAt(){return 0},clear(){},frame(){return null},drawSeat(){},finish(){}}, ...context}, ...args);
 const source = fs.readFileSync(path.resolve(__dirname, '../../03_代码/src/index.html'), 'utf8');
 
 test('PAGE-07 V1.6 三态判定、素材和局内时钟动效', () => {
@@ -454,6 +454,24 @@ test('最后时刻起跳在到时后仍完成撞击计分',()=>{
   assert.deepEqual(h.calls,[[1,false]]); assert.equal(g.blocks[1].impactDone,true);
   g.onJump(1,16001); assert.equal(h.timers.length,1);
 });
+test('截止前起跳、截止后撞击并追加定格时，收题等待角色落地',()=>{
+  let now=10000,hold=0,closed=false;const timers=[];
+  const nodes={};const node=id=>nodes[id]||=( {style:{},hidden:false,classList:{remove(){}},setAttribute(){}} );
+  const ctx={ $:node, CloseCue:{judge:()=> 'perfect',show:()=>({}),render(){}},
+    GameAudio:{effect(){}}, Wonder:{feedbackEnd:()=>0,landingMs:()=>2800},
+    Page07Streak:{endAt:()=>0,extraHold:()=>hold} };
+  const show=vm.runInNewContext(`({${method('showCloseCue')}})`,ctx).showCloseCue;
+  const g={round:1,state:'SETTLE',correctPos:[0],answered:[true],jumpAt:[9990],blocks:[{impactDone:false,isCorrect:true}],
+    gameNow:()=>now,gameTimeout(fn,ms){timers.push({fn,ms})},nextRound(){closed=true}};
+  show.call(g);const initial=timers.shift();assert.equal(initial.ms,800);
+  // 模拟到时之后撞击，演出时长变化使额外定格在撞击后才可知。
+  now=10800;g.blocks[0].impactDone=true;hold=700;initial.fn();
+  assert.equal(node('blocks').style.visibility,undefined);
+  now=13450;timers.shift().fn();assert.equal(node('blocks').style.visibility,undefined);
+  now=13490;timers.shift().fn();assert.equal(node('blocks').style.visibility,'hidden');
+  timers.shift().fn();timers.shift().fn();assert.equal(closed,true);
+});
+
 test('正确位全部撞击后提前结束，迟起跳表演与阅读并行',()=>{
   const h=create(),g=h.game; g.onJump(0,10000); g.onJump(2,11000);
   assert.equal(h.timers[0].ms,300); assert.equal(h.timers[1].ms,300);

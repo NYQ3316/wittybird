@@ -1,0 +1,86 @@
+// PAGE-07 V5.1：宿主适配；状态只在真实撞击事件更新。
+const Page07Streak = (() => {
+  const root = './assets/shared/ui/question/page07-streak-v51/';
+  let pendingLoad, back, bird, front, anchors, history = [], events = [];
+  async function load() {
+    if (!pendingLoad) pendingLoad = (async () => {
+      const [module, manifest, data] = await Promise.all([
+        import(new URL(root + 'fx-reference.mjs', document.baseURI).href),
+        fetch(root + 'manifest.json').then(r => { if (!r.ok) throw Error('连胜素材清单加载失败'); return r.json(); }),
+        fetch(root + 'anchors.json').then(r => { if (!r.ok) throw Error('连胜锚点加载失败'); return r.json(); })
+      ]);
+      anchors = data;
+      const cache = new Map(), images = {};
+      await Promise.all(Object.entries(manifest.images).map(async ([key, item]) => {
+        if (!cache.has(item.path)) cache.set(item.path, new Promise((resolve, reject) => {
+          const im = new Image(); im.onload = () => resolve(im); im.onerror = () => reject(Error('连胜素材加载失败：' + item.path)); im.src = root + item.path;
+        }));
+        images[key] = await cache.get(item.path);
+      }));
+      back = module.createPage07FX(document.getElementById('streakBack').getContext('2d'), images, anchors);
+      bird = module.createPage07FX(document.getElementById('birdLayer').getContext('2d'), images, anchors);
+      front = module.createPage07FX(document.getElementById('streakFront').getContext('2d'), images, anchors);
+    })().catch(error => { pendingLoad = null; throw error; });
+    return pendingLoad;
+  }
+  function reset(count) { history = Array.from({length:count}, () => false); events = Array(count).fill(null); }
+  function nextRound(count) { events = Array(count).fill(null); }
+  function answer(game, i, correct, before, delta, cm, sm) {
+    if (events[i]) return; // 同一题同一席只消费一次。
+    const encouraged = correct && !!history[i];
+    history[i] = !correct;
+    const after = {n:game.combo[i], nextSprint:game.isSprint(game.correctGot[i] + 1)};
+    events[i] = {before, after, correct, delta, cm, sm, encouraged, at:game.jumpAt[i] + Wonder.impactMs,
+      lv:correct && [2,3,5,8].includes(after.n) ? after.n : 0};
+  }
+  // 原定格足够长时不改变时序；若后续演出变长，只延长胜利定格。
+  function extraHold(i, fallAfterImpact) {
+    const event=events[i];
+    const performanceEnd=event?.correct && event.lv ? 200 + 1000 : 0;
+    return Math.max(0,performanceEnd-fallAfterImpact);
+  }
+  function endAt(i) {
+    const e=events[i];
+    if (!e) return 0;
+    return e.at + (e.correct ? Math.max(e.lv ? 1200 : 0, e.encouraged ? 1315 : 0, e.lv ? 1285 : 895) : 1937);
+  }
+  function lanes(game, now) {
+    return Array.from({length:game.P}, (_, i) => {
+      const event = events[i], state = {n:game.combo[i] || 0, nextSprint:game.isSprint(game.correctGot[i] + 1)};
+      const pose = game.answered[i] ? Wonder.displayBird(game,i,now) : null;
+      const action = pose?.action || 'idle', elapsed = pose?.elapsed || 0;
+      const count = action === 'success-up' && i >= 2 ? 24 : action === 'success-up' ? 12 : 24;
+      const n = Math.min(count-1, Math.floor(Math.max(0,elapsed)*24/1000));
+      const size = 162.4 * (BirdSequences.scale?.(i,action) ?? 1) * 1.5;
+      const y = ((pose?.bottom ?? 661.6) * 1.5) - size/2;
+      const key = `${i}_${action}_${n}`;
+      return {i, x:game.playerX(i)*1.5, hit:!!event, active:!!event && now>=event.at,
+        ms:event ? now-event.at : -1e9, supportMs:event ? now-event.at + 1000/30 : -1e9, effectMs:event ? now-event.at - (200-200/3) : -1e9,
+        // 仅用于已起跳席位的通道预留；计分与可见反馈仍在真实撞击时发生。
+        zoneAge:game.answered[i] ? now-game.jumpAt[i] : -1,
+        zoneN:game.answered[i] && game.blocks?.[i]?.isCorrect ? (event ? event.after.n : (game.combo[i] || 0)+1) : 0,
+        before:event?.before || state, after:event?.after || state, st:event && now>=event.at ? event.after : event?.before || state,
+        correct:event?.correct || false, lv:event?.lv || 0, delta:event?.delta || 0,
+        cm:event?.cm || 1, sm:event?.sm || 1, encouraged:event?.encouraged || false,
+        b:{action,n,key,size,y}};
+    });
+  }
+  function clear() {
+    for (const id of ['streakBack','streakFront']) document.getElementById(id).getContext('2d').clearRect(0,0,1280,720);
+  }
+  function frame(game, now) {
+    if (!back || game.gameMode !== QUIZ_MODE || !['REVEAL','DROP','SETTLE'].includes(game.state)) return null;
+    const arr=lanes(game,now), c=document.getElementById('streakBack').getContext('2d');
+    c.save(); c.scale(2/3,2/3); back.background(arr); c.restore();
+    return arr;
+  }
+  function drawSeat(arr,i,frontSide) {
+    if (!arr || !anchors?.trim[arr[i].b.key]) return;
+    const c=document.getElementById('birdLayer').getContext('2d'); c.save(); c.scale(2/3,2/3); bird.seat(arr,i,frontSide); c.restore();
+  }
+  function finish(arr) {
+    if (!arr) return;
+    const c=document.getElementById('streakFront').getContext('2d'); c.save(); c.scale(2/3,2/3); front.foreground(arr); c.restore();
+  }
+  return {load, reset, nextRound, answer, lanes, extraHold, endAt, clear, frame, drawSeat, finish};
+})();

@@ -1,0 +1,1064 @@
+{
+  "version": "PAGE-07 V5.1",
+  "scope": "四席独立开发交付，非运行工程注册表",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "logic": [
+    1280,
+    720
+  ],
+  "x": [
+    384,
+    768,
+    1152,
+    1536
+  ],
+  "levels": [
+    2,
+    3,
+    5,
+    8
+  ],
+  "images": {
+    "ribbon": {
+      "role": "闹闹",
+      "roleIndex": 0,
+      "name": "彩虹带",
+      "path": "png/naonao/ribbon.png",
+      "tiers": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "layer": "10",
+      "drawBox": "203×107；跨场 1.07×段宽 / 高 84×伸展率",
+      "mount": "镜像 (75,69+9B)；跨场 Y360",
+      "fn": "seatEffect / highway",
+      "sizePx": [
+        338,
+        124
+      ],
+      "drawPivotPx": [
+        169.0,
+        62.0
+      ],
+      "alphaBounds": [
+        1,
+        2,
+        336,
+        107
+      ],
+      "bytes": 16750,
+      "sha256": "87ae56cc8cab96da56494684c1877707783925861cffe9dbca133f6168680020"
+    },
+    "sunstar": {
+      "role": "闹闹",
+      "roleIndex": 0,
+      "name": "星芒",
+      "path": "png/naonao/sunstar.png",
+      "tiers": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "layer": "10",
+      "drawBox": "51×51；跨场 69×69",
+      "mount": "镜像 (149,113−20B)；跨场分段中心",
+      "fn": "seatEffect / highway",
+      "sizePx": [
+        100,
+        100
+      ],
+      "drawPivotPx": [
+        50.0,
+        50.0
+      ],
+      "alphaBounds": [
+        1,
+        0,
+        99,
+        93
+      ],
+      "bytes": 8052,
+      "sha256": "acb8a9f64e63fcef6b9d5c4c999bbbc45b18ef9071ce2a85d3ee85a6558e653f"
+    },
+    "mill": {
+      "role": "闹闹",
+      "roleIndex": 0,
+      "name": "风车",
+      "path": "png/naonao/mill.png",
+      "tiers": [
+        3,
+        5,
+        8
+      ],
+      "layer": "10",
+      "drawBox": "105×105",
+      "mount": "(−89,−95)，旋转 14u rad",
+      "fn": "seatEffect",
+      "sizePx": [
+        132,
+        132
+      ],
+      "drawPivotPx": [
+        66.0,
+        66.0
+      ],
+      "alphaBounds": [
+        4,
+        1,
+        128,
+        132
+      ],
+      "bytes": 20001,
+      "sha256": "8ab640d837669fc206c06e3c6f569427a5838aaf7f193ab161be88afa036f5ad"
+    },
+    "rocket": {
+      "role": "闹闹",
+      "roleIndex": 0,
+      "name": "助推器",
+      "path": "png/naonao/rocket.png",
+      "tiers": [
+        8
+      ],
+      "layer": "10",
+      "drawBox": "96×196",
+      "mount": "(±121,4−12B)，旋转 ±0.19 rad",
+      "fn": "seatEffect",
+      "sizePx": [
+        110,
+        224
+      ],
+      "drawPivotPx": [
+        55.0,
+        112.0
+      ],
+      "alphaBounds": [
+        5,
+        19,
+        105,
+        224
+      ],
+      "bytes": 17797,
+      "sha256": "cfb563b43d219cadb0a0e8a6f3610c4f8f0dc00c1e20d1bf0d7e3e0b39564fe4"
+    },
+    "puff": {
+      "role": "闹闹",
+      "roleIndex": 0,
+      "name": "收尾烟团",
+      "path": "png/naonao/puff.png",
+      "tiers": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "layer": "10",
+      "drawBox": "95×76",
+      "mount": "(27,120)，旋转 −0.15 rad",
+      "fn": "seatEffect",
+      "sizePx": [
+        150,
+        116
+      ],
+      "drawPivotPx": [
+        75.0,
+        58.0
+      ],
+      "alphaBounds": [
+        1,
+        1,
+        150,
+        116
+      ],
+      "bytes": 13451,
+      "sha256": "3dc8aa167e11639147fc8e05dd4157c12e21e0f8da2561141f6389bccb4fe1a6"
+    },
+    "gum": {
+      "role": "皮皮",
+      "roleIndex": 1,
+      "name": "粉泡",
+      "path": "png/pipi/gum.png",
+      "tiers": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "layer": "50",
+      "drawBox": "2 连直径 136；3/5 连 152；8 连与轨迹动态",
+      "mount": "喙部 M + (−0.87R,+0.51R)；8 连另算",
+      "fn": "gum46 / stream46 / gumStream / accent",
+      "sizePx": [
+        128,
+        128
+      ],
+      "drawPivotPx": [
+        64.0,
+        64.0
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "bytes": 19433,
+      "sha256": "0643f30cc78629d987fcb17eca2a70116f55bb2d133081c09a5ec967fe190e5c"
+    },
+    "gumHoney": {
+      "role": "皮皮",
+      "roleIndex": 1,
+      "name": "金黄泡",
+      "path": "png/pipi/gumHoney.png",
+      "tiers": [
+        3,
+        5,
+        8
+      ],
+      "layer": "50",
+      "drawBox": "左耳 58×116；飞行直径 2r",
+      "mount": "3/5 连左耳；5/8 连飞泡",
+      "fn": "gum46 / stream46 / gumStream",
+      "sizePx": [
+        90,
+        90
+      ],
+      "drawPivotPx": [
+        45.0,
+        45.0
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        90,
+        90
+      ],
+      "bytes": 11035,
+      "sha256": "7b993b149fe41f19ffd44f5846577ef4cc4687d16b4f21a2f3a650b734651d48"
+    },
+    "gumAqua": {
+      "role": "皮皮",
+      "roleIndex": 1,
+      "name": "薄荷泡",
+      "path": "png/pipi/gumAqua.png",
+      "tiers": [
+        3,
+        5,
+        8
+      ],
+      "layer": "50",
+      "drawBox": "右耳 58×125；飞行直径 2r；爆开 38×38",
+      "mount": "3/5 连右耳；5/8 连飞泡及 8 连碎泡",
+      "fn": "gum46 / stream46 / gumStream / accent",
+      "sizePx": [
+        88,
+        88
+      ],
+      "drawPivotPx": [
+        44.0,
+        44.0
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        88,
+        88
+      ],
+      "bytes": 11218,
+      "sha256": "f8bac325cb7267c1c7dfcfb22da29fa80f564b521b5b5f711fbc5688e0c1f09b"
+    },
+    "gumEar": {
+      "role": "皮皮",
+      "roleIndex": 1,
+      "name": "包裹耳泡",
+      "path": "png/pipi/gumEar.png",
+      "tiers": [
+        8
+      ],
+      "layer": "50",
+      "drawBox": "直径 (66+12G)×p；爆开 38×38",
+      "mount": "随泡壳中心更新；爆开环形扩散",
+      "fn": "accent",
+      "sizePx": [
+        91,
+        91
+      ],
+      "drawPivotPx": [
+        45.5,
+        45.5
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        91,
+        91
+      ],
+      "bytes": 11560,
+      "sha256": "1e2f82d527e50b13d75adf1badfe64491f78ad146d864aa3161e0581f30d5b13"
+    },
+    "gumShell": {
+      "role": "皮皮",
+      "roleIndex": 1,
+      "name": "包裹大泡",
+      "path": "png/pipi/gumShell.png",
+      "tiers": [
+        8
+      ],
+      "layer": "50",
+      "drawBox": "直径 2R；展开约 282±6",
+      "mount": "喙部过渡至 (X,top+119)",
+      "fn": "accent",
+      "sizePx": [
+        310,
+        310
+      ],
+      "drawPivotPx": [
+        155.0,
+        155.0
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        310,
+        310
+      ],
+      "bytes": 83805,
+      "sha256": "8d1682d3ce4ace135e19cb5d53b4f0c18bb5aa192386eb74e4b223648ba1244d"
+    },
+    "gumPop": {
+      "role": "皮皮",
+      "roleIndex": 1,
+      "name": "爆泡星环",
+      "path": "png/pipi/gumPop.png",
+      "tiers": [
+        8
+      ],
+      "layer": "50",
+      "drawBox": "350×350，缩放 0.86→1",
+      "mount": "(X,top+119)",
+      "fn": "accent",
+      "sizePx": [
+        360,
+        360
+      ],
+      "drawPivotPx": [
+        180.0,
+        180.0
+      ],
+      "alphaBounds": [
+        15,
+        13,
+        341,
+        342
+      ],
+      "bytes": 12847,
+      "sha256": "463a16de5d11cd3f91b1793604c4f88006cea3e48e96787a7812f4ee310c821c"
+    },
+    "vapor2": {
+      "role": "聪聪",
+      "roleIndex": 2,
+      "name": "冰蓝蒸汽",
+      "path": "png/congcong/vapor2.png",
+      "tiers": [
+        2
+      ],
+      "layer": "30",
+      "drawBox": "主团 155×142；辅团 114×94、69×59、31×28",
+      "mount": "头顶两侧；左右镜像",
+      "fn": "steam45",
+      "sizePx": [
+        240,
+        180
+      ],
+      "drawPivotPx": [
+        120.0,
+        90.0
+      ],
+      "alphaBounds": [
+        12,
+        8,
+        230,
+        165
+      ],
+      "bytes": 26114,
+      "sha256": "4ddaa7086a90751164a9177eb7cd79421feb4394dffe73008ae0bacb98c011db"
+    },
+    "vapor3": {
+      "role": "聪聪",
+      "roleIndex": 2,
+      "name": "青绿蒸汽",
+      "path": "png/congcong/vapor3.png",
+      "tiers": [
+        3
+      ],
+      "layer": "30",
+      "drawBox": "主团 155×142；辅团 114×94、69×59、31×28",
+      "mount": "头顶两侧；左右镜像",
+      "fn": "steam45",
+      "sizePx": [
+        240,
+        180
+      ],
+      "drawPivotPx": [
+        120.0,
+        90.0
+      ],
+      "alphaBounds": [
+        12,
+        8,
+        230,
+        165
+      ],
+      "bytes": 30638,
+      "sha256": "4de391f6f63b50ba60e73f2f7cd6f58015c92e81b2d7a38292338c21ae409778"
+    },
+    "ccFlick3": {
+      "role": "聪聪",
+      "roleIndex": 2,
+      "name": "青绿左翘羽",
+      "path": "png/congcong/ccFlick3.png",
+      "tiers": [
+        3
+      ],
+      "layer": "30",
+      "drawBox": "120×116，另乘羽簇缩放",
+      "mount": "羽根偏移 (−8.4,2)",
+      "fn": "tuft43 / lock",
+      "sizePx": [
+        180,
+        174
+      ],
+      "drawPivotPx": [
+        90.0,
+        87.0
+      ],
+      "alphaBounds": [
+        49,
+        42,
+        165,
+        164
+      ],
+      "bytes": 13685,
+      "sha256": "0a0e43a6e395f2b7b7f1f4a07956e47902543f4d774743196daf7dc463cad569"
+    },
+    "ccSweep3": {
+      "role": "聪聪",
+      "roleIndex": 2,
+      "name": "青绿右扫羽",
+      "path": "png/congcong/ccSweep3.png",
+      "tiers": [
+        3
+      ],
+      "layer": "30",
+      "drawBox": "120×116，另乘羽簇缩放",
+      "mount": "羽根偏移 (11.2,6)",
+      "fn": "tuft43 / lock",
+      "sizePx": [
+        180,
+        174
+      ],
+      "drawPivotPx": [
+        90.0,
+        87.0
+      ],
+      "alphaBounds": [
+        24,
+        17,
+        158,
+        164
+      ],
+      "bytes": 15821,
+      "sha256": "bae2b7f3803175b8afff4a23ca3fec0bf73a597eb900ff03418cb5408cfaa2c1"
+    },
+    "ccCrown3": {
+      "role": "聪聪",
+      "roleIndex": 2,
+      "name": "青绿中央羽",
+      "path": "png/congcong/ccCrown3.png",
+      "tiers": [
+        3
+      ],
+      "layer": "50",
+      "drawBox": "120×116，另乘羽簇缩放",
+      "mount": "羽根偏移 (−3,−5)",
+      "fn": "tuft43 / lock",
+      "sizePx": [
+        180,
+        174
+      ],
+      "drawPivotPx": [
+        90.0,
+        87.0
+      ],
+      "alphaBounds": [
+        18,
+        15,
+        144,
+        164
+      ],
+      "bytes": 16411,
+      "sha256": "66a1c80246580aa143c2ecb20fb33b295895c468a4c189aba4c829a6ac0f2a11"
+    },
+    "vapor5": {
+      "role": "聪聪",
+      "roleIndex": 2,
+      "name": "金黄蒸汽",
+      "path": "png/congcong/vapor5.png",
+      "tiers": [
+        5
+      ],
+      "layer": "30 / 10",
+      "drawBox": "主团 155×142；辅团 114×94、69×59、31×28；通道 ≤139×95",
+      "mount": "头顶两侧；左右镜像",
+      "fn": "steam45 / sky45",
+      "sizePx": [
+        240,
+        180
+      ],
+      "drawPivotPx": [
+        120.0,
+        90.0
+      ],
+      "alphaBounds": [
+        12,
+        8,
+        230,
+        165
+      ],
+      "bytes": 29463,
+      "sha256": "f8a2ecf29acb140c39d73f9594b696c0ccac5b75647e823d4fac48f8ca6e58ac"
+    },
+    "ccFlick5": {
+      "role": "聪聪",
+      "roleIndex": 2,
+      "name": "金黄左翘羽",
+      "path": "png/congcong/ccFlick5.png",
+      "tiers": [
+        5
+      ],
+      "layer": "30",
+      "drawBox": "120×116，另乘羽簇缩放",
+      "mount": "羽根偏移 (−8.4,2)",
+      "fn": "tuft43 / lock",
+      "sizePx": [
+        180,
+        174
+      ],
+      "drawPivotPx": [
+        90.0,
+        87.0
+      ],
+      "alphaBounds": [
+        49,
+        42,
+        165,
+        164
+      ],
+      "bytes": 13127,
+      "sha256": "278cae3e7d48e65a568561bb0e197702a55bd2196291797be8358db96b3464b0"
+    },
+    "ccSweep5": {
+      "role": "聪聪",
+      "roleIndex": 2,
+      "name": "金黄右扫羽",
+      "path": "png/congcong/ccSweep5.png",
+      "tiers": [
+        5
+      ],
+      "layer": "30",
+      "drawBox": "120×116，另乘羽簇缩放",
+      "mount": "羽根偏移 (11.2,6)",
+      "fn": "tuft43 / lock",
+      "sizePx": [
+        180,
+        174
+      ],
+      "drawPivotPx": [
+        90.0,
+        87.0
+      ],
+      "alphaBounds": [
+        24,
+        17,
+        158,
+        164
+      ],
+      "bytes": 15097,
+      "sha256": "6a225bac62c3617c8a9b2bb392a3302e96f07399378bd9de1eaf6d6d33008b5a"
+    },
+    "ccCrown5": {
+      "role": "聪聪",
+      "roleIndex": 2,
+      "name": "金黄中央羽",
+      "path": "png/congcong/ccCrown5.png",
+      "tiers": [
+        5
+      ],
+      "layer": "50",
+      "drawBox": "120×116，另乘羽簇缩放",
+      "mount": "羽根偏移 (−3,−5)",
+      "fn": "tuft43 / lock",
+      "sizePx": [
+        180,
+        174
+      ],
+      "drawPivotPx": [
+        90.0,
+        87.0
+      ],
+      "alphaBounds": [
+        18,
+        15,
+        144,
+        164
+      ],
+      "bytes": 15740,
+      "sha256": "49a76d38b965bce036a33a9e3400df6bab040a715b4e15003ba27270a4bf8335"
+    },
+    "vapor8": {
+      "role": "聪聪",
+      "roleIndex": 2,
+      "name": "橙红蒸汽",
+      "path": "png/congcong/vapor8.png",
+      "tiers": [
+        8
+      ],
+      "layer": "30 / 10",
+      "drawBox": "主团 155×142；辅团 114×94、69×59、31×28；通道 ≤139×95",
+      "mount": "头顶两侧；左右镜像",
+      "fn": "steam45 / sky45",
+      "sizePx": [
+        240,
+        180
+      ],
+      "drawPivotPx": [
+        120.0,
+        90.0
+      ],
+      "alphaBounds": [
+        12,
+        8,
+        230,
+        165
+      ],
+      "bytes": 31825,
+      "sha256": "48760930c7fdd2729598b4ef48e572340a037152b8d7b6891f3fa092984e38a3"
+    },
+    "ccFlick8": {
+      "role": "聪聪",
+      "roleIndex": 2,
+      "name": "橙红左翘羽",
+      "path": "png/congcong/ccFlick8.png",
+      "tiers": [
+        8
+      ],
+      "layer": "30",
+      "drawBox": "120×116，另乘羽簇缩放",
+      "mount": "羽根偏移 (−8.4,2)；含外簇",
+      "fn": "tuft43 / lock",
+      "sizePx": [
+        180,
+        174
+      ],
+      "drawPivotPx": [
+        90.0,
+        87.0
+      ],
+      "alphaBounds": [
+        49,
+        42,
+        165,
+        164
+      ],
+      "bytes": 13282,
+      "sha256": "86a5119fcb421bb0661896944c6720cd8f979da7c19e8a8e795b368625a3b84c"
+    },
+    "ccSweep8": {
+      "role": "聪聪",
+      "roleIndex": 2,
+      "name": "橙红右扫羽",
+      "path": "png/congcong/ccSweep8.png",
+      "tiers": [
+        8
+      ],
+      "layer": "30",
+      "drawBox": "120×116，另乘羽簇缩放",
+      "mount": "羽根偏移 (11.2,6)",
+      "fn": "tuft43 / lock",
+      "sizePx": [
+        180,
+        174
+      ],
+      "drawPivotPx": [
+        90.0,
+        87.0
+      ],
+      "alphaBounds": [
+        24,
+        17,
+        158,
+        164
+      ],
+      "bytes": 15406,
+      "sha256": "a72231846e7d00703ff3944a97cb37d97a5aaeaa40d4d2a358104a15e8df3476"
+    },
+    "ccCrown8": {
+      "role": "聪聪",
+      "roleIndex": 2,
+      "name": "橙红中央羽",
+      "path": "png/congcong/ccCrown8.png",
+      "tiers": [
+        8
+      ],
+      "layer": "50 / 30",
+      "drawBox": "120×116，另乘羽簇缩放",
+      "mount": "羽根偏移 (−3,−5)；含外簇",
+      "fn": "tuft43 / lock",
+      "sizePx": [
+        180,
+        174
+      ],
+      "drawPivotPx": [
+        90.0,
+        87.0
+      ],
+      "alphaBounds": [
+        18,
+        15,
+        144,
+        164
+      ],
+      "bytes": 15993,
+      "sha256": "c62761241cbdccf1d14c607af660821d8ae0869aeb8c00d01f5b70d2daa1365b"
+    },
+    "echo00": {
+      "role": "乐乐",
+      "roleIndex": 3,
+      "name": "左耳内声浪",
+      "path": "png/lele/echo00.png",
+      "tiers": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "layer": "10",
+      "drawBox": "80×200，避让时高度 ×0.82～1",
+      "mount": "耳罩外移 gap；左侧镜像，贴图左中为局部原点",
+      "fn": "wavePose / earsOnly",
+      "sizePx": [
+        80,
+        200
+      ],
+      "drawPivotPx": [
+        40.0,
+        100.0
+      ],
+      "alphaBounds": [
+        2,
+        33,
+        66,
+        172
+      ],
+      "bytes": 10237,
+      "sha256": "3ea072cafa412a8b2a597409e9c842a80353f747b7a18bd363bae049dd34fbad"
+    },
+    "echo01": {
+      "role": "乐乐",
+      "roleIndex": 3,
+      "name": "左耳外声浪",
+      "path": "png/lele/echo01.png",
+      "tiers": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "layer": "10",
+      "drawBox": "80×200，避让时高度 ×0.82～1",
+      "mount": "耳罩外移 gap；左侧镜像，贴图左中为局部原点",
+      "fn": "wavePose / earsOnly",
+      "sizePx": [
+        80,
+        200
+      ],
+      "drawPivotPx": [
+        40.0,
+        100.0
+      ],
+      "alphaBounds": [
+        5,
+        7,
+        73,
+        198
+      ],
+      "bytes": 14204,
+      "sha256": "8343c08987f176483853cdd09792c5e215d6f04dc356773fceab8e5dc1148d49"
+    },
+    "echo10": {
+      "role": "乐乐",
+      "roleIndex": 3,
+      "name": "右耳内声浪",
+      "path": "png/lele/echo10.png",
+      "tiers": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "layer": "10",
+      "drawBox": "80×200，避让时高度 ×0.82～1",
+      "mount": "耳罩外移 gap；左侧镜像，贴图左中为局部原点",
+      "fn": "wavePose / earsOnly",
+      "sizePx": [
+        80,
+        200
+      ],
+      "drawPivotPx": [
+        40.0,
+        100.0
+      ],
+      "alphaBounds": [
+        2,
+        33,
+        66,
+        172
+      ],
+      "bytes": 9867,
+      "sha256": "fc71ee12822bd7f6ce839d6059b83511e0226ad91f97192e58c2577f143093b9"
+    },
+    "echo11": {
+      "role": "乐乐",
+      "roleIndex": 3,
+      "name": "右耳外声浪",
+      "path": "png/lele/echo01.png",
+      "tiers": [
+        2,
+        3,
+        5,
+        8
+      ],
+      "layer": "10",
+      "drawBox": "80×200，避让时高度 ×0.82～1",
+      "mount": "耳罩外移 gap；左侧镜像，贴图左中为局部原点",
+      "fn": "wavePose / earsOnly",
+      "aliasOf": "echo01",
+      "sizePx": [
+        80,
+        200
+      ],
+      "drawPivotPx": [
+        40.0,
+        100.0
+      ],
+      "alphaBounds": [
+        5,
+        7,
+        73,
+        198
+      ],
+      "bytes": 14204,
+      "sha256": "8343c08987f176483853cdd09792c5e215d6f04dc356773fceab8e5dc1148d49"
+    },
+    "cabinet": {
+      "role": "乐乐",
+      "roleIndex": 3,
+      "name": "音箱外壳",
+      "path": "png/lele/cabinet.png",
+      "tiers": [
+        8
+      ],
+      "layer": "10",
+      "drawBox": "200×290",
+      "mount": "箱组局部中心偏移 (+21,−11)，左侧镜像",
+      "fn": "stack / bass",
+      "sizePx": [
+        200,
+        290
+      ],
+      "drawPivotPx": [
+        100.0,
+        145.0
+      ],
+      "alphaBounds": [
+        0,
+        0,
+        200,
+        290
+      ],
+      "bytes": 17291,
+      "sha256": "7f9a59259f0f59efa52b402c0d77aeba298d2c36208b3dcaa8bd2a8ff13c5f69"
+    }
+  },
+  "keysByRoleAndLevel": {
+    "闹闹": {
+      "2": [
+        "ribbon",
+        "sunstar",
+        "puff"
+      ],
+      "3": [
+        "ribbon",
+        "sunstar",
+        "mill",
+        "puff"
+      ],
+      "5": [
+        "ribbon",
+        "sunstar",
+        "mill",
+        "puff"
+      ],
+      "8": [
+        "ribbon",
+        "sunstar",
+        "mill",
+        "rocket",
+        "puff"
+      ]
+    },
+    "皮皮": {
+      "2": [
+        "gum"
+      ],
+      "3": [
+        "gum",
+        "gumHoney",
+        "gumAqua"
+      ],
+      "5": [
+        "gum",
+        "gumHoney",
+        "gumAqua"
+      ],
+      "8": [
+        "gum",
+        "gumHoney",
+        "gumAqua",
+        "gumEar",
+        "gumShell",
+        "gumPop"
+      ]
+    },
+    "聪聪": {
+      "2": [
+        "vapor2"
+      ],
+      "3": [
+        "vapor3",
+        "ccFlick3",
+        "ccSweep3",
+        "ccCrown3"
+      ],
+      "5": [
+        "vapor5",
+        "ccFlick5",
+        "ccSweep5",
+        "ccCrown5"
+      ],
+      "8": [
+        "vapor8",
+        "ccFlick8",
+        "ccSweep8",
+        "ccCrown8"
+      ]
+    },
+    "乐乐": {
+      "2": [
+        "echo00",
+        "echo01",
+        "echo10",
+        "echo11"
+      ],
+      "3": [
+        "echo00",
+        "echo01",
+        "echo10",
+        "echo11"
+      ],
+      "5": [
+        "echo00",
+        "echo01",
+        "echo10",
+        "echo11"
+      ],
+      "8": [
+        "echo00",
+        "echo01",
+        "echo10",
+        "echo11",
+        "cabinet"
+      ]
+    }
+  },
+  "programOnlyOrMixedFunctions": {
+    "hud": [
+      "tag50",
+      "badge50",
+      "reward50",
+      "feedback",
+      "ink",
+      "capsule",
+      "shade50"
+    ],
+    "care": [
+      "support",
+      "cushion",
+      "cloud",
+      "plume",
+      "encourage",
+      "star",
+      "wash"
+    ],
+    "layout": [
+      "plan",
+      "effects",
+      "accent",
+      "highway"
+    ],
+    "naonao": [
+      "seatEffect",
+      "highway"
+    ],
+    "pipi": [
+      "gum46",
+      "bubble46",
+      "stream46",
+      "gumFlight",
+      "gumStream",
+      "accent"
+    ],
+    "congcong": [
+      "steam45",
+      "sky45",
+      "tuft43",
+      "lock"
+    ],
+    "lele": [
+      "earPos",
+      "wavePose",
+      "earsOnly",
+      "compactWaves",
+      "laughToken",
+      "returnTrack",
+      "parade",
+      "badge",
+      "bass",
+      "stack"
+    ]
+  },
+  "anchors": "anchors.json",
+  "reference": "fx-reference.mjs",
+  "text": "WittyBird Game Sans / WittyBird Game Sans Extended, 900",
+  "hostOwned": [
+    "角色序列及其动作状态",
+    "场景、题匣、答案箱、碎木和判定勾叉",
+    "积分牌、头像、分数、字体",
+    "出题、计分、连对次数、决胜资格、音效与时间源"
+  ]
+}
