@@ -308,7 +308,7 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 .p05-slot .p05-check[hidden],.p05-slot .p05-blue[hidden],.p05-slot .p05-green[hidden],.p05-slot .p05-actor[hidden]{display:none}
 .p06-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(0.666666667);transform-origin:0 0;overflow:hidden;isolation:isolate;color:#03073d}
 .p06-background{position:absolute;inset:0;width:100%;height:100%;transition:filter 280ms ease}.p06-stage[data-phase="result"] .p06-background{filter:saturate(.82) contrast(.94) brightness(1.03)}
-#lobbyScreen .p06-title{position:absolute;z-index:5;top:50px;left:50%;transform:translateX(-50%);margin:0;color:#03073d;font-size:64px;font-weight:900;line-height:1.12;letter-spacing:.06em;text-shadow:none;white-space:nowrap}
+#lobbyScreen .p06-title,#ui .p06-title{position:absolute;z-index:5;top:50px;left:50%;transform:translateX(-50%);margin:0;color:#03073d;font-size:64px;font-weight:900;line-height:1.12;letter-spacing:.06em;text-shadow:none;white-space:nowrap}
 @font-face{font-family:P06GuideSelect;font-weight:900;font-display:swap;unicode-range:U+9009;src:url("./assets/ui/page-06/guide-select.woff2") format("woff2")}
 .p06-title-hit .p06-title-select{font-family:P06GuideSelect,"Microsoft YaHei UI","PingFang SC",sans-serif}
 .p06-title-hit,.p06-title-select{display:inline-block;position:relative}.p06-guide{position:absolute;top:calc(100% + 25px);left:calc(50% - .03em);width:43.87px;height:94px;transform:translateX(-50%);pointer-events:none}.p06-guide-bird{display:block;width:100%;height:100%;animation:p06-guide-hop 1.92s infinite}.p06-stage[data-guide="true"] .p06-title-select{animation:p06-guide-hit 1.92s infinite}.p06-stage:not([data-guide="true"]) .p06-guide{display:none}
@@ -2823,7 +2823,7 @@ const Lobby = {
     this.game.selRounds = config.rounds;
     Sfx.init();
     lockLandscape();
-    this.game.start(config.players, QUIZ_MODE);
+    this.game.start(config.players, QUIZ_MODE, this.screen.querySelector('.p06-stage'));
   },
 
   // 局前按键在菜单态消费，避免最后一个准备键或结束选科的空格落入答题阶段。
@@ -3458,16 +3458,16 @@ const Game = {
   },
 
   /* ---------- 开始新的一局 ---------- */
-  async start(P, mode) {
+  async start(P, mode, selectionStage = null) {
     // 本局模式在加载前固定，避免局前状态变动影响作答规则。
     this.gameMode = mode;
     this.answerWaitUntil = null;
     // 素材全部就绪后再启动时间轴，避免登场缺帧或提前计时。
     const startId = this._startId = (this._startId || 0) + 1;
     this.state = 'LOADING';
-    // 到点立即离开选科页；未准备好的画面元素先隐藏，不提前启动开场时间轴。
+    // 保留选科结果直至资源就绪，避免加载期间出现空屏。
     $('ui').style.visibility = 'hidden';
-    $('menu').style.display = 'none';
+    if (!selectionStage) $('menu').style.display = 'none';
     $('result').style.display = 'none';
     try { await Promise.all([BirdSequences.loadOpening(P), loadQuizFont(), loadGameplayBackground(), ...(mode === QUIZ_MODE ? [Wonder.load(), Page07Streak.load()] : [])]); }
     catch (error) {
@@ -3576,6 +3576,14 @@ const Game = {
     $('result').style.display = 'none';
     this.buildPlayers();
     this.nextRound();
+    if (selectionStage && this.state === 'OPENING') {
+      // 原选科内容保留在同一舞台坐标中，与底台入场交叠而非整屏硬切。
+      this.openingSelection = selectionStage.cloneNode(true);
+      this.openingSelection.querySelector('.p06-background')?.remove();
+      Object.assign(this.openingSelection.style, {pointerEvents:'none', zIndex:'4'});
+      $('ui').appendChild(this.openingSelection);
+    }
+    if (this.state === 'OPENING') this.update(this.openingStart);
     $('ui').style.visibility = '';
   },
 
@@ -4063,6 +4071,7 @@ const Game = {
       this.openingStart = this.gameNow();
       this.state = 'OPENING';
       $('questionBar').style.visibility = 'hidden';
+      $('questionBar').style.transition = 'none';
       $('quizWindow').style.visibility = 'hidden';
       this.openingLayer = document.createElement('div');
       Object.assign(this.openingLayer.style, {position:'absolute', inset:'0', pointerEvents:'none', zIndex:'2'});
@@ -4782,6 +4791,12 @@ const Game = {
     $('questionBar').classList.remove('intro');
     $('quizWindow').style.visibility = '';
     $('questionBar').style.visibility = '';
+    $('questionBar').style.opacity = '';
+    $('questionBar').style.transition = '';
+    $('questionBar').style.transform = '';
+    for (const id of ['qRound', 'qSubject', 'qType']) $(id).style.opacity = '';
+    if (this.openingSelection) this.openingSelection.remove();
+    this.openingSelection = null;
     $('bottomBar').style.transform = '';
     $('bottomBar').style.zIndex = '';
     scoreLayer.style.zIndex = '';
@@ -4844,10 +4859,22 @@ const Game = {
   update(now) {
     if (this.state === 'OPENING') {
       const t = now - this.openingStart, timeline = this.openingTimeline;
-      // 驶入距离与时长均为零，角色和台面直接处于原有目标位置。
-      const x = 0;
-      $('bottomBar').style.transform = `translateX(${x}px)`;
-      scoreLayer.style.transform = `translateX(${x}px)`;
+      const ease = value => { const v = Math.max(0, Math.min(1, value)); return v * v * (3 - 2 * v); };
+      const deck = ease((t - 70) / 160), show = ease((t - 145) / 185);
+      const deckY = 104 * (1 - deck);
+      $('bottomBar').style.transform = `translateY(${deckY}px)`;
+      scoreLayer.style.transform = `translateY(${deckY}px)`;
+      this.openingLayer.style.opacity = String(show);
+      if (this.openingSelection) {
+        const out = ease((t - 95) / 145), hide = ease(t / 120);
+        const title = this.openingSelection.querySelector('.p06-title');
+        const birds = this.openingSelection.querySelector('.p06-birds');
+        const boxes = this.openingSelection.querySelector('.p06-boxes');
+        if (title) { title.style.opacity = String(1 - out); title.style.marginTop = `${-36 * out}px`; }
+        if (birds) { birds.style.opacity = String((1 - out) * (1 - ease((hide - .78) / .22))); birds.style.transform = `translateY(${138 * hide}px)`; }
+        if (boxes) { boxes.style.opacity = String(1 - out); boxes.style.transform = `translateY(${-56 * out}px)`; }
+        if (out >= 1) { this.openingSelection.remove(); this.openingSelection = null; }
+      }
       // 齐跳腾空后切换到计分台后方，落位不改变正式对局层级。
       const hop = Math.max(0, Math.min(1, (t - timeline.jumpStart) / (timeline.jumpEnd - timeline.jumpStart)));
       this.openingLayer.style.zIndex = t >= timeline.jumpStart && hop >= .35 ? '0' : '2';
@@ -4870,9 +4897,13 @@ const Game = {
         // 登场/待机素材的脚底不在画布底边：按角色脚底行把画布下移，让脚踩到地线（baseBottom 为地线）。
         const groundLift = (BirdSequences.groundLift?.(i, entering ? 'entrance' : 'idle') ?? 0) * birdSize;
         const baseBottom = 616 - hopLift + landing + groundLift;
-        img.style.transform = `translate(${this.playerX(i) - birdSize / 2 + x}px, ${baseBottom - birdSize}px)`;
+        img.style.transform = `translate(${this.playerX(i) - birdSize / 2}px, ${baseBottom - birdSize + 48 * (1 - show)}px)`;
       });
-      if (t >= timeline.jumpEnd) $('questionBar').style.visibility = '';
+      const u = t - timeline.jumpEnd, bar = ease((u - 200) / 280), info = ease((u - 480) / 220);
+      $('questionBar').style.visibility = bar > 0 ? '' : 'hidden';
+      $('questionBar').style.opacity = String(bar);
+      $('questionBar').style.transform = `translateY(${-85 * (2 / 3) * (1 - bar)}px)`;
+      for (const id of ['qRound', 'qSubject', 'qType']) $(id).style.opacity = String(info);
       if (t >= timeline.revealAt && this._quizAssetsReady) {
         this.clearIntro();
         $('bottomBar').style.zIndex = '';

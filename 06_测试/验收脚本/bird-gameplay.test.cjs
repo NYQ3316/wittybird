@@ -542,16 +542,16 @@ test('选科按实际人数补齐且只交接一次',()=>{
   }
 });
 
-test('选科交接立即显示游戏画面，素材未就绪不启动开场，失败可返回',async()=>{
-  const start=source.slice(source.indexOf('  async start(P, mode) {'),source.indexOf('\n  /* ---------- 建立玩家分数牌',source.indexOf('  async start(P, mode) {'))).trim().replace(/,$/,'');
+test('选科交接等待素材时保留结果画面，失败可返回',async()=>{
+  const start=source.slice(source.indexOf('  async start(P, mode, selectionStage = null) {'),source.indexOf('\n  /* ---------- 建立玩家分数牌',source.indexOf('  async start(P, mode, selectionStage = null) {'))).trim().replace(/,$/,'');
   const nodes=Object.fromEntries(['ui','menu','result'].map(id=>[id,{style:{}}]));
   let resolveLoad,rejectLoad,alerts=0;
   const pending=new Promise((resolve,reject)=>{resolveLoad=resolve;rejectLoad=reject;});
   const context={QUIZ_MODE:1,$:id=>nodes[id],BirdSequences:{loadOpening:()=>pending,loadPlayers:()=>Promise.resolve()},loadQuizFont:()=>Promise.resolve(),loadGameplayBackground:()=>Promise.resolve(),Wonder:{load:()=>Promise.resolve()},console:{error(){}},alert:()=>alerts++};
   const run=vm.runInNewContext(`({${start}}).start`,context);
   const game={state:'MENU',toMenu(){this.state='MENU';}};
-  const waiting=run.call(game,2,1);
-  assert.equal(game.state,'LOADING');assert.equal(nodes.menu.style.display,'none');assert.equal(nodes.ui.style.visibility,'hidden');
+  const waiting=run.call(game,2,1,{});
+  assert.equal(game.state,'LOADING');assert.notEqual(nodes.menu.style.display,'none');assert.equal(nodes.ui.style.visibility,'hidden');
   game._startId++;game.state='MENU';resolveLoad();await waiting;assert.equal(game.state,'MENU');
   let rejectSecond;context.BirdSequences.loadOpening=()=>new Promise((_,reject)=>{rejectSecond=reject;});
   const failed=run.call(game,2,1);rejectSecond(new Error('offline'));await failed;
@@ -728,7 +728,11 @@ test('开场在各自登场前定格首帧并保持登场坐标',()=>{
   const update=vm.runInNewContext(`({${method('update')}}).update`,context);
   const bird={style:{},src:''};
   const game={state:'OPENING',openingStart:0,openingTimeline:{rollStart:350,rollEnd:350,jumpStart:4000,jumpEnd:4200,revealAt:5400,entranceStarts:[1000]},openingLayer:{style:{}},openingBirds:[bird],playerX:()=>640};
-  update.call(game,0);assert.equal(element('bottomBar').style.transform,'translateX(0px)');assert.equal(context.scoreLayer.style.transform,'translateX(0px)');assert.ok(!bird.style.transform.includes('NaN'));
+  update.call(game,0);assert.equal(element('bottomBar').style.transform,'translateY(104px)');assert.equal(context.scoreLayer.style.transform,'translateY(104px)');assert.equal(game.openingLayer.style.opacity,'0');assert.ok(!bird.style.transform.includes('NaN'));
+  update.call(game,230);assert.equal(element('bottomBar').style.transform,'translateY(0px)');
+  update.call(game,4400);assert.equal(element('questionBar').style.visibility,'hidden');
+  update.call(game,4680);assert.equal(element('questionBar').style.opacity,'1');assert.equal(element('qRound').style.opacity,'0');
+  update.call(game,4900);assert.equal(element('qRound').style.opacity,'1');
   update.call(game,999);assert.deepEqual(frames.pop(),['entrance',0,false,0]);const before=bird.style.transform;assert.equal(bird.style.width,'162.4px');assert.ok(before.endsWith(`, ${616-162.4}px)`));
   const debug=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/bird-debug.html'),'utf8');const defaults=debug.match(/^function singleDefaults\([^\n]+/m)[0];const entrance=vm.runInNewContext(`${defaults}\nsingleDefaults('entrance')`);assert.equal(entrance.startY,616);assert.equal(entrance.endY,616);assert.equal(entrance.scale,1);
   update.call(game,1000);assert.deepEqual(frames.pop(),['entrance',0,false,0]);assert.equal(bird.style.transform,before);
