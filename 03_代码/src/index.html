@@ -51,9 +51,10 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 #stage.quiz-active #noCorrectHint{position:absolute;top:216px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;color:#103b70;font-size:41px;line-height:1.2;font-weight:900;z-index:4}
 #stage.quiz-active #noCorrectHint[hidden]{display:none}
 #stage.quiz-active #noCorrectHint img{width:40px;height:48px;object-fit:contain}
-#stage.quiz-active #quizCue{position:absolute;left:393.33px;top:156px;width:493.33px;height:61.33px;object-fit:contain;pointer-events:none;z-index:3;animation:quiz-cue-in .18s ease-out both}
+#stage.quiz-active #quizCue{position:absolute;left:393.33px;top:156px;width:493.33px;height:61.33px;pointer-events:none;z-index:3}
 #stage.quiz-active #quizCue[hidden]{display:none}
-@keyframes quiz-cue-in{from{opacity:.56}to{opacity:1}}
+#quizCue img{position:absolute;max-width:none;pointer-events:none}
+#quizCue .cue-caption{position:absolute;transform:translate(-50%,calc(-50% - .056em));text-align:center;white-space:nowrap;font:900 32px/1 var(--game-font);letter-spacing:0;color:#fffffc}
 #stage.quiz-active .block{background:url('assets/shared/ui/question/quiz-brick-idle.png') center/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;color:#03073d;padding:16px}
 #stage.quiz-active .block::before,#stage.quiz-active .block::after{content:none}#stage.quiz-active .block.hit{background-image:url('assets/shared/ui/question/quiz-brick-correct.png');animation:quiz-impact .155s linear}#stage.quiz-active .block.miss{background-image:url('assets/shared/ui/question/quiz-brick-wrong.png');animation:quiz-impact .155s linear}
 @keyframes quiz-impact{0%,100%{transform:translateX(-50%) translateY(0)}25%{transform:translateX(-50%) translateY(-6px)}60%{transform:translateX(-50%) translateY(0)}}
@@ -409,7 +410,7 @@ body.touch.portrait #rotateHint{display:flex}
     <div id="questionBar">
       <div id="qRound"></div><div id="qSubject"></div><div id="qType"></div>
       <div id="quizWindow"><div id="quizPaper"><div id="qStem"></div><div id="qStemImage" hidden></div></div><div id="timeTrack"><div id="timeFill"></div></div></div>
-      <div id="noCorrectHint" hidden><img alt=""><span>本轮没有正确答案</span></div><img id="quizCue" hidden alt="" draggable="false">
+      <div id="noCorrectHint" hidden><img alt=""><span>本轮没有正确答案</span></div><div id="quizCue" hidden role="status"></div>
     </div>
     <canvas id="wonderPieces" width="1280" height="720" aria-hidden="true"></canvas>
     <div id="wonderAnswers" aria-hidden="true"></div>
@@ -470,7 +471,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/review-store.js?v=1"></script>
 <script src="./ui/lake-lobby.js?v=1.122"></script>
 <script src="./ui/page-05-ready.js?v=1.148"></script>
-<script src="./ui/game-audio.js?v=1.113"></script>
+<script src="./ui/game-audio.js?v=1.149"></script>
 <script src="./ui/page06-selection.js?v=1.96"></script>
 <script src="./ui/bird-sequences.js?v=1.144"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
@@ -1745,7 +1746,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.148',         // 科目图标精修替换 + 年级/选科分层渲染
+  VERSION: '1.149',         // PAGE-07 V1.6 收题及音效
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2868,6 +2869,43 @@ const Lobby = {
   }
 };
 
+/* PAGE-07 V1.6：以局内时钟播放，暂停时自然冻结。 */
+const CloseCue = (() => {
+  const glints=[[-1,-42,33,0],[1,-42,33,0],[-1,2,22,46],[1,2,22,46],[-1,33,15,100],[1,33,15,100],[-1,-14,13,132],[1,-14,13,132]];
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const smooth=x=>(x=clamp(x),x*x*(3-2*x));
+  const easy=x=>1-(1-clamp(x))**3;
+  const track=(t,points)=>{ for(let i=1;i<points.length;i++){const [a,u]=points[i-1],[b,v]=points[i];if(t<=b)return u+(v-u)*smooth((t-a)/(b-a));} return points[points.length-1][1]; };
+  function judge(correctPos,accepted){return !correctPos.length?'none':correctPos.every(i=>accepted[i]===true)?'perfect':'timeout';}
+  function show(host,kind,rng=Math.random){
+    host.replaceChildren(); host.hidden=false; host.setAttribute('aria-label',({perfect:'完美回答',timeout:'回答超时',none:'本题没有正确答案'})[kind]);
+    const parts={};
+    function part(id,key,w,h,x=0,y=0){const el=document.createElement('img');el.src='assets/shared/ui/question/page07-v16-'+key+'.png';el.alt='';el.draggable=false;el.style.width=(w/7.4)+'%';el.style.left=((370+x-w/2)/7.4)+'%';el.style.top=((46+y-h/2)/.92)+'%';host.appendChild(el);parts[id]=el;}
+    if(kind==='perfect'){part('base','perfectSign',740,92);part('star','star',76,74,-107,-2);glints.forEach(([side,y,w],i)=>part('s'+i,'spark',w,w,side*165,0));part('gleam','spark',15,15,-137,-24);part('twinkle','spark',11,11,-76,15);}
+    else if(kind==='timeout'){part('base','timeoutSign',740,92);part('clock','clock',66,66,-103,-2);part('hand','hand',66,66,-103,-2);}
+    else {part('base','none',740,92);part('face','face'+Math.floor(rng()*4),72,80,-194,-8);}
+    const spec={perfect:['完美','回答','#FFED82','rgba(0,62,46,.75)',400,200],timeout:['回答','超时','#FFF5C7','rgba(57,42,99,.65)',400,200],none:['本题','没有','#FFDC72','rgba(15,52,106,.70)',408,392]}[kind];
+    const caption=document.createElement('div'); caption.className='cue-caption';
+    Object.assign(caption.style,{left:(spec[4]/7.4)+'%',top:(44/.92)+'%',width:(spec[5]/7.4)+'%',textShadow:'0 1.1px 0 '+spec[3]});
+    const accent=document.createElement('span'); accent.style.color=spec[2]; accent.textContent=kind==='perfect'?spec[0]:spec[1];
+    if(kind==='perfect'){caption.append(accent,document.createTextNode(spec[1]));}
+    else if(kind==='timeout'){caption.append(document.createTextNode(spec[0]),accent);}
+    else {caption.append(document.createTextNode(spec[0]),accent,document.createTextNode('正确答案'));}
+    host.appendChild(caption);
+    return {host,kind,parts};
+  }
+  function render(cue,t){
+    if(!cue || cue.host.hidden)return; const {host,kind,parts:a}=cue; t=Math.max(0,t);
+    host.style.opacity=kind==='perfect'?easy(t/160):smooth(t/(kind==='timeout'?225:180));
+    if(kind==='perfect'){
+      const lift=track(t,[[0,8],[160,-14],[320,2],[408,0]]),pop=track(t,[[0,.52],[160,1.16],[310,.95],[408,1]]),star=track(t,[[0,-17],[160,8],[340,0]]);
+      a.star.style.transform=`translateY(${lift/.74}%) rotate(${star}deg) scale(${pop})`;
+      glints.forEach(([side,y,w,delay],i)=>{const n=clamp((t-105-delay)/360),v=n===1?0:Math.sin(Math.PI*n)**1.35,r=easy(n);a['s'+i].style.opacity=v;a['s'+i].style.transform=`translate(${side*r*(i<2?43:i<4?75:52)*100/w}%,${y*r*100/w}%) scale(${v}) rotate(${side*(1-r)*36}deg)`;});
+    } else if(kind==='timeout'){a.hand.style.transformOrigin='50% 52.32558%';a.hand.style.transform=`rotate(${-50*(1-easy((t-85)/395))}deg)`;}
+  }
+  return {judge,show,render};
+})();
+
 /* PAGE-07 撞箱：游戏时钟驱动每个席位，切题与离局统一清理。 */
 const Wonder = (() => {
   const canvas = $('wonderPieces'), c = canvas.getContext('2d');
@@ -3759,7 +3797,7 @@ const Game = {
     // 编排 V1.0：换题清除收题挂签与开题音乐残留（合匣态画面由 beginQuestionReveal 恢复）
     // 注意：closeCueShown 在此不清除——S16 播放期间 state 仍为 SETTLE，重置会让 tick 立即重入挂签链跳题；
     // 它由 beginQuestionReveal（下一题真正开始）复位。
-    if (this.s17Audio) { try { this.s17Audio.pause(); } catch (_) {} this.s17Audio = null; }
+    this.s17Audio = null; // 收题音效自然播放完毕，暂停和离局由 GameAudio 管理。
     if (this.s16Audio) { try { this.s16Audio.pause(); } catch (_) {} this.s16Audio = null; }
     $('quizCue').hidden = true;
     if (this.round >= this.rounds) return this.finish();
@@ -4042,7 +4080,7 @@ const Game = {
       $('qStem').style.visibility = 'hidden';
       $('timeTrack').style.visibility = 'hidden';
       if (this.s16Audio) { try { this.s16Audio.pause(); } catch (_) {} this.s16Audio = null; }
-      const s16 = new Audio('assets/shared/audio/S16-New-Question.ogg');
+      const s16 = new Audio('assets/shared/audio/page07-v16-S16-New-Question-Single.ogg');
       this.s16Audio = s16;
       let s16Done = false;
       const afterS16 = () => {
@@ -4494,7 +4532,7 @@ const Game = {
       $('result').style.display = 'none';
       const frame = $('quizSettlement');
       frame.hidden = false;
-      frame.src = './ui/quiz-settlement.html?v=1.148';
+      frame.src = './ui/quiz-settlement.html?v=1.149';
       return;
     }
     this.startFinale(order);
@@ -4788,6 +4826,7 @@ const Game = {
     this.update(now);
     this.renderScene(now);
     Wonder.render(this, now);
+    if (this.state === 'SETTLE' && this.closeCueShown) CloseCue.render(this.closeCue, now - this.closeCueAt);
     this.renderParticles();
   },
 
@@ -4853,10 +4892,7 @@ const Game = {
     }
   },
 
-  /* ---------- 编排 V1.0：收题挂签（蓝色挂签 V2.1）----------
-     截止且判定完成后：题匣合上（closedPaper）、隐藏计时填充、按选项两态显示挂签
-     （有正确选项→A0 本题结束 / 无正确选项→A1 本题没有正确答案），全错轮播 S17 并在
-     提示出现 800ms 时停止；挂签淡入 180ms，停留 800ms 后换题（换题清除，只触发一次）。 */
+  /* PAGE-07 V1.6：截止时按已接受起跳选择三态，原换题及撞击等待时序不变。 */
   showCloseCue() {
     this.closeCueShown = true;
     const paper = $('quizPaper');
@@ -4873,16 +4909,15 @@ const Game = {
       $('wonderAnswers').style.visibility = 'hidden';
       $('wonderMarks').style.visibility = 'hidden';
     };
-    const cue = $('quizCue');
-    cue.src = 'assets/shared/ui/question/' + (this.correctPos.length ? 'v21-cue-a0.png' : 'v21-cue-a1.png');
-    cue.hidden = false;
-    // 重放淡入动画
-    cue.style.animation = 'none'; void cue.offsetWidth; cue.style.animation = '';
-    if (!this.correctPos.length) this.s17Audio = GameAudio.effect('noCorrect') || null;
-    // 挂签在截止瞬间立即出现，S17 只响 800ms；合匣与清场则等撞击反馈走完，
+    const kind = CloseCue.judge(this.correctPos, this.answered);
+    this.closeCueAt = this.gameNow();
+    this.closeCue = CloseCue.show($('quizCue'), kind);
+    CloseCue.render(this.closeCue, 0);
+    this.s17Audio = GameAudio.effect(({none:'noCorrect',timeout:'closeTimeout',perfect:'closePerfect'})[kind]) || null;
+    // 挂签与对应音效同时出现，合匣与清场等待撞击反馈走完。
     // 避免最后几帧判定被抹掉。挂签与题板收起仍同点消失，收匣后才进入下一题。
     this.gameTimeout(() => {
-      if (this.s17Audio) { try { this.s17Audio.pause(); } catch (_) {} this.s17Audio = null; }
+      this.s17Audio = null; // 收题音效自然播放完毕，暂停和离局由 GameAudio 管理。
       const startClose = () => {
         if (this.round !== round || this.state !== 'SETTLE') return;
         clearAnswerBox();

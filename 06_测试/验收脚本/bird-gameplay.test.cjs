@@ -9,6 +9,27 @@ const runInNewContext = vm.runInNewContext;
 vm.runInNewContext = (code, context = {}, ...args) => runInNewContext(code, {GameAudio:{effect(){},track(){},pause(){},resume(){},leave(){}}, ...context}, ...args);
 const source = fs.readFileSync(path.resolve(__dirname, '../../03_代码/src/index.html'), 'utf8');
 
+test('PAGE-07 V1.6 三态判定、素材和局内时钟动效', () => {
+  const code=source.slice(source.indexOf('const CloseCue = (() => {'),source.indexOf('/* PAGE-07 撞箱'));
+  const document={createElement:()=>({style:{},append(){}}),createTextNode:text=>({textContent:text})};
+  const api=vm.runInNewContext(code+';CloseCue',{document});
+  assert.equal(api.judge([], [false,true]),'none');
+  assert.equal(api.judge([0,2], [true,true,true]),'perfect');
+  assert.equal(api.judge([0,2], [true,true,false]),'timeout');
+  assert.equal(api.judge([1], []),'timeout');
+  const host={style:{},children:[],replaceChildren(){this.children=[];},appendChild(e){this.children.push(e);},setAttribute(k,v){this[k]=v;}};
+  for(const kind of ['perfect','timeout','none']){
+    let calls=0; const cue=api.show(host,kind,()=>{calls++;return .74;});
+    assert.equal(calls,kind==='none'?1:0);
+    for(const image of host.children.filter(e=>e.src))assert.ok(fs.existsSync(path.resolve(__dirname,'../../03_代码/src',image.src)));
+    api.render(cue,0);assert.equal(+host.style.opacity,0);
+    api.render(cue,800);assert.equal(+host.style.opacity,1);
+    if(kind==='none') {assert.match(cue.parts.face.src,/face2\.png$/);api.render(cue,1000);assert.equal(calls,1);}
+    if(kind==='timeout') assert.match(cue.parts.hand.style.transform,/rotate\(0deg\)/);
+  }
+  const next=api.show(host,'none',()=>.99);assert.match(next.parts.face.src,/face3\.png$/);
+});
+
 test('场景底图加载兼容已完成、异步完成及加载失败', async () => {
   const start = source.indexOf('let gameplayBackgroundLoading;');
   const end = source.indexOf("const blocksEl =", start);

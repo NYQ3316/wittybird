@@ -21,13 +21,15 @@ test('题目语音期间压低音乐并在结束恢复',()=>{const {audio,all}=s
 test('多人相同音效同时播放时逐步降低叠加增益',()=>{const {audio,all}=setup();audio.effect('correct');audio.effect('correct');assert.equal(all.length,2);assert.ok(all[1].volume<all[0].volume);});
 test('传输淡出期间切换音乐不会截断传输尾音',()=>{const {audio,all,advance}=setup();audio.track('quiz');audio.beginFlow();audio.endFlow();audio.track('result');assert.equal(all[1].paused,false);advance(350);assert.equal(all[1].paused,true);});
 test('音频映射素材存在',()=>{const {audio,all}=setup();['move','confirm','back','ready','timeup','champion','score','correct','incorrect','miss','cancelEnergy','collect','glove','revive','question','noCorrect'].forEach(x=>audio.effect(x));audio.beginFlow();for(const a of all)assert.ok(fs.existsSync(path.join(base,a.src)),a.src);});
-test('无正确答案轮次布置时一次性触发 S17 并在换题时清除提示',()=>{
+test('收题三态按用户确认编号播放一次，开题替换 S16',()=>{
   const html=fs.readFileSync(path.join(base,'index.html'),'utf8');
-  // v1.122：S17 移入轮次布置一行式触发（每轮至多一次），提示元素换题时隐藏。
-  assert.match(html,/if \(!this\.correctPos\.length\) this\.s17Audio = GameAudio\.effect\('noCorrect'\) \|\| null;/);
-  assert.match(html,/\$\('noCorrectHint'\)\.hidden = true; \/\/ 换题清除上轮全错提示。/);
-  assert.match(html,/<div id="noCorrectHint" hidden><img alt=""><span>本轮没有正确答案<\/span><\/div>/);
-  const {audio,all}=setup();audio.effect('noCorrect');assert.match(all[0].src,/S17-No-Correct-Answer\.ogg$/);assert.equal(all[0].playCount,1);
+  assert.match(html,/GameAudio\.effect\(\(\{none:'noCorrect',timeout:'closeTimeout',perfect:'closePerfect'\}\)\[kind\]\)/);
+  assert.match(html,/new Audio\('assets\/shared\/audio\/page07-v16-S16-New-Question-Single\.ogg'\)/);
+  const {audio,all}=setup();
+  for(const name of ['closeTimeout','closePerfect','noCorrect','question'])audio.effect(name);
+  for(const [i,name] of ['S17-No-Correct-Answer','S18-Perfect-Answer','S19-Answer-Timeout','S16-New-Question-Single'].entries()){
+    assert.ok(all[i].src.endsWith(name+'.ogg'));assert.equal(all[i].playCount,1);assert.ok(fs.existsSync(path.join(base,all[i].src)));
+  }
 });
 test('知识抢答普通轮与决胜轮计时音量及暂停读取',()=>{
   const html=fs.readFileSync(path.join(base,'index.html'),'utf8');
