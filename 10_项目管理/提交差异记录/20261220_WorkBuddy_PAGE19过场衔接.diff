@@ -1,0 +1,171 @@
+commit 42d7d921f6777e719376d479770facfce80c2592
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Sun Dec 20 23:21:50 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Sun Dec 20 23:21:50 2026 +0800
+
+    处理选科至首题的过场衔接
+---
+ "03_\344\273\243\347\240\201/src/index.html"       | 53 +++++++++++++++++-----
+ .../bird-gameplay.test.cjs"                        | 14 ++++--
+ 2 files changed, 51 insertions(+), 16 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 7cb979f7..c4101e84 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -308,7 +308,7 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，
+ .p05-slot .p05-check[hidden],.p05-slot .p05-blue[hidden],.p05-slot .p05-green[hidden],.p05-slot .p05-actor[hidden]{display:none}
+ .p06-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(0.666666667);transform-origin:0 0;overflow:hidden;isolation:isolate;color:#03073d}
+ .p06-background{position:absolute;inset:0;width:100%;height:100%;transition:filter 280ms ease}.p06-stage[data-phase="result"] .p06-background{filter:saturate(.82) contrast(.94) brightness(1.03)}
+-#lobbyScreen .p06-title{position:absolute;z-index:5;top:50px;left:50%;transform:translateX(-50%);margin:0;color:#03073d;font-size:64px;font-weight:900;line-height:1.12;letter-spacing:.06em;text-shadow:none;white-space:nowrap}
++#lobbyScreen .p06-title,#ui .p06-title{position:absolute;z-index:5;top:50px;left:50%;transform:translateX(-50%);margin:0;color:#03073d;font-size:64px;font-weight:900;line-height:1.12;letter-spacing:.06em;text-shadow:none;white-space:nowrap}
+ @font-face{font-family:P06GuideSelect;font-weight:900;font-display:swap;unicode-range:U+9009;src:url("./assets/ui/page-06/guide-select.woff2") format("woff2")}
+ .p06-title-hit .p06-title-select{font-family:P06GuideSelect,"Microsoft YaHei UI","PingFang SC",sans-serif}
+ .p06-title-hit,.p06-title-select{display:inline-block;position:relative}.p06-guide{position:absolute;top:calc(100% + 25px);left:calc(50% - .03em);width:43.87px;height:94px;transform:translateX(-50%);pointer-events:none}.p06-guide-bird{display:block;width:100%;height:100%;animation:p06-guide-hop 1.92s infinite}.p06-stage[data-guide="true"] .p06-title-select{animation:p06-guide-hit 1.92s infinite}.p06-stage:not([data-guide="true"]) .p06-guide{display:none}
+@@ -2823,7 +2823,7 @@ const Lobby = {
+     this.game.selRounds = config.rounds;
+     Sfx.init();
+     lockLandscape();
+-    this.game.start(config.players, QUIZ_MODE);
++    this.game.start(config.players, QUIZ_MODE, this.screen.querySelector('.p06-stage'));
+   },
+ 
+   // 局前按键在菜单态消费，避免最后一个准备键或结束选科的空格落入答题阶段。
+@@ -3458,16 +3458,16 @@ const Game = {
+   },
+ 
+   /* ---------- 开始新的一局 ---------- */
+-  async start(P, mode) {
++  async start(P, mode, selectionStage = null) {
+     // 本局模式在加载前固定，避免局前状态变动影响作答规则。
+     this.gameMode = mode;
+     this.answerWaitUntil = null;
+     // 素材全部就绪后再启动时间轴，避免登场缺帧或提前计时。
+     const startId = this._startId = (this._startId || 0) + 1;
+     this.state = 'LOADING';
+-    // 到点立即离开选科页；未准备好的画面元素先隐藏，不提前启动开场时间轴。
++    // 保留选科结果直至资源就绪，避免加载期间出现空屏。
+     $('ui').style.visibility = 'hidden';
+-    $('menu').style.display = 'none';
++    if (!selectionStage) $('menu').style.display = 'none';
+     $('result').style.display = 'none';
+     try { await Promise.all([BirdSequences.loadOpening(P), loadQuizFont(), loadGameplayBackground(), ...(mode === QUIZ_MODE ? [Wonder.load(), Page07Streak.load()] : [])]); }
+     catch (error) {
+@@ -3576,6 +3576,14 @@ const Game = {
+     $('result').style.display = 'none';
+     this.buildPlayers();
+     this.nextRound();
++    if (selectionStage && this.state === 'OPENING') {
++      // 原选科内容保留在同一舞台坐标中，与底台入场交叠而非整屏硬切。
++      this.openingSelection = selectionStage.cloneNode(true);
++      this.openingSelection.querySelector('.p06-background')?.remove();
++      Object.assign(this.openingSelection.style, {pointerEvents:'none', zIndex:'4'});
++      $('ui').appendChild(this.openingSelection);
++    }
++    if (this.state === 'OPENING') this.update(this.openingStart);
+     $('ui').style.visibility = '';
+   },
+ 
+@@ -4063,6 +4071,7 @@ const Game = {
+       this.openingStart = this.gameNow();
+       this.state = 'OPENING';
+       $('questionBar').style.visibility = 'hidden';
++      $('questionBar').style.transition = 'none';
+       $('quizWindow').style.visibility = 'hidden';
+       this.openingLayer = document.createElement('div');
+       Object.assign(this.openingLayer.style, {position:'absolute', inset:'0', pointerEvents:'none', zIndex:'2'});
+@@ -4782,6 +4791,12 @@ const Game = {
+     $('questionBar').classList.remove('intro');
+     $('quizWindow').style.visibility = '';
+     $('questionBar').style.visibility = '';
++    $('questionBar').style.opacity = '';
++    $('questionBar').style.transition = '';
++    $('questionBar').style.transform = '';
++    for (const id of ['qRound', 'qSubject', 'qType']) $(id).style.opacity = '';
++    if (this.openingSelection) this.openingSelection.remove();
++    this.openingSelection = null;
+     $('bottomBar').style.transform = '';
+     $('bottomBar').style.zIndex = '';
+     scoreLayer.style.zIndex = '';
+@@ -4844,10 +4859,22 @@ const Game = {
+   update(now) {
+     if (this.state === 'OPENING') {
+       const t = now - this.openingStart, timeline = this.openingTimeline;
+-      // 驶入距离与时长均为零，角色和台面直接处于原有目标位置。
+-      const x = 0;
+-      $('bottomBar').style.transform = `translateX(${x}px)`;
+-      scoreLayer.style.transform = `translateX(${x}px)`;
++      const ease = value => { const v = Math.max(0, Math.min(1, value)); return v * v * (3 - 2 * v); };
++      const deck = ease((t - 70) / 160), show = ease((t - 145) / 185);
++      const deckY = 104 * (1 - deck);
++      $('bottomBar').style.transform = `translateY(${deckY}px)`;
++      scoreLayer.style.transform = `translateY(${deckY}px)`;
++      this.openingLayer.style.opacity = String(show);
++      if (this.openingSelection) {
++        const out = ease((t - 95) / 145), hide = ease(t / 120);
++        const title = this.openingSelection.querySelector('.p06-title');
++        const birds = this.openingSelection.querySelector('.p06-birds');
++        const boxes = this.openingSelection.querySelector('.p06-boxes');
++        if (title) { title.style.opacity = String(1 - out); title.style.marginTop = `${-36 * out}px`; }
++        if (birds) { birds.style.opacity = String((1 - out) * (1 - ease((hide - .78) / .22))); birds.style.transform = `translateY(${138 * hide}px)`; }
++        if (boxes) { boxes.style.opacity = String(1 - out); boxes.style.transform = `translateY(${-56 * out}px)`; }
++        if (out >= 1) { this.openingSelection.remove(); this.openingSelection = null; }
++      }
+       // 齐跳腾空后切换到计分台后方，落位不改变正式对局层级。
+       const hop = Math.max(0, Math.min(1, (t - timeline.jumpStart) / (timeline.jumpEnd - timeline.jumpStart)));
+       this.openingLayer.style.zIndex = t >= timeline.jumpStart && hop >= .35 ? '0' : '2';
+@@ -4870,9 +4897,13 @@ const Game = {
+         // 登场/待机素材的脚底不在画布底边：按角色脚底行把画布下移，让脚踩到地线（baseBottom 为地线）。
+         const groundLift = (BirdSequences.groundLift?.(i, entering ? 'entrance' : 'idle') ?? 0) * birdSize;
+         const baseBottom = 616 - hopLift + landing + groundLift;
+-        img.style.transform = `translate(${this.playerX(i) - birdSize / 2 + x}px, ${baseBottom - birdSize}px)`;
++        img.style.transform = `translate(${this.playerX(i) - birdSize / 2}px, ${baseBottom - birdSize + 48 * (1 - show)}px)`;
+       });
+-      if (t >= timeline.jumpEnd) $('questionBar').style.visibility = '';
++      const u = t - timeline.jumpEnd, bar = ease((u - 200) / 280), info = ease((u - 480) / 220);
++      $('questionBar').style.visibility = bar > 0 ? '' : 'hidden';
++      $('questionBar').style.opacity = String(bar);
++      $('questionBar').style.transform = `translateY(${-85 * (2 / 3) * (1 - bar)}px)`;
++      for (const id of ['qRound', 'qSubject', 'qType']) $(id).style.opacity = String(info);
+       if (t >= timeline.revealAt && this._quizAssetsReady) {
+         this.clearIntro();
+         $('bottomBar').style.zIndex = '';
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index 874c6c57..c16ba8c2 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -542,16 +542,16 @@ test('选科按实际人数补齐且只交接一次',()=>{
+   }
+ });
+ 
+-test('选科交接立即显示游戏画面，素材未就绪不启动开场，失败可返回',async()=>{
+-  const start=source.slice(source.indexOf('  async start(P, mode) {'),source.indexOf('\n  /* ---------- 建立玩家分数牌',source.indexOf('  async start(P, mode) {'))).trim().replace(/,$/,'');
++test('选科交接等待素材时保留结果画面，失败可返回',async()=>{
++  const start=source.slice(source.indexOf('  async start(P, mode, selectionStage = null) {'),source.indexOf('\n  /* ---------- 建立玩家分数牌',source.indexOf('  async start(P, mode, selectionStage = null) {'))).trim().replace(/,$/,'');
+   const nodes=Object.fromEntries(['ui','menu','result'].map(id=>[id,{style:{}}]));
+   let resolveLoad,rejectLoad,alerts=0;
+   const pending=new Promise((resolve,reject)=>{resolveLoad=resolve;rejectLoad=reject;});
+   const context={QUIZ_MODE:1,$:id=>nodes[id],BirdSequences:{loadOpening:()=>pending,loadPlayers:()=>Promise.resolve()},loadQuizFont:()=>Promise.resolve(),loadGameplayBackground:()=>Promise.resolve(),Wonder:{load:()=>Promise.resolve()},console:{error(){}},alert:()=>alerts++};
+   const run=vm.runInNewContext(`({${start}}).start`,context);
+   const game={state:'MENU',toMenu(){this.state='MENU';}};
+-  const waiting=run.call(game,2,1);
+-  assert.equal(game.state,'LOADING');assert.equal(nodes.menu.style.display,'none');assert.equal(nodes.ui.style.visibility,'hidden');
++  const waiting=run.call(game,2,1,{});
++  assert.equal(game.state,'LOADING');assert.notEqual(nodes.menu.style.display,'none');assert.equal(nodes.ui.style.visibility,'hidden');
+   game._startId++;game.state='MENU';resolveLoad();await waiting;assert.equal(game.state,'MENU');
+   let rejectSecond;context.BirdSequences.loadOpening=()=>new Promise((_,reject)=>{rejectSecond=reject;});
+   const failed=run.call(game,2,1);rejectSecond(new Error('offline'));await failed;
+@@ -728,7 +728,11 @@ test('开场在各自登场前定格首帧并保持登场坐标',()=>{
+   const update=vm.runInNewContext(`({${method('update')}}).update`,context);
+   const bird={style:{},src:''};
+   const game={state:'OPENING',openingStart:0,openingTimeline:{rollStart:350,rollEnd:350,jumpStart:4000,jumpEnd:4200,revealAt:5400,entranceStarts:[1000]},openingLayer:{style:{}},openingBirds:[bird],playerX:()=>640};
+-  update.call(game,0);assert.equal(element('bottomBar').style.transform,'translateX(0px)');assert.equal(context.scoreLayer.style.transform,'translateX(0px)');assert.ok(!bird.style.transform.includes('NaN'));
++  update.call(game,0);assert.equal(element('bottomBar').style.transform,'translateY(104px)');assert.equal(context.scoreLayer.style.transform,'translateY(104px)');assert.equal(game.openingLayer.style.opacity,'0');assert.ok(!bird.style.transform.includes('NaN'));
++  update.call(game,230);assert.equal(element('bottomBar').style.transform,'translateY(0px)');
++  update.call(game,4400);assert.equal(element('questionBar').style.visibility,'hidden');
++  update.call(game,4680);assert.equal(element('questionBar').style.opacity,'1');assert.equal(element('qRound').style.opacity,'0');
++  update.call(game,4900);assert.equal(element('qRound').style.opacity,'1');
+   update.call(game,999);assert.deepEqual(frames.pop(),['entrance',0,false,0]);const before=bird.style.transform;assert.equal(bird.style.width,'162.4px');assert.ok(before.endsWith(`, ${616-162.4}px)`));
+   const debug=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/bird-debug.html'),'utf8');const defaults=debug.match(/^function singleDefaults\([^\n]+/m)[0];const entrance=vm.runInNewContext(`${defaults}\nsingleDefaults('entrance')`);assert.equal(entrance.startY,616);assert.equal(entrance.endY,616);assert.equal(entrance.scale,1);
+   update.call(game,1000);assert.deepEqual(frames.pop(),['entrance',0,false,0]);assert.equal(bird.style.transform,before);
