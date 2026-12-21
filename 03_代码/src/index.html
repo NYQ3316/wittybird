@@ -390,7 +390,7 @@ body.touch.portrait #rotateHint{display:flex}
 #pauseMenu button:focus{outline:none;border-color:#df9a32;background:#fff0bf}
 </style>
 <link rel="stylesheet" href="./assets/fonts/core.css">
-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.153">
+<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.154">
 </head>
 <body>
 <!-- 答题期间的秒表走时声使用公共音效。
@@ -472,9 +472,9 @@ body.touch.portrait #rotateHint{display:flex}
 
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
 <script src="./ui/review-store.js?v=1"></script>
-<script src="./assets/ui/lobby-v11/assembly.js?v=1.153"></script>
-<script src="./ui/lake-lobby.js?v=1.153"></script>
-<script src="./ui/page-05-ready.js?v=1.153"></script>
+<script src="./assets/ui/lobby-v11/assembly.js?v=1.154"></script>
+<script src="./ui/lake-lobby.js?v=1.154"></script>
+<script src="./ui/page-05-ready.js?v=1.154"></script>
 <script src="./ui/game-audio.js?v=1.149"></script>
 <script src="./ui/page06-selection.js?v=1.96"></script>
 <script src="./ui/bird-sequences.js?v=1.144"></script>
@@ -1751,7 +1751,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.153',         // 局前配置图文分层
+  VERSION: '1.154',         // 局前配置图文分层
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2749,7 +2749,8 @@ const Lobby = {
       const timer = setTimeout(advance,180); this.readyTimers.set('glass',timer);
     };
     this.glassReady = Page05Ready.mount(this.screen,this.config().players,done,undefined,LOBBY_MODES[this.mode].name);
-    this.glassReady.focus(0);
+    // 入场时焦点留在页面容器，避免首席自动出现键盘焦点框；主动键盘聚焦仍保留提示。
+    this.screen.focus({preventScroll:true});
   },
   prepare(i) {
     if (!Number.isInteger(i) || i < 0 || i >= this.config().players) return;

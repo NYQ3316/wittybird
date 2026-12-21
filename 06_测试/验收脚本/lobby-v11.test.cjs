@@ -53,6 +53,12 @@ test('人数页双态头像按席位与人数切换并保持统一尺寸', () =>
   }
   for(let role=1;role<=4;role++) assert.notDeepEqual(fs.readFileSync(path.join(assets,`player-idle-${role}.png`)),fs.readFileSync(path.join(assets,`player-focus-${role}.png`)));
 });
+test('普通准备入场焦点留在容器，主动聚焦提示仍可使用', () => {
+  const html=fs.readFileSync(path.join(root,'03_代码/src/index.html'),'utf8');
+  assert.match(html,/this\.glassReady = Page05Ready\.mount\([\s\S]*?this\.screen\.focus\(\{preventScroll:true\}\)/);
+  assert.doesNotMatch(html,/this\.glassReady\.focus\(0\)/);
+  assert.match(html,/\.p05-slot:focus-visible\{outline:/);
+});
 test('普通准备使用定版资源且保留七种状态和独立模拟', () => {
   const source=fs.readFileSync(path.join(root,'03_代码/src/ui/page-05-ready.js'),'utf8');
   const ctx={}; vm.runInNewContext(source+';this.api=Page05Ready;',ctx);
