@@ -1,0 +1,279 @@
+commit 5d68670402f3c70686ad34f4bdddd16f7bebf2c5
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 21 23:53:41 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 21 23:53:41 2026 +0800
+
+    接入知识抢答末三秒倒计时音效 v1.160
+
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/audio/S20-Countdown-3s.ogg" "b/03_\344\273\243\347\240\201/src/assets/shared/audio/S20-Countdown-3s.ogg"
+new file mode 100644
+index 0000000000000000000000000000000000000000..3ec8fbcb3a7fc952cee4ebd5e1cfe21df66fbe07
+GIT binary patch
+literal 7818
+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
+Mr-x#N|NZ*;7c?Wq8~^|S
+
+literal 0
+HcmV?d00001
+
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 432245b5..837393a5 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -475,7 +475,7 @@ body.touch.portrait #rotateHint{display:flex}
+ <script src="./assets/ui/lobby-v11/assembly.js?v=1.156"></script>
+ <script src="./ui/lake-lobby.js?v=1.156"></script>
+ <script src="./ui/page-05-ready.js?v=1.156"></script>
+-<script src="./ui/game-audio.js?v=1.149"></script>
++<script src="./ui/game-audio.js?v=1.160"></script>
+ <script src="./ui/page06-selection.js?v=1.154"></script>
+ <script src="./ui/bird-sequences.js?v=1.144"></script>
+ <script src="./ui/page07-streak.js?v=1.156"></script>
+@@ -1751,7 +1751,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.159',         // 知识抢答单题作答时间调整为 7 秒
++  VERSION: '1.160',         // 接入最后三秒倒计时音效
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -4246,6 +4246,9 @@ const Game = {
+     if (this.state !== 'DROP' || this.paused || this.voiceCountdownWaiting || this.dropStart != null) return;
+     this.voiceCountdownPending = false;
+     this.dropStart = this.gameNow();
++    this.countdownStarted = false;
++    this.countdownFinished = false;
++    this.countdownAudio = null;
+     this.lastTick = 0;
+     if (this.gameMode === QUIZ_MODE && this.correctPos.length && this.correctPos.every(p => this.blocks[p].impactDone)) this.answerWaitUntil = this.dropStart + 2000;
+     Sfx.startTimerLoop(this.round >= this.rounds - Math.max(1, Math.round(this.rounds * CFG.SPRINT_RATIO)));
+@@ -4490,6 +4493,9 @@ const Game = {
+         }
+       }
+     }
++    // 提前收题按需求立即停止倒计时音；自然到时则等已启动音频结束再展示标题。
++    const early = this.gameMode === QUIZ_MODE && this.dropStart != null && this.answerWaitUntil != null && this.answerWaitUntil < this.dropStart + (this.answerMs || CFG.ANSWER_MS) && this.gameNow() >= this.answerWaitUntil;
++    if (early && this.countdownAudio) { GameAudio.stopEffect(this.countdownAudio); this.countdownAudio = null; }
+     this.state = 'SETTLE';
+     this.phaseStart = this.gameNow();
+     // 结果阅读与每位玩家独立动作并行；未作答不参与等待。
+@@ -4923,14 +4929,20 @@ const Game = {
+       const win = this.answerMs || CFG.ANSWER_MS;
+       const elapsed = this.dropStart == null ? 0 : now - this.dropStart;
+       $('timeFill').style.width = Math.max(0, 100 - elapsed / win * 100) + '%';
+-      // 倒计时走时声已改为 timer-loop.mp3 整段循环（在作答开始时启动），不再逐秒合成滴答
+-      // 作答窗口结束 → 本轮结算（无论玩家是否跳过）
++      // S20 仅在自然计时剩余三秒触发一次；提前收题不补播。
++      if (this.gameMode === QUIZ_MODE && this.dropStart != null && !this.countdownStarted && elapsed >= win - 3000 && elapsed < win && !(this.answerWaitUntil != null && now >= this.answerWaitUntil)) {
++        this.countdownStarted = true;
++        Sfx.stopTimerLoop();
++        this.countdownAudio = GameAudio.effect('countdown') || null;
++        if (this.countdownAudio) { const audio = this.countdownAudio; audio.addEventListener('ended', () => { if (this.countdownAudio === audio) this.countdownFinished = true; }, {once:true}); }
++      }
+       if (elapsed >= win || (this.gameMode === QUIZ_MODE && this.answerWaitUntil != null && now >= this.answerWaitUntil)) this.settle();
+     } else if (this.state === 'SETTLE') {
+       // 编排 V1.0（修订）：倒计时/两秒等待结束时立即显示收题挂签（不等判定完成）；
+       // 判定与落定动画继续进行，挂签停留 800ms 后合匣换题。
+       if (this.gameMode === QUIZ_MODE) {
+-        if (!this.closeCueShown) this.showCloseCue();
++        const countdown = this.countdownAudio;
++        if (!this.closeCueShown && (!countdown || countdown.ended || countdown._gameAudioFailed || this.countdownFinished)) this.showCloseCue();
+       } else if (now >= this.fallEnd && this.blocks.every((b, i) => !this.answered[i] || b.impactDone)) {
+         this.round++;
+         this.nextRound();
+diff --git "a/03_\344\273\243\347\240\201/src/ui/game-audio.js" "b/03_\344\273\243\347\240\201/src/ui/game-audio.js"
+index 3caf0d0f..db879b89 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/game-audio.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/game-audio.js"
+@@ -3,7 +3,7 @@
+ window.GameAudio = (() => {
+   const root = 'assets/shared/audio/';
+   const tracks = {lobby:'B01.ogg', entry:'B02-Entry.ogg', quiz:'B03-Quiz-Bed-Loop.ogg', result:'B04-Celebration.ogg'};
+-  const sounds = {move:'S01-Move.ogg', confirm:'S02-Confirm.ogg', back:'S03-Back.ogg', ready:'S04-Ready.ogg', timeup:'S05-TimeUp.ogg', champion:'S06-Champion.ogg', score:'S07-Score.ogg', correct:'S08-Correct.ogg', incorrect:'S09-Incorrect.ogg', miss:'S10-Miss.ogg', cancelEnergy:'S11-CancelEnergy.ogg', collect:'S12-Collect.ogg', glove:'S14-Glove.ogg', revive:'S15-Revive.ogg', question:'page07-v16-S16-New-Question-Single.ogg', noCorrect:'page07-v16-S19-Answer-Timeout.ogg', closeTimeout:'page07-v16-S17-No-Correct-Answer.ogg', closePerfect:'page07-v16-S18-Perfect-Answer.ogg'};
++  const sounds = {move:'S01-Move.ogg', confirm:'S02-Confirm.ogg', back:'S03-Back.ogg', ready:'S04-Ready.ogg', timeup:'S05-TimeUp.ogg', champion:'S06-Champion.ogg', score:'S07-Score.ogg', correct:'S08-Correct.ogg', incorrect:'S09-Incorrect.ogg', miss:'S10-Miss.ogg', cancelEnergy:'S11-CancelEnergy.ogg', collect:'S12-Collect.ogg', glove:'S14-Glove.ogg', revive:'S15-Revive.ogg', question:'page07-v16-S16-New-Question-Single.ogg', noCorrect:'page07-v16-S19-Answer-Timeout.ogg', closeTimeout:'page07-v16-S17-No-Correct-Answer.ogg', closePerfect:'page07-v16-S18-Perfect-Answer.ogg', countdown:'S20-Countdown-3s.ogg'};
+   let music = null, mode = null, paused = false, generation = 0, flow = null, flowUsers = 0, voiceActive = false;
+   function musicVolume(name) { return (name === 'quiz' ? .12 : .22) * (voiceActive ? .35 : 1); }
+   function voice(on) { voiceActive = !!on; if (music && mode) music.volume = musicVolume(mode); }
+@@ -32,12 +32,15 @@ window.GameAudio = (() => {
+     el._gameAudioName = name;
+     el.volume = (name === 'question' ? .23 : .55) / Math.sqrt(overlap + 1);
+     const discard = () => active.delete(el);
++    const fail = () => { el._gameAudioFailed = true; discard(); };
+     if (!paused) active.add(el);
+     el.addEventListener('ended', discard, {once:true});
+-    el.addEventListener('error', discard, {once:true});
+-    try { const p=el.play(); if(p && p.catch)p.catch(discard); } catch (_) { discard(); }
++    el.addEventListener('error', fail, {once:true});
++    try { const p=el.play(); if(p && p.catch)p.catch(fail); } catch (_) { fail(); }
+     return el;   // 返回引用供调用方做提前停止（如 S17 在提示 800ms 时截断）
+   }
++  // 提前结束时彻底移除音效，避免暂停恢复时重新播放。
++  function stopEffect(el) { if (!el) return; active.delete(el); el.pause(); try { el.currentTime = 0; } catch (_) {} }
+   function track(name) {
+     if (!tracks[name]) return;
+     if (mode === name) { if (music && music.paused && !paused && !music.ended) play(music); return; }
+@@ -65,5 +68,5 @@ window.GameAudio = (() => {
+   function pause() { paused = true; clearFades(); if (music) music.pause(); if (flow) flow.pause(); for (const el of active) el.pause(); }
+   function resume() { paused = false; if (music && !music.ended) play(music); if (flow) play(flow); for (const el of active) play(el); }
+   function leave() { discardEffects(); clearFades(); paused = false; voice(false); }
+-  return {effect, track, stop, pause, resume, leave, beginFlow, endFlow, voice};
++  return {effect, stopEffect, track, stop, pause, resume, leave, beginFlow, endFlow, voice};
+ })();
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index 5b40c7ec..62968292 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -332,10 +332,11 @@ function method(name) {
+   if (start < 0 || end < 0) throw Error(`未找到方法 ${name}`);
+   return source.slice(start, end + 4);
+ }
+-function create() {
++function create(audio) {
+   let now = 10000; const timers = [];
+   const element = {classList:{remove(){}}, querySelector(){return {};}, hidden:true};
+   const context = {performance:{now:()=>now}, QUIZ_MODE:1, Wonder:{impactMs:1000/30,landingMs:correct=>correct?2300:1430}, CFG:{ANSWER_MS:6000,IMPACT_MS:450,BIRD_IMPACT:{success:300,fail:300}}, Sfx:{jump(){},stopTimerLoop(){}}, setTimeout:(fn,ms)=>timers.push({fn,ms}), $:()=>element, GameAssets:{question:()=>''}, BirdSequences:{settleAt:(end,ends)=>Math.max(end+3000,...ends)}};
++  if (audio) context.GameAudio = audio;
+   const methods = vm.runInNewContext(`({${method('onJump')},${method('settle')}})`, context);
+   const blocks = [true,false,true].map(isCorrect=>({isCorrect,el:{classList:{remove(){}}}}));
+   const calls=[];
+@@ -457,6 +458,24 @@ test('最后时刻起跳在到时后仍完成撞击计分',()=>{
+   assert.deepEqual(h.calls,[[1,false]]); assert.equal(g.blocks[1].impactDone,true);
+   g.onJump(1,16001); assert.equal(h.timers.length,1);
+ });
++test('S20 仅在末三秒启动，正常到时等待音频结束再显示收题标题',()=>{
++  const nodes={};const node=id=>nodes[id]||=({style:{},hidden:false});let played=0, stopped=0;
++  const cue={ended:false,handlers:{},addEventListener(name,fn){this.handlers[name]=fn}};
++  const ctx={$:node,CFG:{ANSWER_MS:7000},QUIZ_MODE:1,GameAudio:{effect(name){assert.equal(name,'countdown');played++;return cue}},Sfx:{stopTimerLoop(){stopped++}}};
++  const update=vm.runInNewContext(`({${method('update')}})`,ctx).update;
++  const g={state:'DROP',gameMode:1,revealed:true,dropStart:1000,answerMs:7000,answerWaitUntil:null,settle(){this.state='SETTLE'},showCloseCue(){this.closeCueShown=true}};
++  update.call(g,4999);assert.equal(played,0);update.call(g,5000);update.call(g,5100);assert.equal(played,1);assert.equal(stopped,1);
++  update.call(g,8000);update.call(g,8010);assert.equal(g.closeCueShown,undefined);cue.ended=true;cue.handlers.ended();update.call(g,8020);assert.equal(g.closeCueShown,true);
++});
++test('S20 提前收题停止，正常到时不截断',()=>{
++  for (const early of [true,false]) {
++    const stopped=[], cue={}; const h=create({stopEffect(el){stopped.push(el)}}),g=h.game;
++    Object.assign(g,{gameMode:1,dropStart:10000,answerMs:7000,answerWaitUntil:early?15000:17000,countdownAudio:cue});
++    h.setNow(early?15000:17000);g.settle();
++    assert.equal(g.state,'SETTLE');assert.equal(stopped.length,early?1:0);
++    assert.equal(g.countdownAudio,early?null:cue);
++  }
++});
+ test('三种收题标题显示期间题干和配图保留，标题结束后合匣',()=>{
+   for(const kind of ['none','timeout','perfect']) {
+     const timers=[], nodes={}; const node=id=>nodes[id]||=({style:{},hidden:false,classList:{remove(){}}});
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/game-audio.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/game-audio.test.cjs"
+index 2f442515..b8f2121f 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/game-audio.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/game-audio.test.cjs"
+@@ -20,6 +20,7 @@ test('重叠传输共用循环直到最后一个结束',()=>{const {audio,all,ad
+ test('题目语音期间压低音乐并在结束恢复',()=>{const {audio,all}=setup();audio.track('quiz');assert.equal(all[0].volume,.12);audio.voice(true);assert.equal(all[0].volume,.12*.35);audio.voice(false);assert.equal(all[0].volume,.12);});
+ test('多人相同音效同时播放时逐步降低叠加增益',()=>{const {audio,all}=setup();audio.effect('correct');audio.effect('correct');assert.equal(all.length,2);assert.ok(all[1].volume<all[0].volume);});
+ test('传输淡出期间切换音乐不会截断传输尾音',()=>{const {audio,all,advance}=setup();audio.track('quiz');audio.beginFlow();audio.endFlow();audio.track('result');assert.equal(all[1].paused,false);advance(350);assert.equal(all[1].paused,true);});
++test('S20 暂停恢复，提前停止后不再恢复',()=>{const {audio,all}=setup();const cue=audio.effect('countdown');assert.match(cue.src,/S20-Countdown-3s\.ogg$/);assert.ok(fs.existsSync(path.join(base,cue.src)));audio.pause();assert.equal(cue.paused,true);audio.resume();assert.equal(cue.playCount,2);audio.stopEffect(cue);audio.pause();audio.resume();assert.equal(cue.playCount,2);assert.equal(cue.paused,true);});
+ test('音频映射素材存在',()=>{const {audio,all}=setup();['move','confirm','back','ready','timeup','champion','score','correct','incorrect','miss','cancelEnergy','collect','glove','revive','question','noCorrect'].forEach(x=>audio.effect(x));audio.beginFlow();for(const a of all)assert.ok(fs.existsSync(path.join(base,a.src)),a.src);});
+ test('收题三态按用户确认编号播放一次，开题替换 S16',()=>{
+   const html=fs.readFileSync(path.join(base,'index.html'),'utf8');
