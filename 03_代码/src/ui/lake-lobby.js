@@ -120,7 +120,27 @@ const LakeLobby = (() => {
   function numberCard() {
     return `<span class="lake-number-card" aria-hidden="true">${['idle','focus'].map(state => `<span class="lake-number-state lake-number-${state}">${['left','middle','right'].map(part => image(`setup/config-number-${state}-${part}`,`lake-number-piece lake-piece-${part}`)).join('')}</span>`).join('')}</span>`;
   }
+  // 定版装配只负责画面，选项按钮继续使用原有流程与输入接口。
+  function layeredSetup(phase,mode,options,gradeMeta) {
+    const page = {rounds:'02',grade:'03',players:'04'}[phase];
+    return `<div class="lake-stage lobby-v11" data-v11-page="${page}" data-mode-name="${mode}"><div class="v11-art" aria-hidden="true"></div><div class="v11-options" role="radiogroup" aria-label="${setupLabels[phase][0]}">${options.map(([value],i)=>{ const meta=phase==='grade' ? gradeMeta(value) : []; const desc=meta.length ? `，答题科目：${meta.map(({label,isNew})=>`${isNew?'新增':''}${label}`).join('、')}` : ''; return `<button type="button" role="radio" class="v11-option" aria-checked="false" tabindex="-1" data-action="option" data-index="${i}" data-value="${value}" aria-label="${value}${setupLabels[phase][1]}${desc}"></button>`; }).join('')}</div></div>`;
+  }
+  function layeredPaint(screen,next,voiceOn=false) {
+    const stage=screen.querySelector('.lobby-v11'); if(!stage) return;
+    const page=stage.dataset.v11Page, buttons=[...stage.querySelectorAll('.v11-option')], selected=buttons[next]; if(!selected) return;
+    const value=selected.dataset.value, key=page==='03' ? value+(voiceOn?'开':'关') : value;
+    const spec=LobbyAssemblyV11.layout[page][key], layer=stage.querySelector('.v11-art'); if(!spec) return;
+    layer.replaceChildren();
+    for(const [name,x,y,flip] of spec.images){ const el=document.createElement('img'); el.src=`./assets/ui/lobby-v11/${name}.png`; el.alt=''; el.draggable=false; el.style.cssText=`position:absolute;left:${x}px;top:${y}px;${flip?'transform:scaleX(-1);':''}`; layer.append(el); }
+    for(const t of spec.text){ const el=document.createElement('span'); el.className='v11-text'; el.textContent=t.v==='{mode.name}' ? stage.dataset.modeName : t.v; el.style.cssText=`left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;font-size:${t.size}px;color:${t.color};text-shadow:${t.shadow};transform:translate(${t.left?'0':'-50%'},-50%);`; layer.append(el); }
+    if(page==='02') { const centers=[348,756,1164,1572]; centers.forEach((x,i)=>{const focus=i===next,w=focus?376:304,y=focus?637.63:659.592; for(const sign of [-1,1]) {const dash=document.createElement('i'); dash.style.cssText=`position:absolute;left:${x+sign*w*.193-w*.064}px;top:${y-1.5}px;width:${w*.128}px;height:3px;border-radius:3px;background:${focus?'#DDA543':'#94BADA'}`; layer.append(dash);}}); }
+    const xs=page==='02'?[348,756,1164,1572]:page==='04'?[454,960,1466]:null;
+    const start=Math.max(0,Math.min(next-1,buttons.length-4));
+    const gradeRows=[[188,846,1210,1506],[189,519,1210,1506],[189,519,1210,1506],[189,519,1210,1506],[189,485,816,1506],[189,485,781,1160]];
+    buttons.forEach((b,i)=>{b.hidden=page==='03'&&(i<start||i>=start+4); if(b.hidden)return; const idle=page==='03'&&i!==next; const x=page==='03'?gradeRows[next][i-start]:(xs[i]-200); b.style.cssText=`left:${x}px;top:${page==='03'?(idle?414:230):290}px;width:${page==='03'?(idle?260:334):400}px;height:${page==='03'?(idle?362:536):550}px`;});
+  }
   function setup(phase, mode, options, gradeMeta) {
+    if (['rounds','grade','players'].includes(phase)) return layeredSetup(phase,mode,options,gradeMeta);
     // PAGE-04 玩家人数：A 案湖蓝圆角牌整屏图 + 透明热区（仅知识抢答 2/3/4 人三态；焦点切换整屏换图，交互键位不变）。V1.4 主角特征小鸟版卡图。
     if (phase === 'players' && options.length === 3 && options[0][0] === 2) {
       const rects = [[200, 285, 508, 526], [706, 285, 508, 526], [1212, 285, 508, 526]];
@@ -156,6 +176,13 @@ const LakeLobby = (() => {
 
   // 准备页按原型组装；识别状态由游戏流程更新。
   function ready(teams, count) {
+    if (teams) {
+      const root='./assets/ui/lobby-v11/';
+      const picture=(key,x,y,cls='')=>`<img class="${cls}" alt="" src="${root}${key}.png" style="position:absolute;left:${x}px;top:${y}px">`;
+      const txt=(v,x,y,w,h,size,color,shadow='none',left=false)=>`<span class="v11-text" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${size}px;color:${color};text-shadow:${shadow};transform:translate(${left?'0':'-50%'},-50%)">${v}</span>`;
+      const slots=[322,668,1252,1598].map((x,i)=>`<button type="button" class="v11-team-slot" style="left:${x-144}px" data-action="ready" data-index="${i}" data-state="waiting" aria-label="${i+1}P 请入场">${picture('av'+i,86,0)}${picture('empty',0,128,'v11-team-feed')}${picture('blue',51.5,441,'v11-team-blue')}${picture('green',51.5,441,'v11-team-green')}${picture('ready'+i,[92,90,90,79][i],[413,417,420,443][i],'v11-team-actor')}${picture('check',0,646,'v11-team-check')}<span class="v11-team-status" data-ready-state>请入场</span></button>`).join('');
+      return `<div class="lake-stage lobby-v11 v11-team">${picture('campus',0,0)}${picture('team-red',117,172)}${picture('team-blue',1047,172)}${txt('组队竞答',101,102,245,58,48,'#122670','none',true)}${txt('体感准备',101,176,500,90,72,'#102959','none',true)}${txt('红队',495,264,180,60,48,'#8b3340')}${txt('蓝队',1425,264,180,60,48,'#24518a')}${slots}${picture('guide-remote-up',117,995,'v11-guide')}${picture('guide-reject',1559,995,'v11-guide')}${txt('按上键可更换角色',289,1018,244,52,30,'#fff','0 2px 5px #12374af2,0 0 4px #12374af2')}${txt('抱臂取消准备',1695,1018,184,52,30,'#fff','0 2px 5px #12374af2,0 0 4px #12374af2')}</div>`;
+    }
     const slots = indexes => `<div class="lake-ready-slots">${indexes.map(i => `<button type="button" class="lake-ready-player" data-action="ready" data-index="${i}" data-state="waiting" aria-label="${i+1}P 等待入场">${image('ready/ready-panel','lake-ready-player-skin')}<span class="lake-ready-view">${image('ready/ready-window-waiting','lake-ready-base')}<span class="lake-ready-simulated">${characterImage(i+1,'lake-ready-simulated-person')}</span><span class="lake-ready-meter" style="--pose-image:url('${new URL(GameAssets.lobby('ready/ready-gesture-bird-'+(i+1)),document.baseURI).href}')"></span>${characterImage(i+1,'lake-ready-character')}<span class="lake-ready-hint">请站在画面中</span></span>${image('ready/ready-avatar-'+(i+1),'lake-ready-avatar')}<span class="lake-ready-footer" data-ready-state></span></button>`).join('')}</div>`;
     const team = (id, label, indexes) => `<section class="lake-ready-team" data-team="${id}" aria-label="${label}">${image('ready/ready-team-'+id,'lake-ready-team-skin')}<h2 class="lake-ready-team-heading">${label}</h2>${slots(indexes)}</section>`;
     return `<div class="lake-stage lake-ready" data-layout="${teams ? 'teams' : 'normal'}"><h1 id="lobbyTitle" class="lake-ready-title">${teams ? '组队竞答<span class="lake-ready-title-subtitle">体感准备</span>' : '体感准备'}</h1>${teams ? team('red','红队',[0,1])+team('blue','蓝队',[2,3])+image('ready/ready-versus','lake-ready-vs')+'<span class="lake-ready-vs-text">VS</span>' : slots(Array.from({length:count},(_,i)=>i))}</div>`;
@@ -178,6 +205,7 @@ const LakeLobby = (() => {
 
   // 年级页附加层：翻页箭头按窗口显隐，语音辅读开关跟随焦点卡中心（1920 坐标）。
   function gradeChrome(screen,next,voiceOn) {
+    if(screen.querySelector('.lobby-v11')) { layeredPaint(screen,next,voiceOn); return; }
     const nodes = [...screen.querySelectorAll('button[role="radio"]')];
     if (!nodes[next]) return;
     const start = Math.max(0,Math.min(next-1,nodes.length-4));
@@ -213,6 +241,7 @@ const LakeLobby = (() => {
   function focus(screen, phase, next, moveFocus = true) {
     const nodes = [...screen.querySelectorAll('button[role="radio"]')];
     if (!nodes[next]) return;
+    if(screen.querySelector?.('.lobby-v11')) { nodes.forEach((node,i)=>{node.setAttribute('aria-checked',String(i===next));node.tabIndex=i===next?0:-1;}); layeredPaint(screen,next); if(moveFocus) nodes[next].focus({preventScroll:true}); return; }
     const previous = nodes.findIndex(node => node.getAttribute('aria-checked') === 'true');
     const grade = phase === 'grade';
     if (grade) placeGrades(nodes,next);

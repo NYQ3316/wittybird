@@ -4,7 +4,7 @@
    识别信号统一来自局前按键，由 Lobby 桥接，不调用摄像头。 */
 const Page05Ready = (() => {
   'use strict';
-  const BASE = './assets/ui/page-05/';
+  const BASE = './assets/ui/lobby-v11/';
   const NAMES = ['闹闹', '皮皮', '聪聪', '乐乐'];
   // 1 人（升学挑战/错题回顾）取舞台中心 960；2/3/4 人按定版库 centerX。
   const CENTER_X = {1:[960], 2:[690,1230], 3:[523,960,1397], 4:[375,765,1155,1545]};
@@ -13,7 +13,9 @@ const Page05Ready = (() => {
   const HOLD = 1000, GRACE = 1200, STABLE = 250, ENTRY = 1000/6, REJECT = 1000/15, COOLDOWN = 750, BEAT = 180, REVEAL = 240;
   const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
   const midpoint = ([a,b]) => (a+b)/2;
-  const img = (key, cls, left, top) => `<img class="p05-${cls}" src="${BASE}${key}" alt="" draggable="false" style="left:${left}px;top:${top}px">`;
+  const LAYER = './assets/ui/lobby-v11/';
+  const img = (key, cls, left, top, base = BASE) => `<img class="p05-${cls}" src="${base}${key}" alt="" draggable="false" style="left:${left}px;top:${top}px">`;
+  const text = (value, cls, x, y, w, h, size, color, shadow='none', left=false) => `<span class="p05-copy ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${size}px;color:${color};text-shadow:${shadow};transform:translate(${left ? '0' : '-50%'},-50%)">${value}</span>`;
 
   // 席位识别状态机：与试玩稿 ReadySimulation 逐步等价。
   class Simulation {
@@ -79,10 +81,15 @@ const Page05Ready = (() => {
   }
 
   // host 传入 1280×720 的局前容器；内部 1920×1080 舞台等比缩放，坐标与试玩稿一致。
-  function mount(host, count, onComplete, onState) {
+  function mount(host, count, onComplete, onState, mode='知识抢答') {
     const stage = document.createElement('div');
     stage.className = 'p05-stage';
-    stage.innerHTML = img('campus.png','campus',0,0);
+    stage.innerHTML = img('campus.png','campus',0,0,LAYER) +
+      text(mode,'p05-heading',101,102,245,58,48,'#122670','none',true) +
+      text('体感准备','p05-heading',101,176,500,90,72,'#102959','none',true) +
+      img('guide-remote-up.png','guide',117,995,LAYER) + img('guide-reject.png','guide',1559,995,LAYER) +
+      text('按上键可更换角色','p05-hint',289,1018,244,52,30,'#fff','0 2px 5px #12374af2,0 0 4px #12374af2') +
+      text('抱臂取消准备','p05-hint',1695,1018,184,52,30,'#fff','0 2px 5px #12374af2,0 0 4px #12374af2');
     const slots = [];
     CENTER_X[count].forEach((x,i) => {
       const slot = document.createElement('button');
@@ -93,11 +100,11 @@ const Page05Ready = (() => {
       slot.innerHTML = img('shade.png','shade',-32,-32) + img('frost'+x+'.png','frost',0,0) +
         img('glass.png','glass',0,0) + img('av'+i+'.png','avatar',100,11) +
         img('empty.png','feed',14,139) + img('blue.png','blue',66,452) + img('green.png','green',66,452) +
-        img('role'+i+'.png','actor',Math.floor((316-[104,108,108,130][i])/2),643-[219,215,212,189][i]) +
-        img('word0.png','word',14,657) + img('check.png','check',14,657);
+        img('ready'+i+'.png','actor',Math.floor((316-[104,108,108,130][i])/2),643-[219,215,212,189][i]) +
+        text(STATES[0],'p05-status',158,692,260,70,36,'#1D4986','0 1px 5px #fff') + img('check.png','check',14,657);
       stage.append(slot);
       slots.push({slot, feed:slot.querySelector('.p05-feed'), blue:slot.querySelector('.p05-blue'), green:slot.querySelector('.p05-green'),
-        actor:slot.querySelector('.p05-actor'), word:slot.querySelector('.p05-word'), check:slot.querySelector('.p05-check')});
+        actor:slot.querySelector('.p05-actor'), word:slot.querySelector('.p05-status'), check:slot.querySelector('.p05-check')});
     });
     host.replaceChildren(stage);
     const sim = new Simulation(count);
@@ -119,9 +126,9 @@ const Page05Ready = (() => {
         if (k !== 4 && k !== 3) allReady = false;
         u.feed.hidden = false; // 无摄像头取景，定版无人空景常驻。
         u.blue.hidden = u.green.hidden = !live;
-        swap(u.actor,(k === 5 ? 'lost' : 'role')+i);
+        swap(u.actor,(k === 5 ? 'away' : 'ready')+i);
         paint(u,k,pct,now-s.lockedAt-BEAT);
-        swap(u.word,'word'+k); u.check.hidden = k !== 4;
+        u.word.textContent=STATES[k]; u.word.style.left=(158+(k===4?22:0))+'px'; u.check.hidden = k !== 4;
         const title = k === 6 ? STATES[6] : p.crossed ? '抱臂中' : k === 3 ? '举手 '+Math.round(pct*100)+'%' : STATES[k];
         u.slot.setAttribute('aria-label',`${i+1}P ${NAMES[i]} ${title}`);
         u.slot.setAttribute('aria-checked',String(k === 3 || k === 4));

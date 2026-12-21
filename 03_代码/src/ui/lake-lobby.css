@@ -235,3 +235,27 @@
 .lake-page04 .lake-options{position:absolute;inset:0;display:block}
 .lake-page04 .lake-page04-hotspot{position:absolute;padding:0;border:0;border-radius:0;background:none;box-shadow:none;outline:0;transform:none;transition:none;display:block}
 .lake-page04 .lake-page04-hotspot[aria-checked='true']{outline:0;transform:none}
+/* 局前分层装配：舞台只缩放一次，文字框坐标均为设计坐标。 */
+.lobby-v11 .v11-art,.lobby-v11 .v11-options{position:absolute;inset:0}
+.lobby-v11 .v11-art{pointer-events:none}
+.lobby-v11 .v11-text,.p05-copy{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-family:var(--game-font);font-weight:900;letter-spacing:0;font-synthesis:none;line-height:1;pointer-events:none}
+.lobby-v11 .v11-text{padding-bottom:.112em}
+.lobby-v11 .v11-text[style*='translate(0,']{justify-content:flex-start}
+.lobby-v11 .v11-option{position:absolute;appearance:none;border:0;background:transparent;padding:0;outline:0;cursor:pointer}
+.v11-team-slot{position:absolute;top:247px;width:288px;height:730px;padding:0;border:0;background:transparent;overflow:visible;cursor:pointer}
+.v11-team-slot img{max-width:none;pointer-events:none}
+.v11-team-feed{width:288px;height:512px;border-radius:21px}
+.v11-team-blue,.v11-team-green{width:185px;height:199px}
+.v11-team-blue,.p05-blue{opacity:.9}
+.v11-team-green{display:none;clip-path:inset(100% 0 0)}
+.v11-team-slot[data-state='recognizing'] .v11-team-green{display:block;animation:v11-fill 1.18s linear forwards}
+.v11-team-slot[data-state='recognizing'] .v11-team-blue{animation:v11-unfill 1.18s linear forwards}
+@keyframes v11-fill{to{clip-path:inset(0)}}
+@keyframes v11-unfill{to{clip-path:inset(0 0 100% 0)}}
+.v11-team-actor,.v11-team-check{display:none}
+.v11-team-slot[data-state='locked'] .v11-team-blue{display:none}
+.v11-team-slot[data-state='locked'] .v11-team-actor,.v11-team-slot[data-state='locked'] .v11-team-check{display:block}
+.v11-team-status{position:absolute;left:50%;top:681px;width:260px;height:70px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;padding-bottom:.112em;font:900 36px/1 var(--game-font);font-synthesis:none;color:#1d4986;text-shadow:0 1px 5px #fff;white-space:nowrap}
+.v11-team-slot[data-state='locked'] .v11-team-status{left:calc(50% + 22px)}
+.v11-guide,.p05-guide{opacity:.96;filter:drop-shadow(0 1px 1.4px #12374a66)}
+.p05-copy{padding-bottom:.112em}.p05-heading{justify-content:flex-start}

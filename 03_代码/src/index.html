@@ -297,7 +297,7 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 .p05-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(0.666666667);transform-origin:0 0;overflow:hidden;isolation:isolate;color:#03073d}
 .p05-stage img{position:absolute;display:block}
 .p05-stage .p05-campus{inset:0;width:1920px;height:1080px}
-.p05-slot{position:absolute;top:0;width:316px;height:740px;padding:0;border:0;background:none;cursor:pointer;color:#03073d}
+.p05-slot{position:absolute;top:236px;width:316px;height:740px;padding:0;border:0;background:none;cursor:pointer;color:#03073d}
 .p05-slot:focus-visible{outline:4px solid #ffe28a;outline-offset:-4px}
 .p05-slot .p05-shade{width:380px;height:804px}.p05-slot .p05-frost,.p05-slot .p05-glass{width:316px;height:740px}
 .p05-slot .p05-avatar{width:116px;height:116px}
@@ -390,7 +390,7 @@ body.touch.portrait #rotateHint{display:flex}
 #pauseMenu button:focus{outline:none;border-color:#df9a32;background:#fff0bf}
 </style>
 <link rel="stylesheet" href="./assets/fonts/core.css">
-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.122">
+<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.151">
 </head>
 <body>
 <!-- 答题期间的秒表走时声使用公共音效。
@@ -472,8 +472,9 @@ body.touch.portrait #rotateHint{display:flex}
 
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
 <script src="./ui/review-store.js?v=1"></script>
-<script src="./ui/lake-lobby.js?v=1.122"></script>
-<script src="./ui/page-05-ready.js?v=1.148"></script>
+<script src="./assets/ui/lobby-v11/assembly.js?v=1.151"></script>
+<script src="./ui/lake-lobby.js?v=1.151"></script>
+<script src="./ui/page-05-ready.js?v=1.151"></script>
 <script src="./ui/game-audio.js?v=1.149"></script>
 <script src="./ui/page06-selection.js?v=1.96"></script>
 <script src="./ui/bird-sequences.js?v=1.144"></script>
@@ -1750,7 +1751,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.150',         // PAGE-07 V5.1 连胜与托护
+  VERSION: '1.151',         // 局前配置图文分层
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2541,6 +2542,9 @@ const Lobby = {
         } catch(error) { console.warn('错题数量读取失败',error); }
         this.screen.removeAttribute('aria-labelledby');
         this.screen.setAttribute('aria-label','玩法');
+      } else if (phase === 'ready' || ['rounds','grade','players'].includes(phase)) {
+        this.screen.removeAttribute('aria-labelledby');
+        this.screen.setAttribute('aria-label', phase === 'ready' ? '体感准备' : ({rounds:'选择题目数量',grade:'选择起始年级',players:'选择玩家人数'})[phase]);
       } else {
         this.screen.removeAttribute('aria-label');
         this.screen.setAttribute('aria-labelledby','lobbyTitle');
@@ -2725,7 +2729,7 @@ const Lobby = {
       const state = this.ready.has(i) ? 'locked' : this.recognized.has(i) ? 'recognizing' : 'waiting';
       const label = {waiting:'等待入场',recognizing:'举手确认中',locked:'已准备'}[state];
       button.dataset.state = state;
-      button.querySelector('[data-ready-state]').textContent = state === 'locked' ? label : '';
+      button.querySelector('[data-ready-state]').textContent = {waiting:'请入场',recognizing:'保持举手',locked:'已准备'}[state];
       button.setAttribute('aria-label',`${i+1}P ${label}`);
     });
   },
@@ -2744,7 +2748,7 @@ const Lobby = {
       this.readyTimers = this.readyTimers || new Map();
       const timer = setTimeout(advance,180); this.readyTimers.set('glass',timer);
     };
-    this.glassReady = Page05Ready.mount(this.screen,this.config().players,done);
+    this.glassReady = Page05Ready.mount(this.screen,this.config().players,done,undefined,LOBBY_MODES[this.mode].name);
     this.glassReady.focus(0);
   },
   prepare(i) {
