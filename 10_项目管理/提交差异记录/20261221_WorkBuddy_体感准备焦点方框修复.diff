@@ -1,0 +1,65 @@
+﻿commit df85ccd01f9867967ad48fd07eba0c73e7ad80ef
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 21 20:21:27 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 21 20:21:27 2026 +0800
+
+    淇浣撴劅鍑嗗鍏ュ満鐒︾偣鏂规
+
+diff --git a/03_浠ｇ爜/src/index.html b/03_浠ｇ爜/src/index.html
+index 80818eec..e5748ddc 100644
+--- a/03_浠ｇ爜/src/index.html
++++ b/03_浠ｇ爜/src/index.html
+@@ -390,7 +390,7 @@ body.touch.portrait #rotateHint{display:flex}
+ #pauseMenu button:focus{outline:none;border-color:#df9a32;background:#fff0bf}
+ </style>
+ <link rel="stylesheet" href="./assets/fonts/core.css">
+-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.153">
++<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.154">
+ </head>
+ <body>
+ <!-- 绛旈鏈熼棿鐨勭琛ㄨ蛋鏃跺０浣跨敤鍏叡闊虫晥銆?@@ -472,9 +472,9 @@ body.touch.portrait #rotateHint{display:flex}
+ 
+ <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
+ <script src="./ui/review-store.js?v=1"></script>
+-<script src="./assets/ui/lobby-v11/assembly.js?v=1.153"></script>
+-<script src="./ui/lake-lobby.js?v=1.153"></script>
+-<script src="./ui/page-05-ready.js?v=1.153"></script>
++<script src="./assets/ui/lobby-v11/assembly.js?v=1.154"></script>
++<script src="./ui/lake-lobby.js?v=1.154"></script>
++<script src="./ui/page-05-ready.js?v=1.154"></script>
+ <script src="./ui/game-audio.js?v=1.149"></script>
+ <script src="./ui/page06-selection.js?v=1.96"></script>
+ <script src="./ui/bird-sequences.js?v=1.144"></script>
+@@ -1751,7 +1751,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 涓繙璺濈鎸夐敭锛堥敭鐩樹笂鎺掑垎鍥涘尯锛?-4P 瀵瑰簲 Q/R/U/P锛? 
+   /* ---------- 1.1 鏂板锛氳繛瀵瑰姞鎴?/ 鍐宠儨杞?/ 鍒嗗叧 ---------- */
+-  VERSION: '1.153',         // 灞€鍓嶉厤缃浘鏂囧垎灞?+  VERSION: '1.154',         // 灞€鍓嶉厤缃浘鏂囧垎灞?   QUESTION_VOICE_TIMEOUT: 8000, // 鍔犺浇寮傚父鏃舵渶澶氱瓑寰?8 绉掞紝闅忓悗鏃犲０鍑洪
+   QUESTION_VOICE: true,    // 璇婚寮€鍏筹細浠呴厤缃紝涓嶅湪鐢婚潰鏄剧ず
+   SHOW_QUESTION_ID: false, // 璋冭瘯瀹氫綅棰樼洰锛涘叧闂悗浠呮樉绀哄師棰樺共
+@@ -2749,7 +2749,8 @@ const Lobby = {
+       const timer = setTimeout(advance,180); this.readyTimers.set('glass',timer);
+     };
+     this.glassReady = Page05Ready.mount(this.screen,this.config().players,done,undefined,LOBBY_MODES[this.mode].name);
+-    this.glassReady.focus(0);
++    // 鍏ュ満鏃剁劍鐐圭暀鍦ㄩ〉闈㈠鍣紝閬垮厤棣栧腑鑷姩鍑虹幇閿洏鐒︾偣妗嗭紱涓诲姩閿洏鑱氱劍浠嶄繚鐣欐彁绀恒€?+    this.screen.focus({preventScroll:true});
+   },
+   prepare(i) {
+     if (!Number.isInteger(i) || i < 0 || i >= this.config().players) return;
+diff --git a/06_娴嬭瘯/楠屾敹鑴氭湰/lobby-v11.test.cjs b/06_娴嬭瘯/楠屾敹鑴氭湰/lobby-v11.test.cjs
+index 89104b95..7202f45c 100644
+--- a/06_娴嬭瘯/楠屾敹鑴氭湰/lobby-v11.test.cjs
++++ b/06_娴嬭瘯/楠屾敹鑴氭湰/lobby-v11.test.cjs
+@@ -53,6 +53,12 @@ test('浜烘暟椤靛弻鎬佸ご鍍忔寜甯綅涓庝汉鏁板垏鎹㈠苟淇濇寔缁熶竴灏哄', () =>
+   }
+   for(let role=1;role<=4;role++) assert.notDeepEqual(fs.readFileSync(path.join(assets,`player-idle-${role}.png`)),fs.readFileSync(path.join(assets,`player-focus-${role}.png`)));
+ });
++test('鏅€氬噯澶囧叆鍦虹劍鐐圭暀鍦ㄥ鍣紝涓诲姩鑱氱劍鎻愮ず浠嶅彲浣跨敤', () => {
++  const html=fs.readFileSync(path.join(root,'03_浠ｇ爜/src/index.html'),'utf8');
++  assert.match(html,/this\.glassReady = Page05Ready\.mount\([\s\S]*?this\.screen\.focus\(\{preventScroll:true\}\)/);
++  assert.doesNotMatch(html,/this\.glassReady\.focus\(0\)/);
++  assert.match(html,/\.p05-slot:focus-visible\{outline:/);
++});
+ test('鏅€氬噯澶囦娇鐢ㄥ畾鐗堣祫婧愪笖淇濈暀涓冪鐘舵€佸拰鐙珛妯℃嫙', () => {
+   const source=fs.readFileSync(path.join(root,'03_浠ｇ爜/src/ui/page-05-ready.js'),'utf8');
+   const ctx={}; vm.runInNewContext(source+';this.api=Page05Ready;',ctx);
