@@ -1,0 +1,33 @@
+commit a678b419b3111844ee71497f62a40405447c2a3e
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 21 20:59:09 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 21 20:59:09 2026 +0800
+
+    单题作答时间延长至七秒 v1.159
+---
+ "03_\344\273\243\347\240\201/src/index.html" | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index b590436a..55b73a4f 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1751,7 +1751,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.157',         // 合并总榜角色落点与收题表现修复
++  VERSION: '1.159',         // 知识抢答单题作答时间调整为 7 秒
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -4007,7 +4007,7 @@ const Game = {
+         : (wrongList.length >= wrongN ? wrongList[wi++] : wrongPick));
+     }
+     const vals = displayed.map(entry => entry.val);
+-    this.answerMs = 6000; // 知识抢答每题固定 6 秒
++    this.answerMs = 7000; // 知识抢答每题固定 7 秒
+     const bsize = this.gameMode === QUIZ_MODE ? Wonder.size(imageOnly) :
+       (imageOnly ? {w:205,h:123} : blockSizeFor(vals,this.P));
+     if (this.gameMode !== QUIZ_MODE) {
