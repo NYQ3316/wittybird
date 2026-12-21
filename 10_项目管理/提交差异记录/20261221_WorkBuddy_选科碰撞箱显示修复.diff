@@ -1,0 +1,93 @@
+commit 875ab86a9153750d0721e1ef38e7c79c83b531c0
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 21 20:22:32 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 21 20:22:32 2026 +0800
+
+    v1.154 修复跳跃选科多余箱子
+
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 80818eec..f21db364 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -476,7 +476,7 @@ body.touch.portrait #rotateHint{display:flex}
+ <script src="./ui/lake-lobby.js?v=1.153"></script>
+ <script src="./ui/page-05-ready.js?v=1.153"></script>
+ <script src="./ui/game-audio.js?v=1.149"></script>
+-<script src="./ui/page06-selection.js?v=1.96"></script>
++<script src="./ui/page06-selection.js?v=1.154"></script>
+ <script src="./ui/bird-sequences.js?v=1.144"></script>
+ <script src="./ui/page07-streak.js?v=1"></script>
+ <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
+@@ -1751,7 +1751,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.153',         // 局前配置图文分层
++  VERSION: '1.154',         // 修复选科碰撞箱初始显示
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -4555,7 +4555,7 @@ const Game = {
+       $('result').style.display = 'none';
+       const frame = $('quizSettlement');
+       frame.hidden = false;
+-      frame.src = './ui/quiz-settlement.html?v=1.150';
++      frame.src = './ui/quiz-settlement.html?v=1.154';
+       return;
+     }
+     this.startFinale(order);
+diff --git "a/03_\344\273\243\347\240\201/src/ui/page06-selection.js" "b/03_\344\273\243\347\240\201/src/ui/page06-selection.js"
+index b22f6e25..eb543858 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/page06-selection.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/page06-selection.js"
+@@ -116,7 +116,7 @@ window.Page06Selection = class {
+     const windows=this.positions.map((_,i)=>this.phase==='playing'&&!this.confirming&&!this.picks[i]&&!this.jumps[i]?this.target(i,now+174):null);
+     this.track.forEach((item,i)=>{const x=this.phase==='playing'?this.trackX(i,elapsed):null;const lit=x!==null&&windows.some(w=>w&&w.index===i);item.normal.root.hidden=x===null||lit;item.lit.root.hidden=!lit;if(x!==null)this.place(lit?item.lit.root:item.normal.root,x,this.top,222,this.height);});
+     const ratios=[207/440,220/440,221/440,300/437];
+-    this.groups.forEach((g,i)=>{const pose=this.phase==='result'?this.inResult(i,now):this.onTrack(i,now);this.place(g.bird,pose.x,pose.foot-pose.bh,pose.bh*ratios[i],pose.bh);g.miss.hidden=pose.miss==null;if(!g.miss.hidden){this.place(g.miss,pose.x,pose.foot-pose.bh-89-8*pose.miss,88,84);g.miss.style.opacity=String(1-Math.max(0,Math.min(1,(pose.miss-.7)/.3)));}g.seat.hidden=!pose.seat;if(pose.seat)this.place(g.seat,pose.x,975,82,82);g.box.hidden=!pose.box;if(pose.box){const box=pose.box;this.setBoxState(g.box,pose.marked?'selected':'normal',box.id);this.place(g.box.root,box.x,box.y,box.w,box.w*380/470);}});
++    this.groups.forEach((g,i)=>{const pose=this.phase==='result'?this.inResult(i,now):this.onTrack(i,now);this.place(g.bird,pose.x,pose.foot-pose.bh,pose.bh*ratios[i],pose.bh);g.miss.hidden=pose.miss==null;if(!g.miss.hidden){this.place(g.miss,pose.x,pose.foot-pose.bh-89-8*pose.miss,88,84);g.miss.style.opacity=String(1-Math.max(0,Math.min(1,(pose.miss-.7)/.3)));}g.seat.hidden=!pose.seat;if(pose.seat)this.place(g.seat,pose.x,975,82,82);g.box.root.hidden=!pose.box;if(pose.box){const box=pose.box;this.setBoxState(g.box,pose.marked?'selected':'normal',box.id);this.place(g.box.root,box.x,box.y,box.w,box.w*380/470);}});
+     this.stage.dataset.phase=this.phase;
+     this.stage.dataset.guide=String(this.phase==='playing'&&!this.picks.some(p=>p&&p.source==='manual'));
+   }
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index c16ba8c2..77a218c0 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -514,6 +514,19 @@ test('空跳达到原型箱体中线并在落地后提示',()=>{
+   now+=110;game.tick(now);assert.equal(game.onTrack(0,now).foot,963);assert.equal(game.onTrack(0,now).miss,0);
+ });
+ 
++test('选科碰撞箱随玩家状态显示与隐藏',()=>{
++  let now=1000;const nodes=()=>({style:{},dataset:{},append(){},setAttribute(){},querySelector(){return nodes();},set innerHTML(v){},textContent:''});
++  const context={window:{},document:{createElement:nodes},performance:{now:()=>now},Math};
++  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
++  const game=new context.window.Page06Selection(nodes(),['chinese','math','science'],2,()=>{});
++  assert.ok(game.groups.every(g=>g.box.root.hidden===true));
++  game.target=()=>({id:'math',index:1,x:game.positions[0]});game.jump(0);now+=174;game.tick(now);
++  assert.equal(game.groups[0].box.root.hidden,false);assert.equal(game.groups[1].box.root.hidden,true);
++  assert.equal(game.groups[0].box.label.textContent,'数学');
++  game.caught[0]=null;game.paint(now);assert.equal(game.groups[0].box.root.hidden,true);
++  game.confirm();game.paint(now);assert.ok(game.groups.every(g=>g.box.root.hidden===false));
++});
++
+ test('选科按实际人数补齐且只交接一次',()=>{
+   let now=1000;const nodes=()=>({style:{},dataset:{},append(){},querySelector(){return nodes();},setAttribute(){},set innerHTML(v){},set textContent(v){}});
+   const root=nodes(),context={window:{},document:{createElement:nodes},performance:{now:()=>now},Math};
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index 51c57aa5..2b8b0d1a 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -25,6 +25,12 @@
+ - 保留皮皮和乐乐登场构图修正，以及 5f0f2b82 将乐乐胜利跳跃从 72 帧换为 24 帧（1 秒）的改动。结算页缓存参数同步至 1.121。
+ - 按要求先发布，本轮未另跑测试。下列旧分支验证仅适用于当时的基线，不代表整合版验收结果。
+ 
++## 跳跃选科碰撞箱初始显示修复｜v1.154（待真机和线上核验）
++
++- 修复分层箱对象的隐藏状态误写到数据对象的问题；现在控制实际根元素，未命中时隐藏、命中及结果态正常显示。轨道运动、撞箱判定、补选及小鸟动作逻辑未改。
++- 更新游戏版本及选科脚本缓存参数；没有新增或替换美术素材。截图中的紫框未发现对应游戏样式，可能为截图标注。
++- 本地验证：`bird:test` 63/63、`assets:test` 177 个引用及动态变体通过；新增回归检查未命中、命中、隐藏和结果态。尚未做浏览器实画、真机或线上核验，工作台无需新增资源条目。
++
+ ## 空箱底板改用轨道显示尺寸｜v1.148（本地开发，待发布核验）
+ 
+ - 美术方按 PAGE-06 正式工程轨道显示尺寸重出四件空箱：统一 **222×179 px、透明 PNG、顶边中心锚点**，替换此前误用的 494×400 美术源图尺寸稿。新稿经逐像素比对，与旧稿按 222×179 LANCZOS 缩小的结果完全一致，仅尺寸口径变化。
