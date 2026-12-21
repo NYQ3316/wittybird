@@ -31,6 +31,28 @@ test('当前题库六年级学科与定版侧页一致', () => {
     assert.deepEqual(found,[...expected[grade]].sort(),`${grade}年级`);
   }
 });
+test('人数页双态头像按席位与人数切换并保持统一尺寸', () => {
+  const source=fs.readFileSync(path.join(root,'03_代码/src/ui/lake-lobby.js'),'utf8');
+  const context={matchMedia:()=>({matches:false}),LobbyAssemblyV11:spec,document:{createElement:()=>({style:{}})}};
+  vm.runInNewContext(source.replace('function layeredPaint(screen,next,voiceOn=false)', 'function layeredPaint(screen,next,voiceOn=false)')+';this.paint=LakeLobby.gradeChrome;',context);
+  for(let selected=0;selected<3;selected++) {
+    const buttons=[2,3,4].map(value=>({dataset:{value:String(value)},style:{}}));
+    const layer={children:[],replaceChildren(){this.children=[];},append(el){this.children.push(el);}};
+    const stage={dataset:{v11Page:'04'},querySelectorAll:()=>buttons,querySelector:()=>layer};
+    context.paint({querySelector:()=>stage},selected,false);
+    const avatars=layer.children.filter(el=>el.src && el.src.includes('player-'));
+    assert.equal(avatars.length,9);
+    let offset=0;
+    for(let card=0;card<3;card++) for(let role=1;role<=card+2;role++) {
+      const el=avatars[offset++], focus=card===selected, state=focus?'focus':'idle', size=focus?90:72;
+      assert.match(el.src,new RegExp(`player-${state}-${role}\\.png`));
+      assert.doesNotMatch(el.style.cssText,/transform/);
+      const bytes=fs.readFileSync(path.join(assets,`player-${state}-${role}.png`));
+      assert.equal(bytes.readUInt32BE(16),size); assert.equal(bytes.readUInt32BE(20),size);
+    }
+  }
+  for(let role=1;role<=4;role++) assert.notDeepEqual(fs.readFileSync(path.join(assets,`player-idle-${role}.png`)),fs.readFileSync(path.join(assets,`player-focus-${role}.png`)));
+});
 test('普通准备使用定版资源且保留七种状态和独立模拟', () => {
   const source=fs.readFileSync(path.join(root,'03_代码/src/ui/page-05-ready.js'),'utf8');
   const ctx={}; vm.runInNewContext(source+';this.api=Page05Ready;',ctx);

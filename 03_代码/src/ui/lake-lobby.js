@@ -143,8 +143,22 @@ const LakeLobby = (() => {
       const shifts=[2,11,-75,-38]; for(const img of spec.images) {if(['campus','left','right'].includes(img[0]))continue; const i=img[1]<450?0:img[1]<1100?1:img[1]<1400?2:3;img[1]+=shifts[i];}
       for(const t of spec.text) if(t.owner!=='玩法' && t.owner!=='页标题'){const i=t.x<450?0:t.x<1100?1:t.x<1500?2:3;t.x+=shifts[i];if(i!==1)t.color='#152E4C';else if(t.owner.includes('拱窗'))t.color='#124FB0';else if(t.v==='语音辅读')t.color='#123458';}
     }
+    // 人数牌使用独立双态头像：同一状态下跨人数保持统一画布和原始角度。
+    if(page==='04') {
+      const images=[]; let count=1;
+      for(const img of spec.images) {
+        if(/^face[234]_[01]_[1-4]$/.test(img[0])) continue;
+        images.push(img);
+        if(img[0]==='plate0'||img[0]==='plate1') {
+          count++; const focus=img[0]==='plate1', size=focus?90:72;
+          const width=focus?428:352, start=(width-count*size)/2;
+          for(let i=0;i<count;i++) images.push([`player-${focus?'focus':'idle'}-${i+1}`,img[1]+start+i*size,img[2]+(focus?261:216),false]);
+        }
+      }
+      spec.images=images;
+    }
     layer.replaceChildren();
-    for(const [name,x,y,flip] of spec.images){ const el=document.createElement('img'); el.src=`./assets/ui/lobby-v11/${name}.png?v=1.152`; el.alt=''; el.draggable=false; el.style.cssText=`position:absolute;left:${x}px;top:${y}px;${page==='03'&&value==='3'&&name==='arch'?'filter:drop-shadow(0 10px 9px #29588352);':page==='03'&&value==='3'&&name==='side3'?'filter:drop-shadow(0 6px 6px #29588330);':''}${flip?'transform:scaleX(-1);':''}`; layer.append(el); }
+    for(const [name,x,y,flip] of spec.images){ const el=document.createElement('img'); el.src=`./assets/ui/lobby-v11/${name}.png?v=1.153`; el.alt=''; el.draggable=false; el.style.cssText=`position:absolute;left:${x}px;top:${y}px;${page==='03'&&value==='3'&&name==='arch'?'filter:drop-shadow(0 10px 9px #29588352);':page==='03'&&value==='3'&&name==='side3'?'filter:drop-shadow(0 6px 6px #29588330);':''}${flip?'transform:scaleX(-1);':''}`; layer.append(el); }
     for(const t of spec.text){ const el=document.createElement('span'); el.className='v11-text'; el.textContent=t.v==='{mode.name}' ? stage.dataset.modeName : t.v; el.style.cssText=`left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;font-size:${t.size}px;color:${t.color};text-shadow:${t.shadow};transform:translate(${t.left?'0':'-50%'},-50%);`; layer.append(el); }
     if(page==='02') { const centers=[348,756,1164,1572]; centers.forEach((x,i)=>{const focus=i===next,w=focus?376:304,y=focus?637.63:659.592; const cx=x+(value==='24'?[-3,10,24,2][i]:0); for(const sign of [-1,1]) {const dash=document.createElement('i'); dash.style.cssText=`position:absolute;left:${cx+sign*w*.193-w*.064}px;top:${y-1.5}px;width:${w*.128}px;height:3px;border-radius:3px;background:${focus?'#DDA543':'#94BADA'}`; layer.append(dash);}}); }
     const xs=page==='02'?[348,756,1164,1572]:page==='04'?[454,960,1466]:null;
@@ -191,7 +205,7 @@ const LakeLobby = (() => {
   function ready(teams, count) {
     if (teams) {
       const root='./assets/ui/lobby-v11/';
-      const picture=(key,x,y,cls='')=>`<img class="${cls}" alt="" src="${root}${key}.png?v=1.152" style="position:absolute;left:${x}px;top:${y}px">`;
+      const picture=(key,x,y,cls='')=>`<img class="${cls}" alt="" src="${root}${key}.png?v=1.153" style="position:absolute;left:${x}px;top:${y}px">`;
       const txt=(v,x,y,w,h,size,color,shadow='none',left=false)=>`<span class="v11-text" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${size}px;color:${color};text-shadow:${shadow};transform:translate(${left?'0':'-50%'},-50%)">${v}</span>`;
       const slots=[322,668,1252,1598].map((x,i)=>`<button type="button" class="v11-team-slot" style="left:${x-144}px" data-action="ready" data-index="${i}" data-state="waiting" aria-label="${i+1}P 请入场">${picture('av'+i,86,0)}${picture('empty',0,128,'v11-team-feed')}${picture('blue',51.5,441,'v11-team-blue')}${picture('green',51.5,441,'v11-team-green')}${picture('ready'+i,[92,90,90,79][i],[413,417,420,443][i],'v11-team-actor')}${picture('check',0,646,'v11-team-check')}<span class="v11-team-status" data-ready-state>请入场</span></button>`).join('');
       return `<div class="lake-stage lobby-v11 v11-team">${picture('campus',0,0)}${picture('team-red',117,172)}${picture('team-blue',1047,172)}${txt('组队竞答',101,102,245,58,48,'#122670','none',true)}${txt('体感准备',101,176,500,90,72,'#102959','none',true)}${txt('红队',495,264,180,60,48,'#8b3340')}${txt('蓝队',1425,264,180,60,48,'#24518a')}${slots}${picture('guide-remote-up',117,995,'v11-guide')}${picture('guide-reject',1559,995,'v11-guide')}${txt('按上键可更换角色',289,1018,244,52,30,'#fff','0 2px 5px #12374af2,0 0 4px #12374af2')}${txt('抱臂取消准备',1695,1018,184,52,30,'#fff','0 2px 5px #12374af2,0 0 4px #12374af2')}</div>`;
