@@ -1,0 +1,74 @@
+commit 030290077700607b9028d795f4f5d8219f70b2aa
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 21 20:33:01 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 21 20:33:01 2026 +0800
+
+    v1.156 修复总榜角色落点错位
+
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 6311200c..6c481567 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1751,7 +1751,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.155',         // 合并体感准备焦点与选科碰撞箱修复
++  VERSION: '1.156',         // 修复成绩卡角色落点
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -4556,7 +4556,7 @@ const Game = {
+       $('result').style.display = 'none';
+       const frame = $('quizSettlement');
+       frame.hidden = false;
+-      frame.src = './ui/quiz-settlement.html?v=1.154';
++      frame.src = './ui/quiz-settlement.html?v=1.156';
+       return;
+     }
+     this.startFinale(order);
+diff --git "a/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html" "b/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html"
+index aff0c963..89a617d2 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html"
++++ "b/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html"
+@@ -51,7 +51,7 @@
+ .rank-card-points b{font-weight:900}
+ .rank-card-unit{font-size:32px}
+ .rank-card-portrait{position:absolute;left:0;right:0;top:174px;height:315px;display:grid;place-items:end center}
+-.rank-card-bird{width:306px;height:305px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 4px #69582b20)}
++.rank-card-bird{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:306px;height:305px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 4px #69582b20)}
+ /* 每行独立居中；11 个花位（含半朵）才扩展为 6+5，不挤出第三行。 */
+ .rank-card .flowers{position:absolute;left:18px;right:18px;bottom:27px;height:103px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:0}
+ .rank-card .flower-row{display:flex;justify-content:center;gap:9px;min-height:44px}
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index 77a218c0..70e5d6c5 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -226,6 +226,9 @@ test('总榜直接绘制本局缓存：名次不改变角色、单帧失败保
+   const dir=path.resolve(__dirname,'../../03_代码/src/ui');
+   const html=fs.readFileSync(path.join(dir,'quiz-settlement.html'),'utf8');
+   const play=html.slice(html.indexOf('function playBoardBirds('),html.indexOf('function boardMarkup('));
++  // 画布大于头像容器，必须以容器底部定位，避免网格最小行高把角色压到花牌上。
++  assert.match(html,/\.rank-card-bird\{position:absolute;left:50%;bottom:0;transform:translateX\(-50%\)/);
++  assert.match(html,/\.rank-card-portrait\{top:244px;height:315px\}/);
+   const host=source.match(/window\.quizBoardMetrics = [\s\S]*?\n\};/)[0]+'\n'+source.match(/window\.quizBoardFrame = [\s\S]*?\n\};/)[0];
+   let loads=0,raf;
+   class Image { set src(url){loads++;this.url=url;this.naturalWidth=256;this.complete=true;queueMicrotask(()=>this.onload());} }
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index 2b8b0d1a..55788f1a 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -25,6 +25,12 @@
+ - 保留皮皮和乐乐登场构图修正，以及 5f0f2b82 将乐乐胜利跳跃从 72 帧换为 24 帧（1 秒）的改动。结算页缓存参数同步至 1.121。
+ - 按要求先发布，本轮未另跑测试。下列旧分支验证仅适用于当时的基线，不代表整合版验收结果。
+ 
++## 总榜角色落点修复｜v1.156（待真机和线上核验）
++
++- 修复 PAGE-11 本局成绩中动画画布大于角色容器时撑开网格行、使角色下移并压住花牌的问题。角色图和画布按原角色容器底部居中定位；未移动成绩卡、花牌，未修改动作、分数或排名逻辑。
++- 更新 `quiz-settlement.html`、`index.html` 版本及结算缓存参数；未新增或替换素材。新增总榜角色锚点回归断言。
++- 验证：`bird:test` 63/63、`assets:test` 177 项通过；浏览器双人榜模拟正式画布尺寸的几何检查，画布底边与容器底边一致，位于花牌上方。该几何测试不等于真实动画逐帧或真机验收，线上待核验。
++
+ ## 跳跃选科碰撞箱初始显示修复｜v1.154（待真机和线上核验）
+ 
+ - 修复分层箱对象的隐藏状态误写到数据对象的问题；现在控制实际根元素，未命中时隐藏、命中及结果态正常显示。轨道运动、撞箱判定、补选及小鸟动作逻辑未改。
