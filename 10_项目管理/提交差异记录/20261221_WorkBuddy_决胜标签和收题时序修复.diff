@@ -1,0 +1,129 @@
+﻿commit c4be581d010ace5cb4b615d06c0f1312a75a63ef
+Author:     NYQ3316 <yonghengqiu8@gmail.com>
+AuthorDate: Mon Dec 21 20:30:35 2026 +0800
+Commit:     NYQ3316 <yonghengqiu8@gmail.com>
+CommitDate: Mon Dec 21 20:30:35 2026 +0800
+
+    淇鍐宠儨鏍囩鍙婃敹棰橀骞叉椂搴?
+diff --git a/03_浠ｇ爜/src/index.html b/03_浠ｇ爜/src/index.html
+index e5748ddc..0ec0b730 100644
+--- a/03_浠ｇ爜/src/index.html
++++ b/03_浠ｇ爜/src/index.html
+@@ -390,7 +390,7 @@ body.touch.portrait #rotateHint{display:flex}
+ #pauseMenu button:focus{outline:none;border-color:#df9a32;background:#fff0bf}
+ </style>
+ <link rel="stylesheet" href="./assets/fonts/core.css">
+-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.154">
++<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.155">
+ </head>
+ <body>
+ <!-- 绛旈鏈熼棿鐨勭琛ㄨ蛋鏃跺０浣跨敤鍏叡闊虫晥銆?@@ -472,13 +472,13 @@ body.touch.portrait #rotateHint{display:flex}
+ 
+ <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
+ <script src="./ui/review-store.js?v=1"></script>
+-<script src="./assets/ui/lobby-v11/assembly.js?v=1.154"></script>
+-<script src="./ui/lake-lobby.js?v=1.154"></script>
+-<script src="./ui/page-05-ready.js?v=1.154"></script>
++<script src="./assets/ui/lobby-v11/assembly.js?v=1.155"></script>
++<script src="./ui/lake-lobby.js?v=1.155"></script>
++<script src="./ui/page-05-ready.js?v=1.155"></script>
+ <script src="./ui/game-audio.js?v=1.149"></script>
+ <script src="./ui/page06-selection.js?v=1.96"></script>
+ <script src="./ui/bird-sequences.js?v=1.144"></script>
+-<script src="./ui/page07-streak.js?v=1"></script>
++<script src="./ui/page07-streak.js?v=1.155"></script>
+ <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
+ <script>
+ /* ============================================================
+@@ -1751,7 +1751,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 涓繙璺濈鎸夐敭锛堥敭鐩樹笂鎺掑垎鍥涘尯锛?-4P 瀵瑰簲 Q/R/U/P锛? 
+   /* ---------- 1.1 鏂板锛氳繛瀵瑰姞鎴?/ 鍐宠儨杞?/ 鍒嗗叧 ---------- */
+-  VERSION: '1.154',         // 灞€鍓嶉厤缃浘鏂囧垎灞?+  VERSION: '1.155',         // 灞€鍓嶉厤缃浘鏂囧垎灞?   QUESTION_VOICE_TIMEOUT: 8000, // 鍔犺浇寮傚父鏃舵渶澶氱瓑寰?8 绉掞紝闅忓悗鏃犲０鍑洪
+   QUESTION_VOICE: true,    // 璇婚寮€鍏筹細浠呴厤缃紝涓嶅湪鐢婚潰鏄剧ず
+   SHOW_QUESTION_ID: false, // 璋冭瘯瀹氫綅棰樼洰锛涘叧闂悗浠呮樉绀哄師棰樺共
+@@ -4943,11 +4943,7 @@ const Game = {
+     this.closeCueShown = true;
+     const paper = $('quizPaper');
+     const round = this.round;
+-    paper.style.backgroundImage = "url('assets/shared/ui/question/v21-crate-closed.png')";
+     $('timeTrack').style.visibility = 'hidden';
+-    $('qStem').style.visibility = 'hidden';
+-    this.qStemImageHiddenByClose = !$('qStemImage').hidden;
+-    if (!$('qStemImage').hidden) $('qStemImage').style.visibility = 'hidden';
+     // 棰樼洰缁撴潫鏃舵竻鎺夌瓟妗堢锛屼絾瑕佺瓑鏈疆鎾炲嚮鍙嶉鎾畬鍐嶆竻锛氭埅姝㈢灛闂存墠璧疯烦鐨勭帺瀹?     // 鍏跺湀鍙夈€佹湪鐗囦笌绛旀绾镐粛鍦ㄦ紨鍑猴紝鎻愬墠闅愯棌浼氳瀵归敊琛ㄧ幇鏁存娑堝け銆?     const clearAnswerBox = () => {
+@@ -4968,6 +4964,7 @@ const Game = {
+         if (this.round !== round || this.state !== 'SETTLE') return;
+         clearAnswerBox();
+         $('quizCue').hidden = true;
++        // 鏍囬绂诲満鍚庨骞插拰閰嶅浘鎵嶉殢棰樻澘涓€璧锋敹璧枫€?         paper.classList.remove('entering');
+         paper.style.animation = 'quiz-drawer-close .3s ease-in both';
+         this.gameTimeout(() => {
+diff --git a/03_浠ｇ爜/src/ui/page07-streak.js b/03_浠ｇ爜/src/ui/page07-streak.js
+index dd180c16..b9d69f1b 100644
+--- a/03_浠ｇ爜/src/ui/page07-streak.js
++++ b/03_浠ｇ爜/src/ui/page07-streak.js
+@@ -54,12 +54,15 @@ const Page07Streak = (() => {
+       const size = 162.4 * (BirdSequences.scale?.(i,action) ?? 1) * 1.5;
+       const y = ((pose?.bottom ?? 661.6) * 1.5) - size/2;
+       const key = `${i}_${action}_${n}`;
++      // 鍐宠儨鏍囩蹇呴』鍚屾椂澶勪簬鏈眬鍐宠儨鍥炲悎鍙婅甯綅鐨勫€嶇巼璧勬牸鍐咃紝涓嶆敼璁″垎瑙勫垯銆?+      const inDecisiveRound = game.round >= game.rounds - Math.max(1, Math.round(game.rounds * CFG.SPRINT_RATIO));
++      const visibleState = value => ({...value, nextSprint:inDecisiveRound && value.nextSprint});
+       return {i, x:game.playerX(i)*1.5, hit:!!event, active:!!event && now>=event.at,
+         ms:event ? now-event.at : -1e9, supportMs:event ? now-event.at + 1000/30 : -1e9, effectMs:event ? now-event.at - (200-200/3) : -1e9,
+         // 浠呯敤浜庡凡璧疯烦甯綅鐨勯€氶亾棰勭暀锛涜鍒嗕笌鍙鍙嶉浠嶅湪鐪熷疄鎾炲嚮鏃跺彂鐢熴€?         zoneAge:game.answered[i] ? now-game.jumpAt[i] : -1,
+         zoneN:game.answered[i] && game.blocks?.[i]?.isCorrect ? (event ? event.after.n : (game.combo[i] || 0)+1) : 0,
+-        before:event?.before || state, after:event?.after || state, st:event && now>=event.at ? event.after : event?.before || state,
++        before:visibleState(event?.before || state), after:visibleState(event?.after || state), st:visibleState(event && now>=event.at ? event.after : event?.before || state),
+         correct:event?.correct || false, lv:event?.lv || 0, delta:event?.delta || 0,
+         cm:event?.cm || 1, sm:event?.sm || 1, encouraged:event?.encouraged || false,
+         b:{action,n,key,size,y}};
+diff --git a/06_娴嬭瘯/楠屾敹鑴氭湰/bird-gameplay.test.cjs b/06_娴嬭瘯/楠屾敹鑴氭湰/bird-gameplay.test.cjs
+index c16ba8c2..f06900d2 100644
+--- a/06_娴嬭瘯/楠屾敹鑴氭湰/bird-gameplay.test.cjs
++++ b/06_娴嬭瘯/楠屾敹鑴氭湰/bird-gameplay.test.cjs
+@@ -454,6 +454,16 @@ test('鏈€鍚庢椂鍒昏捣璺冲湪鍒版椂鍚庝粛瀹屾垚鎾炲嚮璁″垎',()=>{
+   assert.deepEqual(h.calls,[[1,false]]); assert.equal(g.blocks[1].impactDone,true);
+   g.onJump(1,16001); assert.equal(h.timers.length,1);
+ });
++test('涓夌鏀堕鏍囬鏄剧ず鏈熼棿棰樺共鍜岄厤鍥句繚鐣欙紝鏍囬缁撴潫鍚庡悎鍖?,()=>{
++  for(const kind of ['none','timeout','perfect']) {
++    const timers=[], nodes={}; const node=id=>nodes[id]||=({style:{},hidden:false,classList:{remove(){}}});
++    const ctx={$:node,CloseCue:{judge:()=>kind,show:el=>(el.hidden=false,{}),render(){}},GameAudio:{effect(){}},Wonder:{feedbackEnd:()=>0,landingMs:()=>0},Page07Streak:{endAt:()=>0,extraHold:()=>0}};
++    const show=vm.runInNewContext(`({${method('showCloseCue')}})`,ctx).showCloseCue;
++    const game={round:0,state:'SETTLE',correctPos:[],answered:[],blocks:[],gameNow:()=>1000,gameTimeout(fn,ms){timers.push({fn,ms})},nextRound(){}};
++    show.call(game);assert.equal(node('quizCue').hidden,false);assert.notEqual(node('qStem').style.visibility,'hidden');assert.notEqual(node('qStemImage').style.visibility,'hidden');assert.notEqual(node('quizPaper').style.backgroundImage,"url('assets/shared/ui/question/v21-crate-closed.png')");
++    timers.shift().fn();assert.equal(node('quizCue').hidden,true);assert.match(node('quizPaper').style.animation,/quiz-drawer-close/);assert.notEqual(node('qStem').style.visibility,'hidden');
++  }
++});
+ test('鎴鍓嶈捣璺炽€佹埅姝㈠悗鎾炲嚮骞惰拷鍔犲畾鏍兼椂锛屾敹棰樼瓑寰呰鑹茶惤鍦?,()=>{
+   let now=10000,hold=0,closed=false;const timers=[];
+   const nodes={};const node=id=>nodes[id]||=( {style:{},hidden:false,classList:{remove(){}},setAttribute(){}} );
+diff --git a/06_娴嬭瘯/楠屾敹鑴氭湰/page07-streak.test.cjs b/06_娴嬭瘯/楠屾敹鑴氭湰/page07-streak.test.cjs
+index 115346f0..05a1b30f 100644
+--- a/06_娴嬭瘯/楠屾敹鑴氭湰/page07-streak.test.cjs
++++ b/06_娴嬭瘯/楠屾敹鑴氭湰/page07-streak.test.cjs
+@@ -13,9 +13,9 @@ function fixture(){
+   getModule:async()=>({createPage07FX:()=>({background(l){drawn.push(['background',l])},seat(l,i,front){drawn.push(['seat',i,front])},foreground(l){drawn.push(['foreground',l])}})}),
+   document:{getElementById:()=>({getContext:()=>c})}, Image,
+   fetch:async url=>({ok:true,json:async()=>url.includes('manifest')?manifest:anchors}),
+-  Wonder:{impactMs:1000/30,displayBird:(g,i)=>g.pose?.[i] || null}, BirdSequences:{scale:()=>1}, QUIZ_MODE:'quiz'
++  Wonder:{impactMs:1000/30,displayBird:(g,i)=>g.pose?.[i] || null}, BirdSequences:{scale:()=>1}, QUIZ_MODE:'quiz', CFG:{SPRINT_RATIO:.25}
+  });
+- const g={P:4,gameMode:'quiz',state:'DROP',combo:[0,0,0,0],correctGot:[0,0,0,0],jumpAt:[1000,1000,1000,1000],answered:[false,false,false,false],playerX:i=>256*(i+1),isSprint:k=>k>=3&&k<=5};
++ const g={P:4,round:9,rounds:12,gameMode:'quiz',state:'DROP',combo:[0,0,0,0],correctGot:[0,0,0,0],jumpAt:[1000,1000,1000,1000],answered:[false,false,false,false],playerX:i=>256*(i+1),isSprint:k=>k>=3&&k<=5};
+  return {api,g,drawn,getImages:()=>images};
+ }
+ test('閫愬腑澶辫触銆佹湭绛斻€侀敊鍚庨紦鍔变笌绮剧‘妗ｄ綅浣跨敤鐪熷疄缁撴灉',async()=>{
+@@ -28,6 +28,12 @@ test('閫愬腑澶辫触銆佹湭绛斻€侀敊鍚庨紦鍔变笌绮剧‘妗ｄ綅浣跨敤鐪熷疄缁撴灉',asy
+  api.nextRound(4);g.combo[0]=2;g.correctGot[0]=2;api.answer(g,0,true,{n:1,nextSprint:false},10,1,1);lanes=api.lanes(g,1100);assert.equal(lanes[0].encouraged,false);assert.equal(lanes[0].lv,2);assert.equal(lanes[0].after.nextSprint,true);
+  for(const n of [3,4,5,6,7,8,9]){api.nextRound(4);g.combo[0]=n;api.answer(g,0,true,{n:n-1,nextSprint:false},15,1.5,1);assert.equal(api.lanes(g,1100)[0].lv,[3,5,8].includes(n)?n:0)}
+ });
++test('鍐宠儨鏍囩鍙湪鍐宠儨鍥炲悎涓斿叿澶囦釜浜哄€嶇巼璧勬牸鏃舵樉绀?,()=>{
++ const {api,g}=fixture();api.reset(4);g.correctGot[0]=2;
++ for(const round of [0,7,8]) {g.round=round; assert.equal(api.lanes(g,1100)[0].st.nextSprint,false)}
++ for(const round of [9,10,11]) {g.round=round; assert.equal(api.lanes(g,1100)[0].st.nextSprint,true)}
++ g.correctGot[0]=0;assert.equal(api.lanes(g,1100)[0].st.nextSprint,false);
++});
+ test('璧疯烦棰勭暀楂樻。閫氶亾浣嗘挒鍑诲墠涓嶆樉绀虹粨鏋?,async()=>{
+  const {api,g}=fixture();await api.load();api.reset(4);g.blocks=[{isCorrect:true},{isCorrect:false},{isCorrect:true},{isCorrect:true}];
+  g.combo=[4,7,4,4];g.answered=[true,true,false,true];g.jumpAt=[1000,1000,1000,1200];

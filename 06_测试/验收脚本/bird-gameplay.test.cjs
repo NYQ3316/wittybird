@@ -457,6 +457,16 @@ test('最后时刻起跳在到时后仍完成撞击计分',()=>{
   assert.deepEqual(h.calls,[[1,false]]); assert.equal(g.blocks[1].impactDone,true);
   g.onJump(1,16001); assert.equal(h.timers.length,1);
 });
+test('三种收题标题显示期间题干和配图保留，标题结束后合匣',()=>{
+  for(const kind of ['none','timeout','perfect']) {
+    const timers=[], nodes={}; const node=id=>nodes[id]||=({style:{},hidden:false,classList:{remove(){}}});
+    const ctx={$:node,CloseCue:{judge:()=>kind,show:el=>(el.hidden=false,{}),render(){}},GameAudio:{effect(){}},Wonder:{feedbackEnd:()=>0,landingMs:()=>0},Page07Streak:{endAt:()=>0,extraHold:()=>0}};
+    const show=vm.runInNewContext(`({${method('showCloseCue')}})`,ctx).showCloseCue;
+    const game={round:0,state:'SETTLE',correctPos:[],answered:[],blocks:[],gameNow:()=>1000,gameTimeout(fn,ms){timers.push({fn,ms})},nextRound(){}};
+    show.call(game);assert.equal(node('quizCue').hidden,false);assert.notEqual(node('qStem').style.visibility,'hidden');assert.notEqual(node('qStemImage').style.visibility,'hidden');assert.notEqual(node('quizPaper').style.backgroundImage,"url('assets/shared/ui/question/v21-crate-closed.png')");
+    timers.shift().fn();assert.equal(node('quizCue').hidden,true);assert.match(node('quizPaper').style.animation,/quiz-drawer-close/);assert.notEqual(node('qStem').style.visibility,'hidden');
+  }
+});
 test('截止前起跳、截止后撞击并追加定格时，收题等待角色落地',()=>{
   let now=10000,hold=0,closed=false;const timers=[];
   const nodes={};const node=id=>nodes[id]||=( {style:{},hidden:false,classList:{remove(){}},setAttribute(){}} );

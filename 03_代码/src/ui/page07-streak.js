@@ -54,12 +54,15 @@ const Page07Streak = (() => {
       const size = 162.4 * (BirdSequences.scale?.(i,action) ?? 1) * 1.5;
       const y = ((pose?.bottom ?? 661.6) * 1.5) - size/2;
       const key = `${i}_${action}_${n}`;
+      // 决胜标签必须同时处于本局决胜回合及该席位的倍率资格内，不改计分规则。
+      const inDecisiveRound = game.round >= game.rounds - Math.max(1, Math.round(game.rounds * CFG.SPRINT_RATIO));
+      const visibleState = value => ({...value, nextSprint:inDecisiveRound && value.nextSprint});
       return {i, x:game.playerX(i)*1.5, hit:!!event, active:!!event && now>=event.at,
         ms:event ? now-event.at : -1e9, supportMs:event ? now-event.at + 1000/30 : -1e9, effectMs:event ? now-event.at - (200-200/3) : -1e9,
         // 仅用于已起跳席位的通道预留；计分与可见反馈仍在真实撞击时发生。
         zoneAge:game.answered[i] ? now-game.jumpAt[i] : -1,
         zoneN:game.answered[i] && game.blocks?.[i]?.isCorrect ? (event ? event.after.n : (game.combo[i] || 0)+1) : 0,
-        before:event?.before || state, after:event?.after || state, st:event && now>=event.at ? event.after : event?.before || state,
+        before:visibleState(event?.before || state), after:visibleState(event?.after || state), st:visibleState(event && now>=event.at ? event.after : event?.before || state),
         correct:event?.correct || false, lv:event?.lv || 0, delta:event?.delta || 0,
         cm:event?.cm || 1, sm:event?.sm || 1, encouraged:event?.encouraged || false,
         b:{action,n,key,size,y}};

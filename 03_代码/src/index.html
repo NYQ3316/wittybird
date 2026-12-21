@@ -390,7 +390,7 @@ body.touch.portrait #rotateHint{display:flex}
 #pauseMenu button:focus{outline:none;border-color:#df9a32;background:#fff0bf}
 </style>
 <link rel="stylesheet" href="./assets/fonts/core.css">
-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.154">
+<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.156">
 </head>
 <body>
 <!-- 答题期间的秒表走时声使用公共音效。
@@ -472,13 +472,13 @@ body.touch.portrait #rotateHint{display:flex}
 
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
 <script src="./ui/review-store.js?v=1"></script>
-<script src="./assets/ui/lobby-v11/assembly.js?v=1.154"></script>
-<script src="./ui/lake-lobby.js?v=1.154"></script>
-<script src="./ui/page-05-ready.js?v=1.154"></script>
+<script src="./assets/ui/lobby-v11/assembly.js?v=1.156"></script>
+<script src="./ui/lake-lobby.js?v=1.156"></script>
+<script src="./ui/page-05-ready.js?v=1.156"></script>
 <script src="./ui/game-audio.js?v=1.149"></script>
 <script src="./ui/page06-selection.js?v=1.154"></script>
 <script src="./ui/bird-sequences.js?v=1.144"></script>
-<script src="./ui/page07-streak.js?v=1"></script>
+<script src="./ui/page07-streak.js?v=1.156"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
 <script>
 /* ============================================================
@@ -1751,7 +1751,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.156',         // 修复成绩卡角色落点
+  VERSION: '1.157',         // 合并总榜角色落点与收题表现修复
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -4943,11 +4943,7 @@ const Game = {
     this.closeCueShown = true;
     const paper = $('quizPaper');
     const round = this.round;
-    paper.style.backgroundImage = "url('assets/shared/ui/question/v21-crate-closed.png')";
     $('timeTrack').style.visibility = 'hidden';
-    $('qStem').style.visibility = 'hidden';
-    this.qStemImageHiddenByClose = !$('qStemImage').hidden;
-    if (!$('qStemImage').hidden) $('qStemImage').style.visibility = 'hidden';
     // 题目结束时清掉答案箱，但要等本轮撞击反馈播完再清：截止瞬间才起跳的玩家
     // 其圈叉、木片与答案纸仍在演出，提前隐藏会让对错表现整段消失。
     const clearAnswerBox = () => {
@@ -4968,6 +4964,7 @@ const Game = {
         if (this.round !== round || this.state !== 'SETTLE') return;
         clearAnswerBox();
         $('quizCue').hidden = true;
+        // 标题离场后题干和配图才随题板一起收起。
         paper.classList.remove('entering');
         paper.style.animation = 'quiz-drawer-close .3s ease-in both';
         this.gameTimeout(() => {
