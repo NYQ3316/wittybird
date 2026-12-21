@@ -345,26 +345,28 @@ function ink(str,x,y,sz,fill,border,width){
  c.save();c.font='900 '+sz+'px "WittyBird Game Sans", "WittyBird Game Sans Extended", sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=width;c.strokeStyle=border;c.fillStyle=fill;
  const base=y-sz*.056;if(width)c.strokeText(String(str),x,base);c.fillText(String(str),x,base);c.restore()
 }
-function capsule(x,y,w,h,r,fill,edge,stroke=0){c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,r);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=edge;c.lineWidth=stroke;c.stroke()}}
-function shade50(y0,y1,top,low){const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,top);g.addColorStop(1,low);return g}
-const colors50=[[2,'#137997','#36d7cd','#106494'],[3,'#2352af','#5faaff','#4154be'],[5,'#a54509','#ffc43b','#ef7015'],[8,'#9b2554','#ff8052','#d22768']];
+// 标签素材按左上角起算的指定锚点绘制；缺图不回退到程序图形。
+function labelImage(key,w,h,px,py){const im=images[key];if(im)c.drawImage(im,-px,-py,w,h)}
+const colors50=[[2,'#137997'],[3,'#2352af'],[5,'#a54509'],[8,'#9b2554']];
 function tone(n){return colors50[n>=8?3:n>=5?2:n>=3?1:0]}
 function tag50(n,x,y,k,alpha){if(n<2||alpha<=.001)return;
  c.save();c.globalAlpha*=alpha;c.translate(x,y);c.scale(k,k);c.rotate(-.055);
- const [,dark,hi,lo]=tone(n),w=n>9?104:88;
- capsule(0,3,w,47,19,dark);capsule(0,0,w,46,18,shade50(-22,19,hi,lo),'#fffaf0',4);
+ const [tier,dark]=tone(n),wide=n>9;
+ labelImage('label'+(wide?'Double':'Single')+tier,wide?108:92,52,wide?54:46,25);
  ink(n+'连',0,0,36,'#fffef8',dark,4);c.restore()
 }
 function badge50(n,x,y,t){
- const [,dark,hi,lo]=tone(n),pop=ease((t-48)/145),depart=ease((t-859)/332);
+ const [,dark]=tone(n),pop=ease((t-48)/145),depart=ease((t-859)/332);
  const r=pop*(1-depart);if(r<.001)return;
  c.save();c.translate(x-65+depart*180,y+163*depart-11*Math.sin(pi*depart));
  const k=(.66+.34*pop+.094*Math.sin(pi*pop))*(1-.53*depart);c.scale(k,k);c.rotate(-.07);c.globalAlpha*=pop*(1-ease((depart-.64)/.31));
- const shell=new Path2D('M-50 -34 Q-65 -35 -69 -16 L-78 19 Q-81 36 -62 36 L44 36 Q61 36 67 18 L77 -14 Q83 -34 62 -34 Z');
- c.save();c.translate(0,5);c.fillStyle=dark;c.fill(shell);c.restore();strok(shell,9,'#fffdf0');c.fillStyle=shade50(-34,32,hi,lo);c.fill(shell);
+ labelImage('labelHit'+n,166,80,83,39);
  const numeral=String(n);
  ink(numeral,-22,-6,72,'#fffce7',dark,7);ink('连',27,1,48,'#fff',dark,5);
- spark(-67,-30,14+.8*Math.sin(t*.018),-.09,honey);if(n>=5)spark(64,-30,12,.15,'#fff465');if(n===8)spark(-82,12,9,.2,'#fff7bc');c.restore()
+ function labelStar(id,x,y,w,h,px,py,rot,scale=1){c.save();c.translate(x,y);c.rotate(rot);c.scale(scale,scale);labelImage('labelStar'+id,w,h,px,py);c.restore()}
+ labelStar(1,-67,-30,42,55,21,27,-.09,(14+.8*Math.sin(t*.018))/14.8);
+ if(n>=5)labelStar(2,64,-30,35,45,18,22,.15);
+ if(n===8)labelStar(3,-82,12,26,34,13,17,.2);c.restore()
 }
 function reward50(v){const {x,ms:t,delta,lv:n,correct,cm,sm}=v;
  const life=ease((t-120)/111)*(1-ease((t-770)/125));if(life<.002)return;
@@ -375,8 +377,8 @@ function reward50(v){const {x,ms:t,delta,lv:n,correct,cm,sm}=v;
  ink('+'+delta,x+(isBig?89:0),y,72,hot?'#bd5205':'#087355','#fffdf1',10);
  if(caption.length){const both=caption.length===2;
   for(let j=0;j<caption.length;j++){
-   const label=caption[j],isFinal=label.startsWith('决'),w=isFinal?137:159,cx=x+(both?(j?82:-72):0);
-   capsule(cx,879,w,42,20,isFinal?'#9c3a27':'#184e73','#fff9df',3);ink(label,cx,879,30,isFinal?'#fff3ac':'#ffffff','#fff',0);
+   const label=caption[j],isFinal=label.startsWith('决'),cx=x+(both?(j?82:-72):0);
+   c.save();c.translate(cx,879);labelImage(isFinal?'labelFinal':'labelCombo',isFinal?140:162,46,isFinal?70:81,23);ink(label,0,0,30,isFinal?'#fff3ac':'#ffffff','#fff',0);c.restore();
   }
  }
  c.restore()
@@ -391,7 +393,7 @@ function feedback(v){const {x,ms:t,active,lv:n,before,after,st}=v;
  // 决胜提示只依赖个人累计正确次数，连对中断不抹除决胜资格。
  if(st.nextSprint){
   const fade=active&&v.correct?ease((t-1040)/135):1;
-  c.save();c.globalAlpha*=fade;capsule(x-94,949,132,42,19,'#9c3a27','#fffbe9',3);ink('决胜 ×2',x-94,949,30,'#fff4b7','#fff',0);c.restore()
+  c.save();c.globalAlpha*=fade;c.translate(x-94,949);labelImage('labelPreview',136,46,68,23);ink('决胜 ×2',0,0,30,'#fff4b7','#fff',0);c.restore()
  }
  if(active)reward50(v)
 }

@@ -5,13 +5,22 @@ const Page07Streak = (() => {
   async function load() {
     if (!pendingLoad) pendingLoad = (async () => {
       const [module, manifest, data] = await Promise.all([
-        import(new URL(root + 'fx-reference.mjs', document.baseURI).href),
+        import(new URL(root + 'fx-reference.mjs?v=1.161', document.baseURI).href),
         fetch(root + 'manifest.json').then(r => { if (!r.ok) throw Error('连胜素材清单加载失败'); return r.json(); }),
         fetch(root + 'anchors.json').then(r => { if (!r.ok) throw Error('连胜锚点加载失败'); return r.json(); })
       ]);
       anchors = data;
       const cache = new Map(), images = {};
-      await Promise.all(Object.entries(manifest.images).map(async ([key, item]) => {
+      // 标签以交付原图和指定锚点装配，不使用旧程序绘制的底板。
+      const labels = {};
+      for (const n of [2,3,5,8]) {
+        labels['labelHit'+n] = {path:`labels/连胜达成·${n}连.png`};
+        labels['labelSingle'+n] = {path:`labels/连胜常驻单位·${n}连.png`};
+        labels['labelDouble'+n] = {path:`labels/连胜常驻双位·${n}连.png`};
+      }
+      Object.assign(labels, {labelCombo:{path:'labels/连对倍率.png'}, labelFinal:{path:'labels/决胜倍率.png'}, labelPreview:{path:'labels/决胜预告.png'}});
+      for (const n of [1,2,3]) labels['labelStar'+n] = {path:`labels/连胜闪星·${n}.png`};
+      await Promise.all(Object.entries({...manifest.images, ...labels}).map(async ([key, item]) => {
         if (!cache.has(item.path)) cache.set(item.path, new Promise((resolve, reject) => {
           const im = new Image(); im.onload = () => resolve(im); im.onerror = () => reject(Error('连胜素材加载失败：' + item.path)); im.src = root + item.path;
         }));

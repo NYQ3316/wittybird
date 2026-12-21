@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'../../03_代码/src');
 const asset=path.join(root,'assets/shared/ui/question/page07-streak-v51');
 const manifest=JSON.parse(fs.readFileSync(path.join(asset,'manifest.json'),'utf8'));
 const anchors=JSON.parse(fs.readFileSync(path.join(asset,'anchors.json'),'utf8'));
-const js=fs.readFileSync(path.join(root,'ui/page07-streak.js'),'utf8').replace("import(new URL(root + 'fx-reference.mjs', document.baseURI).href)",'getModule()');
+const js=fs.readFileSync(path.join(root,'ui/page07-streak.js'),'utf8').replace("import(new URL(root + 'fx-reference.mjs?v=1.161', document.baseURI).href)",'getModule()');
 function fixture(){
  const drawn=[]; let images=0; const c={clearRect(){},save(){},scale(){},restore(){}};
  class Image {set src(v){this.url=v;images++;queueMicrotask(()=>this.onload())}}
@@ -19,7 +19,7 @@ function fixture(){
  return {api,g,drawn,getImages:()=>images};
 }
 test('逐席失败、未答、错后鼓励与精确档位使用真实结果',async()=>{
- const {api,g,getImages}=fixture(); await api.load();assert.equal(getImages(),28);api.reset(4);
+ const {api,g,getImages}=fixture(); await api.load();assert.equal(getImages(),46);api.reset(4);
  g.answered[0]=true; api.answer(g,0,false,{n:2,nextSprint:false},-5,1,1);
  api.answer(g,0,true,{n:0,nextSprint:false},10,1,1);
  let lanes=api.lanes(g,1100);assert.equal(lanes[0].correct,false);assert.equal(lanes[0].delta,-5);assert.equal(lanes[1].hit,false);
@@ -68,6 +68,22 @@ test('真实参考绘制覆盖四色档位、人数、托护及错峰',async()=>
   }
   for(let i=0;i<4;i++){const lane={i,x:384*(i+1),hit:true,active:true,ms:1200,supportMs:1233,before:{n:2},after:{n:0,nextSprint:false},st:{n:0,nextSprint:false},correct:false,lv:0,delta:-5,cm:1,sm:1,b:{action:'fail-down-quiz',n:5,key:`${i}_fail-down-quiz_5`,size:244,y:700}};const lanes=Array.from({length:4},(_,j)=>j===i?lane:{...lane,i:j,x:384*(j+1),hit:false,active:false});fx.background(lanes);fx.seat(lanes,i,false);fx.foreground(lanes)}
  } finally {global.Path2D=old}
+});
+test('标签使用正式贴图及原点锚定，旧绘制底板不再调用',async()=>{
+ const {createPage07FX}=await import(pathToFileURL(path.join(asset,'fx-reference.mjs')).href);
+ const calls=[],ctx=new Proxy({globalAlpha:1,drawImage(im,...args){calls.push([im.key,...args])}},{get:(o,k)=>k in o?o[k]:(()=>{}),set:(o,k,v)=>(o[k]=v,true)});
+ const keys=['labelHit8','labelSingle8','labelDouble8','labelStar1','labelStar2','labelStar3','labelCombo','labelFinal','labelPreview'];
+ const images=Object.fromEntries(keys.map(key=>[key,{key}]));
+ const fx=createPage07FX(ctx,images,anchors);
+ const lane={i:0,x:384,hit:true,active:true,ms:200,before:{n:7},after:{n:8,nextSprint:true},st:{n:8,nextSprint:true},correct:true,lv:8,delta:30,cm:1.5,sm:2};
+ fx.foreground([lane]);
+ for(const key of ['labelHit8','labelStar1','labelStar2','labelStar3','labelCombo','labelFinal'])assert.ok(calls.some(c=>c[0]===key),key);
+ calls.length=0;fx.foreground([{...lane,ms:1150}]);assert.ok(calls.some(c=>c[0]==='labelSingle8'));
+ calls.length=0;fx.foreground([lane]);
+ assert.deepEqual(calls.find(c=>c[0]==='labelHit8').slice(1),[-83,-39,166,80]);
+ calls.length=0;fx.foreground([{...lane,active:false,lv:0,st:{n:12,nextSprint:true}}]);
+ assert.deepEqual(calls.find(c=>c[0]==='labelDouble8').slice(1),[-54,-25,108,52]);
+ assert.deepEqual(calls.find(c=>c[0]==='labelPreview').slice(1),[-68,-23,136,46]);
 });
 test('特效使用当前角色帧坐标、独立时间、按需延长及收尾',async()=>{
  const {api,g}=fixture();await api.load();api.reset(4);g.combo[2]=5;g.correctGot[2]=5;g.jumpAt[2]=2000;g.answered[2]=true;g.pose=[null,null,{action:'success-up',elapsed:800,bottom:400}];
