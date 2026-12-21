@@ -14,7 +14,7 @@ const Page05Ready = (() => {
   const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
   const midpoint = ([a,b]) => (a+b)/2;
   const LAYER = './assets/ui/lobby-v11/';
-  const img = (key, cls, left, top, base = BASE) => `<img class="p05-${cls}" src="${base}${key}" alt="" draggable="false" style="left:${left}px;top:${top}px">`;
+  const img = (key, cls, left, top, base = BASE) => `<img class="p05-${cls}" src="${base}${key}?v=1.152" alt="" draggable="false" style="left:${left}px;top:${top}px">`;
   const text = (value, cls, x, y, w, h, size, color, shadow='none', left=false) => `<span class="p05-copy ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${size}px;color:${color};text-shadow:${shadow};transform:translate(${left ? '0' : '-50%'},-50%)">${value}</span>`;
 
   // 席位识别状态机：与试玩稿 ReadySimulation 逐步等价。
@@ -88,8 +88,8 @@ const Page05Ready = (() => {
       text(mode,'p05-heading',101,102,245,58,48,'#122670','none',true) +
       text('体感准备','p05-heading',101,176,500,90,72,'#102959','none',true) +
       img('guide-remote-up.png','guide',117,995,LAYER) + img('guide-reject.png','guide',1559,995,LAYER) +
-      text('按上键可更换角色','p05-hint',289,1018,244,52,30,'#fff','0 2px 5px #12374af2,0 0 4px #12374af2') +
-      text('抱臂取消准备','p05-hint',1695,1018,184,52,30,'#fff','0 2px 5px #12374af2,0 0 4px #12374af2');
+      text('按上键可更换角色','p05-hint',289,1018,244,52,30,'#fff','0 1px 1.6px #12374a, 2px 1px 1.6px #12374a, -2px 1px 1.6px #12374a, 0 3px 1.6px #12374a, 0 -1px 1.6px #12374a') +
+      text('抱臂取消准备','p05-hint',1695,1018,184,52,30,'#fff','0 1px 1.6px #12374a, 2px 1px 1.6px #12374a, -2px 1px 1.6px #12374a, 0 3px 1.6px #12374a, 0 -1px 1.6px #12374a');
     const slots = [];
     CENTER_X[count].forEach((x,i) => {
       const slot = document.createElement('button');
@@ -99,9 +99,9 @@ const Page05Ready = (() => {
       slot.style.left = (x-158)+'px';
       slot.innerHTML = img('shade.png','shade',-32,-32) + img('frost'+x+'.png','frost',0,0) +
         img('glass.png','glass',0,0) + img('av'+i+'.png','avatar',100,11) +
-        img('empty.png','feed',14,139) + img('blue.png','blue',66,452) + img('green.png','green',66,452) +
+        img('empty.png','feed',14,139) + img('blue.png','blue',85,452) + img('green.png','green',85,452) +
         img('ready'+i+'.png','actor',Math.floor((316-[104,108,108,130][i])/2),643-[219,215,212,189][i]) +
-        text(STATES[0],'p05-status',158,692,260,70,36,'#1D4986','0 1px 5px #fff') + img('check.png','check',14,657);
+        text(STATES[0],'p05-status',158,692,260,70,36,'#152E4C','0 1px 5px #fff') + img('check.png','check',14,657);
       stage.append(slot);
       slots.push({slot, feed:slot.querySelector('.p05-feed'), blue:slot.querySelector('.p05-blue'), green:slot.querySelector('.p05-green'),
         actor:slot.querySelector('.p05-actor'), word:slot.querySelector('.p05-status'), check:slot.querySelector('.p05-check')});
