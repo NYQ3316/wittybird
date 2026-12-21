@@ -475,7 +475,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./assets/ui/lobby-v11/assembly.js?v=1.156"></script>
 <script src="./ui/lake-lobby.js?v=1.156"></script>
 <script src="./ui/page-05-ready.js?v=1.156"></script>
-<script src="./ui/game-audio.js?v=1.149"></script>
+<script src="./ui/game-audio.js?v=1.160"></script>
 <script src="./ui/page06-selection.js?v=1.154"></script>
 <script src="./ui/bird-sequences.js?v=1.144"></script>
 <script src="./ui/page07-streak.js?v=1.156"></script>
@@ -1751,7 +1751,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.159',         // 知识抢答单题作答时间调整为 7 秒
+  VERSION: '1.160',         // 接入最后三秒倒计时音效
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -4246,6 +4246,9 @@ const Game = {
     if (this.state !== 'DROP' || this.paused || this.voiceCountdownWaiting || this.dropStart != null) return;
     this.voiceCountdownPending = false;
     this.dropStart = this.gameNow();
+    this.countdownStarted = false;
+    this.countdownFinished = false;
+    this.countdownAudio = null;
     this.lastTick = 0;
     if (this.gameMode === QUIZ_MODE && this.correctPos.length && this.correctPos.every(p => this.blocks[p].impactDone)) this.answerWaitUntil = this.dropStart + 2000;
     Sfx.startTimerLoop(this.round >= this.rounds - Math.max(1, Math.round(this.rounds * CFG.SPRINT_RATIO)));
@@ -4490,6 +4493,9 @@ const Game = {
         }
       }
     }
+    // 提前收题按需求立即停止倒计时音；自然到时则等已启动音频结束再展示标题。
+    const early = this.gameMode === QUIZ_MODE && this.dropStart != null && this.answerWaitUntil != null && this.answerWaitUntil < this.dropStart + (this.answerMs || CFG.ANSWER_MS) && this.gameNow() >= this.answerWaitUntil;
+    if (early && this.countdownAudio) { GameAudio.stopEffect(this.countdownAudio); this.countdownAudio = null; }
     this.state = 'SETTLE';
     this.phaseStart = this.gameNow();
     // 结果阅读与每位玩家独立动作并行；未作答不参与等待。
@@ -4923,14 +4929,20 @@ const Game = {
       const win = this.answerMs || CFG.ANSWER_MS;
       const elapsed = this.dropStart == null ? 0 : now - this.dropStart;
       $('timeFill').style.width = Math.max(0, 100 - elapsed / win * 100) + '%';
-      // 倒计时走时声已改为 timer-loop.mp3 整段循环（在作答开始时启动），不再逐秒合成滴答
-      // 作答窗口结束 → 本轮结算（无论玩家是否跳过）
+      // S20 仅在自然计时剩余三秒触发一次；提前收题不补播。
+      if (this.gameMode === QUIZ_MODE && this.dropStart != null && !this.countdownStarted && elapsed >= win - 3000 && elapsed < win && !(this.answerWaitUntil != null && now >= this.answerWaitUntil)) {
+        this.countdownStarted = true;
+        Sfx.stopTimerLoop();
+        this.countdownAudio = GameAudio.effect('countdown') || null;
+        if (this.countdownAudio) { const audio = this.countdownAudio; audio.addEventListener('ended', () => { if (this.countdownAudio === audio) this.countdownFinished = true; }, {once:true}); }
+      }
       if (elapsed >= win || (this.gameMode === QUIZ_MODE && this.answerWaitUntil != null && now >= this.answerWaitUntil)) this.settle();
     } else if (this.state === 'SETTLE') {
       // 编排 V1.0（修订）：倒计时/两秒等待结束时立即显示收题挂签（不等判定完成）；
       // 判定与落定动画继续进行，挂签停留 800ms 后合匣换题。
       if (this.gameMode === QUIZ_MODE) {
-        if (!this.closeCueShown) this.showCloseCue();
+        const countdown = this.countdownAudio;
+        if (!this.closeCueShown && (!countdown || countdown.ended || countdown._gameAudioFailed || this.countdownFinished)) this.showCloseCue();
       } else if (now >= this.fallEnd && this.blocks.every((b, i) => !this.answered[i] || b.impactDone)) {
         this.round++;
         this.nextRound();

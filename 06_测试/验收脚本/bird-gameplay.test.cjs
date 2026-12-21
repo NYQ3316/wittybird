@@ -332,10 +332,11 @@ function method(name) {
   if (start < 0 || end < 0) throw Error(`未找到方法 ${name}`);
   return source.slice(start, end + 4);
 }
-function create() {
+function create(audio) {
   let now = 10000; const timers = [];
   const element = {classList:{remove(){}}, querySelector(){return {};}, hidden:true};
   const context = {performance:{now:()=>now}, QUIZ_MODE:1, Wonder:{impactMs:1000/30,landingMs:correct=>correct?2300:1430}, CFG:{ANSWER_MS:6000,IMPACT_MS:450,BIRD_IMPACT:{success:300,fail:300}}, Sfx:{jump(){},stopTimerLoop(){}}, setTimeout:(fn,ms)=>timers.push({fn,ms}), $:()=>element, GameAssets:{question:()=>''}, BirdSequences:{settleAt:(end,ends)=>Math.max(end+3000,...ends)}};
+  if (audio) context.GameAudio = audio;
   const methods = vm.runInNewContext(`({${method('onJump')},${method('settle')}})`, context);
   const blocks = [true,false,true].map(isCorrect=>({isCorrect,el:{classList:{remove(){}}}}));
   const calls=[];
@@ -456,6 +457,24 @@ test('最后时刻起跳在到时后仍完成撞击计分',()=>{
   assert.equal(h.timers[0].ms,300); assert.equal(g.fallAt,19000); assert.equal(g.fallEnd,20000); h.timers[0].fn();
   assert.deepEqual(h.calls,[[1,false]]); assert.equal(g.blocks[1].impactDone,true);
   g.onJump(1,16001); assert.equal(h.timers.length,1);
+});
+test('S20 仅在末三秒启动，正常到时等待音频结束再显示收题标题',()=>{
+  const nodes={};const node=id=>nodes[id]||=({style:{},hidden:false});let played=0, stopped=0;
+  const cue={ended:false,handlers:{},addEventListener(name,fn){this.handlers[name]=fn}};
+  const ctx={$:node,CFG:{ANSWER_MS:7000},QUIZ_MODE:1,GameAudio:{effect(name){assert.equal(name,'countdown');played++;return cue}},Sfx:{stopTimerLoop(){stopped++}}};
+  const update=vm.runInNewContext(`({${method('update')}})`,ctx).update;
+  const g={state:'DROP',gameMode:1,revealed:true,dropStart:1000,answerMs:7000,answerWaitUntil:null,settle(){this.state='SETTLE'},showCloseCue(){this.closeCueShown=true}};
+  update.call(g,4999);assert.equal(played,0);update.call(g,5000);update.call(g,5100);assert.equal(played,1);assert.equal(stopped,1);
+  update.call(g,8000);update.call(g,8010);assert.equal(g.closeCueShown,undefined);cue.ended=true;cue.handlers.ended();update.call(g,8020);assert.equal(g.closeCueShown,true);
+});
+test('S20 提前收题停止，正常到时不截断',()=>{
+  for (const early of [true,false]) {
+    const stopped=[], cue={}; const h=create({stopEffect(el){stopped.push(el)}}),g=h.game;
+    Object.assign(g,{gameMode:1,dropStart:10000,answerMs:7000,answerWaitUntil:early?15000:17000,countdownAudio:cue});
+    h.setNow(early?15000:17000);g.settle();
+    assert.equal(g.state,'SETTLE');assert.equal(stopped.length,early?1:0);
+    assert.equal(g.countdownAudio,early?null:cue);
+  }
 });
 test('三种收题标题显示期间题干和配图保留，标题结束后合匣',()=>{
   for(const kind of ['none','timeout','perfect']) {

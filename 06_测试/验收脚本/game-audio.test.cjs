@@ -20,6 +20,7 @@ test('重叠传输共用循环直到最后一个结束',()=>{const {audio,all,ad
 test('题目语音期间压低音乐并在结束恢复',()=>{const {audio,all}=setup();audio.track('quiz');assert.equal(all[0].volume,.12);audio.voice(true);assert.equal(all[0].volume,.12*.35);audio.voice(false);assert.equal(all[0].volume,.12);});
 test('多人相同音效同时播放时逐步降低叠加增益',()=>{const {audio,all}=setup();audio.effect('correct');audio.effect('correct');assert.equal(all.length,2);assert.ok(all[1].volume<all[0].volume);});
 test('传输淡出期间切换音乐不会截断传输尾音',()=>{const {audio,all,advance}=setup();audio.track('quiz');audio.beginFlow();audio.endFlow();audio.track('result');assert.equal(all[1].paused,false);advance(350);assert.equal(all[1].paused,true);});
+test('S20 暂停恢复，提前停止后不再恢复',()=>{const {audio,all}=setup();const cue=audio.effect('countdown');assert.match(cue.src,/S20-Countdown-3s\.ogg$/);assert.ok(fs.existsSync(path.join(base,cue.src)));audio.pause();assert.equal(cue.paused,true);audio.resume();assert.equal(cue.playCount,2);audio.stopEffect(cue);audio.pause();audio.resume();assert.equal(cue.playCount,2);assert.equal(cue.paused,true);});
 test('音频映射素材存在',()=>{const {audio,all}=setup();['move','confirm','back','ready','timeup','champion','score','correct','incorrect','miss','cancelEnergy','collect','glove','revive','question','noCorrect'].forEach(x=>audio.effect(x));audio.beginFlow();for(const a of all)assert.ok(fs.existsSync(path.join(base,a.src)),a.src);});
 test('收题三态按用户确认编号播放一次，开题替换 S16',()=>{
   const html=fs.readFileSync(path.join(base,'index.html'),'utf8');
