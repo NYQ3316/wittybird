@@ -13,9 +13,9 @@ function fixture(){
   getModule:async()=>({createPage07FX:()=>({background(l){drawn.push(['background',l])},seat(l,i,front){drawn.push(['seat',i,front])},foreground(l){drawn.push(['foreground',l])}})}),
   document:{getElementById:()=>({getContext:()=>c})}, Image,
   fetch:async url=>({ok:true,json:async()=>url.includes('manifest')?manifest:anchors}),
-  Wonder:{impactMs:1000/30,displayBird:(g,i)=>g.pose?.[i] || null}, BirdSequences:{scale:()=>1}, QUIZ_MODE:'quiz'
+  Wonder:{impactMs:1000/30,displayBird:(g,i)=>g.pose?.[i] || null}, BirdSequences:{scale:()=>1}, QUIZ_MODE:'quiz', CFG:{SPRINT_RATIO:.25}
  });
- const g={P:4,gameMode:'quiz',state:'DROP',combo:[0,0,0,0],correctGot:[0,0,0,0],jumpAt:[1000,1000,1000,1000],answered:[false,false,false,false],playerX:i=>256*(i+1),isSprint:k=>k>=3&&k<=5};
+ const g={P:4,round:9,rounds:12,gameMode:'quiz',state:'DROP',combo:[0,0,0,0],correctGot:[0,0,0,0],jumpAt:[1000,1000,1000,1000],answered:[false,false,false,false],playerX:i=>256*(i+1),isSprint:k=>k>=3&&k<=5};
  return {api,g,drawn,getImages:()=>images};
 }
 test('逐席失败、未答、错后鼓励与精确档位使用真实结果',async()=>{
@@ -27,6 +27,12 @@ test('逐席失败、未答、错后鼓励与精确档位使用真实结果',asy
  api.nextRound(4);g.answered.fill(false);g.answered[0]=true;g.combo[0]=1;g.correctGot[0]=1;api.answer(g,0,true,{n:0,nextSprint:false},10,1,1);assert.equal(api.lanes(g,1100)[0].encouraged,true);
  api.nextRound(4);g.combo[0]=2;g.correctGot[0]=2;api.answer(g,0,true,{n:1,nextSprint:false},10,1,1);lanes=api.lanes(g,1100);assert.equal(lanes[0].encouraged,false);assert.equal(lanes[0].lv,2);assert.equal(lanes[0].after.nextSprint,true);
  for(const n of [3,4,5,6,7,8,9]){api.nextRound(4);g.combo[0]=n;api.answer(g,0,true,{n:n-1,nextSprint:false},15,1.5,1);assert.equal(api.lanes(g,1100)[0].lv,[3,5,8].includes(n)?n:0)}
+});
+test('决胜标签只在决胜回合且具备个人倍率资格时显示',()=>{
+ const {api,g}=fixture();api.reset(4);g.correctGot[0]=2;
+ for(const round of [0,7,8]) {g.round=round; assert.equal(api.lanes(g,1100)[0].st.nextSprint,false)}
+ for(const round of [9,10,11]) {g.round=round; assert.equal(api.lanes(g,1100)[0].st.nextSprint,true)}
+ g.correctGot[0]=0;assert.equal(api.lanes(g,1100)[0].st.nextSprint,false);
 });
 test('起跳预留高档通道但撞击前不显示结果',async()=>{
  const {api,g}=fixture();await api.load();api.reset(4);g.blocks=[{isCorrect:true},{isCorrect:false},{isCorrect:true},{isCorrect:true}];
