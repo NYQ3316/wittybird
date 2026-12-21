@@ -226,6 +226,9 @@ test('总榜直接绘制本局缓存：名次不改变角色、单帧失败保�
   const dir=path.resolve(__dirname,'../../03_代码/src/ui');
   const html=fs.readFileSync(path.join(dir,'quiz-settlement.html'),'utf8');
   const play=html.slice(html.indexOf('function playBoardBirds('),html.indexOf('function boardMarkup('));
+  // 画布大于头像容器，必须以容器底部定位，避免网格最小行高把角色压到花牌上。
+  assert.match(html,/\.rank-card-bird\{position:absolute;left:50%;bottom:0;transform:translateX\(-50%\)/);
+  assert.match(html,/\.rank-card-portrait\{top:244px;height:315px\}/);
   const host=source.match(/window\.quizBoardMetrics = [\s\S]*?\n\};/)[0]+'\n'+source.match(/window\.quizBoardFrame = [\s\S]*?\n\};/)[0];
   let loads=0,raf;
   class Image { set src(url){loads++;this.url=url;this.naturalWidth=256;this.complete=true;queueMicrotask(()=>this.onload());} }
