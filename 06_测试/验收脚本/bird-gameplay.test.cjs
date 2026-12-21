@@ -514,6 +514,19 @@ test('空跳达到原型箱体中线并在落地后提示',()=>{
   now+=110;game.tick(now);assert.equal(game.onTrack(0,now).foot,963);assert.equal(game.onTrack(0,now).miss,0);
 });
 
+test('选科碰撞箱随玩家状态显示与隐藏',()=>{
+  let now=1000;const nodes=()=>({style:{},dataset:{},append(){},setAttribute(){},querySelector(){return nodes();},set innerHTML(v){},textContent:''});
+  const context={window:{},document:{createElement:nodes},performance:{now:()=>now},Math};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
+  const game=new context.window.Page06Selection(nodes(),['chinese','math','science'],2,()=>{});
+  assert.ok(game.groups.every(g=>g.box.root.hidden===true));
+  game.target=()=>({id:'math',index:1,x:game.positions[0]});game.jump(0);now+=174;game.tick(now);
+  assert.equal(game.groups[0].box.root.hidden,false);assert.equal(game.groups[1].box.root.hidden,true);
+  assert.equal(game.groups[0].box.label.textContent,'数学');
+  game.caught[0]=null;game.paint(now);assert.equal(game.groups[0].box.root.hidden,true);
+  game.confirm();game.paint(now);assert.ok(game.groups.every(g=>g.box.root.hidden===false));
+});
+
 test('选科按实际人数补齐且只交接一次',()=>{
   let now=1000;const nodes=()=>({style:{},dataset:{},append(){},querySelector(){return nodes();},setAttribute(){},set innerHTML(v){},set textContent(v){}});
   const root=nodes(),context={window:{},document:{createElement:nodes},performance:{now:()=>now},Math};
