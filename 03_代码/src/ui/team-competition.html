@@ -24,7 +24,7 @@ const index=(rng,n)=>Math.floor(rng()*n);
 function shuffle(list,rng){const a=[...list];for(let i=a.length-1;i>0;i--){const j=index(rng,i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
 function choose(weights,rng){let u=rng()*weights.reduce((a,b)=>a+b,0);for(let i=0;i<weights.length-1;i++){u-=weights[i];if(u<0)return i;}return weights.length-1;}
 const team=()=>({energy:0,done:0,rescues:0,pending:null,triggered:0,cancelled:0,hits:0,participated:0,opportunities:0,positions:0,recent:[]});
-const player=()=>({participated:0,opportunities:0,correct:0,wrong:0,unanswered:0,wrongDamage:0,dropDamage:0,punchDamage:0,revives:0,recent:[]});
+const player=()=>({participated:0,opportunities:0,correct:0,wrong:0,unanswered:0,combo:0,wasWrong:false,wrongDamage:0,dropDamage:0,punchDamage:0,revives:0,recent:[]});
 function create(bank,grade,rng=Math.random){return {bank:bank.filter(q=>+q.grade===+grade),grade,rng,n:0,hp:[3,3,3,3],teams:many(2,team),players:many(4,player),used:new Set(),round:null,result:null};}
 const mean=(a,get=x=>x)=>a.length?a.reduce((sum,x)=>sum+get(x),0)/a.length:.5;
 const clip=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -51,12 +51,13 @@ function prepare(g){
  const texts=opts.filter(Boolean).map(o=>o.text);
  if(texts.length!==total||texts.some(s=>typeof s!=='string'||!s.trim())||new Set(texts).size!==total)return null;
  g.hp=hp;g.used.add(q.stem);
- const r=g.round={n:++g.n,startHp:hp.slice(),options:opts,inputs:[null,null,null,null],closed:false,stem:q.stem,subject:q.subject,id:q.id,revived};
+ const r=g.round={n:++g.n,startHp:hp.slice(),options:opts,inputs:[null,null,null,null],impacts:[null,null,null,null],closed:false,stem:q.stem,subject:q.subject,id:q.id,revived};
  g.teams.forEach((t,k)=>{if(revived[k]!==null){g.players[revived[k]].revives++;t.pending=null;t.done=0;t.rescues++;}t.participated++;t.opportunities+=Number(picked[k]>0);t.positions+=picked[k];remember(t.recent,picked[k]);});
  opts.forEach((o,i)=>{if(o){const p=g.players[i];p.participated++;p.opportunities+=Number(o.correct);remember(p.recent,Number(o.correct));}});
  return r;
 }
 function press(g,i,ms){const r=g?.round;if(!r||r.closed||!Number.isInteger(i)||!r.options[i]||r.inputs[i]!==null||!Number.isFinite(ms)||ms<0)return false;r.inputs[i]=ms;return true;}
+function impact(g,i){const r=g?.round,p=g?.players[i],o=r?.options[i];if(!r||!p||!o||r.inputs[i]===null||r.impacts[i])return null;const encouraged=o.correct&&p.wasWrong;p.combo=o.correct?p.combo+1:0;p.wasWrong=!o.correct;return r.impacts[i]={correct:o.correct,combo:p.combo,encouraged};}
 function settle(g){
  const r=g?.round;if(!r||r.closed||g.result)return null;r.closed=true;
  const damage=many(4,()=>({wrong:0,drop:0,punch:0})),correct=many(4,()=>false),gains=[0,0];
@@ -76,7 +77,7 @@ function settle(g){
  });
  return {fired,clash,target,damage,correct,charged,gains,nextRescues,result:g.result};
 }
-globalThis.Page09Rules={create,prepare,press,settle};
+globalThis.Page09Rules={create,prepare,press,impact,settle};
 })();
 </script><script>
 'use strict';
@@ -104,7 +105,7 @@ function playQuestionAudio(id,done=()=>{}){
 function startTimerAudio(decisive=false){if(window.parent===window)return;timerAudio=new Audio('../assets/shared/audio/timer-loop.mp3');timerAudio.loop=true;timerAudio.volume=decisive?1:.75;const p=timerAudio.play();if(p?.catch)p.catch(()=>{});}
 function stopTimerAudio(){if(timerAudio){timerAudio.pause();timerAudio.currentTime=0;timerAudio=null;}timerWasPlaying=false;}
 if(window.parent!==window){const style=document.createElement('style');style.textContent='html,body,main{margin:0;padding:0;width:100%;height:100%;max-width:none}header,.toolbar,.caption,#previewTools{display:none!important}.stage{width:100%;height:100%;aspect-ratio:auto}.screen{width:min(100vw,177.77778vh);height:min(100vh,56.25vw);position:absolute;inset:0;margin:auto}';document.head.append(style);}
-let A,g=null,r=null,result=null,phase='loading',paused=false,last=null,t=0,readMs=6000,grade=3,demo=null,voiceOn=true;
+let A,g=null,r=null,result=null,phase='loading',paused=false,last=null,t=0,readMs=7000,grade=3,demo=null,voiceOn=true;
 const demoNames={Grow:'拳套 0→5 格',Punch:'单拳命中',Clash:'双方满能抵消',Charge:'收集与传输',Wrong:'撞错扣命',Rescue:'待救援',Board:'题板展开'};
 function previewPanel(open){$('previewTools').hidden=!open;$('previewToggle').setAttribute('aria-expanded',String(open));}
 function demoPlay(key){
@@ -138,8 +139,9 @@ for(const id of Object.keys(demoNames))$('demo'+id).onclick=()=>demoPlay(id);
 const spans={entry:950,slide:650,reveal:1330,gap:1120,final:1400};
 const growSpeed=.7, growMs=100/growSpeed, demoGrowMs=200/growSpeed;
 function revealSpan(){return result?.gains.some(Boolean)?Math.max(spans.reveal,...chargeVisual([0,0],r.options,r.inputs,readMs,readMs,true).tokens.map(p=>p.arrive-readMs+230)):spans.reveal;}
-const wrongAt=i=>r?.inputs[i]!=null&&r.options[i]&&!r.options[i].correct;
-const wrongAge=i=>(phase==='read'||phase==='reveal')&&wrongAt(i)?(phase==='reveal'?readMs+t:t)-r.inputs[i]:Infinity;
+const IMPACT_MS=300;
+const wrongAt=i=>r?.inputs[i]!=null&&r.options[i]&&!r.options[i].correct&&answerAge(i)>=0;
+const wrongAge=i=>(phase==='read'||phase==='reveal')&&wrongAt(i)?answerAge(i):Infinity;
 function heartBreak(i,age){
  if(!moving||age<0||age>=420)return;
  const {image,box:[left,top,w,h]}=A.heartFaces[phase==='gap'?g.hp[i]:r.startHp[i]-1];
@@ -158,8 +160,8 @@ const picks=g=>g.teams.map(x=>x.energy);
 const show=(html)=>{$('veil').classList.remove('result-visible');$('veil').hidden=!html;if(html){$('panel').innerHTML=html;$('panel').scrollTop=0;$('panel').querySelector('button:not([disabled]),select')?.focus({preventScroll:true});}};
 function change(p,message=''){phase=p;t=0;last=performance.now();$('status').textContent=message;const live=['entry','slide','read','reveal','gap','final'].includes(p);$('pause').disabled=!live;$('floatPause').hidden=!live;}
 function menu(){stopTimerAudio();stopQuestionAudio();if(window.parent!==window){hostAudio?.leave();window.parent.postMessage({type:'team-close'},location.origin);return;}g=null;r=null;result=null;paused=false;change('menu');show('<div class="eyebrow">WITTYBIRD / 同屏四人</div><h2>组队竞答</h2><p>两人一队，各有三点生命。同题各自判断，只撞自己头顶的答案。先让对手全队归零的一方获胜。</p><div class="actions"><button class="primary" id="choose">选择年级</button></div>');$('choose').onclick=config;}
-function config(){change('config');show(`<div class="eyebrow">开局 · 年级</div><h2>选好年级再入场</h2><p><label>题库年级 <select id="grade">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${n===grade?'selected':''}>${n} 年级</option>`).join('')}</select></label></p><p><label>每题读题时长 <select id="speed"><option value="12000" ${readMs===12000?'selected':''}>12 秒 · 常规试玩</option><option value="6000" ${readMs===6000?'selected':''}>6 秒 · 快速试玩</option></select></label></p><div class="actions"><button class="primary" id="setup">开始对局</button><button id="back">返回</button></div>`);$('setup').onclick=()=>{grade=+$('grade').value;readMs=+$('speed').value;start();};$('back').onclick=menu;}
-function start(){stopTimerAudio();stopQuestionAudio();if(window.parent!==window)readMs=6000;hostAudio?.track('quiz');g=R.create(bank,grade);r=null;result=null;paused=false;show('');change('entry','双方入场，三点生命。');}
+function config(){change('config');show(`<div class="eyebrow">开局 · 年级</div><h2>选好年级再入场</h2><p><label>题库年级 <select id="grade">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${n===grade?'selected':''}>${n} 年级</option>`).join('')}</select></label></p><p><label>每题读题时长 <select id="speed"><option value="12000" ${readMs===12000?'selected':''}>12 秒 · 常规试玩</option><option value="7000" ${readMs===7000?'selected':''}>7 秒 · 正式节奏</option><option value="6000" ${readMs===6000?'selected':''}>6 秒 · 快速试玩</option></select></label></p><div class="actions"><button class="primary" id="setup">开始对局</button><button id="back">返回</button></div>`);$('setup').onclick=()=>{grade=+$('grade').value;readMs=+$('speed').value;start();};$('back').onclick=menu;}
+function start(){stopTimerAudio();stopQuestionAudio();if(window.parent!==window)readMs=7000;hostAudio?.track('quiz');g=R.create(bank,grade);r=null;result=null;paused=false;show('');change('entry','双方入场，三点生命。');}
 function next(){dropSoundPlayed=false;result=null;r=R.prepare(g);if(!r){change('error','题目未能生成，本题未计入。');show('<h2>题目未生成</h2><p>当前题没有计号，也没有计入机会统计。</p><div class="actions"><button id="again" class="primary">重新取题</button><button id="back">退出对局</button></div>');$('again').onclick=()=>{hostAudio?.effect('confirm');show('');next();};$('back').onclick=()=>{if(window.parent===window)hostAudio?.effect('back');menu();};return;}if(r.revived.some(i=>i!==null))hostAudio?.effect('revive');change('slide','题板下滑中，尚未公布题目。');}
 function decision(){change('decision','决胜阶段 · 第 25 题起');show('<div class="eyebrow">决胜阶段 · 25 题起</div><h2>正确答案会掉下来</h2><p>正确答案不撞掉，倒计时结束会掉下来！只有未撞掉的正确箱会砸伤正下方玩家。读题时长不变。</p><div class="actions"><button id="continue" class="primary">进入第 25 题</button></div>');$('continue').onclick=()=>{hostAudio?.effect('confirm');show('');next();};}
 function report(){hostAudio?.track('result');hostAudio?.effect('score');change('report','本局已结束。');
@@ -193,7 +195,8 @@ function startReadCountdown(){
  r.inputs=r.inputs.map(value=>value===null?null:value-elapsed);
  t=0;last=performance.now();voiceDonePending=false;startTimerAudio(r.n>=25);
 }
-function act(i){if(demo||paused||phase!=='read')return;const at=t+Math.max(0,performance.now()-last);if((voiceWaiting||at<readMs)&&R.press(g,i,at)){if(window.parent!==window)window.parent.teamJumpSound?.();hostAudio?.effect(r.options[i].correct?'correct':'incorrect');if(r.options[i].correct)hostAudio?.effect('collect');}}
+function act(i){if(demo||paused||phase!=='read')return;const at=t+Math.max(0,performance.now()-last);if((voiceWaiting||at<readMs)&&R.press(g,i,at)){if(window.parent!==window)window.parent.teamJumpSound?.();}}
+function syncImpacts(){if(!r||!['read','reveal'].includes(phase))return;for(let i=0;i<4;i++){if(r.inputs[i]===null||answerAge(i)<0||r.impacts[i])continue;const event=R.impact(g,i);if(!event)continue;hostAudio?.effect(event.correct?'correct':'incorrect');if(event.correct)hostAudio?.effect('collect');}}
 function rr(x,y,w,h,rad,fill,stroke,width=1){c.beginPath();c.roundRect(x,y,w,h,rad);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}}
 function text(s,x,y,n,fill='#20304a',weight=700,align='center'){c.font=`${weight} ${n}px "Microsoft YaHei",system-ui,sans-serif`;c.textAlign=align;c.textBaseline='middle';c.fillStyle=fill;c.fillText(s,x,y);}
 function wrap(s,w,size,lim,min){for(let n=size;n>=min;n-=2){c.font=`700 ${n}px "Microsoft YaHei",system-ui,sans-serif`;const lines=[''];for(const ch of s.replace(/\s+/g,' ')){const l=lines.length-1;if(lines[l]&&c.measureText(lines[l]+ch).width>w){lines.push(ch);}else lines[l]+=ch;}if(lines.length<=lim)return [lines,n];}return [[s],min];}
@@ -213,7 +216,7 @@ function chargeVisual(base,options,inputs,time,deadline,ended,animate=moving){
  const meter=base.slice(), glove=base.slice(), nextSend=[deadline+100,deadline+100];
  const ordered=inputs.flatMap((at,i)=>at!==null&&options[i]?.correct?[{at,i}]:[]).sort((a,b)=>a.at-b.at||a.i-b.i);
  const tokens=ordered.map(({at,i})=>{
-  const k=i>>1,depart=at,seat=at+(animate?690:0);
+  const k=i>>1,depart=at+IMPACT_MS,seat=depart+(animate?690:0);
   const send=Math.max(nextSend[k],seat+110),arrive=send+(animate?1720:0);
   nextSend[k]=send+245;
   if(time>=seat)meter[k]++;
@@ -399,7 +402,7 @@ function missedPose(box,ms,release) {
 
 return {wonderTracks,calibrate,pose,missedPose,paperPose};})();
 const answerScatter=AnswerFeedback.calibrate({cx:0,cy:519,w:320,h:198},390);
-function answerAge(i){const at=r.inputs[i];return at===null?-1:(phase==='reveal'?readMs+t:t)-at;}
+function answerAge(i){const at=r.inputs[i];return at===null?-Infinity:(phase==='reveal'?readMs+t:t)-at-IMPACT_MS;}
 function drawCrate(i){const o=r.options[i];if(!o)return;
  const reveal=phase==='reveal',age=answerAge(i),hit=age>=0,down=reveal&&result.damage[i].drop;
  const x=X[i],y=519, box={cx:x,cy:y,w:320,h:198};
@@ -418,7 +421,7 @@ function drawCrate(i){const o=r.options[i];if(!o)return;
   const d=down&&moving?ease(clamp((t-190)/530))*270:0;
   c.save();c.globalAlpha=p?Math.min(p.alpha,reveal?1-clamp((t-1200)/130):1):fade;c.translate(p?.x??x,p?.y??(y+d));if(p){c.rotate(p.angle);c.filter='saturate(0)';}c.drawImage(A.shell,-160,-99,320,198);paper();c.restore();
  }
- if(hit?age<360:reveal&&fade>0){c.save();c.globalAlpha=hit?1-clamp((age-230)/130):fade;c.drawImage(A.answerMarks[Number(o.correct&&!down)],x-44,y+78+(down?120:0),88,88);c.restore();}
+ if(hit?age<360:reveal&&r.inputs[i]===null&&fade>0){c.save();c.globalAlpha=hit?1-clamp((age-230)/130):fade;c.drawImage(A.answerMarks[Number(o.correct&&!down)],x-44,y+78+(down?120:0),88,88);c.restore();}
 }
 function punchAge(i){
  return phase==='gap'&&!result?.clash&&result?.target===i&&result.damage[i].punch ? t-HIT : Infinity;
@@ -439,7 +442,8 @@ function drawBird(i,hp){const x=X[i];let lift=0;
  const hit=punchAge(i);if(hp===0&&!(moving&&hit>=0&&hit<310)){c.drawImage(A.traps[i],x-122,628+(moving?Math.sin(performance.now()/520+i)*5:0));return;}
  if((phase==='read'||phase==='reveal')&&r?.options[i]&&moving){
   const age=answerAge(i), contact=Math.max(0,771+A.heads[i]-618);
-  if(age>=0){
+  if(age>=-IMPACT_MS&&age<0)lift=contact*ease(clamp((age+IMPACT_MS)/IMPACT_MS));
+  else if(age>=0){
    if(r.options[i].correct){const p=clamp(age/2250);lift=contact*(1-ease(clamp((age-1770)/480)))+65*ease(clamp(age/200))*(1-ease(clamp((p-.76)/.24)));}
    else lift=contact*(1-clamp((age-(1000-1000/30))/430)**2);
    if(phase==='reveal')lift*=1-ease(clamp((t-1010)/300));
@@ -614,6 +618,8 @@ function draw(){if(!A)return;if(density!==(window.devicePixelRatio||1)){density=
  energy.forEach((n,k)=>{patch(A[k?'blue':'red'],Math.min(5,grow===null?n:Math.floor(grow)));collector(k);glove(k,grow??(charge?charge.glove[k]:n));});
  if(grow!==null)stageBanner(`拳套充能 · ${Math.floor(grow)} / 5`,390);
  for(let i=0;i<4;i++){drawBird(i,hp[i]);c.drawImage(A.hearts[hp[i]],X[i]-132,996,264,80);if(live&&hp[i]===0&&g.hp[i]===0)rescue(i);
+  const event=r?.impacts?.[i], answer=phase==='read'||phase==='reveal'?answerAge(i):Infinity;
+  if(event&&answer>=0&&answer<1000&&(event.encouraged||event.combo>=3)){c.save();c.globalAlpha=1-clamp((answer-700)/300);text(event.encouraged?'答对了，继续加油！':`${event.combo} 连对`,X[i],705-20*clamp(answer/1000),26,'#fff0a8');c.restore();}
   const age=Math.min(wrongAge(i),punchAge(i));heartBreak(i,age);
   if(age>=0&&age<780){c.save();c.globalAlpha=1-clamp((age-500)/280);rr(X[i]-40,969,80,28,12,'#782f24','#f1c491',2);text('−1 命',X[i],983,21,'#fff0d3');c.restore();}
  }
@@ -644,7 +650,7 @@ function loop(now){try{if(last===null)last=now;const dt=Math.max(0,now-last);las
   else if(phase==='reveal'&&t>=revealSpan()){if(result.clash)hostAudio?.effect('cancelEnergy');else if(result.target!==null)hostAudio?.effect('glove');change('gap',result.clash?'两队拳击抵消；其他伤害照常结算。':'答案箱已清场。');}
   else if(phase==='gap'&&t>=spans.gap){if(g.result)change('final','比赛结束。');else if(r.n===24)decision();else next();}
   else if(phase==='final'&&t>=spans.final)report();}
- if(!demo){syncFlow();syncDropSound();}draw();requestAnimationFrame(loop);}catch(error){fail(error);}}
+ if(!demo&&!paused){syncImpacts();syncFlow();syncDropSound();}draw();requestAnimationFrame(loop);}catch(error){fail(error);}}
 window.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;if(e.key==='Escape'&&!document.fullscreenElement){if(phase==='error'&&window.parent!==window){e.preventDefault();parent.postMessage({type:'team-close'},location.origin);}else if(demo){e.preventDefault();demoExit();}else togglePause();return;}if(demo)return;const i=keys.indexOf(e.key.toLowerCase());if(i<0)return;if(phase==='read'&&!paused){e.preventDefault();act(i);}});
 canvas.addEventListener('pointerdown',e=>{const b=canvas.getBoundingClientRect(), x=(e.clientX-b.left)*1920/b.width,y=(e.clientY-b.top)*1080/b.height;if(y>=420&&y<=620){const i=X.findIndex(cx=>Math.abs(cx-x)<=154);if(i!==-1)act(i);}});
 $('pause').onclick=$('floatPause').onclick=togglePause;$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('stage').requestFullscreen();}catch{$('status').textContent='当前预览不支持全屏，可在本地浏览器打开。';}};

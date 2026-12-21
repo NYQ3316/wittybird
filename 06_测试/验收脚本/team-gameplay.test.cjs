@@ -96,12 +96,12 @@ test('组队语音按题号选择并在退出时停止', () => {
   class FakeAudio { constructor(src){this.src=src;this.paused=true;this.handlers={};audios.push(this);} addEventListener(name,fn){(this.handlers[name]??=[]).push(fn);} play(){this.paused=false;return Promise.resolve();} pause(){this.paused=true;} removeAttribute(){this.src='';} load(){} }
   const parent={QUESTION_VOICE_IDS:new Set(['101001001'])};
   const ctx={window:{parent},Audio:FakeAudio,paused:false,hostAudio:null,voiceOn:true,setTimeout:()=>1,clearTimeout(){}};vm.runInNewContext(snippet+'\nthis.playVoice=playQuestionAudio;this.stopVoice=stopQuestionAudio;this.startTimer=startTimerAudio;this.stopTimer=stopTimerAudio;',ctx);
-  assert.match(source,/readMs=6000,grade=3/);let done=0;
+  assert.match(source,/readMs=7000,grade=3/);let done=0;
   ctx.playVoice(101001001,()=>done++);assert.match(audios[0].src,/Q101001001\.ogg$/);audios[0].handlers.error.forEach(fn=>fn());assert.match(audios[0].src,/fallback-answer\.ogg$/);assert.equal(done,0);audios[0].handlers.ended.forEach(fn=>fn());assert.equal(done,1);audios[0].handlers.ended.forEach(fn=>fn());assert.equal(done,1);
   ctx.playVoice(101001002);assert.equal(audios[0].paused,true);assert.match(audios[1].src,/fallback-answer\.ogg$/);
   ctx.startTimer();assert.equal(audios[2].loop,true);assert.equal(audios[2].volume,.75);ctx.stopTimer();ctx.startTimer(true);assert.equal(audios[3].volume,1);ctx.stopTimer();ctx.stopVoice();assert.ok(audios.every(a=>a.paused));
 });
-test('语音结束前可作答且六秒倒计时完整保留',()=>{
+test('语音结束前可作答且七秒倒计时完整保留',()=>{
   const snippet=source.match(/function startReadCountdown\(\)\{[\s\S]*?\n\}/)[0];
   let now=5000,starts=[];const r={n:25,inputs:[1000,null,3200,null]};
   const ctx={phase:'read',paused:false,voiceDonePending:false,t:4000,last:4000,r,performance:{now:()=>now},startTimerAudio:x=>starts.push(x)};
@@ -109,6 +109,20 @@ test('语音结束前可作答且六秒倒计时完整保留',()=>{
   assert.equal(ctx.t,0);assert.equal(ctx.last,5000);assert.deepEqual(Array.from(r.inputs),[-4000,null,-1800,null]);assert.deepEqual(starts,[true]);
   assert.match(source,/phase==='read'&&!voiceWaiting&&!voiceDonePending&&t>=readMs/);
   assert.match(source,/voiceWaiting\|\|at<readMs/);
+});
+test('撞击判定更新连对与错后鼓励，未作答不改变连对',()=>{
+  const game=rules.create(bank,3,()=>.2);
+  function hit(correct){const round=rules.prepare(game);round.options[0].correct=correct;assert.equal(rules.press(game,0,100),true);const event=rules.impact(game,0);assert.equal(rules.impact(game,0),null);rules.settle(game);return event;}
+  assert.equal(hit(true).combo,1);assert.equal(hit(true).combo,2);assert.equal(hit(false).combo,0);
+  const resumed=hit(true);assert.equal(resumed.combo,1);assert.equal(resumed.encouraged,true);
+  rules.prepare(game);rules.settle(game);assert.equal(game.players[0].combo,1);
+});
+test('起跳和能量离开均以撞击时刻为界',()=>{
+  const age=source.match(/function answerAge\(i\)\{[^\n]+/)[0];
+  const ctx={r:{inputs:[100,null]},phase:'read',readMs:7000,t:399,IMPACT_MS:300};
+  vm.runInNewContext(age+'\nthis.age=answerAge;',ctx);assert.equal(ctx.age(0),-1);ctx.t=400;assert.equal(ctx.age(0),0);ctx.phase='reveal';ctx.t=0;ctx.r.inputs[0]=6900;assert.equal(ctx.age(0),-200);
+  assert.match(source,/depart=at\+IMPACT_MS,seat=depart/);
+  assert.match(source,/if\(!demo&&!paused\)\{syncImpacts\(\)/);
 });
 test('四人对局初始化及重复输入限制', () => {
   const game = rules.create(bank, 3, () => .2), round = rules.prepare(game);
