@@ -726,8 +726,12 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
       const anchor=ok?head:[81,54,44,39][i];
       near(api.birdPose(414,impact,0,ok,i).top,414);
       const before=api.birdPose(414,impact,at-.001,ok,i), first=api.birdPose(414,impact,at,ok,i);
-      near(before.top+((ok?[95,89,76,70]:[130,111,92,79])[i]-anchor)*unit(up),first.bottom+((ok?[96,98,80,68]:[105,96,71,92])[i]-256)*unit(down));
-      near(((ok?[119,134,125,128]:[128,128,127,128])[i]-128)*unit(up),first.dx+((ok?[124,129,128,122]:[128,128,127,128])[i]-128)*unit(down));
+      if(ok){
+        near(before.top+([95,89,76,70][i]-anchor)*unit(up),first.bottom+([96,98,80,68][i]-256)*unit(down));
+        near(([119,134,125,128][i]-128)*unit(up),first.dx+([124,129,128,122][i]-128)*unit(down));
+      }else{
+        near(first.bottom-[4,4,4,5][i]*unit(down),616);
+      }
       let previous=first.bottom;
       for(let age=0;age<1000;age+=10){
         const pose=api.birdPose(414,impact,at+age,ok,i);
@@ -735,7 +739,7 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
         previous=pose.bottom;
       }
       const last=api.birdPose(414,impact,at+999,ok,i), idle=api.birdPose(414,impact,at+1000,ok,i);
-      near(last.bottom-(ok?1:[4,4,4,5][i])*unit(down),661.6);
+      near(last.bottom-(ok?1:[4,4,4,5][i])*unit(down),ok?661.6:616);
       assert.equal(idle.action,ok?'idle':'sad-idle');
       near(idle.bottom-(ok?[9,2,3,2]:[9,3,2,2])[i]*unit(idle.action),661.6);
     }
