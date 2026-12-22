@@ -477,7 +477,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/page-05-ready.js?v=1.156"></script>
 <script src="./ui/game-audio.js?v=1.166"></script>
 <script src="./ui/page06-selection.js?v=1.154"></script>
-<script src="./ui/bird-sequences.js?v=1.164"></script>
+<script src="./ui/bird-sequences.js?v=1.167"></script>
 <script src="./ui/page07-streak.js?v=1.161"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.165"></script>
 <script>
@@ -1751,7 +1751,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.166',         // 修正对局音乐并移除新题音效
+  VERSION: '1.167',         // 首题前自动补载失败动作帧
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2791,7 +2791,7 @@ const Lobby = {
   startTeam() {
     this.page = 'team';
     this.screen.dataset.phase = 'team';
-    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.166" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.167" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
     this.screen.querySelector('iframe').focus();
   },
 

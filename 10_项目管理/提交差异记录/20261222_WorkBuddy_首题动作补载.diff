@@ -1,0 +1,117 @@
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index e2b290920bfa7949f404bddad01fd04b9d9a1bd8..9c5b5744da5a2243769a3c202dc5aaaf0968f978 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -477,7 +477,7 @@ body.touch.portrait #rotateHint{display:flex}
+ <script src="./ui/page-05-ready.js?v=1.156"></script>
+ <script src="./ui/game-audio.js?v=1.166"></script>
+ <script src="./ui/page06-selection.js?v=1.154"></script>
+-<script src="./ui/bird-sequences.js?v=1.164"></script>
++<script src="./ui/bird-sequences.js?v=1.167"></script>
+ <script src="./ui/page07-streak.js?v=1.161"></script>
+ <script src="./assets/shared/audio/questions/voice-index.js?v=1.165"></script>
+ <script>
+@@ -1751,7 +1751,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.166',         // 修正对局音乐并移除新题音效
++  VERSION: '1.167',         // 首题前自动补载失败动作帧
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -2791,7 +2791,7 @@ const Lobby = {
+   startTeam() {
+     this.page = 'team';
+     this.screen.dataset.phase = 'team';
+-    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.166" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
++    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.167" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+     this.screen.querySelector('iframe').focus();
+   },
+ 
+diff --git "a/03_\344\273\243\347\240\201/src/ui/bird-sequences.js" "b/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
+index 336a43793f4d1b4f70035b05254dd65ddf783928..3c2355373b1e56640cd0f07aebc6e54e827628c6 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
+@@ -39,22 +39,30 @@ const BirdSequences = (() => {
+     const urls = [...new Set(roleNames.slice(0,count).flatMap((_, playerIndex) =>
+       actions.flatMap(name => Array.from({length: spec(name, playerIndex).count}, (_, index) => path(name, index, playerIndex)))))];
+     const promise = (async () => {
+-      let next = 0;
++      let next = 0, retries = 0;
+       const errors = [];
+       async function worker() {
+         while (next < urls.length) {
+           const url = urls[next++];
+           if (cache.has(url)) continue;
+-          try {
+-            const image = await new Promise((resolve, reject) => {
+-              const img = new Image();
+-              const timer = setTimeout(() => { img.onload = img.onerror = null; reject(new Error(`${url}（超时）`)); }, 20000);
+-              img.onload = () => { clearTimeout(timer); resolve(img); };
+-              img.onerror = () => { clearTimeout(timer); reject(new Error(url)); };
+-              img.src = url;
+-            });
+-            cache.set(url, image);
+-          } catch (error) { errors.push(error.message); }
++          // 只补失败帧，复用原有并发上限；整组断网时限制补发总量。
++          for (let attempt = 0; attempt <= 2; attempt++) {
++            try {
++              const image = await new Promise((resolve, reject) => {
++                const img = new Image();
++                const timer = setTimeout(() => { img.onload = img.onerror = null; reject(new Error(`${url}（超时）`)); }, attempt ? 6000 : 20000);
++                img.onload = () => { clearTimeout(timer); resolve(img); };
++                img.onerror = () => { clearTimeout(timer); reject(new Error(url)); };
++                img.src = url;
++              });
++              cache.set(url, image);
++              break;
++            } catch (error) {
++              if (attempt === 2 || retries >= 32) { errors.push(error.message); break; }
++              retries++;
++              await new Promise(resolve => setTimeout(resolve, 200 * (attempt + 1)));
++            }
++          }
+         }
+       }
+       await Promise.all(Array.from({length: 8}, () => worker()));
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index 744c816e3317946e601e0cd3df67399b387574dc..838de494554f91202b3c0e1f9fc126574a50db39 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -6,6 +6,22 @@ const fs = require('node:fs');
+ const path = require('node:path');
+ const vm = require('node:vm');
+ const runInNewContext = vm.runInNewContext;
++test('首题前单帧瞬断只补失败帧，持续失败不误报就绪', async()=>{
++  const js=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/bird-sequences.js'),'utf8');
++  for(const persistent of [false,true]) {
++    const counts=new Map(),target='assets/characters/naonao-sequences/success-up/frame_0000.png';
++    class Image {set src(url){
++      const n=(counts.get(url)||0)+1; counts.set(url,n);
++      setImmediate(()=>url===target && (persistent||n===1)?this.onerror():this.onload());
++    }}
++    const birds=runInNewContext(js+'\n;BirdSequences',{Image,setTimeout,clearTimeout});
++    await birds.loadOpening(1);
++    if(persistent) await assert.rejects(birds.loadPlayers(1),/success-up/);
++    else await birds.loadPlayers(1);
++    assert.equal(counts.get(target),persistent?3:2);
++    for(const [url,n] of counts) if(url!==target) assert.equal(n,1,url);
++  }
++});
+ vm.runInNewContext = (code, context = {}, ...args) => runInNewContext(code, {GameAudio:{effect(){},track(){},pause(){},resume(){},leave(){}}, Page07Streak:{load:async()=>{},reset(){},nextRound(){},answer(){},extraHold(){return 0},endAt(){return 0},clear(){},frame(){return null},drawSeat(){},finish(){}}, ...context}, ...args);
+ const source = fs.readFileSync(path.resolve(__dirname, '../../03_代码/src/index.html'), 'utf8').replace(/\r\n/g,'\n');
+ 
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs"
+index 25dbce0b24e10ccf82cbb050b15acf4c8f2d01fc..d2209f9904d2ba7ac8013cf552eb2e5536f2c337 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs"
+@@ -107,7 +107,7 @@ test('登场跳入待机时从待机首帧开始循环', () => {
+ 
+ test('共享缓存、失败重试、并发上限和 24fps 定格与循环', async () => {
+   const fail='assets/characters/naonao-sequences/idle/frame_0000.png';
+-  const h=harness(fail);await assert.rejects(h.api.load(),/idle\/frame_0000/);await h.api.load();
++  const h=harness(fail);await h.api.load();await h.api.load(); // 单帧瞬断在首次调用内恢复，第二次命中缓存
+   assert.equal(h.attempts.get(fail),2);assert.ok(h.max()<=8);
+   for(const [url,n] of h.attempts)if(url!==fail)assert.equal(n,1,url);
+   for(const [i,role] of roles.entries())for(const [name,counts] of Object.entries(specs)){

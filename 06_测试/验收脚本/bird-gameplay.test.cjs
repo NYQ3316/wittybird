@@ -6,6 +6,22 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const runInNewContext = vm.runInNewContext;
+test('首题前单帧瞬断只补失败帧，持续失败不误报就绪', async()=>{
+  const js=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/bird-sequences.js'),'utf8');
+  for(const persistent of [false,true]) {
+    const counts=new Map(),target='assets/characters/naonao-sequences/success-up/frame_0000.png';
+    class Image {set src(url){
+      const n=(counts.get(url)||0)+1; counts.set(url,n);
+      setImmediate(()=>url===target && (persistent||n===1)?this.onerror():this.onload());
+    }}
+    const birds=runInNewContext(js+'\n;BirdSequences',{Image,setTimeout,clearTimeout});
+    await birds.loadOpening(1);
+    if(persistent) await assert.rejects(birds.loadPlayers(1),/success-up/);
+    else await birds.loadPlayers(1);
+    assert.equal(counts.get(target),persistent?3:2);
+    for(const [url,n] of counts) if(url!==target) assert.equal(n,1,url);
+  }
+});
 vm.runInNewContext = (code, context = {}, ...args) => runInNewContext(code, {GameAudio:{effect(){},track(){},pause(){},resume(){},leave(){}}, Page07Streak:{load:async()=>{},reset(){},nextRound(){},answer(){},extraHold(){return 0},endAt(){return 0},clear(){},frame(){return null},drawSeat(){},finish(){}}, ...context}, ...args);
 const source = fs.readFileSync(path.resolve(__dirname, '../../03_代码/src/index.html'), 'utf8').replace(/\r\n/g,'\n');
 
