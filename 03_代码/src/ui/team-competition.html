@@ -645,7 +645,7 @@ function loop(now){try{if(last===null)last=now;const dt=Math.max(0,now-last);las
  if(demo)demoFrame(document.hidden?0:dt);
  else if(!paused){t+=dt;
   if(phase==='entry'&&t>=spans.entry)next();
-  else if(phase==='slide'&&t>=spans.slide){hostAudio?.effect('question');change('read','题目已公布。现在可以撞箱。');playQuestionAudio(r.id,startReadCountdown);}
+  else if(phase==='slide'&&t>=spans.slide){change('read','题目已公布。现在可以撞箱。');playQuestionAudio(r.id,startReadCountdown);}
   else if(phase==='read'&&!voiceWaiting&&!voiceDonePending&&t>=readMs)reveal();
   else if(phase==='reveal'&&t>=revealSpan()){if(result.clash)hostAudio?.effect('cancelEnergy');else if(result.target!==null)hostAudio?.effect('glove');change('gap',result.clash?'两队拳击抵消；其他伤害照常结算。':'答案箱已清场。');}
   else if(phase==='gap'&&t>=spans.gap){if(g.result)change('final','比赛结束。');else if(r.n===24)decision();else next();}

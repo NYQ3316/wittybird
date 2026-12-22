@@ -475,7 +475,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./assets/ui/lobby-v11/assembly.js?v=1.156"></script>
 <script src="./ui/lake-lobby.js?v=1.156"></script>
 <script src="./ui/page-05-ready.js?v=1.156"></script>
-<script src="./ui/game-audio.js?v=1.160"></script>
+<script src="./ui/game-audio.js?v=1.166"></script>
 <script src="./ui/page06-selection.js?v=1.154"></script>
 <script src="./ui/bird-sequences.js?v=1.164"></script>
 <script src="./ui/page07-streak.js?v=1.161"></script>
@@ -1751,7 +1751,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.165',         // 飞书 r4214 与多题共音
+  VERSION: '1.166',         // 修正对局音乐并移除新题音效
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2791,7 +2791,7 @@ const Lobby = {
   startTeam() {
     this.page = 'team';
     this.screen.dataset.phase = 'team';
-    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.165" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.166" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
     this.screen.querySelector('iframe').focus();
   },
 
@@ -3816,11 +3816,8 @@ const Game = {
     Wonder.clear();
     Page07Streak.nextRound(this.P);
     this.stopQuestionVoice();
-    // 编排 V1.0：换题清除收题挂签与开题音乐残留（合匣态画面由 beginQuestionReveal 恢复）
-    // 注意：closeCueShown 在此不清除——S16 播放期间 state 仍为 SETTLE，重置会让 tick 立即重入挂签链跳题；
-    // 它由 beginQuestionReveal（下一题真正开始）复位。
+    // 换题清除上一题音效引用；收题状态在下一题真正揭示时复位。
     this.s17Audio = null; // 收题音效自然播放完毕，暂停和离局由 GameAudio 管理。
-    if (this.s16Audio) { try { this.s16Audio.pause(); } catch (_) {} this.s16Audio = null; }
     $('quizCue').hidden = true;
     if (this.round >= this.rounds) return this.finish();
     const c = this.counts[this.round];
@@ -4094,28 +4091,14 @@ const Game = {
       return;
     }
     if (isLevel || isOpening) $('quizWindow').style.visibility = 'hidden';
-    // ---- 普通轮：题目准备（题板合上，播放开题音乐 S16）→ 播完进入题目开始 ----
+    // 普通轮不再等待开题音效，直接开始展示下一题。
     if (!isLevel && !isOpening) {
-      this.clearIntro();                 // 顺手清掉上一关可能残留的卡 / 暗场 / 题干淡出
-      this.sceneIndex = targetScene;     // 同一关内不会变
-      // 编排 V1.0：题目准备阶段题板保持合上（上一题的合匣态延续显示），S16 播完才开始下抽
+      this.clearIntro();
+      this.sceneIndex = targetScene;
       $('quizPaper').style.backgroundImage = "url('assets/shared/ui/question/v21-crate-closed.png')";
       $('qStem').style.visibility = 'hidden';
       $('timeTrack').style.visibility = 'hidden';
-      if (this.s16Audio) { try { this.s16Audio.pause(); } catch (_) {} this.s16Audio = null; }
-      const s16 = new Audio('assets/shared/audio/page07-v16-S16-New-Question-Single.ogg');
-      this.s16Audio = s16;
-      let s16Done = false;
-      const afterS16 = () => {
-        if (s16Done || this.s16Audio !== s16) return;
-        s16Done = true;
-        try { s16.pause(); } catch (_) {}
-        this.beginQuestionReveal();
-      };
-      s16.addEventListener('ended', afterS16, {once:true});
-      s16.addEventListener('error', afterS16, {once:true});
-      this.gameTimeout(afterS16, 5000);   // 兜底：素材异常时不卡题
-      s16.play().catch(afterS16);
+      this.beginQuestionReveal();
       return;
     }
 

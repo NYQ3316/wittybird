@@ -2,8 +2,8 @@
 // 正式音频统一管理；音乐跨页面保持，事件音允许多人并发。
 window.GameAudio = (() => {
   const root = 'assets/shared/audio/';
-  const tracks = {lobby:'B01.ogg', entry:'B02-Entry.ogg', quiz:'B03-Quiz-Bed-Loop.ogg', result:'B04-Celebration.ogg'};
-  const sounds = {move:'S01-Move.ogg', confirm:'S02-Confirm.ogg', back:'S03-Back.ogg', ready:'S04-Ready.ogg', timeup:'S05-TimeUp.ogg', champion:'S06-Champion.ogg', score:'S07-Score.ogg', correct:'S08-Correct.ogg', incorrect:'S09-Incorrect.ogg', miss:'S10-Miss.ogg', cancelEnergy:'S11-CancelEnergy.ogg', collect:'S12-Collect.ogg', glove:'S14-Glove.ogg', revive:'S15-Revive.ogg', question:'page07-v16-S16-New-Question-Single.ogg', noCorrect:'page07-v16-S19-Answer-Timeout.ogg', closeTimeout:'page07-v16-S17-No-Correct-Answer.ogg', closePerfect:'page07-v16-S18-Perfect-Answer.ogg', countdown:'S20-Countdown-3s.ogg'};
+  const tracks = {lobby:'B01.ogg', entry:'B02-Entry.ogg', quiz:'B03-Quiz-Bed-Loop.ogg?v=1.166', result:'B04-Celebration.ogg'};
+  const sounds = {move:'S01-Move.ogg', confirm:'S02-Confirm.ogg', back:'S03-Back.ogg', ready:'S04-Ready.ogg', timeup:'S05-TimeUp.ogg', champion:'S06-Champion.ogg', score:'S07-Score.ogg', correct:'S08-Correct.ogg', incorrect:'S09-Incorrect.ogg', miss:'S10-Miss.ogg', cancelEnergy:'S11-CancelEnergy.ogg', collect:'S12-Collect.ogg', glove:'S14-Glove.ogg', revive:'S15-Revive.ogg', noCorrect:'page07-v16-S19-Answer-Timeout.ogg', closeTimeout:'page07-v16-S17-No-Correct-Answer.ogg', closePerfect:'page07-v16-S18-Perfect-Answer.ogg', countdown:'S20-Countdown-3s.ogg'};
   let music = null, mode = null, paused = false, generation = 0, flow = null, flowUsers = 0, voiceActive = false;
   function musicVolume(name) { return (name === 'quiz' ? .12 : .22) * (voiceActive ? .35 : 1); }
   function voice(on) { voiceActive = !!on; if (music && mode) music.volume = musicVolume(mode); }
@@ -30,7 +30,7 @@ window.GameAudio = (() => {
     const el = new Audio(root + sounds[name]);
     const overlap = [...active].filter(other => other._gameAudioName === name).length;
     el._gameAudioName = name;
-    el.volume = (name === 'question' ? .23 : .55) / Math.sqrt(overlap + 1);
+    el.volume = .55 / Math.sqrt(overlap + 1);
     const discard = () => active.delete(el);
     const fail = () => { el._gameAudioFailed = true; discard(); };
     if (!paused) active.add(el);
@@ -66,7 +66,13 @@ window.GameAudio = (() => {
   function discardEffects() { for (const el of active) { el.pause(); try { el.currentTime = 0; } catch (_) {} } active.clear(); if (flow) flow.pause(); flow = null; flowUsers = 0; }
   function stop() { generation++; clearFades(); if (music) { music.pause(); music.currentTime = 0; } music = null; mode = null; voiceActive = false; discardEffects(); }
   function pause() { paused = true; clearFades(); if (music) music.pause(); if (flow) flow.pause(); for (const el of active) el.pause(); }
-  function resume() { paused = false; if (music && !music.ended) play(music); if (flow) play(flow); for (const el of active) play(el); }
+  function resume() {
+    paused = false;
+    const current = music, ticket = generation;
+    if (current && mode === 'entry' && current.ended) track('quiz');
+    else if (current && !current.ended) play(current, mode === 'entry' ? () => { if (ticket === generation && music === current && mode === 'entry') track('quiz'); } : undefined);
+    if (flow) play(flow); for (const el of active) play(el);
+  }
   function leave() { discardEffects(); clearFades(); paused = false; voice(false); }
   return {effect, stopEffect, track, stop, pause, resume, leave, beginFlow, endFlow, voice};
 })();
