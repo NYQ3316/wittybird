@@ -69,6 +69,11 @@ jobs:
       - name: 校验正式题库并构建单 HTML
         run: npm run bank:build -- --output .pages-site/index.html --summary .pages-site/workbench/bank-summary.json --publish-images
 
+      - name: 发布脚本回归与提交标识
+        run: |
+          python3 -B 08_工具脚本/test_release.py
+          printf '%s\n' "$GITHUB_SHA" > .pages-site/release-sha.txt
+
       - name: 设置本次产物名称
         id: artifact
         # 重跑整个工作流时换名称；仅重跑部署时沿用构建任务的输出。

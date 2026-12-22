@@ -1,0 +1,218 @@
+diff --git a/.github/workflows/deploy-pages.yml b/.github/workflows/deploy-pages.yml
+index b1e0fbb1413bea4b90e587a410a6f4ad84275795..c54ddcc729bfeeaf48d5a8a0710482bba3495383 100644
+--- a/.github/workflows/deploy-pages.yml
++++ b/.github/workflows/deploy-pages.yml
+@@ -69,6 +69,11 @@ jobs:
+       - name: 校验正式题库并构建单 HTML
+         run: npm run bank:build -- --output .pages-site/index.html --summary .pages-site/workbench/bank-summary.json --publish-images
+ 
++      - name: 发布脚本回归与提交标识
++        run: |
++          python3 -B 08_工具脚本/test_release.py
++          printf '%s\n' "$GITHUB_SHA" > .pages-site/release-sha.txt
++
+       - name: 设置本次产物名称
+         id: artifact
+         # 重跑整个工作流时换名称；仅重跑部署时沿用构建任务的输出。
+diff --git "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/release.py" "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/release.py"
+new file mode 100644
+index 0000000000000000000000000000000000000000..2ab73bef1ff507a23a64c2b2cfde2931fa793825
+--- /dev/null
++++ "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/release.py"
+@@ -0,0 +1,138 @@
++"""正式 Web 发布：默认只预检；审核清单后 --apply；--verify SHA 仅复核。"""
++import argparse, datetime, hashlib, json, os, re, shutil, subprocess, sys, time
++from pathlib import Path
++from urllib.request import Request, urlopen
++from urllib.error import HTTPError, URLError
++
++ROOT = Path(__file__).resolve().parents[1]
++ENTRY = '03_代码/src/index.html'
++SITE = 'https://nyq3316.github.io/wittybird/'
++API = 'https://api.github.com/repos/NYQ3316/wittybird/actions/workflows/deploy-pages.yml/runs'
++
++
++def git(*args):
++    return subprocess.check_output(['git', '--literal-pathspecs', *args])
++
++
++def scope(actual, allowed):
++    if not allowed or actual != allowed:
++        raise ValueError(f'清单不一致，额外 {sorted(actual-allowed)[:8]}，缺少 {sorted(allowed-actual)[:8]}')
++
++
++def version(text):
++    return re.search(r'''\bVERSION:\s*['"]([0-9]+\.[0-9]+)['"]''', text)[1]
++
++
++def check_version(old, new, changed):
++    v = version(new)
++    if changed and tuple(map(int,v.split('.'))) <= tuple(map(int,version(old).split('.'))):
++        raise ValueError('入口改动须递增版本')
++    frames = re.findall(r'''team-competition\.html\?v=([^"'&\s]+)''',new)
++    if not frames or set(frames) != {v}:
++        raise ValueError('组队 iframe 缓存版本缺失或不一致')
++    return v
++
++
++def snapshot(allowed):
++    if git('diff','--cached','--name-only','-z'):
++        raise ValueError('暂存区非空，保留现场')
++    changes = git('status','--porcelain=v1','-z','--no-renames','-uall').decode().split('\0')
++    scope({item[3:] for item in changes if item},allowed)
++    result = {}
++    for key in allowed:
++        f = Path(key)
++        if f.is_absolute() or '..' in f.parts or f.resolve() != ROOT/f or f.is_symlink():
++            raise ValueError('路径不合法：'+key)
++        result[key] = hashlib.sha256(f.read_bytes()).digest() if f.exists() else None
++    return result
++
++
++def tests():
++    npm = shutil.which('npm.cmd' if os.name=='nt' else 'npm')
++    commands = [[sys.executable,'-B','08_工具脚本/test_release.py']]
++    commands += [[npm,'run',name+':test'] for name in ('assets','bird','audio','team','review','bank')]
++    commands += [[sys.executable,'-B','06_测试/验收脚本/inventory-test.py'],[npm,'run','bank:validate']]
++    for cmd in commands:
++        run = subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
++        if run.returncode:
++            print(run.stdout.decode('utf8','replace')[-3200:]);run.check_returncode()
++        print('通过',cmd[-1],flush=True)
++
++
++def get(url):
++    with urlopen(Request(url,headers={'Cache-Control':'no-cache'}),timeout=25) as r:
++        return r.read().decode()
++
++
++def verify(sha,v):
++    deadline = time.monotonic()+900
++    state = '等待 main 发布任务'
++    while time.monotonic()<deadline:
++        nonce = str(time.time_ns())
++        try:
++            runs = json.loads(get(f'{API}?head_sha={sha}&branch=main&event=push&_={nonce}'))['workflow_runs']
++            run = next((r for r in runs if r['head_sha']==sha and r['head_branch']=='main' and r['event']=='push'),None)
++            if run:
++                state = run['status']
++                if state=='completed':
++                    if run['conclusion']!='success':
++                        raise RuntimeError('发布失败：'+str(run['conclusion'])+' '+run['html_url'])
++                    state = '等待站点更新'
++                    if get(SITE+'release-sha.txt?v='+nonce).strip()==sha and version(get(SITE+'?v='+nonce))==v:
++                        print('已上线',sha,v,SITE);return
++        except HTTPError as exc:
++            if exc.code not in (404,429,500,502,503,504): raise
++            state=str(exc)
++        except (URLError,TimeoutError) as exc:
++            state=str(exc)
++        time.sleep(20)
++    raise TimeoutError('未确认上线：'+state)
++
++
++def main():
++    os.chdir(ROOT)
++    parser=argparse.ArgumentParser(description=__doc__)
++    mode=parser.add_mutually_exclusive_group()
++    mode.add_argument('--apply',action='store_true');mode.add_argument('--verify')
++    parser.add_argument('--name');parser.add_argument('--message')
++    report=parser.add_mutually_exclusive_group()
++    report.add_argument('--luna',help='调用次数:返工次数:采用模块');report.add_argument('--exception',help='未调用原因')
++    parser.add_argument('paths',nargs='*');args=parser.parse_args()
++    if args.verify:
++        if not re.fullmatch('[a-f0-9]{40}',args.verify): parser.error('请传完整提交 SHA')
++        return verify(args.verify,version(git('show',args.verify+':'+ENTRY).decode()))
++    if not re.fullmatch(r'[\w-]{1,60}',args.name or '') or not (args.message or '').strip(): parser.error('需简述和提交说明')
++    if not (re.fullmatch(r'[1-9]\d*:\d+:\S.*',args.luna or '') or (args.exception or '').strip()): parser.error('缺 Luna 记录或例外原因')
++    if git('branch','--show-current').strip() not in (b'',b'main'): raise ValueError('只允许 main 或隔离 HEAD')
++    if git('remote','get-url','--push','--all','origin').decode().splitlines()!=['https://github.com/NYQ3316/wittybird.git']: raise ValueError('非指定发布地址')
++    base=git('rev-parse','HEAD').decode().strip()
++    if git('ls-remote','origin','refs/heads/main').decode().split()[0]!=base: raise ValueError('请先同步主线')
++    allowed=set(args.paths);before=snapshot(allowed)
++    v=check_version(git('show','HEAD:'+ENTRY).decode(),Path(ENTRY).read_text('utf8'),ENTRY in allowed)
++    record=Path('10_项目管理/提交差异记录')/f'{datetime.date.today():%Y%m%d}_WorkBuddy_{args.name}.diff'
++    if record.exists() or record.resolve()!=ROOT/record: raise ValueError('归档冲突')
++    tests()
++    if before!=snapshot(allowed) or git('rev-parse','HEAD').decode().strip()!=base: raise ValueError('测试期间变更，请重新审核')
++    print('预检通过',v,sorted(allowed),flush=True)
++    if not args.apply: return
++    # 严格按文件暂存，基于索引生成差异，包含新增文件，不包含归档自身。
++    git('add','--',*sorted(allowed));git('diff','--cached','--check')
++    scope(set(git('diff','--cached','--name-only','--no-renames','-z').decode().split('\0'))-{''},allowed)
++    if git('diff','--name-only','-z') or before != {k: hashlib.sha256(Path(k).read_bytes()).digest() if Path(k).exists() else None for k in allowed}:
++        raise ValueError('暂存期间文件发生变化，保留现场')
++    delta=git('diff','--cached','--no-renames','--full-index')
++    with record.open('xb') as f: f.write(delta)
++    git('add','--',record.as_posix())
++    scope(set(git('diff','--cached','--name-only','--no-renames','-z').decode().split('\0'))-{''},allowed|{record.as_posix()})
++    tree=git('write-tree').strip()
++    note='Luna: '+args.luna if args.luna else 'Luna-Exception: '+args.exception
++    git('commit','-m',args.message,'-m',note)
++    sha=git('rev-parse','HEAD').decode().strip()
++    if git('rev-parse','HEAD^{tree}').strip()!=tree or git('rev-parse','HEAD^').decode().strip()!=base: raise ValueError('提交内容变化，停止推送')
++    print('已提交',sha,flush=True)
++    git('push','origin',sha+':refs/heads/main')
++    print('已推送，核验 Actions 与站点',flush=True);verify(sha,v)
++
++
++if __name__=='__main__':
++    main()
+diff --git "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/test_release.py" "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/test_release.py"
+new file mode 100644
+index 0000000000000000000000000000000000000000..e06801d902f4dd04950527f5b6420ae877375243
+--- /dev/null
++++ "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/test_release.py"
+@@ -0,0 +1,40 @@
++import unittest
++from unittest.mock import patch
++import json
++import release
++
++
++def page(v, iframe=True, cache=None):
++    frame = f'<iframe src="./ui/team-competition.html?v={cache or v}"></iframe>' if iframe else ''
++    return f"VERSION: '{v}'," + frame
++
++
++class ReleaseTests(unittest.TestCase):
++    def test_version(self):
++        old = page('1.165')
++        for bad in [old,page('1.164'),page('1.166',False),page('1.166',True,'1.165')]:
++            self.assertRaises(ValueError,release.check_version,old,bad,True)
++        release.check_version(old,page('1.166'),True)
++        release.check_version(old,old,False)
++
++    def test_scope(self):
++        release.scope({'a','b'},{'a','b'})
++        for actual,allowed in [({'a','c'},{'a','b'}),(set(),{'a'}),({'a'},set()),(set(),set())]:
++            self.assertRaises(ValueError,release.scope,actual,allowed)
++
++    @patch('release.time.sleep')
++    @patch('release.get')
++    @patch('builtins.print')
++    def test_verify(self,output,get,wait):
++        sha='a'*40
++        run=dict(head_sha=sha,head_branch='main',event='push',status='completed',conclusion='success',html_url='test')
++        data=json.dumps({'workflow_runs':[run]})
++        # 站点旧提交或旧版本都不能提前判成功。
++        get.side_effect=[data,'b'*40,data,sha,page('1.164'),data,sha,page('1.165')]
++        release.verify(sha,'1.165');self.assertEqual(wait.call_count,2)
++        run['conclusion']='failure';get.side_effect=[json.dumps({'workflow_runs':[run]})]
++        self.assertRaises(RuntimeError,release.verify,sha,'1.165')
++
++
++if __name__=='__main__':
++    unittest.main()
+diff --git a/package.json b/package.json
+index 6471a2d19dd917a6890ea11c0e5d8892ce6510eb..db44f4578b39f2fde8f650243888d02ca6aa986d 100644
+--- a/package.json
++++ b/package.json
+@@ -3,6 +3,7 @@
+   "version": "1.0.0",
+   "private": true,
+   "scripts": {
++    "release": "python -B 08_工具脚本/release.py",
+     "audio:test": "node --test 06_测试/验收脚本/game-audio.test.cjs",
+     "team:test": "node --test 06_测试/验收脚本/team-gameplay.test.cjs",
+     "review:test": "node --test 06_测试/验收脚本/review-store.test.cjs",
