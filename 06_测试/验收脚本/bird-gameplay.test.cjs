@@ -545,7 +545,16 @@ test('知识抢答正确位置全部撞击后等待，新的作答重置，重�
   h.setNow(12500);g.onJump(1,12500);assert.equal(g.answerWaitUntil,14000);
   h.setNow(14000);g.onJump(1,14000);assert.equal(g.state,'SETTLE');
 });
-test('知识抢答原倒计时优先且全错轮不启动等待',()=>{
+test('知识抢答双人全错，最后一箱撞完才开启两秒收题',()=>{
+  const h=create(),g=h.game;g.P=2;g.gameMode=1;g.dropStart=10000;g.correctPos=[];
+  g.blocks=g.blocks.slice(0,2);g.blocks.forEach(b=>b.isCorrect=false);
+  g.onJump(0,10000);h.setNow(10300);h.timers[0].fn();
+  assert.equal(g.answerWaitUntil,undefined);
+  h.setNow(11000);g.onJump(1,11000);assert.equal(g.answerWaitUntil,undefined);
+  h.setNow(11300);h.timers[1].fn();assert.equal(g.answerWaitUntil,13300);
+  h.setNow(13300);g.onJump(1,13300);assert.equal(g.state,'SETTLE');
+});
+test('知识抢答原倒计时优先且全错轮未撞齐不启动等待',()=>{
   const h=create(),g=h.game;g.gameMode=1;g.dropStart=10000;g.correctPos=[];
   h.setNow(15000);g.onJump(1,15000);h.setNow(15300);h.timers[0].fn();
   assert.equal(g.answerWaitUntil,undefined);assert.equal(g.state,'DROP');
