@@ -381,15 +381,15 @@ test('读题完整下载后展示，失败超时及旧题回调安全处理',asy
   class AudioMock { constructor(){this.events={};this.paused=true;this.plays=0;audios.push(this)} addEventListener(n,f){this.events[n]=f} play(){this.plays++;this.paused=false;return Promise.resolve()} pause(){this.paused=true} removeAttribute(){this.src=''} load(){} }
   const el=()=>({style:{},classList:{add(){},remove(){}},offsetWidth:1});
   let ticks=0;
-  const context={window:{QUESTION_VOICE_IDS:new Set(['101001001','201001001'])},CFG:cfg,QUIZ_MODE:1,Lobby:{config:()=>({voice:true})},GameAudio:{voice(){},effect(){}},Audio:AudioMock,AbortController,URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}},fetch:(url)=>new Promise((resolve,reject)=>requests.push({url,resolve,reject})),setTimeout:fn=>(timeouts.push(fn),timeouts.length),clearTimeout(){},$:id=>nodes[id]||=el(),matchMedia:()=>({matches:false}),Sfx:{startTimerLoop(){ticks++}}};
+  const context={window:{questionVoiceFile:id=>['101001001','201001001'].includes(String(id))?'V87c350a348216ed19b5d8c09.ogg':'fallback-answer.ogg'},CFG:cfg,QUIZ_MODE:1,Lobby:{config:()=>({voice:true})},GameAudio:{voice(){},effect(){}},Audio:AudioMock,AbortController,URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}},fetch:(url)=>new Promise((resolve,reject)=>requests.push({url,resolve,reject})),setTimeout:fn=>(timeouts.push(fn),timeouts.length),clearTimeout(){},$:id=>nodes[id]||=el(),matchMedia:()=>({matches:false}),Sfx:{startTimerLoop(){ticks++}}};
   const methods=vm.runInNewContext(`({${method('prepareQuestionVoice')},${method('stopQuestionVoice')},${method('finishQuestionVoice')},${method('startQuestionCountdown')},${method('beginQuestionReveal')}})`,context);
   const timers=[],g={...methods,q:{id:101001001},blocks:[{el:el()}],P:1,clearGameTimer(){},gameTimeout(fn){timers.push(fn)},gameNow:()=>42};
-  g.prepareQuestionVoice();assert.equal(requests[0].url,'assets/shared/audio/questions/Q101001001.ogg');g.beginQuestionReveal();
+  g.prepareQuestionVoice();assert.equal(requests[0].url,'assets/shared/audio/questions/V87c350a348216ed19b5d8c09.ogg');g.beginQuestionReveal();
   assert.equal(nodes.quizWindow.style.visibility,'hidden');assert.equal(g.blocks[0].el.style.visibility,'hidden');assert.equal(timers.length,0);
   requests[0].resolve({ok:true,blob:async()=>({})});await new Promise(resolve=>setImmediate(resolve));
   assert.equal(g.voiceReady,false);audios[0].events.canplaythrough();assert.equal(g.voiceReady,'ready');assert.equal(g.blocks[0].el.style.visibility,'');assert.equal(audios[0].plays,1);assert.equal(ticks,0);
   timers.shift()();assert.equal(g.state,'DROP');assert.equal(g.dropStart,null);assert.equal(ticks,0);g.paused=true;audios[0].events.ended();assert.equal(g.dropStart,null);assert.equal(g.voiceCountdownPending,true);g.paused=false;g.startQuestionCountdown();assert.equal(g.dropStart,42);assert.equal(ticks,1);audios[0].events.ended();assert.equal(ticks,1);
-  g.stopQuestionVoice();g.q.id=201001001;g.prepareQuestionVoice();assert.equal(requests[1].url,'assets/shared/audio/questions/Q201001001.ogg');g.beginQuestionReveal();g.paused=true;timeouts[1]();assert.equal(g.voiceReady,'failed');assert.equal(g.voiceRevealPending,true);g.paused=false;g.beginQuestionReveal();assert.equal(audios[1].plays,0);
+  g.stopQuestionVoice();g.q.id=201001001;g.prepareQuestionVoice();assert.equal(requests[1].url,'assets/shared/audio/questions/V87c350a348216ed19b5d8c09.ogg');g.beginQuestionReveal();g.paused=true;timeouts[1]();assert.equal(g.voiceReady,'failed');assert.equal(g.voiceRevealPending,true);g.paused=false;g.beginQuestionReveal();assert.equal(audios[1].plays,0);
   g.stopQuestionVoice();g.q.id=101001001;g.prepareQuestionVoice();g.beginQuestionReveal();const old=audios[2];g.stopQuestionVoice();old.events.canplaythrough();assert.equal(g.voiceRevealPending,false);
   cfg.QUESTION_VOICE=false;g.prepareQuestionVoice();assert.equal(requests.length,3);g.beginQuestionReveal();assert.equal(g.voiceRevealPending,false);
   g.stopQuestionVoice();cfg.QUESTION_VOICE=true;g.q.id=101009999;
@@ -406,11 +406,21 @@ test('已收录的题号语音清单与实际资源一致',()=>{
   // 仍严格核对清单与 OGG 文件；正式题库暂允许缺录音，覆盖差异只报告、不阻断发布。
   const dir=path.resolve(__dirname,'../../03_代码/src/assets/shared/audio/questions');
   const window={};vm.runInNewContext(fs.readFileSync(path.join(dir,'voice-index.js'),'utf8'),{window});
-  const ids=[...window.QUESTION_VOICE_IDS].sort();
-  const files=fs.readdirSync(dir).filter(n=>/^Q\d{9}\.ogg$/.test(n)).map(n=>n.slice(1,-4)).sort();
   const bank=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../04_配置/游戏配置/question-bank.json'),'utf8'));
-  assert.deepEqual(ids,files);
-  const missing=bank.questions.filter(q=>!window.QUESTION_VOICE_IDS.has(String(q.id))).length;
+  const ids=new Set(bank.questions.map(q=>String(q.id)));
+  const files=new Set(fs.readdirSync(dir).filter(n=>n.startsWith('V')&&n.endsWith('.ogg')));
+  const used=new Set(),entries=Object.entries(window.QUESTION_VOICE_MAP);
+  for(const [id,voice] of entries){
+    assert.match(id,/^[0-9]{9}$/);assert.ok(ids.has(id),id);
+    assert.match(voice,/^V[0-9a-f]{24}$/);
+    const file=voice+'.ogg';assert.ok(files.has(file),file);
+    assert.equal(window.questionVoiceFile(id),file);assert.equal(window.questionVoiceFile(Number(id)),file);
+    used.add(file);
+  }
+  assert.deepEqual(used,files);assert.ok(entries.length>used.size,'多题可引用同一录音');
+  const unbound=[...ids].filter(id=>!Object.hasOwn(window.QUESTION_VOICE_MAP,id));
+  const missing=unbound.length;
+  for(const id of [...unbound,null,undefined,{},[entries[0][0]],'__proto__','../x']) assert.equal(window.questionVoiceFile(id),'fallback-answer.ogg');
   assert.ok(fs.statSync(path.join(dir,'fallback-answer.ogg')).size>0);
   if(missing) console.warn(`正式题库 ${bank.bankVersion}：${missing}/${bank.questions.length} 道未收录题目专属语音，使用保底提示。`);
 });

@@ -57,7 +57,8 @@ jobs:
         run: python3 06_测试/验收脚本/inventory-test.py
 
       - name: 创建独立的 Pages 构建目录
-        run: cp -a '03_代码/src' .pages-site
+        # 旧题号录音保留在仓库供追溯，发布只使用配置绑定的 V 音频和通用提示。
+        run: rsync -a --exclude='/assets/shared/audio/questions/Q*.ogg' '03_代码/src/' .pages-site/
 
       - name: 生成已提交资源盘点与 Git 历史摘要
         run: python3 08_工具脚本/generate-inventory.py .pages-site/workbench/auto-inventory.json

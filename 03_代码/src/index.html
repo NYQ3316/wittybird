@@ -479,7 +479,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/page06-selection.js?v=1.154"></script>
 <script src="./ui/bird-sequences.js?v=1.164"></script>
 <script src="./ui/page07-streak.js?v=1.161"></script>
-<script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
+<script src="./assets/shared/audio/questions/voice-index.js?v=1.165"></script>
 <script>
 /* ============================================================
    跳跃答题体感游戏 · 单文件原型
@@ -1751,7 +1751,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.164',         // 四角色动作倍率与衔接锚点
+  VERSION: '1.165',         // 飞书 r4214 与多题共音
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2791,7 +2791,7 @@ const Lobby = {
   startTeam() {
     this.page = 'team';
     this.screen.dataset.phase = 'team';
-    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.164" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.165" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
     this.screen.querySelector('iframe').focus();
   },
 
@@ -4173,12 +4173,10 @@ const Game = {
   // 题目确定后完整下载语音，下载和解码就绪后才允许展示题目。
   prepareQuestionVoice() {
     // 题号没有对应录音时使用通用提示；已有题号录音优先。
-    const voiceId = String(this.q?.id ?? '');
+    const voiceId = this.q?.id;
     // 选级页的语音辅读开关关闭时整体跳过题干朗读（CFG.QUESTION_VOICE 仍为总闸）。
     if (!CFG.QUESTION_VOICE || Lobby.config().voice === false) return;
-    const voiceUrl = /^\d{9}$/.test(voiceId) && window.QUESTION_VOICE_IDS?.has(voiceId)
-      ? `assets/shared/audio/questions/Q${voiceId}.ogg`
-      : 'assets/shared/audio/questions/fallback-answer.ogg';
+    const voiceUrl = 'assets/shared/audio/questions/' + (window.questionVoiceFile?.(voiceId) || 'fallback-answer.ogg');
     const audio = new Audio();
     const controller = new AbortController();
     this.questionVoice = audio;

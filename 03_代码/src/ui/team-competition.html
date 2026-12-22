@@ -93,7 +93,7 @@ function stopQuestionAudio(){voiceWaiting=false;voiceDonePending=false;voiceFini
 function playQuestionAudio(id,done=()=>{}){
  if(window.parent===window||!voiceOn){done();return;}
  stopQuestionAudio();voiceWaiting=true;
- const voiceId=String(id??''),file=/^\d{9}$/.test(voiceId)&&window.parent.QUESTION_VOICE_IDS?.has(voiceId)?`Q${voiceId}.ogg`:'fallback-answer.ogg';
+ const file=window.parent.questionVoiceFile?.(id)||'fallback-answer.ogg';
  const audio=questionVoice=new Audio('../assets/shared/audio/questions/'+file);let fallback=file==='fallback-answer.ogg',finished=false;
  const finish=()=>{if(finished||questionVoice!==audio)return;finished=true;clearTimeout(voiceTimeout);voiceTimeout=null;voiceWaiting=false;hostAudio?.voice?.(false);if(!audio.paused)audio.pause();done();};
  const start=()=>{if(questionVoice!==audio||paused)return;try{const p=audio.play();if(p?.catch)p.catch(finish);}catch(_){finish();}};

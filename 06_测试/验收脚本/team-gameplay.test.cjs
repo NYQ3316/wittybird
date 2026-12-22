@@ -94,10 +94,10 @@ test('组队语音按题号选择并在退出时停止', () => {
   const snippet=source.match(/let timerAudio=null[\s\S]*?function stopTimerAudio\(\)\{[^\n]+/)[0];
   const audios=[];
   class FakeAudio { constructor(src){this.src=src;this.paused=true;this.handlers={};audios.push(this);} addEventListener(name,fn){(this.handlers[name]??=[]).push(fn);} play(){this.paused=false;return Promise.resolve();} pause(){this.paused=true;} removeAttribute(){this.src='';} load(){} }
-  const parent={QUESTION_VOICE_IDS:new Set(['101001001'])};
+  const parent={questionVoiceFile:id=>String(id)==='101001001'?'V87c350a348216ed19b5d8c09.ogg':'fallback-answer.ogg'};
   const ctx={window:{parent},Audio:FakeAudio,paused:false,hostAudio:null,voiceOn:true,setTimeout:()=>1,clearTimeout(){}};vm.runInNewContext(snippet+'\nthis.playVoice=playQuestionAudio;this.stopVoice=stopQuestionAudio;this.startTimer=startTimerAudio;this.stopTimer=stopTimerAudio;',ctx);
   assert.match(source,/readMs=7000,grade=3/);let done=0;
-  ctx.playVoice(101001001,()=>done++);assert.match(audios[0].src,/Q101001001\.ogg$/);audios[0].handlers.error.forEach(fn=>fn());assert.match(audios[0].src,/fallback-answer\.ogg$/);assert.equal(done,0);audios[0].handlers.ended.forEach(fn=>fn());assert.equal(done,1);audios[0].handlers.ended.forEach(fn=>fn());assert.equal(done,1);
+  ctx.playVoice(101001001,()=>done++);assert.match(audios[0].src,/V87c350a348216ed19b5d8c09\.ogg$/);audios[0].handlers.error.forEach(fn=>fn());assert.match(audios[0].src,/fallback-answer\.ogg$/);assert.equal(done,0);audios[0].handlers.ended.forEach(fn=>fn());assert.equal(done,1);audios[0].handlers.ended.forEach(fn=>fn());assert.equal(done,1);
   ctx.playVoice(101001002);assert.equal(audios[0].paused,true);assert.match(audios[1].src,/fallback-answer\.ogg$/);
   ctx.startTimer();assert.equal(audios[2].loop,true);assert.equal(audios[2].volume,.75);ctx.stopTimer();ctx.startTimer(true);assert.equal(audios[3].volume,1);ctx.stopTimer();ctx.stopVoice();assert.ok(audios.every(a=>a.paused));
 });
