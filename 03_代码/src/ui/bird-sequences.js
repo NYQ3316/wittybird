@@ -93,28 +93,43 @@ const BirdSequences = (() => {
     return Math.max(end + 3000, ...jumpEnds);
   }
   // 每个角色动作只使用一个最终缩放系数，不再叠乘动作修正系数。
-  // 跨角色等尺寸：按「角色资源2048」正面标准图的头饰顶→脚底身体高比例重算（闹闹锚定 1.0），2026-12-19。
-  const roleScale = [1, 0.935, 0.91, 0.891];
-  // 登场末帧和待机首帧按可见高度对齐，音乐符号不改变动作倍率。
-  // 高度：登场 204/223/214/183，待机 236/248/251/252（源画布像素）。
-  // 关系链传导（2026-12-19）：登场→待机→胜利起跳→胜利落下→待机→失败起跳→失败落下，
-  // 每个衔接用头壳宽比值传导（首尾帧等大），待机锚定正面标准图系数。
-  // 胜利下落倍率按衔接整体内容宽传导（胜跳尾帧与下落首帧同姿态等大）：
-  // sd = su × (胜跳尾内容宽 161/141/101/129 ÷ 下落首内容宽 119/117/117/137)。
-  const actionScale = [
-    {'entrance':1.157, 'success-up':0.958, 'success-down':1.296, 'fail-up':1.223, 'fail-down-quiz':1.163},
-    {'entrance':1.040, 'success-up':1.06, 'success-down':1.278, 'fail-up':1.263, 'fail-down-quiz':1.153},
-    {'entrance':1.067, 'success-up':1.073, 'success-down':0.926, 'fail-up':1.019, 'fail-down-quiz':1.17},
-    {'entrance':1.227, 'success-up':0.869, 'success-down':0.818, 'fail-up':0.81, 'fail-down-quiz':0.785}
-  ];
-  function scale(playerIndex = 0, action = 'idle') { return actionScale[playerIndex]?.[action] ?? roleScale[playerIndex] ?? 1; }
+  // 按正面标准图与首尾脸缘复校，四列对应闹闹、皮皮、聪聪、乐乐。
+  const actionScale = {
+    'idle': [1.0, 0.93, 0.937, 0.782],
+    'sad-idle': [1.014, 0.96, 0.898, 0.777],
+    'entrance': [1.171, 1.021, 1.11, 1.036],
+    'success-up': [0.947, 1.043, 1.237, 1.12],
+    'success-down': [1.2, 1.149, 1.227, 1.071],
+    'fail-up': [1.22, 1.28, 1.152, 1.09],
+    'fail-down': [1.116, 1.14, 1.312, 0.777],
+  };
+  function scale(playerIndex = 0, action = 'idle') {
+    const key = action === 'fail-down-quiz' ? 'fail-down' : action;
+    return actionScale[key]?.[playerIndex] ?? actionScale.idle[playerIndex] ?? 1;
+  }
   // 站立帧脚底所在画布行（256 画布）：登场取末帧实测，待机取循环帧实测。
-  const groundRows = {entrance: [235, 246, 236, 227], idle: [247, 254, 253, 254], 'fail-down-quiz': [252, 251, 252, 251], 'success-down': [255, 255, 255, 255]};
-  // 开场底部锚点补偿量（占画布高的比例）：画布底边贴地时脚会悬空，需把画布再下移这么多才让脚踩到地线。
-  function footRow(playerIndex = 0, action = 'idle') { return (groundRows[action] ?? [255, 255, 255, 255])[playerIndex] ?? 255; }
-  function groundLift(playerIndex = 0, action = 'entrance') {
-    const row = (groundRows[action] ?? [255, 255, 255, 255])[playerIndex] ?? 255;
-    return Math.max(0, (256 - row) / 256);
+  const groundRows = {
+    entrance:[235,246,237,227], idle:[247,254,253,254], 'sad-idle':[247,253,254,254],
+    'success-up':[256,255,253,254], 'fail-up':[241,217,253,253],
+    'success-down':[255,255,255,255], 'fail-down':[252,252,252,251]
+  };
+  function footRow(i=0, action='idle') {
+    return groundRows[action==='fail-down-quiz'?'fail-down':action]?.[i] ?? 255;
+  }
+  function groundLift(i=0, action='entrance') { return (256-footRow(i,action))/256; }
+  function grounded(i, action) { return 661.6 + 162.4*scale(i,action)*groundLift(i,action); }
+  // 只以起跳末帧与下落首帧脸心换算画布原点，之后保留素材内部位移。
+  function fallOrigin(i, correct, upBottom) {
+    const up=correct?'success-up':'fail-up', down=correct?'success-down':'fail-down';
+    const from=(correct?[95,89,76,70]:[130,111,92,79])[i];
+    const to=(correct?[96,98,80,68]:[105,96,71,92])[i];
+    return upBottom+162.4/256*((256-to)*scale(i,down)-(256-from)*scale(i,up));
+  }
+  // 交界横移只补偿两套画布的中心差；落地时回到席位轴。
+  function fallShift(i, correct) {
+    const from=(correct?[119,134,125,128]:[128,128,127,128])[i];
+    const to=(correct?[124,129,128,122]:[128,128,127,128])[i];
+    return 162.4/256*((from-128)*scale(i,correct?'success-up':'fail-up')-(to-128)*scale(i,correct?'success-down':'fail-down'));
   }
   // 下落时保留短暂滞空，再平滑加速；落地后保留尾帧至 1 秒，衔接待机。
   const successFallTiming = [
@@ -128,5 +143,5 @@ const BirdSequences = (() => {
     const t = Math.max(0, Math.min(1, (elapsed - hold) / (land - hold)));
     return t * t * (2 - t);
   }
-  return {load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow, successFallProgress};
+  return {load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow, grounded, fallOrigin, fallShift, successFallProgress};
 })();

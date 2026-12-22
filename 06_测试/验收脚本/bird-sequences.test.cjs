@@ -68,30 +68,39 @@ test('按人数计算入局时间，结果阅读与动作并行', () => {
   assert.equal(api.settleAt(1000,[2500,5000]),5000);
   assert.equal(api.settleAt(1000,[3000]),4000);
 });
-test('同一角色动作使用单一全局倍率，下落回退与待机一致', () => {
+test('四角色七动作首尾使用同一实测倍率，失败下落两个别名共用', async () => {
   const {api}=harness();
-  for(let role=0;role<4;role++) {
-    for(const action of Object.keys(specs)) {
-      const scale=api.scale(role,action);
-      assert.ok(Number.isFinite(scale) && scale>0, `${role}/${action}`);
-      for(const elapsed of [0,84,499,1000]) assert.equal(api.scale(role,action),scale,`${role}/${action}/${elapsed}`);
+  await api.load();
+  // 七动作_取点与倍率22：按 roles 顺序固定 [倍率, 首帧宽, 尾帧宽]，不依赖外部测量文件。
+  const targets=[106.67,108.13,111.78,92.05];
+  const measured={
+    idle:           [[1,106.67,106.67],[0.930,115.56,117.04],[0.937,118.52,120],[0.782,118.52,117.04]],
+    'sad-idle':     [[1.014,105.19,105.19],[0.960,112.59,112.59],[0.898,124.44,124.44],[0.777,118.52,118.52]],
+    entrance:       [[1.171,90.37,91.85],[1.021,108.15,103.70],[1.110,102.22,99.26],[1.036,84.44,93.33]],
+    'success-up':   [[0.947,111.11,114.07],[1.043,102.22,105.19],[1.237,90.37,90.37],[1.120,82.96,81.48]],
+    'success-down': [[1.200,88.89,88.89],[1.149,90.37,97.78],[1.227,90.37,91.85],[1.071,84.44,87.41]],
+    'fail-up':      [[1.220,87.41,87.41],[1.280,84.44,84.44],[1.152,96.30,97.78],[1.090,84.44,84.44]],
+    'fail-down':    [[1.116,93.33,97.78],[1.140,93.33,96.30],[1.312,82.96,87.41],[0.777,117.04,120]]
+  };
+  for(const [i,role] of roles.entries()) {
+    for(const [action,counts] of Object.entries(specs)) {
+      const [expected,first,last]=measured[action==='fail-down-quiz'?'fail-down':action][i];
+      const label=`${role}/${action}`;
+      // 动作形变最大偏差为乐乐登场尾帧约 5.04%；首尾均值应在目标的 0.1% 内。
+      let sum=0;
+      for(const [index,width] of [[0,first],[counts[i]-1,last]]) {
+        const frame=api.frame(action,Math.ceil(index*1000/24),false,i);
+        assert.equal(path.basename(frame.src),`frame_${String(index).padStart(4,'0')}.png`,label);
+        const scale=api.scale(i,action);
+        assert.equal(scale,expected,`${label} 第 ${index} 帧倍率`);
+        assert.ok(Math.abs(width*scale/targets[i]-1)<0.051,`${label} 第 ${index} 帧宽度`);
+        sum+=width*scale;
+      }
+      assert.ok(Math.abs(sum/2/targets[i]-1)<0.001,`${label} 首尾平均宽度`);
     }
-    // 关系链传导等大：待机→胜跳→胜落、待机→败跳→败落（头壳宽为姿态不变量）
-    const W={idle:[115,127,112,120], su0:[120,112,95,123], suL:[161,141,101,129], sd0:[119,117,117,137], fu0:[94,94,100,132], fuL:[96,94,101,126], fd0:[101,103,88,130]};
-    const near=(a,b)=>Math.abs(a/b-1)<0.02;
-    assert.ok(near(api.scale(role,'success-up')*W.su0[role], api.scale(role,'idle')*W.idle[role]), `${role} 待机→胜跳`);
-    assert.ok(near(api.scale(role,'success-down')*W.sd0[role], api.scale(role,'success-up')*W.suL[role]), `${role} 胜跳→胜落`);
-    assert.ok(near(api.scale(role,'fail-up')*W.fu0[role], api.scale(role,'idle')*W.idle[role]), `${role} 待机→败跳`);
-    assert.ok(near(api.scale(role,'fail-down-quiz')*W.fd0[role], api.scale(role,'fail-up')*W.fuL[role]), `${role} 败跳→败落`);
   }
 });
-test('登场尾帧与待机首帧使用各动作唯一倍率', () => {
-  const {api}=harness();
-  for (const [role,entranceHeight,idleHeight] of [[0,204,236],[1,223,248],[2,214,251],[3,183,252]]) {
-    const actual=entranceHeight*api.scale(role,'entrance');
-    const target=idleHeight*api.scale(role,'idle');
-    assert.ok(Math.abs(actual/target-1)<0.01, `role ${role}: ${actual} vs ${target}`);
-  }
+test('登场跳入待机时从待机首帧开始循环', () => {
   const game=fs.readFileSync(path.join(root,'index.html'),'utf8');
   assert.match(game,/BirdSequences\.frame\('idle', Math\.max\(0, t - timeline\.jumpEnd\), true, i\)/);
 });

@@ -1,0 +1,426 @@
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 91f869be..1a104aef 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -477,7 +477,7 @@ body.touch.portrait #rotateHint{display:flex}
+ <script src="./ui/page-05-ready.js?v=1.156"></script>
+ <script src="./ui/game-audio.js?v=1.160"></script>
+ <script src="./ui/page06-selection.js?v=1.154"></script>
+-<script src="./ui/bird-sequences.js?v=1.144"></script>
++<script src="./ui/bird-sequences.js?v=1.162"></script>
+ <script src="./ui/page07-streak.js?v=1.161"></script>
+ <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
+ <script>
+@@ -1751,7 +1751,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.161',         // 接入连胜与决胜标签正式素材
++  VERSION: '1.162',         // 四角色动作倍率与衔接锚点
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -2791,7 +2791,7 @@ const Lobby = {
+   startTeam() {
+     this.page = 'team';
+     this.screen.dataset.phase = 'team';
+-    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.161" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
++    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.162" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+     this.screen.querySelector('iframe').focus();
+   },
+ 
+@@ -2938,7 +2938,6 @@ const Wonder = (() => {
+     {amp:31,hz:.69,phase:3.86,rot:5.7,rhz:.42,rphase:2.95,life:2200},
+     {amp:27,hz:.77,phase:5.40,rot:8.2,rhz:.37,rphase:4.50,life:2340}
+   ];
+-  const heads = {'success-up':[53,50,47,46,45,43.5,42,45,48,41,34,34], 'success-down':[38,38,38,40,42,49.5,57,58.5,60,59,58,58], 'fail-up':[82,96,110,111,112,97.5,83,81.5,80,80.5,81,81], 'fail-down':[41,45.5,50,79.5,109,108,107,100,93,89.5,86,86]};
+   let loading;
+   // 只在知识抢答开始前加载所需素材，失败允许下次重新尝试。
+   function load() {
+@@ -3140,37 +3139,34 @@ const Wonder = (() => {
+       flutter(e,ms);
+     }
+   }
+-  // 新角色以动作首帧和碰撞帧的头壳位置为锚点；不按每帧调整缩放或修改动作。
+-  const roleHeads = [null,
+-    {'success-up':[91,95], 'fail-up':[73,70], idle:[85,85]},
+-    {'success-up':[116,73], 'fail-up':[73,73], idle:[73,73]},
+-    {'success-up':[125,75], 'fail-up':[63,63], idle:[55,55]}
+-  ];
+-  function headToBottom(action,elapsed,size,playerIndex=0){
+-    const role=roleHeads[playerIndex];
+-    if(role){
+-      const key=action.endsWith('-down')||action==='fail-down-quiz'?'idle':action;
+-      const points=role[key]||role.idle;
+-      const progress=key==='success-up'?clamp(elapsed/300):0;
+-      return size*(1-(points[0]+(points[1]-points[0])*progress)/256);
+-    }
+-    const n=Math.min(11,Math.floor(Math.max(0,elapsed)*24/1000));return size*(1-(heads[action]?.[n]||0)/256);
++  // 24fps 下 300ms 命中索引 7；失败保持用索引 11。接触点在头壳，不含呆毛。
++  function headToBottom(action,elapsed,size,i=0){
++    const row=action==='fail-up'?[81,54,44,39][i]:[41,29,55,58][i];
++    return size*(256-row)/256;
+   }
+-  // 碰箱前轨迹完全一致；以每帧呆毛根与头壳交界为接触锚点。
+   function birdPose(contact,jumpAge,hitAge,correct,playerIndex=0,extraHold=0) {
+-    const sizeFor=action=>162.4*(BirdSequences.scale?.(playerIndex,action)??1);
+-    // 待机脚底约在源画布 255，起跳首帧与成功下落末帧触及 256；对齐可见脚底而非画布底。
+-    const ground=661.6-162.4/256;
+-    if(hitAge==null||hitAge<0){const t=clamp(jumpAge/IMPACT),start=ground-headToBottom('success-up',0,sizeFor('success-up'),playerIndex);return {action:'success-up',elapsed:300*t,top:start+(contact-start)*(t*(1.15-.15*t))};}
+-    if(correct){const peak=Math.max(248,contact-72);if(hitAge<WIN_FALL+extraHold){const p=clamp(hitAge/WIN_RISE);return {action:'success-up',elapsed:300+hitAge,top:contact+(peak-contact)*(1-(1-p)*(1-p))};}const age=hitAge-WIN_FALL-extraHold;if(age>=WIN_DROP)return {action:'idle',elapsed:age-WIN_DROP,bottom:661.6};const startBottom=peak+headToBottom('success-down',0,sizeFor('success-down'),playerIndex);const p=BirdSequences.successFallProgress(playerIndex,age);return {action:'success-down',elapsed:age,bottom:startBottom+(661.6-startBottom)*p};}
+-    // 缩放由动作资源配置统一提供，撞箱高度只由头部锚点决定。
+-    if(hitAge<MISS_HOLD)return {action:'fail-up',elapsed:499,top:contact};
+-    const age=Math.max(0,hitAge-MISS_HOLD);if(age+1e-7>=1000)return {action:'sad-idle',elapsed:Math.max(0,age-1000),bottom:662.234375};
+-    // 失败下落首帧直接抵达底栏上沿；十二帧以 12fps 原速播放。
+-    const deckTop=616, size=sizeFor('fail-down-quiz');
+-    // 脚底行按角色实测（252/251/252/251），底部锚点让脚踩在底栏上沿。
+-    const deckLift=size*(256-(BirdSequences.footRow?.(playerIndex,'fail-down-quiz')??254))/256;
+-    return {action:'fail-down-quiz',elapsed:age,bottom:deckTop+deckLift};
++    const i=playerIndex, ground=action=>BirdSequences.grounded(i,action);
++    const lift=action=>headToBottom(action,0,162.4*BirdSequences.scale(i,action),i);
++    if(hitAge==null||hitAge<0){
++      const t=clamp(jumpAge/IMPACT),start=ground('success-up')-lift('success-up');
++      return {action:'success-up',elapsed:300*t,top:start+(contact-start)*(t*(1.15-.15*t))};
++    }
++    const peak=correct?Math.max(248,contact-72):contact;
++    const age=hitAge-(correct?WIN_FALL+extraHold:MISS_HOLD);
++    if(age<0){
++      if(!correct)return {action:'fail-up',elapsed:499,top:contact};
++      const p=clamp(hitAge/WIN_RISE);
++      return {action:'success-up',elapsed:300+hitAge,top:contact+(peak-contact)*(1-(1-p)*(1-p))};
++    }
++    if(age+1e-7>=WIN_DROP){
++      const action=correct?'idle':'sad-idle';
++      return {action,elapsed:Math.max(0,age-WIN_DROP),bottom:ground(action)};
++    }
++    // 从空中定格接续，而非直接跳到底栏。只移动整幅画布，不改帧序和时长。
++    const action=correct?'success-down':'fail-down-quiz';
++    const start=BirdSequences.fallOrigin(i,correct,peak+lift(correct?'success-up':'fail-up'));
++    const p=correct?BirdSequences.successFallProgress(i,age):smooth(clamp(age/MISS_DROP));
++    return {action,elapsed:age,bottom:start+(ground(action)-start)*p,dx:BirdSequences.fallShift(i,correct)*(1-p)};
+   }
+   function displayBird(game,i,now) {
+     const el=game.blocks[i]?.el;if(!el||!game.answered[i])return null;
+@@ -5158,20 +5154,22 @@ const Game = {
+     if (!ovr && ['REVEAL', 'DROP', 'SETTLE', 'INTRO'].includes(this.state)) {
+       const answered = !!this.answered?.[i] && this.jumpAt[i] >= 0;
+       const correct = !!this.blocks[i]?.isCorrect;
+-      // 失落待机可见脚底比普通待机高一个源像素，补偿 162.4/256 舞台像素。
+-      let action = this.gameMode === QUIZ_MODE && this.sadIdle?.[i] ? 'sad-idle' : 'idle', elapsed = action === 'sad-idle' ? Math.max(0, now - this.sadIdleAt[i]) : now, bottom = action === 'sad-idle' ? 662.234375 : 661.6;
++      // 开场和答题沿用同一脚底地线，画布底部随动作留白补偿。
++      let action = this.gameMode === QUIZ_MODE && this.sadIdle?.[i] ? 'sad-idle' : 'idle';
++      let elapsed = action === 'sad-idle' ? Math.max(0, now - this.sadIdleAt[i]) : now;
++      let bottom = BirdSequences.grounded(i,action), dx = 0;
+       if (this.gameMode === QUIZ_MODE && answered) {
+         const pose = Wonder.displayBird(this, i, now);
+         if (pose) {
+           const image = BirdSequences.frame(pose.action, pose.elapsed, pose.action === 'idle' || pose.action === 'sad-idle', i);
+           const size = 162.4 * (BirdSequences.scale?.(i,pose.action) ?? 1);
+-          Wonder.drawBird(ctx, image, this.playerX(i) - size / 2, pose.bottom - size, size, this, i, now);
++          Wonder.drawBird(ctx, image, this.playerX(i) + (pose.dx ?? 0) - size / 2, pose.bottom - size, size, this, i, now);
+           return;
+         }
+       }
+       if (answered) {
+         const jumping = Math.max(0, now - this.jumpAt[i]);
+-        const start = correct ? 662.6 : 675.6;
++        const start = BirdSequences.grounded(i,correct?'success-up':'fail-up');
+         const peak = correct ? 345.96 : 540.5;
+         const riseTime = correct ? 500 : 335;
+         action = correct ? 'success-up' : 'fail-up';
+@@ -5180,17 +5178,17 @@ const Game = {
+         if (this.state === 'SETTLE' && this.fallAt != null && now >= this.fallAt) {
+           action = correct ? 'success-down' : 'fail-down';
+           elapsed = now - this.fallAt;
+-          const fallStart = correct ? 345.96 : 563.5;
+-          const end = correct ? 661.6 : 663.6;
+-          // 胜利下落按角色节奏平滑移动，失败动作沿用既有落点。
+-          const p = correct ? BirdSequences.successFallProgress(i, elapsed) : 1;
++          const fallStart = BirdSequences.fallOrigin(i,correct,peak);
++          const end = BirdSequences.grounded(i,action);
++          const p = correct ? BirdSequences.successFallProgress(i, elapsed) : Math.min(1,elapsed/430);
+           bottom = fallStart + (end - fallStart) * p;
+-          if (correct && elapsed >= 1000) { action = 'idle'; elapsed -= 1000; }
++          dx = BirdSequences.fallShift(i,correct)*(1-p);
++          if (correct && elapsed >= 1000) { action = 'idle'; elapsed -= 1000; bottom = BirdSequences.grounded(i,action); }
+         }
+       }
+       const image = BirdSequences.frame(action, elapsed, action === 'idle' || action === 'sad-idle', i);
+       const size = 162.4 * (BirdSequences.scale?.(i,action) ?? 1);
+-      ctx.drawImage(image, this.playerX(i) - size / 2, bottom - size, size, size);
++      ctx.drawImage(image, this.playerX(i) + dx - size / 2, bottom - size, size, size);
+       return;
+     }
+     const img = this.quizBirds?.[i];
+diff --git "a/03_\344\273\243\347\240\201/src/ui/bird-sequences.js" "b/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
+index f01513c2..91cee638 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
+@@ -93,28 +93,43 @@ const BirdSequences = (() => {
+     return Math.max(end + 3000, ...jumpEnds);
+   }
+   // 每个角色动作只使用一个最终缩放系数，不再叠乘动作修正系数。
+-  // 跨角色等尺寸：按「角色资源2048」正面标准图的头饰顶→脚底身体高比例重算（闹闹锚定 1.0），2026-12-19。
+-  const roleScale = [1, 0.935, 0.91, 0.891];
+-  // 登场末帧和待机首帧按可见高度对齐，音乐符号不改变动作倍率。
+-  // 高度：登场 204/223/214/183，待机 236/248/251/252（源画布像素）。
+-  // 关系链传导（2026-12-19）：登场→待机→胜利起跳→胜利落下→待机→失败起跳→失败落下，
+-  // 每个衔接用头壳宽比值传导（首尾帧等大），待机锚定正面标准图系数。
+-  // 胜利下落倍率按衔接整体内容宽传导（胜跳尾帧与下落首帧同姿态等大）：
+-  // sd = su × (胜跳尾内容宽 161/141/101/129 ÷ 下落首内容宽 119/117/117/137)。
+-  const actionScale = [
+-    {'entrance':1.157, 'success-up':0.958, 'success-down':1.296, 'fail-up':1.223, 'fail-down-quiz':1.163},
+-    {'entrance':1.040, 'success-up':1.06, 'success-down':1.278, 'fail-up':1.263, 'fail-down-quiz':1.153},
+-    {'entrance':1.067, 'success-up':1.073, 'success-down':0.926, 'fail-up':1.019, 'fail-down-quiz':1.17},
+-    {'entrance':1.227, 'success-up':0.869, 'success-down':0.818, 'fail-up':0.81, 'fail-down-quiz':0.785}
+-  ];
+-  function scale(playerIndex = 0, action = 'idle') { return actionScale[playerIndex]?.[action] ?? roleScale[playerIndex] ?? 1; }
++  // 按正面标准图与首尾脸缘复校，四列对应闹闹、皮皮、聪聪、乐乐。
++  const actionScale = {
++    'idle': [1.0, 0.93, 0.937, 0.782],
++    'sad-idle': [1.014, 0.96, 0.898, 0.777],
++    'entrance': [1.171, 1.021, 1.11, 1.036],
++    'success-up': [0.947, 1.043, 1.237, 1.12],
++    'success-down': [1.2, 1.149, 1.227, 1.071],
++    'fail-up': [1.22, 1.28, 1.152, 1.09],
++    'fail-down': [1.116, 1.14, 1.312, 0.777],
++  };
++  function scale(playerIndex = 0, action = 'idle') {
++    const key = action === 'fail-down-quiz' ? 'fail-down' : action;
++    return actionScale[key]?.[playerIndex] ?? actionScale.idle[playerIndex] ?? 1;
++  }
+   // 站立帧脚底所在画布行（256 画布）：登场取末帧实测，待机取循环帧实测。
+-  const groundRows = {entrance: [235, 246, 236, 227], idle: [247, 254, 253, 254], 'fail-down-quiz': [252, 251, 252, 251], 'success-down': [255, 255, 255, 255]};
+-  // 开场底部锚点补偿量（占画布高的比例）：画布底边贴地时脚会悬空，需把画布再下移这么多才让脚踩到地线。
+-  function footRow(playerIndex = 0, action = 'idle') { return (groundRows[action] ?? [255, 255, 255, 255])[playerIndex] ?? 255; }
+-  function groundLift(playerIndex = 0, action = 'entrance') {
+-    const row = (groundRows[action] ?? [255, 255, 255, 255])[playerIndex] ?? 255;
+-    return Math.max(0, (256 - row) / 256);
++  const groundRows = {
++    entrance:[235,246,237,227], idle:[247,254,253,254], 'sad-idle':[247,253,254,254],
++    'success-up':[256,255,253,254], 'fail-up':[241,217,253,253],
++    'success-down':[255,255,255,255], 'fail-down':[252,252,252,251]
++  };
++  function footRow(i=0, action='idle') {
++    return groundRows[action==='fail-down-quiz'?'fail-down':action]?.[i] ?? 255;
++  }
++  function groundLift(i=0, action='entrance') { return (256-footRow(i,action))/256; }
++  function grounded(i, action) { return 661.6 + 162.4*scale(i,action)*groundLift(i,action); }
++  // 只以起跳末帧与下落首帧脸心换算画布原点，之后保留素材内部位移。
++  function fallOrigin(i, correct, upBottom) {
++    const up=correct?'success-up':'fail-up', down=correct?'success-down':'fail-down';
++    const from=(correct?[95,89,76,70]:[130,111,92,79])[i];
++    const to=(correct?[96,98,80,68]:[105,96,71,92])[i];
++    return upBottom+162.4/256*((256-to)*scale(i,down)-(256-from)*scale(i,up));
++  }
++  // 交界横移只补偿两套画布的中心差；落地时回到席位轴。
++  function fallShift(i, correct) {
++    const from=(correct?[119,134,125,128]:[128,128,127,128])[i];
++    const to=(correct?[124,129,128,122]:[128,128,127,128])[i];
++    return 162.4/256*((from-128)*scale(i,correct?'success-up':'fail-up')-(to-128)*scale(i,correct?'success-down':'fail-down'));
+   }
+   // 下落时保留短暂滞空，再平滑加速；落地后保留尾帧至 1 秒，衔接待机。
+   const successFallTiming = [
+@@ -128,5 +143,5 @@ const BirdSequences = (() => {
+     const t = Math.max(0, Math.min(1, (elapsed - hold) / (land - hold)));
+     return t * t * (2 - t);
+   }
+-  return {load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow, successFallProgress};
++  return {load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow, grounded, fallOrigin, fallShift, successFallProgress};
+ })();
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index 62968292..07a83774 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -7,7 +7,7 @@ const path = require('node:path');
+ const vm = require('node:vm');
+ const runInNewContext = vm.runInNewContext;
+ vm.runInNewContext = (code, context = {}, ...args) => runInNewContext(code, {GameAudio:{effect(){},track(){},pause(){},resume(){},leave(){}}, Page07Streak:{load:async()=>{},reset(){},nextRound(){},answer(){},extraHold(){return 0},endAt(){return 0},clear(){},frame(){return null},drawSeat(){},finish(){}}, ...context}, ...args);
+-const source = fs.readFileSync(path.resolve(__dirname, '../../03_代码/src/index.html'), 'utf8');
++const source = fs.readFileSync(path.resolve(__dirname, '../../03_代码/src/index.html'), 'utf8').replace(/\r\n/g,'\n');
+ 
+ test('PAGE-07 V1.6 三态判定、素材和局内时钟动效', () => {
+   const code=source.slice(source.indexOf('const CloseCue = (() => {'),source.indexOf('/* PAGE-07 撞箱'));
+@@ -184,7 +184,7 @@ test('知识抢答只采集撞错和正确位未跳',()=>{
+ 
+ test('失落待机按席位保留并在下一次作答后更新',()=>{
+   const calls=[];
+-  const context={QUIZ_MODE:1, CFG:{}, BirdSequences:{frame:(action,elapsed,loop,i)=>{calls.push({action,elapsed,loop,i});return {}}}, Wonder:{displayBird:()=>null},ctx:{drawImage(){}},Math};
++  const context={QUIZ_MODE:1, CFG:{}, BirdSequences:{grounded:()=>661.6,frame:(action,elapsed,loop,i)=>{calls.push({action,elapsed,loop,i});return {}}}, Wonder:{displayBird:()=>null},ctx:{drawImage(){}},Math};
+   const draw=vm.runInNewContext(`({${method('drawAnimal')}})`,context).drawAnimal;
+   const game={state:'DROP',gameMode:1,answered:[false,false],jumpAt:[-9999,-9999],blocks:[{},{}],sadIdle:[true,false],sadIdleAt:[1000,0],playerX:()=>0};
+   draw.call(game,0,1200);draw.call(game,1,1200);
+@@ -197,7 +197,7 @@ test('失落待机按席位保留并在下一次作答后更新',()=>{
+ 
+ test('真实答题状态在换题、再次失败和答对后按席位更新',()=>{
+   const calls=[],element={classList:{add(){},remove(){},toggle(){}},parentElement:{classList:{toggle(){}}},appendChild(){},style:{}};
+-  const context={QUIZ_MODE:1,CFG:{SCORE_RIGHT:10,SCORE_WRONG:-5,FINAL_MULT:2},$:()=>element,document:{createElement:()=>({style:{},remove(){}})},GameAssets:{question:()=>''},Wonder:{start(){},displayBird:()=>null},Sfx:{right(){},wrong(){},combo(){}},BirdSequences:{frame:(action,elapsed,loop,i)=>(calls.push({action,elapsed,loop,i}),{})},ctx:{drawImage(){}},Math};
++  const context={QUIZ_MODE:1,CFG:{SCORE_RIGHT:10,SCORE_WRONG:-5,FINAL_MULT:2},$:()=>element,document:{createElement:()=>({style:{},remove(){}})},GameAssets:{question:()=>''},Wonder:{start(){},displayBird:()=>null},Sfx:{right(){},wrong(){},combo(){}},BirdSequences:{grounded:()=>661.6,frame:(action,elapsed,loop,i)=>(calls.push({action,elapsed,loop,i}),{})},ctx:{drawImage(){}},Math};
+   const methods=vm.runInNewContext(`({${method('applyAnswer')},${method('drawAnimal')}})`,context);
+   let now=1033;const game={...methods,P:2,state:'DROP',gameMode:1,answered:[true,false],jumpAt:[1000,-9999],blocks:[{el:element},{el:element}],sadIdle:[false,false],sadIdleAt:[0,0],moods:['idle','idle'],iconAt:[0,0],iconMood:['',''],combo:[0,0],correctGot:[0,0],scores:[0,0],comboMult:()=>1,isSprint:()=>false,gameNow:()=>now,gameTimeout(){},playerX:()=>0};
+   game.applyAnswer(0,false);assert.equal(game.sadIdle[0],true);assert.equal(game.sadIdleAt[0],3000);assert.equal(game.sadIdle[1],false);
+@@ -650,20 +650,27 @@ test('选科开场与循环首尾保持同一间距，运动不回跳',()=>{
+ test('角色按独立坐标与时间完成起跳和下落',()=>{
+   const frames=[], draws=[];
+   const real=vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/bird-sequences.js'),'utf8')+';BirdSequences');
+-  const context={QUIZ_MODE:1,BirdSequences:{successFallProgress:real.successFallProgress,frame:(...args)=>{frames.push(args);return {};}},ctx:{drawImage:(...args)=>draws.push(args)}};
++  const context={QUIZ_MODE:1,BirdSequences:{...real,frame:(...args)=>{frames.push(args);return {};}},ctx:{drawImage:(...args)=>draws.push(args)}};
+   const draw=vm.runInNewContext(`({${method('drawAnimal')}}).drawAnimal`,context);
+   const game={state:'DROP',answered:[true],jumpAt:[1000],blocks:[{isCorrect:true}],playerX:()=>640};
+   const check=(now,action,bottom,scale)=>{draw.call(game,0,now);const args=draws.pop(),size=162.4*scale;assert.equal(frames.pop()[0],action);assert.ok(Math.abs(args[2]+size-bottom)<1e-7);assert.ok(Math.abs(args[3]-size)<1e-7);};
+-  check(1500,'success-up',345.96,1);check(2500,'success-up',345.96,1);
+-  game.state='SETTLE';game.fallAt=3000;check(3000,'success-down',345.96,1);check(3500,'success-down',345.96+(661.6-345.96)*real.successFallProgress(0,500),1);check(3880,'success-down',661.6,1);check(4000,'idle',661.6,1);
+-  game.blocks[0].isCorrect=false;game.state='DROP';check(1000,'fail-up',675.6,1);check(1335,'fail-up',540.5,1);game.state='SETTLE';check(3000,'fail-down',663.6,1);check(3250,'fail-down',663.6,1);
++  const verify=(t,key,y)=>check(t,key,y,real.scale(0,key));
++  for(const ok of [true,false]){
++    const up=ok?'success-up':'fail-up', down=ok?'success-down':'fail-down';
++    game.blocks[0].isCorrect=ok;game.state='DROP';
++    const peak=ok?345.96:540.5, from=real.fallOrigin(0,ok,peak), to=real.grounded(0,down);
++    verify(1000,up,real.grounded(0,up));verify(1500,up,peak);verify(2500,up,peak);
++    game.state='SETTLE';game.fallAt=3000;verify(3000,down,from);
++    verify(3250,down,from+(to-from)*(ok?real.successFallProgress(0,250):250/430));
++    verify(3880,down,to);if(ok)verify(4000,'idle',real.grounded(0,'idle'));
++  }
+ });
+ 
+ test('真实倍率在知识抢答和其他玩法绘制路径保持一致',()=>{
+   const js=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/bird-sequences.js'),'utf8');
+   const real=vm.runInNewContext(js+';BirdSequences');
+   const draws=[];
+-  const context={QUIZ_MODE:1,BirdSequences:{scale:real.scale,frame:(action)=>({action})},ctx:{drawImage:(...a)=>draws.push(a)},Wonder:{displayBird:()=>({action:'fail-up',elapsed:499,bottom:540}),drawBird:(ctx,img,x,y,size)=>draws.push([img,x,y,size,size])}};
++  const context={QUIZ_MODE:1,BirdSequences:{...real,frame:(action)=>({action})},ctx:{drawImage:(...a)=>draws.push(a)},Wonder:{displayBird:()=>({action:'fail-up',elapsed:499,bottom:540}),drawBird:(ctx,img,x,y,size)=>draws.push([img,x,y,size,size])}};
+   const draw=vm.runInNewContext(`({${method('drawAnimal')}}).drawAnimal`,context);
+   for(let i=0;i<4;i++){
+     const game={state:'DROP',gameMode:1,answered:Array(4).fill(true),jumpAt:Array(4).fill(1000),blocks:Array.from({length:4},()=>({isCorrect:false})),playerX:()=>640};
+@@ -704,45 +711,40 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
+   const block=source.slice(source.indexOf('const Wonder = (() => {'),source.indexOf('\n/* ============================================================\n   游戏主对象'));
+   const canvas={getContext:()=>({clearRect(){}})};
+   const sequences=vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/bird-sequences.js'),'utf8')+';BirdSequences');
+-  const api=vm.runInNewContext(block+';Wonder',{ $:()=>canvas, CFG:{W:1280,H:720},BirdSequences:{successFallProgress:sequences.successFallProgress,scale:(i,action)=>i===0&&action==='fail-down-quiz'?.96:[1,.97,1,.94][i]},Math,Map,WeakMap });
++  const api=vm.runInNewContext(block+';Wonder',{ $:()=>canvas, CFG:{W:1280,H:720},BirdSequences:sequences,Math,Map,WeakMap });
+   const impact=api.impactMs,hold=1000-impact,fall=2800-impact-1000;
+   const before=api.birdPose(414,impact/2,null,false),beforeOther=api.birdPose(414,impact/2,null,true);
+   assert.equal(JSON.stringify(before),JSON.stringify(beforeOther));
+   // 起跳首帧和落地末帧的可见脚底与待机一致；碰箱前后头壳仍贴箱底。
+-  const size=162.4,ground=661.6-size/256;
+-  const start=api.birdPose(414,0,null,true);
+-  assert.ok(Math.abs(start.top+size*(1-53/256)-ground)<1e-7);
+-  assert.ok(Math.abs(api.birdPose(414,impact,0,false).top-414)<1e-7);
+-  const end=api.birdPose(414,impact,fall+999,true);
+-  assert.equal(end.bottom,661.6);
+-  const up=api.birdPose(414,impact,fall-0.001,true),dn=api.birdPose(414,impact,fall,true);
+-  assert.ok(Math.abs(up.top-(dn.bottom-size*(1-38/256)))<0.001);
++  const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,`${a} ≠ ${b}`);
+   for(let i=0;i<4;i++){
+-    const first=api.birdPose(414,impact,fall,true,i);
+-    let previous=first.bottom;
+-    for(let age=0;age<=1000;age+=10){
+-      const pose=api.birdPose(414,impact,fall+age,true,i);
+-      assert.ok(pose.bottom>=previous-1e-7 && pose.bottom<=661.6+1e-7, `角色 ${i+1} 下落应连续向下`);
+-      previous=pose.bottom;
++    const unit=k=>162.4*sequences.scale(i,k)/256;
++    const head=[41,29,55,58][i];
++    near(api.birdPose(414,0,null,true,i).top+([256,255,253,254][i]-head)*unit('success-up'),661.6);
++    for(const ok of [true,false]){
++      const up=ok?'success-up':'fail-up',down=ok?'success-down':'fail-down-quiz', at=ok?fall:hold;
++      const anchor=ok?head:[81,54,44,39][i];
++      near(api.birdPose(414,impact,0,ok,i).top,414);
++      const before=api.birdPose(414,impact,at-.001,ok,i), first=api.birdPose(414,impact,at,ok,i);
++      near(before.top+((ok?[95,89,76,70]:[130,111,92,79])[i]-anchor)*unit(up),first.bottom+((ok?[96,98,80,68]:[105,96,71,92])[i]-256)*unit(down));
++      near(((ok?[119,134,125,128]:[128,128,127,128])[i]-128)*unit(up),first.dx+((ok?[124,129,128,122]:[128,128,127,128])[i]-128)*unit(down));
++      let previous=first.bottom;
++      for(let age=0;age<1000;age+=10){
++        const pose=api.birdPose(414,impact,at+age,ok,i);
++        assert.ok(pose.bottom>=previous-1e-7 && pose.bottom<=sequences.grounded(i,down)+1e-7);
++        previous=pose.bottom;
++      }
++      const last=api.birdPose(414,impact,at+999,ok,i), idle=api.birdPose(414,impact,at+1000,ok,i);
++      near(last.bottom-(ok?1:[4,4,4,5][i])*unit(down),661.6);
++      assert.equal(idle.action,ok?'idle':'sad-idle');
++      near(idle.bottom-(ok?[9,2,3,2]:[9,3,2,2])[i]*unit(idle.action),661.6);
+     }
+-    assert.equal(api.birdPose(414,impact,fall+999,true,i).bottom,661.6);
+-    assert.equal(api.birdPose(414,impact,fall+1000,true,i).action,'idle');
+   }
+   assert.equal(api.birdPose(414,impact,hold-1,false).action,'fail-up');
+   assert.equal(api.birdPose(414,impact,hold,false).action,'fail-down-quiz');
+   assert.equal(api.birdPose(414,impact,hold+999,false).action,'fail-down-quiz');
+   assert.equal(api.birdPose(414,impact,hold+1000,false).action,'sad-idle');
+-  // 皮皮失败帧以帽顶主体为碰箱参考，倍率与该角色既定倍率一致。
+-  assert.match(block, /'success-up':\[91,95\], 'fail-up':\[73,70\]/);
+-  const pipiSize=162.4*.97;
+-  for(const [correct,anchor,factor] of [[true,96,1],[false,50,1]]) {
+-    const p=api.birdPose(414,impact,0,correct,1);
+-    const sceneBottom=p.top+pipiSize*factor*(1-anchor/256);
+-    assert.ok(Math.abs((sceneBottom-pipiSize*factor)+pipiSize*factor*anchor/256-414)<1e-7);
+-  }
+   assert.equal(api.landingMs(false),2000);
+-  const down=api.birdPose(414,impact,hold,false);
+-  assert.ok(Math.abs(down.bottom-162.4*.96*2/256-616)<1e-7);
+   assert.equal(api.birdPose(414,impact,fall-1,true).action,'success-up');
+   assert.equal(api.birdPose(414,impact,fall+999,true).action,'success-down');
+   assert.equal(api.birdPose(414,impact,fall+1000,true).action,'idle');
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs"
+index 98342606..25dbce0b 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-sequences.test.cjs"
+@@ -68,30 +68,39 @@ test('按人数计算入局时间，结果阅读与动作并行', () => {
+   assert.equal(api.settleAt(1000,[2500,5000]),5000);
+   assert.equal(api.settleAt(1000,[3000]),4000);
+ });
+-test('同一角色动作使用单一全局倍率，下落回退与待机一致', () => {
++test('四角色七动作首尾使用同一实测倍率，失败下落两个别名共用', async () => {
+   const {api}=harness();
+-  for(let role=0;role<4;role++) {
+-    for(const action of Object.keys(specs)) {
+-      const scale=api.scale(role,action);
+-      assert.ok(Number.isFinite(scale) && scale>0, `${role}/${action}`);
+-      for(const elapsed of [0,84,499,1000]) assert.equal(api.scale(role,action),scale,`${role}/${action}/${elapsed}`);
++  await api.load();
++  // 七动作_取点与倍率22：按 roles 顺序固定 [倍率, 首帧宽, 尾帧宽]，不依赖外部测量文件。
++  const targets=[106.67,108.13,111.78,92.05];
++  const measured={
++    idle:           [[1,106.67,106.67],[0.930,115.56,117.04],[0.937,118.52,120],[0.782,118.52,117.04]],
++    'sad-idle':     [[1.014,105.19,105.19],[0.960,112.59,112.59],[0.898,124.44,124.44],[0.777,118.52,118.52]],
++    entrance:       [[1.171,90.37,91.85],[1.021,108.15,103.70],[1.110,102.22,99.26],[1.036,84.44,93.33]],
++    'success-up':   [[0.947,111.11,114.07],[1.043,102.22,105.19],[1.237,90.37,90.37],[1.120,82.96,81.48]],
++    'success-down': [[1.200,88.89,88.89],[1.149,90.37,97.78],[1.227,90.37,91.85],[1.071,84.44,87.41]],
++    'fail-up':      [[1.220,87.41,87.41],[1.280,84.44,84.44],[1.152,96.30,97.78],[1.090,84.44,84.44]],
++    'fail-down':    [[1.116,93.33,97.78],[1.140,93.33,96.30],[1.312,82.96,87.41],[0.777,117.04,120]]
++  };
++  for(const [i,role] of roles.entries()) {
++    for(const [action,counts] of Object.entries(specs)) {
++      const [expected,first,last]=measured[action==='fail-down-quiz'?'fail-down':action][i];
++      const label=`${role}/${action}`;
++      // 动作形变最大偏差为乐乐登场尾帧约 5.04%；首尾均值应在目标的 0.1% 内。
++      let sum=0;
++      for(const [index,width] of [[0,first],[counts[i]-1,last]]) {
++        const frame=api.frame(action,Math.ceil(index*1000/24),false,i);
++        assert.equal(path.basename(frame.src),`frame_${String(index).padStart(4,'0')}.png`,label);
++        const scale=api.scale(i,action);
++        assert.equal(scale,expected,`${label} 第 ${index} 帧倍率`);
++        assert.ok(Math.abs(width*scale/targets[i]-1)<0.051,`${label} 第 ${index} 帧宽度`);
++        sum+=width*scale;
++      }
++      assert.ok(Math.abs(sum/2/targets[i]-1)<0.001,`${label} 首尾平均宽度`);
+     }
+-    // 关系链传导等大：待机→胜跳→胜落、待机→败跳→败落（头壳宽为姿态不变量）
+-    const W={idle:[115,127,112,120], su0:[120,112,95,123], suL:[161,141,101,129], sd0:[119,117,117,137], fu0:[94,94,100,132], fuL:[96,94,101,126], fd0:[101,103,88,130]};
+-    const near=(a,b)=>Math.abs(a/b-1)<0.02;
+-    assert.ok(near(api.scale(role,'success-up')*W.su0[role], api.scale(role,'idle')*W.idle[role]), `${role} 待机→胜跳`);
+-    assert.ok(near(api.scale(role,'success-down')*W.sd0[role], api.scale(role,'success-up')*W.suL[role]), `${role} 胜跳→胜落`);
+-    assert.ok(near(api.scale(role,'fail-up')*W.fu0[role], api.scale(role,'idle')*W.idle[role]), `${role} 待机→败跳`);
+-    assert.ok(near(api.scale(role,'fail-down-quiz')*W.fd0[role], api.scale(role,'fail-up')*W.fuL[role]), `${role} 败跳→败落`);
+   }
+ });
+-test('登场尾帧与待机首帧使用各动作唯一倍率', () => {
+-  const {api}=harness();
+-  for (const [role,entranceHeight,idleHeight] of [[0,204,236],[1,223,248],[2,214,251],[3,183,252]]) {
+-    const actual=entranceHeight*api.scale(role,'entrance');
+-    const target=idleHeight*api.scale(role,'idle');
+-    assert.ok(Math.abs(actual/target-1)<0.01, `role ${role}: ${actual} vs ${target}`);
+-  }
++test('登场跳入待机时从待机首帧开始循环', () => {
+   const game=fs.readFileSync(path.join(root,'index.html'),'utf8');
+   assert.match(game,/BirdSequences\.frame\('idle', Math\.max\(0, t - timeline\.jumpEnd\), true, i\)/);
+ });
