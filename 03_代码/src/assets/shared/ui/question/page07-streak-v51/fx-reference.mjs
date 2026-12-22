@@ -4,7 +4,7 @@
 // arrivals and start each transition from the partition actually visible at that instant.
 export function page07Zones(lanes){
  const high=lanes.map((v,i)=>({i,x:v.x,age:v.zoneAge ?? v.ms+1000/30,n:v.zoneN ?? (v.hit&&v.correct?v.after.n:0)}))
-  .filter(v=>[5,8].includes(v.n)&&v.age>=0).sort((a,b)=>b.age-a.age||a.x-b.x);
+  .filter(v=>v.n>=5&&v.age>=0).sort((a,b)=>b.age-a.age||a.x-b.x);
  const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
  const plan=ids=>{const sorted=ids.slice().sort((a,b)=>a.x-b.x),out={};sorted.forEach((v,j)=>{out[v.i]={l:j?(v.x+sorted[j-1].x)/2:36,r:j+1<sorted.length?(v.x+sorted[j+1].x)/2:1884}});return out};
  let members=[],from={},target={},start=0;
@@ -355,14 +355,14 @@ function tag50(n,x,y,k,alpha){if(n<2||alpha<=.001)return;
  labelImage('label'+(wide?'Double':'Single')+tier,wide?108:92,52,wide?54:46,25);
  ink(n+'连',0,0,36,'#fffef8',dark,4);c.restore()
 }
-function badge50(n,x,y,t){
+function badge50(n,x,y,t,count){
  const [,dark]=tone(n),pop=ease((t-48)/145),depart=ease((t-859)/332);
  const r=pop*(1-depart);if(r<.001)return;
  c.save();c.translate(x-65+depart*180,y+163*depart-11*Math.sin(pi*depart));
  const k=(.66+.34*pop+.094*Math.sin(pi*pop))*(1-.53*depart);c.scale(k,k);c.rotate(-.07);c.globalAlpha*=pop*(1-ease((depart-.64)/.31));
  labelImage('labelHit'+n,166,80,83,39);
- const numeral=String(n);
- ink(numeral,-22,-6,72,'#fffce7',dark,7);ink('连',27,1,48,'#fff',dark,5);
+ const numeral=String(count);
+ ink(numeral,count>=10?-26:-22,-6,count>=10?48:72,'#fffce7',dark,7);ink('连',27,1,48,'#fff',dark,5);
  function labelStar(id,x,y,w,h,px,py,rot,scale=1){c.save();c.translate(x,y);c.rotate(rot);c.scale(scale,scale);labelImage('labelStar'+id,w,h,px,py);c.restore()}
  labelStar(1,-67,-30,42,55,21,27,-.09,(14+.8*Math.sin(t*.018))/14.8);
  if(n>=5)labelStar(2,64,-30,35,45,18,22,.15);
@@ -386,7 +386,7 @@ function reward50(v){const {x,ms:t,delta,lv:n,correct,cm,sm}=v;
 function feedback(v){const {x,ms:t,active,lv:n,before,after,st}=v;
  const tagX=x+115,tagY=950,burst=active&&n>0;
  if(burst){
-  tag50(before.n,tagX,tagY,1,1-ease(t/105));badge50(n,x,792,t);
+  tag50(before.n,tagX,tagY,1,1-ease(t/105));badge50(n,x,792,t,after.n);
   tag50(st.n,tagX,tagY,1+.10*Math.sin(pi*clamp((t-1090)/195)),ease((t-1070)/120));
  }else if(active&&!v.correct){tag50(before.n,tagX,tagY,1,1-ease(t/140))}
  else tag50(st.n,tagX,tagY,1,1);
@@ -401,7 +401,7 @@ function feedback(v){const {x,ms:t,active,lv:n,before,after,st}=v;
 // Pass the existing world painters as callbacks. Provide lanes sorted by seat, not hit time.
 function prepare(lanes){
  positions=lanes.map(v=>v.x);
- lv=lanes.map(v=>v.hit?(v.correct?v.after.n:-1):0);
+ lv=lanes.map(v=>v.hit?(v.correct?v.lv:-1):0);
  return page07Zones(lanes);
 }
 function draw(lanes,world){

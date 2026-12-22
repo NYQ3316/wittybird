@@ -1,0 +1,164 @@
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/ui/question/page07-streak-v51/fx-reference.mjs" "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/page07-streak-v51/fx-reference.mjs"
+index 4690f6d2692602b91199c5ce4975f02f704d5ba1..1622b99f5a0b71131199e99b122226be0c19530e 100644
+--- "a/03_\344\273\243\347\240\201/src/assets/shared/ui/question/page07-streak-v51/fx-reference.mjs"
++++ "b/03_\344\273\243\347\240\201/src/assets/shared/ui/question/page07-streak-v51/fx-reference.mjs"
+@@ -4,7 +4,7 @@
+ // arrivals and start each transition from the partition actually visible at that instant.
+ export function page07Zones(lanes){
+  const high=lanes.map((v,i)=>({i,x:v.x,age:v.zoneAge ?? v.ms+1000/30,n:v.zoneN ?? (v.hit&&v.correct?v.after.n:0)}))
+-  .filter(v=>[5,8].includes(v.n)&&v.age>=0).sort((a,b)=>b.age-a.age||a.x-b.x);
++  .filter(v=>v.n>=5&&v.age>=0).sort((a,b)=>b.age-a.age||a.x-b.x);
+  const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+  const plan=ids=>{const sorted=ids.slice().sort((a,b)=>a.x-b.x),out={};sorted.forEach((v,j)=>{out[v.i]={l:j?(v.x+sorted[j-1].x)/2:36,r:j+1<sorted.length?(v.x+sorted[j+1].x)/2:1884}});return out};
+  let members=[],from={},target={},start=0;
+@@ -355,14 +355,14 @@ function tag50(n,x,y,k,alpha){if(n<2||alpha<=.001)return;
+  labelImage('label'+(wide?'Double':'Single')+tier,wide?108:92,52,wide?54:46,25);
+  ink(n+'连',0,0,36,'#fffef8',dark,4);c.restore()
+ }
+-function badge50(n,x,y,t){
++function badge50(n,x,y,t,count){
+  const [,dark]=tone(n),pop=ease((t-48)/145),depart=ease((t-859)/332);
+  const r=pop*(1-depart);if(r<.001)return;
+  c.save();c.translate(x-65+depart*180,y+163*depart-11*Math.sin(pi*depart));
+  const k=(.66+.34*pop+.094*Math.sin(pi*pop))*(1-.53*depart);c.scale(k,k);c.rotate(-.07);c.globalAlpha*=pop*(1-ease((depart-.64)/.31));
+  labelImage('labelHit'+n,166,80,83,39);
+- const numeral=String(n);
+- ink(numeral,-22,-6,72,'#fffce7',dark,7);ink('连',27,1,48,'#fff',dark,5);
++ const numeral=String(count);
++ ink(numeral,count>=10?-26:-22,-6,count>=10?48:72,'#fffce7',dark,7);ink('连',27,1,48,'#fff',dark,5);
+  function labelStar(id,x,y,w,h,px,py,rot,scale=1){c.save();c.translate(x,y);c.rotate(rot);c.scale(scale,scale);labelImage('labelStar'+id,w,h,px,py);c.restore()}
+  labelStar(1,-67,-30,42,55,21,27,-.09,(14+.8*Math.sin(t*.018))/14.8);
+  if(n>=5)labelStar(2,64,-30,35,45,18,22,.15);
+@@ -386,7 +386,7 @@ function reward50(v){const {x,ms:t,delta,lv:n,correct,cm,sm}=v;
+ function feedback(v){const {x,ms:t,active,lv:n,before,after,st}=v;
+  const tagX=x+115,tagY=950,burst=active&&n>0;
+  if(burst){
+-  tag50(before.n,tagX,tagY,1,1-ease(t/105));badge50(n,x,792,t);
++  tag50(before.n,tagX,tagY,1,1-ease(t/105));badge50(n,x,792,t,after.n);
+   tag50(st.n,tagX,tagY,1+.10*Math.sin(pi*clamp((t-1090)/195)),ease((t-1070)/120));
+  }else if(active&&!v.correct){tag50(before.n,tagX,tagY,1,1-ease(t/140))}
+  else tag50(st.n,tagX,tagY,1,1);
+@@ -401,7 +401,7 @@ function feedback(v){const {x,ms:t,active,lv:n,before,after,st}=v;
+ // Pass the existing world painters as callbacks. Provide lanes sorted by seat, not hit time.
+ function prepare(lanes){
+  positions=lanes.map(v=>v.x);
+- lv=lanes.map(v=>v.hit?(v.correct?v.after.n:-1):0);
++ lv=lanes.map(v=>v.hit?(v.correct?v.lv:-1):0);
+  return page07Zones(lanes);
+ }
+ function draw(lanes,world){
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 6a216a394957bfebf44fed09fbd2e101a1f1188c..b2fdd023c2c8623ae5f2b973d7057a2456099216 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -478,7 +478,7 @@ body.touch.portrait #rotateHint{display:flex}
+ <script src="./ui/game-audio.js?v=1.166"></script>
+ <script src="./ui/page06-selection.js?v=1.154"></script>
+ <script src="./ui/bird-sequences.js?v=1.167"></script>
+-<script src="./ui/page07-streak.js?v=1.161"></script>
++<script src="./ui/page07-streak.js?v=1.169"></script>
+ <script src="./assets/shared/audio/questions/voice-index.js?v=1.165"></script>
+ <script>
+ /* ============================================================
+@@ -1751,7 +1751,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.168',         // 无正确选项时撞完全部箱子也提前收题
++  VERSION: '1.169',         // 连胜按区间连续播放
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -2791,7 +2791,7 @@ const Lobby = {
+   startTeam() {
+     this.page = 'team';
+     this.screen.dataset.phase = 'team';
+-    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.168" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
++    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.169" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+     this.screen.querySelector('iframe').focus();
+   },
+ 
+diff --git "a/03_\344\273\243\347\240\201/src/ui/page07-streak.js" "b/03_\344\273\243\347\240\201/src/ui/page07-streak.js"
+index 8c25fa1580ff25dc7e2eee713e76a30d48140539..0ffc4c7ca2230cacaa75c8c2e188355e798aa4e9 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/page07-streak.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/page07-streak.js"
+@@ -5,7 +5,7 @@ const Page07Streak = (() => {
+   async function load() {
+     if (!pendingLoad) pendingLoad = (async () => {
+       const [module, manifest, data] = await Promise.all([
+-        import(new URL(root + 'fx-reference.mjs?v=1.161', document.baseURI).href),
++        import(new URL(root + 'fx-reference.mjs?v=1.169', document.baseURI).href),
+         fetch(root + 'manifest.json').then(r => { if (!r.ok) throw Error('连胜素材清单加载失败'); return r.json(); }),
+         fetch(root + 'anchors.json').then(r => { if (!r.ok) throw Error('连胜锚点加载失败'); return r.json(); })
+       ]);
+@@ -40,7 +40,7 @@ const Page07Streak = (() => {
+     history[i] = !correct;
+     const after = {n:game.combo[i], nextSprint:game.isSprint(game.correctGot[i] + 1)};
+     events[i] = {before, after, correct, delta, cm, sm, encouraged, at:game.jumpAt[i] + Wonder.impactMs,
+-      lv:correct && [2,3,5,8].includes(after.n) ? after.n : 0};
++      lv:correct ? (after.n >= 8 ? 8 : after.n >= 5 ? 5 : after.n >= 3 ? 3 : after.n === 2 ? 2 : 0) : 0};
+   }
+   // 原定格足够长时不改变时序；若后续演出变长，只延长胜利定格。
+   function extraHold(i, fallAfterImpact) {
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/page07-streak.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/page07-streak.test.cjs"
+index c716414a51b9fe4698fc6db3f8fc9e2474f2649d..e21051fe4339beda0ee9194906b25b2421667b8f 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/page07-streak.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/page07-streak.test.cjs"
+@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'../../03_代码/src');
+ const asset=path.join(root,'assets/shared/ui/question/page07-streak-v51');
+ const manifest=JSON.parse(fs.readFileSync(path.join(asset,'manifest.json'),'utf8'));
+ const anchors=JSON.parse(fs.readFileSync(path.join(asset,'anchors.json'),'utf8'));
+-const js=fs.readFileSync(path.join(root,'ui/page07-streak.js'),'utf8').replace("import(new URL(root + 'fx-reference.mjs?v=1.161', document.baseURI).href)",'getModule()');
++const js=fs.readFileSync(path.join(root,'ui/page07-streak.js'),'utf8').replace("import(new URL(root + 'fx-reference.mjs?v=1.169', document.baseURI).href)",'getModule()');
+ function fixture(){
+  const drawn=[]; let images=0; const c={clearRect(){},save(){},scale(){},restore(){}};
+  class Image {set src(v){this.url=v;images++;queueMicrotask(()=>this.onload())}}
+@@ -26,7 +26,14 @@ test('逐席失败、未答、错后鼓励与精确档位使用真实结果',asy
+  api.nextRound(4);g.answered.fill(false);g.answered[1]=true;g.combo[1]=2;g.correctGot[1]=2;api.answer(g,1,true,{n:1,nextSprint:false},10,1,1);assert.equal(api.lanes(g,1100)[1].lv,2);
+  api.nextRound(4);g.answered.fill(false);g.answered[0]=true;g.combo[0]=1;g.correctGot[0]=1;api.answer(g,0,true,{n:0,nextSprint:false},10,1,1);assert.equal(api.lanes(g,1100)[0].encouraged,true);
+  api.nextRound(4);g.combo[0]=2;g.correctGot[0]=2;api.answer(g,0,true,{n:1,nextSprint:false},10,1,1);lanes=api.lanes(g,1100);assert.equal(lanes[0].encouraged,false);assert.equal(lanes[0].lv,2);assert.equal(lanes[0].after.nextSprint,true);
+- for(const n of [3,4,5,6,7,8,9]){api.nextRound(4);g.combo[0]=n;api.answer(g,0,true,{n:n-1,nextSprint:false},15,1.5,1);assert.equal(api.lanes(g,1100)[0].lv,[3,5,8].includes(n)?n:0)}
++ for(const [n,tier] of [0,0,2,3,3,5,5,5,8,8,8,8,8].entries()){
++  if(!n)continue;
++  api.nextRound(4);
++  for(let i=0;i<4;i++){
++   g.combo[i]=n;api.answer(g,i,true,{n:n-1,nextSprint:false},15,1.5,1);
++   const lane=api.lanes(g,1100)[i];assert.equal(lane.lv,tier);assert.equal(lane.after.n,n);
++  }
++ }
+ });
+ test('决胜标签只在决胜回合且具备个人倍率资格时显示',()=>{
+  const {api,g}=fixture();api.reset(4);g.correctGot[0]=2;
+@@ -51,6 +58,7 @@ test('高档通道同时与错峰加入均从当前分区平滑收束',async()=>
+  z=page07Zones(lanes([300,100,100,100]));assert.equal(z[0].r,576);assert.equal(z[3].l,1344);
+  const before=page07Zones(lanes([250,50,-1,-1]))[0].r;
+  const same=page07Zones(lanes([250,50,0,-1]))[0].r;assert.equal(before,same);
++ assert.deepEqual(page07Zones([6,7,9,12].map((zoneN,i)=>({zoneN,zoneAge:300,x:384*(i+1)}))),page07Zones(lanes([300,300,300,300])));
+  const dynamic=page07Zones([{x:500,zoneAge:200,zoneN:5},{x:1280,zoneAge:200,zoneN:8}]);assert.equal(dynamic[0].r,890);assert.equal(dynamic[1].l,890);
+ });
+ 
+@@ -76,7 +84,9 @@ test('标签使用正式贴图及原点锚定，旧绘制底板不再调用',asy
+  const images=Object.fromEntries(keys.map(key=>[key,{key}]));
+  const fx=createPage07FX(ctx,images,anchors);
+  const lane={i:0,x:384,hit:true,active:true,ms:200,before:{n:7},after:{n:8,nextSprint:true},st:{n:8,nextSprint:true},correct:true,lv:8,delta:30,cm:1.5,sm:2};
+- fx.foreground([lane]);
++ const texts=[];ctx.fillText=text=>texts.push(text);
++ fx.foreground([{...lane,after:{n:12},st:{n:12}}]);assert.ok(texts.includes('12'));assert.ok(calls.some(c=>c[0]==='labelHit8'));
++ calls.length=0;fx.foreground([lane]);
+  for(const key of ['labelHit8','labelStar1','labelStar2','labelStar3','labelCombo','labelFinal'])assert.ok(calls.some(c=>c[0]===key),key);
+  calls.length=0;fx.foreground([{...lane,ms:1150}]);assert.ok(calls.some(c=>c[0]==='labelSingle8'));
+  calls.length=0;fx.foreground([lane]);
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index 8fb5f1424becd856c4ffed930b9064c9ba9f2a28..acc73fbfe699a7080ff86baa227b8f83755c7968 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -910,4 +910,8 @@
+ | 需求 | 修改 | `01_需求/策划案/错题挑战模式需求_v1.0.md` 已登记进需求树，补充人脸角色 ID、正确位未作答、选项与版本快照、跨设备共享、题库下架／答案修正等待确认与实施前置；错题挑战 UI 暂不新增独立页面节点，避免把待确认设计计为已存在页面。 |
+ | 资产 | 待复核 | 未改写 `resource-data.js` 的人工复核基线与第一父链 SHA；仅统一该脚本缓存参数。游戏主文件变化较大，资源接入状态继续保守处理，待逐项人工复核后再更新。 |
+ | 测试 | 通过 | `node --check` 检查 `data.js`、`resource-data.js`、`resource-view.js` 通过；`bird:test` 69/69、`bank:test` 38/38、`review:test` 6/6、`team:test` 23/23、`audio:test` 14/14 通过；`assets:test` 检查 177 个引用与动态变体通过。临时工作树通过软链复用主仓 `node_modules`，未修改依赖清单。 |
+-| 验收边界 | 不变 | 以上为源码、交接表与自动测试核验；线上完整对局、浏览器交互、语音听感、真机体感、资源人工复核均未宣称完成。线上结果以最终推送后的 Pages 部署与文件回读为准。 |
++| 验收边界 | 不变 | 以上为源码、交接表与自动测试核验；线上完整对局、浏览器交互、语音听感、真机体感、资源人工复核均未宣称完成。线上结果以最终推送后的 Pages 部署与文件回读为准。
++
++## v1.169｜PAGE-07 连胜区间修复（待工作台同步）
++- 需求/UI：知识抢答每次连对均按 2、3–4、5–7、8 以上（含 8）分别播放 2/3/5/8 档，达成签和常驻签显示实际次数；高档多人避让同步覆盖，计分不变。沿用原资产。依据：同提交 page07-streak.js、fx-reference.mjs 和 page07-streak.test.cjs。
++- 补交 v1.168（33df55f1）：无正确选项时全员撞完按两秒规则提前收题，原倒计时优先。 |

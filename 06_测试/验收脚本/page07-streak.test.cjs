@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'../../03_代码/src');
 const asset=path.join(root,'assets/shared/ui/question/page07-streak-v51');
 const manifest=JSON.parse(fs.readFileSync(path.join(asset,'manifest.json'),'utf8'));
 const anchors=JSON.parse(fs.readFileSync(path.join(asset,'anchors.json'),'utf8'));
-const js=fs.readFileSync(path.join(root,'ui/page07-streak.js'),'utf8').replace("import(new URL(root + 'fx-reference.mjs?v=1.161', document.baseURI).href)",'getModule()');
+const js=fs.readFileSync(path.join(root,'ui/page07-streak.js'),'utf8').replace("import(new URL(root + 'fx-reference.mjs?v=1.169', document.baseURI).href)",'getModule()');
 function fixture(){
  const drawn=[]; let images=0; const c={clearRect(){},save(){},scale(){},restore(){}};
  class Image {set src(v){this.url=v;images++;queueMicrotask(()=>this.onload())}}
@@ -26,7 +26,14 @@ test('逐席失败、未答、错后鼓励与精确档位使用真实结果',asy
  api.nextRound(4);g.answered.fill(false);g.answered[1]=true;g.combo[1]=2;g.correctGot[1]=2;api.answer(g,1,true,{n:1,nextSprint:false},10,1,1);assert.equal(api.lanes(g,1100)[1].lv,2);
  api.nextRound(4);g.answered.fill(false);g.answered[0]=true;g.combo[0]=1;g.correctGot[0]=1;api.answer(g,0,true,{n:0,nextSprint:false},10,1,1);assert.equal(api.lanes(g,1100)[0].encouraged,true);
  api.nextRound(4);g.combo[0]=2;g.correctGot[0]=2;api.answer(g,0,true,{n:1,nextSprint:false},10,1,1);lanes=api.lanes(g,1100);assert.equal(lanes[0].encouraged,false);assert.equal(lanes[0].lv,2);assert.equal(lanes[0].after.nextSprint,true);
- for(const n of [3,4,5,6,7,8,9]){api.nextRound(4);g.combo[0]=n;api.answer(g,0,true,{n:n-1,nextSprint:false},15,1.5,1);assert.equal(api.lanes(g,1100)[0].lv,[3,5,8].includes(n)?n:0)}
+ for(const [n,tier] of [0,0,2,3,3,5,5,5,8,8,8,8,8].entries()){
+  if(!n)continue;
+  api.nextRound(4);
+  for(let i=0;i<4;i++){
+   g.combo[i]=n;api.answer(g,i,true,{n:n-1,nextSprint:false},15,1.5,1);
+   const lane=api.lanes(g,1100)[i];assert.equal(lane.lv,tier);assert.equal(lane.after.n,n);
+  }
+ }
 });
 test('决胜标签只在决胜回合且具备个人倍率资格时显示',()=>{
  const {api,g}=fixture();api.reset(4);g.correctGot[0]=2;
@@ -51,6 +58,7 @@ test('高档通道同时与错峰加入均从当前分区平滑收束',async()=>
  z=page07Zones(lanes([300,100,100,100]));assert.equal(z[0].r,576);assert.equal(z[3].l,1344);
  const before=page07Zones(lanes([250,50,-1,-1]))[0].r;
  const same=page07Zones(lanes([250,50,0,-1]))[0].r;assert.equal(before,same);
+ assert.deepEqual(page07Zones([6,7,9,12].map((zoneN,i)=>({zoneN,zoneAge:300,x:384*(i+1)}))),page07Zones(lanes([300,300,300,300])));
  const dynamic=page07Zones([{x:500,zoneAge:200,zoneN:5},{x:1280,zoneAge:200,zoneN:8}]);assert.equal(dynamic[0].r,890);assert.equal(dynamic[1].l,890);
 });
 
@@ -76,7 +84,9 @@ test('标签使用正式贴图及原点锚定，旧绘制底板不再调用',asy
  const images=Object.fromEntries(keys.map(key=>[key,{key}]));
  const fx=createPage07FX(ctx,images,anchors);
  const lane={i:0,x:384,hit:true,active:true,ms:200,before:{n:7},after:{n:8,nextSprint:true},st:{n:8,nextSprint:true},correct:true,lv:8,delta:30,cm:1.5,sm:2};
- fx.foreground([lane]);
+ const texts=[];ctx.fillText=text=>texts.push(text);
+ fx.foreground([{...lane,after:{n:12},st:{n:12}}]);assert.ok(texts.includes('12'));assert.ok(calls.some(c=>c[0]==='labelHit8'));
+ calls.length=0;fx.foreground([lane]);
  for(const key of ['labelHit8','labelStar1','labelStar2','labelStar3','labelCombo','labelFinal'])assert.ok(calls.some(c=>c[0]===key),key);
  calls.length=0;fx.foreground([{...lane,ms:1150}]);assert.ok(calls.some(c=>c[0]==='labelSingle8'));
  calls.length=0;fx.foreground([lane]);

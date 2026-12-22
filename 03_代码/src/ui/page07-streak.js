@@ -5,7 +5,7 @@ const Page07Streak = (() => {
   async function load() {
     if (!pendingLoad) pendingLoad = (async () => {
       const [module, manifest, data] = await Promise.all([
-        import(new URL(root + 'fx-reference.mjs?v=1.161', document.baseURI).href),
+        import(new URL(root + 'fx-reference.mjs?v=1.169', document.baseURI).href),
         fetch(root + 'manifest.json').then(r => { if (!r.ok) throw Error('连胜素材清单加载失败'); return r.json(); }),
         fetch(root + 'anchors.json').then(r => { if (!r.ok) throw Error('连胜锚点加载失败'); return r.json(); })
       ]);
@@ -40,7 +40,7 @@ const Page07Streak = (() => {
     history[i] = !correct;
     const after = {n:game.combo[i], nextSprint:game.isSprint(game.correctGot[i] + 1)};
     events[i] = {before, after, correct, delta, cm, sm, encouraged, at:game.jumpAt[i] + Wonder.impactMs,
-      lv:correct && [2,3,5,8].includes(after.n) ? after.n : 0};
+      lv:correct ? (after.n >= 8 ? 8 : after.n >= 5 ? 5 : after.n >= 3 ? 3 : after.n === 2 ? 2 : 0) : 0};
   }
   // 原定格足够长时不改变时序；若后续演出变长，只延长胜利定格。
   function extraHold(i, fallAfterImpact) {
