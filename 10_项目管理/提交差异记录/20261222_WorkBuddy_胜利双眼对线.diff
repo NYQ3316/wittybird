@@ -1,0 +1,90 @@
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 06c2a4e1..13d25702 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -477,7 +477,7 @@ body.touch.portrait #rotateHint{display:flex}
+ <script src="./ui/page-05-ready.js?v=1.156"></script>
+ <script src="./ui/game-audio.js?v=1.160"></script>
+ <script src="./ui/page06-selection.js?v=1.154"></script>
+-<script src="./ui/bird-sequences.js?v=1.163"></script>
++<script src="./ui/bird-sequences.js?v=1.164"></script>
+ <script src="./ui/page07-streak.js?v=1.161"></script>
+ <script src="./assets/shared/audio/questions/voice-index.js?v=1.75"></script>
+ <script>
+@@ -1751,7 +1751,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.163',         // 四角色动作倍率与衔接锚点
++  VERSION: '1.164',         // 四角色动作倍率与衔接锚点
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -2791,7 +2791,7 @@ const Lobby = {
+   startTeam() {
+     this.page = 'team';
+     this.screen.dataset.phase = 'team';
+-    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.163" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
++    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.164" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+     this.screen.querySelector('iframe').focus();
+   },
+ 
+@@ -3151,7 +3151,9 @@ const Wonder = (() => {
+       const t=clamp(jumpAge/IMPACT),start=ground('success-up')-lift('success-up');
+       return {action:'success-up',elapsed:300*t,top:start+(contact-start)*(t*(1.15-.15*t))};
+     }
+-    const peak=correct?Math.max(248,contact-72):contact;
++    // 红线不动：撞箱后才从头壳接触过渡到胜起尾帧双眼中点对线。
++    const eyeLine=Math.max(248,contact-72);
++    const peak=correct?eyeLine+BirdSequences.eyeLift(i,'success-up')-lift('success-up'):contact;
+     const age=hitAge-(correct?WIN_FALL+extraHold:MISS_HOLD);
+     if(age<0){
+       if(!correct)return {action:'fail-up',elapsed:499,top:contact};
+@@ -3169,7 +3171,7 @@ const Wonder = (() => {
+       return {action,elapsed:age,bottom};
+     }
+     const action='success-down';
+-    const start=BirdSequences.fallOrigin(i,true,peak+lift('success-up'));
++    const start=eyeLine+BirdSequences.eyeLift(i,action);
+     const p=BirdSequences.successFallProgress(i,age);
+     return {action,elapsed:age,bottom:start+(ground(action)-start)*p,dx:BirdSequences.fallShift(i,true)*(1-p)};
+   }
+diff --git "a/03_\344\273\243\347\240\201/src/ui/bird-sequences.js" "b/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
+index 91cee638..336a4379 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/bird-sequences.js"
+@@ -118,7 +118,12 @@ const BirdSequences = (() => {
+   }
+   function groundLift(i=0, action='entrance') { return (256-footRow(i,action))/256; }
+   function grounded(i, action) { return 661.6 + 162.4*scale(i,action)*groundLift(i,action); }
+-  // 只以起跳末帧与下落首帧脸心换算画布原点，之后保留素材内部位移。
++  // 256 原帧上两瞳中心的平均行：胜起末帧、胜落首帧分别测量。
++  function eyeLift(i, action) {
++    const row=(action==='success-up'?[88.6,85.7,74.1,62.5]:[93.3,90.1,75.9,61.5])[i];
++    return (256-row)*162.4*scale(i,action)/256;
++  }
++  // 其他玩法保留原有脸心换算。
+   function fallOrigin(i, correct, upBottom) {
+     const up=correct?'success-up':'fail-up', down=correct?'success-down':'fail-down';
+     const from=(correct?[95,89,76,70]:[130,111,92,79])[i];
+@@ -143,5 +148,5 @@ const BirdSequences = (() => {
+     const t = Math.max(0, Math.min(1, (elapsed - hold) / (land - hold)));
+     return t * t * (2 - t);
+   }
+-  return {load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow, grounded, fallOrigin, fallShift, successFallProgress};
++  return {load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow, grounded, eyeLift, fallOrigin, fallShift, successFallProgress};
+ })();
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index 6a3f37aa..43c2c1a2 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -727,7 +727,8 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
+       near(api.birdPose(414,impact,0,ok,i).top,414);
+       const before=api.birdPose(414,impact,at-.001,ok,i), first=api.birdPose(414,impact,at,ok,i);
+       if(ok){
+-        near(before.top+([95,89,76,70][i]-anchor)*unit(up),first.bottom+([96,98,80,68][i]-256)*unit(down));
++        near(before.top+([88.6,85.7,74.1,62.5][i]-anchor)*unit(up),342);
++        near(first.bottom+([93.3,90.1,75.9,61.5][i]-256)*unit(down),342);
+         near(([119,134,125,128][i]-128)*unit(up),first.dx+([124,129,128,122][i]-128)*unit(down));
+       }else{
+         near(first.bottom-[4,4,4,5][i]*unit(down),616);

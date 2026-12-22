@@ -727,7 +727,8 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
       near(api.birdPose(414,impact,0,ok,i).top,414);
       const before=api.birdPose(414,impact,at-.001,ok,i), first=api.birdPose(414,impact,at,ok,i);
       if(ok){
-        near(before.top+([95,89,76,70][i]-anchor)*unit(up),first.bottom+([96,98,80,68][i]-256)*unit(down));
+        near(before.top+([88.6,85.7,74.1,62.5][i]-anchor)*unit(up),342);
+        near(first.bottom+([93.3,90.1,75.9,61.5][i]-256)*unit(down),342);
         near(([119,134,125,128][i]-128)*unit(up),first.dx+([124,129,128,122][i]-128)*unit(down));
       }else{
         near(first.bottom-[4,4,4,5][i]*unit(down),616);
