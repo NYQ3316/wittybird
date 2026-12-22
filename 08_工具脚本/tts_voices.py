@@ -49,7 +49,7 @@ def dump(obj):
     return (json.dumps(obj,ensure_ascii=False,indent=1,sort_keys=True)+'\n').encode()
 
 
-def build(trace, source, out):
+def build(trace, source, out, *, export=True, report=None):
     if ROOT in out.resolve().parents or ROOT == out.resolve():
         raise ValueError('候选目录必须在仓库外')
     audio = ROOT/'03_代码/src/assets/shared/audio/questions'
@@ -70,20 +70,24 @@ def build(trace, source, out):
             groups[r['线上id'].strip()].add((norm(r['原题目']),r['朗读转译文本'].strip(),r['语气配置'].strip()))
     history = load(LOG)
     target = out/'questions'
-    target.mkdir(parents=True,exist_ok=True)
+    if export:
+        target.mkdir(parents=True,exist_ok=True)
+    findings = {x['id']:x['hits'] for x in report['issues']} if report else {}
     mapping = {i:registry[k] for i,k in original.items()}
     existing = defaultdict(set)
     for k,(config,ids) in records.items():
         if not re.fullmatch('V[0-9a-f]{24}',k):
             raise ValueError(k)
-        data = (audio/(k+'.ogg')).read_bytes()
-        if hashlib.sha256(data).hexdigest()!=config[4]:
-            raise ValueError('音频变化：'+k)
-        save(target/(registry[k]+'.ogg'),data)
+        if export:
+            data = (audio/(k+'.ogg')).read_bytes()
+            if hashlib.sha256(data).hexdigest()!=config[4]:
+                raise ValueError('音频变化：'+k)
+            save(target/(registry[k]+'.ogg'),data)
         if config[1]:
             existing[tuple(config[:4])].add(registry[k])
-    save(target/'fallback-answer.ogg',(audio/'fallback-answer.ogg').read_bytes())
-    if {p.stem for p in target.glob('*.ogg')} != set(mapping.values())|{'fallback-answer'}:
+    if export:
+        save(target/'fallback-answer.ogg',(audio/'fallback-answer.ogg').read_bytes())
+    if export and {p.stem for p in target.glob('*.ogg')} != set(mapping.values())|{'fallback-answer'}:
         raise ValueError('候选集存在额外文件或缺失')
     # 仅产出候选索引；规则告警与旧录音分离，禁止静默换音。
     newjs = js.split('freeze(')[0]+'freeze('+json.dumps(mapping,sort_keys=True)+');'+js.split(');',1)[1].replace('[0-9a-f]{24}','[0-9]{6}')
@@ -97,7 +101,7 @@ def build(trace, source, out):
             blocked[i] = '待补转译' if not entries else '题干或转译冲突'
             continue
         _,text,tone = entries[0]
-        hits = check(q['stem'],text)
+        hits = findings.get(i, {}) if report else check(q['stem'],text)
         if state in ('hold','stale') or 'R01' in hits or (hits and state!='lock'):
             blocked[i] = [state,hits]
             continue
@@ -112,8 +116,9 @@ def build(trace, source, out):
     queue = plan(needed,existing)
     save(out/'queue.json',dump(queue))
     save(out/'review.json',dump(blocked))
-    save(out/'resources.json',dump({registry[k]:v for k,v in records.items()}))
-    save(target/'voice-index.js',newjs.encode())
+    if export:
+        save(out/'resources.json',dump({registry[k]:v for k,v in records.items()}))
+        save(target/'voice-index.js',newjs.encode())
     # 单一发号端提交台账；已有台账不原位覆盖，同步主线后再合并增量。
     if not REG.exists():
         save(REG,dump(registry))

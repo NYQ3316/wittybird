@@ -108,6 +108,7 @@ def scan(dbpath, source, batch=False, rule=None):
     if path.read_text('utf8') != body:
         raise ValueError('报告校验失败')
     print(name,count,'重算',runs,'命中题数',len(report),Counter(k for x in report for k in x['hits']))
+    return path, runs
 
 
 if __name__ == '__main__':

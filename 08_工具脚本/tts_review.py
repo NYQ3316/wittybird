@@ -14,6 +14,7 @@ LOG = Path(__file__).with_name('tts_reviews.jsonl')
 
 def fingerprint(q, entries):
     data = {k:v for k,v in q.items() if k not in ('difficulty','legacy')}
+    data['id'] = str(q['id'])  # JSON 数字题号与 SQLite 字符串题号采用同一指纹
     return hashlib.sha256(json.dumps([data, entries], sort_keys=True).encode()).hexdigest()
 
 
