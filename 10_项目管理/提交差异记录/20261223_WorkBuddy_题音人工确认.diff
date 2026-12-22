@@ -1,0 +1,222 @@
+diff --git "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/test_tts_review.py" "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/test_tts_review.py"
+new file mode 100644
+index 0000000000000000000000000000000000000000..0b0410ecb47942db64211c9468eb2ee8389273d3
+--- /dev/null
++++ "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/test_tts_review.py"
+@@ -0,0 +1,40 @@
++import os
++import tempfile
++import unittest
++from tts_review import append, load, status
++
++
++class AppendLoadTests(unittest.TestCase):
++    def test_undo_restores_history_and_keeps_other_question(self):
++        with tempfile.TemporaryDirectory() as d:
++            path = os.path.join(d, 'reviews.jsonl')
++            qid, other, fp = '123456789', '987654321', 'a'*64
++            append(path,qid,fp,'lock','锁定')
++            append(path,other,'b'*64,'hold','暂缓')
++            append(path,qid,'b'*64,'hold','暂缓')
++            append(path,qid,'b'*64,'undo','撤销')
++            self.assertEqual(status(load(path)[qid],fp),'lock')
++            self.assertEqual(status(load(path)[qid],'b'*64),'stale')
++            append(path,qid,fp,'undo','撤销')
++            history = load(path)
++            self.assertEqual([e['action'] for e in history[qid]],['lock','hold','undo','undo'])
++            self.assertEqual(status(history[qid],fp),'open')
++            self.assertEqual(len(history[other]),1)
++            self.assertEqual(history[other][0]['action'],'hold')
++
++    def test_undo_empty_history_raises(self):
++        with tempfile.TemporaryDirectory() as d:
++            with self.assertRaises(ValueError):
++                append(os.path.join(d,'reviews.jsonl'),'123456789','a'*64,'undo','撤销')
++
++    def test_existing_lock_file_raises(self):
++        with tempfile.TemporaryDirectory() as d:
++            path = os.path.join(d,'reviews.jsonl')
++            with open(path+'.lock','x'):
++                pass
++            with self.assertRaises(FileExistsError):
++                append(path,'123456789','a'*64,'lock','锁定')
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_review.py" "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_review.py"
+new file mode 100644
+index 0000000000000000000000000000000000000000..5941c23f7f7d25e26c5b227fe2f1270d7596119d
+--- /dev/null
++++ "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_review.py"
+@@ -0,0 +1,91 @@
++"""题音人工审核事件：只追加，不改原题或转译。"""
++import argparse
++import hashlib
++import json
++import os
++import re
++import tempfile
++import uuid
++from datetime import datetime, timezone
++from pathlib import Path
++
++LOG = Path(__file__).with_name('tts_reviews.jsonl')
++
++
++def fingerprint(q, entries):
++    data = {k:v for k,v in q.items() if k not in ('difficulty','legacy')}
++    return hashlib.sha256(json.dumps([data, entries], sort_keys=True).encode()).hexdigest()
++
++
++def load(path):
++    grouped = {}
++    p = Path(path)
++    if p.exists():
++        for line in p.read_text('utf8').splitlines():
++            event = json.loads(line)
++            group = grouped.setdefault(event['qid'], [])
++            if event['parent'] != (group[-1]['id'] if group else None):
++                raise ValueError('审核历史分叉：'+event['qid'])
++            group.append(event)
++    return grouped
++
++
++def status(events, fp):
++    if not events or events[-1]['state'] == 'open':
++        return 'open'
++    return events[-1]['state'] if events[-1]['fp'] == fp else 'stale'
++
++
++def append(path, qid, fingerprint, action, reason):
++    if action not in ('lock','hold','revoke','undo') or not reason.strip():
++        raise ValueError('操作或原因错误')
++    if not re.fullmatch('[0-9]{9}',qid) or not re.fullmatch('[0-9a-f]{64}',fingerprint):
++        raise ValueError('题号或指纹错误')
++    p = Path(path)
++    lock = Path(str(p)+'.lock')
++    fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
++    tmp = None
++    try:
++        events = load(p).get(qid, [])
++        state = 'open' if action == 'revoke' else action
++        if action == 'undo':
++            # 重放有效操作栈，连续撤销不会来回切换或把旧确认套到新内容。
++            stack = []
++            for e in events:
++                if e['action'] == 'undo':
++                    stack.pop()
++                else:
++                    stack.append(e)
++            if not stack:
++                raise ValueError('没有可撤销记录')
++            stack.pop()
++            state = stack[-1]['state'] if stack else 'open'
++            if stack:
++                fingerprint = stack[-1]['fp']
++        event = dict(id=uuid.uuid4().hex,qid=qid,fp=fingerprint,action=action,state=state,
++                     parent=events[-1]['id'] if events else None,reason=reason,
++                     time=datetime.now(timezone.utc).isoformat())
++        old = p.read_bytes() if p.exists() else b''
++        with tempfile.NamedTemporaryFile('wb',dir=p.parent,delete=False) as f:
++            tmp = Path(f.name)
++            f.write(old + (b'\n' if old and not old.endswith(b'\n') else b''))
++            f.write((json.dumps(event,ensure_ascii=False)+'\n').encode())
++            f.flush()
++            os.fsync(f.fileno())
++        os.replace(tmp,p)
++        return event
++    finally:
++        if tmp:
++            tmp.unlink(missing_ok=True)
++        os.close(fd)
++        lock.unlink()
++
++
++if __name__ == '__main__':
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('qid')
++    p.add_argument('fp',help='复核报告中的内容指纹')
++    p.add_argument('action',choices=['lock','hold','revoke','undo'])
++    p.add_argument('reason')
++    a = p.parse_args()
++    print(append(LOG,a.qid,a.fp,a.action,a.reason))
+diff --git "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_reviews.jsonl" "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_reviews.jsonl"
+new file mode 100644
+index 0000000000000000000000000000000000000000..402f52640f164e7e4c07e084443d49d382411cf5
+--- /dev/null
++++ "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_reviews.jsonl"
+@@ -0,0 +1,12 @@
++{"id": "82269947607144a1b5ca8a5bcef9f8cb", "qid": "505023008", "fp": "e65e8b8cdf8a0fcdbc6841a973821d21cce8d8c49b85b67419f049b91107f2e1", "action": "lock", "state": "lock", "parent": null, "reason": "历史人工确认转译：国庆节时，学校举行升旗仪式，我们<strong>应该怎么做</strong>？", "time": "2026-12-22T16:18:08.900124+00:00"}
++{"id": "bc8a6aad16ce4cc1a7725a9d2cc92822", "qid": "302014005", "fp": "9b5592c8d52defc82468675b44abfac5250515c2bb497c49c0390bf03d11b06a", "action": "lock", "state": "lock", "parent": null, "reason": "历史人工确认转译：这是什么符号？", "time": "2026-12-22T16:18:09.350447+00:00"}
++{"id": "a550576e2d1a4c3fb6c9624dbd9d37ea", "qid": "102008042", "fp": "55d3c7edc37aeafee989662d324f7c484c63aaa2fb27e26862edd794010d910f", "action": "lock", "state": "lock", "parent": null, "reason": "历史人工确认转译：再放5个方框是几个？", "time": "2026-12-22T16:18:09.692603+00:00"}
++{"id": "065fe0915c484a0dbd1be86d68f40f0d", "qid": "102008043", "fp": "d7b3f30ddcf9979fcdc941a67fc18fcd014888cd1019f25d75033318468ddcee", "action": "lock", "state": "lock", "parent": null, "reason": "历史人工确认转译：实心圆比空心圆多几个，<strong>用什么算式表示</strong>？", "time": "2026-12-22T16:18:10.036474+00:00"}
++{"id": "64287b0aa96c4becbe2ddba71647523f", "qid": "102008045", "fp": "55a4e2f45a5760c2bc70647dc7b6b6aa087fbe18d7ab38025170d7a5fd1df873", "action": "lock", "state": "lock", "parent": null, "reason": "历史人工确认转译：圆形比方形少，<strong>对吗</strong>？", "time": "2026-12-22T16:18:10.319313+00:00"}
++{"id": "5a1e442ef0d64c07b13001119f992542", "qid": "102008056", "fp": "80037260387fca303505af7e844233258ab993ed53afdcd4433fb61ede4cb075", "action": "lock", "state": "lock", "parent": null, "reason": "历史人工确认转译：实心圆比空心圆多两个，<strong>对吗</strong>？", "time": "2026-12-22T16:18:10.612730+00:00"}
++{"id": "8df94ef7482647e6b23618a12b0e2ced", "qid": "102008060", "fp": "bb132297040498d54ef2251b2a7aad773cb8691cf9a508a59c1681bbd35c9d21", "action": "lock", "state": "lock", "parent": null, "reason": "历史人工确认转译：图中去掉实心圆，用<strong>什么算式</strong>？", "time": "2026-12-22T16:18:10.894651+00:00"}
++{"id": "18e4a482c9b048a88e128d9e58d838ec", "qid": "102008063", "fp": "dec8d5f67467dd8728e7ab5a3c6ea93336b196fe48d5e30dfa67b917b771f892", "action": "lock", "state": "lock", "parent": null, "reason": "历史人工确认转译：多几个空心圆，<strong>就和实心圆一样多</strong>？", "time": "2026-12-22T16:18:11.168137+00:00"}
++{"id": "b8c450a8f6024b6e9a1ef52b0ea35886", "qid": "102008067", "fp": "d9c433c189eaddbd5fb9751781d96bad60310c362010454da213cf1cb11921a0", "action": "lock", "state": "lock", "parent": null, "reason": "历史人工确认转译：去掉两个实心圆，<strong>一共几个图形</strong>？", "time": "2026-12-22T16:18:11.449447+00:00"}
++{"id": "cbdeab2e7d954606913d399f9b150d0a", "qid": "102009016", "fp": "ef1e70d5d1efbdd57598987ffba8e8abeeb43f244e34f5778f05cba77de43493", "action": "lock", "state": "lock", "parent": null, "reason": "历史人工确认转译：两个圆圈中间是<strong>什么图形</strong>？", "time": "2026-12-22T16:18:11.734500+00:00"}
++{"id": "e1f610fd78914d438491e0fd62cfa552", "qid": "202006070", "fp": "3bc9255e9585c8d311e68edb192d07b49c8e3ef53543db6c62a26683af13f27b", "action": "lock", "state": "lock", "parent": null, "reason": "历史人工确认转译：式子中一共<strong>几个五相加</strong>？", "time": "2026-12-22T16:18:12.021426+00:00"}
++{"id": "df9e8708daad4b7892d9bd68769ce7f4", "qid": "202010024", "fp": "d43401080ef9e2feac242f731acbce494964548ea9379b50616ad50827a49284", "action": "lock", "state": "lock", "parent": null, "reason": "历史人工确认转译：图中去掉实心圆<strong>可用什么算式</strong>？", "time": "2026-12-22T16:18:12.296040+00:00"}
+diff --git "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_rules.py" "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_rules.py"
+index d95519543728ff2096686705308c896bd28858df..076dca1dd1f92c3cdb7acc5d3544683115fc1c16 100644
+--- "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_rules.py"
++++ "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_rules.py"
+@@ -54,6 +54,9 @@ def scan(dbpath, source, batch=False, rule=None):
+     cache = sqlite3.connect(root/'rule-cache.db')
+     cache.execute('CREATE TABLE IF NOT EXISTS results(k TEXT PRIMARY KEY, hits TEXT)')
+     version = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
++    from tts_review import LOG, load, status, fingerprint
++    history = load(LOG)
++    decisions = {}
+     report = []
+     count = runs = 0
+     with cache:
+@@ -82,13 +85,21 @@ def scan(dbpath, source, batch=False, rule=None):
+                     hits = check(stem, entries[0][1])
+                     cache.execute('INSERT OR IGNORE INTO results VALUES(?,?)',(key,json.dumps(hits)))
+                     runs += 1
++            fp = fingerprint(q, entries)
++            state = status(history.get(i), fp)
++            if state != 'open':
++                decisions[i] = dict(state=state, fp=fp, hits=hits)
++            if state == 'stale':
++                hits['D05'] = '人工意见对应内容已变化'
++            elif state in ('lock','hold'):
++                hits = {k:v for k,v in hits.items() if k.startswith('D') or k=='R01'}
+             if rule:
+                 hits = {k:v for k,v in hits.items() if k == rule}
+             if hits:
+-                report.append(dict(id=i,stem=stem,translations=entries,hits=hits))
++                report.append(dict(id=i,stem=stem,translations=entries,hits=hits,fp=fp,state=state))
+     cache.close()
+     db.close()
+-    body = json.dumps(dict(commit=sha,version=version,count=count,issues=report),ensure_ascii=False,indent=2)
++    body = json.dumps(dict(commit=sha,version=version,count=count,decisions=decisions,issues=report),ensure_ascii=False,indent=2)
+     name = ('batch' if batch else 'full')+'-'+(rule or 'all')+'-'+hashlib.sha256(body.encode()).hexdigest()[:16]+'.json'
+     path = root/name
+     if not path.exists():
+@@ -104,6 +115,6 @@ if __name__ == '__main__':
+     p.add_argument('db',type=Path)
+     p.add_argument('source',type=Path)
+     p.add_argument('--batch',action='store_true')
+-    p.add_argument('--rule',choices=['R0'+str(i) for i in range(1,8)]+['D0'+str(i) for i in range(1,5)])
++    p.add_argument('--rule',choices=['R0'+str(i) for i in range(1,8)]+['D0'+str(i) for i in range(1,6)])
+     args = p.parse_args()
+     scan(args.db, args.source, args.batch, args.rule)
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index 91d77ce49c8204e11b5a4c6efa55070ae2d65df0..2c1d0c0afd6ee781d574006352172a8729ba441b 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -4,6 +4,10 @@
+ 
+ 维护规则：按实际影响分别记录需求、UI、资产；写明游戏版本、提交及核验范围。未变化的模块注明无需调整，不制造页面或重复计数。资产「已接入」须以游戏实际调用及验收为准；工作台预览不等于接入。UI 快照确需更新时使用游戏对应状态的实际快照。表中状态由工作台维护方处理后更新。
+ 
++## 题音维护：人工复核 V1.0（待工作台同步）
++
++需求：题号与题目、转译指纹共同绑定确认或暂缓，变化重新复核。审核事件可撤销，不删除历史，不回写题库；数据冲突仍提示。UI、资产无需调整。
++
+ ## 题音维护：本地筛查 V1.0（待工作台同步）
+ 
+ 需求：`08_工具脚本/tts_rules.py` 对照本地题库及转译表，只读输出全量、最新题库批次或专项复核报告。四类数据问题先隔离，七类朗读提示不自动修改转译，规则结果缓存不等于人工验收。UI、资产无需调整。

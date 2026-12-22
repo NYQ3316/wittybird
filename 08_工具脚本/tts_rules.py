@@ -54,6 +54,9 @@ def scan(dbpath, source, batch=False, rule=None):
     cache = sqlite3.connect(root/'rule-cache.db')
     cache.execute('CREATE TABLE IF NOT EXISTS results(k TEXT PRIMARY KEY, hits TEXT)')
     version = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    from tts_review import LOG, load, status, fingerprint
+    history = load(LOG)
+    decisions = {}
     report = []
     count = runs = 0
     with cache:
@@ -82,13 +85,21 @@ def scan(dbpath, source, batch=False, rule=None):
                     hits = check(stem, entries[0][1])
                     cache.execute('INSERT OR IGNORE INTO results VALUES(?,?)',(key,json.dumps(hits)))
                     runs += 1
+            fp = fingerprint(q, entries)
+            state = status(history.get(i), fp)
+            if state != 'open':
+                decisions[i] = dict(state=state, fp=fp, hits=hits)
+            if state == 'stale':
+                hits['D05'] = '人工意见对应内容已变化'
+            elif state in ('lock','hold'):
+                hits = {k:v for k,v in hits.items() if k.startswith('D') or k=='R01'}
             if rule:
                 hits = {k:v for k,v in hits.items() if k == rule}
             if hits:
-                report.append(dict(id=i,stem=stem,translations=entries,hits=hits))
+                report.append(dict(id=i,stem=stem,translations=entries,hits=hits,fp=fp,state=state))
     cache.close()
     db.close()
-    body = json.dumps(dict(commit=sha,version=version,count=count,issues=report),ensure_ascii=False,indent=2)
+    body = json.dumps(dict(commit=sha,version=version,count=count,decisions=decisions,issues=report),ensure_ascii=False,indent=2)
     name = ('batch' if batch else 'full')+'-'+(rule or 'all')+'-'+hashlib.sha256(body.encode()).hexdigest()[:16]+'.json'
     path = root/name
     if not path.exists():
@@ -104,6 +115,6 @@ if __name__ == '__main__':
     p.add_argument('db',type=Path)
     p.add_argument('source',type=Path)
     p.add_argument('--batch',action='store_true')
-    p.add_argument('--rule',choices=['R0'+str(i) for i in range(1,8)]+['D0'+str(i) for i in range(1,5)])
+    p.add_argument('--rule',choices=['R0'+str(i) for i in range(1,8)]+['D0'+str(i) for i in range(1,6)])
     args = p.parse_args()
     scan(args.db, args.source, args.batch, args.rule)
