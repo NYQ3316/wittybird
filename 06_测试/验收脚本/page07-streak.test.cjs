@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'../../03_代码/src');
 const asset=path.join(root,'assets/shared/ui/question/page07-streak-v51');
 const manifest=JSON.parse(fs.readFileSync(path.join(asset,'manifest.json'),'utf8'));
 const anchors=JSON.parse(fs.readFileSync(path.join(asset,'anchors.json'),'utf8'));
-const js=fs.readFileSync(path.join(root,'ui/page07-streak.js'),'utf8').replace("import(new URL(root + 'fx-reference.mjs?v=1.169', document.baseURI).href)",'getModule()');
+const js=fs.readFileSync(path.join(root,'ui/page07-streak.js'),'utf8').replace("import(new URL(root + 'fx-reference.mjs?v=1.170', document.baseURI).href)",'getModule()');
 function fixture(){
  const drawn=[]; let images=0; const c={clearRect(){},save(){},scale(){},restore(){}};
  class Image {set src(v){this.url=v;images++;queueMicrotask(()=>this.onload())}}
@@ -70,7 +70,7 @@ test('真实参考绘制覆盖四色档位、人数、托护及错峰',async()=>
  const old=global.Path2D;global.Path2D=class {moveTo(){} lineTo(){} quadraticCurveTo(){} closePath(){}};
  try {
   const fx=createPage07FX(ctx,images,anchors);
-  for(const count of [2,3,4])for(const lv of [2,3,5,8])for(const ms of [0,150,300,600,900,1200]){
+  for(const count of [2,3,4])for(const lv of [2,3,5,8])for(const ms of [0,150,300,450,600,750,900,1080,1200,1320,1450,1500]){
    const lanes=Array.from({length:count},(_,i)=>({i,x:1920*(i+1)/(count+1),hit:true,active:true,ms:ms-i*30,effectMs:ms-i*30,supportMs:ms-i*30,before:{n:lv-1},after:{n:lv,nextSprint:false},st:{n:lv,nextSprint:false},correct:true,lv,delta:10,cm:1,sm:1,encouraged:i===0,b:{action:'success-up',n:8,key:`${i}_success-up_8`,size:244,y:650}}));
    fx.background(lanes);for(let i=0;i<count;i++){fx.seat(lanes,i,false);fx.seat(lanes,i,true)}fx.foreground(lanes);
   }
@@ -98,6 +98,6 @@ test('标签使用正式贴图及原点锚定，旧绘制底板不再调用',asy
 test('特效使用当前角色帧坐标、独立时间、按需延长及收尾',async()=>{
  const {api,g}=fixture();await api.load();api.reset(4);g.combo[2]=5;g.correctGot[2]=5;g.jumpAt[2]=2000;g.answered[2]=true;g.pose=[null,null,{action:'success-up',elapsed:800,bottom:400}];
  api.answer(g,2,true,{n:4,nextSprint:true},30,1.5,2);let l=api.lanes(g,2000);assert.equal(l[2].active,false);assert.equal(l[2].st.n,4);assert.equal(l[2].b.key,'2_success-up_19');assert.equal(l[2].b.y,478.2);
- l=api.lanes(g,2500);assert.equal(l[2].active,true);assert.equal(l[2].st.n,5);assert.equal(api.extraHold(2,1766),0);assert.equal(api.extraHold(2,900),300);assert.equal(api.endAt(2),2000+1000/30+1285);
+ l=api.lanes(g,2500);assert.equal(l[2].active,true);assert.equal(l[2].st.n,5);assert.equal(api.extraHold(2,1766),0);assert.equal(api.extraHold(2,900),600);assert.equal(api.endAt(2),2000+1000/30+1500);
  api.nextRound(4);assert.equal(api.endAt(2),0);
 });

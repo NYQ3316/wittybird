@@ -5,7 +5,7 @@ const Page07Streak = (() => {
   async function load() {
     if (!pendingLoad) pendingLoad = (async () => {
       const [module, manifest, data] = await Promise.all([
-        import(new URL(root + 'fx-reference.mjs?v=1.169', document.baseURI).href),
+        import(new URL(root + 'fx-reference.mjs?v=1.170', document.baseURI).href),
         fetch(root + 'manifest.json').then(r => { if (!r.ok) throw Error('连胜素材清单加载失败'); return r.json(); }),
         fetch(root + 'anchors.json').then(r => { if (!r.ok) throw Error('连胜锚点加载失败'); return r.json(); })
       ]);
@@ -45,13 +45,13 @@ const Page07Streak = (() => {
   // 原定格足够长时不改变时序；若后续演出变长，只延长胜利定格。
   function extraHold(i, fallAfterImpact) {
     const event=events[i];
-    const performanceEnd=event?.correct && event.lv ? 200 + 1000 : 0;
+    const performanceEnd=event?.correct && event.lv ? 200 + 1300 : 0;
     return Math.max(0,performanceEnd-fallAfterImpact);
   }
   function endAt(i) {
     const e=events[i];
     if (!e) return 0;
-    return e.at + (e.correct ? Math.max(e.lv ? 1200 : 0, e.encouraged ? 1315 : 0, e.lv ? 1285 : 895) : 1937);
+    return e.at + (e.correct ? Math.max(e.lv ? 1500 : 0, e.encouraged ? 1315 : 0, e.lv ? 1285 : 895) : 1937);
   }
   function lanes(game, now) {
     return Array.from({length:game.P}, (_, i) => {
@@ -67,7 +67,7 @@ const Page07Streak = (() => {
       const inDecisiveRound = game.round >= game.rounds - Math.max(1, Math.round(game.rounds * CFG.SPRINT_RATIO));
       const visibleState = value => ({...value, nextSprint:inDecisiveRound && value.nextSprint});
       return {i, x:game.playerX(i)*1.5, hit:!!event, active:!!event && now>=event.at,
-        ms:event ? now-event.at : -1e9, supportMs:event ? now-event.at + 1000/30 : -1e9, effectMs:event ? now-event.at - (200-200/3) : -1e9,
+        ms:event ? now-event.at : -1e9, supportMs:event ? now-event.at + 1000/30 : -1e9,
         // 仅用于已起跳席位的通道预留；计分与可见反馈仍在真实撞击时发生。
         zoneAge:game.answered[i] ? now-game.jumpAt[i] : -1,
         zoneN:game.answered[i] && game.blocks?.[i]?.isCorrect ? (event ? event.after.n : (game.combo[i] || 0)+1) : 0,
