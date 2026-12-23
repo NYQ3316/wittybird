@@ -9,7 +9,7 @@
 #veil.result-visible{padding:0;background:none;display:block}#veil.result-visible #panel{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:none;box-shadow:none}
 @font-face{font-family:TeamResult;src:url('../assets/ui/team-result/WB.woff2') format('woff2');font-display:swap}
 .team-result{position:absolute;inset:0;overflow:hidden;container-type:inline-size}.team-result img{position:absolute;display:block;max-width:none;pointer-events:none}.team-result-score{position:absolute;display:flex;align-items:center;justify-content:center;font:900 5.4167cqw/1 TeamResult,'Microsoft YaHei',sans-serif;white-space:nowrap}.team-result-score small{font-size:47.115%;color:inherit}.team-result-score.red{color:#a02c21}.team-result-score.blue{color:#124b92}#panel .team-result button{position:absolute;margin:0;padding:0;min-height:0;border:0;border-radius:0;background:transparent;box-shadow:none;outline:none;cursor:pointer}#panel .team-result button img{inset:0;width:100%;height:100%}
-</style></head><body><main>
+</style><style>@font-face{font-family:"WittyBird Game Sans Extended";font-weight:700;src:url('../assets/fonts/wittybird-sans-700.woff2')}</style><script src="./stem-layout.js?v=1.174"></script></head><body><main>
 <header><h1>年级答题秀 · 组队竞答</h1><small>PAGE-09 · 湖岸木榫 / 本地四席试玩</small><button id="previewToggle" aria-controls="previewTools" aria-expanded="false" disabled>状态速览</button></header>
 <section id="previewTools" aria-label="状态速览" hidden><small>固定模拟，不改变当前对局。点击可重放；按 Esc 返回。</small><button id="demoGrow">拳套 0→5 格</button><button id="demoPunch">单拳命中</button><button id="demoClash">双方满能抵消</button><button id="demoCharge">收集与传输</button><button id="demoWrong">撞错扣命</button><button id="demoRescue">待救援</button><button id="demoBoard">题板展开</button><button id="demoExit" hidden>返回试玩</button></section>
 <div id="stage" class="stage"><div class="screen"><canvas id="canvas" width="1920" height="1080" aria-label="四席组队竞答舞台"></canvas><button id="floatPause" class="floatPause" hidden>暂停</button><div class="veil" id="veil"><section class="panel" id="panel"><p>正在展开湖岸舞台…</p></section></div></div></div>
@@ -86,6 +86,7 @@ const X=[202,635,1285,1718], keys=['a','s','k','l'], names=['左外席','左内�
 const subjects={chinese:'语文',math:'数学',science:'科学',english:'英语',morals:'道德与法治',computer:'信息科技',extra:'综合'};
 const colors=['#f18363','#72bff4'], ease=x=>x*x*(3-2*x), clamp=x=>Math.max(0,Math.min(1,x)), mix=(a,b,t)=>a+(b-a)*t;
 const moving=!(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+const stemCache=new WeakMap();
 const bank=window.parent!==window && Array.isArray(window.parent.reviewQuestionBank) ? window.parent.reviewQuestionBank.filter(q=>Array.isArray(q.correct)&&Array.isArray(q.wrong)&&q.type!=='image'&&!q.stemImage&&!q.pic&&!q.optionImages&&!q.imageOnly&&[...q.correct,...q.wrong].every(v=>typeof v==='string')) : JSON.parse($('bank').textContent);$('bank').remove();
 const hostAudio=window.parent.GameAudio;
 let timerAudio=null, timerWasPlaying=false, questionVoice=null, voiceWasPlaying=false, voiceWaiting=false, voiceDonePending=false, voiceTimeout=null, voiceFinish=null;
@@ -492,7 +493,10 @@ function drawQuestionBoard(){
  if(open>0){
  c.save();c.beginPath();c.rect(357,85,1206,y-85);c.clip();
  c.fillStyle='#f8eacc';c.fillRect(357,85,1206,215);
- if(r&&shown)multiline(r.stem,960,184,1005,65,3,25,'#152642');
+ if(r&&shown){
+   if(!stemCache.has(r))stemCache.set(r,StemLayout.create(r,'组队竞答',1004,178,window.parent.reviewQuestionImages,'#152642'));
+   c.drawImage(stemCache.get(r),458,95);
+ }
  c.restore();
  }
  for(const x of [905,1016])slab(x-10,y+29,20,15,4,trim);

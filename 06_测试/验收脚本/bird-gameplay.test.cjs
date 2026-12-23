@@ -460,7 +460,7 @@ test('已收录的题号语音清单与实际资源一致',()=>{
 test('题干编号开关覆盖文字题和数图题且不修改原题',()=>{
   const make=()=>({children:[],textContent:'',hidden:false,classList:{remove(){},toggle(){}},appendChild(child){this.children.push(child);}});
   const el=make(),area=make(),cfg={SHOW_QUESTION_ID:true};
-  const context={CFG:cfg,$:id=>id==='qStem'?el:area,BANK_IMAGES:new Set(['apple']),document:{createElement:make},makeBankImage:()=>make(),fitStemText:(target,text)=>{target.textContent=text;},setFitFont(){},FIT_CANVAS:{measureText:s=>({width:s.length*10})},normStemText:s=>s};
+  const context={StemLayout:{create:q=>({style:{},textContent:q.stem})},CFG:cfg,$:id=>id==='qStem'?el:area,BANK_IMAGES:new Set(['apple']),document:{createElement:make},makeBankImage:()=>make(),fitStemText:(target,text)=>{target.textContent=text;},setFitFont(){},FIT_CANVAS:{measureText:s=>({width:s.length*10})},normStemText:s=>s};
   const render=vm.runInNewContext(`({${method('renderStem')}}).renderStem`,context);
   const text={id:123,stem:'题目？',subjectLabel:'数学',grade:5,month:10};render(text);assert.equal(el.children[0].textContent,'Q123 ');assert.equal(el.children[1].textContent,'题目？');assert.equal(text.stem,'题目？');
   cfg.SHOW_QUESTION_ID=false;el.children=[];render(text);assert.equal(el.children[0].textContent,'题目？');

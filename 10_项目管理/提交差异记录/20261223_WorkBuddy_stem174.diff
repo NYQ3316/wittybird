@@ -1,0 +1,354 @@
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index ac6ef968e1053217c3f520b7a26d874061971a3e..6c1cec38236a664bf9b5d49b7f5313a05518dfe0 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -95,7 +95,7 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，
+ /* 题目栏 */
+ #questionBar{position:absolute;left:50%;top:24px;transform:translateX(-50%);width:1080px;text-align:center}
+ #qRound{font-size:18px;color:#0c447c;font-weight:500;letter-spacing:1px}
+-#qStem{font-size:46px;color:#042c53;font-weight:700;margin-top:6px;text-shadow:0 2px 0 #fff;min-height:60px;white-space:nowrap} /* 题干一律单行，字号由 fitStemText 自适应 */
++#qStem{font-size:46px;color:#042c53;font-weight:700;margin-top:6px;text-shadow:0 2px 0 #fff;min-height:60px;white-space:nowrap} /* 题干画布由内部测量换行 */
+ /* 数图：通常与题干并排，两组数量较多时把题干放到下一行，始终显示每个图形。 */
+ #qStem .stemId{font-size:20px;line-height:1;white-space:pre;flex:none;vertical-align:middle}
+ #qStem .stemPics{display:inline-block;vertical-align:middle;margin-right:12px}
+@@ -471,6 +471,7 @@ body.touch.portrait #rotateHint{display:flex}
+ </div>
+ 
+ <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
++<script src="./ui/stem-layout.js?v=1.174"></script>
+ <script src="./ui/review-store.js?v=1"></script>
+ <script src="./assets/ui/lobby-v11/assembly.js?v=1.156"></script>
+ <script src="./ui/lake-lobby.js?v=1.156"></script>
+@@ -1751,7 +1752,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.173',         // 撞齐停题音，一秒收题
++  VERSION: '1.174',         // 题干展示规则 V1.0
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -2632,7 +2633,7 @@ const Lobby = {
+     if (this.mode === 0) {
+       this.page = 'review';
+       this.screen.dataset.phase = 'review';
+-      this.screen.innerHTML = '<iframe title="错题回顾" src="./ui/review-challenge.html?v=1.96" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
++      this.screen.innerHTML = '<iframe title="错题回顾" src="./ui/review-challenge.html?v=1.174" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+       this.screen.querySelector('iframe').focus();
+       return;
+     }
+@@ -2791,7 +2792,7 @@ const Lobby = {
+   startTeam() {
+     this.page = 'team';
+     this.screen.dataset.phase = 'team';
+-    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.173" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
++    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.174" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+     this.screen.querySelector('iframe').focus();
+   },
+ 
+@@ -3676,52 +3677,16 @@ const Game = {
+     area.textContent = '';
+     area.hidden = true;
+     el.classList.remove('stemStacked');
+-    if (q?.stemImage) {
+-      const img = makeBankImage(q.stemImage, 'stemImage', '题干图片');
+-      if (img) { area.appendChild(img); area.hidden = false; }
+-    }
+-    const pic = q?.pic;
+-    // 编号只参与展示和测宽，不改动题库题干、语音或抽题去重依据。
+-    const prefix = CFG.SHOW_QUESTION_ID && q?.id != null ? `Q${q.id} ` : '';
+-    const displayStem = q?.stem ?? '';
+-    setFitFont(20);
+-    const idWidth = FIT_CANVAS.measureText(prefix).width;
+     el.textContent = '';
+-    if (prefix) {
+-      const id = document.createElement('span');
+-      id.className = 'stemId';
+-      id.textContent = prefix;
+-      el.appendChild(id);
+-    }
+-    if (!pic || !BANK_IMAGES.has(pic.assetId)) {
+-      const text = document.createElement('span');
+-      fitStemText(text, displayStem, 700 - idWidth);
+-      el.appendChild(text);
+-      return;
+-    }
+-    const appendGroup = group => {
+-      const pics = document.createElement('span');
+-      pics.className = 'stemPics';
+-      for (let i = 0; i < group.n; i++) pics.appendChild(makeBankImage(group.assetId, 'stemIcon'));
+-      el.appendChild(pics);
+-    };
+-    appendGroup(pic);
+-    const b = pic.b && BANK_IMAGES.has(pic.b.assetId) ? pic.b : null;
+-    if (b) {
+-      const join = document.createElement('span');
+-      join.className = 'stemJoin';
+-      join.textContent = '和';
+-      el.appendChild(join);
+-      appendGroup(b);
++    if (!q) return;
++    let width=1140;
++    if (CFG.SHOW_QUESTION_ID && q.id != null) {
++      const id=document.createElement('span');id.className='stemId';id.textContent=`Q${q.id} `;
++      el.appendChild(id);width-=Math.ceil(id.offsetWidth*1.5);
+     }
+-    const tail = document.createElement('span');
+-    tail.className = 'stemTail';
+-    setFitFont(22);
+-    const maxW = 700 - (pic.n + (b?.n || 0)) * 38 - (b ? 60 : 0) - 24 - idWidth;
+-    const stacked = FIT_CANVAS.measureText(normStemText(q.stem)).width > maxW;
+-    el.classList.toggle('stemStacked', stacked);
+-    fitStemText(tail, q.stem, stacked ? 700 : maxW);
+-    el.appendChild(tail);
++    const canvas=StemLayout.create(q,this?.gameMode===2?'升学挑战':'知识抢答',width,178,BANK_IMAGES);
++    canvas.style.cssText=`width:${width/1.5}px;height:118.67px;display:block`;
++    el.appendChild(canvas);
+   },
+ 
+   drawQuestion(c, minWrong = 1, featureOnly = false, plainOnly = false) {
+@@ -3948,7 +3913,7 @@ const Game = {
+     $('noCorrectHint').hidden = true; // 换题清除上轮全错提示。
+     $('questionBar').classList.toggle('sprint', inSprint);
+     $('qRound').textContent = `第 ${this.round+1} / ${this.rounds} 轮`;
+-    this.renderStem();   // 题干单行自适应；看图题在这里把图形排到题干左边
++    this.renderStem();   // 共用题干排版，独立材料与问句分区
+     // 「多选」只在题目本身有多答案时标（multi 两正确项 / feature 全对轮）。
+     // 原来写的是 c>1（本轮正确位数>1），但 3 人局"2 对 1 错"、4 人局"2 对 2 错"的 c 本来就是 2，
+     // 单答案题也会被标成「多选」——等于把"本轮有两个正确方块"写在标题上，泄漏答案数量。
+diff --git "a/03_\344\273\243\347\240\201/src/ui/review-challenge.html" "b/03_\344\273\243\347\240\201/src/ui/review-challenge.html"
+index 17ec4bae0e9473e2f93d7464537f8068ef850028..5f9bb9bc385521ba3b08dd77fb68070ac8b9e61f 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/review-challenge.html"
++++ "b/03_\344\273\243\347\240\201/src/ui/review-challenge.html"
+@@ -20,7 +20,7 @@ body.embedded .frame{width:100vw;height:100vh;max-width:none;aspect-ratio:auto}
+ /* 身份页复用通用体感准备的取景卡构图，摄像头不接入。 */
+ #verify h2{position:absolute;top:90px;width:100%;text-align:center;font-size:62px;outline:0}.verify-card{position:absolute;top:273px;left:50%;transform:translateX(-50%);width:370px;padding:48px 15px 18px;border:3px solid #ead29a;border-radius:21px;background:#fcf4d8;box-shadow:0 5px 16px #24361925}.verify-avatar{position:absolute;top:-61px;left:50%;transform:translateX(-50%);width:116px;height:116px;border-radius:50%;border:4px solid #dba452;background:#fbf4d6;object-fit:cover}.camera{position:relative;height:430px;border:2px solid #bfd2dc;border-radius:13px;background:#dce9ed;overflow:hidden}.camera::before{content:"";position:absolute;width:185px;height:185px;left:50%;bottom:20px;transform:translateX(-50%);background:#93aebd;mask:var(--bird) center/contain no-repeat}.identity-note{display:grid;place-items:center;min-height:91px;text-align:center;font-size:32px}.identity-note.error{color:#8d382d}.verify-actions{position:absolute;left:0;right:0;bottom:83px;display:flex;justify-content:center;gap:27px}
+ /* 局内沿用升学题板、计时条和双选项；不显示灯带。 */
+-.quiz-panel{position:absolute;left:390px;top:42px;width:1140px;height:264px;background:var(--panel) center/100% 100% no-repeat}.quiz-header{position:absolute;z-index:1;top:0;left:347px;width:1226px;height:89px;display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--drawer) center/100% 100% no-repeat;color:#3a5366;font-size:37px;text-align:center}.quiz-header strong{border-right:2px solid #c9bea1;line-height:1}.question{position:absolute;inset:47px 35px 34px;display:grid;place-items:center;font-size:73px;font-weight:700;line-height:1.16;text-align:center;overflow-wrap:anywhere}.question.long{font-size:58px}.meter{position:absolute;left:144px;right:45px;bottom:-2px;height:6px;background:var(--track) center/100% 100%;--time:1}.meter::before{content:"";position:absolute;left:-47px;top:-14px;width:34px;height:34px;background:var(--clock) center/contain}.meter i{display:block;width:100%;height:100%;transform-origin:left;transform:scaleX(var(--time));background:var(--fill) center/100% 100%}.answers{position:absolute;left:403px;right:403px;top:424px;display:flex;justify-content:space-between}.answer{width:306px;height:185px;border:0;outline:none;border-radius:31px;padding:24px 20px 2px;background:var(--brickIdle) center/100% 100% no-repeat;font-size:66px;line-height:1.06}.answer.long{font-size:48px}.answer[aria-pressed="true"]{outline:6px solid #ffce54;outline-offset:5px;box-shadow:0 0 28px #ffeb9bcc}.answer:focus-visible{outline-offset:5px}.lane{position:absolute;left:50%;top:681px;width:280px;height:286px;transform:translateX(-50%);transition:left 140ms ease-out;pointer-events:none}.lane[data-side="0"]{left:556px}.lane[data-side="1"]{left:1364px}.bird{width:100%;height:100%;background:var(--bird) center bottom/contain no-repeat;transform-origin:bottom center}.lane.jump .bird{animation:jump 330ms ease-in-out both}@keyframes jump{0%,100%{transform:translateY(0)}55%{transform:translateY(-126px)}}.quizfoot{position:absolute;top:336px;left:50%;transform:translateX(-50%);border-radius:23px;padding:6px 26px;white-space:nowrap;font-size:40px}.quizfoot:empty{display:none}.quizfoot.good{color:#1a6047;background:#e9f6da}.quizfoot.warn{color:#86392b;background:#fff1d4}
++.quiz-panel{position:absolute;left:390px;top:42px;width:1140px;height:264px;background:var(--panel) center/100% 100% no-repeat}.quiz-header{position:absolute;z-index:1;top:0;left:347px;width:1226px;height:89px;display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--drawer) center/100% 100% no-repeat;color:#3a5366;font-size:37px;text-align:center}.quiz-header strong{border-right:2px solid #c9bea1;line-height:1}.question{position:absolute;margin:0;inset:47px 35px 34px;display:grid;place-items:center;font-size:73px;font-weight:700;line-height:1.16;text-align:center;overflow-wrap:anywhere}.question.long{font-size:58px}.meter{position:absolute;left:144px;right:45px;bottom:-2px;height:6px;background:var(--track) center/100% 100%;--time:1}.meter::before{content:"";position:absolute;left:-47px;top:-14px;width:34px;height:34px;background:var(--clock) center/contain}.meter i{display:block;width:100%;height:100%;transform-origin:left;transform:scaleX(var(--time));background:var(--fill) center/100% 100%}.answers{position:absolute;left:403px;right:403px;top:424px;display:flex;justify-content:space-between}.answer{width:306px;height:185px;border:0;outline:none;border-radius:31px;padding:24px 20px 2px;background:var(--brickIdle) center/100% 100% no-repeat;font-size:66px;line-height:1.06}.answer.long{font-size:48px}.answer[aria-pressed="true"]{outline:6px solid #ffce54;outline-offset:5px;box-shadow:0 0 28px #ffeb9bcc}.answer:focus-visible{outline-offset:5px}.lane{position:absolute;left:50%;top:681px;width:280px;height:286px;transform:translateX(-50%);transition:left 140ms ease-out;pointer-events:none}.lane[data-side="0"]{left:556px}.lane[data-side="1"]{left:1364px}.bird{width:100%;height:100%;background:var(--bird) center bottom/contain no-repeat;transform-origin:bottom center}.lane.jump .bird{animation:jump 330ms ease-in-out both}@keyframes jump{0%,100%{transform:translateY(0)}55%{transform:translateY(-126px)}}.quizfoot{position:absolute;top:336px;left:50%;transform:translateX(-50%);border-radius:23px;padding:6px 26px;white-space:nowrap;font-size:40px}.quizfoot:empty{display:none}.quizfoot.good{color:#1a6047;background:#e9f6da}.quizfoot.warn{color:#86392b;background:#fff1d4}
+ /* 答题记录：复用评审稿纸面与笔迹，三列、首屏两行半。 */
+ #summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:27px;padding-top:28px;font-family:ResultSans,"Microsoft YaHei",sans-serif;font-weight:700}
+ #summary .record-book{position:relative;width:1194px;padding:16px 80px 56px 85px;color:#141f50;isolation:isolate}
+@@ -45,7 +45,7 @@ body.embedded .frame{width:100vw;height:100vh;max-width:none;aspect-ratio:auto}
+ .result-value b.is-rolling{animation:count-roll 220ms ease-out both}
+ @media(prefers-reduced-motion:reduce){.record-mark,.result-stamp,.lane.jump .bird,.result-value b.is-rolling{animation:none}.lane{transition:none}}
+ </style>
+-</head>
++<style>@font-face{font-family:"WittyBird Game Sans Extended";font-weight:700;src:url('../assets/fonts/wittybird-sans-700.woff2')}</style><script src="./stem-layout.js?v=1.174"></script></head>
+ <body>
+ <main class="review">
+ <header><h1>错题回顾 · 离线试玩</h1><span>《年级答题秀》 · 1920 × 1080</span></header>
+@@ -171,9 +171,8 @@ function startRound(){window.parent.GameAudio?.effect('ready');window.parent.Gam
+ function updateMeter(){const left=Math.max(0,deadline-performance.now());$('meter').style.setProperty('--time',left/DEMO_MS);if(!left)beginAnswer('timeout');}
+ function startQuestion(){
+   window.parent.GameAudio?.effect('question');
+-  stopTimers();phase='answer';side=null;const q=queue[index];$('prompt').textContent=q.text;$('prompt').classList.toggle('long',q.text.length>19);$('progress').textContent=`第 ${index+1} 题 / 共 ${queue.length} 题`;
++  stopTimers();phase='answer';side=null;const q=queue[index];StemLayout.mount($('prompt'),realBank?.get(String(q.id))||{id:q.id,stem:q.text},'错题回顾',1070,183,window.parent.reviewQuestionImages);$('progress').textContent=`第 ${index+1} 题 / 共 ${queue.length} 题`;
+   const imageFor = id => window.parent.reviewQuestionImages?.get(id);
+-  if(q.stemImage && imageFor(q.stemImage)) for(let n=0;n<Math.min(q.stemImageCount,10);n++){const img=new Image();img.className='review-question-image';img.alt='题目图片';img.src=imageFor(q.stemImage);$('prompt').prepend(img);}
+   answers.forEach((b,i)=>{b.replaceChildren();if(q.images[i] && imageFor(q.images[i])){const img=new Image();img.src=imageFor(q.images[i]);img.alt='图片选项';b.append(img);}if(!q.imageOnly)b.append(document.createTextNode(q.labels[i]));b.classList.toggle('long',q.labels[i].length>4);b.setAttribute('aria-pressed','false');});const lane=$('lane');delete lane.dataset.side;lane.classList.remove('jump');
+   $('message').className='quizfoot';$('message').textContent='';deadline=performance.now()+DEMO_MS;updateMeter();ticker=setInterval(updateMeter,50);controls();focusElement('stage');
+ }
+diff --git "a/03_\344\273\243\347\240\201/src/ui/stem-layout.js" "b/03_\344\273\243\347\240\201/src/ui/stem-layout.js"
+new file mode 100644
+index 0000000000000000000000000000000000000000..7c0954f39875f9473ac98aa5223c63348043ec78
+--- /dev/null
++++ "b/03_\344\273\243\347\240\201/src/ui/stem-layout.js"
+@@ -0,0 +1,131 @@
++// 题干 V1.0：以 1080P 逻辑像素计算，画布只在宿主显示时缩放。
++window.StemLayout = (() => {
++  const icons={'○':'circle-outline','●':'circle-solid','△':'triangle-outline','□':'square-outline','■':'square-solid','☆':'star-outline','★':'star-solid'};
++  const cache=new Map(), issues=[], seen=new Set();
++  const family='"WittyBird Game Sans Extended",sans-serif';
++  function report(q,mode,layout,w,h,need,reason){
++    const key=[q.id,mode,reason].join(':');if(seen.has(key))return;
++    seen.add(key);const item={id:q.id,mode,layout,available:[w,h],need,reason};issues.push(item);console.warn('[题干复核]',item);
++  }
++  function image(id,images){
++    const src=images?.get(id);if(!src)return null;
++    if(!cache.has(src)){const im=new Image();im.src=src;cache.set(src,im);}
++    return cache.get(src);
++  }
++  // 先分材料，再断行。未知数和标点填空不用图标代换。
++  function parse(q){
++    let text=q.stem||'',pic=q.pic||(q.stemImage?{assetId:q.stemImage,n:1}:null);
++    const first=/下图|下面的(?:排列|图|规律)|如下|下方/.test(text);
++    const shape=/[○●△■☆★]|图形|正方形|方块|几条边/.test(text);
++    const symbol=k=>icons[k]&&(k!=='□'||shape&&!/[=＝+＋×÷]|□里填/.test(text))?'shared-'+icons[k]:null;
++    const groups=[];
++    const m=text.match(/^\s*([○●△□■☆★][○●△□■☆★_＿和加、｜＋－＝→+= \t　]*[○●△□■☆★_＿])([，,：:\s]+|(?=图中|去掉|分成|一共|有几))([^\n][\s\S]*)$/u);
++    let seq=null;
++    if(m&&symbol(m[1][0])&&/[○●△□■☆★]{2}/.test(m[1].replace(/\s/g,''))){
++      seq=m[1].replace(/\s/g,'');text=m[3];
++      for(const ch of seq+m[2].trim())groups.push({id:symbol(ch),ch});
++    }
++    if(pic&&!groups.length){
++      for(const [i,p] of [pic,pic.b].entries())if(p){
++        if(i)groups.push({ch:'和'});
++        for(let k=0;k<(p.n??1);k++)groups.push({id:p.assetId});
++      }
++    }
++    const equation=!groups.length&&text.match(/^([\d\s.+＋\-－×÷=＝□（）()＿_]+)[，,：:\n]\s*(.{5,})$/);
++    if(equation&&/[=＝×÷+＋]/.test(equation[1]))text=text.slice(0,equation[1].length+1).trimEnd()+'\n'+text.slice(equation[1].length+1).trim();
++    const dialogue=/^—.*\s—/.test(text);
++    if(dialogue)text=text.replace(/\s+—/g,'\n—');
++    return {text,groups,first,symbol,dialogue,pic,seq};
++  }
++  const tokens=/「[^」\n]{1,12}」|“[^”\n]{1,12}”|[（(][ 　]*[）)]|[_＿]+|[+−-]?\d+(?:[./]\d+)?(?:\s*(?:千米|厘米|毫米|千克|公斤|毫升|分钟|小时|元|米|克|岁|个|只|本|条|%|％|℃|°))?|[\p{Script=Latin}\p{M}]+(?:['’\-][\p{Script=Latin}\p{M}]+)*|[○●△□■☆★]+|./gu;
++  function wrap(text,w,limit,width){
++    const lines=[];
++    for(const part of text.split(/\r?\n/)){
++      if(width(part)<=w){lines.push(part);continue;}
++      const a=part.match(tokens)||[],n=a.length, memo=new Map();
++      function solve(i,left){
++        if(i===n)return {cost:0,lines:[]};if(!left)return null;
++        const key=i+':'+left;if(memo.has(key))return memo.get(key);
++        let best=null,s='';
++        for(let j=i;j<n;j++){
++          s+=a[j];const line=s.trim(),used=width(line);if(used>w)break;
++          if(!line||/[(（「“《+＋×÷=＝]$/.test(line)||/^[，。？！、：；,.?!）)」”》+＋×÷=＝]/.test(a[j+1]||''))continue;
++          const tail=solve(j+1,left-1);if(!tail)continue;
++          const cost=tail.cost+1+(1-used/w)**2+(line.length<3?2:0)-(/[。！？?!]$/.test(line)?.55:/[，；,;：]$/.test(line)?.35:0);
++          if(!best||cost<best.cost)best={cost,lines:[line,...tail.lines]};
++        }
++        memo.set(key,best);return best;
++      }
++      const result=solve(0,limit-lines.length);if(!result)return null;lines.push(...result.lines);
++    }
++    return lines.length<=limit?lines:null;
++  }
++  function create(q,mode,w,h,images,ink='#03073d'){
++    const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
++    canvas.setAttribute('role','img');canvas.setAttribute('aria-label',q.stem||'');
++    const c=canvas.getContext('2d'),{text,groups,first,symbol,dialogue,pic,seq}=parse(q);
++    const layout=groups.length?(first?'上文下图':'上图下文'):'正文';
++    const assets=new Map();
++    for(const id of new Set([...groups.map(x=>x.id),...Array.from(text,symbol)].filter(Boolean))){
++      const im=image(id,images);assets.set(id,im);
++      if(!im)report(q,mode,layout,w,h,[w,h],'缺图:'+id);
++      else if(im.complete&&!im.naturalWidth)report(q,mode,layout,w,h,[w,h],'解码失败:'+id);
++      else if(!im.complete){im.addEventListener('load',paint,{once:true});im.addEventListener('error',()=>{report(q,mode,layout,w,h,[w,h],'解码失败:'+id);paint();},{once:true});}
++    }
++    if(pic&&seq&&seq.replace(/[^○●△□■☆★]/g,'').length!==pic.n+(pic.b?.n||0))report(q,mode,layout,w,h,[w,h],'图文数量冲突');
++    function font(n){c.font=`700 ${n}px ${family}`;}
++    function label(s,x,y){const m=c.measureText(s);c.fillText(s,x,y+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);}
++    function draw(id,ch,x,y,d){
++      const im=assets.get(id);
++      if(im?.naturalWidth){const scale=d/Math.max(im.naturalWidth,im.naturalHeight),a=im.naturalWidth*scale,b=im.naturalHeight*scale;c.drawImage(im,x-a/2,y-b/2,a,b);}
++      else if(ch||!im||im.complete){const fallback=ch||'缺图';label(fallback,x-c.measureText(fallback).width/2,y);}
++    }
++    function paint(){
++      c.clearRect(0,0,w,h);c.fillStyle=ink;c.textBaseline='alphabetic';c.textAlign='left';
++      const rich=Array.from(text).some(symbol),max=groups.length?2:3;
++      let size,lh,lines,width,run;
++      for(const [n,lineH,num] of (groups.length?[[48,62,1],[42,54,2]]:[[60,78,1],[54,70,1],[48,62,2],[42,54,3]])){
++        size=n;lh=lineH;font(n);
++        run=(s,x,y)=>{let start=x;for(const piece of rich?s.split(/([○●△□■☆★])/u):[s]){
++          if(!piece)continue;const id=symbol(piece);
++          if(id){if(y!=null)draw(id,piece,x+n*.57,y,n*.96);x+=n*1.14;}
++          else{if(y!=null)label(piece,x,y);x+=c.measureText(piece).width;}
++        }return x-start;};
++        const widths=new Map();width=s=>{if(!widths.has(s))widths.set(s,run(s,0));return widths.get(s);};
++        lines=wrap(text,w,num,width);if(lines&&lines.length*lh<=h)break;
++      }
++      if(!lines){lines=text.split(/\r?\n/);report(q,mode,layout,w,h,[Math.max(...lines.map(width)),lines.length*lh],'最小档超限');}
++      const tw=Math.max(...lines.map(width)),th=lines.length*lh;
++      let rows=[],d=0,gap=0,bg=0;
++      const count=groups.filter(g=>g.id).length;
++      const rowWidth=row=>row.reduce((s,g,i)=>s+(g.id?d:Math.max(36,c.measureText(g.ch).width)+40)+(i?gap:0),0);
++      if(groups.length){
++        font(36);bg=16;gap=seq?10:16;
++        const desired=seq?72:count===1?144:count<=4?112:count<=6?96:80;
++        rows=[groups];d=Math.min(desired,Math.max(32,h-th-bg));
++        if(rowWidth(groups)>w)gap=seq?8:12;
++        while(d>64&&rowWidth(groups)>w)d--;
++        if(rowWidth(groups)>w&&pic&&!pic.b&&!seq&&lines.length===1){
++          const half=Math.ceil(count/2);rows=[groups.slice(0,half),groups.slice(half)];d=Math.min(d,(h-th-bg-8)/2);
++        }
++        while(d>32&&rows.some(row=>rowWidth(row)>w))d--;
++      }
++      const rw=Math.max(0,...rows.map(rowWidth)),rh=rows.length*d+(rows.length>1?8:0),total=rh+bg+th;
++      const scale=Math.min(1,w/Math.max(1,tw,rw),h/total);
++      if(scale<.999||lines.length>max)report(q,mode,layout,w,h,[Math.max(tw,rw),total],'容量不足');
++      c.save();c.translate(w/2,h/2);c.scale(scale,scale);
++      let y=-total/2+(first?th+bg:0);font(36);
++      for(const row of rows){let x=-rowWidth(row)/2;for(const g of row){
++        const size=g.id?d:Math.max(36,c.measureText(g.ch).width)+40;
++        draw(g.id,g.ch,x+size/2,y+d/2,d);x+=size+gap;
++      }y+=d+8;}
++      font(size);y=-total/2+(first?0:rh+bg);
++      lines.forEach((s,i)=>run(s,-(dialogue||lines.length>=3?tw:width(s))/2,y+(i+.5)*lh));c.restore();
++      canvas.dataset.lines=lines.length;canvas.dataset.layout=layout;canvas.dataset.count=count;
++    }
++    paint();if(document.fonts&&!document.fonts.check(`700 48px ${family}`))document.fonts.load(`700 48px ${family}`).then(paint,()=>report(q,mode,layout,w,h,[w,h],'字体失败'));
++    return canvas;
++  }
++  function mount(el,q,mode,w,h,images){const canvas=create(q,mode,w,h,images);canvas.style.cssText='display:block;width:100%;height:100%;min-width:0;min-height:0';el.replaceChildren(canvas);}
++  return {create,mount,issues,parse,wrap};
++})();
+diff --git "a/03_\344\273\243\347\240\201/src/ui/team-competition.html" "b/03_\344\273\243\347\240\201/src/ui/team-competition.html"
+index dcdcf4e1183e974020d84d0efdaac67379b5ccef..091871d810a7d80ee1eeec047c18f219d5d77484 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/team-competition.html"
++++ "b/03_\344\273\243\347\240\201/src/ui/team-competition.html"
+@@ -9,7 +9,7 @@
+ #veil.result-visible{padding:0;background:none;display:block}#veil.result-visible #panel{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:none;box-shadow:none}
+ @font-face{font-family:TeamResult;src:url('../assets/ui/team-result/WB.woff2') format('woff2');font-display:swap}
+ .team-result{position:absolute;inset:0;overflow:hidden;container-type:inline-size}.team-result img{position:absolute;display:block;max-width:none;pointer-events:none}.team-result-score{position:absolute;display:flex;align-items:center;justify-content:center;font:900 5.4167cqw/1 TeamResult,'Microsoft YaHei',sans-serif;white-space:nowrap}.team-result-score small{font-size:47.115%;color:inherit}.team-result-score.red{color:#a02c21}.team-result-score.blue{color:#124b92}#panel .team-result button{position:absolute;margin:0;padding:0;min-height:0;border:0;border-radius:0;background:transparent;box-shadow:none;outline:none;cursor:pointer}#panel .team-result button img{inset:0;width:100%;height:100%}
+-</style></head><body><main>
++</style><style>@font-face{font-family:"WittyBird Game Sans Extended";font-weight:700;src:url('../assets/fonts/wittybird-sans-700.woff2')}</style><script src="./stem-layout.js?v=1.174"></script></head><body><main>
+ <header><h1>年级答题秀 · 组队竞答</h1><small>PAGE-09 · 湖岸木榫 / 本地四席试玩</small><button id="previewToggle" aria-controls="previewTools" aria-expanded="false" disabled>状态速览</button></header>
+ <section id="previewTools" aria-label="状态速览" hidden><small>固定模拟，不改变当前对局。点击可重放；按 Esc 返回。</small><button id="demoGrow">拳套 0→5 格</button><button id="demoPunch">单拳命中</button><button id="demoClash">双方满能抵消</button><button id="demoCharge">收集与传输</button><button id="demoWrong">撞错扣命</button><button id="demoRescue">待救援</button><button id="demoBoard">题板展开</button><button id="demoExit" hidden>返回试玩</button></section>
+ <div id="stage" class="stage"><div class="screen"><canvas id="canvas" width="1920" height="1080" aria-label="四席组队竞答舞台"></canvas><button id="floatPause" class="floatPause" hidden>暂停</button><div class="veil" id="veil"><section class="panel" id="panel"><p>正在展开湖岸舞台…</p></section></div></div></div>
+@@ -86,6 +86,7 @@ const X=[202,635,1285,1718], keys=['a','s','k','l'], names=['左外席','左内
+ const subjects={chinese:'语文',math:'数学',science:'科学',english:'英语',morals:'道德与法治',computer:'信息科技',extra:'综合'};
+ const colors=['#f18363','#72bff4'], ease=x=>x*x*(3-2*x), clamp=x=>Math.max(0,Math.min(1,x)), mix=(a,b,t)=>a+(b-a)*t;
+ const moving=!(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
++const stemCache=new WeakMap();
+ const bank=window.parent!==window && Array.isArray(window.parent.reviewQuestionBank) ? window.parent.reviewQuestionBank.filter(q=>Array.isArray(q.correct)&&Array.isArray(q.wrong)&&q.type!=='image'&&!q.stemImage&&!q.pic&&!q.optionImages&&!q.imageOnly&&[...q.correct,...q.wrong].every(v=>typeof v==='string')) : JSON.parse($('bank').textContent);$('bank').remove();
+ const hostAudio=window.parent.GameAudio;
+ let timerAudio=null, timerWasPlaying=false, questionVoice=null, voiceWasPlaying=false, voiceWaiting=false, voiceDonePending=false, voiceTimeout=null, voiceFinish=null;
+@@ -492,7 +493,10 @@ function drawQuestionBoard(){
+  if(open>0){
+  c.save();c.beginPath();c.rect(357,85,1206,y-85);c.clip();
+  c.fillStyle='#f8eacc';c.fillRect(357,85,1206,215);
+- if(r&&shown)multiline(r.stem,960,184,1005,65,3,25,'#152642');
++ if(r&&shown){
++   if(!stemCache.has(r))stemCache.set(r,StemLayout.create(r,'组队竞答',1004,178,window.parent.reviewQuestionImages,'#152642'));
++   c.drawImage(stemCache.get(r),458,95);
++ }
+  c.restore();
+  }
+  for(const x of [905,1016])slab(x-10,y+29,20,15,4,trim);
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index bf429730afd63addf0c2f7b552fa62d5e16c7938..77bfd665ee06296d7f3efd0dc45ace38cf414d5d 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -460,7 +460,7 @@ test('已收录的题号语音清单与实际资源一致',()=>{
+ test('题干编号开关覆盖文字题和数图题且不修改原题',()=>{
+   const make=()=>({children:[],textContent:'',hidden:false,classList:{remove(){},toggle(){}},appendChild(child){this.children.push(child);}});
+   const el=make(),area=make(),cfg={SHOW_QUESTION_ID:true};
+-  const context={CFG:cfg,$:id=>id==='qStem'?el:area,BANK_IMAGES:new Set(['apple']),document:{createElement:make},makeBankImage:()=>make(),fitStemText:(target,text)=>{target.textContent=text;},setFitFont(){},FIT_CANVAS:{measureText:s=>({width:s.length*10})},normStemText:s=>s};
++  const context={StemLayout:{create:q=>({style:{},textContent:q.stem})},CFG:cfg,$:id=>id==='qStem'?el:area,BANK_IMAGES:new Set(['apple']),document:{createElement:make},makeBankImage:()=>make(),fitStemText:(target,text)=>{target.textContent=text;},setFitFont(){},FIT_CANVAS:{measureText:s=>({width:s.length*10})},normStemText:s=>s};
+   const render=vm.runInNewContext(`({${method('renderStem')}}).renderStem`,context);
+   const text={id:123,stem:'题目？',subjectLabel:'数学',grade:5,month:10};render(text);assert.equal(el.children[0].textContent,'Q123 ');assert.equal(el.children[1].textContent,'题目？');assert.equal(text.stem,'题目？');
+   cfg.SHOW_QUESTION_ID=false;el.children=[];render(text);assert.equal(el.children[0].textContent,'题目？');
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/team-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/team-gameplay.test.cjs"
+index 1b8f9eaba4c33cdcd4e661a52cc4cfbd75e3aed0..cacf55fc78427f314ea45216015d7ecef5c0192f 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/team-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/team-gameplay.test.cjs"
+@@ -59,6 +59,15 @@ test('嵌入页资源就绪后握手、入场绘制并进入首题', async () =>
+   const ctx = {document,parent,location:{origin:'https://example.test'},performance:{now:()=>0},Image:FakeImage,Audio:class {play(){return Promise.resolve();} addEventListener(){} pause(){} removeAttribute(){} load(){}},requestAnimationFrame:fn=>frames.push(fn),setTimeout,clearTimeout,console,queueMicrotask};
+   ctx.window=ctx;ctx.devicePixelRatio=1;ctx.matchMedia=()=>({matches:false});ctx.addEventListener=(name,fn)=>{(listeners[name]??=[]).push(fn);};
+   vm.createContext(ctx);vm.runInContext(script,ctx);
++  node('style').dataset={};
++  vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/stem-layout.js'),'utf8'),ctx);
++  const layout=ctx.StemLayout;
++  const sample=layout.parse({stem:'○○○和●● 图中一共有几个空心圆？'});
++  assert.equal(sample.groups.map(g=>g.ch).join(''),'○○○和●●');
++  assert.equal(sample.text,'图中一共有几个空心圆？');
++  assert.equal(layout.parse({stem:'□＋6＝10'}).symbol('□'),null);
++  assert.equal(layout.parse({stem:'△ 有几条边？'}).groups.length,0);
++  assert.equal(layout.parse({stem:'几个？',pic:{assetId:'a',n:3,b:{assetId:'b',n:2}}}).groups.length,6);
+   const app = source.match(/<\/script><script>\s*'use strict';([\s\S]*?)<\/script><\/body>/)[1];
+   vm.runInContext("'use strict';"+app,ctx);
+   await new Promise(resolve=>setImmediate(resolve));

@@ -95,7 +95,7 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 /* 题目栏 */
 #questionBar{position:absolute;left:50%;top:24px;transform:translateX(-50%);width:1080px;text-align:center}
 #qRound{font-size:18px;color:#0c447c;font-weight:500;letter-spacing:1px}
-#qStem{font-size:46px;color:#042c53;font-weight:700;margin-top:6px;text-shadow:0 2px 0 #fff;min-height:60px;white-space:nowrap} /* 题干一律单行，字号由 fitStemText 自适应 */
+#qStem{font-size:46px;color:#042c53;font-weight:700;margin-top:6px;text-shadow:0 2px 0 #fff;min-height:60px;white-space:nowrap} /* 题干画布由内部测量换行 */
 /* 数图：通常与题干并排，两组数量较多时把题干放到下一行，始终显示每个图形。 */
 #qStem .stemId{font-size:20px;line-height:1;white-space:pre;flex:none;vertical-align:middle}
 #qStem .stemPics{display:inline-block;vertical-align:middle;margin-right:12px}
@@ -471,6 +471,7 @@ body.touch.portrait #rotateHint{display:flex}
 </div>
 
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
+<script src="./ui/stem-layout.js?v=1.174"></script>
 <script src="./ui/review-store.js?v=1"></script>
 <script src="./assets/ui/lobby-v11/assembly.js?v=1.156"></script>
 <script src="./ui/lake-lobby.js?v=1.156"></script>
@@ -1751,7 +1752,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.173',         // 撞齐停题音，一秒收题
+  VERSION: '1.174',         // 题干展示规则 V1.0
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2632,7 +2633,7 @@ const Lobby = {
     if (this.mode === 0) {
       this.page = 'review';
       this.screen.dataset.phase = 'review';
-      this.screen.innerHTML = '<iframe title="错题回顾" src="./ui/review-challenge.html?v=1.96" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+      this.screen.innerHTML = '<iframe title="错题回顾" src="./ui/review-challenge.html?v=1.174" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
       this.screen.querySelector('iframe').focus();
       return;
     }
@@ -2791,7 +2792,7 @@ const Lobby = {
   startTeam() {
     this.page = 'team';
     this.screen.dataset.phase = 'team';
-    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.173" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.174" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
     this.screen.querySelector('iframe').focus();
   },
 
@@ -3676,52 +3677,16 @@ const Game = {
     area.textContent = '';
     area.hidden = true;
     el.classList.remove('stemStacked');
-    if (q?.stemImage) {
-      const img = makeBankImage(q.stemImage, 'stemImage', '题干图片');
-      if (img) { area.appendChild(img); area.hidden = false; }
-    }
-    const pic = q?.pic;
-    // 编号只参与展示和测宽，不改动题库题干、语音或抽题去重依据。
-    const prefix = CFG.SHOW_QUESTION_ID && q?.id != null ? `Q${q.id} ` : '';
-    const displayStem = q?.stem ?? '';
-    setFitFont(20);
-    const idWidth = FIT_CANVAS.measureText(prefix).width;
     el.textContent = '';
-    if (prefix) {
-      const id = document.createElement('span');
-      id.className = 'stemId';
-      id.textContent = prefix;
-      el.appendChild(id);
+    if (!q) return;
+    let width=1140;
+    if (CFG.SHOW_QUESTION_ID && q.id != null) {
+      const id=document.createElement('span');id.className='stemId';id.textContent=`Q${q.id} `;
+      el.appendChild(id);width-=Math.ceil(id.offsetWidth*1.5);
     }
-    if (!pic || !BANK_IMAGES.has(pic.assetId)) {
-      const text = document.createElement('span');
-      fitStemText(text, displayStem, 700 - idWidth);
-      el.appendChild(text);
-      return;
-    }
-    const appendGroup = group => {
-      const pics = document.createElement('span');
-      pics.className = 'stemPics';
-      for (let i = 0; i < group.n; i++) pics.appendChild(makeBankImage(group.assetId, 'stemIcon'));
-      el.appendChild(pics);
-    };
-    appendGroup(pic);
-    const b = pic.b && BANK_IMAGES.has(pic.b.assetId) ? pic.b : null;
-    if (b) {
-      const join = document.createElement('span');
-      join.className = 'stemJoin';
-      join.textContent = '和';
-      el.appendChild(join);
-      appendGroup(b);
-    }
-    const tail = document.createElement('span');
-    tail.className = 'stemTail';
-    setFitFont(22);
-    const maxW = 700 - (pic.n + (b?.n || 0)) * 38 - (b ? 60 : 0) - 24 - idWidth;
-    const stacked = FIT_CANVAS.measureText(normStemText(q.stem)).width > maxW;
-    el.classList.toggle('stemStacked', stacked);
-    fitStemText(tail, q.stem, stacked ? 700 : maxW);
-    el.appendChild(tail);
+    const canvas=StemLayout.create(q,this?.gameMode===2?'升学挑战':'知识抢答',width,178,BANK_IMAGES);
+    canvas.style.cssText=`width:${width/1.5}px;height:118.67px;display:block`;
+    el.appendChild(canvas);
   },
 
   drawQuestion(c, minWrong = 1, featureOnly = false, plainOnly = false) {
@@ -3948,7 +3913,7 @@ const Game = {
     $('noCorrectHint').hidden = true; // 换题清除上轮全错提示。
     $('questionBar').classList.toggle('sprint', inSprint);
     $('qRound').textContent = `第 ${this.round+1} / ${this.rounds} 轮`;
-    this.renderStem();   // 题干单行自适应；看图题在这里把图形排到题干左边
+    this.renderStem();   // 共用题干排版，独立材料与问句分区
     // 「多选」只在题目本身有多答案时标（multi 两正确项 / feature 全对轮）。
     // 原来写的是 c>1（本轮正确位数>1），但 3 人局"2 对 1 错"、4 人局"2 对 2 错"的 c 本来就是 2，
     // 单答案题也会被标成「多选」——等于把"本轮有两个正确方块"写在标题上，泄漏答案数量。

@@ -59,6 +59,15 @@ test('嵌入页资源就绪后握手、入场绘制并进入首题', async () =>
   const ctx = {document,parent,location:{origin:'https://example.test'},performance:{now:()=>0},Image:FakeImage,Audio:class {play(){return Promise.resolve();} addEventListener(){} pause(){} removeAttribute(){} load(){}},requestAnimationFrame:fn=>frames.push(fn),setTimeout,clearTimeout,console,queueMicrotask};
   ctx.window=ctx;ctx.devicePixelRatio=1;ctx.matchMedia=()=>({matches:false});ctx.addEventListener=(name,fn)=>{(listeners[name]??=[]).push(fn);};
   vm.createContext(ctx);vm.runInContext(script,ctx);
+  node('style').dataset={};
+  vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/stem-layout.js'),'utf8'),ctx);
+  const layout=ctx.StemLayout;
+  const sample=layout.parse({stem:'○○○和●● 图中一共有几个空心圆？'});
+  assert.equal(sample.groups.map(g=>g.ch).join(''),'○○○和●●');
+  assert.equal(sample.text,'图中一共有几个空心圆？');
+  assert.equal(layout.parse({stem:'□＋6＝10'}).symbol('□'),null);
+  assert.equal(layout.parse({stem:'△ 有几条边？'}).groups.length,0);
+  assert.equal(layout.parse({stem:'几个？',pic:{assetId:'a',n:3,b:{assetId:'b',n:2}}}).groups.length,6);
   const app = source.match(/<\/script><script>\s*'use strict';([\s\S]*?)<\/script><\/body>/)[1];
   vm.runInContext("'use strict';"+app,ctx);
   await new Promise(resolve=>setImmediate(resolve));
