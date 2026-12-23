@@ -222,15 +222,31 @@ test('真实答题状态在换题、再次失败和答对后按席位更新',()=
   game.jumpAt[0]=8000;now=8033;game.applyAnswer(0,true);game.drawAnimal(0,now);assert.equal(calls[3].action,'idle');assert.equal(game.sadIdle[1],false);
 });
 
-test('结算总榜按钮 v1.121 复用公共素材：两态图齐全、焦点自动选中',()=>{
+test('结算总榜 V3.9.8 无字按钮底板与动态文字',()=>{
   const html=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/quiz-settlement.html'),'utf8');
   assert.match(html,/\.rank-board \.actions\{inset:909px 0 auto;display:block;height:148px/);
   assert.match(html,/\[data-action='again'\]\{left:595px;width:368px\}/);
   assert.match(html,/\[data-action='back'\]\{left:987px;width:368px\}/);
-  assert.match(html,/\[data-action='again'\]\[data-chosen\]\{background-image:url\('\.\.\/assets\/ui\/team-result\/common\/retry_focus\.png'\)\}/);
-  assert.match(html,/\[data-action='again'\]:not\(\[data-chosen\]\)\{background-image:url\('\.\.\/assets\/ui\/team-result\/common\/retry_normal\.png'\)\}/);
-  assert.match(html,/\[data-action='back'\]\[data-chosen\]\{background-image:url\('\.\.\/assets\/ui\/team-result\/common\/home_focus\.png'\)\}/);
-  assert.match(html,/\[data-action='back'\]:not\(\[data-chosen\]\)\{background-image:url\('\.\.\/assets\/ui\/team-result\/common\/home_normal\.png'\)\}/);
+  new Function(html.split('<script id="view">')[1].split('</script>')[0]);
+  const layout=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/assets/ui/page-11/rank398/layout.js'),'utf8');
+  const markup=new Function(layout+'\nconst score=String;'+html.slice(html.indexOf('function playerCameraMarkup('),html.indexOf('function playBoardBirds('))+html.slice(html.indexOf('function boardMarkup('),html.indexOf('const BOARD_BEAT'))+';return boardMarkup')();
+  for(const scores of [[60],[85,120,60,-10],[0,0],[20,20,10],[-5,-10,-15,-20],[50,50,30,10]]){
+    const rows=scores.map((score,i)=>({score,id:i+1,rank:1+scores.filter(n=>n>score).length})).sort((a,b)=>b.score-a.score);
+    const out=markup({rows});
+    assert.equal(out.split('本局成绩字标.png').length,2);
+    for(const p of rows){
+      const card=out.split(`data-player="${p.id}"`)[1].split('</li>')[0];
+      assert.ok(card.includes(`第${p.rank}名领奖台.png`));
+      assert.ok(card.includes(`left:${766+(p.id-1-(rows.length-1)/2)*402}px`));
+      assert.ok(card.includes(`<b>${p.score}</b>`));
+      if(!p.score)assert.ok(!card.includes('rank-flower'));
+      if(p.score<0)assert.ok(card.includes('负分'));
+    }
+  }
+  assert.match(html,/操作键·常态\.png/);
+  assert.match(html,/操作键·聚焦\.png/);
+  assert.match(html,/disabled>返回主界面</);
+  assert.doesNotMatch(html,/sports-title\.png|sports-clean\.png/);
   assert.doesNotMatch(html,/btn0\.webp|btn1\.webp/);
   assert.doesNotMatch(html,/\.rank-board \.actions [^{]*\{[^}]*scale\(1\.075\)/);
   assert.match(html,/btn\.onfocus=\(\)=>choose\(btn\)/);
@@ -243,8 +259,8 @@ test('总榜直接绘制本局缓存：名次不改变角色、单帧失败保�
   const html=fs.readFileSync(path.join(dir,'quiz-settlement.html'),'utf8');
   const play=html.slice(html.indexOf('function playBoardBirds('),html.indexOf('function boardMarkup('));
   // 画布大于头像容器，必须以容器底部定位，避免网格最小行高把角色压到花牌上。
-  assert.match(html,/\.rank-card-bird\{position:absolute;left:50%;bottom:0;transform:translateX\(-50%\)/);
-  assert.match(html,/\.rank-card-portrait\{top:244px;height:315px\}/);
+  assert.ok(html.includes(`top:var(--foot);height:var(--h)`));
+  assert.ok(html.includes(`--h:${'${m.roleH}'}px`));
   const host=source.match(/window\.quizBoardMetrics = [\s\S]*?\n\};/)[0]+'\n'+source.match(/window\.quizBoardFrame = [\s\S]*?\n\};/)[0];
   let loads=0,raf;
   class Image { set src(url){loads++;this.url=url;this.naturalWidth=256;this.complete=true;queueMicrotask(()=>this.onload());} }

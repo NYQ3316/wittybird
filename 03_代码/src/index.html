@@ -1751,7 +1751,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.171',         // 选科撞中绑定S21撞砖音效
+  VERSION: '1.172',         // 总榜 V3.9.8
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2791,7 +2791,7 @@ const Lobby = {
   startTeam() {
     this.page = 'team';
     this.screen.dataset.phase = 'team';
-    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.171" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.172" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
     this.screen.querySelector('iframe').focus();
   },
 
@@ -4546,7 +4546,7 @@ const Game = {
       $('result').style.display = 'none';
       const frame = $('quizSettlement');
       frame.hidden = false;
-      frame.src = './ui/quiz-settlement.html?v=1.156';
+      frame.src = './ui/quiz-settlement.html?v=1.172';
       return;
     }
     this.startFinale(order);
