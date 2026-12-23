@@ -1,0 +1,193 @@
+commit ae04a72eee425dd40abe732760f8cf5a3ad42dd8
+Author: NYQ3316 <yonghengqiu8@gmail.com>
+Date:   Wed Dec 23 19:44:34 2026 +0800
+
+    v1.171 选科撞中绑定S21撞砖音效，碰撞瞬间播放一次四角色共用
+
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/audio/S21-Duang.ogg" "b/03_\344\273\243\347\240\201/src/assets/shared/audio/S21-Duang.ogg"
+new file mode 100644
+index 0000000000000000000000000000000000000000..78039390ffc359a18e3903d4a7947156b5ceb523
+GIT binary patch
+literal 6660
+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
+E0NBNfrvLx|
+
+literal 0
+HcmV?d00001
+
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 0e97a5eb..d0c7c6b4 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -475,8 +475,8 @@ body.touch.portrait #rotateHint{display:flex}
+ <script src="./assets/ui/lobby-v11/assembly.js?v=1.156"></script>
+ <script src="./ui/lake-lobby.js?v=1.156"></script>
+ <script src="./ui/page-05-ready.js?v=1.156"></script>
+-<script src="./ui/game-audio.js?v=1.166"></script>
+-<script src="./ui/page06-selection.js?v=1.154"></script>
++<script src="./ui/game-audio.js?v=1.171"></script>
++<script src="./ui/page06-selection.js?v=1.171"></script>
+ <script src="./ui/bird-sequences.js?v=1.167"></script>
+ <script src="./ui/page07-streak.js?v=1.170"></script>
+ <script src="./assets/shared/audio/questions/voice-index.js?v=1.165"></script>
+@@ -1751,7 +1751,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.170',         // 连胜 V4.10 展开节奏
++  VERSION: '1.171',         // 选科撞中绑定S21撞砖音效
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -2791,7 +2791,7 @@ const Lobby = {
+   startTeam() {
+     this.page = 'team';
+     this.screen.dataset.phase = 'team';
+-    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.170" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
++    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.171" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+     this.screen.querySelector('iframe').focus();
+   },
+ 
+diff --git "a/03_\344\273\243\347\240\201/src/ui/game-audio.js" "b/03_\344\273\243\347\240\201/src/ui/game-audio.js"
+index 99f982bd..6d18a445 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/game-audio.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/game-audio.js"
+@@ -3,7 +3,7 @@
+ window.GameAudio = (() => {
+   const root = 'assets/shared/audio/';
+   const tracks = {lobby:'B01.ogg', entry:'B02-Entry.ogg', quiz:'B03-Quiz-Bed-Loop.ogg?v=1.166', result:'B04-Celebration.ogg'};
+-  const sounds = {move:'S01-Move.ogg', confirm:'S02-Confirm.ogg', back:'S03-Back.ogg', ready:'S04-Ready.ogg', timeup:'S05-TimeUp.ogg', champion:'S06-Champion.ogg', score:'S07-Score.ogg', correct:'S08-Correct.ogg', incorrect:'S09-Incorrect.ogg', miss:'S10-Miss.ogg', cancelEnergy:'S11-CancelEnergy.ogg', collect:'S12-Collect.ogg', glove:'S14-Glove.ogg', revive:'S15-Revive.ogg', noCorrect:'page07-v16-S19-Answer-Timeout.ogg', closeTimeout:'page07-v16-S17-No-Correct-Answer.ogg', closePerfect:'page07-v16-S18-Perfect-Answer.ogg', countdown:'S20-Countdown-3s.ogg'};
++  const sounds = {move:'S01-Move.ogg', confirm:'S02-Confirm.ogg', back:'S03-Back.ogg', ready:'S04-Ready.ogg', timeup:'S05-TimeUp.ogg', champion:'S06-Champion.ogg', score:'S07-Score.ogg', correct:'S08-Correct.ogg', incorrect:'S09-Incorrect.ogg', miss:'S10-Miss.ogg', cancelEnergy:'S11-CancelEnergy.ogg', collect:'S12-Collect.ogg', glove:'S14-Glove.ogg', revive:'S15-Revive.ogg', noCorrect:'page07-v16-S19-Answer-Timeout.ogg', closeTimeout:'page07-v16-S17-No-Correct-Answer.ogg', closePerfect:'page07-v16-S18-Perfect-Answer.ogg', countdown:'S20-Countdown-3s.ogg', brick:'S21-Duang.ogg'};
+   let music = null, mode = null, paused = false, generation = 0, flow = null, flowUsers = 0, voiceActive = false;
+   function musicVolume(name) { return (name === 'quiz' ? .12 : .22) * (voiceActive ? .35 : 1); }
+   function voice(on) { voiceActive = !!on; if (music && mode) music.volume = musicVolume(mode); }
+diff --git "a/03_\344\273\243\347\240\201/src/ui/page06-selection.js" "b/03_\344\273\243\347\240\201/src/ui/page06-selection.js"
+index eb543858..7f04750f 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/page06-selection.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/page06-selection.js"
+@@ -84,7 +84,7 @@ window.Page06Selection = class {
+   resolve(now) {
+     if(this.phase!=='playing')return;
+     const due=this.jumps.map((j,i)=>j&&!j.checked&&j.at+174<=now?{j,i}:null).filter(Boolean).sort((a,b)=>a.j.at-b.j.at||a.i-b.i);
+-    for(const {j,i} of due){j.checked=true;const at=j.at+174;this.advance(at-this.startAt);const hit=this.target(i,at);if(hit&&!this.picks[i]){this.picks[i]={subject:hit.id,source:'manual'};this.caught[i]={...hit,at,y:this.top};this.pickOrder.push(i);this.jumps[i]=null;this.entries[hit.index]=null;this.reflow(at);}else if(!hit){window.GameAudio?.effect('miss');}}
++    for(const {j,i} of due){j.checked=true;const at=j.at+174;this.advance(at-this.startAt);const hit=this.target(i,at);if(hit&&!this.picks[i]){window.GameAudio?.effect('brick');this.picks[i]={subject:hit.id,source:'manual'};this.caught[i]={...hit,at,y:this.top};this.pickOrder.push(i);this.jumps[i]=null;this.entries[hit.index]=null;this.reflow(at);}else if(!hit){window.GameAudio?.effect('miss');}}
+     this.jumps.forEach((j,i)=>{if(j&&j.checked&&now>=j.at+384){this.missLandedAt[i]=j.at+384;this.jumps[i]=null;}});
+     if(this.confirming&&!this.completedPicks&&!this.jumps.some(j=>j&&!j.checked)){
+       const used=this.picks.filter(Boolean),pool=this.ids.filter(id=>!used.some(p=>p.subject===id));
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index e6872ae5..0978a826 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -594,6 +594,22 @@ test('选科碰撞箱随玩家状态显示与隐藏',()=>{
+   game.confirm();game.paint(now);assert.ok(game.groups.every(g=>g.box.root.hidden===false));
+ });
+ 
++test('有效撞中选科砖在碰撞瞬间播放S21，空跳不播且不重复',()=>{
++  let now=1000;const calls=[];const nodes=()=>({style:{},dataset:{},append(){},setAttribute(){},querySelector(){return nodes();},set innerHTML(v){},set textContent(v){}});
++  const context={window:{GameAudio:{effect:name=>calls.push(name)}},document:{createElement:nodes},performance:{now:()=>now},Math};
++  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
++  const game=new context.window.Page06Selection(nodes(),['chinese','math','science'],2,()=>{});
++  game.target=()=>({id:'math',index:1,x:game.positions[0]});game.jump(0);
++  now+=173;game.tick(now);assert.deepEqual(calls,['confirm']);
++  now+=1;game.tick(now);assert.deepEqual(calls,['confirm','brick']);
++  game.tick(now+50);game.tick(now+300);assert.deepEqual(calls,['confirm','brick']);
++  const missCalls=[];const missContext={window:{GameAudio:{effect:name=>missCalls.push(name)}},document:{createElement:nodes},performance:{now:()=>now},Math};
++  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),missContext);
++  const miss=new missContext.window.Page06Selection(nodes(),['chinese','math','science'],2,()=>{});
++  miss.target=()=>null;miss.jump(0);now+=174;miss.tick(now);
++  assert.deepEqual(missCalls,['confirm','miss']);
++});
++
+ test('选科按实际人数补齐且只交接一次',()=>{
+   let now=1000;const nodes=()=>({style:{},dataset:{},append(){},querySelector(){return nodes();},setAttribute(){},set innerHTML(v){},set textContent(v){}});
+   const root=nodes(),context={window:{},document:{createElement:nodes},performance:{now:()=>now},Math};
