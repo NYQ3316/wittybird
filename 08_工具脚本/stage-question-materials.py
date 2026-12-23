@@ -59,7 +59,18 @@ def stage(site):
         images[file] = png
     require(counts == COUNTS == migration['counts'], f'题图数量错配：{counts}')
     actual = {path.relative_to(SOURCE).as_posix() for path in SOURCE.rglob('*') if path.is_file() and path.suffix.lower() == '.png'}
-    require(actual == set(images), f'题图未登记或缺失：{sorted(actual ^ set(images))}')
+    require(set(images) <= actual, f'迁移题图缺失：{sorted(set(images) - actual)}')
+    # 旧迁移清单仍是封闭集；正式题图库后续新增的储备图不在此清单，
+    # 改为逐一对照官方题图索引与 04_配置 题图库原件，防止旁系资产混入。
+    bank_root = ROOT / '04_配置/游戏配置/question-images'
+    bank_files = {asset['file']: asset['id'] for asset in
+                  json.loads((ROOT / '04_配置/游戏配置/question-image-index.json').read_bytes())['assets']}
+    for relative in sorted(actual - set(images)):
+        require(relative in bank_files, f'储备题图未登记正式题图索引：{relative}')
+        require((SOURCE / relative).read_bytes() == (bank_root / relative).read_bytes(),
+                f'储备题图与正式题图库不一致：{relative}')
+        require(bank_files[relative] == Path(relative).stem,
+                f'储备题图索引命名不一致：{relative}')
 
     # 对照发布盘点，确保所有题图都在工作台登记，且指向本次即将上传的文件。
     workbench = site / 'workbench'
