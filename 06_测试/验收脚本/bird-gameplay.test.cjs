@@ -594,6 +594,22 @@ test('选科碰撞箱随玩家状态显示与隐藏',()=>{
   game.confirm();game.paint(now);assert.ok(game.groups.every(g=>g.box.root.hidden===false));
 });
 
+test('有效撞中选科砖在碰撞瞬间播放S21，空跳不播且不重复',()=>{
+  let now=1000;const calls=[];const nodes=()=>({style:{},dataset:{},append(){},setAttribute(){},querySelector(){return nodes();},set innerHTML(v){},set textContent(v){}});
+  const context={window:{GameAudio:{effect:name=>calls.push(name)}},document:{createElement:nodes},performance:{now:()=>now},Math};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
+  const game=new context.window.Page06Selection(nodes(),['chinese','math','science'],2,()=>{});
+  game.target=()=>({id:'math',index:1,x:game.positions[0]});game.jump(0);
+  now+=173;game.tick(now);assert.deepEqual(calls,['confirm']);
+  now+=1;game.tick(now);assert.deepEqual(calls,['confirm','brick']);
+  game.tick(now+50);game.tick(now+300);assert.deepEqual(calls,['confirm','brick']);
+  const missCalls=[];const missContext={window:{GameAudio:{effect:name=>missCalls.push(name)}},document:{createElement:nodes},performance:{now:()=>now},Math};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),missContext);
+  const miss=new missContext.window.Page06Selection(nodes(),['chinese','math','science'],2,()=>{});
+  miss.target=()=>null;miss.jump(0);now+=174;miss.tick(now);
+  assert.deepEqual(missCalls,['confirm','miss']);
+});
+
 test('选科按实际人数补齐且只交接一次',()=>{
   let now=1000;const nodes=()=>({style:{},dataset:{},append(){},querySelector(){return nodes();},setAttribute(){},set innerHTML(v){},set textContent(v){}});
   const root=nodes(),context={window:{},document:{createElement:nodes},performance:{now:()=>now},Math};

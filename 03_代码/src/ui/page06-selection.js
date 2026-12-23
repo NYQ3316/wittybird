@@ -84,7 +84,7 @@ window.Page06Selection = class {
   resolve(now) {
     if(this.phase!=='playing')return;
     const due=this.jumps.map((j,i)=>j&&!j.checked&&j.at+174<=now?{j,i}:null).filter(Boolean).sort((a,b)=>a.j.at-b.j.at||a.i-b.i);
-    for(const {j,i} of due){j.checked=true;const at=j.at+174;this.advance(at-this.startAt);const hit=this.target(i,at);if(hit&&!this.picks[i]){this.picks[i]={subject:hit.id,source:'manual'};this.caught[i]={...hit,at,y:this.top};this.pickOrder.push(i);this.jumps[i]=null;this.entries[hit.index]=null;this.reflow(at);}else if(!hit){window.GameAudio?.effect('miss');}}
+    for(const {j,i} of due){j.checked=true;const at=j.at+174;this.advance(at-this.startAt);const hit=this.target(i,at);if(hit&&!this.picks[i]){window.GameAudio?.effect('brick');this.picks[i]={subject:hit.id,source:'manual'};this.caught[i]={...hit,at,y:this.top};this.pickOrder.push(i);this.jumps[i]=null;this.entries[hit.index]=null;this.reflow(at);}else if(!hit){window.GameAudio?.effect('miss');}}
     this.jumps.forEach((j,i)=>{if(j&&j.checked&&now>=j.at+384){this.missLandedAt[i]=j.at+384;this.jumps[i]=null;}});
     if(this.confirming&&!this.completedPicks&&!this.jumps.some(j=>j&&!j.checked)){
       const used=this.picks.filter(Boolean),pool=this.ids.filter(id=>!used.some(p=>p.subject===id));
