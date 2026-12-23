@@ -39,22 +39,30 @@ const BirdSequences = (() => {
     const urls = [...new Set(roleNames.slice(0,count).flatMap((_, playerIndex) =>
       actions.flatMap(name => Array.from({length: spec(name, playerIndex).count}, (_, index) => path(name, index, playerIndex)))))];
     const promise = (async () => {
-      let next = 0;
+      let next = 0, retries = 0;
       const errors = [];
       async function worker() {
         while (next < urls.length) {
           const url = urls[next++];
           if (cache.has(url)) continue;
-          try {
-            const image = await new Promise((resolve, reject) => {
-              const img = new Image();
-              const timer = setTimeout(() => { img.onload = img.onerror = null; reject(new Error(`${url}（超时）`)); }, 20000);
-              img.onload = () => { clearTimeout(timer); resolve(img); };
-              img.onerror = () => { clearTimeout(timer); reject(new Error(url)); };
-              img.src = url;
-            });
-            cache.set(url, image);
-          } catch (error) { errors.push(error.message); }
+          // 只补失败帧，复用原有并发上限；整组断网时限制补发总量。
+          for (let attempt = 0; attempt <= 2; attempt++) {
+            try {
+              const image = await new Promise((resolve, reject) => {
+                const img = new Image();
+                const timer = setTimeout(() => { img.onload = img.onerror = null; reject(new Error(`${url}（超时）`)); }, attempt ? 6000 : 20000);
+                img.onload = () => { clearTimeout(timer); resolve(img); };
+                img.onerror = () => { clearTimeout(timer); reject(new Error(url)); };
+                img.src = url;
+              });
+              cache.set(url, image);
+              break;
+            } catch (error) {
+              if (attempt === 2 || retries >= 32) { errors.push(error.message); break; }
+              retries++;
+              await new Promise(resolve => setTimeout(resolve, 200 * (attempt + 1)));
+            }
+          }
         }
       }
       await Promise.all(Array.from({length: 8}, () => worker()));

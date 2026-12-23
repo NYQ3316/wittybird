@@ -6,6 +6,22 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const runInNewContext = vm.runInNewContext;
+test('首题前单帧瞬断只补失败帧，持续失败不误报就绪', async()=>{
+  const js=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/bird-sequences.js'),'utf8');
+  for(const persistent of [false,true]) {
+    const counts=new Map(),target='assets/characters/naonao-sequences/success-up/frame_0000.png';
+    class Image {set src(url){
+      const n=(counts.get(url)||0)+1; counts.set(url,n);
+      setImmediate(()=>url===target && (persistent||n===1)?this.onerror():this.onload());
+    }}
+    const birds=runInNewContext(js+'\n;BirdSequences',{Image,setTimeout,clearTimeout});
+    await birds.loadOpening(1);
+    if(persistent) await assert.rejects(birds.loadPlayers(1),/success-up/);
+    else await birds.loadPlayers(1);
+    assert.equal(counts.get(target),persistent?3:2);
+    for(const [url,n] of counts) if(url!==target) assert.equal(n,1,url);
+  }
+});
 vm.runInNewContext = (code, context = {}, ...args) => runInNewContext(code, {GameAudio:{effect(){},track(){},pause(){},resume(){},leave(){}}, Page07Streak:{load:async()=>{},reset(){},nextRound(){},answer(){},extraHold(){return 0},endAt(){return 0},clear(){},frame(){return null},drawSeat(){},finish(){}}, ...context}, ...args);
 const source = fs.readFileSync(path.resolve(__dirname, '../../03_代码/src/index.html'), 'utf8').replace(/\r\n/g,'\n');
 
@@ -529,7 +545,16 @@ test('知识抢答正确位置全部撞击后等待，新的作答重置，重�
   h.setNow(12500);g.onJump(1,12500);assert.equal(g.answerWaitUntil,14000);
   h.setNow(14000);g.onJump(1,14000);assert.equal(g.state,'SETTLE');
 });
-test('知识抢答原倒计时优先且全错轮不启动等待',()=>{
+test('知识抢答双人全错，最后一箱撞完才开启两秒收题',()=>{
+  const h=create(),g=h.game;g.P=2;g.gameMode=1;g.dropStart=10000;g.correctPos=[];
+  g.blocks=g.blocks.slice(0,2);g.blocks.forEach(b=>b.isCorrect=false);
+  g.onJump(0,10000);h.setNow(10300);h.timers[0].fn();
+  assert.equal(g.answerWaitUntil,undefined);
+  h.setNow(11000);g.onJump(1,11000);assert.equal(g.answerWaitUntil,undefined);
+  h.setNow(11300);h.timers[1].fn();assert.equal(g.answerWaitUntil,13300);
+  h.setNow(13300);g.onJump(1,13300);assert.equal(g.state,'SETTLE');
+});
+test('知识抢答原倒计时优先且全错轮未撞齐不启动等待',()=>{
   const h=create(),g=h.game;g.gameMode=1;g.dropStart=10000;g.correctPos=[];
   h.setNow(15000);g.onJump(1,15000);h.setNow(15300);h.timers[0].fn();
   assert.equal(g.answerWaitUntil,undefined);assert.equal(g.state,'DROP');

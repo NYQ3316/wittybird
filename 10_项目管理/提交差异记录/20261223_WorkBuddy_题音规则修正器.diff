@@ -1,0 +1,260 @@
+diff --git "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/test_tts_fix.py" "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/test_tts_fix.py"
+new file mode 100644
+index 0000000000000000000000000000000000000000..f7f94d255ddeae2a1b7a3106c78ea15d000c1c27
+--- /dev/null
++++ "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/test_tts_fix.py"
+@@ -0,0 +1,40 @@
++"""仅对临时副本演练，禁止改写正式 CSV。"""
++import tempfile
++from pathlib import Path
++from tts_fix import SOURCE, RULES, TEXT, diff, grouped, propose, execute, save, read
++
++
++def test_examples():
++    assert diff({'1':['甲','乙']},{'1':['乙','甲']})=={}
++    assert diff({'1':['甲','甲']},{'1':['甲']})
++    assert propose('小有几画？','小有几画？')[1]=='<strong>小</strong>[breath]<strong>有几画</strong>？'
++    assert propose('小有几画？','木有几画？')[1] is None
++    assert propose('□□□□，一共几个□？','□□□□')[1]=='一共<strong>几个方形</strong>？'
++    assert not propose('△○□○△，左右两个○中间是什么图形？','位置题')
++    assert propose('千门万户曈曈日的下一句是什么？','千门万户曈曈日的下一句是什么？')[1]=='千门万户曈曈日，<strong>下一句是什么</strong>？'
++
++
++def rehearsal():
++    with tempfile.TemporaryDirectory() as tmp:
++        source=Path(tmp)/SOURCE.name
++        base=source.parent/'batch'
++        for name in ('sample_check.json','题库转译抽检样表_v6.xlsx'):
++            save(source.parent/name,(SOURCE.parent/name).read_bytes())
++        raw=SOURCE.read_bytes()
++        good='十分之七[breath]和三分之二相比，<strong>较大的分数是</strong>？'.encode()
++        bad=good.replace(b'[breath]',b'')
++        assert raw.count(good)==1
++        before=raw.replace(good,bad)
++        save(source,before)
++        token=execute(source,base,'preview',RULES[1],None)
++        execute(source,base,'apply',None,token)
++        assert set(diff(grouped(before),grouped(source.read_bytes())))=={'502007035'}
++        assert good in source.read_bytes()
++        execute(source,base,'undo',None,token)
++        assert source.read_bytes()==before and SOURCE.read_bytes()==raw
++        print('单题差异与字节回滚通过')
++
++
++if __name__=='__main__':
++    test_examples()
++    rehearsal()
+diff --git "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_fix.py" "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_fix.py"
+new file mode 100644
+index 0000000000000000000000000000000000000000..e0b204201182230252aa3c67c261a03a80233db8
+--- /dev/null
++++ "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_fix.py"
+@@ -0,0 +1,193 @@
++"""本地转译修正：snapshot / diff / preview / apply / undo。默认只预览。"""
++import argparse, csv, hashlib, io, json, os, re, subprocess, tempfile
++from collections import Counter, defaultdict
++from pathlib import Path
++from tts_bank import ROOT, BANK, git
++from tts_rules import norm, check
++from tts_review import LOG, load, status, fingerprint
++from tts_voices import save, dump
++
++BASE = ROOT.parent/'output/tts-edits'
++SOURCE = ROOT.parent/'wittybird/tools/tts-samples/题库朗读转译对照表_v6.csv'
++PY = Path.home()/'.workbuddy/binaries/python/envs/default/Scripts/python.exe'
++TEXT = '朗读转译文本'
++RULES = ('笔画','分数比较','纯图计数','诗句续问')
++
++
++def sha(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def read(raw):
++    rows = list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'),newline='')))
++    if not rows or any(None in r or None in r.values() for r in rows):
++        raise ValueError('表结构异常')
++    return rows
++
++
++def grouped(raw):
++    groups = defaultdict(list)
++    for row in read(raw):
++        groups[row['线上id'].strip()].append(row[TEXT])
++    return groups
++
++
++def diff(old,new):
++    result = {}
++    for i in sorted(old.keys() | new.keys()):
++        before,after = old.get(i,[]),new.get(i,[])
++        if Counter(before)!=Counter(after):
++            result[i] = [before,after]
++    return result
++
++
++def propose(stem,text):
++    # 只收窄到已讨论的句式；不推断混合图形、位置题或复杂语义。
++    s = norm(stem)
++    m = re.fullmatch(r'[「“]?([一-鿿])[」”]?字?有几画\?',s)
++    if m:
++        c = m[1]
++        if re.sub(r'</?strong>|\[breath\]','',text).rstrip('？?') in (c+'有几画',c+'字有几画'):
++            return '笔画',f'<strong>{c}</strong>[breath]<strong>有几画</strong>？'
++        return '笔画',None
++    f = r'[零一二三四五六七八九十百千万]+分之[零一二三四五六七八九十百千万]+'
++    m = re.fullmatch(f'({f})(?:\\[breath\\])?([和与]{f}相比，<strong>较[大小]的分数是</strong>？)',text)
++    if m and '相比' in s and '分数' in s:
++        return '分数比较',m[1]+'[breath]'+m[2]
++    m = re.fullmatch(r'([□○])\1+[、,]?(?:一共|共有|一共有|有)?几个\1\?',s)
++    if m:
++        return '纯图计数','一共<strong>几个'+{'□':'方形','○':'圆形'}[m[1]]+'</strong>？'
++    m = re.fullmatch(r'([一-鿿]{5,7})的下一句是什么[？?]?',text)
++    if m and s.strip('?').replace('「','').replace('」','')==m[1]+'的下一句是什么':
++        return '诗句续问',m[1]+'，<strong>下一句是什么</strong>？'
++    return None
++
++
++def preview(raw,rule):
++    rows = read(raw)
++    bank = {str(q['id']):q for q in json.loads(git('show','HEAD:'+BANK))['questions']}
++    history = load(LOG)
++    groups = defaultdict(list)
++    for r in rows:
++        groups[r['线上id'].strip()].append(r)
++    changes,skipped,impact = {},{},{}
++    for i,group in groups.items():
++        if i not in bank:
++            continue
++        q = bank[i]
++        choices = [propose(q['stem'],r[TEXT]) for r in group]
++        if not any(x and x[0]==rule for x in choices):
++            continue
++        entries = sorted({(norm(r['原题目']),r[TEXT].strip(),r['语气配置'].strip()) for r in group})
++        state = status(history.get(i),fingerprint(q,entries))
++        r = group[0]
++        if len(entries)!=1 or entries[0][0]!=norm(q['stem']) or len(set(choices))!=1:
++            skipped[i]='冲突或变题'
++        elif state!='open' or any(re.search('人工|用户|暂不改',x['命中规则']) for x in group):
++            skipped[i]='保护或待复核'
++        elif choices[0][1] is None:
++            skipped[i]='非标准问法'
++        elif choices[0][1]==r[TEXT]:
++            skipped[i]='已符合'
++        else:
++            new = choices[0][1]
++            if check(q['stem'],new):
++                skipped[i]='新文本仍有风险'
++                continue
++            changes[i]=[q['stem'],r[TEXT],new]
++            impact[i]=len(group)
++            for x in group:
++                x[TEXT]=new
++                x['命中规则']='本地修正:'+rule
++                if x['语音状态']!='待制作':
++                    x['语音状态']='待重录'
++    out = io.StringIO(newline='')
++    writer = csv.DictWriter(out,fieldnames=list(rows[0]),lineterminator='\r\n' if b'\r\n' in raw else '\n')
++    writer.writeheader()
++    writer.writerows(rows)
++    after = out.getvalue().encode('utf-8-sig' if raw.startswith(b'\xef\xbb\xbf') else 'utf8') if changes else raw
++    return dict(rule=rule,before=sha(raw),after=sha(after),changes=changes,skipped=skipped,rows=impact,log=sha(LOG.read_bytes()),bank=sha(git('show','HEAD:'+BANK))),after
++
++
++def replace_if(path,expected,new):
++    fd,name = tempfile.mkstemp(dir=path.parent)
++    try:
++        with os.fdopen(fd,'wb') as f:
++            f.write(new)
++        if path.read_bytes()!=expected:
++            raise ValueError('文件已变化，禁止覆盖')
++        os.replace(name,path)
++    finally:
++        Path(name).unlink(missing_ok=True)
++
++
++def commit(source,old,new,base):
++    if source.name!=SOURCE.name or old==new:
++        raise ValueError('目标名称不符或无变更')
++    folder = source.parent
++    backup = source.with_name(source.stem+'.bak_'+sha(old)[:16]+'.csv')
++    save(backup,old)
++    save(base/(sha(new)+'.csv'),new)
++    # 在隔离目录生成并检查样表，全部通过后才回写。
++    with tempfile.TemporaryDirectory() as d:
++        temp = Path(d)
++        files = [source,folder/'sample_check.json',folder/'题库转译抽检样表_v6.xlsx']
++        original = [old]+[p.read_bytes() for p in files[1:]]
++        for p,b in zip(files,original):
++            save(temp/p.name,new if p==source else b)
++        for script in ('refresh_sample.py','make_sample_xlsx.py','check_sample_stale.py'):
++            subprocess.run([str(PY),str(SOURCE.parent/script)],cwd=temp,check=True)
++        written=[]
++        try:
++            for p,b in zip(files,original):
++                data=(temp/p.name).read_bytes()
++                replace_if(p,b,data)
++                written.append((p,data,b))
++            subprocess.run([str(PY),str(SOURCE.parent/'check_sample_stale.py')],cwd=folder,check=True)
++        except Exception:
++            for p,data,b in reversed(written):
++                replace_if(p,data,b)
++            raise
++
++
++def execute(source,base,action,rule,token):
++    base.mkdir(parents=True,exist_ok=True)
++    raw=source.read_bytes()
++    save(base/(sha(raw)+'.csv'),raw)
++    if action=='snapshot':
++        print(sha(raw));return
++    if action in ('diff','apply','undo') and not re.fullmatch('[a-f0-9]{64}',token):
++        raise ValueError('需要完整快照或预览标识')
++    if action=='diff':
++        changes=diff(grouped((base/(token+'.csv')).read_bytes()),grouped(raw))
++        save(base/(token+'-'+sha(raw)+'.json'),dump(changes))
++        print('人工变化题号数',len(changes));return
++    if action=='preview':
++        plan,_=preview(raw,rule)
++        key=sha(dump(plan))
++        save(base/(key+'.json'),dump(plan))
++        print(rule,key,len(plan['changes']),Counter(plan['skipped'].values()));return key
++    plan=json.loads((base/(token+'.json')).read_bytes())
++    if sha(dump(plan))!=token or sha(raw)!=plan['before' if action=='apply' else 'after']:
++        raise ValueError('预览失效或有后续编辑')
++    if action=='apply':
++        fresh,new=preview(raw,plan['rule'])
++        if fresh!=plan:
++            raise ValueError('审核意见、规则或题库变化，请重新预览')
++    else:
++        new=(base/(plan['before']+'.csv')).read_bytes()
++        if sha(new)!=plan['before']:
++            raise ValueError('快照损坏')
++    commit(source,raw,new,base)
++    with (base/'history.jsonl').open('a',encoding='utf8') as f:
++        from datetime import datetime
++        print(json.dumps([datetime.now().isoformat(),action,token,sha(raw),sha(new)]),file=f)
++
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser(description=__doc__)
++    p.add_argument('action',choices=['snapshot','diff','preview','apply','undo'])
++    p.add_argument('--rule',choices=RULES,default=RULES[0])
++    p.add_argument('--token',default='')
++    a=p.parse_args()
++    execute(SOURCE,BASE,a.action,a.rule,a.token)
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index a50e178f61e0e7ba9baad953873654b209001c82..b127021caa9b0e10547ea51f719c4166883a3bca 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -4,6 +4,10 @@
+ 
+ 维护规则：按实际影响分别记录需求、UI、资产；写明游戏版本、提交及核验范围。未变化的模块注明无需调整，不制造页面或重复计数。资产「已接入」须以游戏实际调用及验收为准；工作台预览不等于接入。UI 快照确需更新时使用游戏对应状态的实际快照。表中状态由工作台维护方处理后更新。
+ 
++## 题音维护：规则修正 V1.0（待工作台同步）
++
++需求：人工改例、讨论确认后用本地规则预览，按批次执行、复验样表或撤销。不部署本地语言模型，不自动改变未确认题型。UI、资产无变化。
++
+ ## 题音维护：统一入口 V1.0（待工作台同步）
+ 
+ 需求：`08_工具脚本/tts_pipeline.py` 同步已提交题库、缓存筛查、读取审核意见、查重和校验制作队列；只在显式导出时复制候选音频，不生产或替换正式录音。UI、正式资产不变。

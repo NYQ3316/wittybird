@@ -1,0 +1,270 @@
+diff --git "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/test_tts_pipeline.py" "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/test_tts_pipeline.py"
+new file mode 100644
+index 0000000000000000000000000000000000000000..7528ebfc0ac4c72f724feb9b13fa34e06eed3793
+--- /dev/null
++++ "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/test_tts_pipeline.py"
+@@ -0,0 +1,58 @@
++import unittest
++from tts_pipeline import validate
++
++
++class ValidateTests(unittest.TestCase):
++    def test_coverage(self):
++        a = dict(ids=['1'], action='create', candidates=[])
++        validate({'1','2'}, {'2'}, [a], {'2'})
++        for queue in ([], [a,a], [dict(a,action='bad')], [dict(a,action='review')],
++                      [dict(a,candidates=['V000001'])], [a,dict(a,ids=['2'])]):
++            with self.subTest(queue=queue), self.assertRaises(ValueError):
++                validate({'1','2'}, {'2'}, queue, {})
++    def test_incremental(self):
++        import json, tempfile, csv
++        from pathlib import Path
++        from unittest.mock import patch
++        import tts_pipeline as p, tts_review as r, tts_voices as v
++        from tts_bank import ROOT
++        with tempfile.TemporaryDirectory() as d:
++            root = Path(d)
++            source, log = root/'sample.csv', root/'events.jsonl'
++            trace = ROOT.parent/'output/题音对齐_飞书r4214_20261222/语音追溯.json'
++            if not trace.exists():
++                self.skipTest('本地追溯资料不可用')
++            bank = json.loads((ROOT/p.BANK).read_bytes())['questions']
++            mapped = {i for _,ids in json.loads(trace.read_bytes()).values() for i in ids}
++            q = next(q for q in bank if str(q['id']) not in mapped)
++            i = str(q['id'])
++            def sample(text):
++                with source.open('w',encoding='utf8',newline='') as f:
++                    w = csv.writer(f)
++                    w.writerow(['线上id','原题目','朗读转译文本','语气配置'])
++                    w.writerow([i,q['stem'],text,'teacher_question'])
++            log.touch()
++            with patch.object(p,'LOG',log), patch.object(r,'LOG',log), patch.object(v,'LOG',log):
++                def run():
++                    return p.run(root,source,trace,offline=True)
++                sample('测试甲？')
++                self.assertEqual(run()['stats']['入队'],1)
++                sample('测试乙？')
++                result = run()
++                self.assertEqual(result['recomputed'],1)
++                fp = r.fingerprint(q,[(v.norm(q['stem']),'测试乙？','teacher_question')])
++                r.append(log,i,fp,'hold','暂缓')
++                held = run()
++                self.assertEqual(held['stats']['入队'],0)
++                self.assertEqual(json.loads((root/held['report']).read_bytes())['decisions'][i]['state'],'hold')
++                r.append(log,i,fp,'undo','撤销')
++                result = run()
++                self.assertEqual(result['stats']['入队'],1)
++                self.assertEqual(result['recomputed'],0)
++                with self.assertRaises(FileNotFoundError):
++                    p.run(root,source,root/'missing.json',offline=True)
++                self.assertEqual(json.loads((root/'latest.json').read_bytes()),result)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_pipeline.py" "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_pipeline.py"
+new file mode 100644
+index 0000000000000000000000000000000000000000..5b806a510fc7db7a818c6f43a9845d0c4e84e249
+--- /dev/null
++++ "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_pipeline.py"
+@@ -0,0 +1,95 @@
++"""统一题音入口。默认同步远端基线并生成离线队列；--export 另建候选资源。"""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import tempfile
++from tts_bank import git, sync, BANK, ROOT
++from tts_rules import scan
++from tts_review import LOG
++from tts_voices import build, dump, REG, save
++
++
++def validate(ids, mapped, queue, blocked):
++    def check(ok, msg):
++        if not ok:
++            raise ValueError(msg)
++    ids, mapped, blocked = set(ids), set(mapped), set(blocked)
++    check(mapped <= ids and blocked <= ids, '映射或阻断题号越界')
++    seen = set()
++    for item in queue:
++        qs, cs = item['ids'], item['candidates']
++        check(item['action'] in ('create','review'), '无效动作')
++        check(qs and len(qs)==len(set(qs)), '队列项为空或重复')
++        check(not set(qs) & seen, '跨组重复')
++        check(set(qs) <= ids - mapped - blocked, '已映射或阻断题目入队')
++        check(len(cs)==len(set(cs)), '候选编号重复')
++        check((item['action']=='review') == bool(cs), '动作与候选不一致')
++        seen.update(qs)
++    check(seen == ids - mapped - blocked, '缺音未完整覆盖')
++    return {'题数':len(ids),'已映射':len(mapped),'已有音频需核验':len(mapped & blocked),
++            '缺音暂缓':len(blocked-mapped),'入队':len(seen),
++            '待制作':sum(len(x['ids']) for x in queue if x['action']=='create'),
++            '复用待核':sum(len(x['ids']) for x in queue if x['action']=='review')}
++
++
++def run(folder, source, trace, export=False, offline=False):
++    folder = folder.resolve()
++    if ROOT == folder or ROOT in folder.parents:
++        raise ValueError('仅允许仓库外输出')
++    if not offline:
++        git('fetch','origin','main')
++    sha = git('rev-parse','HEAD').decode().strip()
++    if not offline and sha != git('rev-parse','origin/main').decode().strip():
++        raise ValueError('本地与远端不同步，不自动覆盖本地修改')
++    index = ROOT/'03_代码/src/assets/shared/audio/questions/voice-index.js'
++    inputs = [source,trace,LOG,REG,ROOT/BANK,index]
++    def snapshot():
++        return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
++    before = snapshot()
++    bank = json.loads(git('show',sha+':'+BANK))
++    if bank != json.loads((ROOT/BANK).read_bytes()):
++        raise ValueError('题库存在未提交修改')
++    ids = {str(q['id']) for q in bank['questions']}
++    mapping = json.loads(index.read_text('utf8').split('freeze(')[1].split(');')[0])
++    folder.mkdir(parents=True,exist_ok=True)
++    lock = folder/'pipeline.lock'
++    with lock.open('x'):
++        pass
++    try:
++        sync(folder,sha)
++        # 全表查缓存，不能只看题库差异，否则会漏掉单独变更的转译和人工意见。
++        path,runs = scan(folder/'questions.db',source)
++        report = json.loads(path.read_bytes())
++        if report['count']!=len(ids):
++            raise ValueError('复核范围不完整')
++        out = Path(tempfile.mkdtemp(prefix='run-',dir=folder))
++        build(trace,source,out,export=export,report=report)
++        queue = json.loads((out/'queue.json').read_bytes())
++        blocked = json.loads((out/'review.json').read_bytes())
++        stats = validate(ids,mapping,queue,blocked)
++        if snapshot()!=before or sha!=git('rev-parse','HEAD').decode().strip():
++            raise ValueError('运行期间输入变化，保留上次结果')
++        summary = dict(commit=sha,bank=bank['bankVersion'],inputs=before,report=path.name,
++                       folder=out.name,export=export,recomputed=runs,issues=len(report['issues']),stats=stats)
++        save(out/'summary.json',dump(summary))
++        # 成功才切换指针，失败不影响上一批。
++        temp = folder/(out.name+'.tmp')
++        save(temp,dump(summary))
++        os.replace(temp,folder/'latest.json')
++        print(out,stats)
++        return summary
++    finally:
++        lock.unlink()
++
++
++if __name__ == '__main__':
++    base = ROOT.parent/'output'
++    p = argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--folder',type=Path,default=base/'tts-bank')
++    p.add_argument('--source',type=Path,default=ROOT.parent/'wittybird/tools/tts-samples/题库朗读转译对照表_v6.csv')
++    p.add_argument('--trace',type=Path,default=base/'题音对齐_飞书r4214_20261222/语音追溯.json')
++    p.add_argument('--offline',action='store_true',help='使用当前已提交版本，不取远端')
++    p.add_argument('--export',action='store_true',help='额外导出六位编号候选副本，不替换游戏')
++    run(**vars(p.parse_args()))
+diff --git "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_review.py" "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_review.py"
+index 5941c23f7f7d25e26c5b227fe2f1270d7596119d..b9bd7141598f66860fd796043376053f6bf7217a 100644
+--- "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_review.py"
++++ "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_review.py"
+@@ -14,6 +14,7 @@ LOG = Path(__file__).with_name('tts_reviews.jsonl')
+ 
+ def fingerprint(q, entries):
+     data = {k:v for k,v in q.items() if k not in ('difficulty','legacy')}
++    data['id'] = str(q['id'])  # JSON 数字题号与 SQLite 字符串题号采用同一指纹
+     return hashlib.sha256(json.dumps([data, entries], sort_keys=True).encode()).hexdigest()
+ 
+ 
+diff --git "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_rules.py" "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_rules.py"
+index 076dca1dd1f92c3cdb7acc5d3544683115fc1c16..da3825ab8f7fcde36327860df12875f97389b0db 100644
+--- "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_rules.py"
++++ "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_rules.py"
+@@ -108,6 +108,7 @@ def scan(dbpath, source, batch=False, rule=None):
+     if path.read_text('utf8') != body:
+         raise ValueError('报告校验失败')
+     print(name,count,'重算',runs,'命中题数',len(report),Counter(k for x in report for k in x['hits']))
++    return path, runs
+ 
+ 
+ if __name__ == '__main__':
+diff --git "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_voices.py" "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_voices.py"
+index 0f98d01de610e096fe2ac7c6c8420b4b1c1f3502..29220b69116be6f046c30425d430c8011f5fbfe9 100644
+--- "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_voices.py"
++++ "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/tts_voices.py"
+@@ -49,7 +49,7 @@ def dump(obj):
+     return (json.dumps(obj,ensure_ascii=False,indent=1,sort_keys=True)+'\n').encode()
+ 
+ 
+-def build(trace, source, out):
++def build(trace, source, out, *, export=True, report=None):
+     if ROOT in out.resolve().parents or ROOT == out.resolve():
+         raise ValueError('候选目录必须在仓库外')
+     audio = ROOT/'03_代码/src/assets/shared/audio/questions'
+@@ -70,20 +70,24 @@ def build(trace, source, out):
+             groups[r['线上id'].strip()].add((norm(r['原题目']),r['朗读转译文本'].strip(),r['语气配置'].strip()))
+     history = load(LOG)
+     target = out/'questions'
+-    target.mkdir(parents=True,exist_ok=True)
++    if export:
++        target.mkdir(parents=True,exist_ok=True)
++    findings = {x['id']:x['hits'] for x in report['issues']} if report else {}
+     mapping = {i:registry[k] for i,k in original.items()}
+     existing = defaultdict(set)
+     for k,(config,ids) in records.items():
+         if not re.fullmatch('V[0-9a-f]{24}',k):
+             raise ValueError(k)
+-        data = (audio/(k+'.ogg')).read_bytes()
+-        if hashlib.sha256(data).hexdigest()!=config[4]:
+-            raise ValueError('音频变化：'+k)
+-        save(target/(registry[k]+'.ogg'),data)
++        if export:
++            data = (audio/(k+'.ogg')).read_bytes()
++            if hashlib.sha256(data).hexdigest()!=config[4]:
++                raise ValueError('音频变化：'+k)
++            save(target/(registry[k]+'.ogg'),data)
+         if config[1]:
+             existing[tuple(config[:4])].add(registry[k])
+-    save(target/'fallback-answer.ogg',(audio/'fallback-answer.ogg').read_bytes())
+-    if {p.stem for p in target.glob('*.ogg')} != set(mapping.values())|{'fallback-answer'}:
++    if export:
++        save(target/'fallback-answer.ogg',(audio/'fallback-answer.ogg').read_bytes())
++    if export and {p.stem for p in target.glob('*.ogg')} != set(mapping.values())|{'fallback-answer'}:
+         raise ValueError('候选集存在额外文件或缺失')
+     # 仅产出候选索引；规则告警与旧录音分离，禁止静默换音。
+     newjs = js.split('freeze(')[0]+'freeze('+json.dumps(mapping,sort_keys=True)+');'+js.split(');',1)[1].replace('[0-9a-f]{24}','[0-9]{6}')
+@@ -97,7 +101,7 @@ def build(trace, source, out):
+             blocked[i] = '待补转译' if not entries else '题干或转译冲突'
+             continue
+         _,text,tone = entries[0]
+-        hits = check(q['stem'],text)
++        hits = findings.get(i, {}) if report else check(q['stem'],text)
+         if state in ('hold','stale') or 'R01' in hits or (hits and state!='lock'):
+             blocked[i] = [state,hits]
+             continue
+@@ -112,8 +116,9 @@ def build(trace, source, out):
+     queue = plan(needed,existing)
+     save(out/'queue.json',dump(queue))
+     save(out/'review.json',dump(blocked))
+-    save(out/'resources.json',dump({registry[k]:v for k,v in records.items()}))
+-    save(target/'voice-index.js',newjs.encode())
++    if export:
++        save(out/'resources.json',dump({registry[k]:v for k,v in records.items()}))
++        save(target/'voice-index.js',newjs.encode())
+     # 单一发号端提交台账；已有台账不原位覆盖，同步主线后再合并增量。
+     if not REG.exists():
+         save(REG,dump(registry))
+diff --git "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md" "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+index 0d230dc5aa0076146656a6a5217467d0335a5fa6..a50e178f61e0e7ba9baad953873654b209001c82 100644
+--- "a/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
++++ "b/10_\351\241\271\347\233\256\347\256\241\347\220\206/\346\270\270\346\210\217\347\211\210\346\234\254\346\233\264\346\226\260\345\267\245\344\275\234\345\217\260\344\272\244\346\216\245\350\241\250.md"
+@@ -4,6 +4,10 @@
+ 
+ 维护规则：按实际影响分别记录需求、UI、资产；写明游戏版本、提交及核验范围。未变化的模块注明无需调整，不制造页面或重复计数。资产「已接入」须以游戏实际调用及验收为准；工作台预览不等于接入。UI 快照确需更新时使用游戏对应状态的实际快照。表中状态由工作台维护方处理后更新。
+ 
++## 题音维护：统一入口 V1.0（待工作台同步）
++
++需求：`08_工具脚本/tts_pipeline.py` 同步已提交题库、缓存筛查、读取审核意见、查重和校验制作队列；只在显式导出时复制候选音频，不生产或替换正式录音。UI、正式资产不变。
++
+ ## 题音维护：独立编号 V1.0（待工作台同步）
+ 
+ 需求：六位编号与历史语音键一一对应，停用保号；按配置归并缺音题目，可复用的先复核。仅输出候选，不切换游戏索引。UI、正式资产无需调整。

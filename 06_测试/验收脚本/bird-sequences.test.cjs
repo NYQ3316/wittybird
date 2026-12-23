@@ -107,7 +107,7 @@ test('登场跳入待机时从待机首帧开始循环', () => {
 
 test('共享缓存、失败重试、并发上限和 24fps 定格与循环', async () => {
   const fail='assets/characters/naonao-sequences/idle/frame_0000.png';
-  const h=harness(fail);await assert.rejects(h.api.load(),/idle\/frame_0000/);await h.api.load();
+  const h=harness(fail);await h.api.load();await h.api.load(); // 单帧瞬断在首次调用内恢复，第二次命中缓存
   assert.equal(h.attempts.get(fail),2);assert.ok(h.max()<=8);
   for(const [url,n] of h.attempts)if(url!==fail)assert.equal(n,1,url);
   for(const [i,role] of roles.entries())for(const [name,counts] of Object.entries(specs)){
