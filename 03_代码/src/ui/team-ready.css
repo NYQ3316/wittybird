@@ -1,0 +1,41 @@
+.team05{position:absolute;inset:0;width:1920px;height:1080px;transform-origin:0 0;font:900 36px/1 var(--game-font);font-synthesis:none;letter-spacing:0;user-select:none;transform:scale(.6666666667)}.team05 *{position:absolute;pointer-events:none;white-space:nowrap}.team05 .label{text-align:center;transform:translate(-50%,calc(-50% - .056em))}.team05 .left{text-align:left;transform:translateY(calc(-50% - .056em))}.team05 .side{inset:0}.team05 img{display:block}.team05 [hidden]{display:none!important}.team05 .camera{border-radius:21px}.team05 .role{transform-origin:50% 100%}
+
+.team05 .duel{position:absolute;width:0;height:0;isolation:isolate;transform:rotate(-7deg) scale(1.74);transform-origin:0 0;filter:drop-shadow(0 2px 1.4px #1838534a)}
+.team05 .duel span{position:absolute;display:block;font-size:72px;line-height:1;letter-spacing:0;paint-order:stroke fill;-webkit-text-stroke:1.2px currentColor}
+.team05 .duel .red{left:-22px;top:0;color:#fa5144;transform:translate(-50%,-55%) skewX(-10deg) rotate(4deg)}
+.team05 .duel .blue{left:21px;top:2px;color:#168ce6;transform:translate(-50%,-55%) skewX(-9deg) rotate(-4deg)}
+.team05 .duel span::before,.team05 .duel span::after{position:absolute;inset:0;content:attr(data-glyph);pointer-events:none}
+.team05 .duel span::before{z-index:-2;-webkit-text-stroke:9px #fffdf3;color:#fffdf3;text-shadow:0 4px 0 #fffdf3}
+.team05 .duel span::after{z-index:-1;transform:translateY(3.8px);-webkit-text-stroke:1.2px currentColor}
+.team05 .duel .red::after{color:#b7253e}.team05 .duel .blue::after{color:#174aab}
+.team05 .duel .red{--from:-12px;--press:2px;--tilt:-12deg}
+.team05 .duel .blue{--from:12px;--press:-2px;--tilt:12deg}
+@media(prefers-reduced-motion:no-preference){
+ .team05 .strike span{animation:teamCollide 440ms cubic-bezier(.2,.7,.28,1) both}
+ .team05 .strike{animation:teamRecoil 440ms ease-out both}
+}
+@keyframes teamCollide{
+ 0%{translate:var(--from) 0;rotate:var(--tilt);scale:.78;opacity:0}
+ 14%{translate:var(--from) 0;rotate:var(--tilt);scale:.84;opacity:1}
+ 42%{translate:var(--press) 0;rotate:0deg;scale:1}
+ 66%{translate:calc(var(--from) * .2) 0;rotate:calc(var(--tilt) * .22);scale:1}
+ 100%{translate:0 0;rotate:0deg;scale:1}
+}
+@keyframes teamRecoil{0%,35%,100%{scale:1}43%{scale:.96 1.13}65%{scale:1.04 .97}}
+
+
+.team05 .side { animation:teamSlide .42s ease-out both }
+.team05 .side:nth-of-type(2) { --enter:160px }
+@keyframes teamSlide { from { transform:translateX(var(--enter,-160px)); opacity:0 } }
+.team05 .seat[data-state=locked] .label{margin-left:22px;width:124px!important}
+.team05 .seat{padding:0;overflow:visible;top:375px;width:288px;height:512px;background:none;border:0;pointer-events:auto;cursor:pointer}
+.team05 .seat:focus-visible{outline:6px solid #ffe981;border-radius:21px}
+.team05 .green{clip-path:inset(100% 0 0)}
+.team05 [data-state=recognizing] .green{animation:teamFill 1180ms linear both}
+.team05 [data-state=recognizing] .blue{animation:teamEmpty 1180ms linear both}
+.team05 [data-state=locked] .wing,.team05 .seat:not([data-state=locked]) .done{display:none}
+.team05 .role{animation:teamPop .2s ease-out}
+@keyframes teamPop{from{opacity:0;transform:translateY(10px) scale(.94)}}
+@keyframes teamFill{to{clip-path:inset(0)}}
+@keyframes teamEmpty{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
+@media(prefers-reduced-motion:reduce){.team05 .side,.team05 .role{animation:none}}

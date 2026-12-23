@@ -72,7 +72,7 @@ test('嵌入页资源就绪后握手、入场绘制并进入首题', async () =>
   vm.runInContext("'use strict';"+app,ctx);
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(posts[0].data.type,'team-ready');assert.equal(posts[0].origin,'https://example.test');
-  listeners.message[0]({origin:'https://example.test',source:parent,data:{type:'team-start',grade:3}});
+  listeners.message[0]({origin:'https://example.test',source:parent,data:{type:'team-start',grade:3,voice:false}});
   assert.equal(ctx.page09Mode.state.phase,'entry');
   assert.ok(frames.length);frames.shift()(0);assert.equal(ctx.page09Mode.state.phase,'entry');
   frames.shift()(10000);assert.equal(ctx.page09Mode.state.phase,'slide');assert.equal(ctx.page09Mode.state.n,1);
@@ -116,8 +116,23 @@ test('语音结束前可作答且七秒倒计时完整保留',()=>{
   const ctx={phase:'read',paused:false,voiceDonePending:false,t:4000,last:4000,r,performance:{now:()=>now},startTimerAudio:x=>starts.push(x)};
   vm.runInNewContext(snippet+'\nthis.begin=startReadCountdown;',ctx);ctx.begin();
   assert.equal(ctx.t,0);assert.equal(ctx.last,5000);assert.deepEqual(Array.from(r.inputs),[-4000,null,-1800,null]);assert.deepEqual(starts,[true]);
-  assert.match(source,/phase==='read'&&!voiceWaiting&&!voiceDonePending&&t>=readMs/);
-  assert.match(source,/voiceWaiting\|\|at<readMs/);
+  const deadline=source.match(/function deadline\(round=r\)\{[\s\S]*?\n\}/)[0];
+  Object.assign(ctx,{voiceWaiting:true,readMs:7000,IMPACT_MS:300});
+  r.options=[{correct:true},{correct:false},{correct:true},null];
+  vm.runInNewContext(deadline,ctx);
+  r.inputs=[200,null,null,null];
+  assert.equal(ctx.deadline(),Infinity);
+  ctx.voiceWaiting=false;
+  assert.equal(ctx.deadline(),7000);
+  r.inputs[2]=1200;
+  assert.equal(ctx.deadline(),3500);
+  r.inputs[1]=2500;
+  assert.equal(ctx.deadline(),4500);
+  r.inputs[1]=6800;
+  assert.equal(ctx.deadline(),7000);
+  r.options[0].correct=r.options[2].correct=false;
+  assert.equal(ctx.deadline(),7000);
+
 });
 test('撞击判定更新连对与错后鼓励，未作答不改变连对',()=>{
   const game=rules.create(bank,3,()=>.2);
@@ -128,10 +143,10 @@ test('撞击判定更新连对与错后鼓励，未作答不改变连对',()=>{
 });
 test('起跳和能量离开均以撞击时刻为界',()=>{
   const age=source.match(/function answerAge\(i\)\{[^\n]+/)[0];
-  const ctx={r:{inputs:[100,null]},phase:'read',readMs:7000,t:399,IMPACT_MS:300};
+  const ctx={r:{inputs:[100,null]},phase:'read',closeAt:()=>7000,t:399,IMPACT_MS:300};
   vm.runInNewContext(age+'\nthis.age=answerAge;',ctx);assert.equal(ctx.age(0),-1);ctx.t=400;assert.equal(ctx.age(0),0);ctx.phase='reveal';ctx.t=0;ctx.r.inputs[0]=6900;assert.equal(ctx.age(0),-200);
   assert.match(source,/depart=at\+IMPACT_MS,seat=depart/);
-  assert.match(source,/if\(!demo&&!paused\)\{syncImpacts\(\)/);
+  assert.match(source,/if\(!paused\)\{syncImpacts\(\)/);
 });
 test('四人对局初始化及重复输入限制', () => {
   const game = rules.create(bank, 3, () => .2), round = rules.prepare(game);
@@ -193,25 +208,102 @@ test('第24题未撞正确箱不伤', () => {
   const round=rules.prepare(game); round.options[0].correct=true;
   const result=rules.settle(game); assert.equal(result.damage[0].drop,0); assert.equal(game.hp[0],3);
 });
-test('结算按胜负而非分数选择画面，重玩默认选中并发出消息', () => {
-  const report=source.match(/function report\(\)\{[\s\S]*?\n\}/)[0];
-  for(const winner of ['red','blue','draw']) {
-    const nodes={},posts=[]; let html='';
-    function node(id){return nodes[id]??={image:{src:''},querySelector(){return this.image;},classList:{add(){}},toggleAttribute(name,on){this[name]=on;},focus(){this.onfocus?.();},click(){this.onclick?.();}};}
-    const parent={postMessage(message){posts.push(message);}};
-    const ctx={phase:'report',g:{result:winner,players:[{correct:1},{correct:1},{correct:9},{correct:9}]},hostAudio:null,change(){},show(value){html=value;},$:node,window:{parent},location:{origin:'https://example.test'},stopTimerAudio(){},stopQuestionAudio(){},menu(){},start(){}};
-    vm.runInNewContext(report+'\nthis.report=report;',ctx);ctx.report();
-    assert.match(html,new RegExp(winner+'/podium\\.png'));assert.match(html,/>20<small>分/);assert.match(html,/>180<small>分/);
-    assert.equal(html.includes('/fx.png'),winner!=='draw');
-    assert.equal(nodes.rematch['data-chosen'],true);assert.equal(nodes.back['data-chosen'],false);
-    nodes.panel.onkeydown({key:'ArrowLeft',preventDefault(){}});assert.equal(nodes.back['data-chosen'],true);assert.match(nodes.back.image.src,/home_focus\.png$/);assert.match(nodes.rematch.image.src,/retry_normal\.png$/);
-    nodes.panel.onkeydown({key:'ArrowRight',preventDefault(){}}); nodes.rematch.click(); assert.equal(posts[0].type,'team-rematch');
+const uiRoot=path.resolve(__dirname,'../../03_代码/src/ui');
+const podium=fs.readFileSync(path.join(uiRoot,'team-podium.js'),'utf8');
+const assets=fs.readFileSync(path.join(uiRoot,'team-podium-assets.js'),'utf8');
+test('PAGE-30 未判胜负不结算，红蓝胜负和平局独立于分数',()=>{
+  const window={};vm.runInNewContext(podium,{window});
+  const players=[4,5,7,5].map(correct=>({correct}));
+  assert.equal(window.TeamPodium.buildResult({players,result:null}),null);
+  for(const result of ['red','blue','draw']){
+    const data=window.TeamPodium.buildResult({players,result});
+    assert.equal(data.winner,result);
+    assert.equal(data.scores.red,90);
+    assert.equal(data.scores.blue,120);
   }
 });
-test('结算资源和同源策略及重玩消息已连接', () => {
-  const host=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/index.html'),'utf8');
-  assert.match(source,/img-src 'self' data:/); assert.match(source,/g\.players\[k\*2\]\.correct\+g\.players\[k\*2\+1\]\.correct\)\*10/);
-  assert.match(source,/type:'team-rematch'/); assert.match(host,/event\.data\?\.type === 'team-rematch'/);
-  for(const name of ['lake.jpg','WB.woff2','common/tint.png',...['home','retry'].flatMap(n=>['normal','focus'].map(s=>`common/${n}_${s}.png`)),...['red','blue','draw'].flatMap(w=>['podium.png','shadow.png','title.png',...[1,2,3,4].map(i=>`role_${i}.png`),...(w==='draw'?[]:['fx.png'])].map(n=>`${w}/${n}`))])
-    assert.ok(fs.statSync(path.resolve(__dirname,'../../03_代码/src/assets/ui/team-result',name)).size>0,name);
+test('三页素材可用，结算使用真实画面并按装配顺序保留 686 帧',()=>{
+  const window={};vm.runInNewContext(assets,{window});
+  const a=window.TeamPodiumAssets;
+  assert.equal(Object.values(a.frames).flat().length,686);
+  assert.ok(!Object.keys(a.assets).some(k=>/^(score|mark|end)/.test(k)));
+  const check=(v,dir)=>{
+    if(typeof v==='string'&&/\.(png|webp|woff2|jpg)$/.test(v)){
+      assert.ok(fs.statSync(path.resolve(dir,v)).size>0,v);
+    }else if(v&&typeof v==='object')Object.values(v).forEach(x=>check(x,dir));
+  };
+  check(a,uiRoot);
+  check(JSON.parse(source.match(/<script id="assets" type="application\/json">([\s\S]*?)<\/script>/)[1]),uiRoot);
+  const ready=fs.readFileSync(path.join(uiRoot,'team-ready.js'),'utf8');
+  check(JSON.parse(ready.match(/const art=(\{.*\});/)[1]),path.dirname(uiRoot));
+  const host=fs.readFileSync(path.join(uiRoot,'../index.html'),'utf8');
+  assert.match(source,/img-src 'self' data:/);
+  assert.match(host,/event\.data\?\.type === 'team-rematch'/);
+  assert.match(host,/event\.data\?\.type === 'team-close'/);
+});
+test('开场两拳落点只按向前跨越通知，回拖不补播',()=>{
+ const code=source.slice(source.indexOf('let openingHitHandler56'),source.indexOf('function begin54'));
+ const hits=[],ctx={document:{hidden:false}};
+ vm.runInNewContext(code,ctx);
+ ctx.setOpeningHitHandler(x=>hits.push([x.team,x.side,x.atMs]));
+ ctx.play54(0,4279);ctx.play54(4279,4280);ctx.play54(4280,4440);ctx.play54(4440,0);
+ assert.deepEqual(hits,[['red','right',4280],['blue','left',4440]]);
+});
+test('四席最后一人确认后撤销，重新齐备才交接一次',()=>{
+ const host=fs.readFileSync(path.join(uiRoot,'../index.html'),'utf8');
+ const timers=new Map();
+ let now=0,id=0,starts=0;
+ const clock={
+  setTimeout(fn,ms){timers.set(++id,{fn,at:now+ms});return id},
+  clearTimeout(id){timers.delete(id)},
+  GameAudio:{effect(){}},QUIZ_MODE:1
+ };
+ function advance(ms){
+  const end=now+ms;
+  while(timers.size){
+    const [id,x]=[...timers].sort((a,b)=>a[1].at-b[1].at)[0];
+    if(x.at>end)break;
+    now=x.at;timers.delete(id);x.fn();
+  }
+  now=end;
+ }
+ const code=host.slice(host.indexOf('  prepare(i) {'),host.indexOf('  startTeam() {'));
+ const lobby=vm.runInNewContext('({'+code+'})',clock);
+ Object.assign(lobby,{mode:3,page:'setup',screen:{dataset:{ready:'team'}},config:()=>({players:4}),current:()=>'ready',
+   recognized:new Set(),ready:new Set(),updateReady(){},startTeam(){starts++}});
+ for(let i=0;i<4;i++)lobby.prepare(i);
+ advance(1179);assert.equal(lobby.ready.size,0);
+ advance(1);assert.equal(lobby.ready.size,4);
+ advance(179);lobby.prepare(3);advance(2);
+ assert.equal(starts,0);assert.equal(lobby.ready.size,3);
+ lobby.prepare(3);advance(1359);assert.equal(starts,0);
+ advance(1);advance(1000);assert.equal(starts,1);
+});
+test('双举翼仅在按钮可用后响应，取消、失焦、持续举手不会重复重赛',async()=>{
+ const listeners={},frames=new Map(),events=[];
+ let id=0,now=0;
+ const on=(name,cb)=>{listeners[name]=cb};
+ const buttons=[0,1].map(()=>({style:{setProperty(){}},dataset:{},prepend(){},focus(){this.onfocus?.()}}));
+ const controls={querySelectorAll:()=>buttons,querySelector:()=>({})};
+ const ctx=new Proxy({},{get:(obj,k)=>obj[k]??(()=>{})});
+ const canvas={width:1920,height:1080,getContext:()=>ctx};
+ const document={hidden:false,addEventListener:on,createElement:()=>({...canvas}),getElementById:()=>controls};
+ class Image{set src(v){this.width=this.height=64;queueMicrotask(()=>this.onload())}cloneNode(){return {}}}
+ const window={addEventListener:on};
+ vm.runInNewContext(assets+'\n'+podium,{window,Image,document,performance:{now:()=>now},
+   requestAnimationFrame(fn){frames.set(++id,fn);return id},cancelAnimationFrame(i){frames.delete(i)}});
+ function tick(ms){now=ms;const work=[...frames.values()];frames.clear();work.forEach(fn=>fn(ms))}
+ await window.TeamPodium.mount({result:'red',players:[1,2,3,4].map(correct=>({correct}))},canvas,v=>events.push(v));
+ const pose=window.page30Pose;
+ pose.setBothHandsUp(true);tick(2669);assert.equal(buttons[1].disabled,true);
+ tick(2670);assert.equal(buttons[1].disabled,false);assert.equal(buttons[1].dataset.chosen,'true');
+ pose.setBothHandsUp(true);tick(3200);pose.setBothHandsUp(false);tick(4300);
+ pose.setBothHandsUp(true);listeners.blur();tick(5500);
+ pose.setBothHandsUp(true);document.hidden=true;listeners.visibilitychange();document.hidden=false;tick(6600);
+ assert.deepEqual(events,[]);
+ listeners.keydown({key:'ArrowLeft',preventDefault(){}});
+ assert.equal(buttons[0].dataset.chosen,'true');
+ pose.setBothHandsUp(true);tick(7599);assert.deepEqual(events,[]);
+ tick(7600);pose.setBothHandsUp(true);tick(9000);buttons[0].onclick();
+ assert.deepEqual(events,['team-rematch']);
 });
