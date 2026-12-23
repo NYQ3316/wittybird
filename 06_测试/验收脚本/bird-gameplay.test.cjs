@@ -786,6 +786,55 @@ test('知识抢答个人落地与三秒阅读并行，未答不等待',()=>{
     g.state='DROP';g.answered[0]=false;g.answered[1]=true;g.jumpAt[1]=9999;g.settle();assert.equal(g.fallEnd,13000);
   }
 });
+test('PAGE-07 四角色胜利下落按毫秒计时，30/60Hz 均在一帧内接地和切换待机',async()=>{
+  const block=source.slice(source.indexOf('const Wonder = (() => {'),source.indexOf('\n/* ============================================================\n   游戏主对象'));
+  class Image { set src(url){ this.url=url; queueMicrotask(()=>this.onload()); } }
+  const birds=vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/bird-sequences.js'),'utf8')+';BirdSequences',{Image,setTimeout,clearTimeout});
+  await birds.load();
+  const api=vm.runInNewContext(block+';Wonder',{ $:()=>({getContext:()=>({})}),CFG:{W:1280,H:720},BirdSequences:birds });
+  const fall=2800-api.impactMs-1000;
+  const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} ≠ ${b}`);
+  for(const [i,[hold,land]] of [[80,880],[120,900],[55,850],[100,920]].entries()){
+    const pose=ms=>api.birdPose(414,api.impactMs,fall+ms,true,i);
+    const frameAt=ms=>{
+      const {action,elapsed}=pose(ms);
+      return path.basename(birds.frame(action,elapsed,action==='idle',i).url);
+    };
+    // 每个 24fps 帧区间取中点，覆盖滞空、位移及接地后继续收势。
+    for(let n=0;n<24;n++){
+      const ms=(n+.5)*1000/24;
+      assert.equal(pose(ms).action,'success-down');
+      assert.equal(frameAt(ms),`frame_${String(n).padStart(4,'0')}.png`);
+    }
+    assert.equal(frameAt(0),'frame_0000.png');
+    assert.equal(frameAt(land),['frame_0021.png','frame_0021.png','frame_0020.png','frame_0022.png'][i]);
+    assert.equal(frameAt(999.999),'frame_0023.png');
+    assert.equal(frameAt(1000),'frame_0000.png');
+    const start=pose(0).bottom, end=birds.grounded(i,'success-down');
+    assert.ok(start<end);
+    for(const ms of [0,hold,(hold+land)/2,land-.001]){
+      const p=pose(ms), t=Math.max(0,(ms-hold)/(land-hold));
+      assert.equal(p.action,'success-down');
+      near(p.elapsed,ms);
+      near(p.bottom,start+(end-start)*t*t*(2-t));
+    }
+    for(const ms of [land,land+1,999.999]){
+      const p=pose(ms);
+      assert.equal(p.action,'success-down');
+      near(p.bottom,end);
+    }
+    assert.equal(pose(1000).action,'idle');
+    near(pose(1000).elapsed,0);
+    for(const hz of [30,60]){
+      const tick=1000/hz;
+      const samples=Array.from({length:hz+2},(_,n)=>n*1000/hz);
+      for(const [target,check] of [[hold,p=>p.bottom>start+1e-7],[land,p=>p.bottom>=end-1e-7],[1000,p=>p.action==='idle']]){
+        const first=samples.find(ms=>check(pose(ms)));
+        assert.ok(first>=target-1e-7 && first<=target+tick+1e-7,`角色${i+1} ${hz}Hz 节点 ${target}ms 实际 ${first}ms`);
+      }
+    }
+  }
+});
 test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
   const block=source.slice(source.indexOf('const Wonder = (() => {'),source.indexOf('\n/* ============================================================\n   游戏主对象'));
   const canvas={getContext:()=>({clearRect(){}})};
