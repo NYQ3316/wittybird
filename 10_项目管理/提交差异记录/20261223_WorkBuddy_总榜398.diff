@@ -1,0 +1,994 @@
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/layout.js" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/layout.js"
+new file mode 100644
+index 0000000000000000000000000000000000000000..24ec145895ea4a1bbd20d3c073e05de2ca52f802
+--- /dev/null
++++ "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/layout.js"
+@@ -0,0 +1,596 @@
++const rankLayout={
++  "items": {
++    "湖畔领奖净景": {
++      "path": "湖畔领奖净景.png",
++      "size": [
++        1920,
++        1080
++      ],
++      "bbox": [
++        0,
++        0,
++        1920,
++        1080
++      ],
++      "anchor": [
++        0,
++        0
++      ],
++      "usage": "湖畔空景，无固定台",
++      "sha256": "96c8b490e47285b6567eaabb2da9905a1aabc34a5718326d479be4baaa689ade"
++    },
++    "台底投影": {
++      "path": "台底投影.png",
++      "size": [
++        440,
++        72
++      ],
++      "bbox": [
++        1,
++        0,
++        440,
++        72
++      ],
++      "anchor": [
++        211,
++        63
++      ],
++      "usage": "全部台子共用",
++      "sha256": "b1784997f8ee2bbbdd3dba3a75e8295f076c78ad77fa24c66edf6114e6f6c847"
++    },
++    "冠军双麦穗": {
++      "path": "冠军双麦穗.png",
++      "size": [
++        160,
++        74
++      ],
++      "bbox": [
++        7,
++        6,
++        151,
++        65
++      ],
++      "anchor": [
++        78,
++        37
++      ],
++      "usage": "冠军金框下层",
++      "sha256": "d1838cf5cbefd7135093fd9a1e2a3a47edf61519a060c0e87035d24ddc25355c"
++    },
++    "冠军框顶金星": {
++      "path": "冠军框顶金星.png",
++      "size": [
++        42,
++        44
++      ],
++      "bbox": [
++        6,
++        7,
++        38,
++        41
++      ],
++      "anchor": [
++        21,
++        22
++      ],
++      "usage": "含接触阴影，仅冠军",
++      "sha256": "58b942caf7f4e7925f5f37f6d415f01d16815046a53f64edf0fb25328b98f06b"
++    },
++    "第1名领奖台": {
++      "path": "第1名领奖台.png",
++      "size": [
++        388,
++        401
++      ],
++      "bbox": [
++        0,
++        0,
++        388,
++        401
++      ],
++      "anchor": [
++        194,
++        401
++      ],
++      "usage": "按名次选台，底部中心锚点，无头像、分数和角色",
++      "sha256": "d176ed24e2b742f63274efd5bd8d428412743a659820bbccff3608c54b1759cf"
++    },
++    "第2名领奖台": {
++      "path": "第2名领奖台.png",
++      "size": [
++        388,
++        352
++      ],
++      "bbox": [
++        0,
++        0,
++        388,
++        352
++      ],
++      "anchor": [
++        194,
++        352
++      ],
++      "usage": "按名次选台，底部中心锚点，无头像、分数和角色",
++      "sha256": "0797d9b6c8e31214c5b4cdfc0326a5ceaff539ff76bc76d5d97ea0e9afea30f1"
++    },
++    "第3名领奖台": {
++      "path": "第3名领奖台.png",
++      "size": [
++        388,
++        315
++      ],
++      "bbox": [
++        0,
++        0,
++        388,
++        315
++      ],
++      "anchor": [
++        194,
++        315
++      ],
++      "usage": "按名次选台，底部中心锚点，无头像、分数和角色",
++      "sha256": "c5a46fe9411bed1d7f5ef63ec45a52db3bac590104b8150e4373b59050b30f95"
++    },
++    "第4名领奖台": {
++      "path": "第4名领奖台.png",
++      "size": [
++        388,
++        284
++      ],
++      "bbox": [
++        0,
++        0,
++        388,
++        284
++      ],
++      "anchor": [
++        194,
++        284
++      ],
++      "usage": "按名次选台，底部中心锚点，无头像、分数和角色",
++      "sha256": "46c790e8963e56f76e94a0a7971d65a7d81f5c05813e76e2ce9b86efff23ad8b"
++    },
++    "冠军闪星": {
++      "path": "冠军闪星.png",
++      "size": [
++        84,
++        43
++      ],
++      "bbox": [
++        7,
++        6,
++        77,
++        36
++      ],
++      "anchor": [
++        42,
++        21
++      ],
++      "usage": "冠军角色左右各一次",
++      "sha256": "6bbc8e5ce68f670f4961be702e8368cf66d404297377ca784e4f184934f3bf5e"
++    },
++    "冠军暖金框": {
++      "path": "冠军暖金框.png",
++      "size": [
++        84,
++        84
++      ],
++      "bbox": [
++        0,
++        0,
++        84,
++        84
++      ],
++      "anchor": [
++        42,
++        42
++      ],
++      "usage": "第1名通用，圆形内容直径74",
++      "sha256": "7b74fe64e54b8bcd46a49fb6c7111dffd5c5dade38e27e7d15c678192c6729a7"
++    },
++    "冠军头像投影": {
++      "path": "冠军头像投影.png",
++      "size": [
++        100,
++        100
++      ],
++      "bbox": [
++        5,
++        6,
++        97,
++        99
++      ],
++      "anchor": [
++        50,
++        50
++      ],
++      "usage": "金框后方",
++      "sha256": "962f3f36165c55f5a6a0d67f19d15daec439652dce4739e6e13172a60bf5f922"
++    },
++    "闹闹头像框": {
++      "path": "闹闹头像框.png",
++      "size": [
++        68,
++        68
++      ],
++      "bbox": [
++        0,
++        0,
++        68,
++        68
++      ],
++      "anchor": [
++        34,
++        34
++      ],
++      "usage": "非冠军按角色取框，圆形内容直径54",
++      "sha256": "b5787847e99037641f3c15c574dd32579553b6e6de20288dbacfb9670c031b0f"
++    },
++    "皮皮头像框": {
++      "path": "皮皮头像框.png",
++      "size": [
++        68,
++        68
++      ],
++      "bbox": [
++        0,
++        0,
++        68,
++        68
++      ],
++      "anchor": [
++        34,
++        34
++      ],
++      "usage": "非冠军按角色取框，圆形内容直径54",
++      "sha256": "e0f54bb1b4a67ce850701585226bb9cc47be8923259fa0fce5e9e6919ac794dc"
++    },
++    "聪聪头像框": {
++      "path": "聪聪头像框.png",
++      "size": [
++        68,
++        68
++      ],
++      "bbox": [
++        0,
++        0,
++        68,
++        68
++      ],
++      "anchor": [
++        34,
++        34
++      ],
++      "usage": "非冠军按角色取框，圆形内容直径54",
++      "sha256": "69cabedb8c825ddb4da86eae9de10a6a1bc3ba5bfda121d18b8bce5a9feebf48"
++    },
++    "乐乐头像框": {
++      "path": "乐乐头像框.png",
++      "size": [
++        68,
++        68
++      ],
++      "bbox": [
++        0,
++        0,
++        68,
++        68
++      ],
++      "anchor": [
++        34,
++        34
++      ],
++      "usage": "非冠军按角色取框，圆形内容直径54",
++      "sha256": "37fa32f225d25053addbaa5b79f57b930678c8d0461646bb465ca1d664511370"
++    },
++    "操作键·常态": {
++      "path": "操作键·常态.png",
++      "size": [
++        368,
++        148
++      ],
++      "bbox": [
++        34,
++        30,
++        335,
++        131
++      ],
++      "anchor": [
++        0,
++        0
++      ],
++      "usage": "两个操作共用，文字独立",
++      "sha256": "fda17f0c568d8a8d0536ca975c02961bb3d1f53b7790748d6647162887c0fd13"
++    },
++    "操作键·聚焦": {
++      "path": "操作键·聚焦.png",
++      "size": [
++        368,
++        148
++      ],
++      "bbox": [
++        13,
++        8,
++        356,
++        137
++      ],
++      "anchor": [
++        0,
++        0
++      ],
++      "usage": "两个操作共用，文字独立",
++      "sha256": "e3f172af2cf03ad670e74ce253afe2b6308f66da97e7a90d62e4c1450fd29c02"
++    },
++    "负分花": {
++      "path": "负分花.png",
++      "size": [
++        43,
++        43
++      ],
++      "bbox": [
++        0,
++        0,
++        43,
++        43
++      ],
++      "anchor": [
++        21,
++        21
++      ],
++      "usage": "依计分结果选择，等比缩放至当席花径",
++      "sha256": "f882749a62caef6658a425d22d7aa69c48ecc1c16f16744841b1483903c1b289"
++    },
++    "负分半花": {
++      "path": "负分半花.png",
++      "size": [
++        43,
++        43
++      ],
++      "bbox": [
++        0,
++        0,
++        43,
++        43
++      ],
++      "anchor": [
++        21,
++        21
++      ],
++      "usage": "依计分结果选择，等比缩放至当席花径",
++      "sha256": "e478ca304ad7cb5dfdffe2a67d1b421d08ebadafab009df04b3110435fba49e8"
++    },
++    "正分半花": {
++      "path": "正分半花.png",
++      "size": [
++        43,
++        43
++      ],
++      "bbox": [
++        0,
++        0,
++        43,
++        43
++      ],
++      "anchor": [
++        21,
++        21
++      ],
++      "usage": "依计分结果选择，等比缩放至当席花径",
++      "sha256": "9a4f9a80a6f7e55d43d9bd745269a0def28d4733a4d2c2c6c387ceb75e5b6d85"
++    },
++    "本局成绩字标": {
++      "path": "本局成绩字标.png",
++      "anchor": [
++        190,
++        54
++      ],
++      "bbox": [
++        13,
++        6,
++        368,
++        101
++      ],
++      "size": [
++        380,
++        108
++      ],
++      "sha256": "aea2e57c25b2e8f301e70471923ed3429ebd46eca75e493ae4fe72128045e3c2",
++      "usage": "总榜标题"
++    }
++  },
++  "reuse": {
++    "闹闹结算头像": {
++      "path": "闹闹结算头像.png",
++      "sha256": "ffb5b8ee30a2de738df8f8653442b2a612d2f78b25ea8d375b829072632e7a4e",
++      "page": "11"
++    },
++    "闹闹选科角色": {
++      "path": "闹闹.png",
++      "sha256": "aa43dec9bb6498359f8e1a863dc1ffc41dfb534297619377567b3747bc6260cf",
++      "page": "06"
++    },
++    "皮皮结算头像": {
++      "path": "皮皮结算头像.png",
++      "sha256": "11123d0b3e756f1e71a46847b6389943155b8e0451d2b366ece3ea13cad92ad2",
++      "page": "11"
++    },
++    "皮皮选科角色": {
++      "path": "皮皮.png",
++      "sha256": "463c0f83e1ddae9ce7ddd0de6e1485799fb3cf0892b938ef7109d70870f53873",
++      "page": "06"
++    },
++    "聪聪结算头像": {
++      "path": "聪聪结算头像.png",
++      "sha256": "dc022f97ec65d838ad87b70b79d29f20d6fd8d1993b8a79ebfd9259f7c542283",
++      "page": "11"
++    },
++    "聪聪选科角色": {
++      "path": "聪聪.png",
++      "sha256": "bdc3792385c88c6f787d8db5277e05c2cdb42835480f1afea33fdc1b6c759f7f",
++      "page": "06"
++    },
++    "乐乐结算头像": {
++      "path": "乐乐结算头像.png",
++      "sha256": "ac117ea870467f613324f2db37c267d8c96b99af7deafc0fc9a323b3d6a7c58a",
++      "page": "11"
++    },
++    "乐乐选科角色": {
++      "path": "乐乐.png",
++      "sha256": "7b3ceecfc080e83c2cb6f618f051e93fd76b07e0823cfd36740b8c66b1f9f564",
++      "page": "06"
++    },
++    "小红花": {
++      "path": "小红花.png",
++      "sha256": "74d504e3d5fce56064971196b1401b332b02508466c43b573a4bd4e35ef7fc34",
++      "page": "11"
++    },
++    "思源黑体 900": {
++      "path": "思源黑体-900.woff2",
++      "sha256": "7f1b0977064b4be1f70acdb7906840711357a0fdf81248238532c6ba92ffaa77",
++      "page": "全局"
++    }
++  },
++  "profiles": {
++    "1": {
++      "height": 401,
++      "roleH": 341,
++      "footY": 22,
++      "rankY": 103,
++      "rankFont": 36,
++      "rankColor": "#a54a08",
++      "scoreY": 159,
++      "scoreFont": 48,
++      "flowerY": 210,
++      "step": 46,
++      "columns": 5,
++      "flowerSize": 43,
++      "avatarY": 341,
++      "diameter": 74
++    },
++    "2": {
++      "height": 352,
++      "roleH": 258,
++      "footY": 22,
++      "rankY": 104,
++      "rankFont": 36,
++      "rankColor": "#1359ac",
++      "scoreY": 161,
++      "scoreFont": 48,
++      "flowerY": 224,
++      "step": 45,
++      "columns": 10,
++      "flowerSize": 42,
++      "avatarY": 311,
++      "diameter": 54
++    },
++    "3": {
++      "height": 315,
++      "roleH": 258,
++      "footY": 22,
++      "rankY": 100,
++      "rankFont": 36,
++      "rankColor": "#1359ac",
++      "scoreY": 149,
++      "scoreFont": 48,
++      "flowerY": 202,
++      "step": 45,
++      "columns": 10,
++      "flowerSize": 42,
++      "avatarY": 274,
++      "diameter": 54
++    },
++    "4": {
++      "height": 284,
++      "roleH": 258,
++      "footY": 22,
++      "rankY": 96,
++      "rankFont": 36,
++      "rankColor": "#1359ac",
++      "scoreY": 140,
++      "scoreFont": 48,
++      "flowerY": 185,
++      "step": 41,
++      "columns": 10,
++      "flowerSize": 38,
++      "avatarY": 243,
++      "diameter": 54
++    }
++  },
++  "actions": [
++    [
++      "再来一局",
++      595,
++      909
++    ],
++    [
++      "返回主界面",
++      987,
++      909
++    ]
++  ],
++  "styles": {
++    "聚焦": [
++      184,
++      66,
++      36,
++      "#502809"
++    ],
++    "常态": [
++      184,
++      74,
++      36,
++      "#51351f"
++    ]
++  },
++  "title": [
++    960,
++    91
++  ],
++  "baseY": 902,
++  "seatX": [
++    357,
++    759,
++    1161,
++    1563
++  ],
++  "champion": {
++    "sparkXY": [
++      [
++        -132,
++        -49
++      ],
++      [
++        132,
++        -49
++      ]
++    ],
++    "starOffset": [
++      0,
++      -42
++    ],
++    "wheatOffset": [
++      0,
++      0
++    ]
++  },
++  "scoreLayout": {
++    "gap": 3,
++    "unitDropDivisor": 7,
++    "unit": "分",
++    "unitFont": 30
++  },
++  "font": {
++    "family": "思源黑体",
++    "css": "var(--game-font)",
++    "weight": 900,
++    "letterSpacing": 0,
++    "lineHeight": 1,
++    "shadow": "none",
++    "anchor": "按可见字形中心",
++    "scoreColor": "#192f54",
++    "stroke": 0,
++    "opacity": 1
++  }
++};
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\344\271\220\344\271\220.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\344\271\220\344\271\220.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..5da4fc487bccc6cd66f41e3e774d9bd9055b41a2
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\344\271\220\344\271\220.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\344\271\220\344\271\220\345\244\264\345\203\217\346\241\206.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\344\271\220\344\271\220\345\244\264\345\203\217\346\241\206.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..f8db6a4560cb6c9048cb636cc28377c729763a80
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\344\271\220\344\271\220\345\244\264\345\203\217\346\241\206.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\344\271\220\344\271\220\347\273\223\347\256\227\345\244\264\345\203\217.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\344\271\220\344\271\220\347\273\223\347\256\227\345\244\264\345\203\217.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..8c9eb928cf724308017974408a9e12881d8794d8
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\344\271\220\344\271\220\347\273\223\347\256\227\345\244\264\345\203\217.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\206\240\345\206\233\345\217\214\351\272\246\347\251\227.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\206\240\345\206\233\345\217\214\351\272\246\347\251\227.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..c9beda973878b8eda1fe3c2f26aafe1ae1560a73
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\206\240\345\206\233\345\217\214\351\272\246\347\251\227.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\206\240\345\206\233\345\244\264\345\203\217\346\212\225\345\275\261.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\206\240\345\206\233\345\244\264\345\203\217\346\212\225\345\275\261.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..37bed8abd4be063e2adf548cd2a3f10c7328cbe2
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\206\240\345\206\233\345\244\264\345\203\217\346\212\225\345\275\261.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\206\240\345\206\233\346\232\226\351\207\221\346\241\206.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\206\240\345\206\233\346\232\226\351\207\221\346\241\206.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..5f070ff709c690d70e4beb853cf0ce88b23b1b89
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\206\240\345\206\233\346\232\226\351\207\221\346\241\206.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\206\240\345\206\233\346\241\206\351\241\266\351\207\221\346\230\237.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\206\240\345\206\233\346\241\206\351\241\266\351\207\221\346\230\237.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..7d22a9095f454830c67f16e3e9caaf4d06dddbf0
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\206\240\345\206\233\346\241\206\351\241\266\351\207\221\346\230\237.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\206\240\345\206\233\351\227\252\346\230\237.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\206\240\345\206\233\351\227\252\346\230\237.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..deab13dd489e4e487577df553df5269d06f57ebc
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\206\240\345\206\233\351\227\252\346\230\237.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\217\260\345\272\225\346\212\225\345\275\261.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\217\260\345\272\225\346\212\225\345\275\261.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..0e1c277d22bc597ba0335e52983dc14169119ea3
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\217\260\345\272\225\346\212\225\345\275\261.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\260\217\347\272\242\350\212\261.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\260\217\347\272\242\350\212\261.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..5522d9ba3dc28eec5a551f04dbafbde5041cbbf6
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\345\260\217\347\272\242\350\212\261.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\200\235\346\272\220\351\273\221\344\275\223-900.woff2" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\200\235\346\272\220\351\273\221\344\275\223-900.woff2"
+new file mode 100644
+index 0000000000000000000000000000000000000000..3b8103a4f5dad52f2682801ede0e35dfb582948e
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\200\235\346\272\220\351\273\221\344\275\223-900.woff2" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\223\215\344\275\234\351\224\256\302\267\345\270\270\346\200\201.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\223\215\344\275\234\351\224\256\302\267\345\270\270\346\200\201.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..4dd6f17c6dfcd1ec0b56caed48121656261aead8
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\223\215\344\275\234\351\224\256\302\267\345\270\270\346\200\201.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\223\215\344\275\234\351\224\256\302\267\350\201\232\347\204\246.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\223\215\344\275\234\351\224\256\302\267\350\201\232\347\204\246.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..0790502489fb81811be99f9e0506bd954f276db3
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\223\215\344\275\234\351\224\256\302\267\350\201\232\347\204\246.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\234\254\345\261\200\346\210\220\347\273\251\345\255\227\346\240\207.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\234\254\345\261\200\346\210\220\347\273\251\345\255\227\346\240\207.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..b714c070ced55ac1591df5e01d5ee2f4538e1940
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\234\254\345\261\200\346\210\220\347\273\251\345\255\227\346\240\207.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\255\243\345\210\206\345\215\212\350\212\261.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\255\243\345\210\206\345\215\212\350\212\261.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..6012c39ace8a3a58bc0a4c52dba2962aa617a1b9
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\255\243\345\210\206\345\215\212\350\212\261.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\271\226\347\225\224\351\242\206\345\245\226\345\207\200\346\231\257.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\271\226\347\225\224\351\242\206\345\245\226\345\207\200\346\231\257.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..d6e542763e4e37b5a7868e93f6d16170b1f01f8e
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\346\271\226\347\225\224\351\242\206\345\245\226\345\207\200\346\231\257.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\232\256\347\232\256.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\232\256\347\232\256.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..65192ac8cec1b59e8ed6bcf46d08b89b8c070e2a
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\232\256\347\232\256.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\232\256\347\232\256\345\244\264\345\203\217\346\241\206.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\232\256\347\232\256\345\244\264\345\203\217\346\241\206.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..474430418347a9f2485a4b56e07fe80385f52ecd
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\232\256\347\232\256\345\244\264\345\203\217\346\241\206.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\232\256\347\232\256\347\273\223\347\256\227\345\244\264\345\203\217.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\232\256\347\232\256\347\273\223\347\256\227\345\244\264\345\203\217.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..9031e1844aaaf9e01f5eb281761ffeb4ca6a8705
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\232\256\347\232\256\347\273\223\347\256\227\345\244\264\345\203\217.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\254\2541\345\220\215\351\242\206\345\245\226\345\217\260.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\254\2541\345\220\215\351\242\206\345\245\226\345\217\260.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..f8cf2f3f321f36ad0eb25ff2bfbc99e6bc11affc
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\254\2541\345\220\215\351\242\206\345\245\226\345\217\260.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\254\2542\345\220\215\351\242\206\345\245\226\345\217\260.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\254\2542\345\220\215\351\242\206\345\245\226\345\217\260.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..e990a968da83531f7f22b4a8660066baa9908016
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\254\2542\345\220\215\351\242\206\345\245\226\345\217\260.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\254\2543\345\220\215\351\242\206\345\245\226\345\217\260.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\254\2543\345\220\215\351\242\206\345\245\226\345\217\260.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..b63cb07e88073939141799ab2cbb2944b4f8ef2f
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\254\2543\345\220\215\351\242\206\345\245\226\345\217\260.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\254\2544\345\220\215\351\242\206\345\245\226\345\217\260.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\254\2544\345\220\215\351\242\206\345\245\226\345\217\260.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..dc22f6b5c5d432687bb61a36cfba2cc028500fcd
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\347\254\2544\345\220\215\351\242\206\345\245\226\345\217\260.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\350\201\252\350\201\252.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\350\201\252\350\201\252.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..b69f3cb416806a8a22be30d8c499b31b0afbf16c
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\350\201\252\350\201\252.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\350\201\252\350\201\252\345\244\264\345\203\217\346\241\206.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\350\201\252\350\201\252\345\244\264\345\203\217\346\241\206.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..90a66d2eb620da91ca20738ed346e9e59ef4de0b
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\350\201\252\350\201\252\345\244\264\345\203\217\346\241\206.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\350\201\252\350\201\252\347\273\223\347\256\227\345\244\264\345\203\217.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\350\201\252\350\201\252\347\273\223\347\256\227\345\244\264\345\203\217.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..0ae4ba6010e9440377359799921b6a5b3cee6bac
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\350\201\252\350\201\252\347\273\223\347\256\227\345\244\264\345\203\217.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\350\264\237\345\210\206\345\215\212\350\212\261.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\350\264\237\345\210\206\345\215\212\350\212\261.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..0a16c525a33054990db633e6fe224f14b9604f61
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\350\264\237\345\210\206\345\215\212\350\212\261.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\350\264\237\345\210\206\350\212\261.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\350\264\237\345\210\206\350\212\261.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..31f8c6a95f637d9395cdca06a25dd60a324a2f46
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\350\264\237\345\210\206\350\212\261.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\351\227\271\351\227\271.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\351\227\271\351\227\271.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..a39c0202e4d2fed44919dd2bc6d8915684bad39b
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\351\227\271\351\227\271.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\351\227\271\351\227\271\345\244\264\345\203\217\346\241\206.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\351\227\271\351\227\271\345\244\264\345\203\217\346\241\206.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..5c5b646172eaf01ac3a8443a3077ed5b3a651243
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\351\227\271\351\227\271\345\244\264\345\203\217\346\241\206.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\351\227\271\351\227\271\347\273\223\347\256\227\345\244\264\345\203\217.png" "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\351\227\271\351\227\271\347\273\223\347\256\227\345\244\264\345\203\217.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..f45f8695692d1e7f269906def98c30ed73c7ed89
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/ui/page-11/rank398/\351\227\271\351\227\271\347\273\223\347\256\227\345\244\264\345\203\217.png" differ
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index d0c7c6b4db64b1698ac90f31cdd6fa662efa1177..a47f99debb231b8d2357b1ef66c66d942530e9d8 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1751,7 +1751,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.171',         // 选科撞中绑定S21撞砖音效
++  VERSION: '1.172',         // 总榜 V3.9.8
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -2791,7 +2791,7 @@ const Lobby = {
+   startTeam() {
+     this.page = 'team';
+     this.screen.dataset.phase = 'team';
+-    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.171" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
++    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.172" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+     this.screen.querySelector('iframe').focus();
+   },
+ 
+@@ -4546,7 +4546,7 @@ const Game = {
+       $('result').style.display = 'none';
+       const frame = $('quizSettlement');
+       frame.hidden = false;
+-      frame.src = './ui/quiz-settlement.html?v=1.156';
++      frame.src = './ui/quiz-settlement.html?v=1.172';
+       return;
+     }
+     this.startFinale(order);
+diff --git "a/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html" "b/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html"
+index 89a617d2da0ee41d7af40d7b7236cddb776bff0a..ac93550730761e387055cca376639c846868d189 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html"
++++ "b/03_\344\273\243\347\240\201/src/ui/quiz-settlement.html"
+@@ -29,59 +29,26 @@
+ .shade[data-mode="board"]{opacity:.06}
+ .rank-board{left:0;top:0;width:100%;height:100%;color:#18334a;animation:none}
+ .rank-board[data-reveal] :is(.rank-card,.rank-card-score,.rank-flower){opacity:0}
+-.rank-board h2{visibility:hidden}
+-.rank-banner{position:absolute;left:684px;top:0;width:544px;height:148px;pointer-events:none}
+-.rank-card-grid{position:absolute;top:234px;left:0;right:0;display:flex;justify-content:center;gap:30px;margin:0;padding:0;list-style:none}
+-.rank-card{position:relative;width:358px;height:642px;flex:none;border:2px solid var(--plate-edge);border-radius:24px;background:linear-gradient(168deg,var(--plate-top) 4%,var(--plate-bottom) 100%);box-shadow:inset 0 2px #ffffffb8,0 5px 0 #27343424,0 12px 22px #10272225}
+-/* 同名次同卡色。头像缺省色按席位独立，不能改变名次色。 */
+-.rank-card[data-rank="1"]{--plate-top:#fff3c5;--plate-bottom:#ffebb8;--plate-edge:#c7a256;--rank-fill:#aa6725;--rank-ink:#784412}
+-.rank-card[data-rank="2"]{--plate-top:#f8faf9;--plate-bottom:#e4e9ec;--plate-edge:#a2b0b9;--rank-fill:#596f80;--rank-ink:#344e62}
+-.rank-card[data-rank="3"]{--plate-top:#edfafd;--plate-bottom:#d3eef6;--plate-edge:#83b1c1;--rank-fill:#32738b;--rank-ink:#215569}
+-.rank-card[data-rank="4"]{--plate-top:#f5f9e1;--plate-bottom:#e3efc9;--plate-edge:#99ad6f;--rank-fill:#52733a;--rank-ink:#3d592d}
+-.rank-card-avatar{position:absolute;z-index:1;top:-55px;left:50%;translate:-50% 0;width:116px;height:116px;font-size:36px;border:4px solid #fff8e8;background:var(--seat-fill);color:var(--seat-ink);box-shadow:0 2px 7px #162e482a}
+-.rank-card[data-player="1"]{--seat-fill:#f8e4a9;--seat-ink:#755016}
+-.rank-card[data-player="2"]{--seat-fill:#d6eee3;--seat-ink:#285d55}
+-.rank-card[data-player="3"]{--seat-fill:#dceffb;--seat-ink:#2c5878}
+-.rank-card[data-player="4"]{--seat-fill:#ede1f6;--seat-ink:#644979}
+-.rank-card-rank{position:absolute;z-index:2;top:39px;left:50%;translate:-50% 0;width:122px;height:43px;display:grid;place-items:center;border:1px solid #fff0cc70;border-radius:17px;background:var(--rank-fill);color:#fffaf0;box-shadow:0 2px 0 #3f2b251a;font-size:31px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+-.rank-card-score{position:absolute;top:95px;left:0;right:0;display:flex;align-items:baseline;justify-content:center;gap:5px;white-space:nowrap;color:var(--rank-ink);font-weight:900;font-variant-numeric:tabular-nums}
+-.rank-card-points{display:grid;align-items:baseline;font-size:var(--point-size,64px);line-height:1}
+-.rank-card-points::before,.rank-card-points b{grid-area:1/1}
+-.rank-card-points::before{content:"0";visibility:hidden;font-size:64px}
+-.rank-card-points b{font-weight:900}
+-.rank-card-unit{font-size:32px}
+-.rank-card-portrait{position:absolute;left:0;right:0;top:174px;height:315px;display:grid;place-items:end center}
+-.rank-card-bird{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:306px;height:305px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 4px #69582b20)}
+-/* 每行独立居中；11 个花位（含半朵）才扩展为 6+5，不挤出第三行。 */
+-.rank-card .flowers{position:absolute;left:18px;right:18px;bottom:27px;height:103px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:0}
+-.rank-card .flower-row{display:flex;justify-content:center;gap:9px;min-height:44px}
+-.rank-card .rank-flower{display:block;flex:0 0 44px;width:44px;height:44px;background:center/contain no-repeat url("data:image/png;base64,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C12nUxXMzbBjeL8ofuHUwSt+/onr66c99B+VL7VMe/PaWolpuDjx/Odf06n9sMzntyxrOdybYbuvqJCqEpmCDCy8pK9I8EBrrUXJshg33xbtfk4nb945cMXrv3J9/b5zYS94UW2INtv26NGGtp246TnPKBU3g3YTiKcsd93KRAXVDLXaCOpnzB8X1GrYqrVOOv0AgN9GN7nzs1/15N980utet3s+Hur4CgGAT734W65amHffNpvPblazZ6no1Uvq/peWpJpaIaIoRaBRO+8AmNV6ApPJe8qku42XLd925Ffe9slzaS940W2I8clbW1/nuIX7wAtf+DiifkPf16fC6mNAHiZ4ML68QdEHoOUvSPuATMsf/snfnP3JjceG6+Ce1dXuhuPH6/l6qA/eGABw6tu+7bLd2db11fB1AL5WwKtqrQdVdJlmG1LKya7g41blI7a4/MfL11zzvkNvfOMD58te8KJ/8ehR5epq96VcQ1xbK3x0E2W5Z3W149EvLhcjoPesrna8AA7mBRMhHupB3bu6qjcAwJEjXAewtr7O1wJ47VEA960JTpyQexHTaR+B/f/53Bzra2u6lu/LfSQH+fKav2ekOPfLeC1cel16XXpdel16XXpdel16XXpdep3X1/8Pzk3VKl+yRhIAAAAASUVORK5CYII=")}
+-.rank-card .rank-flower.is-half{clip-path:inset(0 50% 0 0)}
+-.rank-card .flowers.grey{filter:grayscale(1);opacity:.90}
+-/* V1.8.1 两张按钮图自带文字与边框，不叠加旧按钮皮肤。 */
+-.rank-board .actions{inset:909px 0 auto;display:block;height:148px}
+-.rank-board .actions .stage-button{position:absolute;top:0;height:122px;padding:0;border:0;border-radius:39px;box-shadow:none;background:transparent center/100% 100% no-repeat;color:transparent;outline:none;filter:none;transform:none;transition:none}
+-.rank-board .actions [data-action='again']{left:595px;width:368px}.rank-board .actions [data-action='again'][data-chosen]{background-image:url('../assets/ui/team-result/common/retry_focus.png')}.rank-board .actions [data-action='again']:not([data-chosen]){background-image:url('../assets/ui/team-result/common/retry_normal.png')}
+-.rank-board .actions [data-action='back']{left:987px;width:368px}.rank-board .actions [data-action='back'][data-chosen]{background-image:url('../assets/ui/team-result/common/home_focus.png')}.rank-board .actions [data-action='back']:not([data-chosen]){background-image:url('../assets/ui/team-result/common/home_normal.png')}
+-
+-
+-
+-.rank-board .actions .stage-button:active:not(:disabled){transform:translateY(5px)}
+-/* PAGE-11 V1.4 运动会总榜，沿用真实成绩与既有逐项揭示时序。 */
+-.rank-board{background:center/100% 100% no-repeat url('../assets/ui/page-11/sports-clean.png')}
+-
+-.rank-card-grid{top:158px;gap:25px}
+-.rank-card-grid:has(> :nth-child(4)){left:12px;gap:25.333333px}
+-.rank-card{width:360px;height:727px;border:0;border-radius:0;background:none;box-shadow:none}
+-.sports-stand{position:absolute;inset:0;width:360px;height:727px}
+-.sports-portrait{position:absolute;left:114px;top:7px;width:132px;height:auto}
+-.sports-band{position:absolute;z-index:2;left:70px;top:106px;width:220px;height:auto}
+-.rank-card-avatar{top:7px;width:132px;height:132px;z-index:1}
+-.rank-card-score{top:164px}
+-.rank-card-portrait{top:244px;height:315px}
+-.rank-card .flowers{bottom:25px}
++@font-face{font-family:RankHeavy;src:url('../assets/ui/page-11/rank398/思源黑体-900.woff2');font-weight:900}
++.board.rank-board{position:absolute;inset:0;padding:0;border:0;border-radius:0;box-shadow:none;transform:none;background:center/cover url('../assets/ui/page-11/rank398/湖畔领奖净景.png');font:900 36px/1 RankHeavy,sans-serif;text-shadow:none}
++.rank-card-grid{margin:0;padding:0;list-style:none}
++.rank-card{position:absolute;width:388px;height:400px;transform-origin:50% 0}
++.rank-card>*{margin-left:194px}
++.rank-card-bird{position:absolute;left:0;top:var(--foot);height:var(--h);width:auto;transform:translate(-50%,-100%)}
++.rank-number,.rank-card-score{position:absolute;left:0;white-space:nowrap;line-height:0}
++.rank-number{transform:translateX(-50%)}
++.rank-card-points{position:absolute;left:-18px;transform:translateX(-50%);font-size:48px;color:#192f54}
++.rank-card-points b{font-weight:900}.rank-card-points span{position:absolute;left:calc(100% + 6px);top:6px;font-size:30px}
++.rank-card .rank-card-avatar{position:absolute;left:0;top:var(--ay);width:var(--d);height:var(--d);transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;border:none;box-shadow:none}
++.rank-card-avatar img{width:100%;height:100%;object-fit:cover}.rank-card-avatar img[src*="结算头像"]{transform:scale(var(--crop))}
++.rank-board .actions{inset:909px 0 auto;display:block;height:148px;position:absolute;transform:none}
++.rank-board .actions[aria-hidden]{visibility:hidden}
++.rank-board .actions .stage-button{position:absolute;top:0;height:148px;padding:0;border:0;outline:none;border-radius:0;box-shadow:none;transform:none;background:center/contain no-repeat url('../assets/ui/page-11/rank398/操作键·常态.png');font:900 36px/148px RankHeavy,sans-serif;color:#51351f;text-shadow:none;filter:none}
++.rank-board .actions .stage-button[data-chosen]{padding-bottom:16px;line-height:132px;color:#502809;background-image:url('../assets/ui/page-11/rank398/操作键·聚焦.png')}
++.rank-board .actions [data-action='again']{left:595px;width:368px}
++.rank-board .actions [data-action='back']{left:987px;width:368px}
+ /* 复用流程已有的 330ms，在切换前覆盖到同一张总榜底图。 */
+-.showcase[data-scene="swap"]::after{content:'';position:absolute;inset:0;background:center/100% 100% no-repeat url('../assets/ui/page-11/sports-clean.png');animation:stadium-in 330ms cubic-bezier(.333333,0,.666667,1) both}
++.showcase[data-scene="swap"]::after{content:'';position:absolute;inset:0;background:center/100% 100% no-repeat url('../assets/ui/page-11/rank398/湖畔领奖净景.png');animation:stadium-in 330ms cubic-bezier(.333333,0,.666667,1) both}
+ @keyframes stadium-in{from{opacity:0}to{opacity:1}}
+ @media(prefers-reduced-motion:reduce){.showcase[data-scene="swap"]::after{animation:none}}
+ @media(max-width:720px){.review{padding:12px}.head h1{font-size:17px}.controls .fullscreen{margin-left:0}.head{gap:4px}.controls{gap:8px}}
+@@ -309,6 +276,7 @@ function createFlow({emit,playRound,playBoard,wait=setTimeout,clear=clearTimeout
+ }
+ </script>
+ <script src="./award-finale.js?v=1.115"></script>
++<script src="../assets/ui/page-11/rank398/layout.js"></script>
+ <script id="view">
+ 'use strict';
+ const assets=JSON.parse(document.querySelector('#assets').textContent);
+@@ -723,7 +691,7 @@ function playerCameraMarkup(p,placement){
+   const cls=champion?'finale-avatar champ-camera':placement==='clap'?'finale-avatar finale-clap-avatar':'rank-card-avatar';
+   const photo=typeof p.cameraAvatar==='string'&&/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(p.cameraAvatar)?p.cameraAvatar:'';
+   const label=`玩家 ${p.id}`;
+-  const fallback=`../assets/shared/ui/question/quiz-avatar-${p.id}.png`;
++  const fallback=placement==='board'?rankBase+rankLayout.reuse[seatName(p.id)+'结算头像'].path:`../assets/shared/ui/question/quiz-avatar-${p.id}.png`;
+   return `<div class="player-avatar ${cls}" data-seat="${p.id}"${champion?' aria-hidden="true"':''}><img src="${photo||fallback}" onerror="this.onerror=null;this.src='${fallback}'" alt="${label}" draggable="false"></div>`;
+ }
+ // 头像加载失败时由图片自身的错误处理切换至同席默认头像，不主动启用摄像头。
+@@ -731,20 +699,24 @@ function stageMarkup(s){
+   const p=s.champion,reel=victoryReelFor(p.id);
+   return `<section class="showcase" data-scene="show" aria-label="冠军演出"><div class="finale-content"><img class="finale-focus" alt="" aria-hidden="true"><img class="finale-corner-plates" src="${colorPalettes[currentPalette].corner}" alt="" aria-hidden="true" draggable="false"><div class="finale-shadow" aria-hidden="true"></div><div class="champion-box">${art(reel==='winPipi'?'bird2':'bird1','finale-bird')}<div class="reel" data-reel="${reel}" aria-hidden="true"></div></div><div class="champ-copy"><div class="role" aria-hidden="true">${s.winners.length>1?'并列冠军':'冠军'} <b>第 1 名</b></div>${playerCameraMarkup(p,'champion')}<div class="champ-score" aria-hidden="true">${score(p.score)}<span>分</span></div></div>${s.clappers.length?`<aside class="clappers" data-count="${s.clappers.length}" aria-hidden="true" aria-label="鼓掌角色">${s.clappers.map(applauseMarkup).join('')}</aside>`:''}</div></section>`;
+ }
+-// 花数按原规则折算，只改变呈现；无花时不画占位符。
+-function flowers(value,unit){
+-  const raw=Math.floor(Math.abs(value)*2/unit),count=Math.min(21,raw);
+-  if(!count)return '';
+-  // 新花只在总榜使用；半朵裁纹理而不压缩槽位。
+-  const slots=Array.from({length:Math.ceil(count/2)},(_,i)=>
+-    `<span class="rank-flower${2*i+1===count?' is-half':''}"></span>`);
+-  const split=slots.length>10?6:5;
+-  const groups=[slots.slice(0,split),slots.slice(split)].filter(row=>row.length);
+-  return `<div class="flowers${value<0?' grey':''}" role="img" aria-label="${value<0?'灰花':'小红花'} ${count/2} 朵${raw>21?'及以上':''}">${groups.map(row=>`<div class="flower-row" aria-hidden="true">${row.join('')}</div>`).join('')}</div>`;
++const rankBase='../assets/ui/page-11/rank398/';
++const seatName=id=>['闹闹','皮皮','聪聪','乐乐'][id-1];
++function rankArt(key,x,y){
++  const {path,anchor:[u,v]}=rankLayout.items[key];
++  return `<img alt="" src="${rankBase+path}" style="position:absolute;left:${x-u}px;top:${y-v}px">`;
++}
++function flowers(points,unit,m){
++  const half=Math.min(21,Math.floor(Math.abs(points)*2/unit)),count=Math.ceil(half/2);
++  const split=count>10?6:m.columns;
++  const rows=m.columns===5?[Math.min(count,split),Math.max(0,count-split)]:[count];
++  const gap=Math.min(m.step,330/Math.max(1,...rows)),d=Math.round(Math.min(m.flowerSize,gap-2));
++  let j=0;
++  return rows.flatMap((n,row)=>Array.from({length:n},(_,i)=>{
++    const partial=2*(j++)+1===half;
++    const key=points<0?(partial?'负分半花':'负分花'):(partial?'正分半花':'小红花');
++    return `<span style="position:absolute;left:${(i-(n-1)/2)*gap}px;top:${m.flowerY+row*m.step}px;transform:translate(-50%,-50%)"><img class="rank-flower" style="display:block;height:${d}px" src="${rankBase+(rankLayout.items[key]||rankLayout.reuse[key]).path}" alt=""></span>`;
++  })).join('');
+ }
+-// 名次牌只保留一个名次读数；同分使用相同序号，不补写冠军标签。
+-function rankStamp(rank){return `${rank}${({1:'st',2:'nd',3:'rd'})[rank]??'th'}`;}
+-// 排名卡使用各席位正式登场帧，完整播放后切换该角色待机。
+ function playBoardBirds(root){
+   // 同源正式对局已加载登场与待机帧。独立预览没有宿主时保留各自的内嵌立绘。
+   if(parent===window||typeof parent.quizBoardFrame!=='function')return;
+@@ -752,7 +724,7 @@ function playBoardBirds(root){
+     const still=card.querySelector('.rank-card-bird'),canvas=document.createElement('canvas');
+     // 扩展绘图画布而不是裁切大倍率动作；CSS 尺寸同比例扩展，保持原始舞台缩放。
+     canvas.width=canvas.height=320;canvas.className=still.className;
+-    canvas.style.width='382.5px';canvas.style.height='381.25px';canvas.setAttribute('aria-hidden','true');
++    canvas.style.width='calc(var(--h) * 1.6)';canvas.style.height='calc(var(--h) * 1.6)';canvas.setAttribute('aria-hidden','true');
+     return {id:Number(card.dataset.player),still,canvas,ctx:canvas.getContext('2d'),last:null};
+   });
+   const start=performance.now();
+@@ -784,14 +756,22 @@ function playBoardBirds(root){
+   tick(start);
+ }
+ function boardMarkup(s){
+-  const unit=Math.max(10,Math.floor(s.rows[0].score/10));
++  const C=rankLayout,unit=Math.max(10,Math.floor(s.rows[0].score/10));
++  // 保持揭示队列按排名索引；仅舞台横坐标由席位决定。
++  const seats=s.rows.map(p=>p.id).sort((a,b)=>a-b);
+   const cards=s.rows.map(p=>{
+-    const points=score(p.score);
+-    // 分数沿统一基线；极长数字只收字号，不省略真分。
+-    const size=points.length<=5?64:Math.max(15,Math.floor(440/(points.length+1)));
+-    return `<li class="rank-card" data-rank="${p.rank}" data-player="${p.id}"><img class="sports-stand" src="../assets/ui/page-11/stand${p.rank}.webp" alt=""><img class="sports-portrait" src="../assets/ui/page-11/portrait${p.id}.png" alt="">${p.cameraAvatar ? playerCameraMarkup(p,'board') : ''}<img class="sports-band" src="../assets/ui/page-11/band${p.rank}.png" alt=""><div class="rank-card-score" style="--point-size:${size}px"><span class="rank-card-points"><b>${points}</b></span><span class="rank-card-unit">分</span></div><div class="rank-card-portrait">${bird(p,'rank-card-bird')}</div>${flowers(p.score,unit)}</li>`;
++    const m=C.profiles[p.rank],win=p.rank===1,name=seatName(p.id),ay=m.avatarY;
++    const x=960+(seats.indexOf(p.id)-(seats.length-1)/2)*(C.seatX[1]-C.seatX[0]);
++    const decor=win?C.champion.sparkXY.map(([u,v])=>rankArt('冠军闪星',u,v)).join(''):'';
++    return `<li class="rank-card" data-player="${p.id}" data-rank="${p.rank}" style="left:${x-194}px;top:${C.baseY-m.height}px;--h:${m.roleH}px;--foot:${m.footY}px;--ay:${ay}px;--d:${m.diameter}px;--crop:${132/(win?96:104)}">
++      ${rankArt('台底投影',0,m.height)}${rankArt(`第${p.rank}名领奖台`,0,m.height)}
++      <img class="rank-card-bird" src="${rankBase+C.reuse[name+'选科角色'].path}" alt="${name}">${decor}
++      <span class="rank-number" style="top:${m.rankY}px;color:${m.rankColor}">第${p.rank}名</span>
++      <div class="rank-card-score" style="top:${m.scoreY}px"><span class="rank-card-points"><b>${score(p.score)}</b><span>分</span></span></div>
++      ${flowers(p.score,unit,m)}${win?rankArt('冠军双麦穗',0,ay)+rankArt('冠军头像投影',0,ay):''}
++      ${playerCameraMarkup(p,'board')}${rankArt(win?'冠军暖金框':name+'头像框',0,ay)}${win?rankArt('冠军框顶金星',0,ay+C.champion.starOffset[1]):''}</li>`;
+   }).join('');
+-  return `<section class="board rank-board"${s.enabled?'':' data-reveal aria-busy="true"'} aria-label="本局成绩"><img class="rank-banner" src="../assets/ui/page-11/sports-title.png" alt="本局成绩" draggable="false"><h2>本局成绩</h2><ol class="rank-card-grid" role="list">${cards}</ol><div class="actions" aria-hidden="true"><button type="button" class="stage-button primary" data-action="again" disabled>再来一局</button><button type="button" class="stage-button" data-action="back" disabled>返回</button></div></section>`;
++  return `<section class="board rank-board"${s.enabled?'':' data-reveal aria-busy="true"'} aria-label="本局成绩">${rankArt('本局成绩字标',...C.title)}<ol class="rank-card-grid" role="list">${cards}</ol><div class="actions" aria-hidden="true"><button type="button" class="stage-button primary" data-action="again" disabled>再来一局</button><button type="button" class="stage-button" data-action="back" disabled>返回主界面</button></div></section>`;
+ }
+ // 先认人，再比真分，最后贴花。并列同拍，多人的贴花时间不相加。
+ // 落点固定间隔；只有上一朵收尾与下一朵起势交接，换行也沿用同拍。
+@@ -1086,7 +1066,7 @@ let officialStarted=false;
+ window.addEventListener('message',event=>{
+   if(event.origin!==location.origin||event.source!==parent||officialStarted)return;
+   const msg=event.data,players=msg?.players;
+-  if(msg?.type!=='wittybird-settlement-start'||!Array.isArray(players)||players.length<2||players.length>4)return;
++  if(msg?.type!=='wittybird-settlement-start'||!Array.isArray(players)||players.length<1||players.length>4)return;
+   if(players.some(p=>!p||!Number.isInteger(p.id)||p.id<1||p.id>4||!Number.isFinite(p.score))||new Set(players.map(p=>p.id)).size!==players.length)return;
+   officialStarted=true;endFocusPreview(false);flow.startOfficial(players);
+ });
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index 0978a826567ed37b2cbc59e7652dc5ec9ec553fa..60d8c8e52f55309084cb156097cd7be299a9be9f 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -222,15 +222,31 @@ test('真实答题状态在换题、再次失败和答对后按席位更新',()=
+   game.jumpAt[0]=8000;now=8033;game.applyAnswer(0,true);game.drawAnimal(0,now);assert.equal(calls[3].action,'idle');assert.equal(game.sadIdle[1],false);
+ });
+ 
+-test('结算总榜按钮 v1.121 复用公共素材：两态图齐全、焦点自动选中',()=>{
++test('结算总榜 V3.9.8 无字按钮底板与动态文字',()=>{
+   const html=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/quiz-settlement.html'),'utf8');
+   assert.match(html,/\.rank-board \.actions\{inset:909px 0 auto;display:block;height:148px/);
+   assert.match(html,/\[data-action='again'\]\{left:595px;width:368px\}/);
+   assert.match(html,/\[data-action='back'\]\{left:987px;width:368px\}/);
+-  assert.match(html,/\[data-action='again'\]\[data-chosen\]\{background-image:url\('\.\.\/assets\/ui\/team-result\/common\/retry_focus\.png'\)\}/);
+-  assert.match(html,/\[data-action='again'\]:not\(\[data-chosen\]\)\{background-image:url\('\.\.\/assets\/ui\/team-result\/common\/retry_normal\.png'\)\}/);
+-  assert.match(html,/\[data-action='back'\]\[data-chosen\]\{background-image:url\('\.\.\/assets\/ui\/team-result\/common\/home_focus\.png'\)\}/);
+-  assert.match(html,/\[data-action='back'\]:not\(\[data-chosen\]\)\{background-image:url\('\.\.\/assets\/ui\/team-result\/common\/home_normal\.png'\)\}/);
++  new Function(html.split('<script id="view">')[1].split('</script>')[0]);
++  const layout=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/assets/ui/page-11/rank398/layout.js'),'utf8');
++  const markup=new Function(layout+'\nconst score=String;'+html.slice(html.indexOf('function playerCameraMarkup('),html.indexOf('function playBoardBirds('))+html.slice(html.indexOf('function boardMarkup('),html.indexOf('const BOARD_BEAT'))+';return boardMarkup')();
++  for(const scores of [[60],[85,120,60,-10],[0,0],[20,20,10],[-5,-10,-15,-20],[50,50,30,10]]){
++    const rows=scores.map((score,i)=>({score,id:i+1,rank:1+scores.filter(n=>n>score).length})).sort((a,b)=>b.score-a.score);
++    const out=markup({rows});
++    assert.equal(out.split('本局成绩字标.png').length,2);
++    for(const p of rows){
++      const card=out.split(`data-player="${p.id}"`)[1].split('</li>')[0];
++      assert.ok(card.includes(`第${p.rank}名领奖台.png`));
++      assert.ok(card.includes(`left:${766+(p.id-1-(rows.length-1)/2)*402}px`));
++      assert.ok(card.includes(`<b>${p.score}</b>`));
++      if(!p.score)assert.ok(!card.includes('rank-flower'));
++      if(p.score<0)assert.ok(card.includes('负分'));
++    }
++  }
++  assert.match(html,/操作键·常态\.png/);
++  assert.match(html,/操作键·聚焦\.png/);
++  assert.match(html,/disabled>返回主界面</);
++  assert.doesNotMatch(html,/sports-title\.png|sports-clean\.png/);
+   assert.doesNotMatch(html,/btn0\.webp|btn1\.webp/);
+   assert.doesNotMatch(html,/\.rank-board \.actions [^{]*\{[^}]*scale\(1\.075\)/);
+   assert.match(html,/btn\.onfocus=\(\)=>choose\(btn\)/);
+@@ -243,8 +259,8 @@ test('总榜直接绘制本局缓存：名次不改变角色、单帧失败保
+   const html=fs.readFileSync(path.join(dir,'quiz-settlement.html'),'utf8');
+   const play=html.slice(html.indexOf('function playBoardBirds('),html.indexOf('function boardMarkup('));
+   // 画布大于头像容器，必须以容器底部定位，避免网格最小行高把角色压到花牌上。
+-  assert.match(html,/\.rank-card-bird\{position:absolute;left:50%;bottom:0;transform:translateX\(-50%\)/);
+-  assert.match(html,/\.rank-card-portrait\{top:244px;height:315px\}/);
++  assert.ok(html.includes(`top:var(--foot);height:var(--h)`));
++  assert.ok(html.includes(`--h:${'${m.roleH}'}px`));
+   const host=source.match(/window\.quizBoardMetrics = [\s\S]*?\n\};/)[0]+'\n'+source.match(/window\.quizBoardFrame = [\s\S]*?\n\};/)[0];
+   let loads=0,raf;
+   class Image { set src(url){loads++;this.url=url;this.naturalWidth=256;this.complete=true;queueMicrotask(()=>this.onload());} }
