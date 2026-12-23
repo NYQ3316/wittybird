@@ -26,7 +26,7 @@ await test('正式基线保持字节，保存可跨实例读回，添加及删�
   const start = await store.getSnapshot(baseline.revision);
   assert.deepEqual(await readFile(start.bank), bankBytes);
   const saved = await store.save({ baseRevision: baseline.revision, uploads: [picture] });
-  assert.equal(saved.imageCount, 31);
+  assert.equal(saved.imageCount, baseline.imageCount + 1);
   assert.notEqual(saved.revision, baseline.revision);
   assert.deepEqual(await open().getHead(), saved);
   const reverted = await open().save({ baseRevision: saved.revision, deletions: [picture.id] });

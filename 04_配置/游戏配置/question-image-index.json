@@ -22,14 +22,21 @@
     { "id": "shared-bird", "file": "shared/shared-bird.png" },
     { "id": "shared-carrot", "file": "shared/shared-carrot.png" },
     { "id": "shared-cat", "file": "shared/shared-cat.png" },
+    { "id": "shared-circle-outline", "file": "shared/shared-circle-outline.png" },
+    { "id": "shared-circle-solid", "file": "shared/shared-circle-solid.png" },
     { "id": "shared-cloud", "file": "shared/shared-cloud.png" },
     { "id": "shared-dog", "file": "shared/shared-dog.png" },
     { "id": "shared-fish", "file": "shared/shared-fish.png" },
     { "id": "shared-flower", "file": "shared/shared-flower.png" },
     { "id": "shared-panda", "file": "shared/shared-panda.png" },
     { "id": "shared-rabbit", "file": "shared/shared-rabbit.png" },
+    { "id": "shared-square-outline", "file": "shared/shared-square-outline.png" },
+    { "id": "shared-square-solid", "file": "shared/shared-square-solid.png" },
     { "id": "shared-star", "file": "shared/shared-star.png" },
+    { "id": "shared-star-outline", "file": "shared/shared-star-outline.png" },
+    { "id": "shared-star-solid", "file": "shared/shared-star-solid.png" },
     { "id": "shared-tree", "file": "shared/shared-tree.png" },
+    { "id": "shared-triangle-outline", "file": "shared/shared-triangle-outline.png" },
     { "id": "shared-umbrella", "file": "shared/shared-umbrella.png" }
   ]
 }
