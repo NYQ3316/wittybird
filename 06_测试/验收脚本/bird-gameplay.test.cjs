@@ -556,19 +556,31 @@ test('知识抢答正确位置全部撞击后等待，新的作答重置，重�
   const h=create(),g=h.game; g.gameMode=1;g.dropStart=10000;
   g.onJump(0,10000);g.onJump(2,11000);h.setNow(11300);
   h.timers[0].fn();assert.equal(g.answerWaitUntil,undefined);h.timers[1].fn();
-  assert.equal(g.state,'DROP');assert.equal(g.answerWaitUntil,13300);
-  h.setNow(12000);g.onJump(1,12000);assert.equal(g.answerWaitUntil,14000);
-  h.setNow(12500);g.onJump(1,12500);assert.equal(g.answerWaitUntil,14000);
-  h.setNow(14000);g.onJump(1,14000);assert.equal(g.state,'SETTLE');
+  assert.equal(g.state,'DROP');assert.equal(g.answerWaitUntil,12300);
+  h.setNow(12000);g.onJump(1,12000);assert.equal(g.answerWaitUntil,13000);
+  h.setNow(12500);g.onJump(1,12500);assert.equal(g.answerWaitUntil,13000);
+  h.setNow(13000);g.onJump(1,13000);assert.equal(g.state,'SETTLE');
 });
-test('知识抢答双人全错，最后一箱撞完才开启两秒收题',()=>{
+test('知识抢答双人全错，最后一箱撞完才开启一秒收题',()=>{
   const h=create(),g=h.game;g.P=2;g.gameMode=1;g.dropStart=10000;g.correctPos=[];
   g.blocks=g.blocks.slice(0,2);g.blocks.forEach(b=>b.isCorrect=false);
   g.onJump(0,10000);h.setNow(10300);h.timers[0].fn();
   assert.equal(g.answerWaitUntil,undefined);
   h.setNow(11000);g.onJump(1,11000);assert.equal(g.answerWaitUntil,undefined);
-  h.setNow(11300);h.timers[1].fn();assert.equal(g.answerWaitUntil,13300);
-  h.setNow(13300);g.onJump(1,13300);assert.equal(g.state,'SETTLE');
+  h.setNow(11300);h.timers[1].fn();assert.equal(g.answerWaitUntil,12300);
+  h.setNow(12300);g.onJump(1,12300);assert.equal(g.state,'SETTLE');
+});
+for(const none of [false,true])test(`朗读中撞齐立即停音且一秒收题：无正确选项=${none}`,()=>{
+  const h=create(),g=h.game;
+  Object.assign(g,vm.runInNewContext(`({${method('stopQuestionVoice')},${method('startQuestionCountdown')}})`,{clearTimeout,QUIZ_MODE:1,CFG:{SPRINT_RATIO:0},Sfx:{startTimerLoop(){}}}));
+  let stops=0;
+  Object.assign(g,{gameMode:1,P:2,dropStart:null,voiceCountdownWaiting:true,correctPos:none?[]:[0,1],questionVoice:{pause(){stops++},removeAttribute(){},load(){}}});
+  g.blocks=g.blocks.slice(0,2);g.blocks.forEach(b=>b.isCorrect=!none);
+  g.onJump(0,10000);h.setNow(10300);h.timers[0].fn();assert.equal(stops,0);
+  h.setNow(11000);g.onJump(1,11000);assert.equal(stops,0);
+  h.setNow(11300);h.timers[1].fn();assert.equal(stops,1);assert.equal(g.questionVoice,null);
+  assert.equal(g.answerWaitUntil,12300);h.setNow(12299);g.onJump(1,12299);assert.equal(g.state,'DROP');
+  h.setNow(12300);g.onJump(1,12300);assert.equal(g.state,'SETTLE');
 });
 test('知识抢答原倒计时优先且全错轮未撞齐不启动等待',()=>{
   const h=create(),g=h.game;g.gameMode=1;g.dropStart=10000;g.correctPos=[];
