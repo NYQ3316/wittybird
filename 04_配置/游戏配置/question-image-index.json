@@ -37,6 +37,16 @@
     { "id": "shared-star-solid", "file": "shared/shared-star-solid.png" },
     { "id": "shared-tree", "file": "shared/shared-tree.png" },
     { "id": "shared-triangle-outline", "file": "shared/shared-triangle-outline.png" },
+    { "id": "option-diamond", "file": "option/option-diamond.png" },
+    { "id": "option-triangle-down", "file": "option/option-triangle-down.png" },
+    { "id": "option-triangle-left", "file": "option/option-triangle-left.png" },
+    { "id": "option-triangle-right", "file": "option/option-triangle-right.png" },
+    { "id": "shared-circle-green", "file": "shared/shared-circle-green.png" },
+    { "id": "shared-circle-orange", "file": "shared/shared-circle-orange.png" },
+    { "id": "shared-square-blue", "file": "shared/shared-square-blue.png" },
+    { "id": "shared-square-red", "file": "shared/shared-square-red.png" },
+    { "id": "shared-star-red", "file": "shared/shared-star-red.png" },
+    { "id": "shared-triangle-purple", "file": "shared/shared-triangle-purple.png" },
     { "id": "shared-umbrella", "file": "shared/shared-umbrella.png" }
   ]
 }

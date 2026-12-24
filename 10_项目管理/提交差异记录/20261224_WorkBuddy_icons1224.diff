@@ -1,0 +1,101 @@
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-image-index.json" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-image-index.json"
+index 6741a149b31b3143a9fc30b2622c379b0afffbc1..8d4a21a0d4b75ac66d3eb62601cf1a9597a86fe2 100644
+--- "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-image-index.json"
++++ "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-image-index.json"
+@@ -37,6 +37,16 @@
+     { "id": "shared-star-solid", "file": "shared/shared-star-solid.png" },
+     { "id": "shared-tree", "file": "shared/shared-tree.png" },
+     { "id": "shared-triangle-outline", "file": "shared/shared-triangle-outline.png" },
++    { "id": "option-diamond", "file": "option/option-diamond.png" },
++    { "id": "option-triangle-down", "file": "option/option-triangle-down.png" },
++    { "id": "option-triangle-left", "file": "option/option-triangle-left.png" },
++    { "id": "option-triangle-right", "file": "option/option-triangle-right.png" },
++    { "id": "shared-circle-green", "file": "shared/shared-circle-green.png" },
++    { "id": "shared-circle-orange", "file": "shared/shared-circle-orange.png" },
++    { "id": "shared-square-blue", "file": "shared/shared-square-blue.png" },
++    { "id": "shared-square-red", "file": "shared/shared-square-red.png" },
++    { "id": "shared-star-red", "file": "shared/shared-star-red.png" },
++    { "id": "shared-triangle-purple", "file": "shared/shared-triangle-purple.png" },
+     { "id": "shared-umbrella", "file": "shared/shared-umbrella.png" }
+   ]
+ }
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-diamond.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-diamond.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..db0a8df2f73326b7c173257e1ead969969e86c15
+Binary files /dev/null and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-diamond.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-triangle-down.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-triangle-down.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..d7e583db7c7fad0d069fa76f3d5cae1fba00d750
+Binary files /dev/null and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-triangle-down.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-triangle-left.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-triangle-left.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..560cbb2cad6270b0d4a1534e2a1a885401cf5338
+Binary files /dev/null and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-triangle-left.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-triangle-right.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-triangle-right.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..7196d9fed290f200eac9737f6006a4d40017f5e0
+Binary files /dev/null and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/option/option-triangle-right.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-circle-green.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-circle-green.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..c82efe5816f6b30f3e773581398b7a60c5208a6f
+Binary files /dev/null and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-circle-green.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-circle-orange.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-circle-orange.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..6fbedfd9bcf7ec7e1ecd00c2149094685785c1a1
+Binary files /dev/null and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-circle-orange.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-square-blue.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-square-blue.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..aa6a59330dacc33c7126843262eebb1b2a29e343
+Binary files /dev/null and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-square-blue.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-square-red.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-square-red.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..49021943050fc844bfbbaae47edb041ff38da98a
+Binary files /dev/null and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-square-red.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-star-red.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-star-red.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..53930f1e69c856a0217e9e8921790a8579a74ba7
+Binary files /dev/null and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-star-red.png" differ
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-triangle-purple.png" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-triangle-purple.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..0cc1de3f0cd61ea16c09bb9415614eea46886067
+Binary files /dev/null and "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-images/shared/shared-triangle-purple.png" differ
+diff --git "a/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/option/option-diamond.png" "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/option/option-diamond.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..db0a8df2f73326b7c173257e1ead969969e86c15
+Binary files /dev/null and "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/option/option-diamond.png" differ
+diff --git "a/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/option/option-triangle-down.png" "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/option/option-triangle-down.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..d7e583db7c7fad0d069fa76f3d5cae1fba00d750
+Binary files /dev/null and "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/option/option-triangle-down.png" differ
+diff --git "a/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/option/option-triangle-left.png" "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/option/option-triangle-left.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..560cbb2cad6270b0d4a1534e2a1a885401cf5338
+Binary files /dev/null and "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/option/option-triangle-left.png" differ
+diff --git "a/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/option/option-triangle-right.png" "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/option/option-triangle-right.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..7196d9fed290f200eac9737f6006a4d40017f5e0
+Binary files /dev/null and "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/option/option-triangle-right.png" differ
+diff --git "a/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-circle-green.png" "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-circle-green.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..c82efe5816f6b30f3e773581398b7a60c5208a6f
+Binary files /dev/null and "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-circle-green.png" differ
+diff --git "a/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-circle-orange.png" "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-circle-orange.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..6fbedfd9bcf7ec7e1ecd00c2149094685785c1a1
+Binary files /dev/null and "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-circle-orange.png" differ
+diff --git "a/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-square-blue.png" "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-square-blue.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..aa6a59330dacc33c7126843262eebb1b2a29e343
+Binary files /dev/null and "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-square-blue.png" differ
+diff --git "a/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-square-red.png" "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-square-red.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..49021943050fc844bfbbaae47edb041ff38da98a
+Binary files /dev/null and "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-square-red.png" differ
+diff --git "a/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-star-red.png" "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-star-red.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..53930f1e69c856a0217e9e8921790a8579a74ba7
+Binary files /dev/null and "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-star-red.png" differ
+diff --git "a/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-triangle-purple.png" "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-triangle-purple.png"
+new file mode 100644
+index 0000000000000000000000000000000000000000..0cc1de3f0cd61ea16c09bb9415614eea46886067
+Binary files /dev/null and "b/05_\350\265\204\344\272\247\347\256\241\347\220\206/\347\276\216\346\234\257/\351\242\230\345\233\276/shared/shared-triangle-purple.png" differ
