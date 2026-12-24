@@ -100,7 +100,14 @@ test('六个年级逐一切换，始终保留四张完整卡片与一个选中�
     const visible=cards.filter(c=>!c.hidden);
     assert.equal(visible.length,4);assert.ok(visible.includes(cards[i]));
     assert.equal(cards.filter(c=>c['aria-checked']==='true').length,1);
-    assert.equal(cards[i].style['--grade-x'],[188,519,519,519,816,1160][i]+'px');
+    const edges=visible.map(card=>{
+      const focus=card===cards[i];
+      const left=parseFloat(card.style['--grade-x'])+(focus?0:6);
+      return {left,right:left+(focus?527:249)};
+    });
+    assert.equal(edges[0].left,197);
+    assert.equal(1920-edges[3].right,197);
+    for(let j=1;j<4;j++)assert.equal(edges[j].left-edges[j-1].right,84);
   }
 });
 
