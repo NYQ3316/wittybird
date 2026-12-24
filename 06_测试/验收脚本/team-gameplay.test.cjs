@@ -642,3 +642,40 @@ test('组队四席连对按知识抢答分档，显示实际次数，错答仅�
   assert.deepEqual(Array.from(lanes,l=>l.st.n),[0,12,12,12]);
   assert.ok(lanes.every(l=>!l.lv));
 });
+test('队伍拳套先结算错误与落箱，再选择剩余生命最高的存活敌人', () => {
+  function run(hp, drop, taps) {
+    const g = rules.create(bank, 3, () => 0.2);
+    g.n = 9;
+    g.hp = [3, 3, hp, hp];
+    g.teams[0].energy = 4;
+
+    const r = rules.prepare(g);
+    r.options.forEach((o, i) => {
+      if (o) o.correct = i === 0 || (drop && i === 2);
+    });
+
+    rules.press(g, 0, 100);
+    taps.forEach((seat) => rules.press(g, seat, 100));
+
+    return { g, s: rules.settle(g) };
+  }
+
+  const first = run(1, false, [2]);
+  assert.equal(first.s.target, 3);
+  assert.equal(first.s.damage[2].punch, 0);
+
+  const dropped = run(1, true, []);
+  assert.equal(dropped.s.damage[2].drop, 1);
+  assert.equal(dropped.s.damage[2].punch, 0);
+  assert.equal(dropped.s.target, 3);
+  assert.equal(dropped.g.hp[3], 0);
+
+  const bothOut = run(1, false, [2, 3]);
+  assert.equal(bothOut.s.target, null);
+  assert.equal(bothOut.s.fired[0], false);
+  assert.equal(bothOut.g.teams[0].hits, 0);
+
+  const higherHp = run(2, false, [2]);
+  assert.equal(higherHp.g.hp[2], 1);
+  assert.equal(higherHp.s.target, 3);
+});

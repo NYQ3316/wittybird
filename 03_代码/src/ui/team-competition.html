@@ -129,8 +129,19 @@ function settle(g){
   else {p.wrong++;damage[i].wrong=1;}
  });
  const charged=g.teams.map((t,k)=>t.energy+gains[k]),fired=charged.map(n=>n>=MAX),clash=fired.every(Boolean);let target=null;
+ // 拳套在答错、落箱扣血后才出击。对手已全部出局时跳过出拳。
+ const remaining=r.startHp.map((hp,i)=>Math.max(0,hp-damage[i].wrong-damage[i].drop));
+ if(!clash&&fired.some(Boolean)){
+  const a=fired.indexOf(true), opponents=sides[1-a];
+  const high=Math.max(...opponents.map(i=>remaining[i]));
+  if(high>0){
+   const tied=opponents.filter(i=>remaining[i]===high);
+   target=tied[index(g.rng,tied.length)];
+   damage[target].punch=1;
+   g.teams[a].hits++;
+  }else fired[a]=false;
+ }
  g.teams.forEach((t,k)=>{t.energy=charged[k]-(fired[k]?MAX:0);if(fired[k])t.triggered++;if(clash)t.cancelled++;});
- if(!clash&&fired.some(Boolean)){const a=fired.indexOf(true), ss=sides[1-a].filter(i=>r.startHp[i]>0), hi=Math.max(...ss.map(i=>r.startHp[i])), tied=ss.filter(i=>r.startHp[i]===hi);target=tied[index(g.rng,tied.length)];damage[target].punch=1;g.teams[a].hits++;}
  g.hp=r.startHp.map((h,i)=>{const d=damage[i],p=g.players[i];p.wrongDamage+=d.wrong;p.dropDamage+=d.drop;p.punchDamage+=d.punch;return Math.max(0,h-d.wrong-d.drop-d.punch);});
  const alive=sides.map(ss=>ss.some(i=>g.hp[i]>0));g.result=alive[0]?(alive[1]?null:'red'):(alive[1]?'blue':'draw');
  const nextRescues=[null,null];
