@@ -520,7 +520,7 @@ function effects(lanes,zs){const count=lv.filter(Boolean).length;crowded=count>1
  }c.restore()}}
 function prepare(lanes){
  positions=lanes.map(v=>v.x);
- lv=lanes.map(v=>v.hit?(v.correct?v.after.n:-1):0);
+ lv=lanes.map(v=>v.hit?(v.correct?v.lv:-1):0);
  return page07Zones(lanes);
 }
 function background(lanes){const zs=prepare(lanes);effects(lanes,zs)}
@@ -575,6 +575,8 @@ function viewOf(game){
  if(!teamViews.has(game))teamViews.set(game,{n:[0,0,0,0],round:null,events:[]});
  return teamViews.get(game);
 }
+// 与知识抢答分档一致，素材按档位选，文字始终使用实际连对数。
+function streakTier09(n){return n>=8?8:n>=5?5:n>=3?3:n===2?2:0;}
 function capture(){
  if(!g||!r)return;
  const v=viewOf(g);
@@ -583,7 +585,7 @@ function capture(){
   if(at===null||!r.options[i]||v.events[i]||answerAge(i)<0)return;
   const impact=r.impacts[i]; if(!impact)return;
   const {correct,combo:n,encouraged}=impact,old=v.n[i];
-  v.events[i]={old,n,at,correct,encouraged,lv:[2,3,5,8].includes(n)?n:0};
+  v.events[i]={old,n,at,correct,encouraged,lv:correct?streakTier09(n):0};
   v.n[i]=n;
  });
 }
@@ -600,7 +602,7 @@ function lanes09(hp){
 function drawPersonal(v){
  const {x,i,ms,lv,active,correct,st,before}=v,side=(i===0||i===2)?-1:1,tx=x+side*102,ty=958;
  // 常驻签位于头像外侧，救援位于另一侧。角色倒地不抹掉连对。
- function small(n,a){if(n<2||a<=0)return;const tier=n>=8?8:n>=5?5:n>=3?3:2;
+ function small(n,a){if(n<2||a<=0)return;const tier=streakTier09(n);
   c.save();c.globalAlpha*=a;c.translate(tx,ty);c.rotate(-.045);const w=n>9?108:92;
   c.drawImage(fxPics[(n>9?'double':'single')+tier],-w/2,-26,w,52);text(n+'连',0,-1,n>99?26:32,'#fffffa');c.restore();}
  if(!active||!moving){small(st.n,1);return;}
@@ -611,7 +613,7 @@ function drawPersonal(v){
  if(pop>0&&go<1){c.save();c.globalAlpha=pop*(1-ease(clamp((go-.64)/.31)));
   c.translate(mix(x,tx,go),mix(836,ty,go)-11*Math.sin(Math.PI*go));
   const z=(.66+.34*pop+.094*Math.sin(Math.PI*pop))*(1-.53*go);c.scale(z,z);c.rotate(-.07);
-  c.drawImage(fxPics['big'+lv],-83,-40,166,80);text(String(lv),-22,-4,66,'#fffbe7');text('连',27,0,44,'#fff');
+  c.drawImage(fxPics['big'+lv],-83,-40,166,80);text(String(st.n),st.n>9?-24:-22,-4,st.n>99?34:st.n>9?48:66,'#fffbe7');text('连',st.n>9?36:27,0,44,'#fff');
   for(let j=1;j<=(lv===8?3:lv===5?2:1);j++){const star=fxPics['tw'+j],w=star.width*(.76+.08*Math.sin(ms*.018));c.drawImage(star,(j===2?69:-70)-w/2,(j===3?13:-29)-w*.62,w,w*1.3);}c.restore();}
  small(st.n,ease(clamp((ms-1070)/120)));
 }

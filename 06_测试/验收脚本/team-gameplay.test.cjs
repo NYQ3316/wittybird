@@ -623,3 +623,22 @@ test('syncFlow：重叠传输只开始和结束一次，切到 gap 后停止', (
   context.syncFlow();
   assert.deepEqual(events, ['begin','end','begin','end']);
 });
+
+test('组队四席连对按知识抢答分档，显示实际次数，错答仅重置本人',()=>{
+  const ctx={g:{},X:[300,700,1200,1600],birdSize:[200,200,200,200],moving:true,
+    phase:'read',hurt31(){},answerAge:()=>650};
+  vm.runInNewContext(source.slice(source.indexOf('const teamViews='),source.indexOf('function drawPersonal')),ctx);
+  const tiers=[0,0,2,3,3,5,5,5,8,8,8,8,8];
+  for(let n=1;n<=12;n++){
+    ctx.r={inputs:[0,0,0,0],options:Array(4).fill({correct:true}),
+      impacts:Array.from({length:4},()=>({correct:true,combo:n}))};
+    for(const lane of ctx.lanes09([3,3,3,3])){
+      assert.equal(lane.lv,tiers[n]);assert.equal(lane.zoneN,tiers[n]);
+      assert.equal(lane.st.n,n);assert.equal(lane.before.n,n-1);
+    }
+  }
+  ctx.r={inputs:[0,null,null,null],options:[{}],impacts:[{correct:false,combo:0}]};
+  const lanes=ctx.lanes09([2,3,3,3]);
+  assert.deepEqual(Array.from(lanes,l=>l.st.n),[0,12,12,12]);
+  assert.ok(lanes.every(l=>!l.lv));
+});
