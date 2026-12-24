@@ -119,6 +119,33 @@ await test('构建内容可逆，修订标记与摘要同步，包含真实 PNG/
   assert.doesNotMatch(JSON.stringify(checked.summary), /<测试>|图片题答案|"stem":\s*"/);
 });
 
+await test('题干有序多图保留组界和顺序，逐图统计重复引用，单组可达 12 图', async t => {
+  const f = await fixture(t);
+  const groups = [['shared-sky', 'stem-leaf', 'shared-sky'], ['stem-leaf'], ['shared-sky'], ['stem-leaf']];
+  f.bank.questions[1].pic = { groups };
+  f.bank.questions[3].pic = { groups: [Array(12).fill('stem-leaf')] };
+  const checked = await f.run();
+  const html = renderGameHtml(template, checked);
+  const payload = JSON.parse(/<script id="wittybirdBank" type="application\/json">([^<]*)<\/script>/.exec(html)[1]);
+  assert.deepEqual(payload.questions, f.bank.questions);
+  const uses = id => checked.summary.images.find(image => image.id === id).uses;
+  assert.equal(uses('shared-sky').stem, 3);
+  assert.equal(uses('stem-leaf').stem, 16); // 1 张直接题干图、3 张分组图、12 张同组图
+  groups[3].push('shared-none');
+  await assert.rejects(f.run(), /pic\.groups\[3\]\[1\] 引用未登记题图 shared-none/);
+});
+
+await test('题干图拒绝空组、扁平数组、超长组、错误图片类别及混用旧格式', async t => {
+  const f = await fixture(t);
+  const q = f.bank.questions[1];
+  for (const groups of [[], [[]], ['stem-leaf'], [Array(13).fill('stem-leaf')], [['option-cat']]]) {
+    q.pic = { groups };
+    await assert.rejects(f.run(), /Schema 校验失败/);
+  }
+  q.pic = { groups: [['stem-leaf']], assetId: 'shared-sky', n: 1 };
+  await assert.rejects(f.run(), /Schema 校验失败/);
+});
+
 await test('修订与索引行序无关，且随原始题库字节、图片名和图片字节变化', async t => {
   const f = await fixture(t);
   const baseline = (await f.run()).summary.revision;

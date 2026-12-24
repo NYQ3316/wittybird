@@ -142,7 +142,11 @@ function questionSemantics(bank, entries) {
       uses.get(id)[role]++;
     };
     if (q.stemImage) reference(q.stemImage, 'stemImage', 'stem');
-    if (q.pic) {
+    if (q.pic?.groups) {
+      for (const [i, group] of q.pic.groups.entries()) {
+        for (const [j, id] of group.entries()) reference(id, `pic.groups[${i}][${j}]`, 'stem');
+      }
+    } else if (q.pic) {
       reference(q.pic.assetId, 'pic.assetId', 'stem');
       if (q.pic.b) reference(q.pic.b.assetId, 'pic.b.assetId', 'stem');
     }

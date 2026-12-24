@@ -25,7 +25,13 @@ window.StemLayout = (() => {
       seq=m[1].replace(/\s/g,'');text=m[3];
       for(const ch of seq+m[2].trim())groups.push({id:symbol(ch),ch});
     }
-    if(pic&&!groups.length){
+    if(pic?.groups && !groups.length){
+      // 同组连续，组间留白，不用“和”改变位置题的含义。
+      pic.groups.forEach((row,i)=>{
+        if(i)groups.push({separator:true});
+        for(const id of row)groups.push({id});
+      });
+    }else if(pic&&!groups.length){
       for(const [i,p] of [pic,pic.b].entries())if(p){
         if(i)groups.push({ch:'和'});
         for(let k=0;k<(p.n??1);k++)groups.push({id:p.assetId});
@@ -98,14 +104,15 @@ window.StemLayout = (() => {
       const tw=Math.max(...lines.map(width)),th=lines.length*lh;
       let rows=[],d=0,gap=0,bg=0;
       const count=groups.filter(g=>g.id).length;
-      const rowWidth=row=>row.reduce((s,g,i)=>s+(g.id?d:Math.max(36,c.measureText(g.ch).width)+40)+(i?gap:0),0);
+      const itemWidth=g=>g.separator?32:g.id?d:Math.max(36,c.measureText(g.ch).width)+40;
+      const rowWidth=row=>row.reduce((s,g,i)=>s+itemWidth(g)+(i?gap:0),0);
       if(groups.length){
         font(36);bg=16;gap=seq?10:16;
         const desired=seq?72:count===1?144:count<=4?112:count<=6?96:80;
         rows=[groups];d=Math.min(desired,Math.max(32,h-th-bg));
         if(rowWidth(groups)>w)gap=seq?8:12;
         while(d>64&&rowWidth(groups)>w)d--;
-        if(rowWidth(groups)>w&&pic&&!pic.b&&!seq&&lines.length===1){
+        if(rowWidth(groups)>w&&pic&&!pic.groups&&!pic.b&&!seq&&lines.length===1){
           const half=Math.ceil(count/2);rows=[groups.slice(0,half),groups.slice(half)];d=Math.min(d,(h-th-bg-8)/2);
         }
         while(d>32&&rows.some(row=>rowWidth(row)>w))d--;
@@ -116,8 +123,9 @@ window.StemLayout = (() => {
       c.save();c.translate(w/2,h/2);c.scale(scale,scale);
       let y=-total/2+(first?th+bg:0);font(36);
       for(const row of rows){let x=-rowWidth(row)/2;for(const g of row){
-        const size=g.id?d:Math.max(36,c.measureText(g.ch).width)+40;
-        draw(g.id,g.ch,x+size/2,y+d/2,d);x+=size+gap;
+        const size=itemWidth(g);
+        if(!g.separator)draw(g.id,g.ch,x+size/2,y+d/2,d);
+        x+=size+gap;
       }y+=d+8;}
       font(size);y=-total/2+(first?0:rh+bg);
       lines.forEach((s,i)=>run(s,-(dialogue||lines.length>=3?tw:width(s))/2,y+(i+.5)*lh));c.restore();

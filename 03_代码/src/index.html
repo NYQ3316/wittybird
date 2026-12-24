@@ -116,6 +116,8 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
    宽度 176px = 与上方分数卡（172px）等宽对齐；内容盒 = 176-边8-内边8 = 160px，
    34px 字号下 4 个汉字 136px 能单行放下，所以"默认显示 4 个字"不用缩字号 */
 .block{position:absolute;width:176px;height:110px;transform:translateX(-50%);border-radius:14px;background:#fff;border:4px solid #378add;box-shadow:0 8px 0 #185fa5;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:#042c53;overflow:hidden;overflow-wrap:normal;word-break:normal;white-space:pre-wrap;text-align:center;line-height:1.12;padding:4px;box-sizing:border-box}
+#stage .optionGroup{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;gap:1%}
+#stage .optionGroup .groupIcon{flex:1 1 0;width:0;min-width:0;height:100%;object-fit:contain}
 .block > .optionImage{display:block;width:94px;height:94px;object-fit:contain}
 .block.with-option-image > .optionImage{width:48px;height:72px;flex:none;margin-right:4px}
 .block.with-option-image > .optionText{min-width:0;overflow:hidden;max-height:100%}
@@ -471,7 +473,7 @@ body.touch.portrait #rotateHint{display:flex}
 </div>
 
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
-<script src="./ui/stem-layout.js?v=1.174"></script>
+<script src="./ui/stem-layout.js?v=1.181"></script>
 <script src="./ui/review-store.js?v=1"></script>
 <script src="./assets/ui/lobby-v11/assembly.js?v=1.156"></script>
 <script src="./ui/lake-lobby.js?v=1.179"></script>
@@ -1754,7 +1756,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.180',         // 组队首帧切换、共享角色动作与撞齐收题
+  VERSION: '1.181',         // 图形题分组与有序多图选项
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2025,6 +2027,20 @@ const {questions: BANK, images: BANK_IMAGES} = (() => {
 window.reviewQuestionBank = BANK;
 window.reviewQuestionImages = BANK_IMAGES;
 
+// 多图是一个完整答案；任一素材缺失时整组退回原文，不能少显示一个图形。
+function makeOptionGroup(ids,value){
+  const items=ids.map(id=>makeBankImage(id,'groupIcon'));
+  if(!items.length||items.some(im=>!im))return null;
+  const row=document.createElement('span');row.className='optionGroup';
+  row.setAttribute('aria-label',value);
+  const fallback=()=>{
+    if(!row.isConnected||!row.classList.contains('optionGroup'))return;
+    const w=row.clientWidth,h=row.clientHeight;
+    row.replaceChildren();row.className='optionText';fitBlockText(row,value,w,h);
+  };
+  for(const im of items){im.addEventListener('error',fallback,{once:true});row.appendChild(im);}
+  return row;
+}
 function makeBankImage(assetId, className, alt = '') {
   const src = BANK_IMAGES.get(assetId);
   if (!src) return null;
@@ -2819,7 +2835,7 @@ const Lobby = {
   prepareArena() {
     // 保留准备画面，预取期间不抢焦点、不开始对局。
     const frame=document.createElement('iframe');
-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.180';
+    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.181';
     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
     frame.tabIndex=-1;
     this.screen.appendChild(frame);
@@ -3015,7 +3031,7 @@ const Wonder = (() => {
       } else el.classList.add('wonder-image');
       content.append(...el.childNodes);el.append(content);el.classList.add('wonder-ready');
       mounted.set(el,{image:imageOnly,content,face});
-      if (!imageOnly) {
+      if (!imageOnly && !content.querySelector('.optionGroup')) {
         let text=content.querySelector('.optionText');
         if (!text) { text=document.createElement('span'); text.className='optionText'; for(const n of [...content.childNodes]) if(n.nodeType===Node.TEXT_NODE)n.remove(); content.append(text); }
         const available=content.clientWidth-(content.querySelector('.optionImage')?52:0);
@@ -3134,8 +3150,8 @@ const Wonder = (() => {
     const bounds=content.getBoundingClientRect();
     if(!bounds.width||!bounds.height)return sheet;
     const sx=face.w/bounds.width,sy=face.h/bounds.height;
-    const img=content.querySelector('.optionImage');
-    if(img?.naturalWidth){
+    for(const img of content.querySelectorAll('.optionImage,.groupIcon')){
+      if(!img.naturalWidth)continue;
       const rect=img.getBoundingClientRect(),w=rect.width*sx,h=rect.height*sy;
       const scale=Math.min(w/img.naturalWidth,h/img.naturalHeight),iw=img.naturalWidth*scale,ih=img.naturalHeight*scale;
       ctx.drawImage(img,(rect.left-bounds.left)*sx+(w-iw)/2,(rect.top-bounds.top)*sy+(h-ih)/2,iw,ih);
@@ -4053,17 +4069,18 @@ const Game = {
       // 本轮统一的框尺寸（P 个方块永远一样大）
       el.style.width = bsize.w + 'px';
       el.style.height = bsize.h + 'px';
-      const img = makeBankImage(assetId, 'optionImage', imageOnly ? '图片选项' : '');
+      const group=Array.isArray(assetId)?makeOptionGroup(assetId,val):null;
+      const img = group || makeBankImage(assetId, 'optionImage', imageOnly ? '图片选项' : '');
       if (img) el.appendChild(img);
       // fitBlockText 需要先入 DOM，以测量真实的文字换行。
       blocksEl.appendChild(el);
-      if (!imageOnly && img) {
+      if (!imageOnly && !group && img) {
         el.classList.add('with-option-image');
         const text = document.createElement('span');
         text.className = 'optionText';
         el.appendChild(text);
         fitBlockText(text, val, bsize.w - 52, bsize.h);
-      } else if (!imageOnly) {
+      } else if (!imageOnly && !group) {
         fitBlockText(el, val, bsize.w, bsize.h);
       }
       this.blocks.push({el, isCorrect, val, cleared:false});

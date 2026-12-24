@@ -1,0 +1,578 @@
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index f0f555fda19488b3ac2f89362433955bd9b83a39..c6fdd3d333bd1cbe9dac6bb2489689088f35b09d 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -116,6 +116,8 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，
+    宽度 176px = 与上方分数卡（172px）等宽对齐；内容盒 = 176-边8-内边8 = 160px，
+    34px 字号下 4 个汉字 136px 能单行放下，所以"默认显示 4 个字"不用缩字号 */
+ .block{position:absolute;width:176px;height:110px;transform:translateX(-50%);border-radius:14px;background:#fff;border:4px solid #378add;box-shadow:0 8px 0 #185fa5;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:#042c53;overflow:hidden;overflow-wrap:normal;word-break:normal;white-space:pre-wrap;text-align:center;line-height:1.12;padding:4px;box-sizing:border-box}
++#stage .optionGroup{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;gap:1%}
++#stage .optionGroup .groupIcon{flex:1 1 0;width:0;min-width:0;height:100%;object-fit:contain}
+ .block > .optionImage{display:block;width:94px;height:94px;object-fit:contain}
+ .block.with-option-image > .optionImage{width:48px;height:72px;flex:none;margin-right:4px}
+ .block.with-option-image > .optionText{min-width:0;overflow:hidden;max-height:100%}
+@@ -471,7 +473,7 @@ body.touch.portrait #rotateHint{display:flex}
+ </div>
+ 
+ <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
+-<script src="./ui/stem-layout.js?v=1.174"></script>
++<script src="./ui/stem-layout.js?v=1.181"></script>
+ <script src="./ui/review-store.js?v=1"></script>
+ <script src="./assets/ui/lobby-v11/assembly.js?v=1.156"></script>
+ <script src="./ui/lake-lobby.js?v=1.179"></script>
+@@ -1754,7 +1756,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.180',         // 组队首帧切换、共享角色动作与撞齐收题
++  VERSION: '1.181',         // 图形题分组与有序多图选项
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -2025,6 +2027,20 @@ const {questions: BANK, images: BANK_IMAGES} = (() => {
+ window.reviewQuestionBank = BANK;
+ window.reviewQuestionImages = BANK_IMAGES;
+ 
++// 多图是一个完整答案；任一素材缺失时整组退回原文，不能少显示一个图形。
++function makeOptionGroup(ids,value){
++  const items=ids.map(id=>makeBankImage(id,'groupIcon'));
++  if(!items.length||items.some(im=>!im))return null;
++  const row=document.createElement('span');row.className='optionGroup';
++  row.setAttribute('aria-label',value);
++  const fallback=()=>{
++    if(!row.isConnected||!row.classList.contains('optionGroup'))return;
++    const w=row.clientWidth,h=row.clientHeight;
++    row.replaceChildren();row.className='optionText';fitBlockText(row,value,w,h);
++  };
++  for(const im of items){im.addEventListener('error',fallback,{once:true});row.appendChild(im);}
++  return row;
++}
+ function makeBankImage(assetId, className, alt = '') {
+   const src = BANK_IMAGES.get(assetId);
+   if (!src) return null;
+@@ -2819,7 +2835,7 @@ const Lobby = {
+   prepareArena() {
+     // 保留准备画面，预取期间不抢焦点、不开始对局。
+     const frame=document.createElement('iframe');
+-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.180';
++    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.181';
+     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
+     frame.tabIndex=-1;
+     this.screen.appendChild(frame);
+@@ -3015,7 +3031,7 @@ const Wonder = (() => {
+       } else el.classList.add('wonder-image');
+       content.append(...el.childNodes);el.append(content);el.classList.add('wonder-ready');
+       mounted.set(el,{image:imageOnly,content,face});
+-      if (!imageOnly) {
++      if (!imageOnly && !content.querySelector('.optionGroup')) {
+         let text=content.querySelector('.optionText');
+         if (!text) { text=document.createElement('span'); text.className='optionText'; for(const n of [...content.childNodes]) if(n.nodeType===Node.TEXT_NODE)n.remove(); content.append(text); }
+         const available=content.clientWidth-(content.querySelector('.optionImage')?52:0);
+@@ -3134,8 +3150,8 @@ const Wonder = (() => {
+     const bounds=content.getBoundingClientRect();
+     if(!bounds.width||!bounds.height)return sheet;
+     const sx=face.w/bounds.width,sy=face.h/bounds.height;
+-    const img=content.querySelector('.optionImage');
+-    if(img?.naturalWidth){
++    for(const img of content.querySelectorAll('.optionImage,.groupIcon')){
++      if(!img.naturalWidth)continue;
+       const rect=img.getBoundingClientRect(),w=rect.width*sx,h=rect.height*sy;
+       const scale=Math.min(w/img.naturalWidth,h/img.naturalHeight),iw=img.naturalWidth*scale,ih=img.naturalHeight*scale;
+       ctx.drawImage(img,(rect.left-bounds.left)*sx+(w-iw)/2,(rect.top-bounds.top)*sy+(h-ih)/2,iw,ih);
+@@ -4053,17 +4069,18 @@ const Game = {
+       // 本轮统一的框尺寸（P 个方块永远一样大）
+       el.style.width = bsize.w + 'px';
+       el.style.height = bsize.h + 'px';
+-      const img = makeBankImage(assetId, 'optionImage', imageOnly ? '图片选项' : '');
++      const group=Array.isArray(assetId)?makeOptionGroup(assetId,val):null;
++      const img = group || makeBankImage(assetId, 'optionImage', imageOnly ? '图片选项' : '');
+       if (img) el.appendChild(img);
+       // fitBlockText 需要先入 DOM，以测量真实的文字换行。
+       blocksEl.appendChild(el);
+-      if (!imageOnly && img) {
++      if (!imageOnly && !group && img) {
+         el.classList.add('with-option-image');
+         const text = document.createElement('span');
+         text.className = 'optionText';
+         el.appendChild(text);
+         fitBlockText(text, val, bsize.w - 52, bsize.h);
+-      } else if (!imageOnly) {
++      } else if (!imageOnly && !group) {
+         fitBlockText(el, val, bsize.w, bsize.h);
+       }
+       this.blocks.push({el, isCorrect, val, cleared:false});
+diff --git "a/03_\344\273\243\347\240\201/src/ui/stem-layout.js" "b/03_\344\273\243\347\240\201/src/ui/stem-layout.js"
+index 7c0954f39875f9473ac98aa5223c63348043ec78..742fbe67436345fd257be4f66dd6b8a809af8633 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/stem-layout.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/stem-layout.js"
+@@ -25,7 +25,13 @@ window.StemLayout = (() => {
+       seq=m[1].replace(/\s/g,'');text=m[3];
+       for(const ch of seq+m[2].trim())groups.push({id:symbol(ch),ch});
+     }
+-    if(pic&&!groups.length){
++    if(pic?.groups && !groups.length){
++      // 同组连续，组间留白，不用“和”改变位置题的含义。
++      pic.groups.forEach((row,i)=>{
++        if(i)groups.push({separator:true});
++        for(const id of row)groups.push({id});
++      });
++    }else if(pic&&!groups.length){
+       for(const [i,p] of [pic,pic.b].entries())if(p){
+         if(i)groups.push({ch:'和'});
+         for(let k=0;k<(p.n??1);k++)groups.push({id:p.assetId});
+@@ -98,14 +104,15 @@ window.StemLayout = (() => {
+       const tw=Math.max(...lines.map(width)),th=lines.length*lh;
+       let rows=[],d=0,gap=0,bg=0;
+       const count=groups.filter(g=>g.id).length;
+-      const rowWidth=row=>row.reduce((s,g,i)=>s+(g.id?d:Math.max(36,c.measureText(g.ch).width)+40)+(i?gap:0),0);
++      const itemWidth=g=>g.separator?32:g.id?d:Math.max(36,c.measureText(g.ch).width)+40;
++      const rowWidth=row=>row.reduce((s,g,i)=>s+itemWidth(g)+(i?gap:0),0);
+       if(groups.length){
+         font(36);bg=16;gap=seq?10:16;
+         const desired=seq?72:count===1?144:count<=4?112:count<=6?96:80;
+         rows=[groups];d=Math.min(desired,Math.max(32,h-th-bg));
+         if(rowWidth(groups)>w)gap=seq?8:12;
+         while(d>64&&rowWidth(groups)>w)d--;
+-        if(rowWidth(groups)>w&&pic&&!pic.b&&!seq&&lines.length===1){
++        if(rowWidth(groups)>w&&pic&&!pic.groups&&!pic.b&&!seq&&lines.length===1){
+           const half=Math.ceil(count/2);rows=[groups.slice(0,half),groups.slice(half)];d=Math.min(d,(h-th-bg-8)/2);
+         }
+         while(d>32&&rows.some(row=>rowWidth(row)>w))d--;
+@@ -116,8 +123,9 @@ window.StemLayout = (() => {
+       c.save();c.translate(w/2,h/2);c.scale(scale,scale);
+       let y=-total/2+(first?th+bg:0);font(36);
+       for(const row of rows){let x=-rowWidth(row)/2;for(const g of row){
+-        const size=g.id?d:Math.max(36,c.measureText(g.ch).width)+40;
+-        draw(g.id,g.ch,x+size/2,y+d/2,d);x+=size+gap;
++        const size=itemWidth(g);
++        if(!g.separator)draw(g.id,g.ch,x+size/2,y+d/2,d);
++        x+=size+gap;
+       }y+=d+8;}
+       font(size);y=-total/2+(first?0:rh+bg);
+       lines.forEach((s,i)=>run(s,-(dialogue||lines.length>=3?tw:width(s))/2,y+(i+.5)*lh));c.restore();
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.json" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.json"
+index c774de6e0775f874488f74a2927be8941f7fa639..3794f6a131de147f1eefce2803a90fbc7411cdf6 100644
+--- "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.json"
++++ "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.json"
+@@ -1,6 +1,6 @@
+ {
+  "schemaVersion": 1,
+- "bankVersion": "2026-12-24.3",
++ "bankVersion": "2026-12-24.4",
+  "questions": [
+   {
+    "id": 101001001,
+@@ -14510,12 +14510,17 @@
+    ],
+    "difficulty": "medium",
+    "pic": {
+-    "assetId": "shared-circle-green",
+-    "n": 4,
+-    "b": {
+-     "assetId": "shared-square-blue",
+-     "n": 2
+-    }
++    "groups": [
++     [
++      "shared-square-blue",
++      "shared-square-blue",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-orange"
++     ]
++    ]
+    }
+   },
+   {
+@@ -14536,12 +14541,17 @@
+    ],
+    "difficulty": "medium",
+    "pic": {
+-    "assetId": "shared-circle-green",
+-    "n": 2,
+-    "b": {
+-     "assetId": "shared-triangle-purple",
+-     "n": 3
+-    }
++    "groups": [
++     [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-triangle-purple",
++      "shared-triangle-purple",
++      "shared-square-blue",
++      "shared-square-blue"
++     ]
++    ]
+    }
+   },
+   {
+@@ -14736,12 +14746,16 @@
+    ],
+    "difficulty": "easy",
+    "pic": {
+-    "assetId": "shared-square-blue",
+-    "n": 1,
+-    "b": {
+-     "assetId": "shared-circle-green",
+-     "n": 3
+-    }
++    "groups": [
++     [
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-circle-green",
++      "shared-square-blue"
++     ]
++    ]
+    }
+   },
+   {
+@@ -14784,12 +14798,20 @@
+    ],
+    "difficulty": "medium",
+    "pic": {
+-    "assetId": "shared-square-blue",
+-    "n": 4,
+-    "b": {
+-     "assetId": "shared-circle-green",
+-     "n": 3
+-    }
++    "groups": [
++     [
++      "shared-circle-orange",
++      "shared-triangle-purple",
++      "shared-triangle-purple",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-square-blue",
++      "shared-square-blue",
++      "shared-square-blue",
++      "shared-square-blue"
++     ]
++    ]
+    }
+   },
+   {
+@@ -15298,12 +15320,21 @@
+    ],
+    "difficulty": "hard",
+    "pic": {
+-    "assetId": "shared-square-blue",
+-    "n": 3,
+-    "b": {
+-     "assetId": "shared-triangle-purple",
+-     "n": 2
+-    }
++    "groups": [
++     [
++      "shared-square-blue",
++      "shared-square-blue",
++      "shared-square-blue"
++     ],
++     [
++      "shared-triangle-purple",
++      "shared-triangle-purple"
++     ],
++     [
++      "shared-circle-green",
++      "shared-circle-orange"
++     ]
++    ]
+    }
+   },
+   {
+@@ -15443,8 +15474,17 @@
+    ],
+    "difficulty": "easy",
+    "pic": {
+-    "assetId": "shared-circle-green",
+-    "n": 3
++    "groups": [
++     [
++      "shared-circle-orange",
++      "shared-circle-orange",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-orange",
++      "shared-circle-orange"
++     ]
++    ]
+    }
+   },
+   {
+@@ -15539,10 +15579,10 @@
+    ],
+    "difficulty": "easy",
+    "pic": {
+-    "assetId": "shared-circle-green",
++    "assetId": "shared-circle-outline",
+     "n": 4,
+     "b": {
+-     "assetId": "shared-circle-orange",
++     "assetId": "shared-circle-solid",
+      "n": 6
+     }
+    }
+@@ -15801,12 +15841,15 @@
+    ],
+    "difficulty": "medium",
+    "pic": {
+-    "assetId": "shared-circle-green",
+-    "n": 2,
+-    "b": {
+-     "assetId": "shared-square-blue",
+-     "n": 1
+-    }
++    "groups": [
++     [
++      "shared-triangle-purple",
++      "shared-circle-green",
++      "shared-square-blue",
++      "shared-circle-green",
++      "shared-triangle-purple"
++     ]
++    ]
+    }
+   },
+   {
+@@ -36400,8 +36443,24 @@
+    ],
+    "difficulty": null,
+    "pic": {
+-    "assetId": "shared-circle-green",
+-    "n": 8
++    "groups": [
++     [
++      "shared-circle-green",
++      "shared-circle-green"
++     ],
++     [
++      "shared-circle-green",
++      "shared-circle-green"
++     ],
++     [
++      "shared-circle-green",
++      "shared-circle-green"
++     ],
++     [
++      "shared-circle-green",
++      "shared-circle-green"
++     ]
++    ]
+    }
+   },
+   {
+@@ -37787,12 +37846,28 @@
+    ],
+    "difficulty": null,
+    "pic": {
+-    "assetId": "shared-star-red",
+-    "n": 3,
+-    "b": {
+-     "assetId": "shared-star-red",
+-     "n": 3
+-    }
++    "groups": [
++     [
++      "shared-star-red",
++      "shared-star-red",
++      "shared-star-red"
++     ],
++     [
++      "shared-star-red",
++      "shared-star-red",
++      "shared-star-red"
++     ],
++     [
++      "shared-star-red",
++      "shared-star-red",
++      "shared-star-red"
++     ],
++     [
++      "shared-star-red",
++      "shared-star-red",
++      "shared-star-red"
++     ]
++    ]
+    }
+   },
+   {
+@@ -37839,8 +37914,20 @@
+    ],
+    "difficulty": null,
+    "pic": {
+-    "assetId": "shared-triangle-purple",
+-    "n": 6
++    "groups": [
++     [
++      "shared-triangle-purple",
++      "shared-triangle-purple"
++     ],
++     [
++      "shared-triangle-purple",
++      "shared-triangle-purple"
++     ],
++     [
++      "shared-triangle-purple",
++      "shared-triangle-purple"
++     ]
++    ]
+    }
+   },
+   {
+@@ -37887,12 +37974,24 @@
+    ],
+    "difficulty": null,
+    "pic": {
+-    "assetId": "shared-circle-orange",
+-    "n": 2,
+-    "b": {
+-     "assetId": "shared-circle-orange",
+-     "n": 2
+-    }
++    "groups": [
++     [
++      "shared-circle-orange",
++      "shared-circle-orange"
++     ],
++     [
++      "shared-circle-orange",
++      "shared-circle-orange"
++     ],
++     [
++      "shared-circle-orange",
++      "shared-circle-orange"
++     ],
++     [
++      "shared-circle-orange",
++      "shared-circle-orange"
++     ]
++    ]
+    }
+   },
+   {
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.schema.json" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.schema.json"
+index 1b14a49820f498e035e370ccc22417b0262d75c1..1331f77cf62576b522a87e24c3ce33e30b01ce10 100644
+--- "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.schema.json"
++++ "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.schema.json"
+@@ -24,12 +24,28 @@
+       }
+     },
+     "pic": {
+-      "$ref": "#/$defs/picGroup",
+-      "type": "object",
+-      "unevaluatedProperties": false,
+-      "properties": {
+-        "b": { "type": "object", "$ref": "#/$defs/picGroup", "unevaluatedProperties": false }
+-      }
++      "oneOf": [
++        {
++          "$ref": "#/$defs/picGroup",
++          "type": "object",
++          "unevaluatedProperties": false,
++          "properties": {
++            "b": { "type": "object", "$ref": "#/$defs/picGroup", "unevaluatedProperties": false }
++          }
++        },
++        {
++          "type": "object",
++          "additionalProperties": false,
++          "required": ["groups"],
++          "properties": {
++            "groups": {
++              "description": "外层保留分组边界，内层按从左到右的顺序逐图列出，允许重复。",
++              "type": "array", "minItems": 1, "maxItems": 12,
++              "items": { "type": "array", "minItems": 1, "maxItems": 12, "items": { "$ref": "#/$defs/stemAssetId" } }
++            }
++          }
++        }
++      ]
+     },
+     "optionIndex": {
+       "type": "object",
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bank-build.test.mjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bank-build.test.mjs"
+index 6e7cd5e48358cdc2341b4cc9ab9ec908e95a3b2f..6d77305b9e31dbbaa63461f3d1398459a06bd621 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bank-build.test.mjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bank-build.test.mjs"
+@@ -119,6 +119,33 @@ await test('构建内容可逆，修订标记与摘要同步，包含真实 PNG/
+   assert.doesNotMatch(JSON.stringify(checked.summary), /<测试>|图片题答案|"stem":\s*"/);
+ });
+ 
++await test('题干有序多图保留组界和顺序，逐图统计重复引用，单组可达 12 图', async t => {
++  const f = await fixture(t);
++  const groups = [['shared-sky', 'stem-leaf', 'shared-sky'], ['stem-leaf'], ['shared-sky'], ['stem-leaf']];
++  f.bank.questions[1].pic = { groups };
++  f.bank.questions[3].pic = { groups: [Array(12).fill('stem-leaf')] };
++  const checked = await f.run();
++  const html = renderGameHtml(template, checked);
++  const payload = JSON.parse(/<script id="wittybirdBank" type="application\/json">([^<]*)<\/script>/.exec(html)[1]);
++  assert.deepEqual(payload.questions, f.bank.questions);
++  const uses = id => checked.summary.images.find(image => image.id === id).uses;
++  assert.equal(uses('shared-sky').stem, 3);
++  assert.equal(uses('stem-leaf').stem, 16); // 1 张直接题干图、3 张分组图、12 张同组图
++  groups[3].push('shared-none');
++  await assert.rejects(f.run(), /pic\.groups\[3\]\[1\] 引用未登记题图 shared-none/);
++});
++
++await test('题干图拒绝空组、扁平数组、超长组、错误图片类别及混用旧格式', async t => {
++  const f = await fixture(t);
++  const q = f.bank.questions[1];
++  for (const groups of [[], [[]], ['stem-leaf'], [Array(13).fill('stem-leaf')], [['option-cat']]]) {
++    q.pic = { groups };
++    await assert.rejects(f.run(), /Schema 校验失败/);
++  }
++  q.pic = { groups: [['stem-leaf']], assetId: 'shared-sky', n: 1 };
++  await assert.rejects(f.run(), /Schema 校验失败/);
++});
++
+ await test('修订与索引行序无关，且随原始题库字节、图片名和图片字节变化', async t => {
+   const f = await fixture(t);
+   const baseline = (await f.run()).summary.revision;
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index c7699f8d700a35de82ead9d99b3490ee09e93dd4..48444c7354f834cbd07a518708a4e59eb4caaf55 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -606,6 +606,18 @@ test('等待截止由帧更新触发，暂停期间局内时间冻结',()=>{
+   wall=16000;g.update(g.gameNow());assert.equal(g.state,'SETTLE');
+ });
+ 
++test('有序图组保留重复图、分组边界与缺图回退',()=>{
++  const context={window:{},BANK_IMAGES:new Map([['a','green'],['b','purple']]),document:{createElement:()=>({children:[],setAttribute(){},addEventListener(){},appendChild(im){this.children.push(im)}})}};
++  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/stem-layout.js'),'utf8'),context);
++  const groups=[['a','b','a'],['b','a']];
++  const parsed=context.window.StemLayout.parse({stem:'图中有几个？',pic:{groups}});
++  assert.deepEqual(Array.from(parsed.groups,x=>x.separator?'|':x.id),['a','b','a','|','b','a']);
++  const make=vm.runInNewContext(source.slice(source.indexOf('function makeOptionGroup('),source.indexOf('// 洗牌（Fisher-Yates）',source.indexOf('function makeOptionGroup(')))+';makeOptionGroup',context);
++  assert.deepEqual(make(groups.flat(),'交替').children.map(im=>im.src),['green','purple','green','purple','green']);
++  assert.equal(make(Array(12).fill('a'),'十二').children.length,12);
++  assert.equal(make(['a','missing'],'兜底'),null);
++});
++
+ test('空跳达到原型箱体中线并在落地后提示',()=>{
+   let now=1000;const nodes=()=>({style:{},dataset:{},append(){},setAttribute(){},querySelector(){return nodes();},set innerHTML(v){},set textContent(v){}});
+   const context={window:{},document:{createElement:nodes},performance:{now:()=>now},Math};
+diff --git "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/stage-game-bank.mjs" "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/stage-game-bank.mjs"
+index 56c9a3f7f4eafe6570ea2739eb2955552a175618..de360aac15921e2fe8ab19dddb0c7110838be194 100644
+--- "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/stage-game-bank.mjs"
++++ "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/stage-game-bank.mjs"
+@@ -142,7 +142,11 @@ function questionSemantics(bank, entries) {
+       uses.get(id)[role]++;
+     };
+     if (q.stemImage) reference(q.stemImage, 'stemImage', 'stem');
+-    if (q.pic) {
++    if (q.pic?.groups) {
++      for (const [i, group] of q.pic.groups.entries()) {
++        for (const [j, id] of group.entries()) reference(id, `pic.groups[${i}][${j}]`, 'stem');
++      }
++    } else if (q.pic) {
+       reference(q.pic.assetId, 'pic.assetId', 'stem');
+       if (q.pic.b) reference(q.pic.b.assetId, 'pic.b.assetId', 'stem');
+     }

@@ -606,6 +606,18 @@ test('等待截止由帧更新触发，暂停期间局内时间冻结',()=>{
   wall=16000;g.update(g.gameNow());assert.equal(g.state,'SETTLE');
 });
 
+test('有序图组保留重复图、分组边界与缺图回退',()=>{
+  const context={window:{},BANK_IMAGES:new Map([['a','green'],['b','purple']]),document:{createElement:()=>({children:[],setAttribute(){},addEventListener(){},appendChild(im){this.children.push(im)}})}};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/stem-layout.js'),'utf8'),context);
+  const groups=[['a','b','a'],['b','a']];
+  const parsed=context.window.StemLayout.parse({stem:'图中有几个？',pic:{groups}});
+  assert.deepEqual(Array.from(parsed.groups,x=>x.separator?'|':x.id),['a','b','a','|','b','a']);
+  const make=vm.runInNewContext(source.slice(source.indexOf('function makeOptionGroup('),source.indexOf('// 洗牌（Fisher-Yates）',source.indexOf('function makeOptionGroup(')))+';makeOptionGroup',context);
+  assert.deepEqual(make(groups.flat(),'交替').children.map(im=>im.src),['green','purple','green','purple','green']);
+  assert.equal(make(Array(12).fill('a'),'十二').children.length,12);
+  assert.equal(make(['a','missing'],'兜底'),null);
+});
+
 test('空跳达到原型箱体中线并在落地后提示',()=>{
   let now=1000;const nodes=()=>({style:{},dataset:{},append(){},setAttribute(){},querySelector(){return nodes();},set innerHTML(v){},set textContent(v){}});
   const context={window:{},document:{createElement:nodes},performance:{now:()=>now},Math};

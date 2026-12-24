@@ -24,12 +24,28 @@
       }
     },
     "pic": {
-      "$ref": "#/$defs/picGroup",
-      "type": "object",
-      "unevaluatedProperties": false,
-      "properties": {
-        "b": { "type": "object", "$ref": "#/$defs/picGroup", "unevaluatedProperties": false }
-      }
+      "oneOf": [
+        {
+          "$ref": "#/$defs/picGroup",
+          "type": "object",
+          "unevaluatedProperties": false,
+          "properties": {
+            "b": { "type": "object", "$ref": "#/$defs/picGroup", "unevaluatedProperties": false }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["groups"],
+          "properties": {
+            "groups": {
+              "description": "外层保留分组边界，内层按从左到右的顺序逐图列出，允许重复。",
+              "type": "array", "minItems": 1, "maxItems": 12,
+              "items": { "type": "array", "minItems": 1, "maxItems": 12, "items": { "$ref": "#/$defs/stemAssetId" } }
+            }
+          }
+        }
+      ]
     },
     "optionIndex": {
       "type": "object",

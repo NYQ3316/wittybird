@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-24.3",
+ "bankVersion": "2026-12-24.4",
  "questions": [
   {
    "id": 101001001,
@@ -14510,12 +14510,17 @@
    ],
    "difficulty": "medium",
    "pic": {
-    "assetId": "shared-circle-green",
-    "n": 4,
-    "b": {
-     "assetId": "shared-square-blue",
-     "n": 2
-    }
+    "groups": [
+     [
+      "shared-square-blue",
+      "shared-square-blue",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-orange"
+     ]
+    ]
    }
   },
   {
@@ -14536,12 +14541,17 @@
    ],
    "difficulty": "medium",
    "pic": {
-    "assetId": "shared-circle-green",
-    "n": 2,
-    "b": {
-     "assetId": "shared-triangle-purple",
-     "n": 3
-    }
+    "groups": [
+     [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-triangle-purple",
+      "shared-triangle-purple",
+      "shared-square-blue",
+      "shared-square-blue"
+     ]
+    ]
    }
   },
   {
@@ -14736,12 +14746,16 @@
    ],
    "difficulty": "easy",
    "pic": {
-    "assetId": "shared-square-blue",
-    "n": 1,
-    "b": {
-     "assetId": "shared-circle-green",
-     "n": 3
-    }
+    "groups": [
+     [
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-circle-green",
+      "shared-square-blue"
+     ]
+    ]
    }
   },
   {
@@ -14784,12 +14798,20 @@
    ],
    "difficulty": "medium",
    "pic": {
-    "assetId": "shared-square-blue",
-    "n": 4,
-    "b": {
-     "assetId": "shared-circle-green",
-     "n": 3
-    }
+    "groups": [
+     [
+      "shared-circle-orange",
+      "shared-triangle-purple",
+      "shared-triangle-purple",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-square-blue",
+      "shared-square-blue",
+      "shared-square-blue",
+      "shared-square-blue"
+     ]
+    ]
    }
   },
   {
@@ -15298,12 +15320,21 @@
    ],
    "difficulty": "hard",
    "pic": {
-    "assetId": "shared-square-blue",
-    "n": 3,
-    "b": {
-     "assetId": "shared-triangle-purple",
-     "n": 2
-    }
+    "groups": [
+     [
+      "shared-square-blue",
+      "shared-square-blue",
+      "shared-square-blue"
+     ],
+     [
+      "shared-triangle-purple",
+      "shared-triangle-purple"
+     ],
+     [
+      "shared-circle-green",
+      "shared-circle-orange"
+     ]
+    ]
    }
   },
   {
@@ -15443,8 +15474,17 @@
    ],
    "difficulty": "easy",
    "pic": {
-    "assetId": "shared-circle-green",
-    "n": 3
+    "groups": [
+     [
+      "shared-circle-orange",
+      "shared-circle-orange",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-orange",
+      "shared-circle-orange"
+     ]
+    ]
    }
   },
   {
@@ -15539,10 +15579,10 @@
    ],
    "difficulty": "easy",
    "pic": {
-    "assetId": "shared-circle-green",
+    "assetId": "shared-circle-outline",
     "n": 4,
     "b": {
-     "assetId": "shared-circle-orange",
+     "assetId": "shared-circle-solid",
      "n": 6
     }
    }
@@ -15801,12 +15841,15 @@
    ],
    "difficulty": "medium",
    "pic": {
-    "assetId": "shared-circle-green",
-    "n": 2,
-    "b": {
-     "assetId": "shared-square-blue",
-     "n": 1
-    }
+    "groups": [
+     [
+      "shared-triangle-purple",
+      "shared-circle-green",
+      "shared-square-blue",
+      "shared-circle-green",
+      "shared-triangle-purple"
+     ]
+    ]
    }
   },
   {
@@ -36400,8 +36443,24 @@
    ],
    "difficulty": null,
    "pic": {
-    "assetId": "shared-circle-green",
-    "n": 8
+    "groups": [
+     [
+      "shared-circle-green",
+      "shared-circle-green"
+     ],
+     [
+      "shared-circle-green",
+      "shared-circle-green"
+     ],
+     [
+      "shared-circle-green",
+      "shared-circle-green"
+     ],
+     [
+      "shared-circle-green",
+      "shared-circle-green"
+     ]
+    ]
    }
   },
   {
@@ -37787,12 +37846,28 @@
    ],
    "difficulty": null,
    "pic": {
-    "assetId": "shared-star-red",
-    "n": 3,
-    "b": {
-     "assetId": "shared-star-red",
-     "n": 3
-    }
+    "groups": [
+     [
+      "shared-star-red",
+      "shared-star-red",
+      "shared-star-red"
+     ],
+     [
+      "shared-star-red",
+      "shared-star-red",
+      "shared-star-red"
+     ],
+     [
+      "shared-star-red",
+      "shared-star-red",
+      "shared-star-red"
+     ],
+     [
+      "shared-star-red",
+      "shared-star-red",
+      "shared-star-red"
+     ]
+    ]
    }
   },
   {
@@ -37839,8 +37914,20 @@
    ],
    "difficulty": null,
    "pic": {
-    "assetId": "shared-triangle-purple",
-    "n": 6
+    "groups": [
+     [
+      "shared-triangle-purple",
+      "shared-triangle-purple"
+     ],
+     [
+      "shared-triangle-purple",
+      "shared-triangle-purple"
+     ],
+     [
+      "shared-triangle-purple",
+      "shared-triangle-purple"
+     ]
+    ]
    }
   },
   {
@@ -37887,12 +37974,24 @@
    ],
    "difficulty": null,
    "pic": {
-    "assetId": "shared-circle-orange",
-    "n": 2,
-    "b": {
-     "assetId": "shared-circle-orange",
-     "n": 2
-    }
+    "groups": [
+     [
+      "shared-circle-orange",
+      "shared-circle-orange"
+     ],
+     [
+      "shared-circle-orange",
+      "shared-circle-orange"
+     ],
+     [
+      "shared-circle-orange",
+      "shared-circle-orange"
+     ],
+     [
+      "shared-circle-orange",
+      "shared-circle-orange"
+     ]
+    ]
    }
   },
   {
