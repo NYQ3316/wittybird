@@ -122,7 +122,7 @@ test('组队语音按题号选择并在退出时停止', () => {
 });
 test('语音结束前可作答且七秒倒计时完整保留',()=>{
   const snippet=source.match(/function startReadCountdown\(\)\{[\s\S]*?\n\}/)[0];
-  let now=5000,starts=[];const r={n:25,inputs:[1000,null,3200,null]};
+  let now=5000,starts=[];const r={n:8,decisive:true,inputs:[1000,null,3200,null]};
   const ctx={phase:'read',paused:false,voiceDonePending:false,t:4000,last:4000,r,performance:{now:()=>now},startTimerAudio:x=>starts.push(x)};
   vm.runInNewContext(snippet+'\nthis.begin=startReadCountdown;',ctx);ctx.begin();
   assert.equal(ctx.t,0);assert.equal(ctx.last,5000);assert.deepEqual(Array.from(r.inputs),[-4000,null,-1800,null]);assert.deepEqual(starts,[true]);
@@ -165,8 +165,8 @@ test('四人对局初始化及重复输入限制', () => {
   assert.equal(rules.press(game, 0, 200), false);
   assert.ok(rules.settle(game)); assert.equal(rules.settle(game), null);
 });
-test('第25题未撞正确箱扣命', () => {
-  const game = rules.create(bank, 3, () => .2); game.n = 24;
+test('第8题未撞正确箱扣命', () => {
+  const game = rules.create(bank, 3, () => .2); game.n = 7;
   const round = rules.prepare(game); round.options[0].correct = true;
   const result = rules.settle(game); assert.equal(result.damage[0].drop, 1); assert.equal(game.hp[0], 2);
 });
@@ -213,8 +213,8 @@ test('第二次救援需要三次答对并在下题恢复', () => {
   }
   const round=rules.prepare(game); assert.equal(round.revived[0],0); assert.equal(game.hp[0],1);
 });
-test('第24题未撞正确箱不伤', () => {
-  const game=rules.create(bank,3,()=>.2); game.n=23;
+test('第7题未撞正确箱不伤', () => {
+  const game=rules.create(bank,3,()=>.2); game.n=6;
   const round=rules.prepare(game); round.options[0].correct=true;
   const result=rules.settle(game); assert.equal(result.damage[0].drop,0); assert.equal(game.hp[0],3);
 });
@@ -357,4 +357,63 @@ test('昼夜资源映射完整，复用月亮，缺图时保留最近有效画�
   paint(dest,0,'fallback');paint(dest,2250,'fallback');
   assert.equal(composed.length,2);assert.equal(draws[1],draws[3]);
   paint(dest,13500,'fallback');assert.equal(composed.length,3);
+});
+
+const exact=(n,stem='题目')=>({...bank[0],stem,correct:bank[0].correct.slice(0,n),wrong:bank[0].wrong.slice(n)});
+function withHistory(questions,counts,random=0){
+  const g=rules.create(questions,3,()=>random);
+  counts.forEach((v,i)=>{g.players[i].opportunities=v;g.teams[i>>1].positions+=v;});
+  return g;
+}
+test('公平优先于避重，严格补偿涵盖所有可缩小差距的组合',()=>{
+  const g=withHistory([exact(0,'新题'),exact(2,'旧题')],[4,4,3,3]);
+  g.used.add('旧题');
+  assert.equal(rules.prepare(g).stem,'旧题');
+  assert.deepEqual(Array.from(g.teams,t=>t.positions),[8,8]);
+  const other=withHistory(bank,[4,4,3,3]);
+  rules.prepare(other);
+  assert.deepEqual(Array.from(other.teams,t=>t.positions),[8,7]);
+  const fresh=withHistory([exact(2,'旧题'),exact(2,'新题')],[4,4,3,3]);
+  fresh.used.add('旧题');assert.equal(rules.prepare(fresh).stem,'新题');
+});
+test('差距不能缩小时只选最小差距，平局按乘积权重覆盖九种组合',()=>{
+  const g=withHistory([exact(2)],[1,1,1,2],.999);
+  rules.prepare(g);assert.equal(Math.abs(g.teams[0].positions-g.teams[1].positions),1);
+  const histogram=Array(9).fill(0);
+  for(let i=0;i<324;i++){
+    const game=rules.create(bank,3,()=>(i+.5)/324);
+    rules.prepare(game);histogram[game.teams[0].positions*3+game.teams[1].positions]++;
+  }
+  assert.deepEqual(histogram,[25,40,25,40,64,40,25,40,25]);
+});
+test('倒地席获得唯一正确位置，隐藏且不扣命，复活后保留机会',()=>{
+  const g=withHistory([exact(1)],[0,1,1,1]);g.n=7;g.hp[0]=0;
+  const r=rules.prepare(g);
+  assert.equal(r.decisive,true);assert.equal(r.allOptions[0].correct,true);
+  assert.equal(r.options[0],null);assert.equal(r.options.some(o=>o?.correct),false);
+  assert.equal(rules.press(g,0,100),false);assert.equal(g.players[0].opportunities,1);
+  const ctx={};vm.runInNewContext(source.match(/function judge\(correctPos,accepted\)\{[^}]+\}/)[0],ctx);
+  ctx.CloseCue={judge:ctx.judge};vm.runInNewContext(source.match(/function kindOf\(round\)\{[^}]+\}/)[0],ctx);
+  assert.equal(ctx.kindOf(r),'none');
+  const result=rules.settle(g);assert.ok(result.damage.every(d=>d.drop===0));
+  g.teams[0].pending=0;const next=rules.prepare(g);
+  assert.ok(next.options[0]);assert.equal(g.players[0].opportunities,1+Number(next.options[0].correct));
+  assert.equal(rules.create(bank,3).players[0].opportunities,0);
+});
+test('无效选项不计数，不消耗救援，不将未进入的题计入机会',()=>{
+  const bad={...bank[0],correct:['甲',' 甲 ','乙'],wrong:['乙',' ','丙','丁']};
+  const g=rules.create([bad],3);g.hp[0]=0;g.teams[0].pending=0;
+  assert.equal(rules.prepare(g),null);assert.equal(g.n,0);assert.equal(g.used.size,0);
+  assert.equal(g.teams[0].pending,0);assert.equal(g.hp[0],0);
+  assert.ok(g.players.every(p=>p.opportunities===0));
+  const valid=rules.create([bad,exact(2)],3);
+  assert.equal(new Set(rules.prepare(valid).allOptions.map(o=>o.text)).size,4);
+  assert.equal(rules.prepare(valid),null);assert.equal(valid.n,1);
+});
+test('第七轮结算先检查终局，否则仅此轮进入决胜说明',()=>{
+  const ctx={R:rules,r:{n:6},g:{},change:p=>ctx.phase=p,next:()=>ctx.phase='slide'};
+  vm.runInNewContext(source.match(/function boundary37\(\)\{[\s\S]*?\n\}/)[0],ctx);
+  for(const [n,result,phase] of [[6,null,'slide'],[7,null,'alarm37'],[7,'red','final'],[8,null,'slide']]){
+    ctx.r.n=n;ctx.g.result=result;ctx.boundary37();assert.equal(ctx.phase,phase);
+  }
 });
