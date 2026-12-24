@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-24.4",
+ "bankVersion": "2026-12-24.5",
  "questions": [
   {
    "id": 101001001,
@@ -7881,6 +7881,18 @@
     "b": {
      "assetId": "shared-circle-green",
      "n": 1
+    }
+   },
+   "optionImages": {
+    "correct": {
+     "0": [
+      "shared-square-blue"
+     ]
+    },
+    "wrong": {
+     "0": [
+      "shared-circle-green"
+     ]
     }
    }
   },
