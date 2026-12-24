@@ -679,3 +679,28 @@ test('队伍拳套先结算错误与落箱，再选择剩余生命最高的存�
   assert.equal(higherHp.g.hp[2], 1);
   assert.equal(higherHp.s.target, 3);
 });
+
+test('拳击失落跨题保留，未答、队友答对和本人答错均不解除',()=>{
+ const g=rules.create(bank,3,()=>.2);
+ g.teams[0].energy=4;
+ const hit=rules.prepare(g);
+ hit.options[0].correct=true;
+ rules.press(g,0,100);rules.impact(g,0);
+ const i=rules.settle(g).target, p=g.players[i];
+ assert.equal(p.punchedRound,1);
+ assert.equal(p.wasWrong,false);
+ const ctx={g,r:hit,X:[300,700,1200,1600],birdSize:[200,200,200,200],moving:true,
+  phase:'slide',hurt31(){},answerAge:()=>-1,birdClock:2400};
+ vm.runInNewContext(source.slice(source.indexOf('const teamViews='),source.indexOf('function drawPersonal')),ctx);
+ const action=()=>ctx.lanes09(g.hp)[i].b.action;
+ assert.equal(action(),'idle');
+ ctx.r=rules.prepare(g);assert.equal(action(),'sad-idle');
+ const mate=i^1;ctx.r.options[mate].correct=true;
+ rules.press(g,mate,50);rules.impact(g,mate);rules.settle(g);
+ ctx.r=rules.prepare(g);assert.equal(action(),'sad-idle');
+ ctx.r.options[i].correct=false;rules.press(g,i,50);rules.impact(g,i);rules.settle(g);
+ ctx.r=rules.prepare(g);assert.equal(action(),'sad-idle');
+ ctx.r.options[i].correct=true;rules.press(g,i,50);assert.equal(action(),'sad-idle');
+ rules.impact(g,i);assert.equal(action(),'idle');
+ assert.equal(p.punchedRound,0);
+});

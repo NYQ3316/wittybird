@@ -30,7 +30,7 @@ const index=(rng,n)=>Math.floor(rng()*n);
 function shuffle(list,rng){const a=[...list];for(let i=a.length-1;i>0;i--){const j=index(rng,i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
 function choose(weights,rng){let u=rng()*weights.reduce((a,b)=>a+b,0);for(let i=0;i<weights.length-1;i++){u-=weights[i];if(u<0)return i;}return weights.length-1;}
 const team=()=>({energy:0,done:0,rescues:0,pending:null,triggered:0,cancelled:0,hits:0,participated:0,opportunities:0,positions:0});
-const player=()=>({participated:0,opportunities:0,correct:0,wrong:0,unanswered:0,combo:0,wasWrong:false,wrongDamage:0,dropDamage:0,punchDamage:0,revives:0});
+const player=()=>({participated:0,opportunities:0,correct:0,wrong:0,unanswered:0,combo:0,punchedRound:0,wasWrong:false,wrongDamage:0,dropDamage:0,punchDamage:0,revives:0});
 // 按可用正确数索引。先排除歧义和重复文本，确保每个候选都能直接拼出四席。
 function buildPools(bank){
  const pools=many(5,()=>[]);
@@ -119,7 +119,7 @@ function prepare(g){
  return r;
 }
 function press(g,i,ms){const r=g?.round;if(!r||r.closed||!Number.isInteger(i)||!r.options[i]||r.inputs[i]!==null||!Number.isFinite(ms)||ms<0)return false;r.inputs[i]=ms;return true;}
-function impact(g,i){const r=g?.round,p=g?.players[i],o=r?.options[i];if(!r||!p||!o||r.inputs[i]===null||r.impacts[i])return null;const encouraged=o.correct&&p.wasWrong;p.combo=o.correct?p.combo+1:0;p.wasWrong=!o.correct;return r.impacts[i]={correct:o.correct,combo:p.combo,encouraged};}
+function impact(g,i){const r=g?.round,p=g?.players[i],o=r?.options[i];if(!r||!p||!o||r.inputs[i]===null||r.impacts[i])return null;const encouraged=o.correct&&p.wasWrong;p.combo=o.correct?p.combo+1:0;p.wasWrong=!o.correct;if(o.correct&&p.punchedRound<r.n)p.punchedRound=0;return r.impacts[i]={correct:o.correct,combo:p.combo,encouraged};}
 function settle(g){
  const r=g?.round;if(!r||r.closed||g.result)return null;r.closed=true;
  const damage=many(4,()=>({wrong:0,drop:0,punch:0})),correct=many(4,()=>false),gains=[0,0];
@@ -138,6 +138,8 @@ function settle(g){
    const tied=opponents.filter(i=>remaining[i]===high);
    target=tied[index(g.rng,tied.length)];
    damage[target].punch=1;
+   // 本题命中由 hurt31 按帧显示，后续题持续失落，独立于错答与连对。
+   g.players[target].punchedRound ||= r.n;
    g.teams[a].hits++;
   }else fired[a]=false;
  }
@@ -607,6 +609,10 @@ function lanes09(hp){
   const n=v?.n[i]||0,lv=active?e.lv:0,size=birdSize[i],win=active&&correct&&moving&&ms>=0&&ms<1500;
   const frame=win?Math.min(i<2?11:23,Math.floor((ms+100)*.024)):0;
   const b={n:frame,key:win?`${i}_success-up_${frame}`:`${i}_idle_0`,action:win?'success-up':active&&!correct?'fail-down-quiz':'idle',size,y:992.4-size/2};
+  const punched=g?.players?.[i]?.punchedRound;
+  if(punched&&punched<r.n&&b.action==='idle'){
+   b.action='sad-idle';b.n=moving?Math.floor(birdClock*12/1000)%12:0;b.key=`hurt31_${i}_${b.n}`;
+  }
   hurt31(i,b);return {i,x,ms,active,correct,hit:active,lv,b,zoneAge:ms,zoneN:lv,effectMs:ms-400/3,supportMs:ms+1000/30,encouraged:active&&e.encouraged,before:{n:e?.old||0},after:{n},st:{n}};
  });
 }
@@ -1681,7 +1687,7 @@ function drawBird(i,hp){
 
 
  if(moving&&fall>=0&&fall<465){const squash=Math.sin(Math.PI*clamp(fall/290));c.translate(x,924);c.scale(1+.13*squash,1-.21*squash);c.translate(-x,-924);if(fall<100)c.filter='brightness(1.4)';}
- if(moving&&b.action==='sad-idle'&&hit<750)bounce31(hit,x);
+ if(moving&&b.action==='sad-idle'&&hit>=0&&hit<750)bounce31(hit,x);
  if(moving)painter.seat(poseList,i,false);
  c.drawImage(b.image||fxPics[b.key]||A.birds[i],x-b.size/2,b.y-b.size/2,b.size,b.size);
  if(moving)painter.seat(poseList,i,true);c.restore();}
