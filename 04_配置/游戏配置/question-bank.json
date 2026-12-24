@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-24.6",
+ "bankVersion": "2026-12-24.7",
  "questions": [
   {
    "id": 101001001,
@@ -14768,6 +14768,21 @@
       "shared-square-blue"
      ]
     ]
+   },
+   "optionImages": {
+    "correct": {
+     "0": [
+      "shared-square-blue"
+     ]
+    },
+    "wrong": {
+     "0": [
+      "shared-circle-green"
+     ],
+     "1": [
+      "shared-triangle-purple"
+     ]
+    }
    }
   },
   {
@@ -14824,6 +14839,24 @@
       "shared-square-blue"
      ]
     ]
+   },
+   "optionImages": {
+    "correct": {
+     "0": [
+      "shared-square-blue"
+     ]
+    },
+    "wrong": {
+     "0": [
+      "shared-triangle-purple"
+     ],
+     "1": [
+      "shared-circle-green"
+     ],
+     "2": [
+      "shared-circle-orange"
+     ]
+    }
    }
   },
   {
@@ -15347,6 +15380,32 @@
       "shared-circle-orange"
      ]
     ]
+   },
+   "optionImages": {
+    "correct": {
+     "0": [
+      "shared-square-blue",
+      "shared-triangle-purple"
+     ]
+    },
+    "wrong": {
+     "0": [
+      "shared-square-blue",
+      "shared-circle-green"
+     ],
+     "1": [
+      "shared-triangle-purple",
+      "shared-circle-green"
+     ],
+     "2": [
+      "shared-square-blue",
+      "shared-circle-orange"
+     ],
+     "3": [
+      "shared-triangle-purple",
+      "shared-circle-orange"
+     ]
+    }
    }
   },
   {
@@ -15862,6 +15921,27 @@
       "shared-triangle-purple"
      ]
     ]
+   },
+   "optionImages": {
+    "correct": {
+     "0": [
+      "shared-square-blue"
+     ]
+    },
+    "wrong": {
+     "0": [
+      "shared-triangle-purple"
+     ],
+     "1": [
+      "shared-circle-green"
+     ],
+     "2": [
+      "option-diamond"
+     ],
+     "3": [
+      "shared-star"
+     ]
+    }
    }
   },
   {
