@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-24.1",
+ "bankVersion": "2026-12-24.2",
  "questions": [
   {
    "id": 101001001,
@@ -14508,7 +14508,15 @@
    "wrong": [
     "对"
    ],
-   "difficulty": "medium"
+   "difficulty": "medium",
+   "pic": {
+    "assetId": "shared-circle-green",
+    "n": 4,
+    "b": {
+     "assetId": "shared-square-blue",
+     "n": 2
+    }
+   }
   },
   {
    "id": 102008046,
@@ -14526,7 +14534,15 @@
     "4",
     "7"
    ],
-   "difficulty": "medium"
+   "difficulty": "medium",
+   "pic": {
+    "assetId": "shared-circle-green",
+    "n": 2,
+    "b": {
+     "assetId": "shared-triangle-purple",
+     "n": 3
+    }
+   }
   },
   {
    "id": 102008047,
@@ -14571,7 +14587,15 @@
     "4",
     "5"
    ],
-   "difficulty": "medium"
+   "difficulty": "medium",
+   "pic": {
+    "assetId": "shared-square-blue",
+    "n": 5,
+    "b": {
+     "assetId": "shared-square-blue",
+     "n": 2
+    }
+   }
   },
   {
    "id": 102008049,
@@ -14674,7 +14698,15 @@
     "每种都有1个",
     "没有"
    ],
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "pic": {
+    "assetId": "shared-square-blue",
+    "n": 1,
+    "b": {
+     "assetId": "shared-circle-green",
+     "n": 3
+    }
+   }
   },
   {
    "id": 102008054,
@@ -14714,7 +14746,15 @@
     "橙圆形",
     "一样多"
    ],
-   "difficulty": "medium"
+   "difficulty": "medium",
+   "pic": {
+    "assetId": "shared-square-blue",
+    "n": 4,
+    "b": {
+     "assetId": "shared-circle-green",
+     "n": 3
+    }
+   }
   },
   {
    "id": 102008056,
@@ -15012,7 +15052,15 @@
     "蓝正方形和橙圆形",
     "紫三角形和橙圆形"
    ],
-   "difficulty": "hard"
+   "difficulty": "hard",
+   "pic": {
+    "assetId": "shared-square-blue",
+    "n": 3,
+    "b": {
+     "assetId": "shared-triangle-purple",
+     "n": 2
+    }
+   }
   },
   {
    "id": 102008069,
@@ -15149,7 +15197,11 @@
     "4 个",
     "5 个"
    ],
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "pic": {
+    "assetId": "shared-circle-green",
+    "n": 3
+   }
   },
   {
    "id": 102008075,
@@ -15193,7 +15245,15 @@
     "10 个",
     "5 个"
    ],
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "pic": {
+    "assetId": "shared-square-blue",
+    "n": 4,
+    "b": {
+     "assetId": "shared-square-blue",
+     "n": 5
+    }
+   }
   },
   {
    "id": 102008077,
@@ -15233,7 +15293,15 @@
     "10 个",
     "16 个"
    ],
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "pic": {
+    "assetId": "shared-circle-green",
+    "n": 4,
+    "b": {
+     "assetId": "shared-circle-orange",
+     "n": 6
+    }
+   }
   },
   {
    "id": 102009002,
@@ -15487,7 +15555,15 @@
     "蓝菱形",
     "黄星星"
    ],
-   "difficulty": "medium"
+   "difficulty": "medium",
+   "pic": {
+    "assetId": "shared-circle-green",
+    "n": 2,
+    "b": {
+     "assetId": "shared-square-blue",
+     "n": 1
+    }
+   }
   },
   {
    "id": 102009017,
@@ -36078,7 +36154,11 @@
    "wrong": [
     "不对"
    ],
-   "difficulty": null
+   "difficulty": null,
+   "pic": {
+    "assetId": "shared-circle-green",
+    "n": 8
+   }
   },
   {
    "id": 202007070,
@@ -37461,7 +37541,15 @@
     "9",
     "12"
    ],
-   "difficulty": null
+   "difficulty": null,
+   "pic": {
+    "assetId": "shared-star-red",
+    "n": 3,
+    "b": {
+     "assetId": "shared-star-red",
+     "n": 3
+    }
+   }
   },
   {
    "id": 202010026,
@@ -37479,7 +37567,15 @@
     "8",
     "12"
    ],
-   "difficulty": null
+   "difficulty": null,
+   "pic": {
+    "assetId": "shared-circle-green",
+    "n": 3,
+    "b": {
+     "assetId": "shared-circle-green",
+     "n": 3
+    }
+   }
   },
   {
    "id": 202010027,
@@ -37497,7 +37593,11 @@
     "6÷2",
     "2×2"
    ],
-   "difficulty": null
+   "difficulty": null,
+   "pic": {
+    "assetId": "shared-triangle-purple",
+    "n": 6
+   }
   },
   {
    "id": 202010028,
@@ -37515,7 +37615,15 @@
     "4÷2",
     "4×4"
    ],
-   "difficulty": null
+   "difficulty": null,
+   "pic": {
+    "assetId": "shared-square-blue",
+    "n": 2,
+    "b": {
+     "assetId": "shared-square-blue",
+     "n": 2
+    }
+   }
   },
   {
    "id": 202010029,
@@ -37533,7 +37641,15 @@
     "4+2",
     "2×3"
    ],
-   "difficulty": null
+   "difficulty": null,
+   "pic": {
+    "assetId": "shared-circle-orange",
+    "n": 2,
+    "b": {
+     "assetId": "shared-circle-orange",
+     "n": 2
+    }
+   }
   },
   {
    "id": 202010030,
