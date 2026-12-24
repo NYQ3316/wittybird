@@ -1580,7 +1580,11 @@ function drawCrate(i){const o=r.options[i];if(!o)return;
 
   c.save();c.globalAlpha=p?Math.min(p.alpha,reveal?1-clamp((t-1200)/130):1):fade;c.translate(p?.x??x,p?.y??y);if(p){c.rotate(p.angle);c.filter='saturate(0)';}c.drawImage(A.shell,-154,-92.5,308,185);paper();c.restore();
  }
- if(hit&&age<360){c.save();c.globalAlpha=1-clamp((age-230)/130);c.drawImage(A.answerMarks[Number(o.correct)],x-42,y-184,84,84);c.restore();}
+ if(hit&&age<360){
+  const size=(o.correct?109:99)*(moving?1+.1*Math.sin(Math.PI*clamp(age/180)):1);
+  c.save();c.globalAlpha=1-clamp((age-230)/130);
+  c.drawImage(A.answerMarks[Number(o.correct)],x-size/2,y-142-size/2,size,size);c.restore();
+ }
 
 }
 function lift09(i,hp){let lift=0;

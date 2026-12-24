@@ -58,7 +58,7 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 #stage.quiz-active .block{background:url('assets/shared/ui/question/quiz-brick-idle.png') center/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;color:#03073d;padding:16px}
 #stage.quiz-active .block::before,#stage.quiz-active .block::after{content:none}#stage.quiz-active .block.hit{background-image:url('assets/shared/ui/question/quiz-brick-correct.png');animation:quiz-impact .155s linear}#stage.quiz-active .block.miss{background-image:url('assets/shared/ui/question/quiz-brick-wrong.png');animation:quiz-impact .155s linear}
 @keyframes quiz-impact{0%,100%{transform:translateX(-50%) translateY(0)}25%{transform:translateX(-50%) translateY(-6px)}60%{transform:translateX(-50%) translateY(0)}}
-#stage.quiz-active .quiz-impact-mark{position:absolute;left:50%;top:50%;width:84px;height:84px;transform:translate(-50%,-50%);object-fit:contain;pointer-events:none;animation:quiz-mark .36s linear both}
+#stage.quiz-active .quiz-impact-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);object-fit:contain;pointer-events:none;animation:quiz-mark .36s linear both}
 @keyframes quiz-mark{0%,64%{opacity:1}100%{opacity:0}}
 #stage.quiz-active #bottomBar{height:104px;border:0;border-radius:0;background:url('assets/shared/ui/question/quiz-score-deck.png') center/100% 100% no-repeat}
 #stage.quiz-active .scoreTag{top:636px;width:201px;height:59px;border:0;border-radius:0;box-shadow:none;padding:4px 8px;display:flex;align-items:center;background:url('assets/shared/ui/question/quiz-score-plate.png') center/100% 100% no-repeat}
@@ -231,11 +231,11 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
   border:1px solid rgba(142,197,168,.45);border-radius:10px;padding:2px 9px;letter-spacing:1px}
 
 /* 反馈飘字 */
-.floatTxt{position:absolute;font-size:44px;font-weight:700;pointer-events:none;white-space:nowrap;animation:floatUp 2s ease-out forwards;text-shadow:0 2px 0 #fff}
+.floatTxt{position:absolute;font-size:48px;font-weight:900;-webkit-text-stroke:6.667px white;paint-order:stroke fill;pointer-events:none;white-space:nowrap;animation:floatUp 2s ease-out forwards;text-shadow:0 2px 0 #fff}
 .floatTxt.good{color:#0f6e56}
 .floatTxt.bad{color:#a32d2d}
 /* 1.1 连对/决胜加成：飘字更大更亮，一眼看出"这次不是普通的 10 分" */
-.floatTxt.combo{color:#c98a00;font-size:52px;text-shadow:0 2px 0 #fff,0 0 18px rgba(247,201,72,.9)}
+.floatTxt.combo{color:#c98a00;text-shadow:0 2px 0 #fff,0 0 18px rgba(247,201,72,.9)}
 @keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1;transform:translateY(-10px) scale(1.2)}100%{opacity:0;transform:translateY(-90px) scale(1)}}
 
 /* 屏幕震动（答错） */
@@ -484,7 +484,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/game-audio.js?v=1.171"></script>
 <script src="./ui/page06-selection.js?v=1.171"></script>
 <script src="./ui/bird-sequences.js?v=1.167"></script>
-<script src="./ui/page07-streak.js?v=1.170"></script>
+<script src="./ui/page07-streak.js?v=1.190"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.165"></script>
 <script>
 /* ============================================================
@@ -1757,7 +1757,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.189',         // 题干避让标题栏，拳套仅选存活对手
+  VERSION: '1.190',         // 按 PAGE-07 V4.10 对齐撞箱符号和飘分尺寸
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2837,7 +2837,7 @@ const Lobby = {
   prepareArena() {
     // 保留准备画面，预取期间不抢焦点、不开始对局。
     const frame=document.createElement('iframe');
-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.189';
+    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.190';
     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
     frame.tabIndex=-1;
     this.screen.appendChild(frame);
@@ -4459,7 +4459,9 @@ const Game = {
     // 撞击符号是瞬时效果，砖面颜色持续至换题。
     const mark = document.createElement('img');
     mark.className = 'quiz-impact-mark';
-    mark.src = GameAssets.question('quiz-mark-' + (correct ? 'correct' : 'wrong'));
+    // V4.10 的 1920 宽画布换算为 1280 宽逻辑舞台。
+    mark.style.width = mark.style.height = (correct ? 109 : 99) / 1.5 + 'px';
+    mark.src = GameAssets.question('v2-judge' + Number(correct));
     mark.alt = '';
     b.el.appendChild(mark);
     if (this.gameMode === QUIZ_MODE) {

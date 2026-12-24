@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'../../03_代码/src');
 const asset=path.join(root,'assets/shared/ui/question/page07-streak-v51');
 const manifest=JSON.parse(fs.readFileSync(path.join(asset,'manifest.json'),'utf8'));
 const anchors=JSON.parse(fs.readFileSync(path.join(asset,'anchors.json'),'utf8'));
-const js=fs.readFileSync(path.join(root,'ui/page07-streak.js'),'utf8').replace("import(new URL(root + 'fx-reference.mjs?v=1.170', document.baseURI).href)",'getModule()');
+const js=fs.readFileSync(path.join(root,'ui/page07-streak.js'),'utf8').replace("import(new URL(root + 'fx-reference.mjs?v=1.190', document.baseURI).href)",'getModule()');
 function fixture(){
  const drawn=[]; let images=0; const c={clearRect(){},save(){},scale(){},restore(){}};
  class Image {set src(v){this.url=v;images++;queueMicrotask(()=>this.onload())}}
@@ -100,4 +100,16 @@ test('特效使用当前角色帧坐标、独立时间、按需延长及收尾',
  api.answer(g,2,true,{n:4,nextSprint:true},30,1.5,2);let l=api.lanes(g,2000);assert.equal(l[2].active,false);assert.equal(l[2].st.n,4);assert.equal(l[2].b.key,'2_success-up_19');assert.equal(l[2].b.y,478.2);
  l=api.lanes(g,2500);assert.equal(l[2].active,true);assert.equal(l[2].st.n,5);assert.equal(api.extraHold(2,1766),0);assert.equal(api.extraHold(2,900),600);assert.equal(api.endAt(2),2000+1000/30+1500);
  api.nextRound(4);assert.equal(api.endAt(2),0);
+});
+
+test('V4.10 加减分同为 72px，描边 10px',async()=>{
+ const {createPage07FX}=await import(pathToFileURL(path.join(asset,'fx-reference.mjs')).href);
+ const calls=[];
+ const ctx=new Proxy({globalAlpha:1,strokeText(str){calls.push([str,this.font,this.lineWidth])}},{get:(o,k)=>k in o?o[k]:()=>{}});
+ const fx=createPage07FX(ctx,{},anchors);
+ for(const delta of [10,-5]){
+   const state={n:0};
+   fx.foreground([{i:0,x:384,hit:true,active:true,ms:350,before:state,after:state,st:state,correct:delta>0,lv:0,delta,cm:1,sm:1}]);
+ }
+ for(const score of ['+10','-5'])assert.ok(calls.some(([s,font,w])=>s===score&&font.startsWith('900 72px ')&&w===10));
 });

@@ -475,7 +475,7 @@ function reward50(v){const {x,ms:t,delta,lv:n,correct,cm,sm}=v;
  const life=ease((t-120)/111)*(1-ease((t-770)/125));if(life<.002)return;
  const y=812+20*(1-life)-8*ease((t-460)/390),isBig=!!n;
  c.save();c.globalAlpha*=life;
- if(!correct){ink(String(delta),x+123,880-32*life,48,'#b93548','#fff9ee',7);c.restore();return}
+ if(!correct){ink(String(delta),x+123,880-32*life,72,'#b93548','#fff9ee',10);c.restore();return}
  const hot=cm>1||sm>1,caption=[cm>1?'连对 ×'+cm:'',sm>1?'决胜 ×2':''].filter(Boolean);
  ink('+'+delta,x+(isBig?89:0),y,72,hot?'#bd5205':'#087355','#fffdf1',10);
  if(caption.length){const both=caption.length===2;
