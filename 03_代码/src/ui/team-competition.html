@@ -755,13 +755,17 @@ function heartBreak(i,age,from){
  if(!from||!moving||age<0||age>=420)return;
  const {image,box:[left,top,w,h]}=A.heartFaces[from-1];
  const x=X[i]-132+left+w/2,y=996+top+h/2;
+ drawHeartSplit(image,x,y,w,h,age);
+}
+function drawHeartSplit(image,x,y,w,h,age){
  const split=[[.10,-.54],[-.09,-.21],[.12,-.03],[-.14,.18],[.01,.53]].map(([a,b])=>[a*w,b*h]);
  const p=ease(clamp((age-65)/290)),fall=clamp((age-95)/325);
  for(const sign of [-1,1]){
-  c.save();c.translate(x+sign*(1+13*p),y-6*p+16*fall**2);c.rotate(sign*.22*p);c.globalAlpha=1-ease(clamp((age-165)/255));
+  c.save();c.translate(x+sign*(1+13*p),y-6*p+16*fall**2);c.rotate(sign*.22*p);c.globalAlpha*=1-ease(clamp((age-165)/255));
   c.beginPath();c.moveTo(...split[0]);for(const point of split.slice(1))c.lineTo(...point);c.lineTo(sign*w,-split[0][1]);c.lineTo(sign*w,split[0][1]);c.closePath();c.clip();
   c.drawImage(image,-w/2,-h/2,w,h);
-  c.beginPath();c.moveTo(...split[0]);for(const point of split.slice(1))c.lineTo(...point);c.strokeStyle=age<90?'#ffdbac':'#a74839';c.lineWidth=2.5;c.stroke();c.restore();
+  // 裂纹描边止于心形凹口与尖端，裁切线仍贯穿整张贴图。
+  c.beginPath();c.moveTo(-.02*w,-.33*h);for(const point of split.slice(1,4))c.lineTo(...point);c.lineTo(-.01*w,.47*h);c.strokeStyle=age<90?'#ffdbac':'#a74839';c.lineWidth=2.5;c.stroke();c.restore();
  }
 }
 function visibleLife(){if(!g)return [3,3,3,3];if(phase==='read'||phase==='reveal')return r.startHp.map((h,i)=>Math.max(0,h-Number(wrongAt(i))-(phase==='reveal'&&t>=DROP23.hit?result.damage[i].drop:0)));if(phase==='gap'&&t<HIT)return r.startHp.map((h,i)=>Math.max(0,h-result.damage[i].wrong-result.damage[i].drop));return g.hp;}
@@ -976,9 +980,9 @@ function cell29(o,age){
  const pop=Math.sin(Math.PI*clamp(age/160)),a=1-step30(age,173,147);
  light29(x,y,k,53+17*pop,.9*a);sparkle29(x,y,k,p,54);
  if(slot<=5){c.save();c.globalAlpha=1-p;rr(x-24,y-6,48,12,5,hot,inner,2);const w=25+9*pop;rr(x-w,y-7-3*pop,w*2,14+6*pop,7,null,hot,3.5);c.restore()}
- const tx=x+(k?1:-1)*(72+8*ease(p)+(o.twin?52:0)),ty=y-4-23*ease(p)-11*pop;
+ const tx=x+(k?1:-1)*(98+8*ease(p)),ty=y-4-23*ease(p)-11*pop-(o.twin?82:0);
  c.save();c.translate(tx,ty);c.rotate((k?1:-1)*.085*pop);c.scale(1+.2*pop,1+.2*pop);c.globalAlpha=a;
- c.lineJoin='round';c.lineWidth=7;c.font='900 37px Quiz';c.textAlign='center';c.textBaseline='middle';c.strokeStyle='#fff9da';c.strokeText('+1',0,0);text('+1',0,0,37,dark);c.restore();
+ c.lineJoin='round';c.lineWidth=10;c.font='900 64px Quiz';c.textAlign='center';c.textBaseline='middle';c.strokeStyle='#fff9da';c.strokeText('+1',0,0);text('+1',0,0,64,dark);c.restore();
 }
 function route29(k,dist){
  const route=chargeRoutes[k],d=Math.max(0,Math.min(route.length,dist));
@@ -1957,11 +1961,12 @@ function drawStage50(clean=0){if(!A)return;if(density!==(window.devicePixelRatio
   if(hp[i]===0&&(r.startHp[i]===0||!from||age>=(kind==='撞错'?1780:kind==='拳击'?685:385)))rescue(i);
   if(moving&&phase==='slide'&&r.revived.includes(i)&&t<145)merge28(i,2,1410,ease(clamp(t/145)));
   if(last43(i,hp,{age,from}))break43(i,age);else heartBreak(i,age,from);
-  if(from&&age>=0&&age<670){c.save();c.globalAlpha=1-clamp((age-425)/245);const flat32=moving&&kind==='拳击'?flatten31(age):0,y=899-12*ease(clamp(age/480))+6*flat32,labelX=X[i]+(kind==='拳击'?(i<2?-1:1)*(133-14*(1-step30(age,0,140))+flat32*([14,47,70,14][i])):117);
-   // 三种命中共用一套满心与数字；仅拳击需要额外避让。
-   c.drawImage(fxPics.heart22,labelX-42,y-18,40,36);
-   c.font='900 40px Quiz,"Microsoft YaHei",system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
-   c.strokeStyle='#fff9e7';c.lineWidth=6;c.strokeText('−1',labelX+21,y);c.fillStyle='#a32b24';c.fillText('−1',labelX+21,y);
+  if(from&&age>=0&&age<670){c.save();c.globalAlpha=1-clamp((age-425)/245);const flat32=moving&&kind==='拳击'?flatten31(age):0,y=899-12*ease(clamp(age/480))+6*flat32,labelX=Math.max(92,Math.min(1828,X[i]+(kind==='拳击'?(i<2?-1:1)*(133-14*(1-step30(age,0,140))+flat32*([14,47,70,14][i])):117)));
+   // 先显示整心，再沿生命槽的裂纹碎开，向左让出数字的位置。
+   if(!moving||age<130)c.drawImage(fxPics.heart22,labelX-76,y-27,60,54);
+   else if(age<550)drawHeartSplit(fxPics.heart22,Math.max(46,labelX-46-10*ease(clamp((age-195)/290))),y,60,54,age-130);
+   c.font='900 64px Quiz,"Microsoft YaHei",system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+   c.strokeStyle='#fff9e7';c.lineWidth=10;c.strokeText('−1',labelX+34,y);c.fillStyle='#a32b24';c.fillText('−1',labelX+34,y);
   c.restore();}
  }
 
