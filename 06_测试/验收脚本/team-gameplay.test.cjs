@@ -79,6 +79,15 @@ test('嵌入页资源就绪后握手、入场绘制并进入首题', async () =>
   frames.shift()(10000);assert.equal(ctx.page09Mode.state.phase,'slide');assert.equal(ctx.page09Mode.state.n,1);
   frames.shift()(20000);assert.equal(ctx.page09Mode.state.phase,'read');
   vm.runInContext("closeHost=null",ctx); // DOM cue animation is independent of the board clock.
+  vm.runInContext('const originalGame={g,r,t,last}',ctx);
+  for(const none of [false,true]){
+    vm.runInContext(`r={...originalGame.r};g={...originalGame.g,round:r,players:originalGame.g.players.map(p=>({...p}))};r.inputs=[0,0,0,0];r.impacts=[null,null,null,null];r.options=[{correct:${!none}},{correct:false},{correct:false},{correct:false}];voiceWaiting=true;questionVoice=new Audio();t=32;syncImpacts()`,ctx);
+    assert.equal(vm.runInContext('voiceWaiting',ctx),true);
+    vm.runInContext('t=34;syncImpacts()',ctx);
+    assert.equal(vm.runInContext('!voiceWaiting&&questionVoice===null',ctx),true);
+    assert.ok(Math.abs(vm.runInContext('deadline()-r.inputs[0]-IMPACT_MS',ctx)-1000)<1e-6);
+  }
+  vm.runInContext('({g,r,t,last}=originalGame)',ctx);
   const sky=()=>vm.runInContext('skyClock.time(t)',ctx);
   frames.shift()(30000);assert.equal(ctx.page09Mode.state.phase,'reveal');assert.equal(sky(),0);
   frames.shift()(40000);assert.equal(ctx.page09Mode.state.phase,'gap');assert.equal(sky(),0);
@@ -130,17 +139,24 @@ test('语音结束前可作答且七秒倒计时完整保留',()=>{
   Object.assign(ctx,{voiceWaiting:true,readMs:7000,IMPACT_MS:300});
   r.options=[{correct:true},{correct:false},{correct:true},null];
   vm.runInNewContext(deadline,ctx);
-  r.inputs=[200,null,null,null];
+  r.impacts=[{},null,null,null];r.inputs=[200,null,null,null];
   assert.equal(ctx.deadline(),Infinity);
   ctx.voiceWaiting=false;
   assert.equal(ctx.deadline(),7000);
-  r.inputs[2]=1200;
-  assert.equal(ctx.deadline(),3500);
+  r.impacts=[{},null,null,null];r.inputs[2]=1200;
+  assert.equal(ctx.deadline(),7000);
+  r.impacts[2]={};ctx.voiceWaiting=true;
+  assert.equal(ctx.deadline(),2500);
+  ctx.voiceWaiting=false;
   r.inputs[1]=2500;
-  assert.equal(ctx.deadline(),4500);
+  assert.equal(ctx.deadline(),3500);
   r.inputs[1]=6800;
   assert.equal(ctx.deadline(),7000);
   r.options[0].correct=r.options[2].correct=false;
+  r.inputs[1]=1800;ctx.voiceWaiting=true;
+  assert.equal(ctx.deadline(),Infinity);
+  r.impacts[1]={};assert.equal(ctx.deadline(),3100);
+  ctx.voiceWaiting=false;r.inputs[1]=6800;
   assert.equal(ctx.deadline(),7000);
 
 });

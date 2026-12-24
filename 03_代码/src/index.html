@@ -1754,7 +1754,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.179',         // 年级卡等间距排列
+  VERSION: '1.180',         // 组队首帧切换、共享角色动作与撞齐收题
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2563,7 +2563,7 @@ const Lobby = {
         this.screen.setAttribute('aria-labelledby','lobbyTitle');
       }
       if (phase === 'ready' && m.theme !== 'team') this.mountGlassReady();
-      else if (phase === 'ready') { mountTeamReady(this.screen); this.updateReady(); }
+      else if (phase === 'ready') { mountTeamReady(this.screen); this.updateReady(); this.prepareArena(); }
       else this.highlight();
       return;
     }
@@ -2650,6 +2650,7 @@ const Lobby = {
       return;
     }
     // 知识抢答配置期间准备短暂撞击反馈，避免首次撞击才请求图片。
+    if (this.mode === 3) this.warmTeamBirds();
     if (this.mode === QUIZ_MODE && !this.feedbackImages && !this.feedbackLoading) {
       const images = ['quiz-mark-correct','quiz-mark-wrong'].map(name => {
         const image = new Image();
@@ -2803,12 +2804,41 @@ const Lobby = {
     this.readyTimers.set(i,timer);
   },
 
+  warmTeamBirds() {
+    if (!this.teamAssets) {
+      this.teamAssets = BirdSequences.loadOpening(4);
+      this.teamAssets.then(()=>BirdSequences.loadPlayers(4)).then(()=>{window.teamActionsReady=true;}).catch(error=>{
+        this.teamAssets=null;
+        const frame=this.screen.querySelector('iframe[title="组队竞答"]');
+        frame?.contentWindow?.page09Mode?.assetFailure(error);
+      });
+      this.teamAssets.catch(error => { this.teamAssets=null; console.warn('组队角色预取失败',error); });
+    }
+    return this.teamAssets;
+  },
+  prepareArena() {
+    // 保留准备画面，预取期间不抢焦点、不开始对局。
+    const frame=document.createElement('iframe');
+    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.180';
+    frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
+    frame.tabIndex=-1;
+    this.screen.appendChild(frame);
+    this.warmTeamBirds();
+  },
+  launchArena(team) {
+    if(this.page!=='team'||!team.isConnected||team.dataset.sent)return;
+    if(team.dataset.failed){team.style.visibility='visible';team.focus();return;}
+    if(!team.dataset.ready)return;
+    team.dataset.sent='1';
+    this.warmTeamBirds().then(()=>{
+      if(team.isConnected&&this.page==='team')team.contentWindow.postMessage({type:'team-start',grade:Lobby.config().grade,voice:Lobby.config().voice !== false},location.origin);
+    }).catch(()=>{if(team.isConnected){this.home();console.error('组队角色加载失败，请重新进入');}});
+  },
   startTeam() {
     if (this.mode !== 3 || this.page !== 'setup' || this.current() !== 'ready' || this.ready.size !== 4) return;
-    this.page = 'team';
-    this.screen.dataset.phase = 'team';
-    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.179" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
-    this.screen.querySelector('iframe').focus();
+    this.page='team'; this.teamStartAt=performance.now();
+    const team=this.screen.querySelector('iframe[title="组队竞答"]');
+    if(team)this.launchArena(team);else this.prepareArena();
   },
 
   // PAGE-06 正式选科实例沿用局前输入与帧循环。
@@ -3213,7 +3243,7 @@ const Wonder = (() => {
     if(!e||e.b!==game.blocks[idx])return 0;
     return e.at+(e.correct?wind[idx%wind.length].life:MISS_HOLD+MISS_DROP+425);
   }
-  return {load,size,reveal,format,start,clear,render,displayBird,drawBird,birdPose,missedPose,paperPose,feedbackEnd,impactMs:IMPACT,landingMs:correct=>correct?WIN_AIR:2000};
+  return {load,size,reveal,format,start,clear,render,displayBird,drawBird,birdPose,headToBottom,missedPose,paperPose,feedbackEnd,impactMs:IMPACT,landingMs:correct=>correct?WIN_AIR:2000};
 })();
 
 /* ============================================================
@@ -3353,7 +3383,18 @@ const Game = {
       const review = Lobby.screen.querySelector('iframe[title="错题回顾"]');
       if (event.origin === location.origin && event.source === review?.contentWindow && event.data?.type === 'review-close') { Lobby.home(); return; }
       const team = Lobby.screen.querySelector('iframe[title="组队竞答"]');
-      if (event.origin === location.origin && event.source === team?.contentWindow && event.data?.type === 'team-ready') { team.contentWindow.postMessage({type:'team-start',grade:Lobby.config().grade,voice:Lobby.config().voice !== false},location.origin); team.focus(); return; }
+      if (event.origin === location.origin && event.source === team?.contentWindow && event.data?.type === 'team-ready') {
+        team.dataset.ready='1'; Lobby.launchArena(team); return;
+      }
+      if(team && event.origin===location.origin && event.source===team.contentWindow && ['team-painted','team-failed'].includes(event.data?.type)) {
+        if(event.data.type==='team-failed')team.dataset.failed='1';
+        if(Lobby.page!=='team')return;
+        Lobby.screen.dataset.phase='team';
+        for(const child of [...Lobby.screen.children])if(child!==team)child.remove();
+        team.style.visibility='visible';team.focus();
+        team.dataset.entryMs=String(Math.round(performance.now()-Lobby.teamStartAt));
+        return;
+      }
       if (event.origin === location.origin && event.source === team?.contentWindow && event.data?.type === 'team-rematch') {
         GameAudio.track('lobby'); Lobby.mode = 3; Lobby.replay = false; Lobby.page = 'setup';
         Lobby.step = LOBBY_MODES[3].steps.indexOf('ready'); Lobby.resetReady(); Lobby.render(); return;
@@ -5248,6 +5289,15 @@ const Game = {
   }
 };
 
+// 组队使用同一套动作、帧时钟和脚底标定；只转换为 1920 舞台坐标。
+window.teamBirdPose=(i,action,elapsed,hitAge,correct)=>{
+  const p=hitAge==null ? {action,elapsed,bottom:BirdSequences.grounded(i,action)}
+    : Wonder.birdPose(610.5/1.5,hitAge+Wonder.impactMs,hitAge,correct,i);
+  const size=162.4*BirdSequences.scale(i,p.action);
+  const bottom=p.bottom??p.top+Wonder.headToBottom(p.action,p.elapsed,size,i);
+  return {image:BirdSequences.frame(p.action,p.elapsed,['idle','sad-idle'].includes(p.action),i),
+    size:size*1.5,y:(bottom-size/2)*1.5,dx:(p.dx||0)*1.5,action:p.action};
+};
 /* 成绩卡按玩家 ID 取本局缓存，不把榜单排序当成席位。 */
 window.quizBoardMetrics = (id, action) => ({
   scale: BirdSequences.scale(id - 1, action),
