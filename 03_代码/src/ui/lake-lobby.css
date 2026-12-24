@@ -128,17 +128,13 @@
 .lake-arrow-left{left:68px}
 .lake-arrow-right{left:1790px}
 .lake-voice{position:absolute;z-index:1;top:797px;left:var(--voice-x,549px);width:272px;height:56px;pointer-events:none}
-/* 开场图层按 1672×941 原画坐标映射至 1920×1080。 */
-.lake-cover{background:center/cover no-repeat url('../assets/shared/backgrounds/lake-day-stage.png?v=1.36')}
-.lake-cover img.lake-login-art{inset:auto;width:auto;height:auto;object-fit:fill;left:calc(var(--x) * 100% / 1672);top:calc(var(--y) * 100% / 941);width:calc(var(--w) * 100% / 1672);height:calc(var(--h) * 100% / 941)}
-.lake-cover .lake-login-pressed{opacity:0}.lake-cover:has(.lake-start:active) .lake-login-pressed{opacity:1}
-.lake-start{background:none!important}.lake-start span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#28596a;font:900 34px/1 var(--game-font);letter-spacing:7px;white-space:nowrap;pointer-events:none}
-/* 登录封面按参考画面比例排列；视频只覆盖封面，不改变其他页面。 */
-.lake-cover{background:#a9dcb9 center/100% 100% no-repeat url('../assets/ui/page-01/login/campus-background.png')}
-.lake-cover img.campus-logo{inset:auto;left:23.4%;top:3%;width:53.2%;height:auto;object-fit:contain}
-.lake-start{left:35%;top:88%;width:30%;height:8%}
-.lake-start::before,.lake-start::after{content:'';position:absolute;top:50%;width:70px;height:1px;background:#66998b;opacity:.8}.lake-start::before{right:calc(100% - 20px)}.lake-start::after{left:calc(100% - 20px)}
-.startup-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:10;pointer-events:none}.startup-video[hidden]{display:none}
+/* R9 登录封面，1920 × 1080 舞台统一缩放。 */
+.lake-cover{background:#a9dcb9 center/cover no-repeat url('../assets/ui/page-01/login/campus-background.png?v=1.192')}
+.lake-cover img.campus-ground{inset:614px auto auto 0;width:1920px;height:337px}
+.lake-cover img.campus-shadow{inset:94px auto auto 410px;width:1125px;height:704px}
+.lake-cover img.campus-logo{inset:109px auto auto 428px;width:1118px;height:667px}
+.lake-start{left:690px;top:888px;width:540px;height:100px}
+.startup-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:10;pointer-events:none}.startup-video[hidden]{display:none}
 /* 题数和人数共用原型的数字卡与统一锚点。 */
 .lake-setup.lake-count{inset:0;display:block;padding:0}
 .lake-count .lake-head{position:absolute;inset:131px 0 auto;gap:18px}

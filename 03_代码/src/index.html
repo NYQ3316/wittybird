@@ -392,7 +392,7 @@ body.touch.portrait #rotateHint{display:flex}
 #pauseMenu button:focus{outline:none;border-color:#df9a32;background:#fff0bf}
 </style>
 <link rel="stylesheet" href="./assets/fonts/core.css">
-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.156">
+<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.192">
 </head>
 <body>
 <!-- 答题期间的秒表走时声使用公共音效。
@@ -440,9 +440,11 @@ body.touch.portrait #rotateHint{display:flex}
     <section id="lobbyScreen" tabindex="-1" inert aria-label="玩法"></section>
     <section id="lakeCover" class="lake-cover" aria-label="年级答题秀开场">
       <div id="verTag"></div>
-      <img class="campus-logo" src="./assets/ui/page-01/login/campus-logo.png" alt="年级答题秀" fetchpriority="high" draggable="false">
-      <button id="lakeStart" class="lake-start" type="button" aria-label="按任意键开始游戏"><span>按任意键开始游戏</span></button>
-      <video id="startupVideo" class="startup-video" src="./assets/ui/page-01/login/startup.mp4?v=1.106" playsinline preload="auto" aria-label="启动视频"></video>
+      <img class="campus-ground" src="./assets/ui/page-01/login/campus-ground.png" alt="" draggable="false">
+      <img class="campus-shadow" src="./assets/ui/page-01/login/campus-shadow.png" alt="" draggable="false">
+      <img class="campus-logo" src="./assets/ui/page-01/login/campus-logo.png?v=1.192" alt="年级答题秀" fetchpriority="high" draggable="false">
+      <button id="lakeStart" class="lake-start" type="button" aria-label="按任意键开始游戏"><img src="./assets/ui/page-01/login/campus-hint.png" alt="" draggable="false"></button>
+      <video id="startupVideo" class="startup-video" src="./assets/ui/page-01/login/startup.mp4?v=1.192" playsinline preload="auto" aria-label="启动视频"></video>
     </section>
   </div>
 
@@ -1757,7 +1759,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.191',         // 组队 R60 能量、扣心大字与碎心反馈
+  VERSION: '1.192',         // R9 校园开场与启动视频
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
