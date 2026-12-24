@@ -99,22 +99,33 @@ const Page05Ready = (() => {
       slot.style.left = (x-158)+'px';
       slot.innerHTML = img('shade.png','shade',-32,-32) + img('frost'+x+'.png','frost',0,0) +
         img('glass.png','glass',0,0) + img('av'+i+'.png','avatar',100,11) +
-        img('empty.png','feed',14,139) + img('blue.png','blue',85,452) + img('green.png','green',85,452) +
+        img('empty.png','feed',14,139) + (mode==='知识抢答' ? '<i class="a2-ready" style="position:absolute;left:13.587px;top:367.679px;width:288.825px;height:288.825px"></i>' : img('blue.png','blue',85,452) + img('green.png','green',85,452)) +
         img('ready'+i+'.png','actor',Math.floor((316-[104,108,108,130][i])/2),643-[219,215,212,189][i]) +
         text(STATES[0],'p05-status',158,692,260,70,36,'#152E4C','0 1px 5px #fff') + img('check.png','check',14,657);
+      if(i===2&&mode==='知识抢答')slot.querySelector('.p05-avatar').src='./assets/ui/page-05/congcong-a2.png';
       stage.append(slot);
       slots.push({slot, feed:slot.querySelector('.p05-feed'), blue:slot.querySelector('.p05-blue'), green:slot.querySelector('.p05-green'),
         actor:slot.querySelector('.p05-actor'), word:slot.querySelector('.p05-status'), check:slot.querySelector('.p05-check')});
     });
     host.replaceChildren(stage);
+    for(const u of slots){
+      u.icon=u.slot.querySelector('.a2-ready');
+      if(u.icon)u.gesture=window.A2Gesture.mount(u.icon);
+    }
     const sim = new Simulation(count);
     let now = 0, last = 0, completed = false, raf = 0, alive = true, pressed = new Set();
 
     function swap(node,key) { const src = BASE+key+'.png'; if (node.getAttribute('src') !== src) node.src = src; }
     function paint(u,k,pct,elapsed) {
       const H = 199, filled = Math.round(H*clamp(pct,0,1)), isRole = k === 4 || k === 5;
-      u.blue.hidden = isRole || filled === H; u.green.hidden = isRole || filled === 0; u.actor.hidden = !isRole;
+      u.actor.hidden = !isRole;
+      if(u.icon){
+        u.icon.hidden=isRole;
+        u.gesture(k===3,pct);
+      }else{
+      u.blue.hidden = isRole || filled === H; u.green.hidden = isRole || filled === 0;
       u.blue.style.clipPath = `inset(0 0 ${filled}px 0)`; u.green.style.clipPath = `inset(${H-filled}px 0 0 0)`;
+      }
       const q = k === 5 ? 1 : 1-(1-clamp(elapsed/REVEAL,0,1))**3;
       u.actor.style.transform = `scale(${.97+.03*q})`; u.actor.style.opacity = String(.65+.35*q);
     }
@@ -122,10 +133,10 @@ const Page05Ready = (() => {
       let allReady = true;
       sim.slots.forEach((s,i) => {
         const p = sim.people[i], u = slots[i];
-        const k = now < p.cooldownUntil ? 6 : phase(s,now), pct = sim.progress(s,now), live = ![0,5,6].includes(k);
+        const k = now < p.cooldownUntil ? 6 : phase(s,now), pct = sim.progress(s,now);
         if (k !== 4 && k !== 3) allReady = false;
         u.feed.hidden = false; // 无摄像头取景，定版无人空景常驻。
-        u.blue.hidden = u.green.hidden = !live;
+
         swap(u.actor,(k === 5 ? 'away' : 'ready')+i);
         paint(u,k,pct,now-s.lockedAt-BEAT);
         u.word.textContent=STATES[k]; u.word.style.left=(158+(k===4?22:0))+'px'; u.check.hidden = k !== 4;

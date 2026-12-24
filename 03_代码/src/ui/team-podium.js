@@ -56,7 +56,7 @@ async function mount(g,canvas,send){
    const el=img.cloneNode();el.className=name;el.alt='';b.prepend(el);
   }
  }
- for(const color of ['blue','green']) controls.querySelector('.'+color).src=raw[color];
+ const gesture=window.A2Gesture?.mount(controls.querySelector('.pose'),true);
  controls.hidden=false;
  let enabled=false,chosen=1,sent=false,held=false,holdID=0;
  function select(i,focus=true){
@@ -65,7 +65,7 @@ async function mount(g,canvas,send){
   if(focus)actions[i].focus({preventScroll:true});
  }
  function reset(){
-  cancelAnimationFrame(holdID);held=false;actions[1].style.setProperty('--held','0');
+  cancelAnimationFrame(holdID);held=false;gesture?.(false,0);
  }
  function activate(i){
   if(!enabled||sent||document.hidden)return;
@@ -74,13 +74,13 @@ async function mount(g,canvas,send){
  function raiseHands(both){
   if(!both||!enabled||sent||document.hidden){reset();return}
   if(held)return;
-  held=true;select(1);
+  held=true;select(1);gesture?.(true,0);
   const start=performance.now(),ms=window.page30Pose.holdMs;
   const duration=Number.isFinite(ms)&&ms>0?ms:1000;
   function progress(now){
    if(!held||sent)return;
    const p=clamp((now-start)/duration);
-   actions[1].style.setProperty('--held',p);
+   gesture?.(true,p);
    if(p>=1)activate(1);else holdID=requestAnimationFrame(progress);
   }
   holdID=requestAnimationFrame(progress);

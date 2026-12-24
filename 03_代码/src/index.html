@@ -478,8 +478,9 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./assets/ui/lobby-v11/assembly.js?v=1.156"></script>
 <script src="./ui/lake-lobby.js?v=1.179"></script>
 <link rel="stylesheet" href="./ui/team-ready.css?v=1.175">
-<script src="./ui/team-ready.js?v=1.175"></script>
-<script src="./ui/page-05-ready.js?v=1.156"></script>
+<script src="./ui/a2.js?v=1.185"></script>
+<script src="./ui/team-ready.js?v=1.185"></script>
+<script src="./ui/page-05-ready.js?v=1.185"></script>
 <script src="./ui/game-audio.js?v=1.171"></script>
 <script src="./ui/page06-selection.js?v=1.171"></script>
 <script src="./ui/bird-sequences.js?v=1.167"></script>
@@ -1756,7 +1757,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.184',         // 组队能量传输与拳套音效同步
+  VERSION: '1.185',         // A2 举手准备与再来一局图例
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2759,6 +2760,7 @@ const Lobby = {
       const state = this.ready.has(i) ? 'locked' : this.recognized.has(i) ? 'recognizing' : 'waiting';
       const label = {waiting:'等待入场',recognizing:'举手确认中',locked:'已准备'}[state];
       button.dataset.state = state;
+      button.setReadyGesture?.(state);
       button.querySelector('[data-ready-state]').textContent = {waiting:'请入场',recognizing:'保持举手',locked:'已准备'}[state];
       button.setAttribute('aria-label',`${i+1}P ${label}`);
     });
@@ -2835,7 +2837,7 @@ const Lobby = {
   prepareArena() {
     // 保留准备画面，预取期间不抢焦点、不开始对局。
     const frame=document.createElement('iframe');
-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.184';
+    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.185';
     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
     frame.tabIndex=-1;
     this.screen.appendChild(frame);
@@ -4594,7 +4596,7 @@ const Game = {
       $('result').style.display = 'none';
       const frame = $('quizSettlement');
       frame.hidden = false;
-      frame.src = './ui/quiz-settlement.html?v=1.172';
+      frame.src = './ui/quiz-settlement.html?v=1.185';
       return;
     }
     this.startFinale(order);
