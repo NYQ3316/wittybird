@@ -46,11 +46,11 @@
 .rank-board .actions[aria-hidden]{visibility:hidden}
 .rank-board .actions .stage-button{position:absolute;top:0;height:148px;padding:0;border:0;outline:none;border-radius:0;box-shadow:none;transform:none;background:center/contain no-repeat url('../assets/ui/page-11/rank398/操作键·常态.png');font:900 36px/148px RankHeavy,sans-serif;color:#51351f;text-shadow:none;filter:none}
 .rank-board .actions .stage-button[data-chosen]{padding-bottom:16px;line-height:132px;color:#502809;background-image:url('../assets/ui/page-11/rank398/操作键·聚焦.png')}
-.rank-board .actions [data-action='again']{left:595px;width:368px}
+.rank-board .actions [data-action='again']{left:987px;width:368px}
 .rank-board .a2-retry{position:absolute;left:33.176px;top:1.906px;width:113.648px;height:113.648px;pointer-events:none}
 .rank-board [data-action=again] span{position:absolute;left:229px;top:68px;transform:translate(-50%,-50%);line-height:1;white-space:nowrap;pointer-events:none}
 .rank-board [data-action=again]:not([data-chosen])>*{margin-top:8px}
-.rank-board .actions [data-action='back']{left:987px;width:368px}
+.rank-board .actions [data-action='back']{left:595px;width:368px}
 /* 复用流程已有的 330ms，在切换前覆盖到同一张总榜底图。 */
 .showcase[data-scene="swap"]::after{content:'';position:absolute;inset:0;background:center/100% 100% no-repeat url('../assets/ui/page-11/rank398/湖畔领奖净景.png');animation:stadium-in 330ms cubic-bezier(.333333,0,.666667,1) both}
 @keyframes stadium-in{from{opacity:0}to{opacity:1}}
@@ -775,7 +775,7 @@ function boardMarkup(s){
       ${flowers(p.score,unit,m)}${win?rankArt('冠军双麦穗',0,ay)+rankArt('冠军头像投影',0,ay):''}
       ${playerCameraMarkup(p,'board')}${rankArt(win?'冠军暖金框':name+'头像框',0,ay)}${win?rankArt('冠军框顶金星',0,ay+C.champion.starOffset[1]):''}</li>`;
   }).join('');
-  return `<section class="board rank-board"${s.enabled?'':' data-reveal aria-busy="true"'} aria-label="本局成绩">${rankArt('本局成绩字标',...C.title)}<ol class="rank-card-grid" role="list">${cards}</ol><div class="actions" aria-hidden="true"><button type="button" class="stage-button primary" data-action="again" disabled><i class="a2-retry"></i><span>再来一局</span></button><button type="button" class="stage-button" data-action="back" disabled>返回主界面</button></div></section>`;
+  return `<section class="board rank-board"${s.enabled?'':' data-reveal aria-busy="true"'} aria-label="本局成绩">${rankArt('本局成绩字标',...C.title)}<ol class="rank-card-grid" role="list">${cards}</ol><div class="actions" aria-hidden="true"><button type="button" class="stage-button" data-action="back" disabled>返回主界面</button><button type="button" class="stage-button primary" data-action="again" disabled><i class="a2-retry"></i><span>再来一局</span></button></div></section>`;
 }
 // 先认人，再比真分，最后贴花。并列同拍，多人的贴花时间不相加。
 // 落点固定间隔；只有上一朵收尾与下一朵起势交接，换行也沿用同拍。
@@ -919,7 +919,7 @@ function render(s){
         btn.onfocus=()=>choose(btn);
         btn.onpointerenter=()=>{choose(btn);btn.focus({preventScroll:true});};
       }
-      choose(buttons[0]);buttons[0].focus({preventScroll:true});
+      const again=nav.querySelector('[data-action="again"]');choose(again);again.focus({preventScroll:true});
     }
   }else if(s.phase==='ready'){
     readyIds=new Set();layer.innerHTML=readyMarkup(s.players);layer.querySelector('button').focus({preventScroll:true});
@@ -1066,7 +1066,7 @@ layer.addEventListener('click',event=>{
 // 左右键只在可操作的成绩板内切换焦点；其他表演阶段无快捷键。
 stage.addEventListener('keydown',event=>{
   if(curr.phase!=='board'||!curr.enabled||!['ArrowLeft','ArrowRight'].includes(event.key))return;
-  event.preventDefault();const btn=stage.querySelector(event.key==='ArrowLeft'?'[data-action="again"]':'[data-action="back"]');btn?.focus({preventScroll:true});
+  event.preventDefault();const btn=stage.querySelector(event.key==='ArrowLeft'?'[data-action="back"]':'[data-action="again"]');btn?.focus({preventScroll:true});
 });
 for(const button of paletteButtons)button.addEventListener('click',()=>selectPalette(button.dataset.palette));
 $('show-color-still').addEventListener('click',()=>showPaletteStill(2));
@@ -1084,7 +1084,7 @@ window.addEventListener('message',event=>{
 document.addEventListener('keydown',event=>{
   if(curr.phase!=='board'||!curr.enabled)return;
   if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
-    event.preventDefault();const target=layer.querySelector(event.key==='ArrowLeft'?'[data-action="again"]':'[data-action="back"]');if(target&&target!==document.activeElement)window.parent.GameAudio?.effect('move');target?.focus({preventScroll:true});
+    event.preventDefault();const target=layer.querySelector(event.key==='ArrowLeft'?'[data-action="back"]':'[data-action="again"]');if(target&&target!==document.activeElement)window.parent.GameAudio?.effect('move');target?.focus({preventScroll:true});
   }else if(event.key==='Enter'&&!event.repeat){
     event.preventDefault();(document.activeElement?.matches('[data-action="back"]')?document.activeElement:layer.querySelector('[data-action="again"]'))?.click();
   }

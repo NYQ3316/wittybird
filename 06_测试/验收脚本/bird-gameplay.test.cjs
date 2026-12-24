@@ -233,8 +233,8 @@ test('真实答题状态在换题、再次失败和答对后按席位更新',()=
 test('结算总榜 V3.9.8 无字按钮底板与动态文字',()=>{
   const html=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/quiz-settlement.html'),'utf8');
   assert.match(html,/\.rank-board \.actions\{inset:909px 0 auto;display:block;height:148px/);
-  assert.match(html,/\[data-action='again'\]\{left:595px;width:368px\}/);
-  assert.match(html,/\[data-action='back'\]\{left:987px;width:368px\}/);
+  assert.match(html,/\[data-action='again'\]\{left:987px;width:368px\}/);
+  assert.match(html,/\[data-action='back'\]\{left:595px;width:368px\}/);
   new Function(html.split('<script id="view">')[1].split('</script>')[0]);
   const layout=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/assets/ui/page-11/rank398/layout.js'),'utf8');
   const markup=new Function(layout+'\nconst score=String;'+html.slice(html.indexOf('function playerCameraMarkup('),html.indexOf('function playBoardBirds('))+html.slice(html.indexOf('function boardMarkup('),html.indexOf('const BOARD_BEAT'))+';return boardMarkup')();
@@ -258,7 +258,8 @@ test('结算总榜 V3.9.8 无字按钮底板与动态文字',()=>{
   assert.doesNotMatch(html,/btn0\.webp|btn1\.webp/);
   assert.doesNotMatch(html,/\.rank-board \.actions [^{]*\{[^}]*scale\(1\.075\)/);
   assert.match(html,/btn\.onfocus=\(\)=>choose\(btn\)/);
-  assert.match(html,/choose\(buttons\[0\]\);buttons\[0\]\.focus/);
+  assert.match(html,/const again=nav\.querySelector\('\[data-action="again"\]'\);choose\(again\);again\.focus/);
+  assert.match(html,/ArrowLeft'\?'\[data-action="back"\]':'\[data-action="again"\]'/);
   assert.match(html,/playBoardBirds\(layer\.firstElementChild\)/);
 });
 

@@ -458,8 +458,8 @@ body.touch.portrait #rotateHint{display:flex}
     <h1>本局结束</h1>
     <div id="rankList"></div>
     <div class="btnRow">
-      <button class="btn" id="againBtn">再来一局</button>
       <button class="btn small" id="backBtn">返回主界面</button>
+      <button class="btn" id="againBtn">再来一局</button>
     </div>
   </div>
 
@@ -1757,7 +1757,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.185',         // A2 举手准备与再来一局图例
+  VERSION: '1.186',         // 结算页右侧默认选中再来一局
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -3466,7 +3466,7 @@ const Game = {
       }
       if (this.state === 'RESULT' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
         e.preventDefault();
-        $(e.key === 'ArrowLeft' ? 'againBtn' : 'backBtn').focus({preventScroll:true});
+        $(e.key === 'ArrowLeft' ? 'backBtn' : 'againBtn').focus({preventScroll:true});
         return;
       }
       const k = e.key.toLowerCase();
@@ -4596,7 +4596,7 @@ const Game = {
       $('result').style.display = 'none';
       const frame = $('quizSettlement');
       frame.hidden = false;
-      frame.src = './ui/quiz-settlement.html?v=1.185';
+      frame.src = './ui/quiz-settlement.html?v=1.186';
       return;
     }
     this.startFinale(order);
