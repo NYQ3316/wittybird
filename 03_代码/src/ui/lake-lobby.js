@@ -38,7 +38,7 @@ const LakeLobby = (() => {
     const src = file => `./assets/ui/page-01/campus-stage/${file}`;
     const pic = (file, cls) => `<img class="${cls}" src="${src(file)}" alt="" draggable="false">`;
     const layer = (file, cls) => pic(`舞台/${file}.png`, cls);
-    return `<div class="lake-stage campus-home">${pic('舞台/campus.jpg','campus-bg')}${layer('track','campus-track')}
+    return `<div class="lake-stage campus-home"><img class="campus-bg" src="./assets/ui/page-01/login/campus-background.png?v=1.192" alt="" draggable="false">${layer('track','campus-track')}
       <div class="lake-seats" role="radiogroup" aria-label="玩法">${art.map(({index,arch,x,idle,focus}) => {
         const mode = modes[index], review = arch === 'review';
         const bird = (state, cls) => pic(`${state}/${mode.name}.png`,cls);
