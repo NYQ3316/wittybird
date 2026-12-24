@@ -91,11 +91,16 @@ test('嵌入页资源就绪后握手、入场绘制并进入首题', async () =>
   const sky=()=>vm.runInContext('skyClock.time(t)',ctx);
   frames.shift()(30000);assert.equal(ctx.page09Mode.state.phase,'reveal');assert.equal(sky(),0);
   frames.shift()(40000);assert.equal(ctx.page09Mode.state.phase,'gap');assert.equal(sky(),0);
-  frames.shift()(560);assert.equal(sky(),1125);
-  vm.runInContext('togglePause()',ctx);frames.shift()(50000);assert.equal(sky(),1125);
-  vm.runInContext('togglePause()',ctx);frames.shift()(800);assert.equal(sky(),2250);
+  frames.shift()(560);assert.equal(sky(),750);
+  vm.runInContext('togglePause()',ctx);frames.shift()(50000);assert.equal(sky(),750);
+  vm.runInContext('togglePause()',ctx);frames.shift()(800);assert.equal(sky(),1500);
   assert.equal(ctx.page09Mode.state.phase,'slide');
-  frames.shift()(300);assert.equal(sky(),2250);
+  frames.shift()(300);assert.equal(sky(),1500);
+  vm.runInContext("r.n=9;g.n=9;result=R.settle(g);boundary37()",ctx);
+  frames.shift()(2364);assert.equal(ctx.page09Mode.state.phase,'alarm37');
+  frames.shift()(2365);assert.equal(ctx.page09Mode.state.phase,'fold37');
+  frames.shift()(400);assert.equal(ctx.page09Mode.state.phase,'slide');
+  assert.equal(ctx.page09Mode.state.n,10);assert.equal(sky(),1500);
 });
 test('正式题库各年级可生成纯文字四人题目', () => {
   const formal = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../04_配置/游戏配置/question-bank.json'), 'utf8')).questions;
@@ -131,7 +136,7 @@ test('组队语音按题号选择并在退出时停止', () => {
 });
 test('语音结束前可作答且七秒倒计时完整保留',()=>{
   const snippet=source.match(/function startReadCountdown\(\)\{[\s\S]*?\n\}/)[0];
-  let now=5000,starts=[];const r={n:8,decisive:true,inputs:[1000,null,3200,null]};
+  let now=5000,starts=[];const r={n:10,decisive:true,inputs:[1000,null,3200,null]};
   const ctx={phase:'read',paused:false,voiceDonePending:false,t:4000,last:4000,r,performance:{now:()=>now},startTimerAudio:x=>starts.push(x)};
   vm.runInNewContext(snippet+'\nthis.begin=startReadCountdown;',ctx);ctx.begin();
   assert.equal(ctx.t,0);assert.equal(ctx.last,5000);assert.deepEqual(Array.from(r.inputs),[-4000,null,-1800,null]);assert.deepEqual(starts,[true]);
@@ -181,8 +186,8 @@ test('四人对局初始化及重复输入限制', () => {
   assert.equal(rules.press(game, 0, 200), false);
   assert.ok(rules.settle(game)); assert.equal(rules.settle(game), null);
 });
-test('第8题未撞正确箱扣命', () => {
-  const game = rules.create(bank, 3, () => .2); game.n = 7;
+test('第10题未撞正确箱扣命', () => {
+  const game = rules.create(bank, 3, () => .2); game.n = 9;
   const round = rules.prepare(game); round.options[0].correct = true;
   const result = rules.settle(game); assert.equal(result.damage[0].drop, 1); assert.equal(game.hp[0], 2);
 });
@@ -229,8 +234,8 @@ test('第二次救援需要三次答对并在下题恢复', () => {
   }
   const round=rules.prepare(game); assert.equal(round.revived[0],0); assert.equal(game.hp[0],1);
 });
-test('第7题未撞正确箱不伤', () => {
-  const game=rules.create(bank,3,()=>.2); game.n=6;
+test('第9题未撞正确箱不伤', () => {
+  const game=rules.create(bank,3,()=>.2); game.n=8;
   const round=rules.prepare(game); round.options[0].correct=true;
   const result=rules.settle(game); assert.equal(result.damage[0].drop,0); assert.equal(game.hp[0],3);
 });
@@ -342,14 +347,14 @@ test('昼夜按回合去重，普通和出拳同幅，跳帧、决胜、终局�
     const duration=i%2?1120:1700;
     sky.begin(i,duration,false);
     sky.begin(i,1,false);
-    assert.equal(sky.time(duration/2),((i-1)*2250+1125)%36000);
-    const target=i*2250%36000;
+    assert.equal(sky.time(duration/2),((i-1)*1500+750)%36000);
+    const target=i*1500%36000;
     assert.equal(sky.time(duration+300),target);
     sky.finish();sky.finish();sky.begin(i,duration,false);
     assert.equal(sky.time(400),target);
   }
-  sky.begin(25,0,false);assert.equal(sky.time(0),20250);sky.finish();
-  sky.begin(26,1700,true);assert.equal(sky.time(1700),20250);
+  sky.begin(25,0,false);assert.equal(sky.time(0),1500);sky.finish();
+  sky.begin(26,1700,true);assert.equal(sky.time(1700),1500);
   assert.equal(ctx.createSkyClock().time(9999),0);
 });
 
@@ -403,7 +408,7 @@ test('差距不能缩小时只选最小差距，平局按乘积权重覆盖九�
   assert.deepEqual(histogram,[25,40,25,40,64,40,25,40,25]);
 });
 test('倒地席获得唯一正确位置，隐藏且不扣命，复活后保留机会',()=>{
-  const g=withHistory([exact(1)],[0,1,1,1]);g.n=7;g.hp[0]=0;
+  const g=withHistory([exact(1)],[0,1,1,1]);g.n=9;g.hp[0]=0;
   const r=rules.prepare(g);
   assert.equal(r.decisive,true);assert.equal(r.allOptions[0].correct,true);
   assert.equal(r.options[0],null);assert.equal(r.options.some(o=>o?.correct),false);
@@ -426,10 +431,94 @@ test('无效选项不计数，不消耗救援，不将未进入的题计入机�
   assert.equal(new Set(rules.prepare(valid).allOptions.map(o=>o.text)).size,4);
   assert.equal(rules.prepare(valid),null);assert.equal(valid.n,1);
 });
-test('第七轮结算先检查终局，否则仅此轮进入决胜说明',()=>{
+test('第九轮结算先检查终局，否则仅此轮进入决胜说明',()=>{
   const ctx={R:rules,r:{n:6},g:{},change:p=>ctx.phase=p,next:()=>ctx.phase='slide'};
   vm.runInNewContext(source.match(/function boundary37\(\)\{[\s\S]*?\n\}/)[0],ctx);
-  for(const [n,result,phase] of [[6,null,'slide'],[7,null,'alarm37'],[7,'red','final'],[8,null,'slide']]){
+  for(const [n,result,phase] of [[8,null,'slide'],[9,null,'alarm37'],[9,'red','final'],[10,null,'slide']]){
     ctx.r.n=n;ctx.g.result=result;ctx.boundary37();assert.equal(ctx.phase,phase);
   }
+});
+
+test('entryPose09：入场、下沉与动画关闭', () => {
+  const entryPose09Match = source.match(/^function entryPose09\(ms, animate = true\) \{[\s\S]*?^\}/m);
+  assert.ok(entryPose09Match, '应在组队页 HTML 中找到 entryPose09');
+  const entryPose09Fn = vm.runInNewContext(`(${entryPose09Match[0]})`);
+
+  assert.deepEqual({ ...entryPose09Fn(-10) }, { action: 'entrance', elapsed: 0, lift: 68.4 });
+
+  for (const entryPose09Ms of [0, 1, 1499, 2999]) {
+    const entryPose09Pose = entryPose09Fn(entryPose09Ms);
+    assert.equal(entryPose09Pose.action, 'entrance');
+    assert.equal(entryPose09Pose.elapsed, entryPose09Ms);
+    assert.equal(entryPose09Pose.lift, 68.4);
+  }
+
+  for (const entryPose09Ms of [3000, 3050, 3100, 3150, 3199]) {
+    const entryPose09Progress = (entryPose09Ms - 3000) / 200;
+    const entryPose09ExpectedLift =
+      68.4 - 68.4 * Math.max(0,(entryPose09Progress-.4)/.6) + 52.5 * Math.sin(Math.PI * entryPose09Progress);
+    assert.equal(entryPose09Fn(entryPose09Ms).action, 'entrance');
+    assert.equal(entryPose09Fn(entryPose09Ms).elapsed, 3000);
+    assert.ok(Math.abs(entryPose09Fn(entryPose09Ms).lift - entryPose09ExpectedLift) < 1e-10);
+  }
+
+  assert.ok(Math.abs(entryPose09Fn(3100, false).lift - 57) < 1e-10);
+  assert.deepEqual({ ...entryPose09Fn(3200) }, { action: 'idle', elapsed: 0, lift: 0 });
+  assert.deepEqual({ ...entryPose09Fn(9000) }, { action: 'idle', elapsed: 5800, lift: 0 });
+});
+
+test('createSkyClock：每轮计时、重复调用与终局', () => {
+  const teamSkySource = fs.readFileSync(path.join(uiRoot, 'team-sky.js'), 'utf8');
+  const createSkyClockMatch = teamSkySource.match(/^function createSkyClock\(\) \{[\s\S]*?^\}/m);
+  assert.ok(createSkyClockMatch, '应在 team-sky.js 中找到 createSkyClock');
+  const createSkyClockFn = vm.runInNewContext(`(${createSkyClockMatch[0]})`);
+  const skyClock = createSkyClockFn();
+
+  assert.equal(skyClock.time(0), 0);
+
+  for (let skyRound = 1; skyRound <= 24; skyRound += 1) {
+    skyClock.begin(skyRound, 1500, false);
+    skyClock.begin(skyRound, 1500, false);
+    skyClock.begin(skyRound + 1, 1500, false);
+
+    const skyBase = ((skyRound - 1) * 1500) % 36000;
+    assert.equal(skyClock.time(0), skyBase);
+    assert.equal(skyClock.time(375), skyBase + 234.375);
+    assert.equal(skyClock.time(750), skyBase + 750);
+    assert.equal(skyClock.time(1500), (skyBase + 1500)%36000);
+
+    skyClock.finish();
+    skyClock.finish();
+    assert.equal(skyClock.time(0), (skyRound * 1500) % 36000);
+  }
+
+  skyClock.begin(25, 1500, true);
+  assert.equal(skyClock.time(750), 0);
+  skyClock.finish();
+  assert.equal(skyClock.time(1500), 0);
+});
+
+test('组队收题只接受完全匹配，错误席位含第零毫秒输入',()=>{
+  const ctx={CloseCue:{}};
+  vm.runInNewContext(source.match(/function judge\(correctPos,accepted\)\{[^}]+\}/)[0],ctx);
+  ctx.CloseCue.judge=ctx.judge;
+  vm.runInNewContext(source.match(/function kindOf\(round\)\{[^}]+\}/)[0],ctx);
+  const kind=inputs=>ctx.kindOf({options:[{correct:false},{correct:true},null,{correct:true}],inputs});
+  assert.equal(kind([0,100,null,200]),'complete');
+  assert.equal(kind([null,100,null,200]),'perfect');
+  assert.equal(kind([0,100,null,null]),'timeout');
+});
+test('组队 S20 仅自然剩三秒触发一次，暂停、读题、提前收题不补播',()=>{
+  const code=source.match(/let timerAudio=null[\s\S]*?function stopTimerAudio\(\)\{[^\n]+/)[0];
+  const events=[];
+  const ctx={window:{parent:{}},Audio:class{play(){} pause(){events.push('stopLoop')}},
+    hostAudio:{effect(name){events.push(name);return {name}},stopEffect(a){events.push('stop:'+a.name)}},
+    phase:'read',paused:false,t:3999,readMs:7000,deadline:()=>7000};
+  vm.runInNewContext(code,ctx);
+  ctx.startTimerAudio();ctx.syncCountdown09();
+  ctx.t=4000;ctx.paused=true;ctx.syncCountdown09();ctx.paused=false;
+  vm.runInContext('voiceWaiting=true;syncCountdown09();voiceWaiting=false;',ctx);
+  ctx.deadline=()=>3700;ctx.syncCountdown09();assert.deepEqual(events,[]);
+  ctx.deadline=()=>7000;ctx.syncCountdown09();ctx.syncCountdown09();ctx.stopTimerAudio();
+  assert.deepEqual(events,['stopLoop','countdown','stop:countdown']);
 });

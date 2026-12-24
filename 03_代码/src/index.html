@@ -1756,7 +1756,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.181',         // 图形题分组与有序多图选项
+  VERSION: '1.182',         // 收题判定、组队登场、决胜与昼夜
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2835,7 +2835,7 @@ const Lobby = {
   prepareArena() {
     // 保留准备画面，预取期间不抢焦点、不开始对局。
     const frame=document.createElement('iframe');
-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.181';
+    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.182';
     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
     frame.tabIndex=-1;
     this.screen.appendChild(frame);
@@ -2948,20 +2948,25 @@ const CloseCue = (() => {
   const smooth=x=>(x=clamp(x),x*x*(3-2*x));
   const easy=x=>1-(1-clamp(x))**3;
   const track=(t,points)=>{ for(let i=1;i<points.length;i++){const [a,u]=points[i-1],[b,v]=points[i];if(t<=b)return u+(v-u)*smooth((t-a)/(b-a));} return points[points.length-1][1]; };
-  function judge(correctPos,accepted){return !correctPos.length?'none':correctPos.every(i=>accepted[i]===true)?'perfect':'timeout';}
+  function judge(correctPos,accepted){
+    if(!correctPos.length)return 'none';
+    if(!correctPos.every(i=>accepted[i]===true))return 'timeout';
+    return accepted.some((hit,i)=>hit&&!correctPos.includes(i))?'complete':'perfect';
+  }
   function show(host,kind,rng=Math.random){
-    host.replaceChildren(); host.hidden=false; host.setAttribute('aria-label',({perfect:'完美回答',timeout:'回答超时',none:'本题没有正确答案'})[kind]);
+    host.replaceChildren(); host.hidden=false; host.setAttribute('aria-label',({complete:'回答结束',perfect:'完美回答',timeout:'回答超时',none:'本题没有正确答案'})[kind]);
     const parts={};
     function part(id,key,w,h,x=0,y=0){const el=document.createElement('img');el.src='assets/shared/ui/question/page07-v16-'+key+'.png';el.alt='';el.draggable=false;el.style.width=(w/7.4)+'%';el.style.left=((370+x-w/2)/7.4)+'%';el.style.top=((46+y-h/2)/.92)+'%';host.appendChild(el);parts[id]=el;}
     if(kind==='perfect'){part('base','perfectSign',740,92);part('star','star',76,74,-107,-2);glints.forEach(([side,y,w],i)=>part('s'+i,'spark',w,w,side*165,0));part('gleam','spark',15,15,-137,-24);part('twinkle','spark',11,11,-76,15);}
+    else if(kind==='complete'){part('base','timeoutSign',740,92);}
     else if(kind==='timeout'){part('base','timeoutSign',740,92);part('clock','clock',66,66,-103,-2);part('hand','hand',66,66,-103,-2);}
     else {part('base','none',740,92);part('face','face'+Math.floor(rng()*4),72,80,-194,-8);}
-    const spec={perfect:['完美','回答','#FFED82','rgba(0,62,46,.75)',400,200],timeout:['回答','超时','#FFF5C7','rgba(57,42,99,.65)',400,200],none:['本题','没有','#FFDC72','rgba(15,52,106,.70)',408,392]}[kind];
+    const spec={complete:['回答','结束','#FFF5C7','rgba(57,42,99,.65)',370,200],perfect:['完美','回答','#FFED82','rgba(0,62,46,.75)',400,200],timeout:['回答','超时','#FFF5C7','rgba(57,42,99,.65)',400,200],none:['本题','没有','#FFDC72','rgba(15,52,106,.70)',408,392]}[kind];
     const caption=document.createElement('div'); caption.className='cue-caption';
     Object.assign(caption.style,{left:(spec[4]/7.4)+'%',top:(44/.92)+'%',width:(spec[5]/7.4)+'%',textShadow:'0 1.1px 0 '+spec[3]});
     const accent=document.createElement('span'); accent.style.color=spec[2]; accent.textContent=kind==='perfect'?spec[0]:spec[1];
     if(kind==='perfect'){caption.append(accent,document.createTextNode(spec[1]));}
-    else if(kind==='timeout'){caption.append(document.createTextNode(spec[0]),accent);}
+    else if(kind==='timeout'||kind==='complete'){caption.append(document.createTextNode(spec[0]),accent);}
     else {caption.append(document.createTextNode(spec[0]),accent,document.createTextNode('正确答案'));}
     host.appendChild(caption);
     return {host,kind,parts};
@@ -4994,7 +4999,7 @@ const Game = {
     this.closeCueAt = this.gameNow();
     this.closeCue = CloseCue.show($('quizCue'), kind);
     CloseCue.render(this.closeCue, 0);
-    this.s17Audio = GameAudio.effect(({none:'noCorrect',timeout:'closeTimeout',perfect:'closePerfect'})[kind]) || null;
+    this.s17Audio = kind==='complete' ? null : GameAudio.effect(({none:'noCorrect',timeout:'closeTimeout',perfect:'closePerfect'})[kind]) || null;
     // 挂签与对应音效同时出现，合匣与清场等待撞击反馈走完。
     // 避免最后几帧判定被抹掉。挂签与题板收起仍同点消失，收匣后才进入下一题。
     this.gameTimeout(() => {

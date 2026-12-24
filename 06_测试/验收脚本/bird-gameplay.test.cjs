@@ -30,11 +30,12 @@ test('PAGE-07 V1.6 三态判定、素材和局内时钟动效', () => {
   const document={createElement:()=>({style:{},append(){}}),createTextNode:text=>({textContent:text})};
   const api=vm.runInNewContext(code+';CloseCue',{document});
   assert.equal(api.judge([], [false,true]),'none');
-  assert.equal(api.judge([0,2], [true,true,true]),'perfect');
+  assert.equal(api.judge([0,2], [true,true,true]),'complete');
+  assert.equal(api.judge([0,2], [true,false,true]),'perfect');
   assert.equal(api.judge([0,2], [true,true,false]),'timeout');
   assert.equal(api.judge([1], []),'timeout');
   const host={style:{},children:[],replaceChildren(){this.children=[];},appendChild(e){this.children.push(e);},setAttribute(k,v){this[k]=v;}};
-  for(const kind of ['perfect','timeout','none']){
+  for(const kind of ['perfect','timeout','none','complete']){
     let calls=0; const cue=api.show(host,kind,()=>{calls++;return .74;});
     assert.equal(calls,kind==='none'?1:0);
     for(const image of host.children.filter(e=>e.src))assert.ok(fs.existsSync(path.resolve(__dirname,'../../03_代码/src',image.src)));
@@ -525,10 +526,10 @@ test('S20 提前收题停止，正常到时不截断',()=>{
     assert.equal(g.countdownAudio,early?null:cue);
   }
 });
-test('三种收题标题显示期间题干和配图保留，标题结束后合匣',()=>{
-  for(const kind of ['none','timeout','perfect']) {
+test('四种收题标题显示期间题干和配图保留，标题结束后合匣',()=>{
+  for(const kind of ['none','timeout','perfect','complete']) {
     const timers=[], nodes={}; const node=id=>nodes[id]||=({style:{},hidden:false,classList:{remove(){}}});
-    const ctx={$:node,CloseCue:{judge:()=>kind,show:el=>(el.hidden=false,{}),render(){}},GameAudio:{effect(){}},Wonder:{feedbackEnd:()=>0,landingMs:()=>0},Page07Streak:{endAt:()=>0,extraHold:()=>0}};
+    const ctx={$:node,CloseCue:{judge:()=>kind,show:el=>(el.hidden=false,{}),render(){}},GameAudio:{effect(){assert.notEqual(kind,'complete')}},Wonder:{feedbackEnd:()=>0,landingMs:()=>0},Page07Streak:{endAt:()=>0,extraHold:()=>0}};
     const show=vm.runInNewContext(`({${method('showCloseCue')}})`,ctx).showCloseCue;
     const game={round:0,state:'SETTLE',correctPos:[],answered:[],blocks:[],gameNow:()=>1000,gameTimeout(fn,ms){timers.push({fn,ms})},nextRound(){}};
     show.call(game);assert.equal(node('quizCue').hidden,false);assert.notEqual(node('qStem').style.visibility,'hidden');assert.notEqual(node('qStemImage').style.visibility,'hidden');assert.notEqual(node('quizPaper').style.backgroundImage,"url('assets/shared/ui/question/v21-crate-closed.png')");

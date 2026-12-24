@@ -1,4 +1,4 @@
-// PAGE-09 · R58. Each game owns its clock. Only a real board close starts a step.
+// PAGE-09 · R59. Each game owns its clock. Only a real board close starts a step.
 function createSkyClock() {
   let steps = 0, lastRound = 0, active = null;
   return {
@@ -10,7 +10,7 @@ function createSkyClock() {
     time(elapsed) {
       const p = !active ? 0 : active.duration <= 0 ? 1 :
         Math.max(0, Math.min(1, elapsed / active.duration));
-      return ((steps % 16 + p * p * (3 - 2 * p)) * 2250) % 36000;
+      return ((steps % 24 + p * p * (3 - 2 * p)) * 1500) % 36000;
     },
     finish() {
       if (!active) return;
