@@ -132,10 +132,21 @@ const LakeLobby = (() => {
     const base=LobbyAssemblyV11.layout[page][key], layer=stage.querySelector('.v11-art'); if(!base) return;
     // V2.0 对照只给出三个示例状态，其他状态暂保留原装配。
     const spec=JSON.parse(JSON.stringify(base));
-    if(page==='02' && value==='24') {
-      const shifts=[-3,10,24,2], centers=[348,756,1164,1572];
-      let card=0; for(const img of spec.images) if(img[0]==='book0'||img[0]==='book1') img[1]+=shifts[card++];
-      for(const t of spec.text) { const i=centers.indexOf(t.x); if(i>=0){t.x+=shifts[i]; t.color=i===1?'#124FB0':'#152E4C';} }
+    const roundCenters=buttons.map((_,i)=>960+(i-(buttons.length-1)/2)*408);
+    if(page==='02') {
+      // 从原四档装配中只取可选题册，文字、装饰和热区共用新中心。
+      const centers=[348,756,1164,1572];
+      let card=0;
+      spec.images=spec.images.filter(img=>{
+        if(!['book0','book1'].includes(img[0]))return true;
+        const i=card++;if(i>=buttons.length)return false;
+        img[1]+=roundCenters[i]-centers[i];return true;
+      });
+      spec.text=spec.text.filter(t=>{
+        const i=centers.indexOf(t.x);if(i<0)return true;
+        if(i>=buttons.length)return false;
+        t.x=roundCenters[i];if(value==='24')t.color=i===next?'#124FB0':'#152E4C';return true;
+      });
     } else if(page==='04' && value==='2') {
       const shifts=[18,37,18]; for(const img of spec.images) if(img[0]!=='campus') {const i=img[1]<700?0:img[1]<1200?1:2;img[1]+=shifts[i];}
       for(const t of spec.text) if(t.owner!=='玩法' && t.owner!=='页标题'){const i=t.x<700?0:t.x<1200?1:2;t.x+=shifts[i];t.color=i===0?'#124FB0':'#152E4C';}
@@ -160,8 +171,8 @@ const LakeLobby = (() => {
     layer.replaceChildren();
     for(const [name,x,y,flip] of spec.images){ const el=document.createElement('img'); el.src=`./assets/ui/lobby-v11/${name}.png?v=1.153`; el.alt=''; el.draggable=false; el.style.cssText=`position:absolute;left:${x}px;top:${y}px;${page==='03'&&value==='3'&&name==='arch'?'filter:drop-shadow(0 10px 9px #29588352);':page==='03'&&value==='3'&&name==='side3'?'filter:drop-shadow(0 6px 6px #29588330);':''}${flip?'transform:scaleX(-1);':''}`; layer.append(el); }
     for(const t of spec.text){ const el=document.createElement('span'); el.className='v11-text'; el.textContent=t.v==='{mode.name}' ? stage.dataset.modeName : t.v; el.style.cssText=`left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;font-size:${t.size}px;color:${t.color};text-shadow:${t.shadow};transform:translate(${t.left?'0':'-50%'},-50%);`; layer.append(el); }
-    if(page==='02') { const centers=[348,756,1164,1572]; centers.forEach((x,i)=>{const focus=i===next,w=focus?376:304,y=focus?637.63:659.592; const cx=x+(value==='24'?[-3,10,24,2][i]:0); for(const sign of [-1,1]) {const dash=document.createElement('i'); dash.style.cssText=`position:absolute;left:${cx+sign*w*.193-w*.064}px;top:${y-1.5}px;width:${w*.128}px;height:3px;border-radius:3px;background:${focus?'#DDA543':'#94BADA'}`; layer.append(dash);}}); }
-    const xs=page==='02'?[348,756,1164,1572]:page==='04'?[454,960,1466]:null;
+    if(page==='02') { roundCenters.forEach((cx,i)=>{const focus=i===next,w=focus?376:304,y=focus?637.63:659.592; for(const sign of [-1,1]) {const dash=document.createElement('i'); dash.style.cssText=`position:absolute;left:${cx+sign*w*.193-w*.064}px;top:${y-1.5}px;width:${w*.128}px;height:3px;border-radius:3px;background:${focus?'#DDA543':'#94BADA'}`; layer.append(dash);}}); }
+    const xs=page==='02'?roundCenters:page==='04'?[454,960,1466]:null;
     const start=Math.max(0,Math.min(next-1,buttons.length-4));
     const gradeRows=[[188,846,1210,1506],[189,519,1210,1506],[189,519,1210,1506],[189,519,1210,1506],[189,485,816,1506],[189,485,781,1160]];
     buttons.forEach((b,i)=>{b.hidden=page==='03'&&(i<start||i>=start+4); if(b.hidden)return; const idle=page==='03'&&i!==next; const x=page==='03'?gradeRows[next][i-start]:(xs[i]-200); b.style.cssText=`left:${x}px;top:${page==='03'?(idle?414:230):290}px;width:${page==='03'?(idle?260:334):400}px;height:${page==='03'?(idle?362:536):550}px`;});

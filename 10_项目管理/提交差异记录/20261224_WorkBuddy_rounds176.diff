@@ -1,0 +1,81 @@
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index c1c078531892aa0aabd1b132cc3a4a39a98e80c3..3fc27104af91ab4ae094e94599533fe3cccb3b7c 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -474,7 +474,7 @@ body.touch.portrait #rotateHint{display:flex}
+ <script src="./ui/stem-layout.js?v=1.174"></script>
+ <script src="./ui/review-store.js?v=1"></script>
+ <script src="./assets/ui/lobby-v11/assembly.js?v=1.156"></script>
+-<script src="./ui/lake-lobby.js?v=1.156"></script>
++<script src="./ui/lake-lobby.js?v=1.176"></script>
+ <link rel="stylesheet" href="./ui/team-ready.css?v=1.175">
+ <script src="./ui/team-ready.js?v=1.175"></script>
+ <script src="./ui/page-05-ready.js?v=1.156"></script>
+@@ -1732,7 +1732,7 @@ const CFG = {
+   // 即 Σc 必须能被人数 P 整除（见 Fair.buildCorrectCounts）。1.9 起每 12 轮固定为：
+   //   2 人 Σc=12（每人 6 次）、3 人 Σc=18（每人 6 次）、4 人 Σc=20（每人 5 次）。
+   // R 取 12 的倍数时按份等比放大，整除性不变（12k/2、18k/3、20k/4 都是整数），四档都安全。
+-  ROUND_CHOICES: [12, 24, 36, 60],
++  ROUND_CHOICES: [12, 24, 36],
+   // 长局重复题的"安全间隔"：题池小于轮数时（如计算机 4-6 仅 52 题打 60 轮）必然要重现，
+   // 抽尽后只保留最近这么多条已用题干，保证同一道题至少隔 12 轮（一关）才可能再次出现。
+   REPEAT_GAP: 12,
+@@ -1754,7 +1754,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.175',         // 组队准备、云端竞技场与双台结算
++  VERSION: '1.176',         // 题量选择仅开放12、24、36题
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -2807,7 +2807,7 @@ const Lobby = {
+     if (this.mode !== 3 || this.page !== 'setup' || this.current() !== 'ready' || this.ready.size !== 4) return;
+     this.page = 'team';
+     this.screen.dataset.phase = 'team';
+-    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.175" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
++    this.screen.innerHTML = '<iframe title="组队竞答" src="./ui/team-competition.html?v=1.176" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+     this.screen.querySelector('iframe').focus();
+   },
+ 
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+index d3cda5208ffe1ce3e9122a7ed57e732a88014704..11e15df6fa3e533fc180234f5e270f1bd00f5a21 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.js"
+@@ -132,10 +132,21 @@ const LakeLobby = (() => {
+     const base=LobbyAssemblyV11.layout[page][key], layer=stage.querySelector('.v11-art'); if(!base) return;
+     // V2.0 对照只给出三个示例状态，其他状态暂保留原装配。
+     const spec=JSON.parse(JSON.stringify(base));
+-    if(page==='02' && value==='24') {
+-      const shifts=[-3,10,24,2], centers=[348,756,1164,1572];
+-      let card=0; for(const img of spec.images) if(img[0]==='book0'||img[0]==='book1') img[1]+=shifts[card++];
+-      for(const t of spec.text) { const i=centers.indexOf(t.x); if(i>=0){t.x+=shifts[i]; t.color=i===1?'#124FB0':'#152E4C';} }
++    const roundCenters=buttons.map((_,i)=>960+(i-(buttons.length-1)/2)*408);
++    if(page==='02') {
++      // 从原四档装配中只取可选题册，文字、装饰和热区共用新中心。
++      const centers=[348,756,1164,1572];
++      let card=0;
++      spec.images=spec.images.filter(img=>{
++        if(!['book0','book1'].includes(img[0]))return true;
++        const i=card++;if(i>=buttons.length)return false;
++        img[1]+=roundCenters[i]-centers[i];return true;
++      });
++      spec.text=spec.text.filter(t=>{
++        const i=centers.indexOf(t.x);if(i<0)return true;
++        if(i>=buttons.length)return false;
++        t.x=roundCenters[i];if(value==='24')t.color=i===next?'#124FB0':'#152E4C';return true;
++      });
+     } else if(page==='04' && value==='2') {
+       const shifts=[18,37,18]; for(const img of spec.images) if(img[0]!=='campus') {const i=img[1]<700?0:img[1]<1200?1:2;img[1]+=shifts[i];}
+       for(const t of spec.text) if(t.owner!=='玩法' && t.owner!=='页标题'){const i=t.x<700?0:t.x<1200?1:2;t.x+=shifts[i];t.color=i===0?'#124FB0':'#152E4C';}
+@@ -160,8 +171,8 @@ const LakeLobby = (() => {
+     layer.replaceChildren();
+     for(const [name,x,y,flip] of spec.images){ const el=document.createElement('img'); el.src=`./assets/ui/lobby-v11/${name}.png?v=1.153`; el.alt=''; el.draggable=false; el.style.cssText=`position:absolute;left:${x}px;top:${y}px;${page==='03'&&value==='3'&&name==='arch'?'filter:drop-shadow(0 10px 9px #29588352);':page==='03'&&value==='3'&&name==='side3'?'filter:drop-shadow(0 6px 6px #29588330);':''}${flip?'transform:scaleX(-1);':''}`; layer.append(el); }
+     for(const t of spec.text){ const el=document.createElement('span'); el.className='v11-text'; el.textContent=t.v==='{mode.name}' ? stage.dataset.modeName : t.v; el.style.cssText=`left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;font-size:${t.size}px;color:${t.color};text-shadow:${t.shadow};transform:translate(${t.left?'0':'-50%'},-50%);`; layer.append(el); }
+-    if(page==='02') { const centers=[348,756,1164,1572]; centers.forEach((x,i)=>{const focus=i===next,w=focus?376:304,y=focus?637.63:659.592; const cx=x+(value==='24'?[-3,10,24,2][i]:0); for(const sign of [-1,1]) {const dash=document.createElement('i'); dash.style.cssText=`position:absolute;left:${cx+sign*w*.193-w*.064}px;top:${y-1.5}px;width:${w*.128}px;height:3px;border-radius:3px;background:${focus?'#DDA543':'#94BADA'}`; layer.append(dash);}}); }
+-    const xs=page==='02'?[348,756,1164,1572]:page==='04'?[454,960,1466]:null;
++    if(page==='02') { roundCenters.forEach((cx,i)=>{const focus=i===next,w=focus?376:304,y=focus?637.63:659.592; for(const sign of [-1,1]) {const dash=document.createElement('i'); dash.style.cssText=`position:absolute;left:${cx+sign*w*.193-w*.064}px;top:${y-1.5}px;width:${w*.128}px;height:3px;border-radius:3px;background:${focus?'#DDA543':'#94BADA'}`; layer.append(dash);}}); }
++    const xs=page==='02'?roundCenters:page==='04'?[454,960,1466]:null;
+     const start=Math.max(0,Math.min(next-1,buttons.length-4));
+     const gradeRows=[[188,846,1210,1506],[189,519,1210,1506],[189,519,1210,1506],[189,519,1210,1506],[189,485,816,1506],[189,485,781,1160]];
+     buttons.forEach((b,i)=>{b.hidden=page==='03'&&(i<start||i>=start+4); if(b.hidden)return; const idle=page==='03'&&i!==next; const x=page==='03'?gradeRows[next][i-start]:(xs[i]-200); b.style.cssText=`left:${x}px;top:${page==='03'?(idle?414:230):290}px;width:${page==='03'?(idle?260:334):400}px;height:${page==='03'?(idle?362:536):550}px`;});
