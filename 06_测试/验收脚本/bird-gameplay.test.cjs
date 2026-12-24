@@ -70,15 +70,39 @@ test('新版冠军演出覆盖单冠和多种并列并正常结束',async()=>{
   const dir=path.resolve(__dirname,'../../03_代码/src');
   const script=fs.readFileSync(path.join(dir,'ui/award-finale.js'),'utf8');
   const params=JSON.parse(fs.readFileSync(path.join(dir,'assets/ui/page-11/award-motion-v1.8.1.json'),'utf8'));
-  for(const count of [1,2,3,4]){
+  for(const ids of [[1],[2],[3],[4],[1,2],[1,2,3],[1,2,3,4]]){
+    const count=ids.length;
     let raf,completed=0,error,draws=[];
     class ImageMock{set src(v){this.url=v;this.complete=true;this.naturalWidth=100;queueMicrotask(()=>this.onload?.());}decode(){return Promise.resolve();}}
     const first=new Map();let clock=0,landings=0;
-    const context=new Proxy({drawImage(im){draws.push(im.url);if(!first.has(im.url))first.set(im.url,clock);},ellipse(){landings++;},createRadialGradient(){return {addColorStop(){}};}},{get(t,k){return k in t?t[k]:()=>{};},set(t,k,v){t[k]=v;return true;}});
+    const seen=new Map();
+    let stageY;
+    function record(im,...args){
+      const url=im.url.split('?')[0];
+      draws.push(url);
+      if(!first.has(url))first.set(url,clock);
+      if(url.endsWith('award-arena.webp')){
+        const [x,y,w,h]=args;
+        stageY=y+681*h/1080;
+        if(count===1)assert.ok(x<=0 && y<=0 && x+w>=1920 && y+h>=1080);
+      }
+      const key=url.match(/award-(win(?:Pipi|3|4)?)\.webp$/)?.[1];
+      if(!key)return;
+      const c=params.params[key];
+      const [sx,sy,sw,sh,,dy,,height]=args;
+      const f=sy/sh*c.cols+sx/sw;
+      assert.ok(Number.isInteger(f)&&f>=0&&f<c.count);
+      if(!seen.has(key))seen.set(key,new Set());
+      seen.get(key).add(f);
+      const delta=stageY-(dy+height*(c.y[f]+1)/sh);
+      const airborne=c.air.some(([start,end])=>start<f&&f<end);
+      assert.ok(delta>=-0.01 && (airborne||delta<0.01),key+' sole at '+f);
+    }
+    const context=new Proxy({drawImage:record,ellipse(){landings++;},createRadialGradient(){return {addColorStop(){}};}},{get(t,k){return k in t?t[k]:()=>{};},set(t,k,v){t[k]=v;return true;}});
     const sandbox={Image:ImageMock,fetch:async()=>({ok:true,json:async()=>params}),document:{hidden:false,addEventListener(){},removeEventListener(){}},window:{parent:{GameAudio:{effect(){}}}},requestAnimationFrame:fn=>(raf=fn,1),cancelAnimationFrame(){raf=null;},console};
     const api=vm.runInNewContext(script+';AwardFinale',sandbox);
     const players=Array.from({length:4},(_,i)=>({id:i+1,score:100}));
-    api.start({getContext:()=>context},{winners:players.slice(0,count),clappers:players.slice(count)},null,null,()=>completed++,e=>error=e);
+    api.start({getContext:()=>context},{winners:players.filter(p=>ids.includes(p.id)),clappers:players.filter(p=>!ids.includes(p.id))},null,null,()=>completed++,e=>error=e);
     await new Promise(resolve=>setImmediate(resolve));
     for(let t=0;t<9000&&raf;t+=25){const next=raf;raf=null;clock=t;next(t);}
     assert.equal(error,undefined);assert.equal(completed,1);
@@ -86,7 +110,8 @@ test('新版冠军演出覆盖单冠和多种并列并正常结束',async()=>{
     const title=firstAt(count===1?'pennant':'tieTitle'),avatar=firstAt('stripBlue'),digits=firstAt('digits2');
     assert.ok(Math.abs(avatar-title-130)<=25 && Math.abs(digits-title-280)<=25);
     assert.ok(landings>0);
-    for(const [i,key] of ['win','winPipi','win3','win4'].entries())assert.equal(draws.some(v=>v.endsWith('award-'+key+'.webp')),i<count);
+    for(const [i,key] of ['win','winPipi','win3','win4'].entries())assert.equal(draws.some(v=>v.endsWith('award-'+key+'.webp')),ids.includes(i+1));
+    for(const frames of seen.values())assert.equal(frames.size,72);
     if(count===4)assert.equal(draws.some(v=>v.includes('cheer18_')),false);
     else assert.ok(draws.some(v=>v.endsWith('award-cheer18_'+(4-count)+'.png')));
   }
