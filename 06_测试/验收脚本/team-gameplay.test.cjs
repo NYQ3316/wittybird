@@ -543,3 +543,83 @@ test('组队领奖台按登台、亮分时刻各响一次，平局跳过冠军�
     assert.deepEqual(events,mode===2?['score']:['champion','score']);
   }
 });
+
+function extractFunction(name) {
+  const match = source.match(new RegExp(`^function ${name}\\b[\\s\\S]*?^\\}$`, 'm'));
+  assert.ok(match, `找不到函数 ${name}`);
+  return match[0];
+}
+
+test('gapAudio09：抵消后不再播放，单方命中按边界触发且跳帧有效', () => {
+  const calls = [];
+  const context = {
+    HIT: 740,
+    hostAudio: { effect: (...args) => calls.push(args) }
+  };
+
+  vm.runInNewContext(extractFunction('gapAudio09'), context);
+
+  const clash = { clash: true, target: 0 };
+  context.gapAudio09(-1, 0, clash);
+  context.gapAudio09(0, 310, clash);
+  assert.equal(calls.filter(args => args.includes('cancelEnergy')).length, 1);
+  assert.equal(calls.filter(args => args.includes('glove')).length, 0);
+
+  context.gapAudio09(0,500,{target:null});assert.deepEqual(calls,[['cancelEnergy']]);
+  const singleCalls = [];
+  const singleContext = {
+    HIT: 740,
+    hostAudio: { effect: (...args) => singleCalls.push(args) }
+  };
+  vm.runInNewContext(extractFunction('gapAudio09'), singleContext);
+  const single = { target: 2 };
+  singleContext.gapAudio09(0, 309, single);
+  assert.equal(singleCalls.filter(args => args.includes('glove')).length, 0);
+  singleContext.gapAudio09(309, 310, single);
+  singleContext.gapAudio09(310, 621, single);
+  assert.equal(singleCalls.filter(args => args.includes('glove')).length, 1);
+
+  const jumpCalls = [];
+  const jumpContext = {
+    HIT: 740,
+    hostAudio: { effect: (...args) => jumpCalls.push(args) }
+  };
+  vm.runInNewContext(extractFunction('gapAudio09'), jumpContext);
+  jumpContext.gapAudio09(0, 500, { target: 0 });
+  assert.equal(jumpCalls.filter(args => args.includes('glove')).length, 1);
+});
+
+test('syncFlow：重叠传输只开始和结束一次，切到 gap 后停止', () => {
+  const events = [];
+  const context = {
+    flowCount: 0,
+    phase: 'reveal',
+    result: {},
+    r: {},
+    t: 0,
+    chargeVisual: () => ({
+      tokens: [
+        { send: 100, arrive: 1820 },
+        { send: 345, arrive: 2065 }
+      ]
+    }),
+    closeAt: () => 0,
+    hostAudio: {
+      beginFlow: () => events.push('begin'),
+      endFlow: () => events.push('end')
+    }
+  };
+
+  vm.runInNewContext(extractFunction('syncFlow'), context);
+  for (const t of [99, 100, 345, 1820, 2065]) {
+    context.t = t;
+    context.syncFlow();
+  }
+  assert.deepEqual(events, ['begin', 'end']);
+
+  context.t = 100; context.syncFlow(); assert.deepEqual(events, ['begin','end','begin']);
+  context.phase = 'gap';
+  context.t = 100;
+  context.syncFlow();
+  assert.deepEqual(events, ['begin','end','begin','end']);
+});

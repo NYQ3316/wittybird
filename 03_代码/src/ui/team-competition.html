@@ -1960,9 +1960,18 @@ function drawStage50(clean=0){if(!A)return;if(density!==(window.devicePixelRatio
 let flowCount=0;
 function syncFlow(){
  const tokens=phase==='reveal'&&result&&r?chargeVisual([0,0],r.options,r.inputs,closeAt()+t,closeAt(),true).tokens:[];
- const count=tokens.filter(p=>closeAt()+t>=p.send&&closeAt()+t<p.arrive).length;
- while(flowCount<count){hostAudio?.beginFlow();flowCount++;}
- while(flowCount>count){hostAudio?.endFlow();flowCount--;}
+ const active=tokens.some(p=>closeAt()+t>=p.send&&closeAt()+t<p.arrive);
+ if(active&&!flowCount){hostAudio?.beginFlow();flowCount=1;}
+ else if(!active&&flowCount){hostAudio?.endFlow();flowCount=0;}
+}
+// S14 自带 430ms 伸展声，重音对齐画面命中。抵消只在间隙开始播放一次。
+function gapAudio09(prev,now,s){
+ if(s.clash){
+  if(prev<0&&now>=0)hostAudio?.effect('cancelEnergy');
+  return;
+ }
+ const start=HIT-430;
+ if(s.target!=null&&prev<start&&now>=start)hostAudio?.effect('glove');
 }
 function fail(error){if(window.parent!==window)parent.postMessage({type:'team-failed'},location.origin);console.error('[组队竞答]',error);stopTimerAudio();stopQuestionAudio();while(flowCount>0){hostAudio?.endFlow();flowCount--;}change('error');show('<h2>组队竞答暂时无法启动</h2><p>按 Esc 返回大厅后重新进入。</p>');}
 
@@ -1975,6 +1984,7 @@ function loop(now){
   if(!paused){
    birdClock+=dt;
    if(phase==='entry')play54(t,t+dt);
+   if(phase==='gap')gapAudio09(t,t+dt,result);
    t+=dt;
    if(phase==='entry'&&t>=spans.entry&&window.parent.teamBirdPose&&!window.parent.teamActionsReady){
     // 网络慢时保留真实竞技场和待机，不提前发题。
@@ -1993,8 +2003,7 @@ function loop(now){
     change('read','可以撞箱');playQuestionAudio(r.id,startReadCountdown);
    }else if(phase==='read'&&t>=deadline())reveal();
    else if(phase==='reveal'&&t>=revealSpan()){
-    if(result.clash)hostAudio?.effect('cancelEnergy');
-    else if(result.target!==null)hostAudio?.effect('glove');
+    gapAudio09(-1,0,result);
     skyClock.begin(r.n,span31(result),g.result);
     change('gap');
    }else if(phase==='gap'&&t>=span31(result)){
