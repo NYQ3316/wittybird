@@ -128,9 +128,15 @@ function scatter(t,front){
   ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.fillStyle='rgba(255,255,255,.34)';ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h*.22);ctx.restore();
  }
 }
+const tie=mode===2,begin=tie?360:490,done=tie?910:1000,head=tie?940:1290,score=tie?1260:1800,keys=tie?1630:2450;
+ let championPlayed=false,scorePlayed=false;
+ function podiumAudio(ms){
+  if(!tie&&!championPlayed&&ms>=begin){championPlayed=true;window.parent?.GameAudio?.effect('champion');}
+  if(!scorePlayed&&ms>=score){scorePlayed=true;window.parent?.GameAudio?.effect('score');}
+ }
 function draw(t){
   ctx.setTransform(canvas.width/1920,0,0,canvas.height/1080,0,0);
- const tie=mode===2,begin=tie?360:490,done=tie?910:1000,head=tie?940:1290,score=tie?1260:1800,keys=tie?1630:2450;
+
  const fade=ramp(t,begin-175,begin+180);put(A.bg,0,0);scatter(t,false);
  for(let k=0;k<2;k++){
   const win=mode===k,x=204+k*808,y=win?527:616,p=clamp((t-begin)/(done-begin)),up=1-(1-p)**3;
@@ -172,7 +178,7 @@ function draw(t){
  function tick(now){
   if(sent)return;
   const ms=Math.min(duration(),now-start);
-  draw(ms);
+  podiumAudio(ms);draw(ms);
   if(ms<duration())requestAnimationFrame(tick);
  }
  draw(0);requestAnimationFrame(tick);

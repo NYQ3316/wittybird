@@ -14,7 +14,7 @@
 #podium .action{border:none;box-shadow:none;cursor:pointer;margin:0}
 #podium[hidden],#cue09[hidden],#floatPause[hidden]{display:none!important}
 #veil{z-index:4}
-</style><style>@font-face{font-family:"WittyBird Game Sans Extended";font-weight:700;src:url('../assets/fonts/wittybird-sans-700.woff2')}</style><script src="./team-sky.js?v=1.182"></script><script src="./stem-layout.js?v=1.174"></script><script src="./team-podium-assets.js?v=1.175"></script><script src="./team-podium.js?v=1.175"></script></head><body><main>
+</style><style>@font-face{font-family:"WittyBird Game Sans Extended";font-weight:700;src:url('../assets/fonts/wittybird-sans-700.woff2')}</style><script src="./team-sky.js?v=1.182"></script><script src="./stem-layout.js?v=1.174"></script><script src="./team-podium-assets.js?v=1.175"></script><script src="./team-podium.js?v=1.183"></script></head><body><main>
 <div id="stage" class="stage"><div class="screen"><canvas id="canvas" width="1920" height="1080" aria-label="四席组队竞答舞台"></canvas><div id="cue09" hidden></div>
 <div id="podium" hidden>
 <button id="backHome" class="action" disabled><span>返回主界面</span></button>
@@ -757,7 +757,7 @@ function drawSkyStage(){
  paintSky(c,skyClock.time(t),A.sky52);
  c.drawImage(A.skyStructure,0,0);
 }
-function start(){birdClock=0;skyClock=createSkyClock();stopTimerAudio();stopQuestionAudio();if(window.parent!==window)readMs=7000;hostAudio?.track('quiz');window.TeamPodium?.warm().catch(error=>console.warn('领奖台预加载失败，结算时重试',error));g=R.create(bank,grade);r=null;result=null;paused=false;show('');change('entry','双方入场，三点生命。');}
+function start(){birdClock=0;skyClock=createSkyClock();stopTimerAudio();stopQuestionAudio();if(window.parent!==window)readMs=7000;hostAudio?.track('entry');window.TeamPodium?.warm().catch(error=>console.warn('领奖台预加载失败，结算时重试',error));g=R.create(bank,grade);r=null;result=null;paused=false;show('');change('entry','双方入场，三点生命。');}
 function next(){const previous44=carryLife44(),first42=phase==='fold37';dropSoundPlayed=false;result=null;r=R.prepare(g);if(r&&previous44)carry44.set(r,previous44);if(r)r.intro42=first42;if(!r){change('error','题目未能生成，本题未计入。');show('<h2>题目未生成</h2><p>当前题没有计号，也没有计入机会统计。</p><div class="actions"><button id="again" class="primary">重新取题</button><button id="back">退出对局</button></div>');$('again').onclick=()=>{show('');next();};$('back').onclick=menu;return;}if(r.revived.some(i=>i!==null))hostAudio?.effect('revive');change('slide','题板下滑中，尚未公布题目。');}
 // 第 9 题完整结算后，若未决出胜负则插入决胜说明。
 const messageAt37=660, messageIn37=205, hold37=messageAt37+messageIn37+1500, out37=400;
@@ -830,7 +830,7 @@ function alarm37(){
 function report(){
  if(!g?.result || phase==='report')return;
  change('report','本局结束');
- hostAudio?.track('result');hostAudio?.effect('score');
+ hostAudio?.track('result');
  TeamPodium.mount(g,canvas,type=>{
   hostAudio?.effect(type==='team-rematch'?'confirm':'back');
   if(window.parent!==window)parent.postMessage({type},location.origin);
@@ -840,10 +840,14 @@ function report(){
 function togglePause(){if(!['entry','alarm37','fold37','slide','read','reveal','gap','final'].includes(phase))return;
  paused=!paused;if(paused){timerWasPlaying=!!timerAudio&&!timerAudio.paused;if(timerWasPlaying)timerAudio.pause();voiceWasPlaying=!!questionVoice&&!questionVoice.paused;if(voiceWasPlaying)questionVoice.pause();hostAudio?.pause();hostAudio?.effect('back',true);show('<div class="eyebrow">暂停 / 计时已冻结</div><h2>休息一下</h2><div class="actions"><button id="resume" class="primary">继续对局</button><button id="leave">退出本局</button></div>');$('resume').onclick=togglePause;$('leave').onclick=()=>{hostAudio?.effect('back',true);show('<h2>退出本局？</h2><p>本局不会生成胜负或战报。</p><div class="actions"><button id="confirm">确认退出</button><button id="resume" class="primary">继续对局</button></div>');$('confirm').onclick=()=>{if(window.parent===window)hostAudio?.effect('confirm',true);menu();};$('resume').onclick=togglePause;};}else {if(timerWasPlaying&&timerAudio){const p=timerAudio.play();if(p?.catch)p.catch(()=>{});}timerWasPlaying=false;if(voiceWasPlaying&&questionVoice){const audio=questionVoice,finish=voiceFinish;try{const p=audio.play();if(p?.catch)p.catch(()=>{if(questionVoice===audio)finish?.();});}catch(_){if(questionVoice===audio)finish?.();}}voiceWasPlaying=false;hostAudio?.resume();hostAudio?.effect('confirm');last=performance.now();if(voiceDonePending)startReadCountdown();show('');}}
 
+function playClose09(round){
+ const sound={perfect:'closePerfect',timeout:'closeTimeout',none:'noCorrect'}[kindOf(round)];
+ if(sound)hostAudio?.effect(sound);
+}
 function reveal(){
  if(phase!=='read'||r.closed)return;
  r.endAt=deadline();
- stopTimerAudio();stopQuestionAudio();hostAudio?.effect('timeup');
+ stopTimerAudio();stopQuestionAudio();playClose09(r);
  result=R.settle(g);change('reveal','收题');
 }
 let dropSoundPlayed=false;
