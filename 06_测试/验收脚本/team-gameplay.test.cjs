@@ -53,14 +53,15 @@ test('嵌入页资源就绪后握手、入场绘制并进入首题', async () =>
   const canvasContext = new Proxy({}, {get(obj, key){ if (key in obj) return obj[key]; if (key === 'measureText') return s => ({width: String(s).length * 15}); if (String(key).startsWith('create')) return () => gradient; return () => {}; }, set(obj,key,value){obj[key]=value;return true;}});
   const assetText = source.match(/<script id="assets" type="application\/json">([\s\S]*?)<\/script>/)[1];
   function node(id){return nodes[id] ??= {id, hidden:false, disabled:false, textContent:id === 'assets' ? assetText : '', style:{}, classList:{add(){},remove(){}}, setAttribute(){}, remove(){}, addEventListener(){}, querySelector(){return null;}, getBoundingClientRect(){return {width:1280,height:720};}, getContext(){return canvasContext;}};}
-  const parent = {reviewQuestionBank:bank,GameAudio:{track(){},voice(){},effect(){},beginFlow(){},endFlow(){}},postMessage(data,origin){posts.push({data,origin});}};
-  class FakeImage {set src(value){queueMicrotask(()=>this.onload());}}
+  const parent = {reviewQuestionBank:bank,GameAudio:{pause(){},resume(){},track(){},voice(){},effect(){},beginFlow(){},endFlow(){}},postMessage(data,origin){posts.push({data,origin});}};
+  class FakeImage {set src(value){this.complete=true;this.naturalWidth=1920;queueMicrotask(()=>this.onload?.());}}
   const document = {hidden:false, getElementById:node, createElement(){return node('style');}, head:{append(){}},addEventListener(){}};
   const ctx = {document,parent,location:{origin:'https://example.test'},performance:{now:()=>0},Image:FakeImage,Audio:class {play(){return Promise.resolve();} addEventListener(){} pause(){} removeAttribute(){} load(){}},requestAnimationFrame:fn=>frames.push(fn),setTimeout,clearTimeout,console,queueMicrotask};
   ctx.window=ctx;ctx.devicePixelRatio=1;ctx.matchMedia=()=>({matches:false});ctx.addEventListener=(name,fn)=>{(listeners[name]??=[]).push(fn);};
   vm.createContext(ctx);vm.runInContext(script,ctx);
   node('style').dataset={};
   vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/stem-layout.js'),'utf8'),ctx);
+  vm.runInContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/team-sky.js'),'utf8'),ctx);
   const layout=ctx.StemLayout;
   const sample=layout.parse({stem:'○○○和●● 图中一共有几个空心圆？'});
   assert.equal(sample.groups.map(g=>g.ch).join(''),'○○○和●●');
@@ -77,6 +78,15 @@ test('嵌入页资源就绪后握手、入场绘制并进入首题', async () =>
   assert.ok(frames.length);frames.shift()(0);assert.equal(ctx.page09Mode.state.phase,'entry');
   frames.shift()(10000);assert.equal(ctx.page09Mode.state.phase,'slide');assert.equal(ctx.page09Mode.state.n,1);
   frames.shift()(20000);assert.equal(ctx.page09Mode.state.phase,'read');
+  vm.runInContext("closeHost=null",ctx); // DOM cue animation is independent of the board clock.
+  const sky=()=>vm.runInContext('skyClock.time(t)',ctx);
+  frames.shift()(30000);assert.equal(ctx.page09Mode.state.phase,'reveal');assert.equal(sky(),0);
+  frames.shift()(40000);assert.equal(ctx.page09Mode.state.phase,'gap');assert.equal(sky(),0);
+  frames.shift()(560);assert.equal(sky(),1125);
+  vm.runInContext('togglePause()',ctx);frames.shift()(50000);assert.equal(sky(),1125);
+  vm.runInContext('togglePause()',ctx);frames.shift()(800);assert.equal(sky(),2250);
+  assert.equal(ctx.page09Mode.state.phase,'slide');
+  frames.shift()(300);assert.equal(sky(),2250);
 });
 test('正式题库各年级可生成纯文字四人题目', () => {
   const formal = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../04_配置/游戏配置/question-bank.json'), 'utf8')).questions;
@@ -306,4 +316,45 @@ test('双举翼仅在按钮可用后响应，取消、失焦、持续举手不�
  pose.setBothHandsUp(true);tick(7599);assert.deepEqual(events,[]);
  tick(7600);pose.setBothHandsUp(true);tick(9000);buttons[0].onclick();
  assert.deepEqual(events,['team-rematch']);
+});
+
+test('昼夜按回合去重，普通和出拳同幅，跳帧、决胜、终局与重赛',()=>{
+  const ctx={window:{}};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/team-sky.js'),'utf8'),ctx);
+  const sky=ctx.createSkyClock();
+  for(let i=1;i<=24;i++){
+    const duration=i%2?1120:1700;
+    sky.begin(i,duration,false);
+    sky.begin(i,1,false);
+    assert.equal(sky.time(duration/2),((i-1)*2250+1125)%36000);
+    const target=i*2250%36000;
+    assert.equal(sky.time(duration+300),target);
+    sky.finish();sky.finish();sky.begin(i,duration,false);
+    assert.equal(sky.time(400),target);
+  }
+  sky.begin(25,0,false);assert.equal(sky.time(0),20250);sky.finish();
+  sky.begin(26,1700,true);assert.equal(sky.time(1700),20250);
+  assert.equal(ctx.createSkyClock().time(9999),0);
+});
+
+test('昼夜资源映射完整，复用月亮，缺图时保留最近有效画面',()=>{
+  const {skyFrames,skyStructure}=JSON.parse(source.match(/<script id="assets" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(skyFrames.length,8);
+  assert.equal(skyFrames[3].body,'');
+  const urls=new Set(skyFrames.flatMap(f=>[f.bg,f.body]).filter(Boolean));
+  assert.equal(urls.size,13);
+  for(const url of [...urls,skyStructure])assert.ok(fs.existsSync(path.resolve(__dirname,'../../03_代码/src/ui',url)),url);
+  const loaded=[],draws=[],composed=[];
+  class Picture {set src(url){loaded.push(url);this.complete=true;this.naturalWidth=url===skyFrames[1].bg?0:1920;}}
+  const ctx={window:{},Image:Picture,document:{createElement:()=>({getContext:()=>({
+    drawImage:img=>composed.push(img),clearRect(){},save(){},restore(){}
+  })})}};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/team-sky.js'),'utf8'),ctx);
+  const paint=ctx.window.createTeamSky(skyFrames),dest={drawImage:img=>draws.push(img)};
+  assert.deepEqual(loaded,[...urls]);
+  paint(dest,2250,'fallback');assert.equal(draws[0],'fallback');
+  paint(dest,0,'fallback');assert.equal(composed.length,2);
+  paint(dest,0,'fallback');paint(dest,2250,'fallback');
+  assert.equal(composed.length,2);assert.equal(draws[1],draws[3]);
+  paint(dest,13500,'fallback');assert.equal(composed.length,3);
 });
