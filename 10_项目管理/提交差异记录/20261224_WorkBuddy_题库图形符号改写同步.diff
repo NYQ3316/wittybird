@@ -1,0 +1,1765 @@
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.json" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.json"
+index 52cd6f54356e61e135a000f049e7565b5de59a3c..d687aba3accaa6c1503449f8cc8974f9c0c36758 100644
+--- "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.json"
++++ "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.json"
+@@ -1,6 +1,6 @@
+ {
+  "schemaVersion": 1,
+- "bankVersion": "2026-12-22.34",
++ "bankVersion": "2026-12-24.1",
+  "questions": [
+   {
+    "id": 101001001,
+@@ -6304,7 +6304,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "小雨问：你家在哪儿□　□里填什么？",
++   "stem": "小雨问：你家在哪儿( )　（）中填什么？",
+    "correct": [
+     "？"
+    ],
+@@ -6322,7 +6322,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "平平地说「我在家看书□」，空里填什么？",
++   "stem": "平平地说「我在家看书( )」，（）中填什么？",
+    "correct": [
+     "。"
+    ],
+@@ -6340,7 +6340,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "小青大喊：「这里真美啊□」□填什么？",
++   "stem": "小青大喊：「这里真美啊( )」（）中填什么？",
+    "correct": [
+     "！"
+    ],
+@@ -6358,7 +6358,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "小明轻声说：「书放好了□」□里填什么？",
++   "stem": "小明轻声说：「书放好了( )」（）中填什么？",
+    "correct": [
+     "。"
+    ],
+@@ -6394,7 +6394,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "小青小声说：「天亮了□」□里填什么？",
++   "stem": "小青小声说：「天亮了( )」（）中填什么？",
+    "correct": [
+     "。"
+    ],
+@@ -6412,7 +6412,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "大家大喊：「快停下□」□填什么？",
++   "stem": "大家大喊：「快停下( )」（）中填什么？",
+    "correct": [
+     "！"
+    ],
+@@ -6430,7 +6430,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "「天亮了□小鸟飞出来。」□里填什么？",
++   "stem": "「天亮了( )小鸟飞出来。」（）中填什么？",
+    "correct": [
+     "，"
+    ],
+@@ -6448,7 +6448,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "小明问：明天你也去吗□　□里填什么？",
++   "stem": "小明问：明天你也去吗( )　（）中填什么？",
+    "correct": [
+     "？"
+    ],
+@@ -6466,7 +6466,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "小雨说□“我家有一只小狗。”　□里填什么？",
++   "stem": "小雨说( )“我家有一只小狗。”　（）中填什么？",
+    "correct": [
+     "："
+    ],
+@@ -7865,16 +7865,24 @@
+    "subject": "chinese",
+    "knowledge": "形状与颜色",
+    "type": "single",
+-   "stem": "□和○，什么图形有角？",
++   "stem": "哪种图形有角？",
+    "correct": [
+-    "□"
++    "蓝正方形"
+    ],
+    "wrong": [
+-    "○",
++    "绿圆形",
+     "两个都有",
+     "两个都没有"
+    ],
+-   "difficulty": "easy"
++   "difficulty": "easy",
++   "pic": {
++    "assetId": "shared-square-blue",
++    "n": 1,
++    "b": {
++     "assetId": "shared-circle-green",
++     "n": 1
++    }
++   }
+   },
+   {
+    "id": 101018021,
+@@ -9193,7 +9201,7 @@
+    "subject": "math",
+    "knowledge": "数的组成",
+    "type": "single",
+-   "stem": "9 = □ + 6 ，□里填几？",
++   "stem": "9 = ( ) + 6 ，（）中填什么？",
+    "correct": [
+     "3"
+    ],
+@@ -9609,7 +9617,7 @@
+    "subject": "math",
+    "knowledge": "100以内数的认识",
+    "type": "single",
+-   "stem": "60 、 70 、 80 、□。□里填几？",
++   "stem": "60 、 70 、 80 、( )。（）中填什么？",
+    "correct": [
+     "90"
+    ],
+@@ -9736,7 +9744,7 @@
+    "subject": "math",
+    "knowledge": "100以内数的认识",
+    "type": "single",
+-   "stem": "3 个十和□个一是 37 。□里填几？",
++   "stem": "3 个十和( )个一是 37 。（）中填什么？",
+    "correct": [
+     "7"
+    ],
+@@ -10284,7 +10292,7 @@
+    "subject": "math",
+    "knowledge": "数的大小比较",
+    "type": "single",
+-   "stem": "18 □ 16 ，□里填什么才对？",
++   "stem": "18 ( ) 16 ，（）中填什么？",
+    "correct": [
+     ">"
+    ],
+@@ -10464,7 +10472,7 @@
+    "subject": "math",
+    "knowledge": "数的大小比较",
+    "type": "single",
+-   "stem": " □5 比 45 小，□里能填几？",
++   "stem": "( )5 比 45 小，（）中填什么？",
+    "correct": [
+     "3"
+    ],
+@@ -11452,7 +11460,7 @@
+    "subject": "math",
+    "knowledge": "20以内进位加法",
+    "type": "single",
+-   "stem": "算 8 + 7 ：先算 8 + □ = 10 ，□里填几？",
++   "stem": "算 8 + 7 ：先算 8 + ( ) = 10 ，（）中填什么？",
+    "correct": [
+     "2"
+    ],
+@@ -11470,7 +11478,7 @@
+    "subject": "math",
+    "knowledge": "20以内进位加法",
+    "type": "single",
+-   "stem": "6 + 7 = 10 +□，□里填几？",
++   "stem": "6 + 7 = 10 +( )，（）中填什么？",
+    "correct": [
+     "3"
+    ],
+@@ -11506,7 +11514,7 @@
+    "subject": "math",
+    "knowledge": "20以内进位加法",
+    "type": "single",
+-   "stem": "9 +□= 16 ，□里填几？",
++   "stem": "9 +( )= 16 ，（）中填什么？",
+    "correct": [
+     "7"
+    ],
+@@ -11581,7 +11589,7 @@
+    "subject": "math",
+    "knowledge": "20以内进位加法",
+    "type": "single",
+-   "stem": "□+ 5 = 13 ，□里填几？",
++   "stem": "( )+ 5 = 13 ，（）中填什么？",
+    "correct": [
+     "8"
+    ],
+@@ -11875,7 +11883,7 @@
+    "subject": "math",
+    "knowledge": "20以内进位加法",
+    "type": "single",
+-   "stem": "5 + 8 = 8 +□，□里填几？",
++   "stem": "5 + 8 = 8 +( )，（）中填什么？",
+    "correct": [
+     "5"
+    ],
+@@ -12418,7 +12426,7 @@
+    "subject": "math",
+    "knowledge": "20以内退位减法",
+    "type": "single",
+-   "stem": "11 -□= 4 ，□里填几？",
++   "stem": "11 -( )= 4 ，（）中填什么？",
+    "correct": [
+     "7"
+    ],
+@@ -12490,7 +12498,7 @@
+    "subject": "math",
+    "knowledge": "20以内退位减法",
+    "type": "single",
+-   "stem": "15 -□的结果要是 9 ，□里填几？",
++   "stem": "15 -( )的结果要是 9 ，（）中填什么？",
+    "correct": [
+     "6"
+    ],
+@@ -12508,7 +12516,7 @@
+    "subject": "math",
+    "knowledge": "20以内退位减法",
+    "type": "single",
+-   "stem": "□- 8 = 6 ，□里填几？",
++   "stem": "( )- 8 = 6 ，（）中填什么？",
+    "correct": [
+     "14"
+    ],
+@@ -12877,7 +12885,7 @@
+    "subject": "math",
+    "knowledge": "20以内退位减法",
+    "type": "single",
+-   "stem": "14 - 6 = □ + 3 ，□里填几？",
++   "stem": "14 - 6 = ( ) + 3 ，（）中填什么？",
+    "correct": [
+     "5"
+    ],
+@@ -12895,7 +12903,7 @@
+    "subject": "math",
+    "knowledge": "20以内退位减法",
+    "type": "single",
+-   "stem": "□- 7 比 13 - 7 多 1 ，□里填几？",
++   "stem": "( )- 7 比 13 - 7 多 1 ，（）中填什么？",
+    "correct": [
+     "14"
+    ],
+@@ -14349,7 +14357,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "○●○●○○，有几个○？",
++   "stem": "图中一共有几个绿圆形？",
+    "correct": [
+     "4"
+    ],
+@@ -14359,7 +14367,15 @@
+     "5",
+     "6"
+    ],
+-   "difficulty": "easy"
++   "difficulty": "easy",
++   "pic": {
++    "assetId": "shared-circle-green",
++    "n": 4,
++    "b": {
++     "assetId": "shared-circle-orange",
++     "n": 2
++    }
++   }
+   },
+   {
+    "id": 102008040,
+@@ -14367,7 +14383,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "△△加□□□□，一共几个？用什么算式？",
++   "stem": "一共有几个图形？用什么算式？",
+    "correct": [
+     "2+4"
+    ],
+@@ -14377,7 +14393,15 @@
+     "4+4",
+     "2+3"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "pic": {
++    "assetId": "shared-triangle-purple",
++    "n": 2,
++    "b": {
++     "assetId": "shared-square-blue",
++     "n": 4
++    }
++   }
+   },
+   {
+    "id": 102008041,
+@@ -14385,7 +14409,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "●●●●●去掉两个，还有几个●？",
++   "stem": "去掉2个圆形，还剩几个？",
+    "correct": [
+     "3 个"
+    ],
+@@ -14395,7 +14419,11 @@
+     "5 个",
+     "7 个"
+    ],
+-   "difficulty": "easy"
++   "difficulty": "easy",
++   "pic": {
++    "assetId": "shared-circle-orange",
++    "n": 5
++   }
+   },
+   {
+    "id": 102008042,
+@@ -14403,7 +14431,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "□□□，再放 5 个□，现在有几个？",
++   "stem": "再放5个正方形，现在有几个？",
+    "correct": [
+     "8"
+    ],
+@@ -14413,7 +14441,11 @@
+     "5",
+     "7"
+    ],
+-   "difficulty": "easy"
++   "difficulty": "easy",
++   "pic": {
++    "assetId": "shared-square-blue",
++    "n": 3
++   }
+   },
+   {
+    "id": 102008043,
+@@ -14421,7 +14453,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "●●●●●比○○多几个？用什么算式？",
++   "stem": "橙圆形比绿圆形多几个？用什么算式？",
+    "correct": [
+     "5-2"
+    ],
+@@ -14431,7 +14463,15 @@
+     "5-3",
+     "2+2"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "pic": {
++    "assetId": "shared-circle-orange",
++    "n": 5,
++    "b": {
++     "assetId": "shared-circle-green",
++     "n": 2
++    }
++   }
+   },
+   {
+    "id": 102008044,
+@@ -14439,7 +14479,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "△△△，每个△上放 1 个○，要几个○？",
++   "stem": "每个三角形上放1个圆形，需要几个？",
+    "correct": [
+     "3"
+    ],
+@@ -14449,7 +14489,11 @@
+     "4",
+     "6"
+    ],
+-   "difficulty": "easy"
++   "difficulty": "easy",
++   "pic": {
++    "assetId": "shared-triangle-purple",
++    "n": 3
++   }
+   },
+   {
+    "id": 102008045,
+@@ -14457,7 +14501,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "judge",
+-   "stem": "□□○○○○●，○比□少。",
++   "stem": "圆形比正方形少。",
+    "correct": [
+     "不对"
+    ],
+@@ -14472,7 +14516,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "○○△△△□□，○和△一共几个？",
++   "stem": "圆形和三角形一共有几个？",
+    "correct": [
+     "5"
+    ],
+@@ -14490,7 +14534,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "multi",
+-   "stem": "○○○和□□□□，哪些算式能算一共几个？",
++   "stem": "哪些算式能算出一共有几个图形？",
+    "correct": [
+     "3+4",
+     "4+3"
+@@ -14501,7 +14545,15 @@
+     "4+4",
+     "4+2"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "pic": {
++    "assetId": "shared-circle-green",
++    "n": 3,
++    "b": {
++     "assetId": "shared-square-blue",
++     "n": 4
++    }
++   }
+   },
+   {
+    "id": 102008048,
+@@ -14509,7 +14561,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "□□□□□去掉几个，就和□□一样多？",
++   "stem": "去掉几个正方形后，就和另一组一样多？",
+    "correct": [
+     "3"
+    ],
+@@ -14527,15 +14579,15 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "下面○和△一样多的是？",
++   "stem": "下面哪幅图中的圆形和三角形一样多？",
+    "correct": [
+-    "○○△△"
++    "2个绿圆形、2个紫三角形"
+    ],
+    "wrong": [
+-    "○○△",
+-    "○△△",
+-    "○○○△△",
+-    "○○△△△"
++    "2个绿圆形、1个紫三角形",
++    "1个绿圆形、2个紫三角形",
++    "3个绿圆形、2个紫三角形",
++    "2个绿圆形、3个紫三角形"
+    ],
+    "difficulty": "medium"
+   },
+@@ -14545,14 +14597,22 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "judge",
+-   "stem": "○○○和△△△一样多。",
++   "stem": "圆形和三角形一样多。",
+    "correct": [
+     "对"
+    ],
+    "wrong": [
+     "不对"
+    ],
+-   "difficulty": "easy"
++   "difficulty": "easy",
++   "pic": {
++    "assetId": "shared-circle-green",
++    "n": 3,
++    "b": {
++     "assetId": "shared-triangle-purple",
++     "n": 3
++    }
++   }
+   },
+   {
+    "id": 102008051,
+@@ -14560,7 +14620,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "●●●●●分成两组，左边 2 个，右边几个？",
++   "stem": "把这些圆形分成两组，左边2个，右边几个？",
+    "correct": [
+     "3"
+    ],
+@@ -14570,7 +14630,11 @@
+     "5",
+     "7"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "pic": {
++    "assetId": "shared-circle-orange",
++    "n": 5
++   }
+   },
+   {
+    "id": 102008052,
+@@ -14578,7 +14642,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "原来有●●，加了几个才有 6 个？",
++   "stem": "再加几个圆形才有6个？",
+    "correct": [
+     "4"
+    ],
+@@ -14588,7 +14652,11 @@
+     "6",
+     "8"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "pic": {
++    "assetId": "shared-circle-orange",
++    "n": 2
++   }
+   },
+   {
+    "id": 102008053,
+@@ -14596,13 +14664,13 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "○△○△○□，什么图形只有 1 个？",
++   "stem": "哪种图形只有1个？",
+    "correct": [
+-    "□"
++    "蓝正方形"
+    ],
+    "wrong": [
+-    "○",
+-    "△",
++    "绿圆形",
++    "紫三角形",
+     "每种都有1个",
+     "没有"
+    ],
+@@ -14614,7 +14682,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "去掉 4 个后还有△△，原来有几个？",
++   "stem": "去掉4个三角形后，原来有几个？",
+    "correct": [
+     "6"
+    ],
+@@ -14624,7 +14692,11 @@
+     "4",
+     "5"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "pic": {
++    "assetId": "shared-triangle-purple",
++    "n": 2
++   }
+   },
+   {
+    "id": 102008055,
+@@ -14632,14 +14704,14 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "●△△○○○□□□□，什么图形最多？",
++   "stem": "哪种图形最多？",
+    "correct": [
+-    "□"
++    "蓝正方形"
+    ],
+    "wrong": [
+-    "△",
+-    "○",
+-    "●",
++    "紫三角形",
++    "绿圆形",
++    "橙圆形",
+     "一样多"
+    ],
+    "difficulty": "medium"
+@@ -14650,14 +14722,22 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "judge",
+-   "stem": "●●●●和○○○相比，●多 2 个。",
++   "stem": "橙圆形比绿圆形多2个。",
+    "correct": [
+     "不对"
+    ],
+    "wrong": [
+     "对"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "pic": {
++    "assetId": "shared-circle-orange",
++    "n": 4,
++    "b": {
++     "assetId": "shared-circle-green",
++     "n": 3
++    }
++   }
+   },
+   {
+    "id": 102008057,
+@@ -14665,7 +14745,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "△△□□□，□比△多几个？",
++   "stem": "正方形比三角形多几个？",
+    "correct": [
+     "1"
+    ],
+@@ -14675,7 +14755,15 @@
+     "4",
+     "5"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "pic": {
++    "assetId": "shared-triangle-purple",
++    "n": 2,
++    "b": {
++     "assetId": "shared-square-blue",
++     "n": 3
++    }
++   }
+   },
+   {
+    "id": 102008058,
+@@ -14683,18 +14771,18 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "feature",
+-   "stem": "哪些图上○和△都在□的右边？",
++   "stem": "哪些图中，圆形和三角形都在正方形的右边？",
+    "correct": [
+-    "□○△",
+-    "□△○",
+-    "□○○△",
+-    "□△△○"
++    "蓝正方形、绿圆形、紫三角形",
++    "蓝正方形、紫三角形、绿圆形",
++    "蓝正方形、绿圆形、绿圆形、紫三角形",
++    "蓝正方形、紫三角形、紫三角形、绿圆形"
+    ],
+    "wrong": [
+-    "○□△",
+-    "△○□",
+-    "△□○",
+-    "○△□"
++    "绿圆形、蓝正方形、紫三角形",
++    "紫三角形、绿圆形、蓝正方形",
++    "紫三角形、蓝正方形、绿圆形",
++    "绿圆形、紫三角形、蓝正方形"
+    ],
+    "difficulty": "medium"
+   },
+@@ -14706,13 +14794,13 @@
+    "type": "single",
+    "stem": "下面能用 2 + 3 算出图形个数的是？",
+    "correct": [
+-    "○○和△△△"
++    "2个绿圆形和3个紫三角形"
+    ],
+    "wrong": [
+-    "○○和△△",
+-    "○○○和△△△",
+-    "○○和△△△△",
+-    "○○○和△"
++    "2个绿圆形和2个紫三角形",
++    "3个绿圆形和3个紫三角形",
++    "2个绿圆形和4个紫三角形",
++    "3个绿圆形和1个紫三角形"
+    ],
+    "difficulty": "medium"
+   },
+@@ -14722,7 +14810,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "○○○○○●●，去掉●后，用什么算式？",
++   "stem": "去掉橙圆形后，用什么算式？",
+    "correct": [
+     "7 - 2"
+    ],
+@@ -14732,7 +14820,15 @@
+     "7 - 5",
+     "5 - 2"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "pic": {
++    "assetId": "shared-circle-green",
++    "n": 5,
++    "b": {
++     "assetId": "shared-circle-orange",
++     "n": 2
++    }
++   }
+   },
+   {
+    "id": 102008061,
+@@ -14740,14 +14836,22 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "judge",
+-   "stem": "△△和□□□，加 1 个△后，两边一样多。",
++   "stem": "三角形加1个后，两种图形一样多。",
+    "correct": [
+     "对"
+    ],
+    "wrong": [
+     "不对"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "pic": {
++    "assetId": "shared-triangle-purple",
++    "n": 2,
++    "b": {
++     "assetId": "shared-square-blue",
++     "n": 3
++    }
++   }
+   },
+   {
+    "id": 102008062,
+@@ -14757,16 +14861,16 @@
+    "type": "feature",
+    "stem": "哪些图上一共有 5 个图形？",
+    "correct": [
+-    "○○○○○",
+-    "○△△△△",
+-    "○○△□□",
+-    "△△△□□"
++    "5个绿圆形",
++    "1个绿圆形和4个紫三角形",
++    "2个绿圆形、1个紫三角形和2个蓝正方形",
++    "3个紫三角形和2个蓝正方形"
+    ],
+    "wrong": [
+-    "○△△□",
+-    "○○△△□□",
+-    "△△□□○○○",
+-    "○○○"
++    "1个绿圆形、2个紫三角形和1个蓝正方形",
++    "2个绿圆形、2个紫三角形和2个蓝正方形",
++    "2个紫三角形、2个蓝正方形和3个绿圆形",
++    "3个绿圆形"
+    ],
+    "difficulty": "easy"
+   },
+@@ -14776,7 +14880,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "○○○加几个○，和●●●●●一样多？",
++   "stem": "绿圆形再加几个，才能和橙圆形一样多？",
+    "correct": [
+     "2"
+    ],
+@@ -14786,7 +14890,15 @@
+     "4",
+     "5"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "pic": {
++    "assetId": "shared-circle-green",
++    "n": 3,
++    "b": {
++     "assetId": "shared-circle-orange",
++     "n": 5
++    }
++   }
+   },
+   {
+    "id": 102008064,
+@@ -14794,18 +14906,18 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "feature",
+-   "stem": "哪些图上○比△多 1 个？",
++   "stem": "哪些图中，圆形比三角形多1个？",
+    "correct": [
+-    "○○△",
+-    "△○○",
+-    "○△○△○",
+-    "○○○○△△△"
++    "2个绿圆形、1个紫三角形",
++    "1个紫三角形、2个绿圆形",
++    "3个绿圆形、2个紫三角形（交替排列）",
++    "4个绿圆形、3个紫三角形"
+    ],
+    "wrong": [
+-    "○○△△",
+-    "○△△",
+-    "○○○△",
+-    "○○○○△△"
++    "2个绿圆形、2个紫三角形",
++    "1个绿圆形、2个紫三角形",
++    "3个绿圆形、1个紫三角形",
++    "4个绿圆形、2个紫三角形"
+    ],
+    "difficulty": "medium"
+   },
+@@ -14815,14 +14927,22 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "judge",
+-   "stem": "算○○○○和□□共有几个，能用 4 - 2 。",
++   "stem": "算一算两组图形共有几个，能用4－2吗？",
+    "correct": [
+     "不对"
+    ],
+    "wrong": [
+     "对"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "pic": {
++    "assetId": "shared-circle-green",
++    "n": 4,
++    "b": {
++     "assetId": "shared-square-blue",
++     "n": 2
++    }
++   }
+   },
+   {
+    "id": 102008066,
+@@ -14830,7 +14950,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "□□□和△△△，两边都加 1 个，一共几个？",
++   "stem": "两种图形各加1个后，一共几个？",
+    "correct": [
+     "8"
+    ],
+@@ -14840,7 +14960,15 @@
+     "7",
+     "9"
+    ],
+-   "difficulty": "hard"
++   "difficulty": "hard",
++   "pic": {
++    "assetId": "shared-square-blue",
++    "n": 3,
++    "b": {
++     "assetId": "shared-triangle-purple",
++     "n": 3
++    }
++   }
+   },
+   {
+    "id": 102008067,
+@@ -14848,7 +14976,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "○○和●●●●，去掉 2 个●后，一共几个？",
++   "stem": "去掉2个橙圆形后，一共还剩几个？",
+    "correct": [
+     "4"
+    ],
+@@ -14858,7 +14986,15 @@
+     "6",
+     "8"
+    ],
+-   "difficulty": "hard"
++   "difficulty": "hard",
++   "pic": {
++    "assetId": "shared-circle-green",
++    "n": 2,
++    "b": {
++     "assetId": "shared-circle-orange",
++     "n": 4
++    }
++   }
+   },
+   {
+    "id": 102008068,
+@@ -14866,15 +15002,15 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "□□□、△△、○●，哪两种一共 5 个？",
++   "stem": "哪两种图形一共5个？",
+    "correct": [
+-    "□和△"
++    "蓝正方形和紫三角形"
+    ],
+    "wrong": [
+-    "□和○",
+-    "△和○",
+-    "□和●",
+-    "△和●"
++    "蓝正方形和绿圆形",
++    "紫三角形和绿圆形",
++    "蓝正方形和橙圆形",
++    "紫三角形和橙圆形"
+    ],
+    "difficulty": "hard"
+   },
+@@ -14884,7 +15020,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "multi",
+-   "stem": "5 个☆和 4 个★，共几个？哪些算式对？",
++   "stem": "黄星星和红星星共几个？哪些算式正确？",
+    "correct": [
+     "5 + 4",
+     "4 + 5"
+@@ -14895,7 +15031,15 @@
+     "4 + 4",
+     "3 + 4"
+    ],
+-   "difficulty": "easy"
++   "difficulty": "easy",
++   "pic": {
++    "assetId": "shared-star",
++    "n": 5,
++    "b": {
++     "assetId": "shared-star-red",
++     "n": 4
++    }
++   }
+   },
+   {
+    "id": 102008070,
+@@ -14903,7 +15047,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "有 8 个☆，去掉 3 个。用什么算式？",
++   "stem": "去掉3个星星，用什么算式？",
+    "correct": [
+     "8 - 3"
+    ],
+@@ -14913,7 +15057,11 @@
+     "5 - 3",
+     "3 + 5"
+    ],
+-   "difficulty": "easy"
++   "difficulty": "easy",
++   "pic": {
++    "assetId": "shared-star",
++    "n": 8
++   }
+   },
+   {
+    "id": 102008071,
+@@ -14921,7 +15069,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "6 个○，又放 3 个，去掉 2 个。用什么算式？",
++   "stem": "又放3个圆形，再去掉2个，用什么算式？",
+    "correct": [
+     "6 + 3 - 2"
+    ],
+@@ -14931,7 +15079,11 @@
+     "6 - 3 - 2",
+     "6 + 2 - 3"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "pic": {
++    "assetId": "shared-circle-green",
++    "n": 6
++   }
+   },
+   {
+    "id": 102008072,
+@@ -14939,7 +15091,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "☆☆☆☆☆☆和★★，☆比★多几个？",
++   "stem": "黄星星比红星星多几个？",
+    "correct": [
+     "6 - 2 = 4"
+    ],
+@@ -14949,7 +15101,15 @@
+     "6 + 2 = 8",
+     "4 - 2 = 2"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "pic": {
++    "assetId": "shared-star",
++    "n": 6,
++    "b": {
++     "assetId": "shared-star-red",
++     "n": 2
++    }
++   }
+   },
+   {
+    "id": 102008073,
+@@ -14957,7 +15117,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "一共有 9 个○，左边 4 个。右边几个？",
++   "stem": "左边有4个圆形，右边有几个？",
+    "correct": [
+     "5 个"
+    ],
+@@ -14967,7 +15127,11 @@
+     "9 个",
+     "13 个"
+    ],
+-   "difficulty": "easy"
++   "difficulty": "easy",
++   "pic": {
++    "assetId": "shared-circle-green",
++    "n": 9
++   }
+   },
+   {
+    "id": 102008074,
+@@ -14975,7 +15139,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "●●○○○●●，中间有几个○？",
++   "stem": "中间有几个圆形？",
+    "correct": [
+     "3 个"
+    ],
+@@ -14993,7 +15157,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "☆☆再画几个☆就和★★★★★★一样多？",
++   "stem": "还要画几个黄星星，才能和红星星一样多？",
+    "correct": [
+     "4 个"
+    ],
+@@ -15003,7 +15167,15 @@
+     "5 个",
+     "6 个"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "pic": {
++    "assetId": "shared-star",
++    "n": 2,
++    "b": {
++     "assetId": "shared-star-red",
++     "n": 6
++    }
++   }
+   },
+   {
+    "id": 102008076,
+@@ -15011,7 +15183,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "□□□□和□□□□□，一共几个？",
++   "stem": "一共有几个正方形？",
+    "correct": [
+     "9 个"
+    ],
+@@ -15029,7 +15201,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "8 个●，拿走 3 个，放进 2 个，用什么算式？",
++   "stem": "拿走3个圆形，再放进2个，用什么算式？",
+    "correct": [
+     "8 - 3 + 2"
+    ],
+@@ -15039,7 +15211,11 @@
+     "8 + 3 + 2",
+     "8 - 2 + 3"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "pic": {
++    "assetId": "shared-circle-orange",
++    "n": 8
++   }
+   },
+   {
+    "id": 102008078,
+@@ -15047,7 +15223,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "有 10 个○，涂色 6 个。没涂色几个？",
++   "stem": "没涂色的圆形有几个？",
+    "correct": [
+     "4 个"
+    ],
+@@ -15067,17 +15243,28 @@
+    "type": "single",
+    "stem": "什么是圆？",
+    "correct": [
+-    "○"
++    "绿圆形"
+    ],
+    "wrong": [
+-    "△",
+-    "□",
+-    "☆",
+-    "◇"
++    "紫三角形",
++    "蓝正方形",
++    "黄星星",
++    "蓝菱形"
+    ],
+    "difficulty": "easy",
+    "legacy": {
+     "lowPure": true
++   },
++   "optionImages": {
++    "correct": {
++     "0": "shared-circle-green"
++    },
++    "wrong": {
++     "0": "shared-triangle-purple",
++     "1": "shared-square-blue",
++     "2": "shared-star",
++     "3": "option-diamond"
++    }
+    }
+   },
+   {
+@@ -15157,18 +15344,32 @@
+    "type": "feature",
+    "stem": "哪些是三角形？",
+    "correct": [
+-    "△",
+-    "▽",
+-    "▷",
+-    "◁"
++    "紫三角形",
++    "朝下的橙三角形",
++    "朝右的绿三角形",
++    "朝左的玫红三角形"
+    ],
+    "wrong": [
+-    "○",
+-    "□",
+-    "☆",
+-    "◇"
++    "绿圆形",
++    "蓝正方形",
++    "黄星星",
++    "蓝菱形"
+    ],
+-   "difficulty": "easy"
++   "difficulty": "easy",
++   "optionImages": {
++    "correct": {
++     "0": "shared-triangle-purple",
++     "1": "option-triangle-down",
++     "2": "option-triangle-right",
++     "3": "option-triangle-left"
++    },
++    "wrong": {
++     "0": "shared-circle-green",
++     "1": "shared-square-blue",
++     "2": "shared-star",
++     "3": "option-diamond"
++    }
++   }
+   },
+   {
+    "id": 102009011,
+@@ -15196,16 +15397,28 @@
+    "type": "multi",
+    "stem": "哪些图形有 4 条直直的边？",
+    "correct": [
+-    "□",
+-    "◇"
++    "蓝正方形",
++    "蓝菱形"
+    ],
+    "wrong": [
+-    "○",
+-    "△",
+-    "☆",
+-    "▷"
++    "绿圆形",
++    "紫三角形",
++    "黄星星",
++    "朝右的绿三角形"
+    ],
+-   "difficulty": "easy"
++   "difficulty": "easy",
++   "optionImages": {
++    "correct": {
++     "0": "shared-square-blue",
++     "1": "option-diamond"
++    },
++    "wrong": {
++     "0": "shared-circle-green",
++     "1": "shared-triangle-purple",
++     "2": "shared-star",
++     "3": "option-triangle-right"
++    }
++   }
+   },
+   {
+    "id": 102009013,
+@@ -15228,7 +15441,7 @@
+    "subject": "math",
+    "knowledge": "认识图形",
+    "type": "single",
+-   "stem": "用△做小旗，小旗上有几个角？",
++   "stem": "用三角形做小旗，小旗上有几个角？",
+    "correct": [
+     "3"
+    ],
+@@ -15264,15 +15477,15 @@
+    "subject": "math",
+    "knowledge": "认识图形",
+    "type": "single",
+-   "stem": "△○□○△，左右两个○中间是什么图形？",
++   "stem": "两个圆形中间是什么图形？",
+    "correct": [
+-    "□"
++    "蓝正方形"
+    ],
+    "wrong": [
+-    "△",
+-    "○",
+-    "◇",
+-    "☆"
++    "紫三角形",
++    "绿圆形",
++    "蓝菱形",
++    "黄星星"
+    ],
+    "difficulty": "medium"
+   },
+@@ -15282,7 +15495,7 @@
+    "subject": "math",
+    "knowledge": "认识图形",
+    "type": "single",
+-   "stem": "把□转个方向，它还有几条边？",
++   "stem": "把正方形转个方向，它还有几条边？",
+    "correct": [
+     "4 条"
+    ],
+@@ -15292,7 +15505,11 @@
+     "2 条",
+     "6 条"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "pic": {
++    "assetId": "shared-square-blue",
++    "n": 1
++   }
+   },
+   {
+    "id": 102009018,
+@@ -29033,7 +29250,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "「你也喜欢小猫吗□」方格里该放什么？",
++   "stem": "「你也喜欢小猫吗( )」（）中填什么？",
+    "correct": [
+     "？"
+    ],
+@@ -29051,7 +29268,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "「我今年七岁□」只说明年龄，句末用什么？",
++   "stem": "「我今年七岁( )」只说明年龄，（）中填什么？",
+    "correct": [
+     "。"
+    ],
+@@ -29069,7 +29286,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "「多美的花呀□」想读得有力，句末放什么？",
++   "stem": "「多美的花呀( )」想读得有力，（）中填什么？",
+    "correct": [
+     "！"
+    ],
+@@ -29087,7 +29304,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "「袋里有米□面和豆。」方格里用什么？",
++   "stem": "「袋里有米( )面和豆。」（）中填什么？",
+    "correct": [
+     "、"
+    ],
+@@ -29105,7 +29322,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "「天亮了□小鸟起床了。」句中轻停，填什么？",
++   "stem": "「天亮了( )小鸟起床了。」句中轻停，（）中填什么？",
+    "correct": [
+     "，"
+    ],
+@@ -29123,7 +29340,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "句子「小鱼游到哪里了□」末尾要放什么？",
++   "stem": "句子「小鱼游到哪里了( )」（）中填什么？",
+    "correct": [
+     "？"
+    ],
+@@ -29141,7 +29358,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "「小明说□『快来看！』」方格里用什么？",
++   "stem": "「小明说( )『快来看！』」（）中填什么？",
+    "correct": [
+     "："
+    ],
+@@ -29159,7 +29376,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "「你刚看了什么书□」方格里放什么？",
++   "stem": "「你刚看了什么书( )」（）中填什么？",
+    "correct": [
+     "？"
+    ],
+@@ -29195,7 +29412,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "「她说：『等一等。□」方格里放什么？",
++   "stem": "「她说：『等一等。( )」（）中填什么？",
+    "correct": [
+     "』"
+    ],
+@@ -29231,7 +29448,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "「太好了□」要读出欢呼的语气，格里放什么？",
++   "stem": "「太好了( )」要读出欢呼的语气，（）中填什么？",
+    "correct": [
+     "！"
+    ],
+@@ -29431,7 +29648,7 @@
+    "subject": "chinese",
+    "knowledge": "古诗文积累",
+    "type": "single",
+-   "stem": "「白日依山尽，黄河入□流。」方格填什么？",
++   "stem": "「白日依山尽，黄河入( )流。」（）中填什么？",
+    "correct": [
+     "海"
+    ],
+@@ -29467,7 +29684,7 @@
+    "subject": "chinese",
+    "knowledge": "古诗文积累",
+    "type": "single",
+-   "stem": "「接天莲叶无穷碧，映日荷花别样□。」填什么？",
++   "stem": "「接天莲叶无穷碧，映日荷花别样( )。」（）中填什么？",
+    "correct": [
+     "红"
+    ],
+@@ -32985,7 +33202,7 @@
+    "subject": "math",
+    "knowledge": "数的大小比较",
+    "type": "single",
+-   "stem": "59 ○ 61 ，○里填什么符号？",
++   "stem": "59 ( ) 61 ，（）中填什么？",
+    "correct": [
+     "＜"
+    ],
+@@ -33003,7 +33220,7 @@
+    "subject": "math",
+    "knowledge": "数的大小比较",
+    "type": "single",
+-   "stem": "80 ○ 78 ，○里填什么符号？",
++   "stem": "80 ( ) 78 ，（）中填什么？",
+    "correct": [
+     "＞"
+    ],
+@@ -33681,7 +33898,7 @@
+    "subject": "math",
+    "knowledge": "100以内加法",
+    "type": "single",
+-   "stem": "18 +□= 44 ，□是几？",
++   "stem": "18 +( )= 44 ，（）中填什么？",
+    "correct": [
+     "26"
+    ],
+@@ -34068,7 +34285,7 @@
+    "subject": "math",
+    "knowledge": "100以内减法",
+    "type": "single",
+-   "stem": "72 -□= 56 ，□是几？",
++   "stem": "72 -( )= 56 ，（）中填什么？",
+    "correct": [
+     "16"
+    ],
+@@ -34777,7 +34994,7 @@
+    "subject": "math",
+    "knowledge": "表内乘法",
+    "type": "single",
+-   "stem": "5 ×□= 40 ，□里填几？",
++   "stem": "5 ×( )= 40 ，（）中填什么？",
+    "correct": [
+     "8"
+    ],
+@@ -34795,7 +35012,7 @@
+    "subject": "math",
+    "knowledge": "表内乘法",
+    "type": "single",
+-   "stem": "□× 7 = 56 ，□里填几？",
++   "stem": "( )× 7 = 56 ，（）中填什么？",
+    "correct": [
+     "8"
+    ],
+@@ -34813,7 +35030,7 @@
+    "subject": "math",
+    "knowledge": "表内乘法",
+    "type": "single",
+-   "stem": "9 ×□= 63 ，□里填几？",
++   "stem": "9 ×( )= 63 ，（）中填什么？",
+    "correct": [
+     "7"
+    ],
+@@ -34831,7 +35048,7 @@
+    "subject": "math",
+    "knowledge": "表内乘法",
+    "type": "single",
+-   "stem": "□× 4 = 28 ，□里填几？",
++   "stem": "( )× 4 = 28 ，（）中填什么？",
+    "correct": [
+     "7"
+    ],
+@@ -35469,7 +35686,7 @@
+    "subject": "math",
+    "knowledge": "表内除法",
+    "type": "single",
+-   "stem": "□÷ 5 = 8 ，□里填几？",
++   "stem": "( )÷ 5 = 8 ，（）中填什么？",
+    "correct": [
+     "40"
+    ],
+@@ -35487,7 +35704,7 @@
+    "subject": "math",
+    "knowledge": "表内除法",
+    "type": "single",
+-   "stem": "□÷ 7 = 6 ，□里填几？",
++   "stem": "( )÷ 7 = 6 ，（）中填什么？",
+    "correct": [
+     "42"
+    ],
+@@ -35505,7 +35722,7 @@
+    "subject": "math",
+    "knowledge": "表内除法",
+    "type": "single",
+-   "stem": "36 ÷□= 4 ，□里填几？",
++   "stem": "36 ÷( )= 4 ，（）中填什么？",
+    "correct": [
+     "9"
+    ],
+@@ -35523,7 +35740,7 @@
+    "subject": "math",
+    "knowledge": "表内除法",
+    "type": "single",
+-   "stem": "56 ÷□= 8 ，□里填几？",
++   "stem": "56 ÷( )= 8 ，（）中填什么？",
+    "correct": [
+     "7"
+    ],
+@@ -35854,7 +36071,7 @@
+    "subject": "math",
+    "knowledge": "表内除法",
+    "type": "judge",
+-   "stem": "○○｜○○｜○○｜○○，能用 8 ÷ 2 求几组。",
++   "stem": "能用 8 ÷ 2 求几组？",
+    "correct": [
+     "对"
+    ],
+@@ -37186,7 +37403,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "●●●●●●，每 3 个分一组，可分几组？",
++   "stem": "每3个圆形分成一组，可以分成几组？",
+    "correct": [
+     "2"
+    ],
+@@ -37196,7 +37413,11 @@
+     "1",
+     "4"
+    ],
+-   "difficulty": null
++   "difficulty": null,
++   "pic": {
++    "assetId": "shared-circle-orange",
++    "n": 6
++   }
+   },
+   {
+    "id": 202010024,
+@@ -37204,7 +37425,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "○○○○○●●●，去掉●，可用什么算式？",
++   "stem": "去掉橙圆形，可以用什么算式？",
+    "correct": [
+     "8-3"
+    ],
+@@ -37214,7 +37435,15 @@
+     "5+3",
+     "8+3"
+    ],
+-   "difficulty": null
++   "difficulty": null,
++   "pic": {
++    "assetId": "shared-circle-green",
++    "n": 5,
++    "b": {
++     "assetId": "shared-circle-orange",
++     "n": 3
++    }
++   }
+   },
+   {
+    "id": 202010025,
+@@ -37222,7 +37451,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "★★★｜★★★｜★★★｜★★★，每组几颗？",
++   "stem": "每组有几颗星星？",
+    "correct": [
+     "3"
+    ],
+@@ -37240,7 +37469,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "○○○｜○○○，再添一组同样的圆，共有几个？",
++   "stem": "再添一组同样多的圆形，一共有几个？",
+    "correct": [
+     "9"
+    ],
+@@ -37258,7 +37487,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "△△｜△△｜△△，求△总数用什么算式？",
++   "stem": "求三角形总数，用什么算式？",
+    "correct": [
+     "2×3"
+    ],
+@@ -37276,7 +37505,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "□□，照样摆 4 组。求□总数用什么算式？",
++   "stem": "照这样摆4组，求正方形总数用什么算式？",
+    "correct": [
+     "4×2"
+    ],
+@@ -37294,7 +37523,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "●●｜●●｜●●｜●●，求总数用什么加法？",
++   "stem": "求总数可以用什么加法？",
+    "correct": [
+     "2+2+2+2"
+    ],
+@@ -37312,7 +37541,7 @@
+    "subject": "math",
+    "knowledge": "看图列式",
+    "type": "single",
+-   "stem": "■■■■■■■■■ 每 3 个一组，求组数用什么算式？",
++   "stem": "每3个正方形分成一组，求组数用什么算式？",
+    "correct": [
+     "9 ÷ 3"
+    ],
+@@ -37322,7 +37551,11 @@
+     "3 + 3 + 3",
+     "9 + 3"
+    ],
+-   "difficulty": null
++   "difficulty": null,
++   "pic": {
++    "assetId": "shared-square-red",
++    "n": 9
++   }
+   },
+   {
+    "id": 204001001,
+@@ -55721,7 +55954,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "fill",
+-   "stem": "读句子：「菜市场里有白菜、萝卜□西红柿等蔬菜。」方框里应填的标点是__。",
++   "stem": "读句子：「菜市场里有白菜、萝卜( )西红柿等蔬菜。」（）中填什么？",
+    "correct": [
+     "顿号"
+    ],
+@@ -55740,7 +55973,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "老师说□「明天要带跳绳。」方框里应填什么标点？",
++   "stem": "老师说( )「明天要带跳绳。」（）中填什么？",
+    "correct": [
+     "冒号"
+    ],
+@@ -120537,7 +120770,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "“妈妈问□‘你今天回来得早吗？’”方框处用？",
++   "stem": "“妈妈问( )‘你今天回来得早吗？’”（）中填什么？",
+    "correct": [
+     "冒号"
+    ],
+@@ -120555,7 +120788,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "“好一场大雨□”句末用来突出感叹，应填？",
++   "stem": "“好一场大雨( )”句末用来突出感叹，（）中填什么？",
+    "correct": [
+     "感叹号"
+    ],
+@@ -120573,7 +120806,7 @@
+    "subject": "chinese",
+    "knowledge": "标点符号",
+    "type": "single",
+-   "stem": "“花园里有月季□牡丹和石榴花”中填？",
++   "stem": "“花园里有月季( )牡丹和石榴花”（）中填什么？",
+    "correct": [
+     "顿号"
+    ],
+@@ -129006,7 +129239,7 @@
+    "subject": "math",
+    "knowledge": "数学符号",
+    "type": "single",
+-   "stem": "要让 12 □ 4 的结果等于 3 ，方框填什么符号？",
++   "stem": "要让 12 ( ) 4 的结果等于 3 ，（）中填什么？",
+    "correct": [
+     "÷"
+    ],
+@@ -129024,7 +129257,7 @@
+    "subject": "math",
+    "knowledge": "数学符号",
+    "type": "single",
+-   "stem": "5 + 8 □ 8 + 5 的□填什么符号？",
++   "stem": "5 + 8 ( ) 8 + 5 ，（）中填什么？",
+    "correct": [
+     "="
+    ],
+@@ -129042,7 +129275,7 @@
+    "subject": "math",
+    "knowledge": "数学符号",
+    "type": "single",
+-   "stem": "46 □ 64 的□填什么符号，大小关系才对？",
++   "stem": "46 ( ) 64 ，大小关系才对，（）中填什么？",
+    "correct": [
+     "<"
+    ],
+@@ -129060,7 +129293,7 @@
+    "subject": "math",
+    "knowledge": "数学符号",
+    "type": "single",
+-   "stem": "69 □ 66 里，□填什么比较符号？",
++   "stem": "69 ( ) 66 里，（）中填什么？",
+    "correct": [
+     ">"
+    ],
+@@ -129135,7 +129368,7 @@
+    "subject": "math",
+    "knowledge": "数学符号",
+    "type": "single",
+-   "stem": "9 □ 8 的积是 72 ，□里应填什么符号？",
++   "stem": "9 ( ) 8 的积是 72 ，（）中填什么？",
+    "correct": [
+     "×"
+    ],
+@@ -129153,7 +129386,7 @@
+    "subject": "math",
+    "knowledge": "数学符号",
+    "type": "single",
+-   "stem": "24 □ 6 = 18 ，要填什么符号？",
++   "stem": "24 ( ) 6 = 18 ，（）中填什么？",
+    "correct": [
+     "−"
+    ],
+@@ -129898,7 +130131,7 @@
+    "subject": "math",
+    "knowledge": "小数的大小比较",
+    "type": "single",
+-   "stem": "5.□7 比 5.37 大，□可以填什么？",
++   "stem": "5.( )7 比 5.37 大，（）中填什么？",
+    "correct": [
+     "4"
+    ],
+@@ -129934,7 +130167,7 @@
+    "subject": "math",
+    "knowledge": "小数的大小比较",
+    "type": "multi",
+-   "stem": "4.6□ 比 4.65 小，□能填哪些数？",
++   "stem": "4.6( ) 比 4.65 小，（）中填什么？",
+    "correct": [
+     "3",
+     "4"
+@@ -130008,7 +130241,7 @@
+    "subject": "math",
+    "knowledge": "小数的大小比较",
+    "type": "single",
+-   "stem": "3.48 与 3.□9 比，若 3.□9 较小，□可填多少？",
++   "stem": "3.48 与 3.( )9 比，若 3.( )9 较小，（）中填什么？",
+    "correct": [
+     "3"
+    ],
+@@ -130099,7 +130332,7 @@
+    "subject": "math",
+    "knowledge": "小数的大小比较",
+    "type": "single",
+-   "stem": "4□.1 要比 45.9 大，□可以填什么数字？",
++   "stem": "4( ).1 要比 45.9 大，（）中填什么？",
+    "correct": [
+     "6"
+    ],
