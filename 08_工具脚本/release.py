@@ -51,7 +51,8 @@ def tests():
     npm = shutil.which('npm.cmd' if os.name=='nt' else 'npm')
     commands = [[sys.executable,'-B','08_工具脚本/test_release.py']]
     commands += [[npm,'run',name+':test'] for name in ('assets','bird','audio','team','review','bank')]
-    commands += [[sys.executable,'-B','06_测试/验收脚本/inventory-test.py'],[npm,'run','bank:validate']]
+    commands += [[sys.executable,'-B','06_测试/验收脚本/inventory-test.py'],[npm,'run','bank:validate'],
+                 [sys.executable,'-B','08_工具脚本/feishu-bank-sync.py','--check']]
     for cmd in commands:
         run = subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
         if run.returncode:
