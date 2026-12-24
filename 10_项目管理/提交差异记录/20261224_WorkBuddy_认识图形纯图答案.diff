@@ -1,0 +1,77 @@
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.json" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.json"
+index cd7ca0fb971faf2593681f7af3b9292138de298c..a4a982e8f8502d000e26e04cc2b8a2bfbe1a2c46 100644
+--- "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.json"
++++ "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.json"
+@@ -1,6 +1,6 @@
+ {
+  "schemaVersion": 1,
+- "bankVersion": "2026-12-24.5",
++ "bankVersion": "2026-12-24.6",
+  "questions": [
+   {
+    "id": 101001001,
+@@ -15621,13 +15621,13 @@
+    },
+    "optionImages": {
+     "correct": {
+-     "0": "shared-circle-green"
++     "0": ["shared-circle-green"]
+     },
+     "wrong": {
+-     "0": "shared-triangle-purple",
+-     "1": "shared-square-blue",
+-     "2": "shared-star",
+-     "3": "option-diamond"
++     "0": ["shared-triangle-purple"],
++     "1": ["shared-square-blue"],
++     "2": ["shared-star"],
++     "3": ["option-diamond"]
+     }
+    }
+   },
+@@ -15722,16 +15722,16 @@
+    "difficulty": "easy",
+    "optionImages": {
+     "correct": {
+-     "0": "shared-triangle-purple",
+-     "1": "option-triangle-down",
+-     "2": "option-triangle-right",
+-     "3": "option-triangle-left"
++     "0": ["shared-triangle-purple"],
++     "1": ["option-triangle-down"],
++     "2": ["option-triangle-right"],
++     "3": ["option-triangle-left"]
+     },
+     "wrong": {
+-     "0": "shared-circle-green",
+-     "1": "shared-square-blue",
+-     "2": "shared-star",
+-     "3": "option-diamond"
++     "0": ["shared-circle-green"],
++     "1": ["shared-square-blue"],
++     "2": ["shared-star"],
++     "3": ["option-diamond"]
+     }
+    }
+   },
+@@ -15773,14 +15773,14 @@
+    "difficulty": "easy",
+    "optionImages": {
+     "correct": {
+-     "0": "shared-square-blue",
+-     "1": "option-diamond"
++     "0": ["shared-square-blue"],
++     "1": ["option-diamond"]
+     },
+     "wrong": {
+-     "0": "shared-circle-green",
+-     "1": "shared-triangle-purple",
+-     "2": "shared-star",
+-     "3": "option-triangle-right"
++     "0": ["shared-circle-green"],
++     "1": ["shared-triangle-purple"],
++     "2": ["shared-star"],
++     "3": ["option-triangle-right"]
+     }
+    }
+   },
