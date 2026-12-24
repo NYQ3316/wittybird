@@ -150,9 +150,31 @@ const LakeLobby = (() => {
     } else if(page==='04' && value==='2') {
       const shifts=[18,37,18]; for(const img of spec.images) if(img[0]!=='campus') {const i=img[1]<700?0:img[1]<1200?1:2;img[1]+=shifts[i];}
       for(const t of spec.text) if(t.owner!=='玩法' && t.owner!=='页标题'){const i=t.x<700?0:t.x<1200?1:2;t.x+=shifts[i];t.color=i===0?'#124FB0':'#152E4C';}
-    } else if(page==='03' && value==='3') {
-      const shifts=[2,11,-75,-38]; for(const img of spec.images) {if(['campus','left','right'].includes(img[0]))continue; const i=img[1]<450?0:img[1]<1100?1:img[1]<1400?2:3;img[1]+=shifts[i];}
-      for(const t of spec.text) if(t.owner!=='玩法' && t.owner!=='页标题'){const i=t.x<450?0:t.x<1100?1:t.x<1500?2:3;t.x+=shifts[i];if(i!==1)t.color='#152E4C';else if(t.owner.includes('拱窗'))t.color='#124FB0';else if(t.v==='语音辅读')t.color='#123458';}
+    } else if(page==='03') {
+      // 常态图左侧透明 6px，可见宽 249；聚焦卡连侧页宽 527。沿用三年级的可见间隔。
+      const row=gradeRows[next], focus=next-gradeStart(next);
+      const idle=row.filter((_,i)=>i!==focus);
+      const dx=row[focus]-spec.images.find(img=>img[0]==='arch')[1];
+      const offsets=new Map();
+      for(const img of spec.images){
+        if(['campus','left','right'].includes(img[0]))continue;
+        if(img[0]==='idle'){
+          const x=idle[offsets.size];
+          offsets.set(img[1]+131,x-img[1]);
+          img[1]=x;
+        }
+        else img[1]+=dx;
+      }
+      for(const t of spec.text){
+        if(t.owner==='玩法'||t.owner==='页标题')continue;
+        const regular=t.owner.includes('常态');
+        t.x+=regular?offsets.get(t.x):dx;
+        if(value==='3'){
+          if(regular)t.color='#152E4C';
+          else if(t.owner.includes('拱窗'))t.color='#124FB0';
+          else if(t.v==='语音辅读')t.color='#123458';
+        }
+      }
     }
     // 人数牌使用独立双态头像：同一状态下跨人数保持统一画布和原始角度。
     if(page==='04') {
@@ -173,8 +195,8 @@ const LakeLobby = (() => {
     for(const t of spec.text){ const el=document.createElement('span'); el.className='v11-text'; el.textContent=t.v==='{mode.name}' ? stage.dataset.modeName : t.v; el.style.cssText=`left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;font-size:${t.size}px;color:${t.color};text-shadow:${t.shadow};transform:translate(${t.left?'0':'-50%'},-50%);`; layer.append(el); }
     if(page==='02') { roundCenters.forEach((cx,i)=>{const focus=i===next,w=focus?376:304,y=focus?637.63:659.592; for(const sign of [-1,1]) {const dash=document.createElement('i'); dash.style.cssText=`position:absolute;left:${cx+sign*w*.193-w*.064}px;top:${y-1.5}px;width:${w*.128}px;height:3px;border-radius:3px;background:${focus?'#DDA543':'#94BADA'}`; layer.append(dash);}}); }
     const xs=page==='02'?roundCenters:page==='04'?[454,960,1466]:null;
-    const start=Math.max(0,Math.min(next-1,buttons.length-4));
-    const gradeRows=[[188,846,1210,1506],[189,519,1210,1506],[189,519,1210,1506],[189,519,1210,1506],[189,485,816,1506],[189,485,781,1160]];
+    const start=gradeStart(next);
+
     buttons.forEach((b,i)=>{b.hidden=page==='03'&&(i<start||i>=start+4); if(b.hidden)return; const idle=page==='03'&&i!==next; const x=page==='03'?gradeRows[next][i-start]:(xs[i]-200); b.style.cssText=`left:${x}px;top:${page==='03'?(idle?414:230):290}px;width:${page==='03'?(idle?260:334):400}px;height:${page==='03'?(idle?362:536):550}px`;});
   }
   function setup(phase, mode, options, gradeMeta) {
@@ -226,11 +248,17 @@ const LakeLobby = (() => {
     return `<div class="lake-stage lake-ready" data-layout="${teams ? 'teams' : 'normal'}"><h1 id="lobbyTitle" class="lake-ready-title">${teams ? '组队竞答<span class="lake-ready-title-subtitle">体感准备</span>' : '体感准备'}</h1>${teams ? team('red','红队',[0,1])+team('blue','蓝队',[2,3])+image('ready/ready-versus','lake-ready-vs')+'<span class="lake-ready-vs-text">VS</span>' : slots(Array.from({length:count},(_,i)=>i))}</div>`;
   }
 
-  // V1.9 六个状态：焦点卡、非焦点卡和侧页分别按原画尺寸摆放。
-  const gradeRows = [
-    [188,846,1210,1506], [189,519,1210,1506], [189,519,1210,1506],
-    [189,519,1210,1506], [189,485,816,1506], [189,485,781,1160]
-  ];
+  // 四张卡的可见总宽 1526，在 1920 画布居中，图片和热区共用坐标。
+  const gradeStart=next=>Math.max(0,Math.min(next-1,2));
+  const gradeRows=Array.from({length:6},(_,next)=>{
+    const focus=next-gradeStart(next);
+    let left=197;
+    return Array.from({length:4},(_,i)=>{
+      const x=left-(i===focus?0:6);
+      left+=(i===focus?527:249)+84;
+      return x;
+    });
+  });
   function placeGrades(nodes,next) {
     const start = Math.max(0,Math.min(next-1,nodes.length-4));
     const row = gradeRows[next];
