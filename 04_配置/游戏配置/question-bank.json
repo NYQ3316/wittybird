@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "bankVersion": "2026-12-24.2",
+ "bankVersion": "2026-12-24.3",
  "questions": [
   {
    "id": 101001001,
@@ -14613,7 +14613,43 @@
     "3个绿圆形、2个紫三角形",
     "2个绿圆形、3个紫三角形"
    ],
-   "difficulty": "medium"
+   "difficulty": "medium",
+   "optionImages": {
+    "correct": {
+     "0": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-triangle-purple"
+     ]
+    },
+    "wrong": {
+     "0": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple"
+     ],
+     "1": [
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-triangle-purple"
+     ],
+     "2": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-triangle-purple"
+     ],
+     "3": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-triangle-purple",
+      "shared-triangle-purple"
+     ]
+    }
+   }
   },
   {
    "id": 102008050,
@@ -14824,7 +14860,55 @@
     "紫三角形、蓝正方形、绿圆形",
     "绿圆形、紫三角形、蓝正方形"
    ],
-   "difficulty": "medium"
+   "difficulty": "medium",
+   "optionImages": {
+    "correct": {
+     "0": [
+      "shared-square-blue",
+      "shared-circle-green",
+      "shared-triangle-purple"
+     ],
+     "1": [
+      "shared-square-blue",
+      "shared-triangle-purple",
+      "shared-circle-green"
+     ],
+     "2": [
+      "shared-square-blue",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple"
+     ],
+     "3": [
+      "shared-square-blue",
+      "shared-triangle-purple",
+      "shared-triangle-purple",
+      "shared-circle-green"
+     ]
+    },
+    "wrong": {
+     "0": [
+      "shared-circle-green",
+      "shared-square-blue",
+      "shared-triangle-purple"
+     ],
+     "1": [
+      "shared-triangle-purple",
+      "shared-circle-green",
+      "shared-square-blue"
+     ],
+     "2": [
+      "shared-triangle-purple",
+      "shared-square-blue",
+      "shared-circle-green"
+     ],
+     "3": [
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-square-blue"
+     ]
+    }
+   }
   },
   {
    "id": 102008059,
@@ -14842,7 +14926,48 @@
     "2个绿圆形和4个紫三角形",
     "3个绿圆形和1个紫三角形"
    ],
-   "difficulty": "medium"
+   "difficulty": "medium",
+   "optionImages": {
+    "correct": {
+     "0": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-triangle-purple",
+      "shared-triangle-purple"
+     ]
+    },
+    "wrong": {
+     "0": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-triangle-purple"
+     ],
+     "1": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-triangle-purple",
+      "shared-triangle-purple"
+     ],
+     "2": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-triangle-purple",
+      "shared-triangle-purple",
+      "shared-triangle-purple"
+     ],
+     "3": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple"
+     ]
+    }
+   }
   },
   {
    "id": 102008060,
@@ -14912,7 +15037,69 @@
     "2个紫三角形、2个蓝正方形和3个绿圆形",
     "3个绿圆形"
    ],
-   "difficulty": "easy"
+   "difficulty": "easy",
+   "optionImages": {
+    "correct": {
+     "0": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-green"
+     ],
+     "1": [
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-triangle-purple",
+      "shared-triangle-purple",
+      "shared-triangle-purple"
+     ],
+     "2": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-square-blue",
+      "shared-square-blue"
+     ],
+     "3": [
+      "shared-triangle-purple",
+      "shared-triangle-purple",
+      "shared-triangle-purple",
+      "shared-square-blue",
+      "shared-square-blue"
+     ]
+    },
+    "wrong": {
+     "0": [
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-triangle-purple",
+      "shared-square-blue"
+     ],
+     "1": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-triangle-purple",
+      "shared-square-blue",
+      "shared-square-blue"
+     ],
+     "2": [
+      "shared-triangle-purple",
+      "shared-triangle-purple",
+      "shared-square-blue",
+      "shared-square-blue",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-green"
+     ],
+     "3": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-green"
+     ]
+    }
+   }
   },
   {
    "id": 102008063,
@@ -14959,7 +15146,64 @@
     "3个绿圆形、1个紫三角形",
     "4个绿圆形、2个紫三角形"
    ],
-   "difficulty": "medium"
+   "difficulty": "medium",
+   "optionImages": {
+    "correct": {
+     "0": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple"
+     ],
+     "1": [
+      "shared-triangle-purple",
+      "shared-circle-green",
+      "shared-circle-green"
+     ],
+     "2": [
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-circle-green"
+     ],
+     "3": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-triangle-purple",
+      "shared-triangle-purple"
+     ]
+    },
+    "wrong": {
+     "0": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-triangle-purple"
+     ],
+     "1": [
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-triangle-purple"
+     ],
+     "2": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple"
+     ],
+     "3": [
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-circle-green",
+      "shared-triangle-purple",
+      "shared-triangle-purple"
+     ]
+    }
+   }
   },
   {
    "id": 102008065,

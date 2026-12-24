@@ -150,7 +150,11 @@ function questionSemantics(bank, entries) {
       if (q.type === 'image') for (const id of q[side]) reference(id, side, role);
       for (const [position, id] of Object.entries(q.optionImages?.[side] ?? {})) {
         if (Number(position) >= q[side].length) issue(`${label}：optionImages.${side}.${position} 越界`);
-        reference(id, `optionImages.${side}.${position}`, role);
+        // 单个选项支持一张或多张有序题图；多图由前端扩展后按数组顺序渲染。
+        const ids = Array.isArray(id) ? id : [id];
+        for (const [offset, aid] of ids.entries()) {
+          reference(aid, `optionImages.${side}.${position}${ids.length > 1 ? '[' + offset + ']' : ''}`, role);
+        }
       }
     }
 

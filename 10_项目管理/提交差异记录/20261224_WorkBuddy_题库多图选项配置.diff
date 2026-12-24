@@ -1,0 +1,336 @@
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.json" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.json"
+index eb06d2332386f25c376e7701536503fe2a100c1d..c774de6e0775f874488f74a2927be8941f7fa639 100644
+--- "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.json"
++++ "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.json"
+@@ -1,6 +1,6 @@
+ {
+  "schemaVersion": 1,
+- "bankVersion": "2026-12-24.2",
++ "bankVersion": "2026-12-24.3",
+  "questions": [
+   {
+    "id": 101001001,
+@@ -14613,7 +14613,43 @@
+     "3个绿圆形、2个紫三角形",
+     "2个绿圆形、3个紫三角形"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "optionImages": {
++    "correct": {
++     "0": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-triangle-purple"
++     ]
++    },
++    "wrong": {
++     "0": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple"
++     ],
++     "1": [
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-triangle-purple"
++     ],
++     "2": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-triangle-purple"
++     ],
++     "3": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-triangle-purple",
++      "shared-triangle-purple"
++     ]
++    }
++   }
+   },
+   {
+    "id": 102008050,
+@@ -14824,7 +14860,55 @@
+     "紫三角形、蓝正方形、绿圆形",
+     "绿圆形、紫三角形、蓝正方形"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "optionImages": {
++    "correct": {
++     "0": [
++      "shared-square-blue",
++      "shared-circle-green",
++      "shared-triangle-purple"
++     ],
++     "1": [
++      "shared-square-blue",
++      "shared-triangle-purple",
++      "shared-circle-green"
++     ],
++     "2": [
++      "shared-square-blue",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple"
++     ],
++     "3": [
++      "shared-square-blue",
++      "shared-triangle-purple",
++      "shared-triangle-purple",
++      "shared-circle-green"
++     ]
++    },
++    "wrong": {
++     "0": [
++      "shared-circle-green",
++      "shared-square-blue",
++      "shared-triangle-purple"
++     ],
++     "1": [
++      "shared-triangle-purple",
++      "shared-circle-green",
++      "shared-square-blue"
++     ],
++     "2": [
++      "shared-triangle-purple",
++      "shared-square-blue",
++      "shared-circle-green"
++     ],
++     "3": [
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-square-blue"
++     ]
++    }
++   }
+   },
+   {
+    "id": 102008059,
+@@ -14842,7 +14926,48 @@
+     "2个绿圆形和4个紫三角形",
+     "3个绿圆形和1个紫三角形"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "optionImages": {
++    "correct": {
++     "0": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-triangle-purple",
++      "shared-triangle-purple"
++     ]
++    },
++    "wrong": {
++     "0": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-triangle-purple"
++     ],
++     "1": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-triangle-purple",
++      "shared-triangle-purple"
++     ],
++     "2": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-triangle-purple",
++      "shared-triangle-purple",
++      "shared-triangle-purple"
++     ],
++     "3": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple"
++     ]
++    }
++   }
+   },
+   {
+    "id": 102008060,
+@@ -14912,7 +15037,69 @@
+     "2个紫三角形、2个蓝正方形和3个绿圆形",
+     "3个绿圆形"
+    ],
+-   "difficulty": "easy"
++   "difficulty": "easy",
++   "optionImages": {
++    "correct": {
++     "0": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-green"
++     ],
++     "1": [
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-triangle-purple",
++      "shared-triangle-purple",
++      "shared-triangle-purple"
++     ],
++     "2": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-square-blue",
++      "shared-square-blue"
++     ],
++     "3": [
++      "shared-triangle-purple",
++      "shared-triangle-purple",
++      "shared-triangle-purple",
++      "shared-square-blue",
++      "shared-square-blue"
++     ]
++    },
++    "wrong": {
++     "0": [
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-triangle-purple",
++      "shared-square-blue"
++     ],
++     "1": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-triangle-purple",
++      "shared-square-blue",
++      "shared-square-blue"
++     ],
++     "2": [
++      "shared-triangle-purple",
++      "shared-triangle-purple",
++      "shared-square-blue",
++      "shared-square-blue",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-green"
++     ],
++     "3": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-green"
++     ]
++    }
++   }
+   },
+   {
+    "id": 102008063,
+@@ -14959,7 +15146,64 @@
+     "3个绿圆形、1个紫三角形",
+     "4个绿圆形、2个紫三角形"
+    ],
+-   "difficulty": "medium"
++   "difficulty": "medium",
++   "optionImages": {
++    "correct": {
++     "0": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple"
++     ],
++     "1": [
++      "shared-triangle-purple",
++      "shared-circle-green",
++      "shared-circle-green"
++     ],
++     "2": [
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-circle-green"
++     ],
++     "3": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-triangle-purple",
++      "shared-triangle-purple"
++     ]
++    },
++    "wrong": {
++     "0": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-triangle-purple"
++     ],
++     "1": [
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-triangle-purple"
++     ],
++     "2": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple"
++     ],
++     "3": [
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-circle-green",
++      "shared-triangle-purple",
++      "shared-triangle-purple"
++     ]
++    }
++   }
+   },
+   {
+    "id": 102008065,
+diff --git "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.schema.json" "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.schema.json"
+index 0008ed85b9f285c5a64db053c45f51941f6dabfc..1b14a49820f498e035e370ccc22417b0262d75c1 100644
+--- "a/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.schema.json"
++++ "b/04_\351\205\215\347\275\256/\346\270\270\346\210\217\351\205\215\347\275\256/question-bank.schema.json"
+@@ -35,7 +35,12 @@
+       "type": "object",
+       "minProperties": 1,
+       "propertyNames": { "pattern": "^(0|[1-9][0-9]*)$" },
+-      "additionalProperties": { "$ref": "#/$defs/optionAssetId" }
++      "additionalProperties": {
++        "oneOf": [
++          { "$ref": "#/$defs/optionAssetId" },
++          { "type": "array", "minItems": 1, "maxItems": 12, "items": { "$ref": "#/$defs/optionAssetId" } }
++        ]
++      }
+     },
+     "optionImages": {
+       "type": "object",
+diff --git "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/stage-game-bank.mjs" "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/stage-game-bank.mjs"
+index 20707fff4eee49c180d0287fd68f28da6cbff992..56c9a3f7f4eafe6570ea2739eb2955552a175618 100644
+--- "a/08_\345\267\245\345\205\267\350\204\232\346\234\254/stage-game-bank.mjs"
++++ "b/08_\345\267\245\345\205\267\350\204\232\346\234\254/stage-game-bank.mjs"
+@@ -150,7 +150,11 @@ function questionSemantics(bank, entries) {
+       if (q.type === 'image') for (const id of q[side]) reference(id, side, role);
+       for (const [position, id] of Object.entries(q.optionImages?.[side] ?? {})) {
+         if (Number(position) >= q[side].length) issue(`${label}：optionImages.${side}.${position} 越界`);
+-        reference(id, `optionImages.${side}.${position}`, role);
++        // 单个选项支持一张或多张有序题图；多图由前端扩展后按数组顺序渲染。
++        const ids = Array.isArray(id) ? id : [id];
++        for (const [offset, aid] of ids.entries()) {
++          reference(aid, `optionImages.${side}.${position}${ids.length > 1 ? '[' + offset + ']' : ''}`, role);
++        }
+       }
+     }
+ 
