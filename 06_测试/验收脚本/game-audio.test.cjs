@@ -26,7 +26,7 @@ test('音频映射素材存在',()=>{const {audio,all}=setup();['move','confirm'
 test('收题三态保留，两个玩法均不播放 S16',()=>{
   const html=fs.readFileSync(path.join(base,'index.html'),'utf8');
   const team=fs.readFileSync(path.join(base,'ui/team-competition.html'),'utf8');
-  assert.match(html,/GameAudio\.effect\(\(\{none:'noCorrect',timeout:'closeTimeout',perfect:'closePerfect'\}\)\[kind\]\)/);
+  assert.match(html,/GameAudio\.effect\(\(\{none:'noCorrect',timeout:'closeTimeout',complete:'closeTimeout',perfect:'closePerfect'\}\)\[kind\]\)/);
   assert.doesNotMatch(html,/new Audio\('assets\/shared\/audio\/page07-v16-S16/);
   assert.doesNotMatch(team,/effect\('question'\)/);
   const {audio,all}=setup();

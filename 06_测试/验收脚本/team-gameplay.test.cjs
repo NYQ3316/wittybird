@@ -561,13 +561,13 @@ test('组队 S20 仅自然剩三秒触发一次，暂停、读题、提前收题
   assert.deepEqual(events,['stopLoop','countdown','stop:countdown']);
 });
 
-test('组队沿用入场曲与知识竞答收题音，回答结束静音',()=>{
+test('组队沿用入场曲与知识竞答收题音，回答结束和超时共用 S17',()=>{
   assert.match(source,/function start\(\).*hostAudio\?\.track\('entry'\)/);
   assert.match(source,/stopQuestionAudio\(\);playClose09\(r\)/);
   const events=[],ctx={hostAudio:{effect:k=>events.push(k)},kindOf:r=>r.kind};
   vm.runInNewContext(source.match(/function playClose09[\s\S]*?\n\}/)[0],ctx);
   for(const kind of ['perfect','timeout','none','complete'])ctx.playClose09({kind});
-  assert.deepEqual(events,['closePerfect','closeTimeout','noCorrect']);
+  assert.deepEqual(events,['closePerfect','closeTimeout','noCorrect','closeTimeout']);
 });
 test('组队领奖台按登台、亮分时刻各响一次，平局跳过冠军音',()=>{
   const podium=fs.readFileSync(path.join(uiRoot,'team-podium.js'),'utf8');

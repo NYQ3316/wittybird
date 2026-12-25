@@ -1759,7 +1759,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.206',         // 选科统一使用正式待机序列
+  VERSION: '1.207',         // 回答结束和超时共用 S17
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2839,7 +2839,7 @@ const Lobby = {
   prepareArena() {
     // 保留准备画面，预取期间不抢焦点、不开始对局。
     const frame=document.createElement('iframe');
-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.204';
+    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.207';
     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
     frame.tabIndex=-1;
     this.screen.appendChild(frame);
@@ -5016,7 +5016,7 @@ const Game = {
     this.closeCueAt = this.gameNow();
     this.closeCue = CloseCue.show($('quizCue'), kind);
     CloseCue.render(this.closeCue, 0);
-    this.s17Audio = kind==='complete' ? null : GameAudio.effect(({none:'noCorrect',timeout:'closeTimeout',perfect:'closePerfect'})[kind]) || null;
+    this.s17Audio = GameAudio.effect(({none:'noCorrect',timeout:'closeTimeout',complete:'closeTimeout',perfect:'closePerfect'})[kind]) || null;
     // 挂签与对应音效同时出现，合匣与清场等待撞击反馈走完。
     // 避免最后几帧判定被抹掉。挂签与题板收起仍同点消失，收匣后才进入下一题。
     this.gameTimeout(() => {

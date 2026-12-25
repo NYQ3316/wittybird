@@ -863,7 +863,7 @@ function togglePause(){if(!['entry','alarm37','fold37','slide','read','reveal','
  paused=!paused;if(paused){timerWasPlaying=!!timerAudio&&!timerAudio.paused;if(timerWasPlaying)timerAudio.pause();voiceWasPlaying=!!questionVoice&&!questionVoice.paused;if(voiceWasPlaying)questionVoice.pause();hostAudio?.pause();hostAudio?.effect('back',true);show('<div class="eyebrow">暂停 / 计时已冻结</div><h2>休息一下</h2><div class="actions"><button id="resume" class="primary">继续对局</button><button id="leave">退出本局</button></div>');$('resume').onclick=togglePause;$('leave').onclick=()=>{hostAudio?.effect('back',true);show('<h2>退出本局？</h2><p>本局不会生成胜负或战报。</p><div class="actions"><button id="confirm">确认退出</button><button id="resume" class="primary">继续对局</button></div>');$('confirm').onclick=()=>{if(window.parent===window)hostAudio?.effect('confirm',true);menu();};$('resume').onclick=togglePause;};}else {if(timerWasPlaying&&timerAudio){const p=timerAudio.play();if(p?.catch)p.catch(()=>{});}timerWasPlaying=false;if(voiceWasPlaying&&questionVoice){const audio=questionVoice,finish=voiceFinish;try{const p=audio.play();if(p?.catch)p.catch(()=>{if(questionVoice===audio)finish?.();});}catch(_){if(questionVoice===audio)finish?.();}}voiceWasPlaying=false;hostAudio?.resume();hostAudio?.effect('confirm');last=performance.now();if(voiceDonePending)startReadCountdown();show('');}}
 
 function playClose09(round){
- const sound={perfect:'closePerfect',timeout:'closeTimeout',none:'noCorrect'}[kindOf(round)];
+ const sound={perfect:'closePerfect',timeout:'closeTimeout',complete:'closeTimeout',none:'noCorrect'}[kindOf(round)];
  if(sound)hostAudio?.effect(sound);
 }
 function reveal(){
