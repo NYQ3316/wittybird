@@ -6,6 +6,26 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const runInNewContext = vm.runInNewContext;
+const selectionIdle=vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/bird-sequences.js'),'utf8')+';BirdSequences');
+selectionIdle.loadIdle=async()=>{};
+test('选科四席待机沿用正式序列、动作缩放与脚底锚点',()=>{
+  const window={},calls=[];
+  const BirdSequences={...selectionIdle,frame(...args){calls.push(args);return {src:'next'};}};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),{window,BirdSequences});
+  assert.equal(BirdSequences.idleStart(2),'assets/characters/congcong-sequences/idle/frame_0000.png');
+  for(let i=0;i<4;i++)for(const bh of [200,158,182]){
+    const bird={src:BirdSequences.idleStart(i)};
+    const host={startAt:12,place(el,x,y,w,h){
+      assert.equal(el,bird);assert.equal(x,320);assert.equal(w,h);
+      assert.ok(Math.abs(w-243.6*bh/200*[1,.93,.937,.782][i])<1e-6);
+      assert.ok(Math.abs(y+w*selectionIdle.footRow(i,'idle')/256-963)<1e-6);
+    }};
+    const paint=()=>window.Page06Selection.prototype.paintIdle.call(host,{bird},i,{bh,x:320,foot:963},212);
+    paint();assert.equal(bird.src,BirdSequences.idleStart(i));
+    host.idleReady=true;paint();assert.equal(bird.src,'next');
+    assert.deepEqual(calls.pop(),['idle',200,true,i]);
+  }
+});
 test('登录提示图必须在呼吸容器内，背光与缩放仅在允许动态效果时播放',()=>{
   const read=file=>fs.readFileSync(path.resolve(__dirname,'../../03_代码/src',file),'utf8');
   assert.match(read('index.html'),/<button id="lakeStart" class="lake-start"[^>]*>\s*<span>\s*<img [^>]*campus-hint\.png/);
@@ -667,7 +687,7 @@ test('有序图组保留重复图、分组边界与缺图回退',()=>{
 
 test('空跳达到原型箱体中线并在落地后提示',()=>{
   let now=1000;const nodes=()=>({style:{},dataset:{},append(){},setAttribute(){},querySelector(){return nodes();},set innerHTML(v){},set textContent(v){}});
-  const context={window:{},document:{createElement:nodes},performance:{now:()=>now},Math};
+  const context={window:{},BirdSequences:selectionIdle,document:{createElement:nodes},performance:{now:()=>now},Math};
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
   const game=new context.window.Page06Selection(nodes(),['a','b','c'],2,()=>{});game.target=()=>null;game.jump(0);
   now+=174;game.tick(now);assert.ok(Math.abs(game.onTrack(0,now).foot-835)<1e-6);
@@ -677,7 +697,7 @@ test('空跳达到原型箱体中线并在落地后提示',()=>{
 
 test('选科碰撞箱随玩家状态显示与隐藏',()=>{
   let now=1000;const nodes=()=>({style:{},dataset:{},append(){},setAttribute(){},querySelector(){return nodes();},set innerHTML(v){},textContent:''});
-  const context={window:{},document:{createElement:nodes},performance:{now:()=>now},Math};
+  const context={window:{},BirdSequences:selectionIdle,document:{createElement:nodes},performance:{now:()=>now},Math};
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
   const game=new context.window.Page06Selection(nodes(),['chinese','math','science'],2,()=>{});
   assert.ok(game.groups.every(g=>g.box.root.hidden===true));
@@ -690,14 +710,14 @@ test('选科碰撞箱随玩家状态显示与隐藏',()=>{
 
 test('有效撞中选科砖在碰撞瞬间播放S21，空跳不播且不重复',()=>{
   let now=1000;const calls=[];const nodes=()=>({style:{},dataset:{},append(){},setAttribute(){},querySelector(){return nodes();},set innerHTML(v){},set textContent(v){}});
-  const context={window:{GameAudio:{effect:name=>calls.push(name)}},document:{createElement:nodes},performance:{now:()=>now},Math};
+  const context={window:{GameAudio:{effect:name=>calls.push(name)}},BirdSequences:selectionIdle,document:{createElement:nodes},performance:{now:()=>now},Math};
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
   const game=new context.window.Page06Selection(nodes(),['chinese','math','science'],2,()=>{});
   game.target=()=>({id:'math',index:1,x:game.positions[0]});game.jump(0);
   now+=173;game.tick(now);assert.deepEqual(calls,['confirm']);
   now+=1;game.tick(now);assert.deepEqual(calls,['confirm','brick']);
   game.tick(now+50);game.tick(now+300);assert.deepEqual(calls,['confirm','brick']);
-  const missCalls=[];const missContext={window:{GameAudio:{effect:name=>missCalls.push(name)}},document:{createElement:nodes},performance:{now:()=>now},Math};
+  const missCalls=[];const missContext={window:{GameAudio:{effect:name=>missCalls.push(name)}},BirdSequences:selectionIdle,document:{createElement:nodes},performance:{now:()=>now},Math};
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),missContext);
   const miss=new missContext.window.Page06Selection(nodes(),['chinese','math','science'],2,()=>{});
   miss.target=()=>null;miss.jump(0);now+=174;miss.tick(now);
@@ -706,7 +726,7 @@ test('有效撞中选科砖在碰撞瞬间播放S21，空跳不播且不重复',
 
 test('选科按实际人数补齐且只交接一次',()=>{
   let now=1000;const nodes=()=>({style:{},dataset:{},append(){},querySelector(){return nodes();},setAttribute(){},set innerHTML(v){},set textContent(v){}});
-  const root=nodes(),context={window:{},document:{createElement:nodes},performance:{now:()=>now},Math};
+  const root=nodes(),context={window:{},BirdSequences:selectionIdle,document:{createElement:nodes},performance:{now:()=>now},Math};
   const script=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8');vm.runInNewContext(script,context);
   for(const count of [2,3,4]){
     const results=[],game=new context.window.Page06Selection(root,['chinese','math','science','morals','extra'],count,x=>results.push(x));
@@ -761,7 +781,7 @@ test('选科引导采用原型选字字体并保留动画节拍',()=>{
 test('选科动作引导在手动命中后收起，未命中及重新进入保持引导',()=>{
   let now=1000;const stage={style:{},dataset:{},getBoundingClientRect:()=>({left:0,top:0,width:1920,height:1080})};
   const nodes=()=>({style:{},dataset:{},append(){},querySelector(s){return s==='.p06-stage'?stage:nodes();},setAttribute(){},set innerHTML(v){},set textContent(v){}});
-  const context={window:{},document:{createElement:nodes},performance:{now:()=>now},Math};
+  const context={window:{},BirdSequences:selectionIdle,document:{createElement:nodes},performance:{now:()=>now},Math};
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
   const game=new context.window.Page06Selection(nodes(),['a','b','c','d','e'],2,()=>{});
   assert.equal(stage.dataset.guide,'true');const started=game.startAt;
@@ -772,7 +792,7 @@ test('选科动作引导在手动命中后收起，未命中及重新进入保�
 
 test('选科开场与循环首尾保持同一间距，运动不回跳',()=>{
   const nodes=()=>({style:{},dataset:{},append(){},querySelector(){return nodes();},setAttribute(){},set innerHTML(v){},set textContent(v){}});
-  const context={window:{},document:{createElement:nodes},performance:{now:()=>1000},Math};
+  const context={window:{},BirdSequences:selectionIdle,document:{createElement:nodes},performance:{now:()=>1000},Math};
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
   for(const count of [5,6,7]){
     const game=new context.window.Page06Selection(nodes(),Array.from({length:count},(_,i)=>String(i)),4,()=>{});

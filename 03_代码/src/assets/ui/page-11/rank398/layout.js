@@ -427,8 +427,8 @@ const rankLayout={
       "page": "11"
     },
     "聪聪选科角色": {
-      "path": "聪聪.png",
-      "sha256": "bdc3792385c88c6f787d8db5277e05c2cdb42835480f1afea33fdc1b6c759f7f",
+      "path": "../../../characters/congcong-sequences/idle/frame_0000.png",
+      "sha256": "cd09ebc06d4352c9f740b427a9290b4d913e402fb970d739460c9bbe95e29898",
       "page": "06"
     },
     "乐乐结算头像": {

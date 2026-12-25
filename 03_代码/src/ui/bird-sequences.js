@@ -156,5 +156,5 @@ const BirdSequences = (() => {
     const t = Math.max(0, Math.min(1, (elapsed - hold) / (land - hold)));
     return t * t * (2 - t);
   }
-  return {load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow, grounded, eyeLift, fallOrigin, fallShift, successFallProgress};
+  return {loadIdle: count=>loadGroup(count,["idle"]), idleStart: i=>path("idle",0,i), load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow, grounded, eyeLift, fallOrigin, fallShift, successFallProgress};
 })();

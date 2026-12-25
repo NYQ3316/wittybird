@@ -65,8 +65,10 @@ window.Page06Selection = class {
     this.setBoxState = setBoxState;
     // V1.5 箱子素材改为分层：轨道常态与照亮态各由空箱底板 + 独立图标 + 实时文字组成。
     this.track = ids.map(id=>({normal:makeBox(root.querySelector('.p06-rail'),id,'normal'),lit:makeBox(root.querySelector('.p06-rail'),id,'lit')}));
-    this.groups = Array.from({length:count},(_,i)=>({bird:image(root.querySelector('.p06-birds'),asset('bird-'+i)),box:makeBox(root.querySelector('.p06-boxes'),ids[0],'normal'),seat:document.createElement('div'),miss:document.createElement('span')}));
+    this.groups = Array.from({length:count},(_,i)=>({bird:image(root.querySelector('.p06-birds'),BirdSequences.idleStart(i)),box:makeBox(root.querySelector('.p06-boxes'),ids[0],'normal'),seat:document.createElement('div'),miss:document.createElement('span')}));
     this.groups.forEach(g=>{g.seat.className='p06-seat';g.seat.innerHTML='<span class="p06-seat-empty">+</span>';root.querySelector('.p06-seats').append(g.seat);g.miss.className='p06-miss';g.miss.textContent='？';g.miss.setAttribute('aria-hidden','true');root.querySelector('.p06-birds').append(g.miss);});
+    BirdSequences.loadIdle(count).then(()=>{this.idleReady=true;})
+      .catch(error=>console.warn('选科待机加载失败，保留正式首帧',error));
     this.paint(this.startAt);
   }
   // 箱体离屏后按队列重新入场，时间计算不受掉帧影响。
@@ -123,12 +125,21 @@ window.Page06Selection = class {
     this.lastGuideHit = currentIteration;
     window.GameAudio?.effect('brick');
   }
+  paintIdle(g,i,pose,now) {
+    if(this.idleReady){
+      const src=BirdSequences.frame('idle',now-this.startAt,true,i).src;
+      if(g.bird.src!==src)g.bird.src=src;
+    }
+    // 1920 舞台沿用局内基准，保留选中和汇总时的缩放轨迹。
+    const size=162.4*1.5*(pose.bh/200)*BirdSequences.scale(i,'idle');
+    this.place(g.bird,pose.x,pose.foot-size*BirdSequences.footRow(i,'idle')/256,size,size);
+  }
   paint(now) {
     const elapsed=Math.max(0,now-this.startAt);if(this.phase==='playing')this.advance(elapsed);
     const windows=this.positions.map((_,i)=>this.phase==='playing'&&!this.confirming&&!this.picks[i]&&!this.jumps[i]?this.target(i,now+174):null);
     this.track.forEach((item,i)=>{const x=this.phase==='playing'?this.trackX(i,elapsed):null;const lit=x!==null&&windows.some(w=>w&&w.index===i);item.normal.root.hidden=x===null||lit;item.lit.root.hidden=!lit;if(x!==null)this.place(lit?item.lit.root:item.normal.root,x,this.top,222,this.height);});
-    const ratios=[207/440,220/440,221/440,300/437];
-    this.groups.forEach((g,i)=>{const pose=this.phase==='result'?this.inResult(i,now):this.onTrack(i,now);this.place(g.bird,pose.x,pose.foot-pose.bh,pose.bh*ratios[i],pose.bh);g.miss.hidden=pose.miss==null;if(!g.miss.hidden){this.place(g.miss,pose.x,pose.foot-pose.bh-89-8*pose.miss,88,84);g.miss.style.opacity=String(1-Math.max(0,Math.min(1,(pose.miss-.7)/.3)));}g.seat.hidden=!pose.seat;if(pose.seat)this.place(g.seat,pose.x,975,82,82);g.box.root.hidden=!pose.box;if(pose.box){const box=pose.box;this.setBoxState(g.box,pose.marked?'selected':'normal',box.id);this.place(g.box.root,box.x,box.y,box.w,box.w*380/470);}});
+
+    this.groups.forEach((g,i)=>{const pose=this.phase==='result'?this.inResult(i,now):this.onTrack(i,now);this.paintIdle(g,i,pose,now);g.miss.hidden=pose.miss==null;if(!g.miss.hidden){this.place(g.miss,pose.x,pose.foot-pose.bh-89-8*pose.miss,88,84);g.miss.style.opacity=String(1-Math.max(0,Math.min(1,(pose.miss-.7)/.3)));}g.seat.hidden=!pose.seat;if(pose.seat)this.place(g.seat,pose.x,975,82,82);g.box.root.hidden=!pose.box;if(pose.box){const box=pose.box;this.setBoxState(g.box,pose.marked?'selected':'normal',box.id);this.place(g.box.root,box.x,box.y,box.w,box.w*380/470);}});
     this.stage.dataset.phase=this.phase;
     this.stage.dataset.guide=String(this.phase==='playing'&&!this.picks.some(p=>p&&p.source==='manual'));
   }

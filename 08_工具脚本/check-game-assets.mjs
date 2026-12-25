@@ -49,7 +49,16 @@ check(htmlPath, GameAssets.audio('timer-loop.mp3'));
 for (const id of ['chinese','math','science','morals','english','computer','extra']) {
   for (const prefix of ['boxes','selectedBoxes']) check(htmlPath, `assets/ui/page-06/${prefix}-${id}.png`);
 }
-for (let i = 0; i < 4; i++) check(htmlPath, `assets/ui/page-06/bird-${i}.png`);
+const selectionBirds = vm.runInNewContext(fs.readFileSync(path.join(src,'ui/bird-sequences.js'),'utf8')+';BirdSequences');
+for (let i = 0; i < 4; i++) check(htmlPath, selectionBirds.idleStart(i));
+const rankDir = path.join(src,'assets/ui/page-11/rank398');
+const rankReuse = vm.runInNewContext(fs.readFileSync(path.join(rankDir,'layout.js'),'utf8')+';rankLayout.reuse');
+if (path.resolve(rankDir,rankReuse['聪聪选科角色'].path) !== path.resolve(src,selectionBirds.idleStart(2))) {
+  errors.push('总榜聪聪备用图必须复用正式待机首帧');
+}
+for (const old of ['ui/page-06/bird-2.png','ui/page-11/rank398/聪聪.png']) {
+  if (fs.existsSync(path.join(src,'assets',old))) errors.push('禁止恢复废弃聪聪素材 '+old);
+}
 check(htmlPath, 'assets/ui/page-06/paper-highlight.png');
 // PAGE-07 撞箱的动态拼接路径须逐项检查，避免漏带某个碎片或纸面。
 for (const kind of ['text', 'image']) {
