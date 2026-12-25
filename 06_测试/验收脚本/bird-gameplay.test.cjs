@@ -6,6 +6,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const runInNewContext = vm.runInNewContext;
+test('登录提示图必须在呼吸容器内，背光与缩放仅在允许动态效果时播放',()=>{
+  const read=file=>fs.readFileSync(path.resolve(__dirname,'../../03_代码/src',file),'utf8');
+  assert.match(read('index.html'),/<button id="lakeStart" class="lake-start"[^>]*>\s*<span>\s*<img [^>]*campus-hint\.png/);
+  const css=read('ui/lake-lobby.css');
+  assert.match(css,/@media\s*\(prefers-reduced-motion:no-preference\)\s*\{\s*\.lake-start span\{animation:campusHintBreath[^}]+\}\s*\.lake-start span::before\{animation:campusHintGlow/);
+});
 test('首题前单帧瞬断只补失败帧，持续失败不误报就绪', async()=>{
   const js=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/bird-sequences.js'),'utf8');
   for(const persistent of [false,true]) {

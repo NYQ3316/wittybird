@@ -392,7 +392,7 @@ body.touch.portrait #rotateHint{display:flex}
 #pauseMenu button:focus{outline:none;border-color:#df9a32;background:#fff0bf}
 </style>
 <link rel="stylesheet" href="./assets/fonts/core.css">
-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.194">
+<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.197">
 </head>
 <body>
 <!-- 答题期间的秒表走时声使用公共音效。
@@ -443,7 +443,7 @@ body.touch.portrait #rotateHint{display:flex}
       <img class="campus-ground" src="./assets/ui/page-01/login/campus-ground.png" alt="" draggable="false">
       <img class="campus-shadow" src="./assets/ui/page-01/login/campus-shadow.png" alt="" draggable="false">
       <img class="campus-logo" src="./assets/ui/page-01/login/campus-logo.png?v=1.192" alt="年级答题秀" fetchpriority="high" draggable="false">
-      <button id="lakeStart" class="lake-start" type="button" aria-label="按任意键开始游戏"><img src="./assets/ui/page-01/login/campus-hint.png" alt="" draggable="false"></button>
+      <button id="lakeStart" class="lake-start" type="button" aria-label="按任意键开始游戏"><span><img src="./assets/ui/page-01/login/campus-hint.png" alt="" draggable="false"></span></button>
       <video id="startupVideo" class="startup-video" src="./assets/ui/page-01/login/startup.mp4?v=1.192" playsinline preload="auto" aria-label="启动视频"></video>
     </section>
   </div>
@@ -1759,7 +1759,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.196',         // 选科引导弹跳同步 S21
+  VERSION: '1.197',         // 登录提示图绑定呼吸与背光
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2839,7 +2839,7 @@ const Lobby = {
   prepareArena() {
     // 保留准备画面，预取期间不抢焦点、不开始对局。
     const frame=document.createElement('iframe');
-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.195';
+    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.197';
     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
     frame.tabIndex=-1;
     this.screen.appendChild(frame);

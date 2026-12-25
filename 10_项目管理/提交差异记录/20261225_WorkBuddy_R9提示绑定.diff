@@ -1,0 +1,76 @@
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index dcb87ee47750d4a89e32b74c7c9fb2d1858b798f..7a951cec7e961a21c7f3ba8bf16c971c8999bfaf 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -392,7 +392,7 @@ body.touch.portrait #rotateHint{display:flex}
+ #pauseMenu button:focus{outline:none;border-color:#df9a32;background:#fff0bf}
+ </style>
+ <link rel="stylesheet" href="./assets/fonts/core.css">
+-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.194">
++<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.197">
+ </head>
+ <body>
+ <!-- 答题期间的秒表走时声使用公共音效。
+@@ -443,7 +443,7 @@ body.touch.portrait #rotateHint{display:flex}
+       <img class="campus-ground" src="./assets/ui/page-01/login/campus-ground.png" alt="" draggable="false">
+       <img class="campus-shadow" src="./assets/ui/page-01/login/campus-shadow.png" alt="" draggable="false">
+       <img class="campus-logo" src="./assets/ui/page-01/login/campus-logo.png?v=1.192" alt="年级答题秀" fetchpriority="high" draggable="false">
+-      <button id="lakeStart" class="lake-start" type="button" aria-label="按任意键开始游戏"><img src="./assets/ui/page-01/login/campus-hint.png" alt="" draggable="false"></button>
++      <button id="lakeStart" class="lake-start" type="button" aria-label="按任意键开始游戏"><span><img src="./assets/ui/page-01/login/campus-hint.png" alt="" draggable="false"></span></button>
+       <video id="startupVideo" class="startup-video" src="./assets/ui/page-01/login/startup.mp4?v=1.192" playsinline preload="auto" aria-label="启动视频"></video>
+     </section>
+   </div>
+@@ -1759,7 +1759,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.196',         // 选科引导弹跳同步 S21
++  VERSION: '1.197',         // 登录提示图绑定呼吸与背光
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -2839,7 +2839,7 @@ const Lobby = {
+   prepareArena() {
+     // 保留准备画面，预取期间不抢焦点、不开始对局。
+     const frame=document.createElement('iframe');
+-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.195';
++    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.197';
+     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
+     frame.tabIndex=-1;
+     this.screen.appendChild(frame);
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+index 45019f3f9dfdb0be9a3067e87581557545d27b68..73f604adb55cbe28bd913c435cd7f877352d8085 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+@@ -256,10 +256,11 @@
+ .v11-guide,.p05-guide{opacity:.96;filter:drop-shadow(0 1px 1.4px #12374a66)}
+ .p05-copy{padding-bottom:.112em}.p05-heading{justify-content:flex-start}
+ 
+-/* Animate only the start prompt, keeping its input target stationary. */
+-.lake-start span{isolation:isolate;text-shadow:0 1px 3px #fffbe6,0 0 9px #fff9cead}
++/* 只缩放提示图和背光，按钮热区固定。 */
++.lake-start span{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%);isolation:isolate;pointer-events:none}
++.lake-start span img{display:block;width:100%;height:100%}
+ .lake-start span::before {
+-  content:"";position:absolute;inset:-195% -40%;z-index:-1;pointer-events:none;
++  content:"";position:absolute;inset:-65% -25%;z-index:-1;pointer-events:none;
+   background:radial-gradient(ellipse 43% 34%,#fff 12%,#fffef2 45%,#fff9cd00 100%),
+     radial-gradient(ellipse closest-side,#fffadb 20%,#ffec84bf 53%,#fff8bb00 100%);opacity:.86;
+ }
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+index f305fe1d31aa683ad2f04fb37d08281bcd595fd0..3bad7390005b0b8bcdeb229528ac2a5c97433eb1 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/bird-gameplay.test.cjs"
+@@ -6,6 +6,12 @@ const fs = require('node:fs');
+ const path = require('node:path');
+ const vm = require('node:vm');
+ const runInNewContext = vm.runInNewContext;
++test('登录提示图必须在呼吸容器内，背光与缩放仅在允许动态效果时播放',()=>{
++  const read=file=>fs.readFileSync(path.resolve(__dirname,'../../03_代码/src',file),'utf8');
++  assert.match(read('index.html'),/<button id="lakeStart" class="lake-start"[^>]*>\s*<span>\s*<img [^>]*campus-hint\.png/);
++  const css=read('ui/lake-lobby.css');
++  assert.match(css,/@media\s*\(prefers-reduced-motion:no-preference\)\s*\{\s*\.lake-start span\{animation:campusHintBreath[^}]+\}\s*\.lake-start span::before\{animation:campusHintGlow/);
++});
+ test('首题前单帧瞬断只补失败帧，持续失败不误报就绪', async()=>{
+   const js=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/bird-sequences.js'),'utf8');
+   for(const persistent of [false,true]) {

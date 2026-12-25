@@ -256,10 +256,11 @@
 .v11-guide,.p05-guide{opacity:.96;filter:drop-shadow(0 1px 1.4px #12374a66)}
 .p05-copy{padding-bottom:.112em}.p05-heading{justify-content:flex-start}
 
-/* Animate only the start prompt, keeping its input target stationary. */
-.lake-start span{isolation:isolate;text-shadow:0 1px 3px #fffbe6,0 0 9px #fff9cead}
+/* 只缩放提示图和背光，按钮热区固定。 */
+.lake-start span{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%);isolation:isolate;pointer-events:none}
+.lake-start span img{display:block;width:100%;height:100%}
 .lake-start span::before {
-  content:"";position:absolute;inset:-195% -40%;z-index:-1;pointer-events:none;
+  content:"";position:absolute;inset:-65% -25%;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse 43% 34%,#fff 12%,#fffef2 45%,#fff9cd00 100%),
     radial-gradient(ellipse closest-side,#fffadb 20%,#ffec84bf 53%,#fff8bb00 100%);opacity:.86;
 }
