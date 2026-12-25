@@ -439,33 +439,71 @@ test('第九轮结算先检查终局，否则仅此轮进入决胜说明',()=>{
   }
 });
 
-test('entryPose09：入场、下沉与动画关闭', () => {
-  const entryPose09Match = source.match(/^function entryPose09\(ms, animate = true\) \{[\s\S]*?^\}/m);
-  assert.ok(entryPose09Match, '应在组队页 HTML 中找到 entryPose09');
-  const entryPose09Fn = vm.runInNewContext(`(${entryPose09Match[0]})`);
+{
+  const match = source.match(/function entryPose09\(i, ms, animate = true\) \{[\s\S]*?\n\}/);
+  assert.ok(match, 'entryPose09 should be present in source');
+  const entryPose09 = vm.runInNewContext(`(${match[0]})`, { ease: x => x });
 
-  assert.deepEqual({ ...entryPose09Fn(-10) }, { action: 'entrance', elapsed: 0, lift: 68.4 });
+  const starts = [3120, 680, 920, 2800];
+  const ends = [3800, 1400, 1660, 3540];
+  const initial = [0, 7, 17, 12];
+  const modulus = [26, 24, 34, 26];
 
-  for (const entryPose09Ms of [0, 1, 1499, 2999]) {
-    const entryPose09Pose = entryPose09Fn(entryPose09Ms);
-    assert.equal(entryPose09Pose.action, 'entrance');
-    assert.equal(entryPose09Pose.elapsed, entryPose09Ms);
-    assert.equal(entryPose09Pose.lift, 68.4);
-  }
+  test('frame advances at 12 fps with per-seat offsets and wraps', () => {
+    for (let i = 0; i < 4; i++) {
+      assert.equal(entryPose09(i, 0).frame, initial[i]);
+      assert.equal(entryPose09(i, 1000).frame, (12 + initial[i]) % modulus[i]);
+      assert.equal(entryPose09(i, 100000).frame, (1200 + initial[i]) % modulus[i]);
+    }
+  });
 
-  for (const entryPose09Ms of [3000, 3050, 3100, 3150, 3199]) {
-    const entryPose09Progress = (entryPose09Ms - 3000) / 200;
-    const entryPose09ExpectedLift =
-      68.4 - 68.4 * Math.max(0,(entryPose09Progress-.4)/.6) + 52.5 * Math.sin(Math.PI * entryPose09Progress);
-    assert.equal(entryPose09Fn(entryPose09Ms).action, 'entrance');
-    assert.equal(entryPose09Fn(entryPose09Ms).elapsed, 3000);
-    assert.ok(Math.abs(entryPose09Fn(entryPose09Ms).lift - entryPose09ExpectedLift) < 1e-10);
-  }
+  test('glyph appears only inside each strict window', () => {
+    for (let i = 0; i < 4; i++) {
+      const glyph = i === 0 || i === 3 ? '!' : '?';
+      for (const ms of [starts[i] - 1, starts[i], ends[i], ends[i] + 1]) {
+        assert.deepEqual({...entryPose09(i, ms)}, {
+          frame: (Math.floor(ms * 12 / 1000) + initial[i]) % modulus[i],
+          glyph: null,
+          scale: 0
+        });
+      }
+      assert.equal(entryPose09(i, starts[i] + 1).glyph, glyph);
+      assert.equal(entryPose09(i, ends[i] - 1).glyph, glyph);
+    }
+  });
 
-  assert.ok(Math.abs(entryPose09Fn(3100, false).lift - 57) < 1e-10);
-  assert.deepEqual({ ...entryPose09Fn(3200) }, { action: 'idle', elapsed: 0, lift: 0 });
-  assert.deepEqual({ ...entryPose09Fn(9000) }, { action: 'idle', elapsed: 5800, lift: 0 });
-});
+  test('animated scale uses the window easing factors', () => {
+    for (let i = 0; i < 4; i++) {
+      const ms = starts[i] + 55;
+      const u = Math.min(1, (ms - starts[i]) / 110);
+      const v = Math.min(1, (ends[i] - ms) / 100);
+      const expected = (1 + 0.12 * Math.sin(Math.PI * u)) * u * v;
+      assert.ok(Math.abs(entryPose09(i, ms).scale - expected) < 1e-12);
+    }
+  });
+
+  test('animation can be disabled while preserving the active glyph', () => {
+    for (let i = 0; i < 4; i++) {
+      const active = entryPose09(i, starts[i] + 1, false);
+      assert.equal(active.frame, null);
+      assert.equal(active.glyph, i === 0 || i === 3 ? '!' : '?');
+      assert.equal(active.scale, 1);
+      const inactive = entryPose09(i, starts[i], false);
+      assert.equal(inactive.frame, null);
+      assert.equal(inactive.glyph, null);
+      assert.equal(inactive.scale, 0);
+    }
+  });
+
+  test('R61 暂停取帧一致，重放复位，落拳与归位无表情',()=>{
+    for(let i=0;i<4;i++){
+      const a=entryPose09(i,1100);
+      for(const ms of [3800,3920,4080,6399,6400])assert.equal(entryPose09(i,ms).glyph,null);
+      assert.equal(entryPose09(i,0).frame,initial[i]);
+      assert.deepEqual(entryPose09(i,1100),a);
+    }
+  });
+}
 
 test('createSkyClock：每轮计时、重复调用与终局', () => {
   const teamSkySource = fs.readFileSync(path.join(uiRoot, 'team-sky.js'), 'utf8');
