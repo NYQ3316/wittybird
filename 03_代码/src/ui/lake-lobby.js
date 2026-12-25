@@ -129,7 +129,9 @@ const LakeLobby = (() => {
     const stage=screen.querySelector('.lobby-v11'); if(!stage) return;
     const page=stage.dataset.v11Page, buttons=[...stage.querySelectorAll('.v11-option')], selected=buttons[next]; if(!selected) return;
     const value=selected.dataset.value, key=page==='03' ? value+(voiceOn?'开':'关') : value;
-    const base=LobbyAssemblyV11.layout[page][key], layer=stage.querySelector('.v11-art'); if(!base) return;
+    // 题册按槽位复用原三号焦点布局，题量由实际选项提供。
+    const layoutKey=page==='02' ? ['12','24','36'][next] : key;
+    const base=LobbyAssemblyV11.layout[page][layoutKey], layer=stage.querySelector('.v11-art'); if(!base) return;
     // V2.0 对照只给出三个示例状态，其他状态暂保留原装配。
     const spec=JSON.parse(JSON.stringify(base));
     const roundCenters=buttons.map((_,i)=>960+(i-(buttons.length-1)/2)*408);
@@ -145,6 +147,7 @@ const LakeLobby = (() => {
       spec.text=spec.text.filter(t=>{
         const i=centers.indexOf(t.x);if(i<0)return true;
         if(i>=buttons.length)return false;
+        if(/^\d+$/.test(t.v))t.v=buttons[i].dataset.value;
         t.x=roundCenters[i];if(value==='24')t.color=i===next?'#124FB0':'#152E4C';return true;
       });
     } else if(page==='04' && value==='2') {

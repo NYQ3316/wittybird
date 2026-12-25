@@ -201,6 +201,7 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 #rcMask.level{background:linear-gradient(180deg,rgba(4,14,26,.68),rgba(2,8,16,.80));
   transition:opacity .5s ease}
 
+#rcMask.level.lake{background:radial-gradient(ellipse at 50% 46%,rgba(12,38,57,.58),rgba(12,38,57,.08) 70%)}
 #roundCard{position:absolute;left:0;right:0;top:0;bottom:64px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:0;pointer-events:none;text-align:center;
   opacity:0;transform:translateY(14px) scale(.94);
@@ -478,7 +479,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/stem-layout.js?v=1.181"></script>
 <script src="./ui/review-store.js?v=1"></script>
 <script src="./assets/ui/lobby-v11/assembly.js?v=1.156"></script>
-<script src="./ui/lake-lobby.js?v=1.193"></script>
+<script src="./ui/lake-lobby.js?v=1.208"></script>
 <link rel="stylesheet" href="./ui/team-ready.css?v=1.175">
 <script src="./ui/a2.js?v=1.185"></script>
 <script src="./ui/team-ready.js?v=1.185"></script>
@@ -1737,7 +1738,7 @@ const CFG = {
   // 即 Σc 必须能被人数 P 整除（见 Fair.buildCorrectCounts）。1.9 起每 12 轮固定为：
   //   2 人 Σc=12（每人 6 次）、3 人 Σc=18（每人 6 次）、4 人 Σc=20（每人 5 次）。
   // R 取 12 的倍数时按份等比放大，整除性不变（12k/2、18k/3、20k/4 都是整数），四档都安全。
-  ROUND_CHOICES: [12, 24, 36],
+  ROUND_CHOICES: [12, 24, 48],
   // 长局重复题的"安全间隔"：题池小于轮数时（如计算机 4-6 仅 52 题打 60 轮）必然要重现，
   // 抽尽后只保留最近这么多条已用题干，保证同一道题至少隔 12 轮（一关）才可能再次出现。
   REPEAT_GAP: 12,
@@ -1759,7 +1760,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.207',         // 回答结束和超时共用 S17
+  VERSION: '1.208',         // 知识抢答四季湖畔
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2839,7 +2840,7 @@ const Lobby = {
   prepareArena() {
     // 保留准备画面，预取期间不抢焦点、不开始对局。
     const frame=document.createElement('iframe');
-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.207';
+    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.208';
     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
     frame.tabIndex=-1;
     this.screen.appendChild(frame);
@@ -3284,6 +3285,166 @@ const Wonder = (() => {
 /* ============================================================
    游戏主对象：状态机 + 输入 + 渲染 + 计分
    ============================================================ */
+// LAKE_BEGIN
+const QuizLake = (() => {
+  "use strict";
+
+  const BASE = "assets/shared/backgrounds/lake-";
+  const SEASONS = 4;
+  const images = Array.from({ length: 7 }, () => null);
+  const pending = new Set();
+  const reducedMotion = typeof matchMedia === "function" &&
+    matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let target = 0;
+  let startedAt = 0;
+  let initialized = false;
+  let previous = null;
+
+  let flock = null;
+
+  function flight(ctx,p,dir,count){
+    const x=-52+2140*p;
+    ctx.save();ctx.scale(2/3,2/3);
+    ctx.translate(dir>0?0:1920,0);ctx.scale(dir,1);
+    for(let i=0;i<count;i++){
+      const [dx,dy]=[[0,0],[-48,-9],[-56,10],[-106,-4]][i];
+      const bx=x+dx;
+      const y=359+12*Math.sin(6.28*p+i*.32)+5*Math.sin(12*p);
+      const t=p*6,beat=t*8.4+i*2.2;
+
+
+      const lift=Math.sin(beat)*(.6+.4*Math.cos(t*2+i))*.92+.28;
+      ctx.save();ctx.translate(bx,y+dy+2*Math.sin(beat-.4));
+      ctx.scale(1-i*.093,1-i*.093);
+      ctx.globalAlpha=(1-i*.03);ctx.fillStyle=dir>0?'#284861':'#633924';
+      ctx.beginPath();ctx.moveTo(-9,2);ctx.lineTo(-5,-1);
+      ctx.quadraticCurveTo(2,-3,6,-2);ctx.quadraticCurveTo(7,-5,10,-3);
+      ctx.lineTo(14,-2);ctx.lineTo(9,-1);ctx.quadraticCurveTo(4,4,-5,1);ctx.fill();
+      for(const side of [-1,1]){
+        const tip=side*13-3,h=-lift*(side<0?12:9)-2;
+        ctx.beginPath();ctx.moveTo(-3,1);
+        ctx.quadraticCurveTo(tip*.52,h-4,tip,h);
+        ctx.quadraticCurveTo(tip*.58,h+1,2,1);ctx.fill();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function level(round) {
+    return Math.floor(Math.max(0, Number(round) || 0) / 12) % SEASONS;
+  }
+
+  function load(index) {
+    if (index < 0 || images[index] || pending.has(index) || typeof Image === "undefined") return;
+    pending.add(index);
+    const image = new Image();
+    image.onload = () => {
+      pending.delete(index);
+      images[index] = image;
+    };
+    image.onerror = () => {
+      pending.delete(index);
+    };
+    image.src = `${BASE}${index}.webp`;
+  }
+
+  function prepare(rounds) {
+    const count = Math.max(1, Number(rounds) || 1);
+    const max = Math.min(6, 2 * Math.floor((count - 1) / 12));
+    for (let i = 0; i <= max; i++) load(i);
+  }
+
+  function intro(round, now) {
+    const next = level(round);
+    if (!initialized || next !== target) {
+      previous = images[target * 2] || previous;
+      target = next;
+      startedAt = Number(now) || 0;
+      initialized = true;
+      flock = null;
+
+    }
+    load(target * 2);
+    load(target * 2 - 1);
+  }
+
+  function reveal(round, now) {
+    const n = Math.max(0, Number(round) || 0);
+    if (reducedMotion || ![1, 25].includes(n)) return;
+    if (flock && flock.round === n) return;
+    flock = {
+      round: n,
+      startedAt: Number(now) || 0,
+      dir: n === 1 ? 1 : -1,
+      count: n === 1 ? 3 : 4
+    };
+  }
+
+  function paint(ctx, image) {
+    if (!image || !image.complete || !image.naturalWidth) return false;
+    ctx.drawImage(image, 0, 0, 1280, 720);
+    return true;
+  }
+
+  function draw(ctx, round, now) {
+    const destination = images[target * 2];
+    let painted = false;
+
+    if (destination && destination.complete && destination.naturalWidth) {
+      const elapsed = (Number(now) || 0) - startedAt;
+      if (!initialized || reducedMotion || elapsed >= 1850) {
+        painted = paint(ctx, destination);
+        if (painted) previous = destination;
+      } else if (elapsed < 250) {
+        painted = paint(ctx, previous) || paint(ctx, destination);
+      } else {
+        const p = Math.max(0, Math.min(1, (elapsed - 250) / 1600));
+        const eased = p * p * (3 - 2 * p);
+        const middle = images[target * 2 - 1];
+        const hasMiddle = middle && middle.complete && middle.naturalWidth;
+        const base = previous && previous.complete && previous.naturalWidth
+          ? previous : destination;
+        painted = paint(ctx, base);
+        ctx.save();
+        if (hasMiddle) {
+          ctx.globalAlpha = Math.min(1, eased * 2);
+          paint(ctx, middle);
+          ctx.globalAlpha = Math.max(0, eased * 2 - 1);
+          paint(ctx, destination);
+        } else {
+          ctx.globalAlpha = eased;
+          paint(ctx, destination);
+        }
+        ctx.restore();
+        painted = true;
+      }
+    } else {
+      painted = paint(ctx, previous);
+    }
+
+    if (painted && !reducedMotion && flock) {
+      const p = ((Number(now) || 0) - flock.startedAt) / 6000;
+      if (p >= 0 && p <= 1) flight(ctx, p, flock.dir, flock.count);
+      else if (p > 1) flock = null;
+    }
+    return painted;
+  }
+
+  function reset() {
+    flock = null;
+    target = 0;
+    startedAt = 0;
+    initialized = false;
+    previous = null;
+
+  }
+
+  return { reset, prepare, level, intro, reveal, draw };
+})();
+// LAKE_END
+
 const Game = {
   state: 'MENU',          // MENU / DROP / SETTLE / RESULT（无读题阶段，题目出现即作答）
   P: 0,                   // 玩家数
@@ -3562,6 +3723,8 @@ const Game = {
   async start(P, mode, selectionStage = null) {
     // 本局模式在加载前固定，避免局前状态变动影响作答规则。
     this.gameMode = mode;
+    QuizLake.reset();
+    if (mode === QUIZ_MODE) QuizLake.prepare(CFG.ROUND_CHOICES.includes(this.selRounds) ? this.selRounds : CFG.ROUNDS);
     this.answerWaitUntil = null;
     // 素材全部就绪后再启动时间轴，避免登场缺帧或提前计时。
     const startId = this._startId = (this._startId || 0) + 1;
@@ -4162,7 +4325,13 @@ const Game = {
 
     // ---- 关卡轮 ----
     const dur = isLevel ? CFG.LEVEL_INTRO_MS : CFG.OPENING_INTRO_MS;
-    const sc = SCENES[targetScene];
+    const seasonal = this.gameMode === QUIZ_MODE;
+    const sc = seasonal ? [
+      {name:'春日湖畔',desc:'春燕归来，湖岸又绿了'},
+      {name:'盛夏碧波',desc:'阳光洒在湖面，水波闪闪发亮'},
+      {name:'金秋山林',desc:'远山披上金色，候鸟飞向南方'},
+      {name:'冬日晴雪',desc:'雪后的山谷，映着蓝蓝的天'}
+    ][QuizLake.level(this.round)] : SCENES[targetScene];
     const card = $('roundCard'), mask = $('rcMask');
     this.clearIntro();                   // 先全清（含上一关的定时器），下面重新挂
     $('quizWindow').style.visibility = 'hidden';
@@ -4189,6 +4358,11 @@ const Game = {
     this.introDim = true;                      // 交给 renderScene：过场期间小鸟淡出再淡入
     this.introStart = this.gameNow();
     this.introDur = dur;
+    if (seasonal) {
+      QuizLake.intro(this.round, this.introStart);
+      this.introDim = false;
+      mask.classList.add('lake');
+    }
     $('timeTrack').classList.add('hidden');   // 过场期间不显示倒计时，避免"条在走但我不能跳"的错觉
     $('timeFill').style.width = '100%';
 
@@ -4201,7 +4375,7 @@ const Game = {
 
     this._rcTimer = this.gameTimeout(() => {
       card.classList.remove('on', 'out', 'level');
-      mask.classList.remove('on', 'level');
+      mask.classList.remove('on', 'level', 'lake');
       $('levelBanner').classList.remove('on');
       $('questionBar').classList.remove('intro');
       this.introDim = false;
@@ -4347,6 +4521,7 @@ const Game = {
     const quiz=this.gameMode===QUIZ_MODE;
     if(quiz){
       this.drawerStart=this.gameNow();this.drawerDuration=duration;
+      QuizLake.reveal(this.round,this.drawerStart);
       Wonder.reveal(this,this.drawerStart);
     } else nodes.forEach(el=>el.classList.add('entering'));
     this._revealTimer = this.gameTimeout(() => {
@@ -4846,7 +5021,7 @@ const Game = {
     this.clearGameTimer(this._rcOutTimer);
     this.clearGameTimer(this._sceneTimer);
     $('roundCard').classList.remove('on', 'out', 'level');
-    $('rcMask').classList.remove('on', 'level');
+    $('rcMask').classList.remove('on', 'level', 'lake');
     $('levelBanner').classList.remove('on');
     $('questionBar').classList.remove('intro');
     $('quizWindow').style.visibility = '';
@@ -5057,9 +5232,11 @@ const Game = {
     // 背景就绪后直接绘制用户指定的正式湖景；仅加载前保留原场景作回退。
     // 答题场景底图按当前关卡（sceneIndex）切换；底图未就绪时回退 canvas 场景绘制。
     const sceneBg = SCENE_BACKGROUNDS[this.sceneIndex] || SCENE_BACKGROUNDS[0];
-    if (sceneBg.complete && sceneBg.naturalWidth) {
+    const lakeDrawn = this.gameMode === QUIZ_MODE && !['MENU','LOADING','RESULT'].includes(this.state)
+      && QuizLake.draw(c, this.round, now);
+    if (!lakeDrawn && sceneBg.complete && sceneBg.naturalWidth) {
       c.drawImage(sceneBg, 0, 0, CFG.W, CFG.H);
-    } else {
+    } else if (!lakeDrawn) {
     // 场景配色跟关卡走：清晨草地 → 正午湖畔 → 黄昏山谷 → 傍晚海边 → 雪后原野
     const sc = SCENES[this.sceneIndex] || SCENES[0];
     // 天空
