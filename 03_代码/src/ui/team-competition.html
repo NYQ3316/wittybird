@@ -871,11 +871,13 @@ function present(i,here){
  if(!g||!g.players[i]||['report','error','loading'].includes(phase))return false;
  if(here)absent.delete(i);else absent.add(i);
  if(absent.size&&!paused)togglePause();
- if($('resume'))$('resume').textContent=absent.size?'等待玩家返回':'继续对局';
+ if(paused)window.parent.teamPausePanel?.(window,true,absent.size>0);
  return true;
 }
 function togglePause(){if(paused&&absent.size)return;if(!['entry','alarm37','fold37','slide','read','reveal','gap','final'].includes(phase))return;
- paused=!paused;if(paused){timerWasPlaying=!!timerAudio&&!timerAudio.paused;if(timerWasPlaying)timerAudio.pause();voiceWasPlaying=!!questionVoice&&!questionVoice.paused;if(voiceWasPlaying)questionVoice.pause();hostAudio?.pause();hostAudio?.effect('back',true);show('<div class="eyebrow">暂停 / 计时已冻结</div><h2>休息一下</h2><div class="actions"><button id="resume" class="primary">继续对局</button><button id="leave">退出本局</button></div>');$('resume').onclick=togglePause;$('leave').onclick=()=>{hostAudio?.effect('back',true);show('<h2>退出本局？</h2><p>本局不会生成胜负或战报。</p><div class="actions"><button id="confirm">确认退出</button><button id="resume" class="primary">继续对局</button></div>');$('confirm').onclick=()=>{if(window.parent===window)hostAudio?.effect('confirm',true);menu();};$('resume').onclick=togglePause;};}else {if(timerWasPlaying&&timerAudio){const p=timerAudio.play();if(p?.catch)p.catch(()=>{});}timerWasPlaying=false;if(voiceWasPlaying&&questionVoice){const audio=questionVoice,finish=voiceFinish;try{const p=audio.play();if(p?.catch)p.catch(()=>{if(questionVoice===audio)finish?.();});}catch(_){if(questionVoice===audio)finish?.();}}voiceWasPlaying=false;hostAudio?.resume();hostAudio?.effect('confirm');last=performance.now();if(voiceDonePending)startReadCountdown();show('');}}
+ paused=!paused;if(paused){timerWasPlaying=!!timerAudio&&!timerAudio.paused;if(timerWasPlaying)timerAudio.pause();voiceWasPlaying=!!questionVoice&&!questionVoice.paused;if(voiceWasPlaying)questionVoice.pause();hostAudio?.pause();hostAudio?.effect('back',true);
+  window.parent.teamPausePanel?.(window,true,absent.size>0);
+ }else {if(timerWasPlaying&&timerAudio){const p=timerAudio.play();if(p?.catch)p.catch(()=>{});}timerWasPlaying=false;if(voiceWasPlaying&&questionVoice){const audio=questionVoice,finish=voiceFinish;try{const p=audio.play();if(p?.catch)p.catch(()=>{if(questionVoice===audio)finish?.();});}catch(_){if(questionVoice===audio)finish?.();}}voiceWasPlaying=false;hostAudio?.resume();hostAudio?.effect('confirm');last=performance.now();if(voiceDonePending)startReadCountdown();window.parent.teamPausePanel?.(window,false);}}
 
 function playClose09(round){
  const sound={perfect:'closePerfect',timeout:'closeTimeout',complete:'closeTimeout',none:'noCorrect'}[kindOf(round)];
@@ -2031,7 +2033,7 @@ function gapAudio09(prev,now,s){
  const start=HIT-430;
  if(s.target!=null&&prev<start&&now>=start)hostAudio?.effect('glove');
 }
-function fail(error){if(window.parent!==window)parent.postMessage({type:'team-failed'},location.origin);console.error('[组队竞答]',error);stopTimerAudio();stopQuestionAudio();while(flowCount>0){hostAudio?.endFlow();flowCount--;}change('error');show('<h2>组队竞答暂时无法启动</h2><p>请重新准备或按 Esc 返回大厅。</p><div class="actions"><button id="retryTeam" class="primary">重新准备</button></div>');
+function fail(error){window.parent.teamPausePanel?.(window,false);if(window.parent!==window)parent.postMessage({type:'team-failed'},location.origin);console.error('[组队竞答]',error);stopTimerAudio();stopQuestionAudio();while(flowCount>0){hostAudio?.endFlow();flowCount--;}change('error');show('<h2>组队竞答暂时无法启动</h2><p>请重新准备或按 Esc 返回大厅。</p><div class="actions"><button id="retryTeam" class="primary">重新准备</button></div>');
  $('retryTeam').onclick=()=>{if(window.parent===window)location.reload();else parent.postMessage({type:'team-rematch'},location.origin);};}
 
 function loop(now){
@@ -2109,7 +2111,10 @@ function image(src){return new Promise((ok,no)=>{const im=new Image();im.onload=
  if(document.fonts)await document.fonts.load('900 48px Quiz');fit();
 
  setOpeningHitHandler(()=>hostAudio?.effect('glove'));
- window.page09Mode={assetFailure:fail,present,jump:i=>{
+ window.page09Mode={assetFailure:fail,present,finishPause(exit){
+   if(!paused)return;
+   if(exit)menu();else togglePause();
+ },jump:i=>{
    if(!Number.isInteger(i)||paused||phase!=='read'||r.inputs[i]!==null)return false;
    act(i);return r.inputs[i]!==null;
  }, setOpeningHitHandler,get state(){return {phase,paused,grade,n:g?.n??0,hp:g?.hp.slice(),energy:g&&picks(g),boxes:r?.options.map(Boolean),inputs:r?.inputs.slice(),result:g?.result};}};

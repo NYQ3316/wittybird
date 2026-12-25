@@ -468,13 +468,14 @@ test('暂停冻结局内定时器和时钟，恢复剩余时间，退出取消�
   let now=1000, next=0; const queue=new Map(), nodes={};
   const audio={paused:false,pause(){this.paused=true},play(){this.paused=false;return Promise.resolve()}};
   const anim={playState:'running',pause(){this.playState='paused'},play(){this.playState='running'},cancel(){this.playState='idle'}};
-  const el=id=>nodes[id] ||= {hidden:true,focus(){},getAnimations:()=>[anim]};
+  const el=id=>nodes[id] ||= {hidden:true,focus(){},querySelector:()=>el('title'),getAnimations:()=>[anim]};
   const context={performance:{now:()=>now},setTimeout:(fn,ms)=>{const id=++next;queue.set(id,{fn,ms});return id},clearTimeout:id=>queue.delete(id),$:el,Sfx:{getTimerEl:()=>audio,ac:null}};
+  context.PausePanel=vm.runInNewContext(source.slice(source.indexOf('const PausePanel ='),source.indexOf('window.teamPausePanel='))+';PausePanel',context);
   const names=['gameNow','gameTimeout','armGameTimer','clearGameTimer','clearGameTimers','pauseGame','resumeGame','discardPause','stopQuestionVoice'];
   const methods=vm.runInNewContext(`({${names.map(method).join(',')}})`,context);
   const g={...methods,paused:false,pauseOffset:0,gameTimers:new Set(),state:'DROP'};
-  let hits=0;g.gameTimeout(()=>hits++,300);now=1100;g.pauseGame();assert.equal(queue.size,0);assert.equal(g.gameNow(),1100);assert.equal(audio.paused,true);assert.equal(anim.playState,'paused');
-  now=5100;g.resumeGame();assert.equal(g.gameNow(),1100);assert.equal([...queue.values()][0].ms,200);assert.equal(audio.paused,false);
+  let hits=0;g.gameTimeout(()=>hits++,300);now=1100;g.pauseGame();assert.equal(el('pauseMenu').hidden,false);assert.equal(queue.size,0);assert.equal(g.gameNow(),1100);assert.equal(audio.paused,true);assert.equal(anim.playState,'paused');
+  now=5100;g.resumeGame();assert.equal(el('pauseMenu').hidden,true);assert.equal(g.gameNow(),1100);assert.equal([...queue.values()][0].ms,200);assert.equal(audio.paused,false);
   now=5150;g.pauseGame();now=6150;g.resumeGame();assert.equal([...queue.values()][0].ms,150);
   const [timerId, timer]=[...queue.entries()][0];queue.delete(timerId);timer.fn();assert.equal(hits,1);
   g.gameTimeout(()=>hits++,100);g.pauseGame();g.discardPause();assert.equal(queue.size,0);assert.equal(g.gameTimers.size,0);assert.equal(hits,1);
@@ -1131,4 +1132,16 @@ test("syncGuideHit ignores hidden, inactive, and missing animations", () => {
   game.guideTile.getAnimations = () => [];
   game.syncGuideHit();
   assert.equal(plays, 0);
+});
+
+test('组队复用知识抢答暂停面板，断流禁止恢复，退出要求二次确认',()=>{
+ const nodes={},events=[];
+ const el=id=>nodes[id]||={focus(){},querySelector:()=>el('title')};
+ const panel=vm.runInNewContext(source.slice(source.indexOf('const PausePanel ='),source.indexOf('window.teamPausePanel='))+';PausePanel',{$:el,GameAudio:{effect(){}}});
+ const team={isConnected:true,focus(){},contentWindow:{page09Mode:{finishPause:exit=>events.push(exit)}}};
+ panel.open(team,true);panel.select(false);assert.deepEqual(events,[]);
+ panel.open(team);panel.select(true);assert.equal(el('pauseExit').textContent,'确认退出');
+ panel.select(false);assert.deepEqual(events,[false]);
+ panel.open(team);panel.select(true);panel.select(true);assert.deepEqual(events,[false,true]);
+ panel.open();assert.equal(el('pauseExit').textContent,'退出游戏');assert.equal(el('title').textContent,'游戏暂停');
 });
