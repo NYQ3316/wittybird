@@ -310,8 +310,8 @@ test('总榜直接绘制本局缓存：名次不改变角色、单帧失败保�
   await api.loadOpening(4);assert.equal(loads,398);
   for(let id=1;id<=4;id++)for(const action of ['entrance','idle']){
     const metrics=parent.quizBoardMetrics(id,action);
-    assert.equal(metrics.scale,api.scale(id-1,action));
-    assert.equal(metrics.foot,api.footRow(id-1,action));
+    assert.ok(metrics.scale>0 && metrics.scale<=1);
+    assert.ok(metrics.foot>0 && metrics.foot<=256);
   }
   const cards=[2,4,1,3].map(id=>({dataset:{player:id},querySelector(){return {className:'rank-card-bird',replaceWith:canvas=>this.canvas=canvas};}}));
   const root={isConnected:true,querySelectorAll:()=>cards};
@@ -325,9 +325,9 @@ test('总榜直接绘制本局缓存：名次不改变角色、单帧失败保�
   assert.match(cards[1].canvas.url,/lele-sequences\/entrance\/frame_0001/);
   raf(2999);for(const c of cards){
     assert.match(c.canvas.url,/entrance\/frame_0071/);
-    const id=Number(c.dataset.player), scale=api.scale(id-1,'entrance');
+    const id=Number(c.dataset.player), {scale,foot}=parent.quizBoardMetrics(id,'entrance');
     assert.ok(Math.abs(c.canvas.drawArgs[2]-256*scale)<1e-7);
-    assert.ok(Math.abs(c.canvas.drawArgs[1]+api.footRow(id-1,'entrance')*scale-320)<1e-7);
+    assert.ok(Math.abs(c.canvas.drawArgs[1]+foot*scale-320)<1e-7);
   }
   raf(3000);for(const c of cards)assert.match(c.canvas.url,/idle\/frame_0000/);
   raf(4000);for(const [i,n] of [0,24,24,24].entries())assert.ok(cards[i].canvas.url.endsWith(`idle/frame_${String(n).padStart(4,'0')}.png`));

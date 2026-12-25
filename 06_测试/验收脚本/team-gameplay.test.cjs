@@ -779,10 +779,6 @@ test('组队胜方只演一次，败方只循环末次鼓掌，平局全程待�
   for(const [i,start] of [54,49,58,64].entries()){
     const pose=(frame,win,tie=false)=>Array.from(helpers.podiumPose((frame+.5)*1000/24,i,win,tie,frames));
     const idle='idle'+i, clap='applause'+i;
-    for(const height of [[343,330,342,320][i],[302,296,297,294][i]]){
-      assert.equal(Math.round(height*helpers.podiumScale(i,height)),[285,286,281,280][i]);
-    }
-    assert.equal(helpers.podiumScale(i,200),1);
     assert.deepEqual(pose(71,true),['entrance'+i,71]);
     assert.deepEqual(pose(72,true),[idle,0]);
     assert.deepEqual(pose(72+frames[idle].length,true),[idle,0]);
@@ -792,4 +788,30 @@ test('组队胜方只演一次，败方只循环末次鼓掌，平局全程待�
     assert.deepEqual(pose(144-start,false),[clap,start]);
     assert.deepEqual(pose(72,false,true),[idle,72%frames[idle].length]);
   }
+});
+test('两种总榜按真实尾帧校对四席可见身高和脚底，动作切换不放大',async()=>{
+ const sharp=require('sharp'),window={};
+ const host=fs.readFileSync(path.join(uiRoot,'../index.html'),'utf8');
+ vm.runInNewContext(assets+'\n'+host.match(/window\.quizBoardMetrics = [\s\S]*?\n\};/)[0],{window});
+ async function bounds(file){
+  const {data,info:{width,height}}=await sharp(file).ensureAlpha().extractChannel('alpha').raw().toBuffer({resolveWithObject:true});
+  const solid=a=>a>=128;
+  const top=Math.floor(data.findIndex(solid)/width),foot=Math.floor(data.findLastIndex(solid)/width)+1;
+  return {visible:foot-top,foot,pad:height-foot};
+ }
+ for(const [i,name] of ['naonao','pipi','congcong','lele'].entries()){
+  for(const action of ['entrance','idle','applause']){
+   const seq=window.TeamPodiumAssets.frames[action+i];
+   const tail=await bounds(path.resolve(uiRoot,seq.at(-1)[0]));
+   const m=helpers.podiumScale(i,action);
+   assert.ok(m.scale<=1 && Math.abs(tail.visible*m.scale-278)<1e-6);
+   assert.equal(m.pad,tail.pad);
+   if(action==='applause')continue;
+   const frame=action==='entrance'?71:[25,23,33,25][i];
+   const quiz=await bounds(path.join(uiRoot,'../assets/characters',name+'-sequences',action,'frame_'+String(frame).padStart(4,'0')+'.png'));
+   const q=window.quizBoardMetrics(i+1,action);
+   assert.ok(q.scale<=1 && Math.abs(quiz.visible*q.scale-182)<1e-6);
+   assert.equal(q.foot,quiz.foot);
+  }
+ }
 });
