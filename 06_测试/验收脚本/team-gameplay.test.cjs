@@ -747,7 +747,7 @@ const helperSource = podium.slice(
   podium.indexOf('function podiumFrame'),
   podium.indexOf('function buildResult')
 );
-const helpers = vm.runInNewContext(`${helperSource}\n({ podiumFrame, paperTime })`);
+const helpers = vm.runInNewContext(`${helperSource}\n({ podiumFrame, podiumPose, paperTime })`);
 
 test('podiumFrame advances only at 24fps frame boundaries and loops at length', () => {
   assert.equal(helpers.podiumFrame(0, 72), 0);
@@ -771,4 +771,21 @@ test('paperTime starts at 1060ms and repeats every 3000ms', () => {
   assert.equal(helpers.paperTime(4059), 2999);
   assert.equal(helpers.paperTime(4060), 0);
   assert.equal(helpers.paperTime(7061), 1);
+});
+
+test('组队胜方只演一次，败方只循环末次鼓掌，平局全程待机',()=>{
+  const window={};vm.runInNewContext(assets,{window});
+  const frames=window.TeamPodiumAssets.frames;
+  for(const [i,start] of [54,49,58,64].entries()){
+    const pose=(frame,win,tie=false)=>Array.from(helpers.podiumPose((frame+.5)*1000/24,i,win,tie,frames));
+    const idle='idle'+i, clap='applause'+i;
+    assert.deepEqual(pose(71,true),['entrance'+i,71]);
+    assert.deepEqual(pose(72,true),[idle,0]);
+    assert.deepEqual(pose(72+frames[idle].length,true),[idle,0]);
+    assert.deepEqual(pose(71,false),[clap,71]);
+    assert.deepEqual(pose(72,false),[clap,start]);
+    assert.deepEqual(pose(143-start,false),[clap,71]);
+    assert.deepEqual(pose(144-start,false),[clap,start]);
+    assert.deepEqual(pose(72,false,true),[idle,72%frames[idle].length]);
+  }
 });

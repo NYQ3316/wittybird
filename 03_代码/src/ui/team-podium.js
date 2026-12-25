@@ -6,6 +6,18 @@ function podiumFrame(age, length) {
   return Math.floor(Math.max(0, age) * 24 / 1000) % Math.floor(length);
 }
 
+// 末次鼓掌从各自的展翅或合掌衔接帧开始，帧号从零算起。
+const clapStart=[54,49,58,64];
+function podiumPose(age,i,win,tie,frames){
+ const idle='idle'+i, first=(win?'entrance':'applause')+i;
+ if(tie)return [idle,podiumFrame(age,frames[idle].length)];
+ const frame=Math.floor(Math.max(0,age)*24/1000), length=frames[first].length;
+ if(frame<length)return [first,frame];
+ if(win)return [idle,(frame-length)%frames[idle].length];
+ const start=clapStart[i];
+ return [first,start+(frame-length)%(length-start)];
+}
+
 function paperTime(t) {
   if (!Number.isFinite(t) || t < 1060) return 0;
   return (t - 1060) % 3000;
@@ -53,9 +65,12 @@ async function mount(g,canvas,send){
  const ctx=canvas.getContext('2d'),F={};
  const tasks=[];
  for(let i=0;i<4;i++){
-  const key=(mode===2?'idle':mode===(i>>1)?'entrance':'applause')+i;
-  F[key]=[];
-  raw.frames[key].forEach(([url,dx,lift],n)=>tasks.push(async()=>{F[key][n]=[await frameImage(url),dx,lift]}));
+  const actions=mode===2?['idle']:mode===(i>>1)?['entrance','idle']:['applause'];
+  for(const action of actions){
+   const key=action+i;
+   F[key]=[];
+   raw.frames[key].forEach(([url,dx,lift],n)=>tasks.push(async()=>{F[key][n]=[await frameImage(url),dx,lift]}));
+  }
  }
  const [A]=await Promise.all([warm(),...Array.from({length:10},async()=>{while(tasks.length)await tasks.shift()()})]);
  const controls=document.getElementById('podium');
@@ -154,9 +169,9 @@ function draw(t){
   const dy=(1-up)*(win?330:241)-(tie?0:9*Math.sin(Math.PI*p)**2),alpha=ramp(p,0,.53);
   put(A.shade,x-19,798,742,74,alpha*up);put(A['plate'+mode+k],x,y+dy,704,win?322:233,alpha);
   for(let j=0;j<2;j++){
-   const idx=2*k+j,cx=x+352+(j?1:-1)*(win?149:132),seq=F[(win?'entrance':tie?'idle':'applause')+idx];
-   const count=podiumFrame(t-done,seq.length);
-   const [bird,dx,lift]=seq[count];put(A.shade,cx-93,y+10+dy,186,24,alpha*.55*(1-lift/120));
+   const idx=2*k+j,cx=x+352+(j?1:-1)*(win?149:132);
+   const [key,count]=podiumPose(t-done,idx,win,tie,F);
+   const [bird,dx,lift]=F[key][count];put(A.shade,cx-93,y+10+dy,186,24,alpha*.55*(1-lift/120));
    put(bird,cx+dx-Math.floor(bird.width/2),y+21+dy-bird.height-lift,bird.width,bird.height,alpha);
   }
 

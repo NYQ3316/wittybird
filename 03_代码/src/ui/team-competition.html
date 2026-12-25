@@ -14,7 +14,7 @@
 #podium .action{border:none;box-shadow:none;cursor:pointer;margin:0}
 #podium[hidden],#cue09[hidden],#floatPause[hidden]{display:none!important}
 #veil{z-index:4}
-</style><style>@font-face{font-family:"WittyBird Game Sans Extended";font-weight:700;src:url('../assets/fonts/wittybird-sans-700.woff2')}</style><script src="./team-sky.js?v=1.182"></script><script src="./stem-layout.js?v=1.174"></script><script src="./team-podium-assets.js?v=1.175"></script><script src="./a2.js?v=1.185"></script><script src="./team-podium.js?v=1.198"></script></head><body><main>
+</style><style>@font-face{font-family:"WittyBird Game Sans Extended";font-weight:700;src:url('../assets/fonts/wittybird-sans-700.woff2')}</style><script src="./team-sky.js?v=1.182"></script><script src="./stem-layout.js?v=1.174"></script><script src="./team-podium-assets.js?v=1.175"></script><script src="./a2.js?v=1.185"></script><script src="./team-podium.js?v=1.201"></script></head><body><main>
 <div id="stage" class="stage"><div class="screen"><canvas id="canvas" width="1920" height="1080" aria-label="四席组队竞答舞台"></canvas><div id="cue09" hidden></div>
 <div id="podium" hidden>
 <button id="backHome" class="action" disabled><span>返回主界面</span></button>
@@ -248,7 +248,6 @@ function stack(side,x,y,k,pulse,u){
 function bass(f){const {u,X,Y}=f,k=ease((u-.11)/.16)*(1-ease((u-.83)/.155));if(k<=0)return;
  const kick=Math.pow(.5+.5*Math.cos((u-.44)*pi*10),2),bounce=1+.12*Math.sin(pi*clamp((u-.18)/.14));
  c.save();c.globalAlpha*=k;const spread=ease((u-.18)/.23)*(1-ease((u-.66)/.27));
- const grad=c.createRadialGradient(X,Y,20,X,Y,540);grad.addColorStop(0,'#fff3aee8');grad.addColorStop(.5,'#ffbb5c61');grad.addColorStop(1,'#ffda6400');c.fillStyle=grad;c.fillRect(X-540,Y-380,1080,700);
  if(!crowded)for(let j=0;j<24;j++){let a=j*tau/24,rad=(j%2?238:346)*(1+.12*kick)*k;let p=new Path2D();p.moveTo(X+60*Math.cos(a-.22),Y+60*Math.sin(a-.22));p.lineTo(X+rad*Math.cos(a),Y+rad*.72*Math.sin(a));p.lineTo(X+60*Math.cos(a+.22),Y+60*Math.sin(a+.22));p.closePath();c.fillStyle=j%2?'#fff2a4':'#ffbd33';c.fill(p)}
  if(!crowded)for(let j=0;j<35;j++){let t=j/34,x=68+t*1250,ht=spread*(25+78*(.5+.5*Math.sin(13*t+u*24))**2+kick*25)*(.75+.25*Math.cos(50*t+u*10));if(ht<2)continue;
  for(let n=0;n<Math.ceil(ht/16);n++){let col=n>5?honey:n>3?pink:mint;round(x-13,735-n*16,26,12,5,'#633d8d');round(x-12,733-n*16,24,10,4,col)}}
