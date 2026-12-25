@@ -321,7 +321,7 @@ test('双举翼仅在按钮可用后响应，取消、失焦、持续举手不�
  const document={hidden:false,addEventListener:on,createElement:()=>({...canvas}),getElementById:()=>controls};
  class Image{set src(v){this.width=this.height=64;queueMicrotask(()=>this.onload())}cloneNode(){return {}}}
  const window={addEventListener:on};
- vm.runInNewContext(assets+'\n'+podium,{window,Image,document,performance:{now:()=>now},
+ vm.runInNewContext(fs.readFileSync(path.join(uiRoot,'award-confetti.js'),'utf8')+'\n'+assets+'\n'+podium,{window,Image,document,performance:{now:()=>now},
    requestAnimationFrame(fn){frames.set(++id,fn);return id},cancelAnimationFrame(i){frames.delete(i)}});
  function tick(ms){now=ms;const work=[...frames.values()];frames.clear();work.forEach(fn=>fn(ms))}
  await window.TeamPodium.mount({result:'red',players:[1,2,3,4].map(correct=>({correct}))},canvas,v=>events.push(v));

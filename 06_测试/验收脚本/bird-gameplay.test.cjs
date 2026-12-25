@@ -74,7 +74,7 @@ test('场景底图加载兼容已完成、异步完成及加载失败', async ()
 
 test('新版冠军演出覆盖单冠和多种并列并正常结束',async()=>{
   const dir=path.resolve(__dirname,'../../03_代码/src');
-  const script=fs.readFileSync(path.join(dir,'ui/award-finale.js'),'utf8');
+  const script=fs.readFileSync(path.join(dir,'ui/award-confetti.js'),'utf8')+'\n'+fs.readFileSync(path.join(dir,'ui/award-finale.js'),'utf8');
   const params=JSON.parse(fs.readFileSync(path.join(dir,'assets/ui/page-11/award-motion-v1.8.1.json'),'utf8'));
   for(const ids of [[1],[2],[3],[4],[1,2],[1,2,3],[1,2,3,4]]){
     const count=ids.length;
@@ -106,7 +106,9 @@ test('新版冠军演出覆盖单冠和多种并列并正常结束',async()=>{
     }
     const context=new Proxy({drawImage:record,ellipse(){landings++;},createRadialGradient(){return {addColorStop(){}};}},{get(t,k){return k in t?t[k]:()=>{};},set(t,k,v){t[k]=v;return true;}});
     const sandbox={Image:ImageMock,fetch:async()=>({ok:true,json:async()=>params}),document:{hidden:false,addEventListener(){},removeEventListener(){}},window:{parent:{GameAudio:{effect(){}}}},requestAnimationFrame:fn=>(raf=fn,1),cancelAnimationFrame(){raf=null;},console};
-    const api=vm.runInNewContext(script+';AwardFinale',sandbox);
+    const bursts=[];
+    sandbox.recordBurst=(age,front)=>bursts.push({age,front,clock});
+    const api=vm.runInNewContext(script.replace('drawAwardConfetti(g,age,front,0,true);','recordBurst(age,front);drawAwardConfetti(g,age,front,0,true);')+';AwardFinale',sandbox);
     const players=Array.from({length:4},(_,i)=>({id:i+1,score:100}));
     api.start({getContext:()=>context},{winners:players.filter(p=>ids.includes(p.id)),clappers:players.filter(p=>!ids.includes(p.id))},null,null,()=>completed++,e=>error=e);
     await new Promise(resolve=>setImmediate(resolve));
@@ -116,6 +118,9 @@ test('新版冠军演出覆盖单冠和多种并列并正常结束',async()=>{
     const title=firstAt(count===1?'pennant':'tieTitle'),avatar=firstAt('stripBlue'),digits=firstAt('digits2');
     assert.ok(Math.abs(avatar-title-130)<=25 && Math.abs(digits-title-280)<=25);
     assert.ok(landings>0);
+    assert.equal(bursts[0].clock,2975);
+    assert.equal(bursts.filter(b=>b.clock===2975).length,2*count);
+    assert.ok(bursts.every(b=>b.age>=0&&b.age<2760&&Math.abs(b.age-(b.clock-71000/24))<.001));
     for(const [i,key] of ['win','winPipi','win3','win4'].entries())assert.equal(draws.some(v=>v.endsWith('award-'+key+'.webp')),ids.includes(i+1));
     for(const frames of seen.values())assert.equal(frames.size,72);
     if(count===4)assert.equal(draws.some(v=>v.includes('cheer18_')),false);
