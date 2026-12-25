@@ -75,14 +75,19 @@ test('reset, preparation, and season levels use zero-based 12-question cycles', 
   lake.reset();
   lake.prepare(48);
 
-  assert.equal(lake.level(0), 0);
-  assert.equal(lake.level(11), 0);
-  assert.equal(lake.level(12), 1);
-  assert.equal(lake.level(23), 1);
-  assert.equal(lake.level(24), 2);
-  assert.equal(lake.level(36), 3);
-  assert.equal(lake.level(48), 0);
-  assert.equal(lake.level(59), 0);
+  for (const [index, season] of [1, 2, 3, 0].entries()) {
+    assert.equal(lake.level(index * 12), season);
+    assert.equal(lake.level(index * 12 + 11), season);
+  }
+  for (const count of [12, 24]) {
+    lake.reset();
+    lake.prepare(count);
+    assert.equal(lake.level(0), 0);
+    assert.equal(lake.level(count - 1), count === 12 ? 0 : 1);
+    const {ctx, drawn} = makeContext();
+    lake.draw(ctx, 0, 0);
+    assert.ok(drawn.at(-1).endsWith('lake-0.webp'));
+  }
 });
 
 test('draw uses one of the lake backgrounds and intro changes scene after 1850ms', () => {
@@ -92,6 +97,7 @@ test('draw uses one of the lake backgrounds and intro changes scene after 1850ms
 
   const { ctx, drawn } = makeContext();
   lake.draw(ctx, 0, 0);
+  assert.ok(drawn.at(-1).endsWith('lake-2.webp'));
   assert.ok(
     drawn.some((src) => /lake-[0-7]\.webp$/.test(src)),
     'draw should paint a lake background'
@@ -120,13 +126,18 @@ test('seasonal reveal launches the expected flights; ordinary reveals keep flyin
   lake.prepare(48);
 
   for (const round of [1, 25]) {
+    lake.reveal(round, 1000);
+    lake.draw(makeContext().ctx, round, 1000);
+    assert.equal(flights.length, 0);
+  }
+  for (const round of [13, 37]) {
     flights.length = 0;
     lake.reveal(round, 1000);
     const { ctx } = makeContext();
     lake.draw(ctx, round, 1000);
     assert.equal(flights.length, 1, `round ${round} should launch one seasonal flight batch`);
-    assert.equal(flights[0].dir,round===25?-1:1);
-    assert.equal(Number(flights[0].count), round === 25 ? 4 : 3);
+    assert.equal(flights[0].dir,round===13?-1:1);
+    assert.equal(Number(flights[0].count), round === 13 ? 4 : 3);
     assert.ok(
       /right|left|[+-]?1/i.test(String(flights[0].dir)),
       'flight direction should be specified'
@@ -134,9 +145,9 @@ test('seasonal reveal launches the expected flights; ordinary reveals keep flyin
   }
 
   flights.length = 0;
-  lake.reveal(26, 2000);
+  lake.reveal(38, 2000);
   const { ctx } = makeContext();
-  lake.draw(ctx, 26, 2000);
+  lake.draw(ctx, 38, 2000);
   assert.ok(flights.length > 0, 'ordinary question changes should not stop flight');
 });
 
@@ -148,11 +159,11 @@ test('each transition passes through its own intermediate image and resets to sp
     lake.intro(n,0);
     drawn.length=0;
     lake.draw(ctx,n,1050);
-    assert.ok(drawn.some(path=>path.endsWith('lake-'+(n/6-1)+'.webp')));
+    assert.ok(drawn.some(path=>path.endsWith('lake-'+(n/6+1)+'.webp')));
     lake.draw(ctx,n,1850);
-    assert.ok(drawn.at(-1).endsWith('lake-'+n/6+'.webp'));
+    assert.ok(drawn.at(-1).endsWith('lake-'+((n/6+2)%8)+'.webp'));
   }
-  lake.reveal(25,2000);
+  lake.reveal(37,2000);
   lake.reset();
   lake.draw(ctx,0,2100);
   assert.ok(drawn.at(-1).endsWith('lake-0.webp'));

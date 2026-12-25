@@ -1,0 +1,204 @@
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-7.webp" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-7.webp"
+new file mode 100644
+index 0000000000000000000000000000000000000000..0528d6d29d6e09cb49c8d66577b6a6caa9011450
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-7.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 270af04b1ad26b42b22a3d2f950bf91e010c2456..60d62123269c480803237471007bdb7912603032 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1760,7 +1760,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.208',         // 知识抢答四季湖畔
++  VERSION: '1.209',         // 知识抢答四季湖畔
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -2840,7 +2840,7 @@ const Lobby = {
+   prepareArena() {
+     // 保留准备画面，预取期间不抢焦点、不开始对局。
+     const frame=document.createElement('iframe');
+-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.208';
++    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.209';
+     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
+     frame.tabIndex=-1;
+     this.screen.appendChild(frame);
+@@ -3291,11 +3291,12 @@ const QuizLake = (() => {
+ 
+   const BASE = "assets/shared/backgrounds/lake-";
+   const SEASONS = 4;
+-  const images = Array.from({ length: 7 }, () => null);
++  const images = Array.from({ length: SEASONS * 2 }, () => null);
+   const pending = new Set();
+   const reducedMotion = typeof matchMedia === "function" &&
+     matchMedia("(prefers-reduced-motion: reduce)").matches;
+ 
++  let offset = 0;
+   let target = 0;
+   let startedAt = 0;
+   let initialized = false;
+@@ -3333,7 +3334,11 @@ const QuizLake = (() => {
+   }
+ 
+   function level(round) {
+-    return Math.floor(Math.max(0, Number(round) || 0) / 12) % SEASONS;
++    return (offset + Math.floor(Math.max(0, Number(round) || 0) / 12)) % SEASONS;
++  }
++
++  function middleIndex() {
++    return (target * 2 + images.length - 1) % images.length;
+   }
+ 
+   function load(index) {
+@@ -3352,8 +3357,10 @@ const QuizLake = (() => {
+ 
+   function prepare(rounds) {
+     const count = Math.max(1, Number(rounds) || 1);
+-    const max = Math.min(6, 2 * Math.floor((count - 1) / 12));
+-    for (let i = 0; i <= max; i++) load(i);
++    offset = count === 48 ? 1 : 0;
++    target = offset;
++    const max = Math.min(images.length - 2, 2 * Math.floor((count - 1) / 12));
++    for (let i = 0; i <= max; i++) load((offset * 2 + i) % images.length);
+   }
+ 
+   function intro(round, now) {
+@@ -3367,18 +3374,19 @@ const QuizLake = (() => {
+ 
+     }
+     load(target * 2);
+-    load(target * 2 - 1);
++    load(middleIndex());
+   }
+ 
+   function reveal(round, now) {
+     const n = Math.max(0, Number(round) || 0);
+-    if (reducedMotion || ![1, 25].includes(n)) return;
++    const season = level(n);
++    if (reducedMotion || n % 12 !== 1 || (season !== 0 && season !== 2)) return;
+     if (flock && flock.round === n) return;
+     flock = {
+       round: n,
+       startedAt: Number(now) || 0,
+-      dir: n === 1 ? 1 : -1,
+-      count: n === 1 ? 3 : 4
++      dir: season === 0 ? 1 : -1,
++      count: season === 0 ? 3 : 4
+     };
+   }
+ 
+@@ -3402,7 +3410,7 @@ const QuizLake = (() => {
+       } else {
+         const p = Math.max(0, Math.min(1, (elapsed - 250) / 1600));
+         const eased = p * p * (3 - 2 * p);
+-        const middle = images[target * 2 - 1];
++        const middle = images[middleIndex()];
+         const hasMiddle = middle && middle.complete && middle.naturalWidth;
+         const base = previous && previous.complete && previous.naturalWidth
+           ? previous : destination;
+@@ -3434,6 +3442,7 @@ const QuizLake = (() => {
+ 
+   function reset() {
+     flock = null;
++    offset = 0;
+     target = 0;
+     startedAt = 0;
+     initialized = false;
+@@ -4327,7 +4336,7 @@ const Game = {
+     const dur = isLevel ? CFG.LEVEL_INTRO_MS : CFG.OPENING_INTRO_MS;
+     const seasonal = this.gameMode === QUIZ_MODE;
+     const sc = seasonal ? [
+-      {name:'春日湖畔',desc:'春燕归来，湖岸又绿了'},
++      {name:'万物复春',desc:'春燕归来，湖岸又绿了'},
+       {name:'盛夏碧波',desc:'阳光洒在湖面，水波闪闪发亮'},
+       {name:'金秋山林',desc:'远山披上金色，候鸟飞向南方'},
+       {name:'冬日晴雪',desc:'雪后的山谷，映着蓝蓝的天'}
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-lake.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-lake.test.cjs"
+index 4e4e3378dc173ac0b4ec41f4cecc44cb63be20f2..95c723397ff8428e7a05bbed5e4269c1512f4700 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-lake.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-lake.test.cjs"
+@@ -75,14 +75,19 @@ test('reset, preparation, and season levels use zero-based 12-question cycles',
+   lake.reset();
+   lake.prepare(48);
+ 
+-  assert.equal(lake.level(0), 0);
+-  assert.equal(lake.level(11), 0);
+-  assert.equal(lake.level(12), 1);
+-  assert.equal(lake.level(23), 1);
+-  assert.equal(lake.level(24), 2);
+-  assert.equal(lake.level(36), 3);
+-  assert.equal(lake.level(48), 0);
+-  assert.equal(lake.level(59), 0);
++  for (const [index, season] of [1, 2, 3, 0].entries()) {
++    assert.equal(lake.level(index * 12), season);
++    assert.equal(lake.level(index * 12 + 11), season);
++  }
++  for (const count of [12, 24]) {
++    lake.reset();
++    lake.prepare(count);
++    assert.equal(lake.level(0), 0);
++    assert.equal(lake.level(count - 1), count === 12 ? 0 : 1);
++    const {ctx, drawn} = makeContext();
++    lake.draw(ctx, 0, 0);
++    assert.ok(drawn.at(-1).endsWith('lake-0.webp'));
++  }
+ });
+ 
+ test('draw uses one of the lake backgrounds and intro changes scene after 1850ms', () => {
+@@ -92,6 +97,7 @@ test('draw uses one of the lake backgrounds and intro changes scene after 1850ms
+ 
+   const { ctx, drawn } = makeContext();
+   lake.draw(ctx, 0, 0);
++  assert.ok(drawn.at(-1).endsWith('lake-2.webp'));
+   assert.ok(
+     drawn.some((src) => /lake-[0-7]\.webp$/.test(src)),
+     'draw should paint a lake background'
+@@ -120,13 +126,18 @@ test('seasonal reveal launches the expected flights; ordinary reveals keep flyin
+   lake.prepare(48);
+ 
+   for (const round of [1, 25]) {
++    lake.reveal(round, 1000);
++    lake.draw(makeContext().ctx, round, 1000);
++    assert.equal(flights.length, 0);
++  }
++  for (const round of [13, 37]) {
+     flights.length = 0;
+     lake.reveal(round, 1000);
+     const { ctx } = makeContext();
+     lake.draw(ctx, round, 1000);
+     assert.equal(flights.length, 1, `round ${round} should launch one seasonal flight batch`);
+-    assert.equal(flights[0].dir,round===25?-1:1);
+-    assert.equal(Number(flights[0].count), round === 25 ? 4 : 3);
++    assert.equal(flights[0].dir,round===13?-1:1);
++    assert.equal(Number(flights[0].count), round === 13 ? 4 : 3);
+     assert.ok(
+       /right|left|[+-]?1/i.test(String(flights[0].dir)),
+       'flight direction should be specified'
+@@ -134,9 +145,9 @@ test('seasonal reveal launches the expected flights; ordinary reveals keep flyin
+   }
+ 
+   flights.length = 0;
+-  lake.reveal(26, 2000);
++  lake.reveal(38, 2000);
+   const { ctx } = makeContext();
+-  lake.draw(ctx, 26, 2000);
++  lake.draw(ctx, 38, 2000);
+   assert.ok(flights.length > 0, 'ordinary question changes should not stop flight');
+ });
+ 
+@@ -148,11 +159,11 @@ test('each transition passes through its own intermediate image and resets to sp
+     lake.intro(n,0);
+     drawn.length=0;
+     lake.draw(ctx,n,1050);
+-    assert.ok(drawn.some(path=>path.endsWith('lake-'+(n/6-1)+'.webp')));
++    assert.ok(drawn.some(path=>path.endsWith('lake-'+(n/6+1)+'.webp')));
+     lake.draw(ctx,n,1850);
+-    assert.ok(drawn.at(-1).endsWith('lake-'+n/6+'.webp'));
++    assert.ok(drawn.at(-1).endsWith('lake-'+((n/6+2)%8)+'.webp'));
+   }
+-  lake.reveal(25,2000);
++  lake.reveal(37,2000);
+   lake.reset();
+   lake.draw(ctx,0,2100);
+   assert.ok(drawn.at(-1).endsWith('lake-0.webp'));
