@@ -106,8 +106,8 @@ test('新版冠军演出覆盖单冠和多种并列并正常结束',async()=>{
     }
     const context=new Proxy({drawImage:record,ellipse(){landings++;},createRadialGradient(){return {addColorStop(){}};}},{get(t,k){return k in t?t[k]:()=>{};},set(t,k,v){t[k]=v;return true;}});
     const sandbox={Image:ImageMock,fetch:async()=>({ok:true,json:async()=>params}),document:{hidden:false,addEventListener(){},removeEventListener(){}},window:{parent:{GameAudio:{effect(){}}}},requestAnimationFrame:fn=>(raf=fn,1),cancelAnimationFrame(){raf=null;},console};
-    const bursts=[];
-    sandbox.recordBurst=(age,front)=>bursts.push({age,front,clock});
+    const bursts=[];let lastScale;context.scale=(x,y)=>{lastScale=[x,y];};
+    sandbox.recordBurst=(age,front)=>bursts.push({age,front,clock,scale:lastScale});
     const api=vm.runInNewContext(script.replace('drawAwardConfetti(g,age,front,0,true);','recordBurst(age,front);drawAwardConfetti(g,age,front,0,true);')+';AwardFinale',sandbox);
     const players=Array.from({length:4},(_,i)=>({id:i+1,score:100}));
     api.start({getContext:()=>context},{winners:players.filter(p=>ids.includes(p.id)),clappers:players.filter(p=>!ids.includes(p.id))},null,null,()=>completed++,e=>error=e);
@@ -119,6 +119,7 @@ test('新版冠军演出覆盖单冠和多种并列并正常结束',async()=>{
     assert.ok(Math.abs(avatar-title-130)<=25 && Math.abs(digits-title-280)<=25);
     assert.ok(landings>0);
     assert.equal(bursts[0].clock,2975);
+    for(const burst of bursts)assert.deepEqual(burst.scale,[1.32,800/600]);
     assert.equal(bursts.filter(b=>b.clock===2975).length,2*count);
     assert.ok(bursts.every(b=>b.age>=0&&b.age<2760&&Math.abs(b.age-(b.clock-71000/24))<.001));
     for(const [i,key] of ['win','winPipi','win3','win4'].entries())assert.equal(draws.some(v=>v.endsWith('award-'+key+'.webp')),ids.includes(i+1));

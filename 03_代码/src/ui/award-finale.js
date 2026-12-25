@@ -213,8 +213,8 @@ const AwardFinale = (() => {
       const age=t-(c.count-1)*1000/c.fps;
       const burst=front=>{
         if(age<0||age>=2760)return;
-        const width=single?1.32:Math.min(1,1920/winners.length/940);
-        g.save();g.translate(x,y-maxHeight*.34);g.scale(width,maxHeight/600);g.translate(0,-524);
+        // 每个镜头沿用单冠军彩纸尺寸，分屏只裁切。
+        g.save();g.translate(x,y-maxHeight*.34);g.scale(1.32,800/600);g.translate(0,-524);
         drawAwardConfetti(g,age,front,0,true);
         g.restore();
       };
