@@ -34,7 +34,9 @@ function paperTime(t) {
 }
 function buildResult(g){
  if(!['red','blue','draw'].includes(g?.result)) return null;
- const scores={red:(g.players[0].correct+g.players[1].correct)*10,blue:(g.players[2].correct+g.players[3].correct)*10};
+ const half=g.players.length/2;
+ const total=list=>list.reduce((sum,p)=>sum+p.correct*10,0);
+ const scores={red:total(g.players.slice(0,half)),blue:total(g.players.slice(half))};
  const winner=g.result;
  return {winner,title:winner==='red'?'红队获胜':winner==='blue'?'蓝队获胜':'双方平局',scores};
 }
@@ -43,7 +45,7 @@ function load(url){return new Promise((ok,no)=>{const im=new Image();im.onload=(
 
 // Warm the compressed frames during play with limited parallelism.
 // The final draw selects four sequences using the actual result.
-let preload;
+const preloads=new Map();
 const frameImages=new Map();
 function frameImage(url){
  if(!frameImages.has(url))frameImages.set(url,load(url).catch(err=>{frameImages.delete(url);throw err}));
@@ -61,9 +63,26 @@ async function warmFrames(){
    }
  }));
 }
-function warm(){
- if(!preload)preload=Promise.all(Object.entries(raw.assets).map(async ([key,url])=>[key,await load(url)])).then(Object.fromEntries).catch(err=>{preload=null;throw err});
- return preload;
+function warm(count=4){
+ if(!preloads.has(count)){
+  const art={...raw.assets,mask:'../assets/team/dual/mask.png'};
+  for(let mode=0;mode<3;mode++)for(let k=0;k<2;k++)
+   art['plate'+mode+k]='../assets/team/dual/plate'+(count/2)+'-'+k+'-'+Number(mode===k)+'.png';
+  const cache=new Map();
+  preloads.set(count,Promise.all(Object.entries(art).map(async ([key,url])=>{
+    if(!cache.has(url))cache.set(url,load(url));
+    return [key,await cache.get(url)];
+  })).then(Object.fromEntries).catch(err=>{preloads.delete(count);throw err}));
+ }
+ return preloads.get(count);
+}
+function portrait(image,mask){
+ if(!image?.width||!image.height)return null;
+ const tile=document.createElement('canvas');tile.width=tile.height=68;
+ const ctx=tile.getContext('2d'),size=Math.min(image.width,image.height);
+ ctx.drawImage(image,(image.width-size)/2,(image.height-size)/2,size,size,0,0,68,68);
+ ctx.globalCompositeOperation='destination-in';ctx.drawImage(mask,0,0,68,68);
+ return tile;
 }
 async function mount(g,canvas,send){
  const result=buildResult(g);
@@ -74,15 +93,17 @@ async function mount(g,canvas,send){
  mark.getContext('2d').drawImage(canvas,0,0);
  const ctx=canvas.getContext('2d'),F={};
  const tasks=[];
- for(let i=0;i<4;i++){
-  const actions=mode===2?['idle']:mode===(i>>1)?['entrance','idle']:['applause'];
+ const per=g.players.length/2;
+ for(let i=0;i<g.players.length;i++){
+  const actions=mode===2?['idle']:mode===Math.floor(i/per)?['entrance','idle']:['applause'];
   for(const action of actions){
    const key=action+i;
    F[key]=[];
    raw.frames[key].forEach(([url,dx,lift],n)=>tasks.push(async()=>{F[key][n]=[await frameImage(url),dx,lift]}));
   }
  }
- const [A]=await Promise.all([warm(),...Array.from({length:10},async()=>{while(tasks.length)await tasks.shift()()})]);
+ const [A]=await Promise.all([warm(g.players.length),...Array.from({length:10},async()=>{while(tasks.length)await tasks.shift()()})]);
+ const seats=g.players.map((_,i)=>portrait(window.parent?.LobbyTeamCamera?.(i),A.mask));
  const controls=document.getElementById('podium');
  const actions=[...controls.querySelectorAll('.action')];
  for(const b of actions){
@@ -140,7 +161,7 @@ async function mount(g,canvas,send){
 function put(im,x,y,w=im.width,h=im.height,alpha=1){if(alpha<=0)return;ctx.globalAlpha=clamp(alpha);ctx.drawImage(im,x,y,w,h);ctx.globalAlpha=1}
 function centered(im,x,y,s,a){const w=im.width*s,h=im.height*s;put(im,x-w/2,y-h/2,w,h,a)}
 function scatter(t,front){
- if(mode!==2&&t>=1060)drawAwardConfetti(ctx,paperTime(t),front,mode===0?556:1364);
+ if(mode!==2&&t>=1060)drawAwardConfetti(ctx,paperTime(t),front,per===1?(mode===0?655:1265):(mode===0?556:1364));
 }
 const tie=mode===2,begin=tie?360:490,done=tie?910:1000,head=tie?940:1290,score=tie?1260:1800,keys=tie?1630:2450;
  let championPlayed=false,scorePlayed=false;
@@ -152,30 +173,72 @@ function draw(t){
   ctx.setTransform(canvas.width/1920,0,0,canvas.height/1080,0,0);
 
  const fade=ramp(t,begin-175,begin+180);put(A.bg,0,0);scatter(t,false);
- for(let k=0;k<2;k++){
-  const win=mode===k,x=204+k*808,y=win?527:616,p=clamp((t-begin)/(done-begin)),up=1-(1-p)**3;
-  if(!p)continue;
-  const dy=(1-up)*(win?330:241)-(tie?0:9*Math.sin(Math.PI*p)**2),alpha=ramp(p,0,.53);
-  put(A.shade,x-19,798,742,74,alpha*up);put(A['plate'+mode+k],x,y+dy,704,win?322:233,alpha);
-  for(let j=0;j<2;j++){
-   const idx=2*k+j,cx=x+352+(j?1:-1)*(win?149:132);
-   const [key,count]=podiumPose(t-done,idx,win,tie,F);
-   const [bird,dx,lift]=F[key][count];put(A.shade,cx-93,y+10+dy,186,24,alpha*.55*(1-lift/120));
-   const {scale,pad}=podiumScale(idx,key.slice(0,-1));
-   const w=bird.width*scale,h=bird.height*scale;
-   put(bird,cx+dx*scale-Math.floor(w/2),y+21+dy-h+pad*scale-lift,w,h,alpha);
+for (let k = 0; k < 2; k++) {
+  const win = mode === k;
+  const podiumW = per === 1 ? 472 : 704;
+  const x = per === 1 ? (k === 0 ? 419 : 1029) : (k === 0 ? 204 : 1012);
+  const y = win ? 527 : 616;
+  const p = clamp((t - begin) / (done - begin));
+  const up = 1 - (1 - p) ** 3;
+
+  if (!p) continue;
+
+  const dy = (1 - up) * (win ? 330 : 241) - (tie ? 0 : 9 * Math.sin(Math.PI * p) ** 2);
+  const alpha = ramp(p, 0, 0.53);
+  put(A.shade, x - 19, 798, podiumW + 38, 74, alpha * up);
+  put(A['plate' + mode + k], x, y + dy, podiumW, win ? 322 : 233, alpha);
+
+  const centers = per === 1
+    ? [x + podiumW / 2]
+    : [x + 212, x + 492];
+
+  for (let j = 0; j < per; j++) {
+    const idx = k * per + j;
+    const cx = centers[j];
+    const [key, count] = podiumPose(t - done, idx, win, tie, F);
+    const [bird, dx, lift] = F[key][count];
+
+    put(A.shade, cx - 93, y + 10 + dy, 186, 24, alpha * 0.55 * (1 - lift / 120));
+
+    const { scale, pad } = podiumScale(idx, key.slice(0, -1));
+    const w = bird.width * scale;
+    const h = bird.height * scale;
+    put(
+      bird,
+      cx + dx * scale - Math.floor(w / 2),
+      y + 21 + dy - h + pad * scale - lift,
+      w,
+      h,
+      alpha
+    );
+
+    const avatar = seats[idx];
+    if (avatar) {
+      centered(avatar, cx, (per===1&&!win?800:798)+dy, 68 / avatar.width, alpha);
+    }
   }
 
-  const q=ramp(t,score,score+310);
-  if(q){
-   ctx.save();ctx.globalAlpha=q;
-   ctx.font='900 82px Quiz,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-   ctx.fillStyle=k?'#1657A4':'#AD3532';
-   ctx.fillText((k?result.scores.blue:result.scores.red)+' 分',x+352,y+(win?134:104)+dy+12*(1-q),520);
-   ctx.restore();
+  const q = ramp(t, score, score + 310);
+  if (q) {
+    const value=String(k?result.scores.blue:result.scores.red);
+    const center=x+podiumW/2, baseline=(win?664:721)+dy;
+    ctx.save();ctx.globalAlpha=q*alpha;
+    ctx.font='900 '+(win?94:70)+'px Quiz,sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillStyle=k?'#185B9E':'#B73339';
+    const width=ctx.measureText(value).width;
+    ctx.fillText(value,center-32,baseline);
+    ctx.font='900 48px Quiz,sans-serif';
+    ctx.fillText('分',center+width/2+4,baseline+7);
+    ctx.restore();
   }
-  if(win){let a=ramp(t,done+80,done+350);put(A.spark,x+5,y-306,84,43,a);put(A.spark,x+620,y-216,84,43,a)}
- }
+
+  if (win) {
+    const a = ramp(t, done + 80, done + 350);
+    put(A.spark, x + 5, y - 306 + dy, 84, 43, a);
+    put(A.spark, x + podiumW - 88, y - 216 + dy, 84, 43, a);
+  }
+}
  scatter(t,true);
  const h=ramp(t,head,head+250),z=tie?1:1-.23*(1-h)+.05*Math.sin(h*Math.PI);
  centered(A['title'+mode],958,101.5+(1-h)*15,z,h);

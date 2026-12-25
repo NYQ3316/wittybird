@@ -14,7 +14,7 @@
 #podium .action{border:none;box-shadow:none;cursor:pointer;margin:0}
 #podium[hidden],#cue09[hidden],#floatPause[hidden]{display:none!important}
 #veil{z-index:4}
-</style><style>@font-face{font-family:"WittyBird Game Sans Extended";font-weight:700;src:url('../assets/fonts/wittybird-sans-700.woff2')}</style><script src="./team-sky.js?v=1.182"></script><script src="./stem-layout.js?v=1.174"></script><script src="./team-podium-assets.js?v=1.175"></script><script src="./a2.js?v=1.185"></script><script src="./award-confetti.js?v=1.204"></script><script src="./team-podium.js?v=1.204"></script></head><body><main>
+</style><style>@font-face{font-family:"WittyBird Game Sans Extended";font-weight:700;src:url('../assets/fonts/wittybird-sans-700.woff2')}</style><script src="./team-sky.js?v=1.182"></script><script src="./stem-layout.js?v=1.174"></script><script src="./team-podium-assets.js?v=1.175"></script><script src="./a2.js?v=1.185"></script><script src="./award-confetti.js?v=1.204"></script><script src="./team-podium.js?v=1.210"></script></head><body><main>
 <div id="stage" class="stage"><div class="screen"><canvas id="canvas" width="1920" height="1080" aria-label="四席组队竞答舞台"></canvas><div id="cue09" hidden></div>
 <div id="podium" hidden>
 <button id="backHome" class="action" disabled><span>返回主界面</span></button>
@@ -24,38 +24,41 @@
 <script>(() => {
 'use strict';
 const DECISIVE_ROUND=10;
-const sides=[[0,1],[2,3]], side=i=>i>>1, MAX=5;
+const MAX=5;
 const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
 const index=(rng,n)=>Math.floor(rng()*n);
 function shuffle(list,rng){const a=[...list];for(let i=a.length-1;i>0;i--){const j=index(rng,i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
 function choose(weights,rng){let u=rng()*weights.reduce((a,b)=>a+b,0);for(let i=0;i<weights.length-1;i++){u-=weights[i];if(u<0)return i;}return weights.length-1;}
 const team=()=>({energy:0,done:0,rescues:0,pending:null,triggered:0,cancelled:0,hits:0,participated:0,opportunities:0,positions:0});
 const player=()=>({participated:0,opportunities:0,correct:0,wrong:0,unanswered:0,combo:0,punchedRound:0,wasWrong:false,wrongDamage:0,dropDamage:0,punchDamage:0,revives:0});
-// 按可用正确数索引。先排除歧义和重复文本，确保每个候选都能直接拼出四席。
-function buildPools(bank){
- const pools=many(5,()=>[]);
+// 按可用正确数索引。先排除歧义和重复文本，确保每个候选都能直接拼出实际席数。
+function buildPools(bank,count){
+ const pools=many(count+1,()=>[]);
  const clean=list=>new Set(list.filter(x=>typeof x==='string').map(x=>x.trim()).filter(Boolean));
  for(const q of bank){
   if(typeof q.stem!=='string'||!q.stem.trim()||!Array.isArray(q.correct)||!Array.isArray(q.wrong))continue;
   const yes=clean(q.correct),no=clean(q.wrong);
   for(const text of yes)if(no.has(text)){yes.delete(text);no.delete(text);}
   const item={q,stem:q.stem.trim(),yes:[...yes],no:[...no]};
-  for(let n=0;n<=4;n++){
+  for(let n=0;n<=count;n++){
    if(n===0&&q.legacy?.noAllWrong)continue;
-   if(yes.size>=n&&no.size>=4-n)pools[n].push(item);
+   if(yes.size>=n&&no.size>=count-n)pools[n].push(item);
   }
  }
  return pools;
 }
-function create(bank,grade,rng=Math.random){
+function create(bank,grade,rng=Math.random,count=4){
+ if(count!==2&&count!==4)throw new RangeError('组队仅允许两人或四人');
+ const sides=count===2?[[0],[1]]:[[0,1],[2,3]];
  const questions=bank.filter(q=>q&&+q.grade===+grade);
- return {bank:questions,pools:buildPools(questions),grade,rng,n:0,hp:[3,3,3,3],
-  teams:many(2,team),players:many(4,player),used:new Set(),round:null,result:null};
+ return {bank:questions,pools:buildPools(questions,count),grade,rng,n:0,count,sides,hp:many(count,()=>3),
+  teams:many(2,count===2?()=>({energy:0,positions:0}):team),
+  players:many(count,count===2?()=>({correct:0,combo:0,punchedRound:0,wasWrong:false}):player),used:new Set(),round:null,result:null};
 }
 function fairPairs(g){
  const lead=g.teams[0].positions-g.teams[1].positions;
  const weights=[1,1.6,1],pairs=[];
- for(let a=0;a<=2;a++)for(let b=0;b<=2;b++){
+ for(let a=0;a<=g.count/2;a++)for(let b=0;b<=g.count/2;b++){
   if(g.pools[a+b].length)pairs.push({counts:[a,b],gap:Math.abs(lead+a-b),weight:weights[a]*weights[b]});
  }
  if(!lead||!pairs.length)return pairs;
@@ -65,7 +68,8 @@ function fairPairs(g){
  return pairs.filter(p=>p.gap===min);
 }
 function allocate(g,counts){
- const flags=[false,false,false,false];
+ if(g.count===2)return counts.map(Boolean);
+ const {sides}=g, flags=[false,false,false,false];
  sides.forEach(([a,b],k)=>{
   if(counts[k]===2)flags[a]=flags[b]=true;
   if(counts[k]!==1)return;
@@ -89,7 +93,7 @@ function drawQuestion(g){
     const item=candidates[(start+j)%candidates.length];
     const yes=shuffle(item.yes,g.rng),no=shuffle(item.no,g.rng);
     const all=flags.map(correct=>({text:(correct?yes:no).pop(),correct}));
-    if(all.every(o=>o.text)&&new Set(all.map(o=>o.text)).size===4)return {item,all,counts};
+    if(all.every(o=>o.text)&&new Set(all.map(o=>o.text)).size===g.count)return {item,all,counts};
    }
   }
  }
@@ -97,7 +101,7 @@ function drawQuestion(g){
 }
 function prepare(g){
  if(g.result||g.round&&!g.round.closed)return null;
- const hp=g.hp.slice(), revived=g.teams.map(t=>t.pending);
+ const {sides}=g, hp=g.hp.slice(), revived=g.teams.map(t=>g.count===2?null:t.pending);
  revived.forEach(i=>{if(i!==null)hp[i]=1;});
  if(sides.some(ss=>ss.every(i=>hp[i]<=0)))return null;
  const draw=drawQuestion(g);
@@ -107,12 +111,13 @@ function prepare(g){
  const opts=all.map((o,i)=>hp[i]>0?o:null);
  g.hp=hp;g.used.add(stem);
  const r=g.round={n:++g.n,decisive:g.n>=DECISIVE_ROUND,startHp:hp.slice(),allOptions:all,options:opts,
-  inputs:[null,null,null,null],impacts:[null,null,null,null],closed:false,stem:q.stem,subject:q.subject,id:q.id,revived};
+  inputs:opts.map(()=>null),impacts:opts.map(()=>null),closed:false,stem:q.stem,subject:q.subject,id:q.id,revived};
  g.teams.forEach((t,k)=>{
   if(revived[k]!==null){g.players[revived[k]].revives++;t.pending=null;t.done=0;t.rescues++;}
-  t.participated++;t.opportunities+=Number(counts[k]>0);t.positions+=counts[k];
+  t.positions+=counts[k];
+  if(g.count===4){t.participated++;t.opportunities+=Number(counts[k]>0);}
  });
- all.forEach((o,i)=>{
+ if(g.count===4)all.forEach((o,i)=>{
   if(opts[i])g.players[i].participated++;
   g.players[i].opportunities+=Number(o.correct);
  });
@@ -122,11 +127,11 @@ function press(g,i,ms){const r=g?.round;if(!r||r.closed||!Number.isInteger(i)||!
 function impact(g,i){const r=g?.round,p=g?.players[i],o=r?.options[i];if(!r||!p||!o||r.inputs[i]===null||r.impacts[i])return null;const encouraged=o.correct&&p.wasWrong;p.combo=o.correct?p.combo+1:0;p.wasWrong=!o.correct;if(o.correct&&p.punchedRound<r.n)p.punchedRound=0;return r.impacts[i]={correct:o.correct,combo:p.combo,encouraged};}
 function settle(g){
  const r=g?.round;if(!r||r.closed||g.result)return null;r.closed=true;
- const damage=many(4,()=>({wrong:0,drop:0,punch:0})),correct=many(4,()=>false),gains=[0,0];
- r.options.forEach((o,i)=>{if(!o)return;const p=g.players[i], t=side(i);
-  if(r.inputs[i]===null){p.unanswered++;if(o.correct&&r.decisive)damage[i].drop=1;}
+ const {count,sides}=g, damage=many(count,()=>({wrong:0,drop:0,punch:0})),correct=many(count,()=>false),gains=[0,0];
+ r.options.forEach((o,i)=>{if(!o)return;const p=g.players[i], t=Math.floor(i/(count/2));
+  if(r.inputs[i]===null){if(count===4)p.unanswered++;if(o.correct&&r.decisive)damage[i].drop=1;}
   else if(o.correct){correct[i]=true;p.correct++;gains[t]++;if(sides[t].some(j=>r.startHp[j]===0))g.teams[t].done++;}
-  else {p.wrong++;damage[i].wrong=1;}
+  else {if(count===4)p.wrong++;damage[i].wrong=1;}
  });
  const charged=g.teams.map((t,k)=>t.energy+gains[k]),fired=charged.map(n=>n>=MAX),clash=fired.every(Boolean);let target=null;
  // 拳套在答错、落箱扣血后才出击。对手已全部出局时跳过出拳。
@@ -140,14 +145,14 @@ function settle(g){
    damage[target].punch=1;
    // 本题命中由 hurt31 按帧显示，后续题持续失落，独立于错答与连对。
    g.players[target].punchedRound ||= r.n;
-   g.teams[a].hits++;
+   if(count===4)g.teams[a].hits++;
   }else fired[a]=false;
  }
- g.teams.forEach((t,k)=>{t.energy=charged[k]-(fired[k]?MAX:0);if(fired[k])t.triggered++;if(clash)t.cancelled++;});
- g.hp=r.startHp.map((h,i)=>{const d=damage[i],p=g.players[i];p.wrongDamage+=d.wrong;p.dropDamage+=d.drop;p.punchDamage+=d.punch;return Math.max(0,h-d.wrong-d.drop-d.punch);});
+ g.teams.forEach((t,k)=>{t.energy=charged[k]-(fired[k]?MAX:0);if(count===4){if(fired[k])t.triggered++;if(clash)t.cancelled++;}});
+ g.hp=r.startHp.map((h,i)=>{const d=damage[i],p=g.players[i];if(count===4){p.wrongDamage+=d.wrong;p.dropDamage+=d.drop;p.punchDamage+=d.punch;}return Math.max(0,h-d.wrong-d.drop-d.punch);});
  const alive=sides.map(ss=>ss.some(i=>g.hp[i]>0));g.result=alive[0]?(alive[1]?null:'red'):(alive[1]?'blue':'draw');
  const nextRescues=[null,null];
- if(!g.result)g.teams.forEach((t,k)=>{const ss=sides[k], dead=ss.find(i=>r.startHp[i]===0);
+ if(count===4&&!g.result)g.teams.forEach((t,k)=>{const ss=sides[k], dead=ss.find(i=>r.startHp[i]===0);
   if(dead===undefined)t.done=0;else if(t.done>=2+t.rescues)nextRescues[k]=t.pending=dead;
  });
  return {fired,clash,target,damage,correct,charged,gains,nextRescues,result:g.result};
@@ -157,7 +162,8 @@ globalThis.Page09Rules={DECISIVE_ROUND,create,prepare,press,impact,settle};
 </script><script>
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('canvas'), c=canvas.getContext('2d',{alpha:false}), R=Page09Rules;
-const X=[212, 651, 1274, 1710], keys=['a','s','k','l'], names=['左外席','左内席','右内席','右外席'];
+let X=[212, 651, 1274, 1710];
+const keys=['a','s','k','l'], names=['左外席','左内席','右内席','右外席'];
 const birdSize=[245.05982905982907, 232.16194331983806, 229.376, 228.4621513944223];
 const subjects={chinese:'语文',math:'数学',science:'科学',english:'英语',morals:'道德与法治',computer:'信息科技',extra:'综合'};
 const colors=['#f18363','#72bff4'], ease=x=>x*x*(3-2*x), clamp=x=>Math.max(0,Math.min(1,x)), mix=(a,b,t)=>a+(b-a)*t;
@@ -650,6 +656,7 @@ const IMPACT_MS=1000/30;
 
 function deadline(round=r){
  const limit=voiceWaiting||voiceDonePending?Infinity:readMs;
+ if(round.options.length===2&&round.inputs.some(v=>v===null))return limit;
  const hasCorrect=round.options.some(o=>o?.correct);
  const positions=round.options.flatMap((o,i)=>o&&(!hasCorrect||o.correct)?[i]:[]);
  if(!positions.length||positions.some(i=>!round.impacts[i]||!Number.isFinite(round.inputs[i])))return limit;
@@ -771,7 +778,7 @@ function visibleLife(){if(!g)return [3,3,3,3];if(phase==='read'||phase==='reveal
 const picks=g=>g.teams.map(x=>x.energy);
 const show=(html)=>{$('veil').hidden=!html;if(html){$('panel').innerHTML=html;$('panel').scrollTop=0;$('panel').querySelector('button:not([disabled]),select')?.focus({preventScroll:true});}};
 function change(p,message=''){phase=p;t=0;last=performance.now();$('status').textContent=message;const live=['entry','alarm37','fold37','slide','read','reveal','gap','final'].includes(p);$('floatPause').hidden=!live;}
-function menu(){stopTimerAudio();stopQuestionAudio();if(window.parent!==window){hostAudio?.leave();window.parent.postMessage({type:'team-close'},location.origin);return;}g=null;r=null;result=null;paused=false;change('menu');show('<div class="eyebrow">WITTYBIRD / 同屏四人</div><h2>组队竞答</h2><p>两人一队，各有三点生命。同题各自判断，只撞自己头顶的答案。先让对手全队归零的一方获胜。</p><div class="actions"><button class="primary" id="choose">选择年级</button></div>');$('choose').onclick=config;}
+function menu(){absent.clear();stopTimerAudio();stopQuestionAudio();if(window.parent!==window){hostAudio?.leave();window.parent.postMessage({type:'team-close'},location.origin);return;}g=null;r=null;result=null;paused=false;change('menu');show('<div class="eyebrow">WITTYBIRD / 同屏四人</div><h2>组队竞答</h2><p>两人一队，各有三点生命。同题各自判断，只撞自己头顶的答案。先让对手全队归零的一方获胜。</p><div class="actions"><button class="primary" id="choose">选择年级</button></div>');$('choose').onclick=config;}
 function config(){change('config');show(`<div class="eyebrow">开局 · 年级</div><h2>选好年级再入场</h2><p><label>题库年级 <select id="grade">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${n===grade?'selected':''}>${n} 年级</option>`).join('')}</select></label></p><p><label>每题读题时长 <select id="speed"><option value="12000" ${readMs===12000?'selected':''}>12 秒 · 常规试玩</option><option value="7000" ${readMs===7000?'selected':''}>7 秒 · 正式节奏</option><option value="6000" ${readMs===6000?'selected':''}>6 秒 · 快速试玩</option></select></label></p><div class="actions"><button class="primary" id="setup">开始对局</button><button id="back">返回</button></div>`);$('setup').onclick=()=>{grade=+$('grade').value;readMs=+$('speed').value;start();};$('back').onclick=menu;}
 let skyClock=createSkyClock(), paintSky;
 function drawSkyStage(){
@@ -779,7 +786,7 @@ function drawSkyStage(){
  paintSky(c,skyClock.time(t),A.sky52);
  c.drawImage(A.skyStructure,0,0);
 }
-function start(){birdClock=0;skyClock=createSkyClock();stopTimerAudio();stopQuestionAudio();if(window.parent!==window)readMs=7000;hostAudio?.track('entry');window.TeamPodium?.warm().catch(error=>console.warn('领奖台预加载失败，结算时重试',error));g=R.create(bank,grade);r=null;result=null;paused=false;show('');change('entry','双方入场，三点生命。');}
+function start(){birdClock=0;skyClock=createSkyClock();stopTimerAudio();stopQuestionAudio();if(window.parent!==window)readMs=7000;hostAudio?.track('entry');window.TeamPodium?.warm(X.length).catch(error=>console.warn('领奖台预加载失败，结算时重试',error));g=R.create(bank,grade,Math.random,X.length);r=null;result=null;paused=false;show('');change('entry','双方入场，三点生命。');}
 function next(){const previous44=carryLife44(),first42=phase==='fold37';dropSoundPlayed=false;result=null;r=R.prepare(g);if(r&&previous44)carry44.set(r,previous44);if(r)r.intro42=first42;if(!r){change('error','题目未能生成，本题未计入。');show('<h2>题目未生成</h2><p>当前题没有计号，也没有计入机会统计。</p><div class="actions"><button id="again" class="primary">重新取题</button><button id="back">退出对局</button></div>');$('again').onclick=()=>{show('');next();};$('back').onclick=menu;return;}if(r.revived.some(i=>i!==null))hostAudio?.effect('revive');change('slide','题板下滑中，尚未公布题目。');}
 // 第 9 题完整结算后，若未决出胜负则插入决胜说明。
 const messageAt37=660, messageIn37=205, hold37=messageAt37+messageIn37+1500, out37=400;
@@ -859,7 +866,15 @@ function report(){
   else location.reload();
  }).catch(fail);
 }
-function togglePause(){if(!['entry','alarm37','fold37','slide','read','reveal','gap','final'].includes(phase))return;
+const absent=new Set();
+function present(i,here){
+ if(!g||!g.players[i]||['report','error','loading'].includes(phase))return false;
+ if(here)absent.delete(i);else absent.add(i);
+ if(absent.size&&!paused)togglePause();
+ if($('resume'))$('resume').textContent=absent.size?'等待玩家返回':'继续对局';
+ return true;
+}
+function togglePause(){if(paused&&absent.size)return;if(!['entry','alarm37','fold37','slide','read','reveal','gap','final'].includes(phase))return;
  paused=!paused;if(paused){timerWasPlaying=!!timerAudio&&!timerAudio.paused;if(timerWasPlaying)timerAudio.pause();voiceWasPlaying=!!questionVoice&&!questionVoice.paused;if(voiceWasPlaying)questionVoice.pause();hostAudio?.pause();hostAudio?.effect('back',true);show('<div class="eyebrow">暂停 / 计时已冻结</div><h2>休息一下</h2><div class="actions"><button id="resume" class="primary">继续对局</button><button id="leave">退出本局</button></div>');$('resume').onclick=togglePause;$('leave').onclick=()=>{hostAudio?.effect('back',true);show('<h2>退出本局？</h2><p>本局不会生成胜负或战报。</p><div class="actions"><button id="confirm">确认退出</button><button id="resume" class="primary">继续对局</button></div>');$('confirm').onclick=()=>{if(window.parent===window)hostAudio?.effect('confirm',true);menu();};$('resume').onclick=togglePause;};}else {if(timerWasPlaying&&timerAudio){const p=timerAudio.play();if(p?.catch)p.catch(()=>{});}timerWasPlaying=false;if(voiceWasPlaying&&questionVoice){const audio=questionVoice,finish=voiceFinish;try{const p=audio.play();if(p?.catch)p.catch(()=>{if(questionVoice===audio)finish?.();});}catch(_){if(questionVoice===audio)finish?.();}}voiceWasPlaying=false;hostAudio?.resume();hostAudio?.effect('confirm');last=performance.now();if(voiceDonePending)startReadCountdown();show('');}}
 
 function playClose09(round){
@@ -883,12 +898,12 @@ function startReadCountdown(){
 }
 
 function act(i){
- if(paused||phase!=='read')return;
+ if(paused||phase!=='read'||!r.options[i])return;
  const at=t+Math.max(0,performance.now()-last);
  if(at>=deadline()){reveal();return;}
  if(R.press(g,i,at)&&window.parent!==window)window.parent.teamJumpSound?.();
 }
-function syncImpacts(){if(!r||!['read','reveal'].includes(phase))return;for(let i=0;i<4;i++){if(r.inputs[i]===null||answerAge(i)<0||r.impacts[i])continue;const event=R.impact(g,i);if(!event)continue;hostAudio?.effect(event.correct?'correct':'incorrect');if(event.correct)hostAudio?.effect('collect');}
+function syncImpacts(){if(!r||!['read','reveal'].includes(phase))return;for(let i=0;i<X.length;i++){if(r.inputs[i]===null||answerAge(i)<0||r.impacts[i])continue;const event=R.impact(g,i);if(!event)continue;hostAudio?.effect(event.correct?'correct':'incorrect');if(event.correct)hostAudio?.effect('collect');}
  // 朗读中实际撞齐才解除语音等待；沿用已累计的撞击时间。
  if(phase==='read'&&(voiceWaiting||voiceDonePending)&&Number.isFinite(deadline())){
    stopQuestionAudio();startReadCountdown();
@@ -913,7 +928,7 @@ function chargeVisual(base,options,inputs,time,deadline,ended,animate=moving){
  const slotIndex=base.slice(), meter=base.slice(), glove=base.slice(), nextSend=[deadline+100,deadline+100];
  const ordered=inputs.flatMap((at,i)=>at!==null&&options[i]?.correct?[{at,i}]:[]).sort((a,b)=>a.at-b.at||a.i-b.i);
  const tokens=ordered.map(({at,i})=>{
-  const k=i>>1,depart=at+IMPACT_MS,seat=depart+(animate?690:0);
+  const k=Math.floor(i/(options.length/2)),depart=at+IMPACT_MS,seat=depart+(animate?690:0);
   const send=Math.max(nextSend[k],seat+110),arrive=send+(animate?1720:0);
   nextSend[k]=send+245;
   if(time>=seat)meter[k]++;
@@ -1228,7 +1243,24 @@ function glove(k,energy,trial=null){
  }
  c.restore();c.restore();pin(from,80,6);
 }
+function drawHulls(){
+ for(let k=0;k<2;k++){
+  const im=A.hulls[k];
+  if(X.length===2){
+   const x=k?974:12;
+   c.drawImage(im,0,0,467,156,x,924,467,156);
+   c.drawImage(im,k?569:562,0,467,156,x+467,924,467,156);
+  }else{
+   const x=k?1492:431;
+   c.drawImage(im,k?974:-83,924);
+   c.drawImage(A.shadow,x-50,948);
+   c.drawImage(A.wheel,x-38,957);
+  }
+ }
+}
 function life22(i,hp){
+ c.drawImage(A.avatars[i],X[i]-29,938,58,58);
+ c.drawImage(A.tray,X[i]-68,994,136,46);
  // 空槽和红心取同一个框的几何中心；只有原复活入场保留位移。
  const slots=A.heartFaces.map(({box:[left,top,w,h]})=>({x:X[i]-132+left,y:996+top,w,h}));
  for(const {x,y,w,h} of slots)c.drawImage(fxPics.slot22,x,y,w,h);
@@ -1910,20 +1942,20 @@ function drawOpening53(ms){
  // 复用局内撞击光，限定在两鸟中间，底边由船舷自然遮挡。
  arms.forEach((a,k)=>burst30(a.local,null,{k,tx:a.tx}));
  // R61 沿用局内待机的缩放和脚底锚点，12fps 帧号取宿主 24fps 对应帧中点。
- birds.forEach(({dx,dy},i)=>{
+ birds.slice(0,X.length).forEach(({dx,dy},i)=>{
   const {frame,glyph,scale}=entryPose09(i,ms,moving);
   const pose=frame===null?null:window.parent.teamBirdPose?.(i,'idle',(frame+.5)*1000/24);
   const size=pose?.size??birdSize[i],top=(pose?.y??992.4-size/2)-size/2-dy;
   c.drawImage(pose?.image??A.birds[i],X[i]+dx-size/2,top,size,size);
   if(!glyph)return;
-  c.save();c.translate(X[i]+dx+[76,83,-83,-76][i],top-26);
-  c.rotate(i<2?.14:-.14);c.scale(scale,scale);
+  c.save();c.translate(X[i]+dx+(X.length===2&&i===1?-83:[76,83,-83,-76][i]),top-26);
+  c.rotate(i<X.length/2?.14:-.14);c.scale(scale,scale);
   c.font='900 96px Quiz, sans-serif';c.textAlign='center';c.textBaseline='middle';
   c.lineJoin='round';c.lineWidth=12;c.strokeStyle='#fffdf2';c.fillStyle=glyph==='?'?'#0979bd':'#ed6916';
   c.shadowColor='#173f6955';c.shadowBlur=5;c.shadowOffsetY=4;c.strokeText(glyph,0,0);
   c.shadowColor='transparent';c.fillText(glyph,0,0);c.restore();
  });
- c.drawImage(A.hull,0,924);for(let i=0;i<4;i++)life22(i,3);c.restore();begin54(ms);
+ drawHulls();for(let i=0;i<X.length;i++)life22(i,3);c.restore();begin54(ms);
 }
 function drawStage50(clean=0){if(!A)return;if(density!==(window.devicePixelRatio||1)){density=window.devicePixelRatio||1;fit();}c.setTransform(canvas.width/1920,0,0,canvas.height/1080,0,0);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
  if(phase==='entry')return drawOpening53(t);
@@ -1943,20 +1975,20 @@ function drawStage50(clean=0){if(!A)return;if(density!==(window.devicePixelRatio
  if(clean>0){c.save();c.globalAlpha=clean;paintSky(c,skyClock.time(t),A.sky52);c.restore();}
  // 已撞对的纸与碎木先画，不遮挡本人角色及前景特效。
  const released=i=>r.options[i]?.correct&&answerAge(i)>=0||hp[i]===0&&r.options[i]&&!r.options[i].correct&&answerAge(i)>=1400;
- if(collecting)for(let i=0;i<4;i++)if(released(i))drawCrate(i);
+ if(collecting)for(let i=0;i<X.length;i++)if(released(i))drawCrate(i);
  poseList=lanes09(hp);for(const v of poseList){if(window.parent.teamBirdPose)teamPose(v,hp[v.i]);else v.b.y-=lift09(v.i,hp[v.i]);}
  if(moving){c.save();c.beginPath();c.rect(0,phase==='reveal'?334:301,1920,623);c.rect(850,742,220,182);c.clip('evenodd');painter.background(poseList);c.restore();}
- for(let i=0;i<4;i++)drawBird(i,hp[i]);
- c.drawImage(A.hull,0,924);
+ for(let i=0;i<X.length;i++)drawBird(i,hp[i]);
+ drawHulls();
 
- for(let i=0;i<4;i++){
+ for(let i=0;i<X.length;i++){
   life22(i,hp[i]);
   if(!live||!r)continue;
   const {age,from,kind}=damageCue(i);
-  if(hp[i]===0&&(r.startHp[i]===0||!from||age>=(kind==='撞错'?1780:kind==='拳击'?685:385)))rescue(i);
+  if(X.length===4&&hp[i]===0&&(r.startHp[i]===0||!from||age>=(kind==='撞错'?1780:kind==='拳击'?685:385)))rescue(i);
   if(moving&&phase==='slide'&&r.revived.includes(i)&&t<145)merge28(i,2,1410,ease(clamp(t/145)));
   if(last43(i,hp,{age,from}))break43(i,age);else heartBreak(i,age,from);
-  if(from&&age>=0&&age<670){c.save();c.globalAlpha=1-clamp((age-425)/245);const flat32=moving&&kind==='拳击'?flatten31(age):0,y=899-12*ease(clamp(age/480))+6*flat32,labelX=Math.max(92,Math.min(1828,X[i]+(kind==='拳击'?(i<2?-1:1)*(133-14*(1-step30(age,0,140))+flat32*([14,47,70,14][i])):117)));
+  if(from&&age>=0&&age<670){c.save();c.globalAlpha=1-clamp((age-425)/245);const flat32=moving&&kind==='拳击'?flatten31(age):0,y=899-12*ease(clamp(age/480))+6*flat32,labelX=Math.max(92,Math.min(1828,X[i]+(kind==='拳击'?(i<X.length/2?-1:1)*(133-14*(1-step30(age,0,140))+flat32*([14,47,70,14][i])):117)));
    // 先显示整心，再沿生命槽的裂纹碎开，向左让出数字的位置。
    if(!moving||age<130)c.drawImage(fxPics.heart22,labelX-76,y-27,60,54);
    else if(age<550)drawHeartSplit(fxPics.heart22,Math.max(46,labelX-46-10*ease(clamp((age-195)/290))),y,60,54,age-130);
@@ -1968,7 +2000,7 @@ function drawStage50(clean=0){if(!A)return;if(density!==(window.devicePixelRatio
 
 
 
- if(collecting)for(let i=0;i<4;i++)if(!released(i))drawCrate(i);
+ if(collecting)for(let i=0;i<X.length;i++)if(!released(i))drawCrate(i);
  if(charge)chargeFx(charge);
  if(phase==='reveal')title35();
  if(clean<1&&g&&!['report','final'].includes(phase)){c.save();c.globalAlpha=1-clean;for(const v of poseList)drawPersonal(v);c.restore();}
@@ -1996,7 +2028,8 @@ function gapAudio09(prev,now,s){
  const start=HIT-430;
  if(s.target!=null&&prev<start&&now>=start)hostAudio?.effect('glove');
 }
-function fail(error){if(window.parent!==window)parent.postMessage({type:'team-failed'},location.origin);console.error('[组队竞答]',error);stopTimerAudio();stopQuestionAudio();while(flowCount>0){hostAudio?.endFlow();flowCount--;}change('error');show('<h2>组队竞答暂时无法启动</h2><p>按 Esc 返回大厅后重新进入。</p>');}
+function fail(error){if(window.parent!==window)parent.postMessage({type:'team-failed'},location.origin);console.error('[组队竞答]',error);stopTimerAudio();stopQuestionAudio();while(flowCount>0){hostAudio?.endFlow();flowCount--;}change('error');show('<h2>组队竞答暂时无法启动</h2><p>请重新准备或按 Esc 返回大厅。</p><div class="actions"><button id="retryTeam" class="primary">重新准备</button></div>');
+ $('retryTeam').onclick=()=>{if(window.parent===window)location.reload();else parent.postMessage({type:'team-rematch'},location.origin);};}
 
 function loop(now){
  try{
@@ -2048,7 +2081,7 @@ window.addEventListener('keydown',e=>{
   return;
  }
  const key=e.key.toLowerCase(),i=keys.includes(key)?keys.indexOf(key):['q','r','u','p'].indexOf(key);
- if(i>=0&&phase==='read'&&!paused){e.preventDefault();act(i)}
+ if(i>=0&&i<X.length&&phase==='read'&&!paused){e.preventDefault();act(i)}
 });
 canvas.addEventListener('pointerdown',e=>{const b=canvas.getBoundingClientRect(), x=(e.clientX-b.left)*1920/b.width,y=(e.clientY-b.top)*1080/b.height;if(y>=420&&y<=620){const i=X.findIndex(cx=>Math.abs(cx-x)<=154);if(i!==-1)act(i);}});
 
@@ -2056,7 +2089,13 @@ $('floatPause').onclick=togglePause;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused)togglePause()});
 window.addEventListener('pagehide',()=>{stopTimerAudio();stopQuestionAudio()});
 function image(src){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error('美术资源未载入'));im.src=src;});}
-(async()=>{const bundle=JSON.parse($('assets').textContent),pack=bundle.assets;$('assets').remove();const object=async a=>({...a,image:await image(a.src)});const vals=await Promise.all([image(pack.scene),image(pack.shell),image(pack.paper),...['board','red','blue'].map(k=>object(pack[k])),...['birds','gloves'].map(k=>Promise.all(pack[k].map(image)))]);A=Object.fromEntries(['scene','shell','paper','board','red','blue','birds','gloves'].map((k,i)=>[k,vals[i]]));A.heads=pack.heads;A.ratios22=pack.ratios22;[A.guides,A.heartFaces,A.answerPieces,A.answerMarks]=await Promise.all([Promise.all(pack.guides.map(object)),Promise.all(pack.heartFaces.map(object)),Promise.all(pack.answerPieces.map(image)),Promise.all(pack.answerMarks.map(image))]);[A.hull,A.timer]=await Promise.all([image(pack.hull),image(pack.timer)]);fxPics=Object.fromEntries(await Promise.all(Object.entries(pack.assets09).map(async ([key,data])=>[key,await image(data)])));
+(async()=>{const bundle=JSON.parse($('assets').textContent),pack=bundle.assets;$('assets').remove();const object=async a=>({...a,image:await image(a.src)});const vals=await Promise.all([image(pack.scene),image(pack.shell),image(pack.paper),...['board','red','blue'].map(k=>object(pack[k])),...['birds','gloves'].map(k=>Promise.all(pack[k].map(image)))]);A=Object.fromEntries(['scene','shell','paper','board','red','blue','birds','gloves'].map((k,i)=>[k,vals[i]]));A.heads=pack.heads;A.ratios22=pack.ratios22;[A.guides,A.heartFaces,A.answerPieces,A.answerMarks]=await Promise.all([Promise.all(pack.guides.map(object)),Promise.all(pack.heartFaces.map(object)),Promise.all(pack.answerPieces.map(image)),Promise.all(pack.answerMarks.map(image))]);const dualArt=key=>image('../assets/team/dual/'+key+'.png');
+ [A.timer,A.hulls,A.shadow,A.wheel,A.tray,A.avatars]=await Promise.all([
+  image(pack.timer),Promise.all(['hull0','hull1'].map(dualArt)),dualArt('shadow'),dualArt('wheel'),dualArt('tray'),
+  Promise.all(['av0','av1','congcong-a2','av3'].map(key=>image('../assets/ui/page-05/'+key+'.png')))
+ ]);
+ A.heartFaces.forEach((face,i)=>{face.box=[73+39*i,3,40,35];});
+ fxPics=Object.fromEntries(await Promise.all(Object.entries(pack.assets09).map(async ([key,data])=>[key,await image(data)])));
 
  paintSky=createTeamSky(bundle.skyFrames);
  A.skyStructure=await image(bundle.skyStructure).catch(()=>null);
@@ -2067,8 +2106,17 @@ function image(src){return new Promise((ok,no)=>{const im=new Image();im.onload=
  if(document.fonts)await document.fonts.load('900 48px Quiz');fit();
 
  setOpeningHitHandler(()=>hostAudio?.effect('glove'));
- window.page09Mode={assetFailure:fail,setOpeningHitHandler,get state(){return {phase,paused,grade,n:g?.n??0,hp:g?.hp.slice(),energy:g&&picks(g),boxes:r?.options.map(Boolean),inputs:r?.inputs.slice(),result:g?.result};}};
- if(window.parent!==window){window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='team-start'||phase!=='loading')return;grade=Number(event.data.grade);voiceOn=event.data.voice!==false;try{start();fit();draw();parent.postMessage({type:'team-painted'},location.origin);}catch(error){fail(error);}});parent.postMessage({type:'team-ready'},location.origin);}else menu();requestAnimationFrame(loop);
+ window.page09Mode={assetFailure:fail,present,jump:i=>{
+   if(!Number.isInteger(i)||paused||phase!=='read'||r.inputs[i]!==null)return false;
+   act(i);return r.inputs[i]!==null;
+ }, setOpeningHitHandler,get state(){return {phase,paused,grade,n:g?.n??0,hp:g?.hp.slice(),energy:g&&picks(g),boxes:r?.options.map(Boolean),inputs:r?.inputs.slice(),result:g?.result};}};
+ if(window.parent!==window){window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='team-start'||phase!=='loading')return;const count=event.data.teamPlayerCount;
+ const seats=event.data.teamMap;
+ if(![2,4].includes(count)||!Array.isArray(seats)||seats.length!==count||
+    !seats.every((s,i)=>s?.seat===i&&s.team===(i<count/2?'red':'blue')&&typeof s.id==='string'&&s.id.trim())||
+    new Set(seats.map(s=>s.id)).size!==count||!Number.isInteger(event.data.grade)||event.data.grade<1||event.data.grade>6){fail(Error('组队人数无效'));return;}
+ if(count===2)X=[495,1425];
+ grade=Number(event.data.grade);voiceOn=event.data.voice!==false;try{start();g.teamMap=seats;fit();draw();parent.postMessage({type:'team-painted'},location.origin);}catch(error){fail(error);}});parent.postMessage({type:'team-ready'},location.origin);}else menu();requestAnimationFrame(loop);
 
 })().catch(fail);
 </script></body></html>

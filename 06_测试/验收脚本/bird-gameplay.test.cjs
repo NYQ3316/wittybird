@@ -224,7 +224,7 @@ test('错题回顾替代冲顶并按四入口顺序导航',()=>{
   const ui=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
   const lobby=vm.runInNewContext(ui+';LakeLobby',{matchMedia:()=>({matches:false})});
   const html=lobby.home([{name:'错题回顾',fixedPlayers:1},{name:'知识抢答',minPlayers:2},{name:'升学挑战',fixedPlayers:1},{name:'组队竞答',fixedPlayers:4,theme:'team'}]);
-  assert.deepEqual([...html.matchAll(/class="campus-people">([^<]+)/g)].map(m=>m[1]),['2 vs 2','2～4人','1人','1人']);
+  assert.deepEqual([...html.matchAll(/class="campus-people">([^<]+)/g)].map(m=>m[1]),['2人 / 4人','2～4人','1人','1人']);
   assert.match(html,/lake-review-count/);assert.match(html,/bookmark/);
   assert.deepEqual([...html.matchAll(/data-action="mode" data-index="(\d)" data-mode="[^"]+" style="--x:(\d+)px/g)].map(m=>[+m[1],+m[2]]),[[3,270],[1,730],[2,1190],[0,1650]]);
   assert.doesNotMatch(html,/答题冲顶/);assert.match(html,/错题回顾/);
@@ -1056,12 +1056,14 @@ test('待机循环及逐帧尾帧检查不影响单次动作',()=>{
   actions.idle.rate=2;const s=api.singlePose(p,'idle',1100);assert.equal(Math.floor(s.time*actions.idle.rate*12/1000)%12,2);
 });
 
-test('知识抢答仅列出2至4人，组队竞答保留固定四人',()=>{
+test('知识抢答仅列出2至4人，组队竞答只允许两人或四人',()=>{
   const modes=source.match(/const LOBBY_MODES = \[[\s\S]*?\n\];/)[0];
   const api=vm.runInNewContext(`${modes}\n({modes:LOBBY_MODES,options:({${method('options')}}).options})`);
   const quiz={mode:1,current:()=> 'players'};
   assert.deepEqual(Array.from(api.options.call(quiz),x=>x[0]),[2,3,4]);
-  assert.equal(api.modes[3].name,'组队竞答');assert.equal(api.modes[3].fixedPlayers,4);
+  assert.equal(api.modes[3].name,'组队竞答');assert.equal(api.modes[3].defaultPlayers,4);
+  assert.deepEqual(Array.from(api.options.call({...quiz,mode:3}),x=>x[0]),[2,4]);
+  assert.deepEqual([...api.modes[3].steps],['players','grade','ready']);
   assert.equal(api.modes[0].name,'错题回顾');assert.equal(api.modes[2].fixedPlayers,1);
   const defaults=vm.runInNewContext(source.match(/configs: LOBBY_MODES\.map\([^\n]+/)[0].replace(/^configs: /,'').replace(/,$/,''),{LOBBY_MODES:api.modes});
   assert.deepEqual(Array.from(defaults,x=>x.players),[1,2,1,4]);

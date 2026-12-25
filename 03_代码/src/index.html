@@ -479,10 +479,10 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/stem-layout.js?v=1.181"></script>
 <script src="./ui/review-store.js?v=1"></script>
 <script src="./assets/ui/lobby-v11/assembly.js?v=1.156"></script>
-<script src="./ui/lake-lobby.js?v=1.208"></script>
-<link rel="stylesheet" href="./ui/team-ready.css?v=1.175">
+<script src="./ui/lake-lobby.js?v=1.210"></script>
+<link rel="stylesheet" href="./ui/team-ready.css?v=1.210">
 <script src="./ui/a2.js?v=1.185"></script>
-<script src="./ui/team-ready.js?v=1.185"></script>
+<script src="./ui/team-ready.js?v=1.210"></script>
 <script src="./ui/page-05-ready.js?v=1.185"></script>
 <script src="./ui/game-audio.js?v=1.198"></script>
 <script src="./ui/page06-selection.js?v=1.206"></script>
@@ -1760,7 +1760,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.209',         // 知识抢答四季湖畔
+  VERSION: '1.210',         // 组队竞答双人和四人
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -1998,6 +1998,34 @@ window.page30Pose = {
     pose.setBothHandsUp(active === true);
   }
 };
+// 每轮准备重新绑定席位，仅供当前组队结算读取本局相机画面。
+// 设备适配层按明确席位传入本局身份；离开和重连均保持原队。
+window.teamSeatInput = ({seat,id,action,photo}={})=>{
+  const l=Lobby;
+  if(l.mode!==3||!Number.isInteger(seat)||!l.teamSeats?.[seat]||typeof id!=='string'||!id.trim())return false;
+  const item=l.teamSeats[seat], arena=l.screen.querySelector('iframe[title="组队竞答"]')?.contentWindow?.page09Mode;
+  if(item.id!==id&&(item.id!==null||l.teamSeats.some(s=>s.id===id)))return false;
+  if(l.page==='team'){
+    if(!arena||item.id!==id)return false;
+    if(action==='jump')return arena.jump(seat);
+    if(action==='lost'||action==='return')return arena.present(seat,action==='return');
+    return false;
+  }
+  if(l.page!=='setup'||l.current()!=='ready')return false;
+  const active=l.recognized.has(seat)||l.ready.has(seat);
+  if(action==='ready'){
+    if(active&&item.id===null)return false;
+    item.id=id;item.away=false;
+    if(photo&&(photo instanceof HTMLCanvasElement||photo instanceof HTMLImageElement||photo instanceof ImageBitmap))l.teamPhotos[seat]=photo;
+    if(!active)l.prepare(seat);
+  }else if(item.id===id&&['cancel','lost','return'].includes(action)){
+    if(active&&action!=='return')l.prepare(seat);
+    item.away=action==='lost';
+    if(action==='cancel')item.id=null;
+  }else return false;
+  l.updateReady();return true;
+};
+window.LobbyTeamCamera = i=>Lobby.page==='team'?Lobby.teamPhotos?.[i]:null;
 window.teamJumpSound = () => { Sfx.init(); if (Sfx.ac?.state === 'suspended') Sfx.ac.resume().catch(() => {}); Sfx.jump(); };
 
 /* ---------- 科目定义：label 显示名，grades 开设年级（英语 3 年级起）---------- */
@@ -2464,7 +2492,7 @@ const LOBBY_MODES = [
   { name: '错题回顾', steps: [], fixedPlayers: 1, theme: 'review' },
   { name: '知识抢答', steps: ['rounds','grade','players','ready'], minPlayers: 2, theme: 'quiz' },
   { name: '升学挑战', steps: ['grade','ready'], fixedPlayers: 1, theme: 'school' },
-  { name: '组队竞答', steps: ['grade','ready'], fixedPlayers: 4, theme: 'team' }
+  { name: '组队竞答', steps: ['players','grade','ready'], defaultPlayers: 4, theme: 'team' }
 ];
 const QUIZ_MODE = 1;
 // 首发仅提供后三个入口，模式索引及原玩法实现保持不变。
@@ -2476,7 +2504,7 @@ const Lobby = {
   mode: QUIZ_MODE,
   page: 'home',
   step: 0,
-  configs: LOBBY_MODES.map(m => ({ grade: 3, rounds: 24, target: 12, players: m.fixedPlayers ?? 2 })),
+  configs: LOBBY_MODES.map(m => ({ grade: 3, rounds: 24, target: 12, players: m.fixedPlayers ?? m.defaultPlayers ?? 2 })),
   lastGame: null,
   replay: false,
   recognized: new Set(),
@@ -2544,7 +2572,7 @@ const Lobby = {
       case 'target': return HEIGHT_TARGETS.map(([n,label]) => [n,label,`${n} 级`]);
       case 'rounds': return CFG.ROUND_CHOICES.map(n => [n,`${n} 题`,'']);
       case 'grade': return LOBBY_GRADES.map(g => [g,`${g} 年级`,'']);
-      case 'players': return Array.from({length:5-m.minPlayers},(_,i) => {
+      case 'players': return m.theme==='team' ? [[2,'2 人 · 1v1',''],[4,'4 人 · 2v2','']] : Array.from({length:5-m.minPlayers},(_,i) => {
         const n = m.minPlayers+i; return [n,`${n} 人`,''];
       });
       default: return [];
@@ -2583,7 +2611,9 @@ const Lobby = {
         this.screen.setAttribute('aria-labelledby','lobbyTitle');
       }
       if (phase === 'ready' && m.theme !== 'team') this.mountGlassReady();
-      else if (phase === 'ready') { mountTeamReady(this.screen); this.updateReady(); this.prepareArena(); }
+      else if (phase === 'ready') { this.teamPhotos=Array(c.players).fill(null);
+        this.teamSeats=Array.from({length:c.players},(_,seat)=>({seat,team:seat<c.players/2?'red':'blue',id:null,away:false}));
+        mountTeamReady(this.screen,c.players); this.updateReady(); this.prepareArena(); }
       else this.highlight();
       return;
     }
@@ -2670,7 +2700,7 @@ const Lobby = {
       return;
     }
     // 知识抢答配置期间准备短暂撞击反馈，避免首次撞击才请求图片。
-    if (this.mode === 3) this.warmTeamBirds();
+
     if (this.mode === QUIZ_MODE && !this.feedbackImages && !this.feedbackLoading) {
       const images = ['quiz-mark-correct','quiz-mark-wrong'].map(name => {
         const image = new Image();
@@ -2709,7 +2739,7 @@ const Lobby = {
     this.render();
   },
   // 离开准备页时撤销尚未完成的识别计时。
-  resetReady() { clearTimeout(this.teamReview); for (const timer of (this.readyTimers || new Map()).values()) clearTimeout(timer); this.readyTimers = new Map(); this.recognized.clear(); this.ready.clear(); if (this.glassReady) { this.glassReady.destroy(); this.glassReady = null; } },
+  resetReady() { this.teamSeats=null;this.teamPhotos=null;clearTimeout(this.teamReview); for (const timer of (this.readyTimers || new Map()).values()) clearTimeout(timer); this.readyTimers = new Map(); this.recognized.clear(); this.ready.clear(); if (this.glassReady) { this.glassReady.destroy(); this.glassReady = null; } },
 
   // 再来一局仍可返回；返回结算，不经由配置或选科。
   back() {
@@ -2739,6 +2769,7 @@ const Lobby = {
     this.render();
   },
   home() {
+    this.teamSeats=null;this.teamPhotos=null;
     GameAudio.track('lobby');
     this.mode = QUIZ_MODE;
     this.page = 'home';
@@ -2760,11 +2791,11 @@ const Lobby = {
   updateReady() {
     this.screen.querySelectorAll('[data-action="ready"]').forEach(button => {
       const i = Number(button.dataset.index);
-      const state = this.ready.has(i) ? 'locked' : this.recognized.has(i) ? 'recognizing' : 'waiting';
-      const label = {waiting:'等待入场',recognizing:'举手确认中',locked:'已准备'}[state];
+      const state = this.teamSeats?.[i]?.away ? 'away' : this.ready.has(i) ? 'locked' : this.recognized.has(i) ? 'recognizing' : 'waiting';
+      const label = {away:'暂离',waiting:'等待入场',recognizing:'举手确认中',locked:'已准备'}[state];
       button.dataset.state = state;
       button.setReadyGesture?.(state);
-      button.querySelector('[data-ready-state]').textContent = {waiting:'请入场',recognizing:'保持举手',locked:'已准备'}[state];
+      button.querySelector('[data-ready-state]').textContent = {away:'暂离',waiting:'请入场',recognizing:'保持举手',locked:'已准备'}[state];
       button.setAttribute('aria-label',`${i+1}P ${label}`);
     });
   },
@@ -2795,11 +2826,15 @@ const Lobby = {
       else if (action === 'out') GameAudio.effect('back');
       return;
     }
-    if (this.mode === 3) clearTimeout(this.teamReview);
+    if (this.mode === 3) {
+      if(this.teamSeats?.[i]?.away)return;
+      clearTimeout(this.teamReview);
+    }
     if (!this.readyTimers) this.readyTimers = new Map();
     if (this.recognized.has(i) || this.ready.has(i)) {
       clearTimeout(this.readyTimers.get(i)); this.readyTimers.delete(i);
       GameAudio.effect('back');
+      if(this.teamPhotos&&this.mode===3)this.teamPhotos[i]=null;
       this.recognized.delete(i); this.ready.delete(i); this.updateReady(); return;
     }
     GameAudio.effect('confirm');
@@ -2809,7 +2844,7 @@ const Lobby = {
       if (this.page !== 'setup' || this.current() !== 'ready' || !this.recognized.has(i)) return;
       GameAudio.effect('ready');
       this.recognized.delete(i); this.ready.add(i); this.updateReady();
-      // 四席共享一次复核，任意席位取消时都要撤销。
+      // 在场席位共享一次复核，任意席位取消时都要撤销。
       if (this.ready.size === this.config().players && (this.mode === QUIZ_MODE || this.mode === 3)) {
         const next = setTimeout(() => {
           this.readyTimers.delete(i);
@@ -2826,21 +2861,24 @@ const Lobby = {
   },
 
   warmTeamBirds() {
-    if (!this.teamAssets) {
-      this.teamAssets = BirdSequences.loadOpening(4);
-      this.teamAssets.then(()=>BirdSequences.loadPlayers(4)).then(()=>{window.teamActionsReady=true;}).catch(error=>{
+    const count=this.config().players;
+    if (!this.teamAssets || this.teamSize!==count) {
+      this.teamSize=count; window.teamActionsReady=false;
+      const current=this.teamAssets=BirdSequences.loadOpening(count);
+      this.teamAssets.then(()=>BirdSequences.loadPlayers(count)).then(()=>{if(this.teamAssets===current)window.teamActionsReady=true;}).catch(error=>{
+        if(this.teamAssets!==current)return;
         this.teamAssets=null;
         const frame=this.screen.querySelector('iframe[title="组队竞答"]');
         frame?.contentWindow?.page09Mode?.assetFailure(error);
       });
-      this.teamAssets.catch(error => { this.teamAssets=null; console.warn('组队角色预取失败',error); });
+      this.teamAssets.catch(error => { if(this.teamAssets===current)this.teamAssets=null; console.warn('组队角色预取失败',error); });
     }
     return this.teamAssets;
   },
   prepareArena() {
     // 保留准备画面，预取期间不抢焦点、不开始对局。
     const frame=document.createElement('iframe');
-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.209';
+    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.210';
     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
     frame.tabIndex=-1;
     this.screen.appendChild(frame);
@@ -2852,11 +2890,12 @@ const Lobby = {
     if(!team.dataset.ready)return;
     team.dataset.sent='1';
     this.warmTeamBirds().then(()=>{
-      if(team.isConnected&&this.page==='team')team.contentWindow.postMessage({type:'team-start',grade:Lobby.config().grade,voice:Lobby.config().voice !== false},location.origin);
-    }).catch(()=>{if(team.isConnected){this.home();console.error('组队角色加载失败，请重新进入');}});
+      if(team.isConnected&&this.page==='team')team.contentWindow.postMessage({type:'team-start',grade:Lobby.config().grade,teamPlayerCount:Lobby.config().players,
+        teamMap:this.teamSeats.map(({seat,team,id})=>({seat,team,id:id===null?'key:'+seat:'device:'+id})),voice:Lobby.config().voice !== false},location.origin);
+    }).catch(()=>{if(team.isConnected)team.contentWindow.page09Mode?.assetFailure(Error('组队角色加载失败'));});
   },
   startTeam() {
-    if (this.mode !== 3 || this.page !== 'setup' || this.current() !== 'ready' || this.ready.size !== 4) return;
+    if (this.mode !== 3 || this.page !== 'setup' || this.current() !== 'ready' || this.ready.size !== this.config().players) return;
     this.page='team'; this.teamStartAt=performance.now();
     const team=this.screen.querySelector('iframe[title="组队竞答"]');
     if(team)this.launchArena(team);else this.prepareArena();
@@ -2908,7 +2947,11 @@ const Lobby = {
       if (event.repeat) return;
       if (action === 'back') this.back();
       else if (action === 'confirm' && this.mode === 3) {
-        for(let i=0;i<4;i++) if(!this.recognized.has(i)&&!this.ready.has(i)) this.prepare(i);
+        for(let i=0;i<this.config().players;i++) {
+          if(this.recognized.has(i)||this.ready.has(i)||this.teamSeats?.[i]?.away)continue;
+          this.prepare(i);
+          if(this.config().players===2)break;
+        }
       } else if (action === 'confirm') {
         const next = Array.from({length:this.config().players},(_,i)=>i).find(i => { const s = this.glassReady?.engine.slots[i]; return !s || (s.bound === null && s.state !== 'locked'); });
         if (next !== undefined) this.prepare(next);

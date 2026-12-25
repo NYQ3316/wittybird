@@ -73,7 +73,7 @@ test('嵌入页资源就绪后握手、入场绘制并进入首题', async () =>
   vm.runInContext("'use strict';"+app,ctx);
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(posts[0].data.type,'team-ready');assert.equal(posts[0].origin,'https://example.test');
-  listeners.message[0]({origin:'https://example.test',source:parent,data:{type:'team-start',grade:3,voice:false}});
+  listeners.message[0]({origin:'https://example.test',source:parent,data:{type:'team-start',grade:3,teamPlayerCount:4,teamMap:[0,1,2,3].map(seat=>({seat,team:seat<2?'red':'blue',id:String(seat)})),voice:false}});
   assert.equal(ctx.page09Mode.state.phase,'entry');
   assert.ok(frames.length);frames.shift()(0);assert.equal(ctx.page09Mode.state.phase,'entry');
   frames.shift()(10000);assert.equal(ctx.page09Mode.state.phase,'slide');assert.equal(ctx.page09Mode.state.n,1);
@@ -316,7 +316,7 @@ test('双举翼仅在按钮可用后响应，取消、失焦、持续举手不�
  const on=(name,cb)=>{listeners[name]=cb};
  const buttons=[0,1].map(()=>({style:{setProperty(){}},dataset:{},prepend(){},focus(){this.onfocus?.()}}));
  const controls={querySelectorAll:()=>buttons,querySelector:()=>({})};
- const ctx=new Proxy({},{get:(obj,k)=>obj[k]??(()=>{})});
+ const ctx=new Proxy({measureText:()=>({width:100})},{get:(obj,k)=>obj[k]??(()=>{})});
  const canvas={isConnected:true,width:1920,height:1080,getContext:()=>ctx};
  const document={hidden:false,addEventListener:on,createElement:()=>({...canvas}),getElementById:()=>controls};
  class Image{set src(v){this.width=this.height=64;queueMicrotask(()=>this.onload())}cloneNode(){return {}}}
@@ -813,5 +813,195 @@ test('两种总榜按真实尾帧校对四席可见身高和脚底，动作切�
    assert.ok(q.scale<=1 && Math.abs(quiz.visible*q.scale-182)<1e-6);
    assert.equal(q.foot,quiz.foot);
   }
+ }
+});
+
+{
+const question = (id, correct, wrong = ['wrong-a', 'wrong-b', 'wrong-c', 'wrong-d']) => ({
+  id,
+  grade: 1,
+  stem: `Question ${id}`,
+  correct,
+  wrong,
+});
+
+const fourCorrect = ['correct-a', 'correct-b', 'correct-c', 'correct-d'];
+const fourWrong = ['wrong-a', 'wrong-b', 'wrong-c', 'wrong-d'];
+const rng = () => 0;
+
+function start(bank, count = 2) {
+  const game = rules.create(bank, 1, rng, count);
+  assert.ok(rules.prepare(game));
+  return game;
+}
+
+test('create prepares one red and one blue seat', () => {
+  const game = rules.create([question('q1', fourCorrect)], 1, rng, 2);
+
+  assert.equal(game.players.length, 2);
+  assert.equal(game.teams.length, 2);
+  assert.equal(game.hp.length, 2);
+  assert.deepEqual([...game.hp], [3, 3]);
+  assert.ok(rules.prepare(game));
+  assert.equal(game.round.options.length, 2);
+  assert.equal(game.round.options.filter(Boolean).length, 2);
+});
+
+test('three hits eliminate a player without rescue', () => {
+  const game = start([question('q1', ['correct-a'], fourWrong)]);
+  const answers = [false, true];
+
+  for (let round = 1; round <= 3; round++) {
+    answers.forEach((correct, i) => {
+      rules.press(game, i, 100);
+      const option = game.round.options[i];
+      game.round.options[i] = { ...option, correct };
+    });
+    rules.settle(game);
+    if (round < 3) rules.prepare(game);
+  }
+
+  assert.equal(game.hp[0], 0);
+  assert.equal('pending' in game.teams[0],false);
+});
+
+test('the tenth round is decisive', () => {
+  const bank = Array.from({ length: 10 }, (_, i) => question(`q${i}`, fourCorrect));
+  const game = rules.create(bank, 1, rng, 2);
+
+  for (let i = 0; i < 9; i++) {
+    assert.ok(rules.prepare(game));
+    rules.settle(game);
+  }
+
+  assert.ok(rules.prepare(game));
+  assert.equal(game.round.n, 10);
+  assert.equal(game.round.decisive, true);
+});
+
+test('simultaneous team triggers cancel', () => {
+  const game = start([question('q1', fourCorrect)]);
+  game.teams.forEach(team => { team.energy = 4; });
+
+  game.round.options.forEach((option, i) => {
+    game.round.options[i] = { ...option, correct: true };
+    rules.press(game, i, 100);
+  });
+
+  const result = rules.settle(game);
+  assert.equal(result.clash, true);
+  assert.deepEqual([...result.fired], [true, true]);
+  assert.deepEqual(Array.from(game.teams,team => team.energy), [0, 0]);
+});
+
+test('five stored energy triggers and consumes a strike', () => {
+  const game = start([question('q1', fourCorrect)]);
+  game.teams[0].energy = 4;
+
+  rules.press(game, 0, 100);
+  game.round.options[0] = { ...game.round.options[0], correct: true };
+
+  const result = rules.settle(game);
+  assert.equal(result.fired[0], true);
+  assert.equal(game.teams[0].energy, 0);
+  assert.equal(game.hp[1], 2);
+});
+
+test('a single team can attack the opposing side', () => {
+  const game = start([question('q1', fourCorrect)]);
+  game.teams[0].energy = 4;
+
+  rules.press(game, 0, 100);
+  game.round.options[0] = { ...game.round.options[0], correct: true };
+
+  const result = rules.settle(game);
+  assert.equal(result.clash, false);
+  assert.equal(result.target, 1);
+  assert.equal(game.hp[1], 2);
+});
+
+test('rejects repeated input', () => {
+  const game = start([question('q1', fourCorrect)]);
+
+  assert.equal(rules.press(game, 0, 100), true);
+  assert.equal(rules.press(game, 0, 200), false);
+});
+
+test('rejects an invalid seat', () => {
+  const game = start([question('q1', fourCorrect)]);
+
+  assert.equal(rules.press(game, -1, 100), false);
+  assert.equal(rules.press(game, 2, 100), false);
+});
+
+test('deduplicates answer text across correct and wrong choices', () => {
+  const game = start([
+    question('q1', [' same ', 'yes'], ['same', ' no ', 'no']),
+  ]);
+
+  assert.equal(game.round.options.length, 2);
+  assert.equal(game.round.options.filter(option => option?.text === 'same').length, 0);
+  assert.equal(game.round.allOptions.filter(option => option?.text === 'no').length, 1);
+});
+
+test('does not count a round when no question is available', () => {
+  const game = rules.create([], 1, rng, 2);
+
+  assert.equal(rules.prepare(game), null);
+  assert.equal(game.n, 0);
+});
+
+test('defaults to four players', () => {
+  const game = rules.create([question('q1', fourCorrect)], 1, rng);
+
+  assert.equal(game.players.length, 4);
+  assert.equal(game.hp.length, 4);
+});
+test('双人决胜同时漏答归零，双方平局且不复活',()=>{
+ const game=rules.create([question('both',fourCorrect,[])],1,rng,2);
+ game.n=9;game.hp=[1,1];rules.prepare(game);
+ const result=rules.settle(game);
+ assert.equal(result.result,'draw');
+ assert.deepEqual([...result.nextRescues],[null,null]);
+ assert.equal(rules.prepare(game),null);
+});
+}
+
+test('双人首席撞齐不缩短另一席作答时间，语音期继续开放',()=>{
+ const fn=source.match(/function deadline\(round=r\)\{[\s\S]*?\n\}/)[0];
+ const ctx={voiceWaiting:false,voiceDonePending:false,readMs:7000,IMPACT_MS:33};
+ vm.runInNewContext(fn,ctx);
+ const round={options:[{correct:true},{correct:false}],inputs:[100,null],impacts:[{},null]};
+ assert.equal(ctx.deadline(round),7000);
+ ctx.voiceWaiting=true;
+ assert.equal(ctx.deadline(round),Infinity);
+});
+test('双人同题撞错和拳击叠加，已归零时不再成为目标',()=>{
+ for(const hp of [1,2,3]){
+  const g=rules.create([{grade:1,stem:'同题',correct:['甲'],wrong:['乙']}],1,()=>0,2);
+  g.hp[0]=hp;g.teams[1].energy=4;
+  const r=rules.prepare(g);
+  r.options=[{correct:false},{correct:true}];
+  rules.press(g,0,200);rules.press(g,1,100);
+  const result=rules.settle(g);
+  assert.equal(result.target,hp===1?null:0);
+  assert.equal(g.hp[0],Math.max(0,hp-2));
+  assert.equal(rules.settle(g),null);
+ }
+});
+
+test('正式题库每个年级学科均能供双人四种答案组合',()=>{
+ const bank=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../04_配置/游戏配置/question-bank.json'),'utf8')).questions;
+ const groups=new Map();
+ for(const q of bank){
+  const key=q.grade+'-'+q.subject;
+  if(!groups.has(key))groups.set(key,[]);
+  if(Array.isArray(q.correct)&&Array.isArray(q.wrong)&&q.type!=='image'&&!q.stemImage&&!q.pic&&!q.optionImages&&!q.imageOnly&&
+     [...q.correct,...q.wrong].every(v=>typeof v==='string'))groups.get(key).push(q);
+ }
+ for(const [key,items] of groups){
+  assert.ok(items.length,key);
+  const game=rules.create(items,items[0].grade,Math.random,2);
+  for(const pool of game.pools)assert.ok(pool.length,key);
  }
 });

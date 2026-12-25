@@ -39,3 +39,6 @@
 @keyframes teamFill{to{clip-path:inset(0)}}
 @keyframes teamEmpty{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
 @media(prefers-reduced-motion:reduce){.team05 .side,.team05 .role{animation:none}}
+
+.team05 .seat:not([data-state=away]) .away,.team05 [data-state=away] .wing{display:none}
+.team05 .away{width:130px;height:219px;object-fit:contain;object-position:center bottom}

@@ -47,7 +47,7 @@ const LakeLobby = (() => {
           <span class="campus-body">${layer('arch-'+arch,'campus-back rest')}${layer('arch-gold','campus-back on')}
           ${review ? `<span class="campus-bird rest campus-review-art">${bird('待机','') }<span class="campus-review-paper idle">${mark('idle')}</span></span><span class="campus-bird on campus-review-art">${bird('选中','')}<span class="campus-review-paper focused"><span class="campus-review-number"><span>—</span></span>${mark('focused')}</span></span>` : bird('待机','campus-bird rest')+bird('选中','campus-bird on')}
           ${layer('lip-idle','campus-lip rest')}${layer('lip-focus','campus-lip on')}
-          <span class="campus-people">${mode.fixedPlayers===1?'1人':mode.theme==='team'?'2 vs 2':`${mode.minPlayers ?? 2}～4人`}</span><span class="campus-label">${mode.name}</span>
+          <span class="campus-people">${mode.fixedPlayers===1?'1人':mode.theme==='team'?'2人 / 4人':`${mode.minPlayers ?? 2}～4人`}</span><span class="campus-label">${mode.name}</span>
           ${review ? `<span class="lake-review-count campus-tag" aria-label="待回顾错题数量读取中">${layer('bookmark','')}<span class="campus-tag-line"><b>—</b><small>题</small></span></span>` : ''}
           ${layer('spark-left','campus-flash')}${layer('spark-right','campus-flash right')}</span></button>`;
       }).join('')}</div></div>`;
@@ -150,6 +150,17 @@ const LakeLobby = (() => {
         if(/^\d+$/.test(t.v))t.v=buttons[i].dataset.value;
         t.x=roundCenters[i];if(value==='24')t.color=i===next?'#124FB0':'#152E4C';return true;
       });
+    } else if(page==='04' && buttons.length===2) {
+      // 复用两端的人数牌，去掉中间三人牌，文字和热区同步居中。
+      spec.images=spec.images.filter(([key,x])=>key==='campus'||x<700||x>1200);
+      for(const img of spec.images)if(img[0]!=='campus')img[1]+=img[1]<700?253:-253;
+      spec.text=spec.text.filter(t=>t.x<700||t.x>1200);
+      for(const t of spec.text)if(!t.left)t.x+=t.x<700?253:-253;
+      buttons.forEach((b,i)=>{
+        const per=Number(b.dataset.value)/2;
+        b.setAttribute('aria-label',b.dataset.value+' 人 · '+per+'v'+per);
+        spec.text.push({x:707+i*506,y:856,w:420,h:64,size:40,color:'#153C77',shadow:'0 2px 4px white',v:per+'v'+per+' · 红蓝各 '+per+' 人'});
+      });
     } else if(page==='04' && value==='2') {
       const shifts=[18,37,18]; for(const img of spec.images) if(img[0]!=='campus') {const i=img[1]<700?0:img[1]<1200?1:2;img[1]+=shifts[i];}
       for(const t of spec.text) if(t.owner!=='玩法' && t.owner!=='页标题'){const i=t.x<700?0:t.x<1200?1:2;t.x+=shifts[i];t.color=i===0?'#124FB0':'#152E4C';}
@@ -181,12 +192,12 @@ const LakeLobby = (() => {
     }
     // 人数牌使用独立双态头像：同一状态下跨人数保持统一画布和原始角度。
     if(page==='04') {
-      const images=[]; let count=1;
+      const images=[]; let cardIndex=0;
       for(const img of spec.images) {
         if(/^face[234]_[01]_[1-4]$/.test(img[0])) continue;
         images.push(img);
         if(img[0]==='plate0'||img[0]==='plate1') {
-          count++; const focus=img[0]==='plate1', size=focus?90:72;
+          const count=Number(buttons[cardIndex++].dataset.value); const focus=img[0]==='plate1', size=focus?90:72;
           const width=focus?428:352, start=(width-count*size)/2;
           for(let i=0;i<count;i++) images.push([`player-${focus?'focus':'idle'}-${i+1}`,img[1]+start+i*size,img[2]+(focus?261:216),false]);
         }
@@ -197,7 +208,7 @@ const LakeLobby = (() => {
     for(const [name,x,y,flip] of spec.images){ const el=document.createElement('img'); el.src=`./assets/ui/lobby-v11/${name}.png?v=1.153`; el.alt=''; el.draggable=false; el.style.cssText=`position:absolute;left:${x}px;top:${y}px;${page==='03'&&value==='3'&&name==='arch'?'filter:drop-shadow(0 10px 9px #29588352);':page==='03'&&value==='3'&&name==='side3'?'filter:drop-shadow(0 6px 6px #29588330);':''}${flip?'transform:scaleX(-1);':''}`; layer.append(el); }
     for(const t of spec.text){ const el=document.createElement('span'); el.className='v11-text'; el.textContent=t.v==='{mode.name}' ? stage.dataset.modeName : t.v; el.style.cssText=`left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;font-size:${t.size}px;color:${t.color};text-shadow:${t.shadow};transform:translate(${t.left?'0':'-50%'},-50%);`; layer.append(el); }
     if(page==='02') { roundCenters.forEach((cx,i)=>{const focus=i===next,w=focus?376:304,y=focus?637.63:659.592; for(const sign of [-1,1]) {const dash=document.createElement('i'); dash.style.cssText=`position:absolute;left:${cx+sign*w*.193-w*.064}px;top:${y-1.5}px;width:${w*.128}px;height:3px;border-radius:3px;background:${focus?'#DDA543':'#94BADA'}`; layer.append(dash);}}); }
-    const xs=page==='02'?roundCenters:page==='04'?[454,960,1466]:null;
+    const xs=page==='02'?roundCenters:page==='04'?(buttons.length===2?[707,1213]:[454,960,1466]):null;
     const start=gradeStart(next);
 
     buttons.forEach((b,i)=>{b.hidden=page==='03'&&(i<start||i>=start+4); if(b.hidden)return; const idle=page==='03'&&i!==next; const x=page==='03'?gradeRows[next][i-start]:(xs[i]-200); b.style.cssText=`left:${x}px;top:${page==='03'?(idle?414:230):290}px;width:${page==='03'?(idle?260:334):400}px;height:${page==='03'?(idle?362:536):550}px`;});
