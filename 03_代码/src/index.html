@@ -1760,7 +1760,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.213',         // 组队对战方式选择
+  VERSION: '1.214',         // 错题回顾
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2056,6 +2056,13 @@ const {questions: BANK, images: BANK_IMAGES} = (() => {
     return {questions: [], images: new Map()};
   }
 })();
+// 设备宿主可在进入游戏前注入同步存档镜像、席位身份及头像接口。
+window.reviewWarning = () => Game.showReviewStorageWarning();
+window.reviewDB = () => ReviewStore.create(window.reviewStorage || localStorage);
+window.reviewPlayer = seat => {
+  const id=window.reviewSeatId?.(seat);
+  return typeof id==='string' && id.trim() ? 'device:'+id : String(seat+1);
+};
 window.reviewQuestionBank = BANK;
 window.reviewQuestionImages = BANK_IMAGES;
 
@@ -2598,7 +2605,7 @@ const Lobby = {
       if (phase === 'home') {
         try {
           const bankById = new Map(BANK.map(q => [String(q.id), q]));
-          const count = ReviewStore.create(localStorage).read().filter(r => ReviewStore.generate(r, bankById.get(r.question), () => 0)).length;
+          const count = window.reviewDB().read().filter(r => ReviewStore.generate(r, bankById.get(r.question), () => 0)).length;
           LakeLobby.setReviewCount(this.screen,count);
         } catch(error) { console.warn('错题数量读取失败',error); }
         this.screen.removeAttribute('aria-labelledby');
@@ -2694,8 +2701,10 @@ const Lobby = {
   enter() {
     if (this.mode === 0) {
       this.page = 'review';
+      window.reviewSession={verified:false,voice:CFG.QUESTION_VOICE && this.config().voice!==false};
+      window.reviewInput=event=>this.screen.querySelector('iframe[title="错题回顾"]')?.contentWindow?.reviewInput?.(event);
       this.screen.dataset.phase = 'review';
-      this.screen.innerHTML = '<iframe title="错题回顾" src="./ui/review-challenge.html?v=1.174" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+      this.screen.innerHTML = '<iframe title="错题回顾" src="./ui/review-challenge.html?v=1.214" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
       this.screen.querySelector('iframe').focus();
       return;
     }
@@ -2878,7 +2887,7 @@ const Lobby = {
   prepareArena() {
     // 保留准备画面，预取期间不抢焦点、不开始对局。
     const frame=document.createElement('iframe');
-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.212';
+    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.214';
     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
     frame.tabIndex=-1;
     this.screen.appendChild(frame);
@@ -3821,6 +3830,7 @@ const Game = {
   async start(P, mode, selectionStage = null) {
     // 本局模式在加载前固定，避免局前状态变动影响作答规则。
     this.gameMode = mode;
+    this.reviewPlayers=Array.from({length:P},(_,seat)=>window.reviewPlayer(seat));
     QuizLake.reset();
     if (mode === QUIZ_MODE) QuizLake.prepare(CFG.ROUND_CHOICES.includes(this.selRounds) ? this.selRounds : CFG.ROUNDS);
     this.answerWaitUntil = null;
@@ -4696,8 +4706,8 @@ const Game = {
     warning.textContent = '错题保存失败，请检查浏览器存储空间或权限';
   },
   applyAnswer(idx, correct) {
-    if (this.gameMode === QUIZ_MODE && !correct && this.q?.id != null) {
-      try { ReviewStore.create(localStorage).collect({player:idx+1, question:this.q.id, source:'quiz', options:[this.blocks[idx].val], outcome:'wrong'}); }
+    if ([QUIZ_MODE,2].includes(this.gameMode) && !correct && this.q?.id != null) {
+      try { window.reviewDB().collect({player:this.reviewPlayers[idx], question:this.q.id, source:this.gameMode===2?'school':'quiz', options:this.gameMode===2?this.blocks.map(b=>b.val):[this.blocks[idx].val], outcome:'wrong'}); }
       catch (error) { console.error('错题保存失败', error); this.showReviewStorageWarning(); }
     }
     const streakBefore = {n:this.combo[idx] || 0, nextSprint:this.isSprint(this.correctGot[idx] + 1)};
@@ -4807,10 +4817,10 @@ const Game = {
       this.stopQuestionVoice();
       GameAudio.effect('back');
     }
-    if (this.gameMode === QUIZ_MODE && this.q?.id != null) {
+    if ([QUIZ_MODE,2].includes(this.gameMode) && this.q?.id != null) {
       for (let i=0; i<this.P; i++) {
         if (!this.answered[i] && this.blocks[i].isCorrect) {
-          try { ReviewStore.create(localStorage).collect({player:i+1, question:this.q.id, source:'quiz', options:[this.blocks[i].val], outcome:'unanswered'}); }
+          try { window.reviewDB().collect({player:this.reviewPlayers[i], question:this.q.id, source:this.gameMode===2?'school':'quiz', options:this.gameMode===2?this.blocks.map(b=>b.val):[this.blocks[i].val], outcome:'unanswered'}); }
           catch (error) { console.error('错题保存失败', error); this.showReviewStorageWarning(); }
         }
       }

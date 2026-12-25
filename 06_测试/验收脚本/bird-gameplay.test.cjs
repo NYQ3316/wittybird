@@ -256,9 +256,9 @@ test('错题数两态同步及异常值保护',()=>{
 
 test('知识抢答只采集撞错和正确位未跳',()=>{
   const events=[], element={classList:{add(){},remove(){},toggle(){}},parentElement:{classList:{toggle(){}}},appendChild(){},style:{}};
-  const context={QUIZ_MODE:1,ReviewStore:{create:()=>({collect:e=>events.push(e)})},localStorage:{},CFG:{SCORE_RIGHT:10,SCORE_WRONG:-5,FINAL_MULT:2},$:()=>element,document:{createElement:()=>({style:{},remove(){}})},GameAssets:{question:()=>''},Wonder:{start(){},landingMs:()=>0},Sfx:{right(){},wrong(){},combo(){},stopTimerLoop(){}},Math};
+  const context={QUIZ_MODE:1,window:{reviewDB:()=>({collect:e=>events.push(e)})},CFG:{SCORE_RIGHT:10,SCORE_WRONG:-5,FINAL_MULT:2},$:()=>element,document:{createElement:()=>({style:{},remove(){}})},GameAssets:{question:()=>''},Wonder:{start(){},landingMs:()=>0},Sfx:{right(){},wrong(){},combo(){},stopTimerLoop(){}},Math};
   const methods=vm.runInNewContext(`({${method('applyAnswer')},${method('settle')}})`,context);
-  const g={...methods,P:3,state:'DROP',gameMode:1,q:{id:123},answered:[true,false,false],jumpAt:[0,0,0],blocks:[{el:element,val:'错',isCorrect:false},{el:element,val:'对',isCorrect:true},{el:element,val:'错2',isCorrect:false}],sadIdle:[false,false,false],sadIdleAt:[0,0,0],moods:['idle','idle','idle'],iconAt:[0,0,0],iconMood:['','',''],combo:[0,0,0],correctGot:[0,0,0],scores:[0,0,0],correctPos:[1],revealed:true,comboMult:()=>1,isSprint:()=>false,gameNow:()=>1000,gameTimeout(){},playerX:()=>0};
+  const g={...methods,P:3,reviewPlayers:[1,2,3],state:'DROP',gameMode:1,q:{id:123},answered:[true,false,false],jumpAt:[0,0,0],blocks:[{el:element,val:'错',isCorrect:false},{el:element,val:'对',isCorrect:true},{el:element,val:'错2',isCorrect:false}],sadIdle:[false,false,false],sadIdleAt:[0,0,0],moods:['idle','idle','idle'],iconAt:[0,0,0],iconMood:['','',''],combo:[0,0,0],correctGot:[0,0,0],scores:[0,0,0],correctPos:[1],revealed:true,comboMult:()=>1,isSprint:()=>false,gameNow:()=>1000,gameTimeout(){},playerX:()=>0};
   g.applyAnswer(0,false);g.settle();
   assert.deepEqual(events.map(e=>[e.player,e.question,e.outcome,e.options[0]]),[[1,123,'wrong','错'],[2,123,'unanswered','对']]);
 });
@@ -758,7 +758,7 @@ test('选科交接等待素材时保留结果画面，失败可返回',async()=>
   const nodes=Object.fromEntries(['ui','menu','result'].map(id=>[id,{style:{}}]));
   let resolveLoad,rejectLoad,alerts=0;
   const pending=new Promise((resolve,reject)=>{resolveLoad=resolve;rejectLoad=reject;});
-  const context={QUIZ_MODE:1,CFG:{ROUND_CHOICES:[12,24,48],ROUNDS:12},QuizLake:{reset(){},prepare(n){assert.equal(n,12)}},$:id=>nodes[id],BirdSequences:{loadOpening:()=>pending,loadPlayers:()=>Promise.resolve()},loadQuizFont:()=>Promise.resolve(),loadGameplayBackground:()=>Promise.resolve(),Wonder:{load:()=>Promise.resolve()},console:{error(){}},alert:()=>alerts++};
+  const context={QUIZ_MODE:1,window:{reviewPlayer:seat=>String(seat+1)},CFG:{ROUND_CHOICES:[12,24,48],ROUNDS:12},QuizLake:{reset(){},prepare(n){assert.equal(n,12)}},$:id=>nodes[id],BirdSequences:{loadOpening:()=>pending,loadPlayers:()=>Promise.resolve()},loadQuizFont:()=>Promise.resolve(),loadGameplayBackground:()=>Promise.resolve(),Wonder:{load:()=>Promise.resolve()},console:{error(){}},alert:()=>alerts++};
   const run=vm.runInNewContext(`({${start}}).start`,context);
   const game={state:'MENU',toMenu(){this.state='MENU';}};
   const waiting=run.call(game,2,1,{});

@@ -1,0 +1,47 @@
+#summary{background:url("选档湖畔净景.png") center/cover;position:absolute;inset:0;display:grid;place-content:center;gap:26px;--review-book:url("批改记录本.png");--review-cell:none;--review-tick:url("绿勾.png");--review-cross:url("红叉.png");--review-seal-red:url("剩余错题红章.png");--review-seal-green:url("清零绿章.png");--review-lake:url("选档湖畔净景.png");}
+#summary *{box-sizing:border-box}#summary h2{margin:0}
+#summary .record-book{position:relative;width:1194px;padding:16px 80px 56px 85px;color:#141f50;isolation:isolate}
+#summary .record-book::before{content:"";position:absolute;inset:0;z-index:-1;border:54px solid transparent;border-image:var(--review-book) 54 fill stretch;pointer-events:none}
+#summary .record-book h2{text-align:center;font-size:85px;line-height:1.15;padding-right:5px}
+.record-content{--record-width:974px;--record-cols:6;--cell-w:124px;--col-gap:36px;--record-inset:calc((var(--record-width) - var(--record-cols) * var(--cell-w) - (var(--record-cols) - 1) * var(--col-gap)) / 2);width:var(--record-width);margin-inline:auto}
+.book-tally{display:flex;align-items:baseline;gap:14px;width:100%;height:58px;margin:15px 0 15px;padding-inline-start:var(--record-inset);color:#435774;font-size:32px;line-height:1}
+.result-value{display:inline-flex;align-items:baseline;gap:8px;overflow:hidden;line-height:1.06}.result-value[data-pending]{visibility:hidden}.result-value b{display:block;color:#245e42;font-size:54px;font-variant-numeric:tabular-nums}.result-unit{font-size:28px}
+.result-stamp{position:absolute;top:27px;right:43px;width:326px;height:159px;display:grid;place-items:center;padding-bottom:5px;color:#a63729;font-size:40px;font-weight:700;line-height:1.16;white-space:nowrap;transform:rotate(-8deg);animation:stamp-in 230ms ease-out both}
+.result-stamp::before{content:"";position:absolute;inset:0;background:var(--review-seal-red) center/contain no-repeat;transform:rotate(8deg);pointer-events:none}
+.result-stamp[data-state="clear"]{color:#24644f}.result-stamp[data-state="clear"]::before{background-image:var(--review-seal-green)}
+.record-grid{position:relative;--cell-h:146px;--cell-gap:16px;display:grid;grid-template-columns:repeat(var(--record-cols),var(--cell-w));grid-auto-rows:var(--cell-h);column-gap:var(--col-gap);row-gap:var(--cell-gap);justify-content:center;width:100%;max-height:calc(2.5 * var(--cell-h) + 2 * var(--cell-gap));margin:0;padding:0;list-style:none;overflow:auto;scrollbar-gutter:stable both-edges;overscroll-behavior:contain;scrollbar-color:#ccb88b #f2e8cf;scrollbar-width:thin}
+.record-grid:focus-visible{outline:4px solid #214572;outline-offset:5px}
+.record-cell{position:relative;display:grid;place-items:center;min-width:0;background:var(--review-cell) center/100% 100% no-repeat}
+.record-number{position:absolute;left:16px;top:10px;font-size:26px;color:#3b5371;font-variant-numeric:tabular-nums}
+.record-mark{width:99px;height:94px;margin-top:9px;font-size:0;background:var(--review-tick) center/contain no-repeat;animation:mark-in 230ms ease-out both}
+.record-cell[data-mark="missed"] .record-mark{background-image:var(--review-cross)}
+.result-buttons{display:flex;justify-content:center;gap:27px}
+@keyframes mark-in{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:none}}@keyframes stamp-in{from{opacity:0;transform:rotate(-8deg) scale(1.25)}to{opacity:1;transform:rotate(-8deg)}}
+.result-value b.is-rolling{animation:count-roll 220ms ease-out both}
+#summary .record-book{padding-top:22px}
+#summary .record-grid{max-height:431px;--cell-h:156px}
+#summary .book-tally{margin:15px 0 20px;padding-left:0;font-size:38px;color:#172954}
+#result-errors{margin-left:24px;font-size:32px;color:#93422d}
+#summary button{background:#fff0bd;color:#254647;border:6px solid #de9d35;border-radius:24px;min-width:360px;height:99px}
+#summary button:hover,#summary button:focus-visible{background:#ffe096;outline:4px solid white}
+#summary #retry{background:#238763;color:white;border-color:#fbefbc}
+#summary .result-stamp{animation-delay:.45s}
+
+#summary .record-book{padding:46px 70px 42px 76px;color:#56391f;filter:drop-shadow(0 10px 6px #54402326)}
+#summary .record-book h2{font-size:78px}
+#summary .book-tally{justify-content:center;color:#674729;margin:26px 0 36px;font-size:36px}
+#summary .result-value{color:#16765a;overflow:visible}
+#summary .result-value b{color:inherit;font-size:56px}
+#summary .result-stamp{width:274px;height:134px;right:47px;top:32px;font-size:36px}
+#summary .record-grid{border-top:3px dashed #dfccaa;padding:32px 0 12px;--cell-h:158px;--cell-gap:22px;max-height:431px;scrollbar-gutter:auto}
+.record-cell{background:none;grid-template-rows:120px 38px}
+.record-cell::before{content:'';position:absolute;top:4px;left:6px;width:112px;height:112px;background:#f1e4c9;border-radius:50%;box-shadow:inset 0 3px 4px #a9814021}
+.record-number{position:static;grid-row:2;grid-column:1;color:#866441;font-size:28px}
+.record-mark{position:relative;grid-row:1;grid-column:1;margin:0;width:106px;height:106px}
+#summary .record-book:before{filter:none}
+#summary button{font-size:36px;height:90px;min-width:340px;border-width:4px;box-shadow:0 5px 0 #a7722e}
+#summary #retry{box-shadow:0 5px 0 #155f4b}
+#summary{gap:36px}
+
+#summary .record-mark,#summary .result-stamp{animation:none}
+#result-errors span{display:inline-block}

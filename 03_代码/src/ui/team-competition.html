@@ -883,10 +883,20 @@ function playClose09(round){
  const sound={perfect:'closePerfect',timeout:'closeTimeout',complete:'closeTimeout',none:'noCorrect'}[kindOf(round)];
  if(sound)hostAudio?.effect(sound);
 }
+function collectReview(i,outcome){
+ const o=r.options[i];
+ if(!parent.reviewDB||r.id==null||!o||!r.startHp[i])return;
+ try{
+  const id=g.teamMap[i].id;
+  parent.reviewDB().collect({player:id.startsWith('device:')?id:i+1,question:r.id,
+   source:'team',options:[o.text],outcome});
+ }catch(error){console.error('组队错题保存失败',error);parent.reviewWarning?.();}
+}
 function reveal(){
  if(phase!=='read'||r.closed)return;
  r.endAt=deadline();
  stopTimerAudio();stopQuestionAudio();playClose09(r);
+ r.options.forEach((o,i)=>{if(o?.correct&&r.inputs[i]===null)collectReview(i,'unanswered')});
  result=R.settle(g);change('reveal','收题');
 }
 let dropSoundPlayed=false;
@@ -905,7 +915,7 @@ function act(i){
  if(at>=deadline()){reveal();return;}
  if(R.press(g,i,at)&&window.parent!==window)window.parent.teamJumpSound?.();
 }
-function syncImpacts(){if(!r||!['read','reveal'].includes(phase))return;for(let i=0;i<X.length;i++){if(r.inputs[i]===null||answerAge(i)<0||r.impacts[i])continue;const event=R.impact(g,i);if(!event)continue;hostAudio?.effect(event.correct?'correct':'incorrect');if(event.correct)hostAudio?.effect('collect');}
+function syncImpacts(){if(!r||!['read','reveal'].includes(phase))return;for(let i=0;i<X.length;i++){if(r.inputs[i]===null||answerAge(i)<0||r.impacts[i])continue;const event=R.impact(g,i);if(!event)continue;if(!event.correct)collectReview(i,'wrong');hostAudio?.effect(event.correct?'correct':'incorrect');if(event.correct)hostAudio?.effect('collect');}
  // 朗读中实际撞齐才解除语音等待；沿用已累计的撞击时间。
  if(phase==='read'&&(voiceWaiting||voiceDonePending)&&Number.isFinite(deadline())){
    stopQuestionAudio();startReadCountdown();
