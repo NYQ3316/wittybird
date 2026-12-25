@@ -285,7 +285,7 @@ function createFlow({emit,playRound,playBoard,wait=setTimeout,clear=clearTimeout
 }
 </script>
 <script src="./award-finale.js?v=1.116"></script>
-<script src="../assets/ui/page-11/rank398/layout.js"></script>
+<script src="../assets/ui/page-11/rank398/layout.js?v=1.202"></script>
 <script id="view">
 'use strict';
 const assets=JSON.parse(document.querySelector('#assets').textContent);
@@ -739,8 +739,8 @@ function playBoardBirds(root){
   const start=performance.now();
   function tick(now){
     if(!root.isConnected)return;
-    // 每轮登场和待机各 3 秒，绘制和脚底锚点共用同一时钟。
-    const elapsed=reduce?3000:Math.max(0,now-start)%6000;
+    // 登场只播一次，3 秒后由宿主循环待机。
+    const elapsed=reduce?3000:Math.max(0,now-start);
     for(const b of birds){
       if(!b.ctx)continue;
       try{

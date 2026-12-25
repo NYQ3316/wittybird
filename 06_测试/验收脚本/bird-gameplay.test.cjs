@@ -272,6 +272,7 @@ test('结算总榜 V3.9.8 无字按钮底板与动态文字',()=>{
   for(const scores of [[60],[85,120,60,-10],[0,0],[20,20,10],[-5,-10,-15,-20],[50,50,30,10]]){
     const rows=scores.map((score,i)=>({score,id:i+1,rank:1+scores.filter(n=>n>score).length})).sort((a,b)=>b.score-a.score);
     const out=markup({rows});
+    assert.equal(out.split('--h:258px').length-1,rows.length);
     assert.equal(out.split('本局成绩字标.png').length,2);
     for(const p of rows){
       const card=out.split(`data-player="${p.id}"`)[1].split('</li>')[0];
@@ -330,8 +331,13 @@ test('总榜直接绘制本局缓存：名次不改变角色、单帧失败保�
   }
   raf(3000);for(const c of cards)assert.match(c.canvas.url,/idle\/frame_0000/);
   raf(4000);for(const [i,n] of [0,24,24,24].entries())assert.ok(cards[i].canvas.url.endsWith(`idle/frame_${String(n).padStart(4,'0')}.png`));
-  raf(6000);for(const c of cards)assert.match(c.canvas.url,/entrance\/frame_0000/);
-  raf(9000);for(const c of cards)assert.match(c.canvas.url,/idle\/frame_0000/);
+  for(const ms of [6000,9000,12000,18000]){
+    raf(ms);
+    for(const [i,id] of [2,4,1,3].entries()){
+      const n=((ms-3000)*24/1000)%[26,24,34,26][id-1];
+      assert.ok(cards[i].canvas.url.endsWith('idle/frame_'+String(n).padStart(4,'0')+'.png'));
+    }
+  }
   assert.equal(loads,398);const next=raf;root.isConnected=false;raf=null;next(4100);assert.equal(raf,null);
   Game.state='MENU';assert.equal(frame(1,0),null);
 });

@@ -18,6 +18,10 @@ function podiumPose(age,i,win,tie,frames){
  return [first,start+(frame-length)%(length-start)];
 }
 
+// PAGE-30 裁切图自带胜方放大。以各自鼓掌末帧高度为基准，整段固定比例，保留动作起伏。
+function podiumScale(i,referenceHeight){
+ return Math.min(1,[285,286,281,280][i]/referenceHeight);
+}
 function paperTime(t) {
   if (!Number.isFinite(t) || t < 1060) return 0;
   return (t - 1060) % 3000;
@@ -172,7 +176,9 @@ function draw(t){
    const idx=2*k+j,cx=x+352+(j?1:-1)*(win?149:132);
    const [key,count]=podiumPose(t-done,idx,win,tie,F);
    const [bird,dx,lift]=F[key][count];put(A.shade,cx-93,y+10+dy,186,24,alpha*.55*(1-lift/120));
-   put(bird,cx+dx-Math.floor(bird.width/2),y+21+dy-bird.height-lift,bird.width,bird.height,alpha);
+   const seq=F[key],scale=win?podiumScale(idx,seq[key.startsWith('idle')?0:seq.length-1][0].height):1;
+   const w=bird.width*scale,h=bird.height*scale;
+   put(bird,cx+dx*scale-Math.floor(w/2),y+21+dy-h-lift,w,h,alpha);
   }
 
   const q=ramp(t,score,score+310);

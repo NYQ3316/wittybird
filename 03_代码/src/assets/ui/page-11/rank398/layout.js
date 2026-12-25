@@ -455,7 +455,7 @@ const rankLayout={
   "profiles": {
     "1": {
       "height": 401,
-      "roleH": 341,
+      "roleH": 258,
       "footY": 22,
       "rankY": 103,
       "rankFont": 36,
