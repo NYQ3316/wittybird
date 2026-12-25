@@ -479,7 +479,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/stem-layout.js?v=1.181"></script>
 <script src="./ui/review-store.js?v=1"></script>
 <script src="./assets/ui/lobby-v11/assembly.js?v=1.156"></script>
-<script src="./ui/lake-lobby.js?v=1.210"></script>
+<script src="./ui/lake-lobby.js?v=1.213"></script>
 <link rel="stylesheet" href="./ui/team-ready.css?v=1.210">
 <script src="./ui/a2.js?v=1.185"></script>
 <script src="./ui/team-ready.js?v=1.210"></script>
@@ -1760,7 +1760,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.212',         // 组队与知识抢答共用暂停菜单
+  VERSION: '1.213',         // 组队对战方式选择
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2492,7 +2492,7 @@ const LOBBY_MODES = [
   { name: '错题回顾', steps: [], fixedPlayers: 1, theme: 'review' },
   { name: '知识抢答', steps: ['rounds','grade','players','ready'], minPlayers: 2, theme: 'quiz' },
   { name: '升学挑战', steps: ['grade','ready'], fixedPlayers: 1, theme: 'school' },
-  { name: '组队竞答', steps: ['players','grade','ready'], defaultPlayers: 4, theme: 'team' }
+  { name: '组队竞答', steps: ['players','grade','ready'], defaultPlayers: 2, theme: 'team' }
 ];
 const QUIZ_MODE = 1;
 // 首发仅提供后三个入口，模式索引及原玩法实现保持不变。
@@ -2572,7 +2572,7 @@ const Lobby = {
       case 'target': return HEIGHT_TARGETS.map(([n,label]) => [n,label,`${n} 级`]);
       case 'rounds': return CFG.ROUND_CHOICES.map(n => [n,`${n} 题`,'']);
       case 'grade': return LOBBY_GRADES.map(g => [g,`${g} 年级`,'']);
-      case 'players': return m.theme==='team' ? [[2,'2 人 · 1v1',''],[4,'4 人 · 2v2','']] : Array.from({length:5-m.minPlayers},(_,i) => {
+      case 'players': return m.theme==='team' ? [[2,'1对1',''],[4,'2对2','']] : Array.from({length:5-m.minPlayers},(_,i) => {
         const n = m.minPlayers+i; return [n,`${n} 人`,''];
       });
       default: return [];

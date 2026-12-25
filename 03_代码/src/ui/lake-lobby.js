@@ -134,6 +134,7 @@ const LakeLobby = (() => {
     const base=LobbyAssemblyV11.layout[page][layoutKey], layer=stage.querySelector('.v11-art'); if(!base) return;
     // V2.0 对照只给出三个示例状态，其他状态暂保留原装配。
     const spec=JSON.parse(JSON.stringify(base));
+    const teamCenters=[705,1215];
     const roundCenters=buttons.map((_,i)=>960+(i-(buttons.length-1)/2)*408);
     if(page==='02') {
       // 从原四档装配中只取可选题册，文字、装饰和热区共用新中心。
@@ -151,15 +152,25 @@ const LakeLobby = (() => {
         t.x=roundCenters[i];if(value==='24')t.color=i===next?'#124FB0':'#152E4C';return true;
       });
     } else if(page==='04' && buttons.length===2) {
-      // 复用两端的人数牌，去掉中间三人牌，文字和热区同步居中。
-      spec.images=spec.images.filter(([key,x])=>key==='campus'||x<700||x>1200);
-      for(const img of spec.images)if(img[0]!=='campus')img[1]+=img[1]<700?253:-253;
-      spec.text=spec.text.filter(t=>t.x<700||t.x>1200);
-      for(const t of spec.text)if(!t.left)t.x+=t.x<700?253:-253;
-      buttons.forEach((b,i)=>{
-        const per=Number(b.dataset.value)/2;
-        b.setAttribute('aria-label',b.dataset.value+' 人 · '+per+'v'+per);
-        spec.text.push({x:707+i*506,y:856,w:420,h:64,size:40,color:'#153C77',shadow:'0 2px 4px white',v:per+'v'+per+' · 红蓝各 '+per+' 人'});
+      // PAGE-04 组队对战选择 V1.0，图标已合成双方头像、阵营和闪电。
+      spec.images=spec.images.filter(([key])=>key==='campus');
+      spec.text=spec.text.filter(t=>t.left);
+      const title=spec.text.find(t=>t.owner==='页标题');
+      title.v='选择对战方式';
+      stage.querySelector('.v11-options').setAttribute('aria-label',title.v);
+      buttons.forEach((button,i)=>{
+        const focus=i===next, per=Number(button.dataset.value)/2;
+        const x=teamCenters[i]-(focus?214:176), y=771-(focus?446:366);
+        const label=per+'对'+per;
+        button.setAttribute('aria-label',label);
+        spec.images.push([focus?'plate1':'plate0',x,y,false],
+          ['team-'+per+'-'+(focus?'focus':'idle'),x,y+(focus?226:186),false]);
+        const centers=focus?[115,214,313]:[95,176,257];
+        centers.forEach((cx,j)=>{
+          const size=j===1?(focus?64:53):(focus?148:122);
+          spec.text.push({v:label[j],x:x+cx,y:y+(focus?144:118),w:size,h:size*1.3,size,
+            color:focus?'#215db0':'#42678a',shadow:'none'});
+        });
       });
     } else if(page==='04' && value==='2') {
       const shifts=[18,37,18]; for(const img of spec.images) if(img[0]!=='campus') {const i=img[1]<700?0:img[1]<1200?1:2;img[1]+=shifts[i];}
@@ -191,7 +202,7 @@ const LakeLobby = (() => {
       }
     }
     // 人数牌使用独立双态头像：同一状态下跨人数保持统一画布和原始角度。
-    if(page==='04') {
+    if(page==='04' && buttons.length!==2) {
       const images=[]; let cardIndex=0;
       for(const img of spec.images) {
         if(/^face[234]_[01]_[1-4]$/.test(img[0])) continue;
@@ -208,7 +219,7 @@ const LakeLobby = (() => {
     for(const [name,x,y,flip] of spec.images){ const el=document.createElement('img'); el.src=`./assets/ui/lobby-v11/${name}.png?v=1.153`; el.alt=''; el.draggable=false; el.style.cssText=`position:absolute;left:${x}px;top:${y}px;${page==='03'&&value==='3'&&name==='arch'?'filter:drop-shadow(0 10px 9px #29588352);':page==='03'&&value==='3'&&name==='side3'?'filter:drop-shadow(0 6px 6px #29588330);':''}${flip?'transform:scaleX(-1);':''}`; layer.append(el); }
     for(const t of spec.text){ const el=document.createElement('span'); el.className='v11-text'; el.textContent=t.v==='{mode.name}' ? stage.dataset.modeName : t.v; el.style.cssText=`left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;font-size:${t.size}px;color:${t.color};text-shadow:${t.shadow};transform:translate(${t.left?'0':'-50%'},-50%);`; layer.append(el); }
     if(page==='02') { roundCenters.forEach((cx,i)=>{const focus=i===next,w=focus?376:304,y=focus?637.63:659.592; for(const sign of [-1,1]) {const dash=document.createElement('i'); dash.style.cssText=`position:absolute;left:${cx+sign*w*.193-w*.064}px;top:${y-1.5}px;width:${w*.128}px;height:3px;border-radius:3px;background:${focus?'#DDA543':'#94BADA'}`; layer.append(dash);}}); }
-    const xs=page==='02'?roundCenters:page==='04'?(buttons.length===2?[707,1213]:[454,960,1466]):null;
+    const xs=page==='02'?roundCenters:page==='04'?(buttons.length===2?teamCenters:[454,960,1466]):null;
     const start=gradeStart(next);
 
     buttons.forEach((b,i)=>{b.hidden=page==='03'&&(i<start||i>=start+4); if(b.hidden)return; const idle=page==='03'&&i!==next; const x=page==='03'?gradeRows[next][i-start]:(xs[i]-200); b.style.cssText=`left:${x}px;top:${page==='03'?(idle?414:230):290}px;width:${page==='03'?(idle?260:334):400}px;height:${page==='03'?(idle?362:536):550}px`;});

@@ -1062,12 +1062,12 @@ test('知识抢答仅列出2至4人，组队竞答只允许两人或四人',()=>
   const api=vm.runInNewContext(`${modes}\n({modes:LOBBY_MODES,options:({${method('options')}}).options})`);
   const quiz={mode:1,current:()=> 'players'};
   assert.deepEqual(Array.from(api.options.call(quiz),x=>x[0]),[2,3,4]);
-  assert.equal(api.modes[3].name,'组队竞答');assert.equal(api.modes[3].defaultPlayers,4);
-  assert.deepEqual(Array.from(api.options.call({...quiz,mode:3}),x=>x[0]),[2,4]);
+  assert.equal(api.modes[3].name,'组队竞答');assert.equal(api.modes[3].defaultPlayers,2);
+  assert.deepEqual(Array.from(api.options.call({...quiz,mode:3}),x=>x.slice(0,2).join(':')),['2:1对1','4:2对2']);
   assert.deepEqual([...api.modes[3].steps],['players','grade','ready']);
   assert.equal(api.modes[0].name,'错题回顾');assert.equal(api.modes[2].fixedPlayers,1);
   const defaults=vm.runInNewContext(source.match(/configs: LOBBY_MODES\.map\([^\n]+/)[0].replace(/^configs: /,'').replace(/,$/,''),{LOBBY_MODES:api.modes});
-  assert.deepEqual(Array.from(defaults,x=>x.players),[1,2,1,4]);
+  assert.deepEqual(Array.from(defaults,x=>x.players),[1,2,1,2]);
   const lobby=fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/lake-lobby.js'),'utf8');
   assert.match(lobby,/组队竞答<span class="lake-ready-title-subtitle">/);assert.doesNotMatch(lobby,/合伙竞答/);
 });
