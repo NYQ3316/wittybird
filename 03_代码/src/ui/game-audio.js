@@ -50,7 +50,7 @@ window.GameAudio = (() => {
     if (mode === name) { if (music && music.paused && !paused && !music.ended) play(music); return; }
     generation++; clearFades('music'); if (music) { if (paused || music.paused) { music.pause(); music.currentTime = 0; } else fadeOut(music); }
     mode = name; const el = music = new Audio(root + tracks[name]);
-    el.loop = name === 'lobby' || name === 'quiz'; el.volume = musicVolume(name);
+    el.loop = name === 'lobby' || name === 'quiz' || name === 'result'; el.volume = musicVolume(name);
     const ticket = generation;
     const entryFallback = () => { if (ticket === generation && mode === 'entry') track('quiz'); };
     if (name === 'entry') { el.addEventListener('ended', entryFallback, {once:true}); el.addEventListener('error', entryFallback, {once:true}); }

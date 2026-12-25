@@ -1,6 +1,15 @@
 // PAGE-30 V2.3: only a completed match can mount the podium.
 window.TeamPodium = (() => {
 const raw=window.TeamPodiumAssets;
+function podiumFrame(age, length) {
+  if (!Number.isFinite(age) || !Number.isFinite(length) || length <= 0) return 0;
+  return Math.floor(Math.max(0, age) * 24 / 1000) % Math.floor(length);
+}
+
+function paperTime(t) {
+  if (!Number.isFinite(t) || t < 1060) return 0;
+  return (t - 1060) % 3000;
+}
 function buildResult(g){
  if(!['red','blue','draw'].includes(g?.result)) return null;
  const scores={red:(g.players[0].correct+g.players[1].correct)*10,blue:(g.players[2].correct+g.players[3].correct)*10};
@@ -102,7 +111,7 @@ async function mount(g,canvas,send){
    if(k.startsWith('Arrow'))select(k==='ArrowLeft'?0:1);else activate(chosen);
  });
  select(1,false);
-const duration=()=>mode===2?2200:4000;
+
 function put(im,x,y,w=im.width,h=im.height,alpha=1){if(alpha<=0)return;ctx.globalAlpha=clamp(alpha);ctx.drawImage(im,x,y,w,h);ctx.globalAlpha=1}
 function centered(im,x,y,s,a){const w=im.width*s,h=im.height*s;put(im,x-w/2,y-h/2,w,h,a)}
 // 预先固定每张彩纸的运动参数，拖动进度或重播时，同一时刻的构图一致。
@@ -112,7 +121,8 @@ const paper=(()=>{
  return Array.from({length:156},(_,i)=>({side:i%2?1:-1,delay:rand()*105,travel:175+rand()*365,height:205+rand()*238,peak:.44+rand()*.27,fall:1.1+rand()*.83,drift:rand()*30+7,phase:rand()*6.28,spin:rand()*9+4,w:6+rand()*6,h:11+rand()*13,color:colors[Math.floor(rand()*colors.length)],front:i%5===0}));
 })();
 function scatter(t,front){
- if(mode===2||t<1060||t>=3820)return;
+ if(mode===2||t<1060)return;
+ t=1060+paperTime(t);
  const middle=mode===0?556:1364;
  for(const p of paper){
   if(p.front!==front)continue;
@@ -145,9 +155,7 @@ function draw(t){
   put(A.shade,x-19,798,742,74,alpha*up);put(A['plate'+mode+k],x,y+dy,704,win?322:233,alpha);
   for(let j=0;j<2;j++){
    const idx=2*k+j,cx=x+352+(j?1:-1)*(win?149:132),seq=F[(win?'entrance':tie?'idle':'applause')+idx];
-   const age=Math.max(0,t-done),period=duration()-done-90;
-   // 待机在收尾前回到第 0 帧，避免角色在定格时重影。
-   const count=!tie?Math.min(71,Math.floor(age*.024)):Math.round(Math.min(1,age/period)*seq.length)%seq.length;
+   const count=podiumFrame(t-done,seq.length);
    const [bird,dx,lift]=seq[count];put(A.shade,cx-93,y+10+dy,186,24,alpha*.55*(1-lift/120));
    put(bird,cx+dx-Math.floor(bird.width/2),y+21+dy-bird.height-lift,bird.width,bird.height,alpha);
   }
@@ -175,14 +183,18 @@ function draw(t){
   if(a===1&&!enabled){enabled=true;select(1)}
  }
  const start=performance.now();
+ let lastFrame=0;
  function tick(now){
-  if(sent)return;
-  const ms=Math.min(duration(),now-start);
-  podiumAudio(ms);draw(ms);
-  if(ms<duration())requestAnimationFrame(tick);
+  if(sent||!canvas.isConnected)return;
+  const ms=Math.max(0,now-start),frame=Math.floor(ms*24/1000);
+  if(!enabled||frame!==lastFrame){
+   lastFrame=frame;
+   podiumAudio(ms);
+   draw(ms);
+  }
+  requestAnimationFrame(tick);
  }
  draw(0);requestAnimationFrame(tick);
- window.addEventListener('resize',()=>draw(Math.min(duration(),performance.now()-start)));
 }
 window.page30Pose={holdMs:1000,setBothHandsUp(){}};
 return {buildResult,mount,warm,warmFrames};

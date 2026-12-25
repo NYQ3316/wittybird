@@ -317,7 +317,7 @@ test('双举翼仅在按钮可用后响应，取消、失焦、持续举手不�
  const buttons=[0,1].map(()=>({style:{setProperty(){}},dataset:{},prepend(){},focus(){this.onfocus?.()}}));
  const controls={querySelectorAll:()=>buttons,querySelector:()=>({})};
  const ctx=new Proxy({},{get:(obj,k)=>obj[k]??(()=>{})});
- const canvas={width:1920,height:1080,getContext:()=>ctx};
+ const canvas={isConnected:true,width:1920,height:1080,getContext:()=>ctx};
  const document={hidden:false,addEventListener:on,createElement:()=>({...canvas}),getElementById:()=>controls};
  class Image{set src(v){this.width=this.height=64;queueMicrotask(()=>this.onload())}cloneNode(){return {}}}
  const window={addEventListener:on};
@@ -703,4 +703,34 @@ test('拳击失落跨题保留，未答、队友答对和本人答错均不解�
  ctx.r.options[i].correct=true;rules.press(g,i,50);assert.equal(action(),'sad-idle');
  rules.impact(g,i);assert.equal(action(),'idle');
  assert.equal(p.punchedRound,0);
+});
+
+const helperSource = podium.slice(
+  podium.indexOf('function podiumFrame'),
+  podium.indexOf('function buildResult')
+);
+const helpers = vm.runInNewContext(`${helperSource}\n({ podiumFrame, paperTime })`);
+
+test('podiumFrame advances only at 24fps frame boundaries and loops at length', () => {
+  assert.equal(helpers.podiumFrame(0, 72), 0);
+  assert.equal(helpers.podiumFrame(41, 72), 0);
+  assert.equal(helpers.podiumFrame(42, 72), 1);
+  assert.equal(helpers.podiumFrame(2999, 72), 71);
+  assert.equal(helpers.podiumFrame(3000, 72), 0);
+});
+
+test('podiumFrame wraps correctly for different idle lengths', () => {
+  assert.equal(helpers.podiumFrame(1000, 24), 0);
+  assert.equal(helpers.podiumFrame(1042, 24), 1);
+  assert.equal(helpers.podiumFrame(2000, 48), 0);
+  assert.equal(helpers.podiumFrame(1000, 48), 24);
+});
+
+test('paperTime starts at 1060ms and repeats every 3000ms', () => {
+  assert.equal(helpers.paperTime(0), 0);
+  assert.equal(helpers.paperTime(1059), 0);
+  assert.equal(helpers.paperTime(1060), 0);
+  assert.equal(helpers.paperTime(4059), 2999);
+  assert.equal(helpers.paperTime(4060), 0);
+  assert.equal(helpers.paperTime(7061), 1);
 });

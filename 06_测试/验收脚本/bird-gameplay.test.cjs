@@ -317,7 +317,7 @@ test('总榜直接绘制本局缓存：名次不改变角色、单帧失败保�
   const context={parent,window:{},performance:{now:()=>0},console:{warn(){}},reduce:false,requestAnimationFrame:fn=>raf=fn,
     document:{createElement:()=>({style:{},setAttribute(){},getContext(){return {drawImage:(img,...args)=>{this.url=img.url;this.drawArgs=args;}};}})}};
   const frame=parent.quizBoardFrame;
-  parent.quizBoardFrame=(id,t)=>{if(id===4&&t===0)return null;if(id===1&&t===42)throw Error('missing');return frame(id,t);};
+  parent.quizBoardFrame=(id,t)=>{if(id===4&&t===0&&!cards[1].canvas)return null;if(id===1&&t===42)throw Error('missing');return frame(id,t);};
   vm.runInNewContext(play+';playBoardBirds',context)(root);
   assert.ok(!cards[1].canvas);assert.match(cards[0].canvas.url,/pipi-sequences\/entrance\/frame_0000/);
   raf(42);assert.match(cards[2].canvas.url,/naonao-sequences\/entrance\/frame_0000/);
@@ -330,6 +330,8 @@ test('总榜直接绘制本局缓存：名次不改变角色、单帧失败保�
   }
   raf(3000);for(const c of cards)assert.match(c.canvas.url,/idle\/frame_0000/);
   raf(4000);for(const [i,n] of [0,24,24,24].entries())assert.ok(cards[i].canvas.url.endsWith(`idle/frame_${String(n).padStart(4,'0')}.png`));
+  raf(6000);for(const c of cards)assert.match(c.canvas.url,/entrance\/frame_0000/);
+  raf(9000);for(const c of cards)assert.match(c.canvas.url,/idle\/frame_0000/);
   assert.equal(loads,398);const next=raf;root.isConnected=false;raf=null;next(4100);assert.equal(raf,null);
   Game.state='MENU';assert.equal(frame(1,0),null);
 });
