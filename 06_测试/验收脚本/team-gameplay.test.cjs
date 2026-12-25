@@ -1005,3 +1005,27 @@ test('正式题库每个年级学科均能供双人四种答案组合',()=>{
   for(const pool of game.pools)assert.ok(pool.length,key);
  }
 });
+
+test('1v1 开场在拳套进入角色高度前闪开，压扁与回收过程均不重叠',()=>{
+ const ctx={clamp:x=>Math.min(1,Math.max(0,x)),mix:(a,b,t)=>a+(b-a)*t,
+   step30:(ms,start,span)=>Math.min(1,Math.max(0,(ms-start)/span)),gloveScale:e=>.75+.75*e/5};
+ for(const name of ['opening53','impact54','trialPose53']){
+  const begin=source.indexOf('function '+name+'(');
+  vm.runInNewContext(source.slice(begin,source.indexOf('\n}',begin)+2),ctx);
+ }
+ for(const moving of [true,false]){
+  for(let ms=3920;ms<=5140;ms++){
+   const {birds,arms}=ctx.opening53(ms,moving,2);
+   arms.forEach((arm,k)=>{
+    if(arm.local<380||arm.local>=1440)return;
+    const i=1-k,b=birds[i],x=[495,1425][i]+b.dx;
+    const pose=ctx.trialPose53(k,arm,moving);
+    if(80+pose.dy+pose.gh<675-b.dy)return;
+    const edge=pose.from+pose.dx+pose.gw*(k?88/173:-105/209);
+    assert.ok((k?x-edge:edge-x)>124,'落拳重叠 '+ms+'ms 席位 '+i);
+   });
+  }
+  assert.ok(ctx.opening53(5400,moving,2).birds.every(b=>b.dx===0&&b.dy===0));
+ }
+ assert.deepEqual(Array.from(ctx.opening53(4500,true,4).birds,b=>b.dx),[-80,68,-68,80]);
+});

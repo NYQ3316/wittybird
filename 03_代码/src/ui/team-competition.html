@@ -1842,14 +1842,17 @@ function draw(){
  mark52(state);
 }
 // 开场仅采样表现时钟，不能改变题库、席位、生命或对局能量。
-function opening53(ms,animate=true){
+function opening53(ms,animate=true,count=4){
  const t=Math.max(0,Math.min(ms,5400));
  const s=x=>{x=clamp(x);return animate?x*x*(3-2*x):Number(x>=.5)};
  const peak=(u,a,b)=>{const m=(a+b)/2;return s((u-a)/(m-a))*(1-s((u-m)/(b-m)))};
- const birds=[-80,68,-68,80].map((v,i)=>{
-  const u=t-3540-160*Number(i<2),start=550+20*(i%2);
-  const dx=v*(s((u-start)/(700-start))-s((u-1180)/360));
-  const dy=animate?[36,22,30,46][i]*(peak(u,start,700)+.68*peak(u,1180,1540)):0;
+ // 双人站在原落点附近，向船内侧闪避。右侧先落拳，左侧晚 160ms。
+ const duel=count===2;
+ const birds=(duel?[248,-248]:[-80,68,-68,80]).map((v,i)=>{
+  const u=t-3540-160*Number(i<count/2);
+  const start=duel?400:550+20*(i%2), end=duel?565:700;
+  const dx=v*(s((u-start)/(end-start))-s((u-1180)/360));
+  const dy=animate?[36,22,30,46][i]*(peak(u,start,end)+.68*peak(u,1180,1540)):0;
   return {dx,dy};
  });
  const arms=[0,1].map(k=>{
@@ -1921,7 +1924,7 @@ function entryPose09(i, ms, animate = true) {
   return { frame, glyph, scale };
 }
 function drawOpening53(ms){
- const {birds,arms}=opening53(ms,moving);
+ const {birds,arms}=opening53(ms,moving,X.length);
  const hits=arms.map((a,k)=>impact54(a.local-740,k,moving));
  const sx=hits[0].sx+hits[1].sx,sy=hits[0].sy+hits[1].sy,zoom=1+2*Math.max(Math.abs(sx)/1920,Math.abs(sy)/1080);
  c.save();c.translate(960+sx,540+sy);c.scale(zoom,zoom);c.translate(-960,-540);
@@ -1942,7 +1945,7 @@ function drawOpening53(ms){
  // 复用局内撞击光，限定在两鸟中间，底边由船舷自然遮挡。
  arms.forEach((a,k)=>burst30(a.local,null,{k,tx:a.tx}));
  // R61 沿用局内待机的缩放和脚底锚点，12fps 帧号取宿主 24fps 对应帧中点。
- birds.slice(0,X.length).forEach(({dx,dy},i)=>{
+ birds.forEach(({dx,dy},i)=>{
   const {frame,glyph,scale}=entryPose09(i,ms,moving);
   const pose=frame===null?null:window.parent.teamBirdPose?.(i,'idle',(frame+.5)*1000/24);
   const size=pose?.size??birdSize[i],top=(pose?.y??992.4-size/2)-size/2-dy;
