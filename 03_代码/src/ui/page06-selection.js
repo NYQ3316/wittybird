@@ -36,6 +36,7 @@ window.Page06Selection = class {
       this.positions.forEach((position,i)=>{const d=Math.abs(position-x);if(d<distance){distance=d;nearest=i;}});
       if (nearest >= 0) this.jump(nearest);
     };
+    this.guideTile = root.querySelector('.p06-title-select');
     this.stage = root.querySelector('.p06-stage'); this.title = root.querySelector('.p06-title');
     const image = (parent,src)=>{const el=document.createElement('img');el.className='p06-sprite';el.draggable=false;el.alt='';el.src=src;parent.append(el);return el;};
     const asset = name=>'assets/ui/page-06/'+name+'.png?v=1.148';
@@ -111,6 +112,17 @@ window.Page06Selection = class {
     const art = el.querySelector && el.querySelector('.p06-box-art');
     if (art) art.style.transform=`scale(${w/222})`;
   }
+  // 跟随标题砖的实际动画进度，30% 顶起，62% 回位。掉帧不追播。
+  syncGuideHit() {
+    if (document.hidden || this.stage.dataset.guide !== 'true') return;
+    const animation = this.guideTile?.getAnimations?.().find(item => item.animationName === 'p06-guide-hit');
+    if (!animation || animation.playState !== 'running') return;
+    const {progress,currentIteration} = animation.effect.getComputedTiming();
+    if (progress == null || progress < .30 || progress >= .62 || currentIteration == null) return;
+    if (this.lastGuideHit === currentIteration) return;
+    this.lastGuideHit = currentIteration;
+    window.GameAudio?.effect('brick');
+  }
   paint(now) {
     const elapsed=Math.max(0,now-this.startAt);if(this.phase==='playing')this.advance(elapsed);
     const windows=this.positions.map((_,i)=>this.phase==='playing'&&!this.confirming&&!this.picks[i]&&!this.jumps[i]?this.target(i,now+174):null);
@@ -121,5 +133,5 @@ window.Page06Selection = class {
     this.stage.dataset.guide=String(this.phase==='playing'&&!this.picks.some(p=>p&&p.source==='manual'));
   }
   // 宿主帧循环驱动；阅读结束后只交接一次。
-  tick(now) {this.resolve(now);this.paint(now);if(this.phase==='result'&&now>=this.ending.at+2000){this.phase='finished';this.done(this.picks.map(p=>p.subject));}}
+  tick(now) {this.resolve(now);if(this.phase==='playing'&&!this.pickOrder.length)this.syncGuideHit();this.paint(now);if(this.phase==='result'&&now>=this.ending.at+2000){this.phase='finished';this.done(this.picks.map(p=>p.subject));}}
 };

@@ -1024,3 +1024,59 @@ test('调试底栏与正式底栏底部及高度一致',()=>{
   const css=source.match(/#stage\.quiz-active #bottomBar\{height:(\d+)px/);const deck=debug.match(/ctx\.drawImage\(deck,385,(\d+),510,(\d+)\)/);
   assert.ok(css&&deck);assert.equal(Number(deck[2]),Number(css[1]));assert.equal(Number(deck[1])+Number(deck[2]),720);
 });
+
+test("syncGuideHit plays once per guide-hit animation iteration", () => {
+  const context = {window:{},document:{hidden:false}};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
+  const game = Object.create(context.window.Page06Selection.prototype);
+  let progress = 0.29;
+  let iteration = 0;
+  let plays = 0;
+  game.stage = { dataset: { guide: "true" } };
+  game.guideTile = {
+    getAnimations: () => [{
+      playState: "running", animationName: "p06-guide-hit",
+      effect: { getComputedTiming: () => ({ progress, currentIteration: iteration }) }
+    }]
+  };
+  context.window.GameAudio = { effect: (name) => { assert.equal(name, "brick"); plays++; } };
+  context.document.hidden = false;
+
+  game.syncGuideHit();
+  assert.equal(plays, 0);
+  progress = 0.30;
+  game.syncGuideHit();
+  game.syncGuideHit();
+  assert.equal(plays, 1, "repeated frames in one hit window play once");
+
+  iteration = 1;
+  game.syncGuideHit();
+  assert.equal(plays, 2, "the next iteration plays once");
+  game.syncGuideHit();
+  assert.equal(plays, 2);
+});
+
+test("syncGuideHit ignores hidden, inactive, and missing animations", () => {
+  const context = {window:{},document:{hidden:false}};
+  vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
+  const game = Object.create(context.window.Page06Selection.prototype);
+  let plays = 0;
+  game.stage = { dataset: { guide: "true" } };
+  game.guideTile = {
+    getAnimations: () => [{
+      playState: "running", animationName: "p06-guide-hit",
+      effect: { getComputedTiming: () => ({ progress: 0.4, currentIteration: 0 }) }
+    }]
+  };
+  context.window.GameAudio = { effect: () => { plays++; } };
+
+  context.document.hidden = true;
+  game.syncGuideHit();
+  context.document.hidden = false;
+  game.stage.dataset.guide = "false";
+  game.syncGuideHit();
+  game.stage.dataset.guide = "true";
+  game.guideTile.getAnimations = () => [];
+  game.syncGuideHit();
+  assert.equal(plays, 0);
+});
