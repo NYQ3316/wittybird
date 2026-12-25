@@ -1,0 +1,59 @@
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 24a1860b2fe288c264e9d0992a4d6b7bfcda0cff..52d35bf92d9f8703554e3a951e804b7813a0b07a 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -392,7 +392,7 @@ body.touch.portrait #rotateHint{display:flex}
+ #pauseMenu button:focus{outline:none;border-color:#df9a32;background:#fff0bf}
+ </style>
+ <link rel="stylesheet" href="./assets/fonts/core.css">
+-<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.192">
++<link rel="stylesheet" href="./ui/lake-lobby.css?v=1.194">
+ </head>
+ <body>
+ <!-- 答题期间的秒表走时声使用公共音效。
+@@ -1759,7 +1759,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.193',         // 玩法大厅共用 R9 校园底图
++  VERSION: '1.194',         // R9 登录提示双层背光和呼吸动效
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -2839,7 +2839,7 @@ const Lobby = {
+   prepareArena() {
+     // 保留准备画面，预取期间不抢焦点、不开始对局。
+     const frame=document.createElement('iframe');
+-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.191';
++    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.194';
+     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
+     frame.tabIndex=-1;
+     this.screen.appendChild(frame);
+diff --git "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css" "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+index ac9c50daaf928cd04c70d40b1f562aac7f6f134c..45019f3f9dfdb0be9a3067e87581557545d27b68 100644
+--- "a/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
++++ "b/03_\344\273\243\347\240\201/src/ui/lake-lobby.css"
+@@ -255,3 +255,23 @@
+ .v11-team-slot[data-state='locked'] .v11-team-status{left:calc(50% + 22px)}
+ .v11-guide,.p05-guide{opacity:.96;filter:drop-shadow(0 1px 1.4px #12374a66)}
+ .p05-copy{padding-bottom:.112em}.p05-heading{justify-content:flex-start}
++
++/* Animate only the start prompt, keeping its input target stationary. */
++.lake-start span{isolation:isolate;text-shadow:0 1px 3px #fffbe6,0 0 9px #fff9cead}
++.lake-start span::before {
++  content:"";position:absolute;inset:-195% -40%;z-index:-1;pointer-events:none;
++  background:radial-gradient(ellipse 43% 34%,#fff 12%,#fffef2 45%,#fff9cd00 100%),
++    radial-gradient(ellipse closest-side,#fffadb 20%,#ffec84bf 53%,#fff8bb00 100%);opacity:.86;
++}
++@keyframes campusHintBreath {
++  0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.92}
++  50%{transform:translate(-50%,-50%) scale(1.042);opacity:1}
++}
++@keyframes campusHintGlow {
++  0%,100%{opacity:.64;transform:scale(.88)}
++  50%{opacity:1;transform:scale(1.12)}
++}
++@media (prefers-reduced-motion:no-preference) {
++  .lake-start span{animation:campusHintBreath 2.8s ease-in-out infinite}
++  .lake-start span::before{animation:campusHintGlow 2.8s ease-in-out infinite}
++}

@@ -255,3 +255,23 @@
 .v11-team-slot[data-state='locked'] .v11-team-status{left:calc(50% + 22px)}
 .v11-guide,.p05-guide{opacity:.96;filter:drop-shadow(0 1px 1.4px #12374a66)}
 .p05-copy{padding-bottom:.112em}.p05-heading{justify-content:flex-start}
+
+/* Animate only the start prompt, keeping its input target stationary. */
+.lake-start span{isolation:isolate;text-shadow:0 1px 3px #fffbe6,0 0 9px #fff9cead}
+.lake-start span::before {
+  content:"";position:absolute;inset:-195% -40%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 43% 34%,#fff 12%,#fffef2 45%,#fff9cd00 100%),
+    radial-gradient(ellipse closest-side,#fffadb 20%,#ffec84bf 53%,#fff8bb00 100%);opacity:.86;
+}
+@keyframes campusHintBreath {
+  0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.92}
+  50%{transform:translate(-50%,-50%) scale(1.042);opacity:1}
+}
+@keyframes campusHintGlow {
+  0%,100%{opacity:.64;transform:scale(.88)}
+  50%{opacity:1;transform:scale(1.12)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .lake-start span{animation:campusHintBreath 2.8s ease-in-out infinite}
+  .lake-start span::before{animation:campusHintGlow 2.8s ease-in-out infinite}
+}
