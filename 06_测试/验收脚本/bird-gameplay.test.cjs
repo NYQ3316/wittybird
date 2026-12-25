@@ -840,7 +840,7 @@ test('知识抢答个人落地与三秒阅读并行，未答不等待',()=>{
     g.state='DROP';g.answered[0]=false;g.answered[1]=true;g.jumpAt[1]=9999;g.settle();assert.equal(g.fallEnd,13000);
   }
 });
-test('PAGE-07 四角色胜利下落按毫秒计时，30/60Hz 均在一帧内接地和切换待机',async()=>{
+test('PAGE-07 / PAGE-09 四角色答对下落匹配素材接地帧，30/60Hz 均在一帧内接地和切换待机',async()=>{
   const block=source.slice(source.indexOf('const Wonder = (() => {'),source.indexOf('\n/* ============================================================\n   游戏主对象'));
   class Image { set src(url){ this.url=url; queueMicrotask(()=>this.onload()); } }
   const birds=vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/bird-sequences.js'),'utf8')+';BirdSequences',{Image,setTimeout,clearTimeout});
@@ -848,7 +848,9 @@ test('PAGE-07 四角色胜利下落按毫秒计时，30/60Hz 均在一帧内接�
   const api=vm.runInNewContext(block+';Wonder',{ $:()=>({getContext:()=>({})}),CFG:{W:1280,H:720},BirdSequences:birds });
   const fall=2800-api.impactMs-1000;
   const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} ≠ ${b}`);
-  for(const [i,[hold,land]] of [[80,880],[120,900],[55,850],[100,920]].entries()){
+  const team=vm.runInNewContext('const window={};'+source.slice(source.indexOf('window.teamBirdPose='),source.indexOf('/* 成绩卡按玩家 ID'))+';window.teamBirdPose',{BirdSequences:birds,Wonder:api});
+  for(const [i,[release,contact]] of [[2,20],[3,11],[1,13],[2,11]].entries()){
+    const hold=release*1000/24, land=contact*1000/24;
     const pose=ms=>api.birdPose(414,api.impactMs,fall+ms,true,i);
     const frameAt=ms=>{
       const {action,elapsed}=pose(ms);
@@ -861,7 +863,15 @@ test('PAGE-07 四角色胜利下落按毫秒计时，30/60Hz 均在一帧内接�
       assert.equal(frameAt(ms),`frame_${String(n).padStart(4,'0')}.png`);
     }
     assert.equal(frameAt(0),'frame_0000.png');
-    assert.equal(frameAt(land),['frame_0021.png','frame_0021.png','frame_0020.png','frame_0022.png'][i]);
+    assert.equal(frameAt(land+.001),'frame_'+String(contact).padStart(4,'0')+'.png');
+    for(const n of [0,release,contact-1,contact,23]){
+      const age=(n+.5)*1000/24;
+      const a=team(i,'idle',0,fall+age,true);
+      const b=api.birdPose(407,0,fall+age,true,i);
+      near(a.y+a.size/2,b.bottom*1.5);
+      assert.equal(a.action,'success-down');
+      if(n>=contact)near(a.dx,0);
+    }
     assert.equal(frameAt(999.999),'frame_0023.png');
     assert.equal(frameAt(1000),'frame_0000.png');
     const start=pose(0).bottom, end=birds.grounded(i,'success-down');
@@ -870,7 +880,7 @@ test('PAGE-07 四角色胜利下落按毫秒计时，30/60Hz 均在一帧内接�
       const p=pose(ms), t=Math.max(0,(ms-hold)/(land-hold));
       assert.equal(p.action,'success-down');
       near(p.elapsed,ms);
-      near(p.bottom,start+(end-start)*t*t*(2-t));
+      near(p.bottom,start+(end-start)*t*t*(2.5-1.5*t));
     }
     for(const ms of [land,land+1,999.999]){
       const p=pose(ms);
