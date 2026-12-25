@@ -2028,7 +2028,7 @@ function loop(now){
    }
    else if(phase==='fold37'&&t>=out37)next();
    else if(phase==='slide'&&t>=spans.slide){
-    change('read','可以撞箱');playQuestionAudio(r.id,startReadCountdown);
+    hostAudio?.ensureQuiz?.();change('read','可以撞箱');playQuestionAudio(r.id,startReadCountdown);
    }else if(phase==='read'&&t>=deadline())reveal();
    else if(phase==='reveal'&&t>=revealSpan()){
     gapAudio09(-1,0,result);

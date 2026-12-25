@@ -3,9 +3,9 @@
 window.GameAudio = (() => {
   const root = 'assets/shared/audio/';
   const tracks = {lobby:'B01.ogg', entry:'B02-Entry.ogg', quiz:'B03-Quiz-Bed-Loop.ogg?v=1.166', result:'B04-Celebration.ogg'};
-  const sounds = {move:'S01-Move.ogg', confirm:'S02-Confirm.ogg', back:'S03-Back.ogg', ready:'S04-Ready.ogg', timeup:'S05-TimeUp.ogg', champion:'S06-Champion.ogg', score:'S07-Score.ogg', correct:'S08-Correct.ogg', incorrect:'S09-Incorrect.ogg', miss:'S10-Miss.ogg', cancelEnergy:'S11-CancelEnergy.ogg', collect:'S12-Collect.ogg', glove:'S14-Glove.ogg', revive:'S15-Revive.ogg', noCorrect:'page07-v16-S19-Answer-Timeout.ogg', closeTimeout:'page07-v16-S17-No-Correct-Answer.ogg', closePerfect:'page07-v16-S18-Perfect-Answer.ogg', countdown:'S20-Countdown-3s.ogg', brick:'S21-Duang.ogg'};
+  const sounds = {move:'S01-Move.ogg', confirm:'S02-Confirm.ogg', back:'S03-Back.ogg', ready:'S04-Ready.ogg', timeup:'S05-TimeUp.ogg', champion:'S06-Champion.ogg', score:'S07-Score.ogg?v=1.195', correct:'S08-Correct.ogg?v=1.195', incorrect:'S09-Incorrect.ogg', miss:'S10-Miss.ogg', cancelEnergy:'S11-CancelEnergy.ogg', collect:'S12-Collect.ogg', glove:'S14-Glove.ogg', revive:'S15-Revive.ogg', noCorrect:'page07-v16-S19-Answer-Timeout.ogg?v=1.195', closeTimeout:'page07-v16-S17-No-Correct-Answer.ogg?v=1.195', closePerfect:'page07-v16-S18-Perfect-Answer.ogg?v=1.195', countdown:'S20-Countdown-3s.ogg?v=1.195', brick:'S21-Duang.ogg'};
   let music = null, mode = null, paused = false, generation = 0, flow = null, flowUsers = 0, voiceActive = false;
-  function musicVolume(name) { return (name === 'quiz' ? .12 : .22) * (voiceActive ? .35 : 1); }
+  function musicVolume(name) { return (name === 'quiz' ? .85 : .22) * (voiceActive ? .35 : 1); }
   function voice(on) { voiceActive = !!on; if (music && mode) music.volume = musicVolume(mode); }
   const active = new Set(), fading = new Map(), flowElements = new WeakSet();
   function fadeOut(el) {
@@ -41,6 +41,10 @@ window.GameAudio = (() => {
   }
   // 提前结束时彻底移除音效，避免暂停恢复时重新播放。
   function stopEffect(el) { if (!el) return; active.delete(el); el.pause(); try { el.currentTime = 0; } catch (_) {} }
+  // 读题时补启铺底，不重置正在播放的循环，也不抢占大厅或结算音乐。
+  function ensureQuiz() {
+    if (!paused && (mode === 'entry' || mode === 'quiz')) track('quiz');
+  }
   function track(name) {
     if (!tracks[name]) return;
     if (mode === name) { if (music && music.paused && !paused && !music.ended) play(music); return; }
@@ -74,5 +78,5 @@ window.GameAudio = (() => {
     if (flow) play(flow); for (const el of active) play(el);
   }
   function leave() { discardEffects(); clearFades(); paused = false; voice(false); }
-  return {effect, stopEffect, track, stop, pause, resume, leave, beginFlow, endFlow, voice};
+  return {effect, stopEffect, track, ensureQuiz, stop, pause, resume, leave, beginFlow, endFlow, voice};
 })();
