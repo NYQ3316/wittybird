@@ -14,6 +14,7 @@
 #podium .action{border:none;box-shadow:none;cursor:pointer;margin:0}
 #podium[hidden],#cue09[hidden],#floatPause[hidden]{display:none!important}
 #veil{z-index:4}
+#stage.paused12 :is(#cue09,#floatPause){visibility:hidden!important}
 </style><style>@font-face{font-family:"WittyBird Game Sans Extended";font-weight:700;src:url('../assets/fonts/wittybird-sans-700.woff2')}</style><script src="./team-sky.js?v=1.182"></script><script src="./stem-layout.js?v=1.174"></script><script src="./team-podium-assets.js?v=1.175"></script><script src="./a2.js?v=1.185"></script><script src="./award-confetti.js?v=1.204"></script><script src="./team-podium.js?v=1.210"></script></head><body><main>
 <div id="stage" class="stage"><div class="screen"><canvas id="canvas" width="1920" height="1080" aria-label="四席组队竞答舞台"></canvas><div id="cue09" hidden></div>
 <div id="podium" hidden>
@@ -171,7 +172,7 @@ const moving=!(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 const stemCache=new WeakMap();
 const bank=window.parent!==window && Array.isArray(window.parent.reviewQuestionBank) ? window.parent.reviewQuestionBank.filter(q=>Array.isArray(q.correct)&&Array.isArray(q.wrong)&&q.type!=='image'&&!q.stemImage&&!q.pic&&!q.optionImages&&!q.imageOnly&&[...q.correct,...q.wrong].every(v=>typeof v==='string')) : JSON.parse($('bank').textContent);$('bank').remove();
 const hostAudio=window.parent.GameAudio;
-let timerAudio=null, countdown09=null, timerWasPlaying=false, questionVoice=null, voiceWasPlaying=false, voiceWaiting=false, voiceDonePending=false, voiceTimeout=null, voiceFinish=null;
+let timerAudio=null, voiceDue=0, voiceRemaining=null, countdown09=null, timerWasPlaying=false, questionVoice=null, voiceWasPlaying=false, voiceWaiting=false, voiceDonePending=false, voiceTimeout=null, voiceFinish=null;
 function stopQuestionAudio(){voiceWaiting=false;voiceDonePending=false;voiceFinish=null;clearTimeout(voiceTimeout);voiceTimeout=null;if(questionVoice){const old=questionVoice;questionVoice=null;old.pause();old.removeAttribute('src');old.load();}hostAudio?.voice?.(false);voiceWasPlaying=false;}
 function playQuestionAudio(id,done=()=>{}){
  if(window.parent===window||!voiceOn){done();return;}
@@ -179,11 +180,11 @@ function playQuestionAudio(id,done=()=>{}){
  const file=window.parent.questionVoiceFile?.(id)||'fallback-answer.ogg';
  const audio=questionVoice=new Audio('../assets/shared/audio/questions/'+file);let fallback=file==='fallback-answer.ogg',finished=false;
  const finish=()=>{if(finished||questionVoice!==audio)return;finished=true;clearTimeout(voiceTimeout);voiceTimeout=null;voiceWaiting=false;hostAudio?.voice?.(false);if(!audio.paused)audio.pause();done();};
- const start=()=>{if(questionVoice!==audio||paused)return;try{const p=audio.play();if(p?.catch)p.catch(finish);}catch(_){finish();}};
+ const start=()=>{if(questionVoice!==audio||paused)return;try{const p=audio.play();if(p?.catch)p.catch(()=>{if(!paused)finish();});}catch(_){finish();}};
  audio.addEventListener('playing',()=>{if(questionVoice===audio){clearTimeout(voiceTimeout);voiceTimeout=null;hostAudio?.voice?.(true);}});
  audio.addEventListener('ended',finish);
  audio.addEventListener('error',()=>{if(questionVoice!==audio||finished)return;if(!fallback){fallback=true;audio.src='../assets/shared/audio/questions/fallback-answer.ogg';if(paused)voiceWasPlaying=true;else start();}else finish();});
- voiceFinish=finish;voiceTimeout=setTimeout(finish,8000);start();
+ voiceFinish=finish;voiceDue=performance.now()+8000;voiceTimeout=setTimeout(finish,8000);start();
 }
 function startTimerAudio(decisive=false){if(window.parent===window)return;timerAudio=new Audio('../assets/shared/audio/timer-loop.mp3');timerAudio.loop=true;timerAudio.volume=decisive?1:.75;const p=timerAudio.play();if(p?.catch)p.catch(()=>{});}
 function syncCountdown09(){
@@ -875,9 +876,23 @@ function present(i,here){
  return true;
 }
 function togglePause(){if(paused&&absent.size)return;if(!['entry','alarm37','fold37','slide','read','reveal','gap','final'].includes(phase))return;
- paused=!paused;if(paused){timerWasPlaying=!!timerAudio&&!timerAudio.paused;if(timerWasPlaying)timerAudio.pause();voiceWasPlaying=!!questionVoice&&!questionVoice.paused;if(voiceWasPlaying)questionVoice.pause();hostAudio?.pause();hostAudio?.effect('back',true);
+ paused=!paused;
+ $('stage').classList.toggle('paused12',paused);
+ // Repaint synchronously: the previous canvas can contain both text and image answers.
+ if(paused){
+  c.clearRect(0,0,1920,1080);
+  draw();
+  voiceRemaining=voiceTimeout===null?null:Math.max(0,voiceDue-performance.now());
+  clearTimeout(voiceTimeout);voiceTimeout=null;
+  timerWasPlaying=!!timerAudio&&!timerAudio.paused;if(timerWasPlaying)timerAudio.pause();voiceWasPlaying=!!questionVoice&&!questionVoice.paused;if(voiceWasPlaying)questionVoice.pause();hostAudio?.pause();hostAudio?.effect('back',true);
   window.parent.teamPausePanel?.(window,true,absent.size>0);
- }else {if(timerWasPlaying&&timerAudio){const p=timerAudio.play();if(p?.catch)p.catch(()=>{});}timerWasPlaying=false;if(voiceWasPlaying&&questionVoice){const audio=questionVoice,finish=voiceFinish;try{const p=audio.play();if(p?.catch)p.catch(()=>{if(questionVoice===audio)finish?.();});}catch(_){if(questionVoice===audio)finish?.();}}voiceWasPlaying=false;hostAudio?.resume();hostAudio?.effect('confirm');last=performance.now();if(voiceDonePending)startReadCountdown();window.parent.teamPausePanel?.(window,false);}}
+ }else {
+  if(voiceRemaining!==null&&voiceWaiting&&voiceFinish){
+   voiceDue=performance.now()+voiceRemaining;voiceTimeout=setTimeout(voiceFinish,voiceRemaining);
+  }
+  voiceRemaining=null;
+  draw();
+  if(timerWasPlaying&&timerAudio){const p=timerAudio.play();if(p?.catch)p.catch(()=>{});}timerWasPlaying=false;if(voiceWasPlaying&&questionVoice){const audio=questionVoice,finish=voiceFinish;try{const p=audio.play();if(p?.catch)p.catch(()=>{if(!paused&&questionVoice===audio)finish?.();});}catch(_){if(!paused&&questionVoice===audio)finish?.();}}voiceWasPlaying=false;hostAudio?.resume();hostAudio?.effect('confirm');last=performance.now();if(voiceDonePending)startReadCountdown();window.parent.teamPausePanel?.(window,false);}}
 
 function playClose09(round){
  const sound={perfect:'closePerfect',timeout:'closeTimeout',complete:'closeTimeout',none:'noCorrect'}[kindOf(round)];
@@ -1739,9 +1754,9 @@ function drawBird(i,hp){
 
  if(moving&&fall>=0&&fall<465){const squash=Math.sin(Math.PI*clamp(fall/290));c.translate(x,924);c.scale(1+.13*squash,1-.21*squash);c.translate(-x,-924);if(fall<100)c.filter='brightness(1.4)';}
  if(moving&&b.action==='sad-idle'&&hit>=0&&hit<750)bounce31(hit,x);
- if(moving)painter.seat(poseList,i,false);
+ if(!paused&&moving)painter.seat(poseList,i,false);
  c.drawImage(b.image||fxPics[b.key]||A.birds[i],x-b.size/2,b.y-b.size/2,b.size,b.size);
- if(moving)painter.seat(poseList,i,true);c.restore();}
+ if(!paused&&moving)painter.seat(poseList,i,true);c.restore();}
  if(moving&&d.from)punchSpark(i,hit>=0&&hit<510?hit:fall);
 
 }
@@ -1977,8 +1992,8 @@ function drawStage50(clean=0){if(!A)return;if(density!==(window.devicePixelRatio
  const [sx,sy]=phase==='gap'?impactShake(t,result):[0,0],zoom=1+2*Math.max(Math.abs(sx)/1920,Math.abs(sy)/1080);
  c.save();if(zoom>1){c.translate(960+sx,540+sy);c.scale(zoom,zoom);c.translate(-960,-540);}
  if(clean<1)drawSkyStage();const live=!!g;const published=['read','reveal','gap','final','report'].includes(phase)&&r;
- if(clean<1)drawQuestionBoard();
- const title35=()=>{ round38();text(`${grade} 年级${published?' · '+(subjects[r.subject]??r.subject):''}`,1267,33,32,'#152e4c');};if(clean<1&&phase!=='reveal')title35();
+ if(!paused&&clean<1)drawQuestionBoard();
+ const title35=()=>{ round38();text(`${grade} 年级${published?' · '+(subjects[r.subject]??r.subject):''}`,1267,33,32,'#152e4c');};if(!paused&&clean<1&&phase!=='reveal')title35();
  const prev=phase==='reveal', hp=visibleLife();
  const collecting=phase==='read'||prev, base=prev?result.charged.map((v,k)=>v-result.gains[k]):live?picks(g):[0,0];
  const charge=collecting?chargeVisual(base,r.options,r.inputs,prev?closeAt()+t:t,closeAt(),prev):null;
@@ -1990,12 +2005,12 @@ function drawStage50(clean=0){if(!A)return;if(density!==(window.devicePixelRatio
  if(clean>0){c.save();c.globalAlpha=clean;paintSky(c,skyClock.time(t),A.sky52);c.restore();}
  // 已撞对的纸与碎木先画，不遮挡本人角色及前景特效。
  const released=i=>r.options[i]?.correct&&answerAge(i)>=0||hp[i]===0&&r.options[i]&&!r.options[i].correct&&answerAge(i)>=1400;
- if(collecting)for(let i=0;i<X.length;i++)if(released(i))drawCrate(i);
+ if(!paused&&collecting)for(let i=0;i<X.length;i++)if(released(i))drawCrate(i);
  poseList=lanes09(hp);for(const v of poseList){if(window.parent.teamBirdPose)teamPose(v,hp[v.i]);else v.b.y-=lift09(v.i,hp[v.i]);}
- if(moving){c.save();c.beginPath();c.rect(0,phase==='reveal'?334:301,1920,623);c.rect(850,742,220,182);c.clip('evenodd');painter.background(poseList);c.restore();}
+ if(!paused&&moving){c.save();c.beginPath();c.rect(0,phase==='reveal'?334:301,1920,623);c.rect(850,742,220,182);c.clip('evenodd');painter.background(poseList);c.restore();}
  for(let i=0;i<X.length;i++)drawBird(i,hp[i]);
  // 双人传送特效独立裁切，船舷、头像及生命槽在特效之后合成。
- if(charge&&X.length===2){
+ if(!paused&&charge&&X.length===2){
   c.save();
   try{c.beginPath();c.rect(0,0,1920,924);c.clip();chargeFx(charge);}
   finally{c.restore();}
@@ -2004,7 +2019,7 @@ function drawStage50(clean=0){if(!A)return;if(density!==(window.devicePixelRatio
 
  for(let i=0;i<X.length;i++){
   life22(i,hp[i]);
-  if(!live||!r)continue;
+  if(paused||!live||!r)continue;
   const {age,from,kind}=damageCue(i);
   if(X.length===4&&hp[i]===0&&(r.startHp[i]===0||!from||age>=(kind==='撞错'?1780:kind==='拳击'?685:385)))rescue(i);
   if(moving&&phase==='slide'&&r.revived.includes(i)&&t<145)merge28(i,2,1410,ease(clamp(t/145)));
@@ -2021,8 +2036,9 @@ function drawStage50(clean=0){if(!A)return;if(density!==(window.devicePixelRatio
 
 
 
- if(collecting)for(let i=0;i<X.length;i++)if(!released(i))drawCrate(i);
- if(charge&&X.length!==2)chargeFx(charge);
+ if(!paused&&collecting)for(let i=0;i<X.length;i++)if(!released(i))drawCrate(i);
+ if(!paused&&charge&&X.length!==2)chargeFx(charge);
+ if(paused){c.restore();return;}
  if(phase==='reveal')title35();
  if(clean<1&&g&&!['report','final'].includes(phase)){c.save();c.globalAlpha=1-clean;for(const v of poseList)drawPersonal(v);c.restore();}
  drawClose();if(stage37())alarm37();

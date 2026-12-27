@@ -1,0 +1,199 @@
+.p12 {
+  position: absolute;
+  width: 1920px;
+  height: 1080px;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  font-family: "WittyBird Game Sans Extended", sans-serif;
+}
+
+.p12 *,
+.p12 *::before,
+.p12 *::after {
+  box-sizing: border-box;
+}
+
+.p12::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #0b244b9e;
+}
+
+.p12.small12 {
+  transform: scale(0.6666666667);
+  transform-origin: 0 0;
+}
+
+.p12 .p12-panel {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  z-index: 1;
+  isolation: isolate;
+  background: url("../assets/ui/page-12/暂停面板·标准.png") 566px 277px / 788px 569px no-repeat;
+}
+
+.p12.team12 .p12-panel {
+  background-image: url("../assets/ui/page-12/暂停面板·带提示.png");
+  background-position: 566px 251px;
+  background-size: 788px 620px;
+}
+
+.p12 .p12-panel::before {
+  content: "";
+  position: absolute;
+  left: 821px;
+  top: 355px;
+  z-index: -1;
+  width: 33px;
+  height: 43px;
+  background: url("../assets/ui/page-12/暂停标记.png") center / contain no-repeat;
+}
+
+.p12.team12 .p12-panel::before {
+  top: 329px;
+}
+
+.p12 .p12-panel h2 {
+  position: absolute;
+  left: 0;
+  top: 346.5px;
+  padding-left: 55.5px;
+  width: 100%;
+  height: 60px;
+  margin: 0;
+  color: #fff;
+  font-size: 51px;
+  font-weight: 900;
+  letter-spacing: 4.5px;
+  line-height: 60px;
+  text-align: center;
+  text-shadow: 0 3px 0 #20477955;
+}
+
+.p12.team12 .p12-panel h2 {
+  top: 321px;
+}
+
+.p12-hint {
+  display: none;
+}
+
+.p12.team12 .p12-hint {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 440.25px;
+  width: 100%;
+  color: #47678b;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+}
+
+.p12 .p12-panel button {
+  appearance: none;
+  border-radius: 0;
+  overflow: visible;
+  position: absolute;
+  left: 705px;
+  width: 510px;
+  height: 99px;
+  padding: 0 0 0 58.5px;
+  border: 0;
+  outline: 0;
+  isolation: isolate;
+  background: transparent;
+  color: #355579;
+  cursor: pointer;
+  font: 900 39px/1 "WittyBird Game Sans Extended", sans-serif;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.p12 .p12-panel button:first-of-type {
+  top: 481.5px;
+}
+
+.p12 .p12-panel button:last-of-type {
+  top: 610.5px;
+}
+
+.p12.team12 .p12-panel button:first-of-type {
+  top: 507px;
+}
+
+.p12.team12 .p12-panel button:last-of-type {
+  top: 636px;
+}
+
+.p12 .p12-panel button::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: -2.5px;
+  width: 514px;
+  height: 107px;
+  z-index: -1;
+  background: url("../assets/ui/page-12/暂停按钮·常态.png") center / 514px 107px no-repeat;
+}
+
+.p12 .p12-panel button::after {
+  content: "";
+  position: absolute;
+  left: 146px;
+  top: 31.5px;
+  z-index: 0;
+  width: 34px;
+  height: 37px;
+  background: url("../assets/ui/page-12/继续·常态.png") center / contain no-repeat;
+}
+
+.p12 .p12-panel button:last-of-type::after {
+  left: 144px;
+  top: 32.5px;
+  width: 35px;
+  height: 35px;
+  background-image: url("../assets/ui/page-12/退出·常态.png");
+}
+
+.p12 .p12-panel button.long12::after {
+  left: 125px;
+}
+
+.p12 .p12-panel button:last-of-type.long12::after {
+  left: 123px;
+}
+
+.p12 .p12-panel button:focus {
+  color: #fff;
+}
+
+.p12 .p12-panel button:focus::before {
+  left: -10px;
+  top: -9.5px;
+  width: 530px;
+  height: 118px;
+  background-image: url("../assets/ui/page-12/暂停按钮·聚焦.png");
+  background-size: 530px 118px;
+}
+
+.p12 .p12-panel button:focus::after {
+  background-image: url("../assets/ui/page-12/继续·聚焦.png");
+}
+
+.p12 .p12-panel button:last-of-type:focus::after {
+  background-image: url("../assets/ui/page-12/退出·聚焦.png");
+}
+
+
+.p12.team12 button::before { top: -2px }
+.p12.team12 button:focus::before { top: -9px }
+.p12.team12 button::after { top: 32px }
+.p12.team12 button:last-of-type::after { top: 33px }
+.p12[hidden], :not(.p12) > .p12-panel > .p12-hint { display: none }

@@ -1,8 +1,14 @@
 <!doctype html><meta charset=utf-8><title>错题回顾 · 答题</title>
+<link rel="stylesheet" href="pause12.css">
 <style>
+@font-face{font-family:"WittyBird Game Sans Extended";src:url(../assets/fonts/wittybird-sans-900.woff2);font-weight:900}
+#game.paused12 > :not(#bird,#shadow,#result){visibility:hidden!important}
+
 @font-face{font-family:"WittyBird Game Sans Extended";src:url(review/答题字库.woff2);font-weight:700}
 body{margin:0;overflow:hidden;background:#142d49;color:#214365;font:700 36px "WittyBird Game Sans Extended","Microsoft YaHei",sans-serif;user-select:none}
-main{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:url(review/底台.png) bottom no-repeat,url(review/首关清晨.png);overflow:hidden;text-align:center}
+main{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;text-align:center}
+#game::before{content:"";position:absolute;inset:0;background:url(review/底台.png) bottom no-repeat,url(review/首关清晨.png)}
+#game.paused12::before,#game.paused12 > :is(#bird,#shadow){filter:blur(3px)}
 main>*{position:absolute}header{left:350px;width:1220px;height:310px;background:url(review/答题题匣.webp)}
 nav{background:url(review/无字顶栏.png);width:1232px;margin-left:-6px;line-height:74px;color:white;text-shadow:0 3px #245da3;letter-spacing:2px}
 nav span{margin-left:32px;color:#ffea99}
@@ -18,14 +24,9 @@ canvas{position:absolute;left:60px;top:70px}
 #feedback img{position:absolute;max-width:none}
 .cue-caption{position:absolute;transform:translate(-50%,-55.6%);white-space:nowrap;font-size:48px;line-height:1;color:white}
 aside{filter:drop-shadow(0 5px 1px #26548735)}
-#result{z-index:10;inset:0;background:#15385180;display:grid;place-content:center}
-article{width:820px;height:490px;background:url(review/批改本缩略.png) center/100% 100%;display:grid;place-content:center;gap:36px}
-article strong{font-size:66px;color:#048265}button{font:inherit;color:white;border:4px solid white;border-radius:48px;background:#277dc6;padding:9px 30px;cursor:pointer}
+#result:not(.p12){z-index:10;inset:0;background:#15385180;display:grid;place-content:center}
+button{font:inherit;color:white;border:4px solid white;border-radius:48px;background:#277dc6;padding:9px 30px;cursor:pointer}
 [hidden]{display:none!important}
-.actions{display:grid;gap:20px;justify-content:center}
-.actions button{width:340px;height:84px;box-shadow:0 5px 0 #15558d;background:linear-gradient(#419eee,#2376c3)}
-.actions #again{background:linear-gradient(#27ba95,#039477);box-shadow:0 5px 0 #086c5c}
-.actions button:hover,.actions button:focus-visible{filter:brightness(1.09)}
 </style><link rel="stylesheet" href="review/records.css">
 <main id="game">
 <header id="board"><nav>错题回顾<span id="count"></span></nav><section id="stem"></section><div id="bar"></div></header>
@@ -118,8 +119,8 @@ boxes.forEach((b,i)=>{b.classList.remove('selected');b.animate([{opacity:1},{tra
 cueStart=nowGame();cue=CloseCue.show(feedback,ok?'perfect':s.marks.at(-1).result==='timeout'?'timeout':'complete');CloseCue.render(cue,0)
 }
 }
-boxes.forEach((b,i)=>b.onclick=()=>gameLoop.move(i,nowGame()))
-bird.onclick=()=>gameLoop.jump(nowGame())
+boxes.forEach((b,i)=>b.onclick=()=>pausedAt===null&&gameLoop.move(i,nowGame()))
+bird.onclick=()=>pausedAt===null&&gameLoop.jump(nowGame())
 let pausedAt=null,offsetMs=0,frozen=[]
 function nowGame(){return (pausedAt??performance.now())-offsetMs}
 window.reviewPause=()=>{
@@ -131,16 +132,21 @@ function pauseGame(){
  voice?.pause();pausedAt=performance.now()
  frozen=game.getAnimations({subtree:true}).filter(a=>a.playState==='running')
  frozen.forEach(a=>a.pause())
+ game.classList.add('paused12')
+ audio?.pause()
+ result.className='p12'
  result.hidden=false
- result.innerHTML='<article><strong>游戏暂停</strong><div class="actions"><button id="again">继续游戏</button><button id="home">返回主界面</button></div></article>'
+ result.innerHTML='<div class="p12-panel" role="dialog" aria-modal="true" aria-label="游戏暂停"><h2>游戏暂停</h2><div class="p12-hint">暂停 / 计时已冻结</div><button id="again">继续游戏</button><button class="long12" id="home">返回主界面</button></div>'
  document.getElementById('again').onclick=resumeGame
  document.getElementById('home').onclick=goHome
  document.getElementById('again').focus()
 }
 function resumeGame(){
  offsetMs+=performance.now()-pausedAt;pausedAt=null
- if(voice){const clip=voice;clip.play().catch(()=>clip.onerror())}
- result.hidden=true;result.replaceChildren()
+ if(voice){const clip=voice;clip.play().catch(()=>{if(pausedAt===null)clip.onerror()})}
+ result.hidden=true;result.className='';result.replaceChildren()
+ game.classList.remove('paused12')
+ audio?.resume()
  frozen.forEach(a=>{if(a.playState==='paused')a.play()});frozen=[]
 }
 function players(){listPlayers()}
@@ -195,7 +201,7 @@ function showRecords(state){
  document.getElementById('playersBack').onclick=players
  paceRecords()
 }
-function goHome(){stopVoice();
+function goHome(){stopVoice();audio?.leave()
 if(parent!==window)parent.postMessage({type:'review-close'},location.protocol==='file:'?'*':location.origin)
 else location.href='../index.html'
 }

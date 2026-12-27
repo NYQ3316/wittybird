@@ -52,7 +52,7 @@ test('嵌入页资源就绪后握手、入场绘制并进入首题', async () =>
   const gradient = {addColorStop(){}};
   const canvasContext = new Proxy({}, {get(obj, key){ if (key in obj) return obj[key]; if (key === 'measureText') return s => ({width: String(s).length * 15}); if (String(key).startsWith('create')) return () => gradient; return () => {}; }, set(obj,key,value){obj[key]=value;return true;}});
   const assetText = source.match(/<script id="assets" type="application\/json">([\s\S]*?)<\/script>/)[1];
-  function node(id){return nodes[id] ??= {id, hidden:false, disabled:false, textContent:id === 'assets' ? assetText : '', style:{}, classList:{add(){},remove(){}}, setAttribute(){}, remove(){}, addEventListener(){}, querySelector(){return null;}, getBoundingClientRect(){return {width:1280,height:720};}, getContext(){return canvasContext;}};}
+  function node(id){return nodes[id] ??= {id, hidden:false, disabled:false, textContent:id === 'assets' ? assetText : '', style:{}, classList:{add(){},remove(){},toggle(name,on){this[name]=on}}, setAttribute(){}, remove(){}, addEventListener(){}, querySelector(){return null;}, getBoundingClientRect(){return {width:1280,height:720};}, getContext(){return canvasContext;}};}
   const parent = {reviewQuestionBank:bank,GameAudio:{pause(){},resume(){},track(){},voice(){},effect(){},beginFlow(){},endFlow(){}},postMessage(data,origin){posts.push({data,origin});}};
   class FakeImage {set src(value){this.complete=true;this.naturalWidth=1920;queueMicrotask(()=>this.onload?.());}}
   const document = {hidden:false, getElementById:node, createElement(){return node('style');}, head:{append(){}},addEventListener(){}};
@@ -79,6 +79,22 @@ test('嵌入页资源就绪后握手、入场绘制并进入首题', async () =>
   frames.shift()(10000);assert.equal(ctx.page09Mode.state.phase,'slide');assert.equal(ctx.page09Mode.state.n,1);
   frames.shift()(20000);assert.equal(ctx.page09Mode.state.phase,'read');
   vm.runInContext("closeHost=null",ctx); // DOM cue animation is independent of the board clock.
+  // Capture calls on the production renderer, including the synchronous first paused frame.
+  vm.runInContext(`
+    const pauseDraws = [];
+    for (const name of ['drawQuestionBoard','drawCrate','drawHulls']) {
+      const original = globalThis[name];
+      globalThis[name] = (...args) => { pauseDraws.push(name); return original(...args); };
+    }
+    togglePause();
+  `,ctx);
+  const paints = () => Array.from(vm.runInContext('pauseDraws.splice(0)',ctx));
+  assert.deepEqual(paints(),['drawHulls']);
+  vm.runInContext('draw()',ctx);
+  assert.deepEqual(paints(),['drawHulls']);
+  vm.runInContext('togglePause()',ctx);
+  const restored = paints();
+  assert.ok(restored.includes('drawQuestionBoard') && restored.includes('drawCrate'));
   vm.runInContext('const originalGame={g,r,t,last}',ctx);
   for(const none of [false,true]){
     vm.runInContext(`r={...originalGame.r};g={...originalGame.g,round:r,players:originalGame.g.players.map(p=>({...p}))};r.inputs=[0,0,0,0];r.impacts=[null,null,null,null];r.options=[{correct:${!none}},{correct:false},{correct:false},{correct:false}];voiceWaiting=true;questionVoice=new Audio();t=32;syncImpacts()`,ctx);
@@ -92,8 +108,8 @@ test('嵌入页资源就绪后握手、入场绘制并进入首题', async () =>
   frames.shift()(30000);assert.equal(ctx.page09Mode.state.phase,'reveal');assert.equal(sky(),0);
   frames.shift()(40000);assert.equal(ctx.page09Mode.state.phase,'gap');assert.equal(sky(),0);
   frames.shift()(560);assert.equal(sky(),750);
-  vm.runInContext('togglePause()',ctx);frames.shift()(50000);assert.equal(sky(),750);
-  vm.runInContext('togglePause()',ctx);frames.shift()(800);assert.equal(sky(),1500);
+  vm.runInContext('togglePause()',ctx);frames.shift()(50000);assert.equal(sky(),750);assert.equal(node('stage').classList.paused12,true);
+  vm.runInContext('togglePause()',ctx);frames.shift()(800);assert.equal(sky(),1500);assert.equal(node('stage').classList.paused12,false);
   assert.equal(ctx.page09Mode.state.phase,'slide');
   frames.shift()(300);assert.equal(sky(),1500);
   vm.runInContext("r.n=9;g.n=9;result=R.settle(g);boundary37()",ctx);
@@ -128,7 +144,7 @@ test('组队语音按题号选择并在退出时停止', () => {
   const audios=[];
   class FakeAudio { constructor(src){this.src=src;this.paused=true;this.handlers={};audios.push(this);} addEventListener(name,fn){(this.handlers[name]??=[]).push(fn);} play(){this.paused=false;return Promise.resolve();} pause(){this.paused=true;} removeAttribute(){this.src='';} load(){} }
   const parent={questionVoiceFile:id=>String(id)==='101001001'?'V87c350a348216ed19b5d8c09.ogg':'fallback-answer.ogg'};
-  const ctx={window:{parent},Audio:FakeAudio,paused:false,hostAudio:null,voiceOn:true,setTimeout:()=>1,clearTimeout(){}};vm.runInNewContext(snippet+'\nthis.playVoice=playQuestionAudio;this.stopVoice=stopQuestionAudio;this.startTimer=startTimerAudio;this.stopTimer=stopTimerAudio;',ctx);
+  const ctx={window:{parent},performance:{now:()=>0},Audio:FakeAudio,paused:false,hostAudio:null,voiceOn:true,setTimeout:()=>1,clearTimeout(){}};vm.runInNewContext(snippet+'\nthis.playVoice=playQuestionAudio;this.stopVoice=stopQuestionAudio;this.startTimer=startTimerAudio;this.stopTimer=stopTimerAudio;',ctx);
   assert.match(source,/readMs=7000,grade=3/);let done=0;
   ctx.playVoice(101001001,()=>done++);assert.match(audios[0].src,/V87c350a348216ed19b5d8c09\.ogg$/);audios[0].handlers.error.forEach(fn=>fn());assert.match(audios[0].src,/fallback-answer\.ogg$/);assert.equal(done,0);audios[0].handlers.ended.forEach(fn=>fn());assert.equal(done,1);audios[0].handlers.ended.forEach(fn=>fn());assert.equal(done,1);
   ctx.playVoice(101001002);assert.equal(audios[0].paused,true);assert.match(audios[1].src,/fallback-answer\.ogg$/);
