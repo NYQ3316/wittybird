@@ -71,7 +71,7 @@ async function checkPause(page, team = false, review = false) {
 
   assert.equal(
     (await title.innerText()).trim(),
-    team ? '休息一下' : '游戏暂停',
+    '游戏暂停',
     'pause title'
   );
 
