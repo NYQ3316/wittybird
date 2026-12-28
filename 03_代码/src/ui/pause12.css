@@ -37,12 +37,6 @@
   background: url("../assets/ui/page-12/暂停面板·标准.png") 566px 277px / 788px 569px no-repeat;
 }
 
-.p12.team12 .p12-panel {
-  background-image: url("../assets/ui/page-12/暂停面板·带提示.png");
-  background-position: 566px 251px;
-  background-size: 788px 620px;
-}
-
 .p12 .p12-panel::before {
   content: "";
   position: absolute;
@@ -52,10 +46,6 @@
   width: 33px;
   height: 43px;
   background: url("../assets/ui/page-12/暂停标记.png") center / contain no-repeat;
-}
-
-.p12.team12 .p12-panel::before {
-  top: 329px;
 }
 
 .p12 .p12-panel h2 {
@@ -73,27 +63,6 @@
   line-height: 60px;
   text-align: center;
   text-shadow: 0 3px 0 #20477955;
-}
-
-.p12.team12 .p12-panel h2 {
-  top: 321px;
-}
-
-.p12-hint {
-  display: none;
-}
-
-.p12.team12 .p12-hint {
-  display: block;
-  position: absolute;
-  left: 0;
-  top: 440.25px;
-  width: 100%;
-  color: #47678b;
-  font-size: 30px;
-  font-weight: 900;
-  line-height: 1;
-  text-align: center;
 }
 
 .p12 .p12-panel button {
@@ -122,14 +91,6 @@
 
 .p12 .p12-panel button:last-of-type {
   top: 610.5px;
-}
-
-.p12.team12 .p12-panel button:first-of-type {
-  top: 507px;
-}
-
-.p12.team12 .p12-panel button:last-of-type {
-  top: 636px;
 }
 
 .p12 .p12-panel button::before {
@@ -192,8 +153,4 @@
 }
 
 
-.p12.team12 button::before { top: -2px }
-.p12.team12 button:focus::before { top: -9px }
-.p12.team12 button::after { top: 32px }
-.p12.team12 button:last-of-type::after { top: 33px }
-.p12[hidden], :not(.p12) > .p12-panel > .p12-hint { display: none }
+.p12[hidden] { display: none }

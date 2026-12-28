@@ -136,7 +136,7 @@ function pauseGame(){
  audio?.pause()
  result.className='p12'
  result.hidden=false
- result.innerHTML='<div class="p12-panel" role="dialog" aria-modal="true" aria-label="游戏暂停"><h2>游戏暂停</h2><div class="p12-hint">暂停 / 计时已冻结</div><button id="again">继续游戏</button><button class="long12" id="home">返回主界面</button></div>'
+ result.innerHTML='<div class="p12-panel" role="dialog" aria-modal="true" aria-label="游戏暂停"><h2>游戏暂停</h2><button id="again">继续游戏</button><button class="long12" id="home">返回主界面</button></div>'
  document.getElementById('again').onclick=resumeGame
  document.getElementById('home').onclick=goHome
  document.getElementById('again').focus()

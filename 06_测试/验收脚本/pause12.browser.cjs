@@ -2,6 +2,47 @@
 
 const assert = require('node:assert/strict');
 
+async function assertStandardPanel(panel, stageBox) {
+  assert.equal(await panel.locator('.p12-hint').count(), 0, '暂停面板不得包含 .p12-hint');
+  assert.equal(await panel.getByText(/计时已冻结/).count(), 0, '暂停面板不得显示“计时已冻结”文案');
+
+  const background = await panel.evaluate(async (element) => {
+    const style = getComputedStyle(element);
+    const match = style.backgroundImage.match(/^url\(["']?(.*?)["']?\)$/);
+    if (!match) throw new Error('暂停底图缺失');
+    const image = new Image();
+    image.src = match[1];
+    await image.decode();
+    return {
+      imageName: decodeURIComponent(new URL(image.src).pathname.split('/').pop()),
+      decoded: image.naturalWidth === 788 && image.naturalHeight === 569,
+      position: style.backgroundPosition,
+      size: style.backgroundSize,
+    };
+  });
+
+  assert.equal(background.imageName, '暂停面板·标准.png', '背景图应为暂停面板·标准.png');
+  assert.equal(background.decoded, true, '背景图应已成功解码');
+  assert.equal(background.position, '566px 277px');
+  assert.equal(background.size, '788px 569px');
+
+  const buttons = panel.locator('button');
+  assert.equal(await buttons.count(), 2, '暂停面板应恰有两个 button');
+
+  for (const [index, expected] of [[0, [960, 531]], [1, [960, 660]]]) {
+    const box = await buttons.nth(index).boundingBox();
+    assert.ok(box, `第 ${index + 1} 个 button 应有 boundingBox`);
+
+    assert.ok(Math.abs(box.width * 1920 / stageBox.width - 510) < 1);
+    assert.ok(Math.abs(box.height * 1080 / stageBox.height - 99) < 1);
+    const centerX = ((box.x + box.width / 2 - stageBox.x) / stageBox.width) * 1920;
+    const centerY = ((box.y + box.height / 2 - stageBox.y) / stageBox.height) * 1080;
+
+    assert.ok(Math.abs(centerX - expected[0]) <= 1, `第 ${index + 1} 个 button 中心 X 应为 ${expected[0]}，实际为 ${centerX}`);
+    assert.ok(Math.abs(centerY - expected[1]) <= 1, `第 ${index + 1} 个 button 中心 Y 应为 ${expected[1]}，实际为 ${centerY}`);
+  }
+}
+
 async function checkPause(page, team = false, review = false) {
   if (!team) {
     const sensitive = review ? '#board,.box,#feedback,#ledger' :
@@ -21,22 +62,18 @@ async function checkPause(page, team = false, review = false) {
 
   const panel = overlay.locator('.p12-panel');
   const title = panel.locator(':scope > h2');
-  const hint = panel.locator(':scope > h2 + div.p12-hint');
   const buttons = panel.locator(':scope > button');
   const resume = buttons.nth(0);
   const exit = buttons.nth(1);
 
   assert.equal(await title.count(), 1, 'pause panel must contain one direct h2');
-  assert.equal(await hint.count(), 1, 'pause hint must always exist');
   assert.equal(await buttons.count(), 2, 'pause panel must contain exactly two direct buttons');
-  assert.equal(await hint.isVisible(), team, 'hint visibility must match pause variant');
 
   assert.equal(
     (await title.innerText()).trim(),
     team ? '休息一下' : '游戏暂停',
     'pause title'
   );
-  assert.equal((await hint.innerText()).trim(), '暂停 / 计时已冻结', 'pause hint');
 
   assert.equal(
     (await resume.innerText()).trim(),
@@ -49,12 +86,14 @@ async function checkPause(page, team = false, review = false) {
     'exit label'
   );
 
+  // Let the production resize handler apply the new stage transform before measuring.
+  await page.evaluate(() => new Promise(resolve =>
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)))));
   const stageBox = await stage.boundingBox();
   const overlayBox = await overlay.boundingBox();
   assert.ok(stageBox && overlayBox, 'stage and pause overlay must have bounding boxes');
 
   const scaleX = stageBox.width / 1920;
-  const scaleY = stageBox.height / 1080;
   const expectedCenterX = stageBox.x + 960 * scaleX;
   const overlayCenterX = overlayBox.x + overlayBox.width / 2;
   assert.ok(
@@ -62,31 +101,7 @@ async function checkPause(page, team = false, review = false) {
     'pause overlay heat area must be centered at design coordinate x=960'
   );
 
-  const resumeBox = await resume.boundingBox();
-  const exitBox = await exit.boundingBox();
-  assert.ok(resumeBox && exitBox, 'both pause buttons must have bounding boxes');
-
-  for (const [button, box, name] of [
-    [resume, resumeBox, 'resume'],
-    [exit, exitBox, 'exit']
-  ]) {
-    const centerX = box.x + box.width / 2;
-    const centerY = box.y + box.height / 2;
-    const designX = (centerX - stageBox.x) / scaleX;
-    const designY = (centerY - stageBox.y) / scaleY;
-
-    assert.ok(
-      Math.abs(designX - 960) <= 2 / scaleX,
-      `${name} button heat area must be centered at design coordinate x=960`
-    );
-    assert.ok(
-      Math.abs(box.width / scaleX - 510) <= 2 / scaleX &&
-        Math.abs(box.height / scaleY - 99) <= 2 / scaleY,
-      `${name} button heat area must match 510x99 design pixels`
-    );
-
-    assert.ok(Math.abs(designY - ((team ? 556.5 : 531) + (name === 'exit' ? 129 : 0))) < 1);
-  }
+  await assertStandardPanel(panel, stageBox);
 
   async function checkArt(selected) {
     for (const btn of [resume, exit]) {

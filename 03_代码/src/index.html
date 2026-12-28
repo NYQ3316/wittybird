@@ -459,7 +459,6 @@ body.touch.portrait #rotateHint{display:flex}
   <button id="quizPause" aria-label="暂停游戏">Ⅱ</button>
   <div id="pauseMenu" hidden role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
     <div class="pause-panel p12-panel"><h2 id="pauseTitle">游戏暂停</h2>
-      <div class="p12-hint">暂停 / 计时已冻结</div>
       <button id="pauseResume" type="button">回到游戏</button>
       <button id="pauseExit" type="button">退出游戏</button>
     </div>
@@ -3527,7 +3526,7 @@ const PausePanel = {
     $('pauseMenu').querySelector('h2').textContent='游戏暂停';
     $('pauseExit').textContent='退出游戏';
     $('pauseResume').textContent=waiting?'等待玩家返回':'回到游戏';
-    $('pauseMenu').className=waiting?'':team?'p12 small12 team12':'p12 small12';
+    $('pauseMenu').className=waiting?'':'p12 small12';
     if(team&&!waiting){
       $('pauseMenu').querySelector('h2').textContent='休息一下';
       $('pauseResume').textContent='继续对局';
