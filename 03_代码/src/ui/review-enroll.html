@@ -433,6 +433,6 @@ identityImages[8].setAttribute('width',188);
 addEventListener('enrollment:next',e=>{
  if(!session.verified)return;
  session.role=e.detail.roleIndex;
- setTimeout(()=>location.replace('review-game.html'),260);
+ setTimeout(()=>location.replace('review-game.html?v=1.220'),260);
 });
 </script>

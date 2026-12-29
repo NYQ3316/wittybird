@@ -30,7 +30,7 @@ button{font:inherit;color:white;border:4px solid white;border-radius:48px;backgr
 </style><link rel="stylesheet" href="review/records.css">
 <main id="game">
 <header id="board"><nav>错题回顾<span id="count"></span></nav><section id="stem"></section><div id="bar"></div></header>
-<button id="reviewPauseBtn" aria-label="暂停游戏" style="position:absolute;left:22px;top:22px;border-radius:50%;width:68px;height:68px;border:3px solid white;background:#184979cf;color:white;font:bold 34px sans-serif;cursor:pointer">Ⅱ</button><aside id="ledger"></aside>
+<aside id="ledger"></aside>
 <div class="box" style="left:526px"></div><div class="box" style="left:1086px"></div>
 <div id="shadow"></div><img id="bird"><div id="guide"></div><div hidden id="feedback"></div><div hidden id="result"></div>
 </main>
@@ -74,7 +74,7 @@ window.reviewInput=({id,side,jump})=>{
 }
 onpagehide=stopVoice
 function render(event,state){
-s=state;reviewPauseBtn.hidden=s.phase==="end";paintReview(s,event);bar.hidden=s.phase==='feedback';board.style.backgroundImage=bar.hidden?'url(review/收题题匣.png)':'url(review/答题题匣.webp)'
+s=state;paintReview(s,event);bar.hidden=s.phase==='feedback';board.style.backgroundImage=bar.hidden?'url(review/收题题匣.png)':'url(review/答题题匣.webp)'
 if(event==='end'){
 audio?.track('result')
 cue=null;feedback.hidden=true;board.hidden=true;bird.hidden=shadow.hidden=true;boxes.forEach(b=>b.hidden=true)
@@ -141,7 +141,7 @@ window.reviewPause=()=>{
  if(!s||s.phase==='end'||failed)return
  if(pausedAt===null)pauseGame();else resumeGame()
 }
-reviewPauseBtn.onclick=window.reviewPause
+
 function pauseGame(){
  voice?.pause();pausedAt=performance.now()
  frozen=game.getAnimations({subtree:true}).filter(a=>a.playState==='running')
