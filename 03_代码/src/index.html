@@ -2776,7 +2776,7 @@ const Lobby = {
   // 再来一局仍可返回；返回结算，不经由配置或选科。
   back() {
     GameAudio.effect('back');
-    if (this.page === 'home') return;
+    if (this.page === 'home') return this.cover.show();
     if (this.replay) {
       this.replay = false;
       this.resetReady();
@@ -2801,7 +2801,7 @@ const Lobby = {
     this.render();
   },
   home() {
-    // 登录页仅用于首次启动，退出游戏始终回到四模式选择。
+    // 退出游戏始终回到四模式选择，只有主界面主动返回才显示登录页。
     $('lakeCover').hidden=true;
     this.screen.inert=false;
     this.teamSeats=null;this.teamPhotos=null;
