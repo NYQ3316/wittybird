@@ -24,6 +24,10 @@
     return value * value * (3 - 2 * value);
   }
 
+  function rightLift(amount) {
+    return 12 * amount + 46 * Math.sin(Math.PI * amount);
+  }
+
   function mount(host, both) {
     if (!host || !host.ownerDocument) {
       throw new TypeError("host must be a DOM element");
@@ -70,7 +74,7 @@
       context.globalAlpha = alpha;
 
       if (mode === "right") {
-        var offsetY = -(12 * amount + 35 * Math.sin(Math.PI * amount));
+        var offsetY = -rightLift(amount);
         context.drawImage(image, 0, offsetY, 560, 560);
       } else {
         var destinationBoundary =
@@ -94,7 +98,7 @@
       if (progress > 0) {
         var bottom = mode === "both"
           ? BOTH_BOTTOM
-          : 528 - (12 * current + 35 * Math.sin(Math.PI * current));
+          : 528 - rightLift(current);
         var height = (344 + (both ? 41 * current : 0)) * progress;
         context.save();
         context.globalCompositeOperation = "source-atop";
