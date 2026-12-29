@@ -125,7 +125,7 @@ const BirdSequences = (() => {
     return groundRows[action==='fail-down-quiz'?'fail-down':action]?.[i] ?? 255;
   }
   function groundLift(i=0, action='entrance') { return (256-footRow(i,action))/256; }
-  function grounded(i, action) { return 661.6 + 162.4*scale(i,action)*groundLift(i,action); }
+  function grounded(i, action) { return 624 + 162.4*scale(i,action)*groundLift(i,action); }
   // 256 原帧上两瞳中心的平均行：胜起末帧、胜落首帧分别测量。
   function eyeLift(i, action) {
     const row=(action==='success-up'?[88.6,85.7,74.1,62.5]:[93.3,90.1,75.9,61.5])[i];
@@ -156,5 +156,5 @@ const BirdSequences = (() => {
     const t = Math.max(0, Math.min(1, (elapsed - hold) / (land - hold)));
     return t * t * (2 - t);
   }
-  return {loadIdle: count=>loadGroup(count,["idle"]), idleStart: i=>path("idle",0,i), load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow, grounded, eyeLift, fallOrigin, fallShift, successFallProgress};
+  return {loadJump: count=>loadGroup(count,['success-up']), loadIdle: count=>loadGroup(count,["idle"]), idleStart: i=>path("idle",0,i), load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow, grounded, eyeLift, fallOrigin, fallShift, successFallProgress};
 })();

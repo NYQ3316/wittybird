@@ -61,7 +61,7 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 #stage.quiz-active .quiz-impact-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);object-fit:contain;pointer-events:none;animation:quiz-mark .36s linear both}
 @keyframes quiz-mark{0%,64%{opacity:1}100%{opacity:0}}
 #stage.quiz-active #bottomBar{height:104px;border:0;border-radius:0;background:url('assets/shared/ui/question/quiz-score-deck.png') center/100% 100% no-repeat}
-#stage.quiz-active .scoreTag{top:636px;width:201px;height:59px;border:0;border-radius:0;box-shadow:none;padding:4px 8px;display:flex;align-items:center;background:url('assets/shared/ui/question/quiz-score-plate.png') center/100% 100% no-repeat}
+#stage.quiz-active .scoreTag{top:635.666667px;width:201.333333px;height:59.333333px;border:0;border-radius:0;box-shadow:none;padding:4px 8px;display:flex;align-items:center;background:url('assets/shared/ui/question/quiz-score-plate.png') center/100% 100% no-repeat}
 #stage.quiz-active .scoreAvatar{width:51px;height:51px;object-fit:contain;flex:none}#stage.quiz-active .scoreValRow{flex:1;justify-content:center}#stage.quiz-active .scoreVal{font-size:60px;line-height:1}
 /* PAGE-07 V2 可复用分层；决胜状态沿用既有独立素材。 */
 #stage.quiz-active #questionBar:not(.sprint)::before{background-image:url('assets/shared/ui/question/v2-drawer.png')}
@@ -319,13 +319,23 @@ body{position:fixed;inset:0;width:100%;height:100%}   /* 钉死在视口上，�
 @keyframes p06-guide-hit{0%,30%,62%,100%{transform:translateY(0)}30%{animation-timing-function:cubic-bezier(.12,.55,.34,1)}42%{transform:translateY(-40px);animation-timing-function:ease-in}}
 @media(prefers-reduced-motion:reduce){.p06-guide-bird,.p06-stage[data-guide="true"] .p06-title-select{animation:none}}
 .p06-rail,.p06-birds,.p06-boxes,.p06-seats{position:absolute;inset:0;pointer-events:none}.p06-sprite,.p06-seat{position:absolute;left:0;top:0;display:block;transform-origin:0 0;pointer-events:none}.p06-sprite[hidden],.p06-seat[hidden]{display:none}
-/* C3 空箱分层：底板按 222×179 轨道显示尺寸输出，图标/文字坐标由 494×400 稿等比换算。 */
-.p06-box-art{position:absolute;left:0;top:0;width:222px;height:179px;transform-origin:0 0}
-.p06-box-base,.p06-box-icon{position:absolute;left:0;top:0;display:block;pointer-events:none}
-.p06-box-base{width:222px;height:179px}
-.p06-box-icon{left:76px;top:41px;width:70px;height:68px;object-fit:contain}
-.p06-box-label{position:absolute;left:111px;top:128px;transform:translate(-50%,calc(-50% - .056em));max-width:139px;white-space:nowrap;line-height:1;letter-spacing:0;font-family:var(--game-font);font-weight:900;text-shadow:none;-webkit-text-stroke:0}
-.p06-seat{display:grid;place-items:center;border:3px solid #f9f1dc;border-radius:50%;background:#23374e;color:#dbe9f0;overflow:hidden}.p06-seat-empty{width:44%;height:44%;border:2px solid #acc3d5;border-radius:5px;display:grid;place-items:center;font:500 20px/1 sans-serif}
+#lobbyScreen .p06-title,#ui .p06-title{display:flex;gap:4px;top:77px;line-height:0}
+#lobbyScreen [data-phase=result] .p06-title{top:103px;gap:6px}
+.p06-title img:not(.p06-guide-bird){width:74px;height:74px;object-fit:contain}
+.p06-title-hit .p06-guide{top:102px;left:50%}
+.p06-wing[data-state=normal]{filter:drop-shadow(0 5px 9px #69431755)}
+.p06-star{font-family:sans-serif;color:#fff8b2;text-shadow:0 0 5px #ffad26;text-align:center;line-height:32px}
+.p06-name{font:900 52px/64px var(--game-font);text-align:center;color:#123b70;white-space:nowrap;-webkit-text-stroke:4px white;paint-order:stroke fill}
+.p06-avatar{border-radius:50%;object-fit:cover;z-index:2;background:#fff}
+.p06-avatar-frame{z-index:1}
+#scoreLayer{position:absolute;inset:0}
+#stage.quiz-active .scoreTag.uncovering{background:none}
+.scoreTag.uncovering::before{content:"";position:absolute;inset:0;z-index:-1;background:center/100% 100% no-repeat url('assets/shared/ui/question/v2-score.png');opacity:var(--plate-opacity)}
+.p06-plate{background:center/100% 100% no-repeat url('assets/shared/ui/question/quiz-score-plate.png')}
+.p06-icon{object-fit:contain;z-index:4}
+.p06-clouds{position:absolute;inset:0;pointer-events:none}
+.p06-clouds img{width:1920px;height:auto}
+#stage.quiz-active #questionBar{z-index:3}
 .p06-miss{position:absolute;left:0;top:0;display:grid;place-items:center;pointer-events:none;color:#172c4b;font:900 84px/1 "Microsoft YaHei UI",sans-serif;-webkit-text-stroke:7px #fff9e8;paint-order:stroke fill}.p06-miss[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.p06-background{transition:none}}
 .lobby-kicker{color:#a6d9e8;font-size:16px;font-weight:700;letter-spacing:3px;margin-bottom:12px}
@@ -426,6 +436,8 @@ body.touch.portrait #rotateHint{display:flex}
     </div>
     <canvas id="wonderPieces" width="1280" height="720" aria-hidden="true"></canvas>
     <div id="wonderAnswers" aria-hidden="true"></div>
+    <div id="bottomBar"></div>
+    <div id="scoreLayer"></div>
     <canvas id="birdLayer" width="1280" height="720"></canvas>
     <div id="blocks"></div>
     <div id="wonderMarks" aria-hidden="true"></div>
@@ -436,9 +448,6 @@ body.touch.portrait #rotateHint{display:flex}
       <div id="rcScene">清晨的草地</div>
       <div id="rcDesc">天刚亮，草叶上还挂着露水</div>
     </div>
-    <!-- 底部黑条：既是分数卡的 UI 底板，又盖在 canvas 之上遮住小鸟下半身，还原"半身藏在画面外"的观感 -->
-    <div id="bottomBar"></div>
-    <div id="scoreLayer"></div>
     <div id="keyLayer"></div>
     <div id="floatLayer"></div>
     <canvas id="streakFront" width="1280" height="720" aria-hidden="true"></canvas>
@@ -493,8 +502,8 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/team-ready.js?v=1.210"></script>
 <script src="./ui/page-05-ready.js?v=1.185"></script>
 <script src="./ui/game-audio.js?v=1.198"></script>
-<script src="./ui/page06-selection.js?v=1.206"></script>
-<script src="./ui/bird-sequences.js?v=1.206"></script>
+<script src="./ui/page06-selection.js?v=3.6"></script>
+<script src="./ui/bird-sequences.js?v=1.218"></script>
 <script src="./ui/page07-streak.js?v=1.190"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.165"></script>
 <script>
@@ -2728,10 +2737,16 @@ const Lobby = {
       }))).then(() => { this.feedbackImages = images; }).catch(() => {}).finally(() => { this.feedbackLoading = null; });
     }
     if (this.mode === QUIZ_MODE && !this.selectionImages) {
-      // 配置期间预取本年级可能使用的选科图，不阻塞首屏或申请摄像权限。
-      const names = ['paper-highlight',
-        ...['chinese','math','science','morals','english','computer','extra'].flatMap(id=>[`boxes-${id}`,`boxes-lit-${id}`,`selectedBoxes-${id}`])];
-      this.selectionImages = names.map(name=>{ const image = new Image(); image.src = `assets/ui/page-06/${name}.png`; return image; });
+      // 配置期间预取选科图，避免短暂的压入态等待下载。
+      const names = [
+        ...['chinese','math','science','morals','english','computer','extra'].flatMap(id=>
+          ['normal','lit','press','hit','icons'].map(state=>state+'/'+id)),
+        'sit/0','sit/1','sit/2','sit/3','cloud0','cloud1','cloud2','lake'];
+      const files=[...names.map(n=>n+'.png'),'guide.webp','frame.webp',
+        ...new Set([...'跳跃选科目已定补齐抽中'].map(c=>'title/'+c+'.webp'))];
+      this.selectionImages=files.map(file=>{
+        const image=new Image();image.src=P06_BASE+file;return image;
+      });
     }
     // 开始配置后提前准备计时音频，不占用开场资源带宽。
     const timer = Sfx.getTimerEl();
@@ -2925,6 +2940,7 @@ const Lobby = {
   beginSubjects() {
     // 选科期间预取对局资源；失败留给正式入局时的统一处理与重试。
     Promise.all([BirdSequences.loadOpening(this.config().players), loadQuizFont(), loadGameplayBackground(), Wonder.load()]).catch(error => console.warn('对局素材预加载未完成', error));
+    if(this.glassReady){this.glassReady.destroy();this.glassReady=null;}
     this.page = 'subjects';
     const ids = this.available(this.config().grade);
     if (ids.length < this.config().players) {
@@ -2939,7 +2955,7 @@ const Lobby = {
       if (this.page !== 'subjects') return;
       this.lastGame = {...this.config(),subjects:[...new Set(subjects)]};
       this.startQuiz(this.lastGame);
-    });
+    },this.game.playerAvatars);
   },
   jump(i) { if (this.page === 'subjects' && this.selection) this.selection.jump(i); },
   tick(now) { if (this.page === 'subjects' && this.selection) this.selection.tick(now); },
@@ -3980,10 +3996,12 @@ const Game = {
     this.buildPlayers();
     this.nextRound();
     if (selectionStage && this.state === 'OPENING') {
-      // 原选科内容保留在同一舞台坐标中，与底台入场交叠而非整屏硬切。
-      this.openingSelection = selectionStage.cloneNode(true);
-      this.openingSelection.querySelector('.p06-background')?.remove();
+      // 全遮挡帧交接，仅延续三层云，分数头像在云前接棒。
+      this.openingSelection = document.createElement('div');
+      this.openingSelection.className = 'p06-stage';
+      this.openingSelection.append(selectionStage.querySelector('.p06-clouds').cloneNode(true));
       Object.assign(this.openingSelection.style, {pointerEvents:'none', zIndex:'4'});
+      this.openingClouds = this.openingSelection.querySelectorAll('img');
       $('ui').appendChild(this.openingSelection);
     }
     if (this.state === 'OPENING') this.update(this.openingStart);
@@ -5169,8 +5187,16 @@ const Game = {
     $('questionBar').style.transition = '';
     $('questionBar').style.transform = '';
     for (const id of ['qRound', 'qSubject', 'qType']) $(id).style.opacity = '';
-    if (this.openingSelection) this.openingSelection.remove();
+    if (this.openingSelection) {
+      this.openingSelection.remove();
+      for (const tag of scoreLayer.children) {
+        tag.classList.remove('uncovering');
+        tag.querySelector('.scoreAvatar').style.transform='';
+        tag.querySelector('.scoreValRow').style.opacity='';
+      }
+    }
     this.openingSelection = null;
+    this.openingClouds = null;
     $('bottomBar').style.transform = '';
     $('bottomBar').style.zIndex = '';
     scoreLayer.style.zIndex = '';
@@ -5234,26 +5260,33 @@ const Game = {
     if (this.state === 'OPENING') {
       const t = now - this.openingStart, timeline = this.openingTimeline;
       const ease = value => { const v = Math.max(0, Math.min(1, value)); return v * v * (3 - 2 * v); };
-      const deck = ease((t - 70) / 160), show = ease((t - 145) / 185);
-      const deckY = 104 * (1 - deck);
-      $('bottomBar').style.transform = `translateY(${deckY}px)`;
-      scoreLayer.style.transform = `translateY(${deckY}px)`;
-      this.openingLayer.style.opacity = String(show);
-      if (this.openingSelection) {
-        const out = ease((t - 95) / 145), hide = ease(t / 120);
-        const title = this.openingSelection.querySelector('.p06-title');
-        const birds = this.openingSelection.querySelector('.p06-birds');
-        const boxes = this.openingSelection.querySelector('.p06-boxes');
-        if (title) { title.style.opacity = String(1 - out); title.style.marginTop = `${-36 * out}px`; }
-        if (birds) { birds.style.opacity = String((1 - out) * (1 - ease((hide - .78) / .22))); birds.style.transform = `translateY(${138 * hide}px)`; }
-        if (boxes) { boxes.style.opacity = String(1 - out); boxes.style.transform = `translateY(${-56 * out}px)`; }
-        if (out >= 1) { this.openingSelection.remove(); this.openingSelection = null; }
-      }
-      // 齐跳腾空后切换到计分台后方，落位不改变正式对局层级。
       const hop = Math.max(0, Math.min(1, (t - timeline.jumpStart) / (timeline.jumpEnd - timeline.jumpStart)));
-      this.openingLayer.style.zIndex = t >= timeline.jumpStart && hop >= .35 ? '0' : '2';
-      $('bottomBar').style.zIndex = '1';
-      scoreLayer.style.zIndex = '3';
+      if(!this.openingSelection){
+        const deckY=104*(1-ease((t-70)/160));
+        $('bottomBar').style.transform=scoreLayer.style.transform=`translateY(${deckY}px)`;
+        this.openingLayer.style.opacity=String(ease((t-145)/185));
+      }
+      const uncover = !!this.openingSelection && t < 700;
+      if (this.openingSelection) {
+        p06Clouds(this.openingClouds,t);
+        const p = ease(t / 550);
+        Array.from(scoreLayer.children).forEach((tag,i)=>{
+          const avatar=tag.querySelector('.scoreAvatar');
+          const start=640+(i-(this.P-1)/2)*256;
+          tag.classList.toggle('uncovering',p<1);
+          tag.style.setProperty('--plate-opacity',String(p));
+          tag.querySelector('.scoreValRow').style.opacity=p===1?'':String(p);
+          avatar.style.transform=p===1?'':`translate(${(start-this.playerX(i)+67)*(1-p)}px,${8*(1-p)}px) scale(${1+.072*(1-p)})`;
+        });
+        if(!uncover){
+          this.openingSelection.remove();
+          this.openingSelection=null;
+          this.openingClouds=null;
+        }
+      }
+      this.openingLayer.style.zIndex = '2';
+      $('bottomBar').style.zIndex = '0';
+      scoreLayer.style.zIndex = uncover?'5':'1';
       this.openingBirds.forEach((img, i) => {
         const start = timeline.entranceStarts[i];
         // 登场前固定首帧，沿用登场坐标与缩放，避免开播瞬间跳位。
@@ -5263,7 +5296,7 @@ const Game = {
           : BirdSequences.frame('idle', Math.max(0, t - timeline.jumpEnd), true, i);
         if (img.src !== frame.src) img.src = frame.src;
         const hopLift = t >= timeline.jumpStart && t < timeline.jumpEnd ? Math.sin(Math.PI * hop) * 35 : 0;
-        const landing = t < timeline.jumpStart ? 0 : t < timeline.jumpEnd ? (hop < .4 ? 0 : 45.6 * (hop - .4) / .6) : 45.6;
+        const landing = t < timeline.jumpStart ? 0 : t < timeline.jumpEnd ? (hop < .4 ? 0 : 8 * (hop - .4) / .6) : 8;
         // 每个动作使用各自的单一倍率，登场尾帧与待机首帧共用底部锚点。
         const birdSize = 162.4 * (BirdSequences.scale?.(i, entering ? 'entrance' : 'idle') ?? 1);
         img.style.width = `${birdSize}px`;
@@ -5271,7 +5304,7 @@ const Game = {
         // 登场/待机素材的脚底不在画布底边：按角色脚底行把画布下移，让脚踩到地线（baseBottom 为地线）。
         const groundLift = (BirdSequences.groundLift?.(i, entering ? 'entrance' : 'idle') ?? 0) * birdSize;
         const baseBottom = 616 - hopLift + landing + groundLift;
-        img.style.transform = `translate(${this.playerX(i) - birdSize / 2}px, ${baseBottom - birdSize + 48 * (1 - show)}px)`;
+        img.style.transform = `translate(${this.playerX(i) - birdSize / 2}px, ${baseBottom - birdSize}px)`;
       });
       const u = t - timeline.jumpEnd, bar = ease((u - 200) / 280), info = ease((u - 480) / 220);
       $('questionBar').style.visibility = bar > 0 ? '' : 'hidden';

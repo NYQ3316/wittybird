@@ -7,7 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const runInNewContext = vm.runInNewContext;
 const selectionIdle=vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/bird-sequences.js'),'utf8')+';BirdSequences');
-selectionIdle.loadIdle=async()=>{};
+selectionIdle.loadIdle=selectionIdle.loadJump=async()=>{};
 test('选科四席待机沿用正式序列、动作缩放与脚底锚点',()=>{
   const window={},calls=[];
   const BirdSequences={...selectionIdle,frame(...args){calls.push(args);return {src:'next'};}};
@@ -691,9 +691,10 @@ test('空跳达到原型箱体中线并在落地后提示',()=>{
   const context={window:{},BirdSequences:selectionIdle,document:{createElement:nodes},performance:{now:()=>now},Math};
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
   const game=new context.window.Page06Selection(nodes(),['a','b','c'],2,()=>{});game.target=()=>null;game.jump(0);
-  now+=174;game.tick(now);assert.ok(Math.abs(game.onTrack(0,now).foot-835)<1e-6);
-  now+=100;game.tick(now);assert.ok(Math.abs(game.onTrack(0,now).foot-(835-game.height/2))<1e-6);
-  now+=110;game.tick(now);assert.equal(game.onTrack(0,now).foot,963);assert.equal(game.onTrack(0,now).miss,0);
+  now+=174;game.tick(now);assert.ok(game.track.every(({el})=>!['press','hit'].includes(el.dataset.state)));
+  now+=100;game.tick(now);assert.equal(game.picks[0],null);
+  now+=110;game.tick(now);assert.equal(game.jumps[0],null);assert.equal(game.groups[0].miss.hidden,false);
+  game.jump(0);assert.ok(game.jumps[0]);
 });
 
 test('选科碰撞箱随玩家状态显示与隐藏',()=>{
@@ -701,12 +702,14 @@ test('选科碰撞箱随玩家状态显示与隐藏',()=>{
   const context={window:{},BirdSequences:selectionIdle,document:{createElement:nodes},performance:{now:()=>now},Math};
   vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/page06-selection.js'),'utf8'),context);
   const game=new context.window.Page06Selection(nodes(),['chinese','math','science'],2,()=>{});
-  assert.ok(game.groups.every(g=>g.box.root.hidden===true));
+  assert.ok(game.groups.every(g=>g.icon.hidden));
   game.target=()=>({id:'math',index:1,x:game.positions[0]});game.jump(0);now+=174;game.tick(now);
-  assert.equal(game.groups[0].box.root.hidden,false);assert.equal(game.groups[1].box.root.hidden,true);
-  assert.equal(game.groups[0].box.label.textContent,'数学');
-  game.caught[0]=null;game.paint(now);assert.equal(game.groups[0].box.root.hidden,true);
-  game.confirm();game.paint(now);assert.ok(game.groups.every(g=>g.box.root.hidden===false));
+  assert.equal(game.track[1].el.dataset.state,'press');
+  now+=45;game.tick(now);assert.equal(game.track[1].el.dataset.state,'hit');
+  now+=725;game.tick(now);assert.ok(game.track[1].el.hidden);
+  assert.equal(game.groups[0].name.textContent,'数学');
+  game.confirm();game.paint(now);assert.ok(game.groups.every(g=>!g.icon.hidden));
+  assert.ok(game.track.every(({el})=>el.hidden));
 });
 
 test('有效撞中选科砖在碰撞瞬间播放S21，空跳不播且不重复',()=>{
@@ -732,7 +735,7 @@ test('选科按实际人数补齐且只交接一次',()=>{
   for(const count of [2,3,4]){
     const results=[],game=new context.window.Page06Selection(root,['chinese','math','science','morals','extra'],count,x=>results.push(x));
     game.confirm();assert.equal(game.picks.length,count);assert.equal(new Set(game.picks.map(p=>p.subject)).size,1);
-    now+=1999;game.tick(now);assert.equal(results.length,0);now+=1;game.tick(now);game.tick(now+1);assert.equal(results.length,1);assert.equal(results[0].length,count);
+    now+=3849;game.tick(now);assert.equal(results.length,0);now+=1;game.tick(now);game.tick(now+1);assert.equal(results.length,1);assert.equal(results[0].length,count);
     const partial=new context.window.Page06Selection(root,['chinese','math','science','morals','extra'],count,()=>{});
     partial.picks[0]={subject:'chinese',source:'manual'};partial.confirm();assert.equal(partial.picks[0].subject,'chinese');assert.equal(new Set(partial.picks.map(p=>p.subject)).size,count);
     assert.throws(()=>new context.window.Page06Selection(root,['chinese'],count,()=>{}),/科目不足/);
@@ -945,7 +948,7 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
   for(let i=0;i<4;i++){
     const unit=k=>162.4*sequences.scale(i,k)/256;
     const head=[41,29,55,58][i];
-    near(api.birdPose(414,0,null,true,i).top+([256,255,253,254][i]-head)*unit('success-up'),661.6);
+    near(api.birdPose(414,0,null,true,i).top+([256,255,253,254][i]-head)*unit('success-up'),624);
     for(const ok of [true,false]){
       const up=ok?'success-up':'fail-up',down=ok?'success-down':'fail-down-quiz', at=ok?fall:hold;
       const anchor=ok?head:[81,54,44,39][i];
@@ -965,9 +968,9 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
         previous=pose.bottom;
       }
       const last=api.birdPose(414,impact,at+999,ok,i), idle=api.birdPose(414,impact,at+1000,ok,i);
-      near(last.bottom-(ok?1:[4,4,4,5][i])*unit(down),ok?661.6:616);
+      near(last.bottom-(ok?1:[4,4,4,5][i])*unit(down),ok?624:616);
       assert.equal(idle.action,ok?'idle':'sad-idle');
-      near(idle.bottom-(ok?[9,2,3,2]:[9,3,2,2])[i]*unit(idle.action),661.6);
+      near(idle.bottom-(ok?[9,2,3,2]:[9,3,2,2])[i]*unit(idle.action),624);
     }
   }
   assert.equal(api.birdPose(414,impact,hold-1,false).action,'fail-up');
