@@ -15,7 +15,7 @@ window.StemLayout = (() => {
   // 先分材料，再断行。未知数和标点填空不用图标代换。
   function parse(q){
     let text=q.stem||'',pic=q.pic||(q.stemImage?{assetId:q.stemImage,n:1}:null);
-    const first=/下图|下面的(?:排列|图|规律)|如下|下方/.test(text);
+    const first=/^(?:请)?(?:看|观察|读)?(?:下图|下面的(?:排列|图|规律)|如下|下方)/.test(text);
     const shape=/[○●△■☆★]|图形|正方形|方块|几条边/.test(text);
     const symbol=k=>icons[k]&&(k!=='□'||shape&&!/[=＝+＋×÷]|□里填/.test(text))?'shared-'+icons[k]:null;
     const groups=[];
@@ -23,7 +23,7 @@ window.StemLayout = (() => {
     let seq=null;
     if(m&&symbol(m[1][0])&&/[○●△□■☆★]{2}/.test(m[1].replace(/\s/g,''))){
       seq=m[1].replace(/\s/g,'');text=m[3];
-      for(const ch of seq+m[2].trim())groups.push({id:symbol(ch),ch});
+      for(const ch of seq)groups.push({id:symbol(ch),ch});
     }
     if(pic?.groups && !groups.length){
       // 同组连续，组间留白，不用“和”改变位置题的含义。
@@ -43,7 +43,7 @@ window.StemLayout = (() => {
     if(dialogue)text=text.replace(/\s+—/g,'\n—');
     return {text,groups,first,symbol,dialogue,pic,seq};
   }
-  const tokens=/「[^」\n]{1,12}」|“[^”\n]{1,12}”|[（(][ 　]*[）)]|[_＿]+|[+−-]?\d+(?:[./]\d+)?(?:\s*(?:千米|厘米|毫米|千克|公斤|毫升|分钟|小时|元|米|克|岁|个|只|本|条|%|％|℃|°))?|[\p{Script=Latin}\p{M}]+(?:['’\-][\p{Script=Latin}\p{M}]+)*|[○●△□■☆★]+|./gu;
+  const tokens=/「[^」\n]{1,12}」|“[^”\n]{1,12}”|[（(][ 　]*[）)]|[_＿]+|[+−－-]?\d+(?:[./:：]\d+)*(?:\s*(?:千米|厘米|毫米|千克|公斤|毫升|分钟|时|分|秒|小时|元|米|克|岁|个|只|本|条|%|％|℃|°))?|[\p{Script=Latin}\p{M}]+(?:['’\-][\p{Script=Latin}\p{M}]+)*|[○●△□■☆★]+|./gu;
   function wrap(text,w,limit,width){
     const lines=[];
     for(const part of text.split(/\r?\n/)){
@@ -55,7 +55,7 @@ window.StemLayout = (() => {
         let best=null,s='';
         for(let j=i;j<n;j++){
           s+=a[j];const line=s.trim(),used=width(line);if(used>w)break;
-          if(!line||/[(（「“《+＋×÷=＝]$/.test(line)||/^[，。？！、：；,.?!）)」”》+＋×÷=＝]/.test(a[j+1]||''))continue;
+          if(!line||/^([，。？！、：；,.?!）)」”》])/.test(line)||/[(（「“《+＋×÷=＝]$/.test(line)||/^[，。？！、：；,.?!）)」”》+＋×÷=＝]/.test(a[j+1]||''))continue;
           const tail=solve(j+1,left-1);if(!tail)continue;
           const cost=tail.cost+1+(1-used/w)**2+(line.length<3?2:0)-(/[。！？?!]$/.test(line)?.55:/[，；,;：]$/.test(line)?.35:0);
           if(!best||cost<best.cost)best={cost,lines:[line,...tail.lines]};
@@ -80,7 +80,11 @@ window.StemLayout = (() => {
     }
     if(pic&&seq&&seq.replace(/[^○●△□■☆★]/g,'').length!==pic.n+(pic.b?.n||0))report(q,mode,layout,w,h,[w,h],'图文数量冲突');
     function font(n){c.font=`700 ${n}px ${family}`;}
-    function label(s,x,y){const m=c.measureText(s);c.fillText(s,x,y+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);}
+    function label(s,x,y){
+      // 共用同一字面基线，避免混排标点与带调字母上下跳动。
+      const m=c.measureText('国Ág');
+      c.fillText(s,x,y+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
+    }
     function draw(id,ch,x,y,d){
       const im=assets.get(id);
       if(im?.naturalWidth){const scale=d/Math.max(im.naturalWidth,im.naturalHeight),a=im.naturalWidth*scale,b=im.naturalHeight*scale;c.drawImage(im,x-a/2,y-b/2,a,b);}
@@ -99,6 +103,15 @@ window.StemLayout = (() => {
         }return x-start;};
         const widths=new Map();width=s=>{if(!widths.has(s))widths.set(s,run(s,0));return widths.get(s);};
         lines=wrap(text,w,num,width);if(lines&&lines.length*lh<=h)break;
+      }
+      if(!lines){
+        // 极长句仍按完整语义单元折行，避免整段被缩成一条小字。
+        let low=w,high=Math.max(w,...text.split(/\r?\n/).map(width));
+        for(let i=0;i<10;i++){
+          const mid=(low+high)/2;
+          if(wrap(text,mid,max,width))high=mid;else low=mid;
+        }
+        lines=wrap(text,high,max,width);
       }
       if(!lines){lines=text.split(/\r?\n/);report(q,mode,layout,w,h,[Math.max(...lines.map(width)),lines.length*lh],'最小档超限');}
       const tw=Math.max(...lines.map(width)),th=lines.length*lh;
@@ -129,11 +142,56 @@ window.StemLayout = (() => {
       }y+=d+8;}
       font(size);y=-total/2+(first?0:rh+bg);
       lines.forEach((s,i)=>run(s,-(dialogue||lines.length>=3?tw:width(s))/2,y+(i+.5)*lh));c.restore();
-      canvas.dataset.lines=lines.length;canvas.dataset.layout=layout;canvas.dataset.count=count;
+      canvas.dataset.size=size*scale;canvas.dataset.lines=lines.length;canvas.dataset.layout=layout;canvas.dataset.count=count;
     }
     paint();if(document.fonts&&!document.fonts.check(`700 48px ${family}`))document.fonts.load(`700 48px ${family}`).then(paint,()=>report(q,mode,layout,w,h,[w,h],'字体失败'));
     return canvas;
   }
   function mount(el,q,mode,w,h,images){const canvas=create(q,mode,w,h,images);canvas.style.cssText='display:block;width:100%;height:100%;min-width:0;min-height:0';el.replaceChildren(canvas);}
   return {create,mount,issues,parse,wrap};
+})();
+
+// 共用设计坐标。DOM 按宿主画布比例换算一次，Canvas 直接绘制。
+window.AnswerLayout = (() => {
+  const issues=[], seen=new Set();
+  let ctx;
+  const family='"WittyBird Game Sans Extended","Microsoft YaHei",sans-serif';
+  function fit(values,w,h,fontFamily=family,id,mode){
+    ctx ||= document.createElement('canvas').getContext('2d');
+    const strings=values.map(v=>String(v??''));
+    const short=strings.every(v=>v.length<=2 || /^[+−－-]?\d+(?:[./:：]\d+)*%?$/.test(v));
+    function trySize(size,limit){
+      ctx.font='900 '+size+'px '+fontFamily;
+      const lineHeight=Math.ceil(size*1.28);
+      const width=s=>ctx.measureText(s).width;
+      const lines=strings.map(v=>window.StemLayout.wrap(v,w,limit,width));
+      return {size,lineHeight,lines,ok:lines.every(row=>row&&row.length*lineHeight<=h)};
+    }
+    for(const size of short?[60,54,48,42,36]:[48,42,36]){
+      const result=trySize(size,size<=42?2:1);
+      if(result.ok)return result;
+      if(size===36)result.lines.forEach((row,slot)=>{
+        if(row&&row.length*result.lineHeight<=h)return;
+        const tag=[mode,id,slot,strings[slot]].join('|');
+        if(seen.has(tag))return;
+        seen.add(tag);
+        issues.push({mode,id,slot,value:strings[slot],available:[w,h],
+          need:[ctx.measureText(strings[slot]).width,result.lineHeight],reason:'最小档需复核'});
+      });
+    }
+    for(let size=35;size>=1;size--){
+      const result=trySize(size,2);
+      if(result.ok)return result;
+    }
+    throw new RangeError('选项无法完整排入两行');
+  }
+  function apply(el,plan,i,ratio=1){
+    el.textContent=plan.lines[i].join('\n');
+    Object.assign(el.style,{fontFamily:family,fontWeight:'900',textAlign:'center',
+      whiteSpace:'pre',fontSize:plan.size/ratio+'px',lineHeight:plan.lineHeight/ratio+'px'});
+  }
+  function diameter(count,w,h,gap=8){
+    return Math.min(h*.9,(w-gap*(count-1))/Math.max(1,count));
+  }
+  return {fit,apply,diameter,issues};
 })();

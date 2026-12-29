@@ -15,7 +15,7 @@
 #podium[hidden],#cue09[hidden],#floatPause[hidden]{display:none!important}
 #veil{z-index:4}
 #stage.paused12 :is(#cue09,#floatPause){visibility:hidden!important}
-</style><style>@font-face{font-family:"WittyBird Game Sans Extended";font-weight:700;src:url('../assets/fonts/wittybird-sans-700.woff2')}</style><script src="./team-sky.js?v=1.182"></script><script src="./stem-layout.js?v=1.174"></script><script src="./team-podium-assets.js?v=1.175"></script><script src="./a2.js?v=1.218"></script><script src="./award-confetti.js?v=1.204"></script><script src="./team-podium.js?v=1.210"></script></head><body><main>
+</style><style>@font-face{font-family:"WittyBird Game Sans Extended";font-weight:700;src:url('../assets/fonts/wittybird-sans-700.woff2')}</style><script src="./team-sky.js?v=1.182"></script><script src="./stem-layout.js?v=1.219"></script><script src="./team-podium-assets.js?v=1.175"></script><script src="./a2.js?v=1.218"></script><script src="./award-confetti.js?v=1.204"></script><script src="./team-podium.js?v=1.210"></script></head><body><main>
 <div id="stage" class="stage"><div class="screen"><canvas id="canvas" width="1920" height="1080" aria-label="四席组队竞答舞台"></canvas><div id="cue09" hidden></div>
 <div id="podium" hidden>
 <button id="backHome" class="action" disabled><span>返回主界面</span></button>
@@ -938,8 +938,6 @@ function syncImpacts(){if(!r||!['read','reveal'].includes(phase))return;for(let 
 }
 function rr(x,y,w,h,rad,fill,stroke,width=1){c.beginPath();c.roundRect(x,y,w,h,rad);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}}
 function text(s,x,y,n,fill='#20304a',weight=700,align='center'){c.font=`900 ${n}px Quiz,"Microsoft YaHei",system-ui,sans-serif`;c.textAlign=align;c.textBaseline='middle';c.fillStyle=fill;c.fillText(s,x,y);}
-function wrap(s,w,size,lim,min){for(let n=size;n>=min;n-=2){c.font=`900 ${n}px Quiz,"Microsoft YaHei",system-ui,sans-serif`;const lines=[''];for(const ch of s.replace(/\s+/g,' ').match(/[A-Za-z]+(?:['’\-][A-Za-z]+)*[,.!?]?|\d+(?:\.\d+)?|.[，。！？：；、）』」]?/gu)||[]){const l=lines.length-1;if(lines[l]&&c.measureText(lines[l]+ch).width>w){lines.push(ch);}else lines[l]+=ch;}if(lines.length<=lim&&lines.every(l=>c.measureText(l).width<=w))return [lines.map(l=>l.trim()),n];}return [[s],min];}
-function multiline(s,x,y,w,size,lim,min,ink){const [ls,n]=wrap(s,w,size,lim,min);if(ls.length===1){c.font=`900 ${n}px Quiz,"Microsoft YaHei",system-ui,sans-serif`;c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle';c.fillText(ls[0],x,y,w);return;}ls.forEach((l,i)=>text(l,x,y+(i-(ls.length-1)/2)*n*1.20,n,ink));}
 function patch(a,f){const [x,y,w,h]=a.box;c.drawImage(a.image,0,f*h,w,h,x,y,w,h);}
 function metal(x,y,w,h,r,tones,edge='#67432d'){const g=c.createLinearGradient(x,y,x,y+h);tones.forEach(([p,v])=>g.addColorStop(p,v));rr(x,y,w,h,r,g,edge,1.4);}
 const bronze=[[0,'#ffe5a1'],[.16,'#ffc471'],[.53,'#dd8e42'],[.76,'#b76128'],[1,'#ebae60']];
@@ -1628,7 +1626,12 @@ function drawCrate(i){const o=r.options[i];if(!o)return;
  const x=X[i],y=518, box={cx:x,cy:y,w:308,h:185};
  const p=hit&&!o.correct&&moving?AnswerFeedback.missedPose(box,age,release07(i,box)):null;
  const fade=reveal?1-clamp((t-980)/310):1;
- function paper(){c.drawImage(A.paper,-154,-92.5,308,185);multiline(o.text,.625,5.125,248.75,48,3,16,'#152e4c');}
+ function paper(){c.drawImage(A.paper,-154,-92.5,308,185);const family='Quiz,"Microsoft YaHei",system-ui,sans-serif';
+   const plan=r.answerPlan??=window.AnswerLayout.fit(r.options.map(v=>v?.text??''),242,126,family,r.id,'组队竞答');
+   c.save();c.font='900 '+plan.size+'px '+family;c.fillStyle='#152e4c';c.textAlign='center';c.textBaseline='middle';
+   const lines=plan.lines[i];
+   lines.forEach((line,j)=>c.fillText(line,.625,5.125+(j-(lines.length-1)/2)*plan.lineHeight));
+   c.restore();}
  if(down){stoneDrop23(i,box,paper);return;}
  if(hit&&o.correct&&moving){
   c.save();c.globalAlpha=reveal?1-clamp((t-1010)/300):1;

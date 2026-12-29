@@ -492,7 +492,7 @@ body.touch.portrait #rotateHint{display:flex}
 </div>
 
 <script id="wittybirdBank" type="application/json">__WITTYBIRD_BANK_PAYLOAD__</script>
-<script src="./ui/stem-layout.js?v=1.181"></script>
+<script src="./ui/stem-layout.js?v=1.219"></script>
 <script src="./ui/review-store.js?v=1"></script>
 <script src="./assets/ui/lobby-v11/assembly.js?v=1.156"></script>
 <script src="./ui/pause-route.js"></script>
@@ -1777,7 +1777,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.218',         // PAGE-06 飞翼选科
+  VERSION: '1.219',         // 题干和答案统一排版
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2123,8 +2123,12 @@ const GAME_FONT_CORE = '"WittyBird Game Sans"';
 const GAME_FONT = `${GAME_FONT_CORE}, "WittyBird Game Sans Extended", system-ui, sans-serif`;
 let quizFontReady;
 function loadQuizFont() {
-  // 只在入局前等待常用粗体；罕见字由浏览器按需请求完整字库。
-  return quizFontReady ??= document.fonts?.load(`700 24px ${GAME_FONT_CORE}`, '知识抢答国 Aa 0123')?.catch(() => []) ?? Promise.resolve([]);
+  if(!document.fonts)return Promise.resolve([]);
+  return quizFontReady ??= Promise.allSettled([
+    document.fonts.load(`700 24px ${GAME_FONT_CORE}`, '知识抢答国 Aa 0123'),
+    document.fonts.load('900 48px "WittyBird Game Sans Extended"'),
+    document.fonts.load('700 48px "WittyBird Game Sans Extended"')
+  ]);
 }
 function setFitFont(size) {
   FIT_CANVAS.font = `700 ${size}px ${GAME_FONT}`;
@@ -2913,7 +2917,7 @@ const Lobby = {
   prepareArena() {
     // 保留准备画面，预取期间不抢焦点、不开始对局。
     const frame=document.createElement('iframe');
-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.218';
+    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.219';
     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
     frame.tabIndex=-1;
     this.screen.appendChild(frame);
@@ -3120,13 +3124,6 @@ const Wonder = (() => {
       } else el.classList.add('wonder-image');
       content.append(...el.childNodes);el.append(content);el.classList.add('wonder-ready');
       mounted.set(el,{image:imageOnly,content,face});
-      if (!imageOnly && !content.querySelector('.optionGroup')) {
-        let text=content.querySelector('.optionText');
-        if (!text) { text=document.createElement('span'); text.className='optionText'; for(const n of [...content.childNodes]) if(n.nodeType===Node.TEXT_NODE)n.remove(); content.append(text); }
-        const available=content.clientWidth-(content.querySelector('.optionImage')?52:0);
-        fitBlockText(text,b.val,available+12,content.clientHeight+16);
-        el.style.fontSize=text.style.fontSize;
-      }
     }
   }
   function boxOf(game,i,el,visual) { return {cx:game.playerX(i),...shape(visual?.image)}; }
@@ -3251,6 +3248,7 @@ const Wonder = (() => {
       ctx.font=`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;ctx.fillStyle=style.color;ctx.textBaseline='middle';
       let pos=0;
       for(const ch of text.textContent){
+        if(ch==='\n'){pos++;continue;}
         range.setStart(text.firstChild,pos);pos+=ch.length;range.setEnd(text.firstChild,pos);
         const r=range.getBoundingClientRect();
         ctx.fillText(ch,(r.left-bounds.left)*sx,(r.top+r.height/2-bounds.top)*sy);
@@ -4384,6 +4382,10 @@ const Game = {
         : (wrongList.length >= wrongN ? wrongList[wi++] : wrongPick));
     }
     const vals = displayed.map(entry => entry.val);
+    const imageCount=Math.max(0,...displayed.map(entry=>Array.isArray(entry.assetId)?entry.assetId.length:0));
+    const labels=displayed.map(entry=>imageOnly||Array.isArray(entry.assetId)?'':entry.val);
+    const plan=AnswerLayout.fit(labels,242,126,undefined,this.q.id,this.gameMode===QUIZ_MODE?'知识抢答':'升学挑战');
+    const diameter=AnswerLayout.diameter(imageCount,242,126)/1.5;
     this.answerMs = 7000; // 知识抢答每题固定 7 秒
     const bsize = this.gameMode === QUIZ_MODE ? Wonder.size(imageOnly) :
       (imageOnly ? {w:205,h:123} : blockSizeFor(vals,this.P));
@@ -4411,16 +4413,16 @@ const Game = {
       const group=Array.isArray(assetId)?makeOptionGroup(assetId,val):null;
       const img = group || makeBankImage(assetId, 'optionImage', imageOnly ? '图片选项' : '');
       if (img) el.appendChild(img);
-      // fitBlockText 需要先入 DOM，以测量真实的文字换行。
+      if(imageOnly && img)Object.assign(img.style,{width:'69px',height:'69px',objectFit:'contain'});
       blocksEl.appendChild(el);
-      if (!imageOnly && !group && img) {
-        el.classList.add('with-option-image');
-        const text = document.createElement('span');
-        text.className = 'optionText';
+      if(group){
+        group.style.gap=(8/1.5)+'px';
+        for(const icon of group.children)Object.assign(icon.style,{flex:'none',width:diameter+'px',height:diameter+'px'});
+      }else if(!imageOnly){
+        const text=document.createElement('span');
+        text.className='optionText';
+        AnswerLayout.apply(text,plan,i,1.5);
         el.appendChild(text);
-        fitBlockText(text, val, bsize.w - 52, bsize.h);
-      } else if (!imageOnly && !group) {
-        fitBlockText(el, val, bsize.w, bsize.h);
       }
       this.blocks.push({el, isCorrect, val, cleared:false});
     }
