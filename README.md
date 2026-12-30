@@ -1,12 +1,22 @@
-# 笨鸟先飞 · Web 项目工作台
+# 笨鸟先飞　/　Web 工作台
 
-[游戏配置](#游戏配置) · [美术资源](#美术资源) · [题库](#题库) · [项目需求](./01_需求/策划案/) · [提交记录](https://github.com/NYQ3316/wittybird/commits/cms-trial/) · [正式游戏 v1.222 ↗](https://nyq3316.github.io/wittybird/)
+**[▶ 打开正式游戏 · v1.222](https://nyq3316.github.io/wittybird/)**　｜　[美术图册 · 2,904 张](./gallery/)　｜　[游戏配置](#游戏配置)　｜　[题库](#题库)　｜　[策划案](./01_需求/策划案/)
 
-正式发布记录：[v1.222 · bd4ade6d](https://github.com/NYQ3316/wittybird/commit/bd4ade6dc311a3325f83ac31aa24d3b12680224f)。当前工作区为 `cms-trial`。在这里提交不会更新正式游戏。合并到 `main` 后可查看[发布结果](https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml)。
+上次核实的正式发布　2026-12-30 15:50 北京时间　·　[`bd4ade6d`](https://github.com/NYQ3316/wittybird/commit/bd4ade6dc311a3325f83ac31aa24d3b12680224f)　·　[发布记录](https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml)　·　[同步状态](https://github.com/NYQ3316/wittybird/actions/workflows/dashboard.yml)
 
-| [组队竞答](https://github.com/NYQ3316/wittybird/tree/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/team) | [通用背景](https://github.com/NYQ3316/wittybird/tree/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/shared/backgrounds) | [页面美术](https://github.com/NYQ3316/wittybird/tree/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/ui) |
-|:--:|:--:|:--:|
-| <a href="https://github.com/NYQ3316/wittybird/tree/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/team"><img src="./03_代码/src/assets/team/05/场景与取景框/campus.png" width="260" alt="组队竞答"></a> | <a href="https://github.com/NYQ3316/wittybird/tree/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/shared/backgrounds"><img src="./03_代码/src/assets/shared/backgrounds/scene-noon-lake.png" width="260" alt="通用背景"></a> | <a href="https://github.com/NYQ3316/wittybird/tree/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/ui"><img src="./03_代码/src/assets/ui/page-01/login/campus-background.png" width="260" alt="页面美术"></a> |
+> v1.222 移除知识抢答和组队竞答右上角暂停按钮，保留按键暂停
+
+## 界面总览
+
+截图采自 Web v1.222，点击放大。需求来自工作台，素材与代码指向上方正式发布。
+
+| 启动与设置 | 大厅与准备 |
+|:---:|:---:|
+| [![启动页](./screens/0.jpg)](./screens/0.jpg)<br>**启动页**　[需求](./01_%E9%9C%80%E6%B1%82/%E7%AD%96%E5%88%92%E6%A1%88/%E7%AC%A8%E9%B8%9F%E5%85%88%E9%A3%9E_%E9%A1%B9%E7%9B%AE%E9%9C%80%E6%B1%82%E6%80%BB%E8%A7%88_V1.0.md) · [素材](https://github.com/NYQ3316/wittybird/tree/bd4ade6dc311a3325f83ac31aa24d3b12680224f/03_%E4%BB%A3%E7%A0%81/src/assets/ui/page-01/login) · [代码](https://github.com/NYQ3316/wittybird/blob/bd4ade6dc311a3325f83ac31aa24d3b12680224f/03_%E4%BB%A3%E7%A0%81/src/ui/lake-lobby.js) | [![游戏大厅](./screens/1.jpg)](./screens/1.jpg)<br>**游戏大厅**　[需求](./01_%E9%9C%80%E6%B1%82/%E7%AD%96%E5%88%92%E6%A1%88/%E7%AC%A8%E9%B8%9F%E5%85%88%E9%A3%9E_%E9%A1%B9%E7%9B%AE%E9%9C%80%E6%B1%82%E6%80%BB%E8%A7%88_V1.0.md) · [素材](https://github.com/NYQ3316/wittybird/tree/bd4ade6dc311a3325f83ac31aa24d3b12680224f/03_%E4%BB%A3%E7%A0%81/src/assets/ui/lobby-v11) · [代码](https://github.com/NYQ3316/wittybird/blob/bd4ade6dc311a3325f83ac31aa24d3b12680224f/03_%E4%BB%A3%E7%A0%81/src/ui/lake-lobby.js) |
+| [![题目数量](./screens/2.jpg)](./screens/2.jpg)<br>**题目数量**　[需求](./01_%E9%9C%80%E6%B1%82/%E7%AD%96%E5%88%92%E6%A1%88/%E9%A2%98%E5%BA%93%E4%B8%8E%E8%A7%84%E5%88%99%E8%AF%B4%E6%98%8E_v1.19.md) · [素材](https://github.com/NYQ3316/wittybird/tree/bd4ade6dc311a3325f83ac31aa24d3b12680224f/03_%E4%BB%A3%E7%A0%81/src/assets/ui/page-02) · [代码](https://github.com/NYQ3316/wittybird/blob/bd4ade6dc311a3325f83ac31aa24d3b12680224f/03_%E4%BB%A3%E7%A0%81/src/ui/lake-lobby.js) | [![起始年级](./screens/3.jpg)](./screens/3.jpg)<br>**起始年级**　[需求](./01_%E9%9C%80%E6%B1%82/%E7%AD%96%E5%88%92%E6%A1%88/%E5%B9%B4%E7%BA%A7%E4%B8%8E%E6%9C%88%E4%BB%BD%E5%8C%B9%E9%85%8D%E9%80%89%E9%A2%98%E7%AD%96%E5%88%92%E6%96%B9%E6%A1%88_V1.0.md) · [素材](https://github.com/NYQ3316/wittybird/tree/bd4ade6dc311a3325f83ac31aa24d3b12680224f/03_%E4%BB%A3%E7%A0%81/src/assets/ui/page-03) · [代码](https://github.com/NYQ3316/wittybird/blob/bd4ade6dc311a3325f83ac31aa24d3b12680224f/03_%E4%BB%A3%E7%A0%81/src/ui/lake-lobby.js) |
+| [![玩家人数](./screens/4.jpg)](./screens/4.jpg)<br>**玩家人数**　[需求](./01_%E9%9C%80%E6%B1%82/%E7%AD%96%E5%88%92%E6%A1%88/%E7%AC%A8%E9%B8%9F%E5%85%88%E9%A3%9E_%E9%A1%B9%E7%9B%AE%E9%9C%80%E6%B1%82%E6%80%BB%E8%A7%88_V1.0.md) · [素材](https://github.com/NYQ3316/wittybird/tree/bd4ade6dc311a3325f83ac31aa24d3b12680224f/03_%E4%BB%A3%E7%A0%81/src/assets/ui/page-04) · [代码](https://github.com/NYQ3316/wittybird/blob/bd4ade6dc311a3325f83ac31aa24d3b12680224f/03_%E4%BB%A3%E7%A0%81/src/ui/lake-lobby.js) | [![准备入场](./screens/5.jpg)](./screens/5.jpg)<br>**准备入场**　[需求](./01_%E9%9C%80%E6%B1%82/%E7%AD%96%E5%88%92%E6%A1%88/%E7%AC%A8%E9%B8%9F%E5%85%88%E9%A3%9E_%E9%A1%B9%E7%9B%AE%E9%9C%80%E6%B1%82%E6%80%BB%E8%A7%88_V1.0.md) · [素材](https://github.com/NYQ3316/wittybird/tree/bd4ade6dc311a3325f83ac31aa24d3b12680224f/03_%E4%BB%A3%E7%A0%81/src/assets/ui/page-05) · [代码](https://github.com/NYQ3316/wittybird/blob/bd4ade6dc311a3325f83ac31aa24d3b12680224f/03_%E4%BB%A3%E7%A0%81/src/ui/page-05-ready.js) |
+
+下方为 `cms-trial` 编辑区，修改不会直接发布。请[核对分支差异](https://github.com/NYQ3316/wittybird/compare/main...cms-trial)，仅提交需要发布的文件。
 
 ## 游戏配置
 
