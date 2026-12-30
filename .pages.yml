@@ -44,22 +44,6 @@ media:
   - image
   rename: false
   operations: false
-- name: icons
-  label: 图标
-  input: 03_代码/src/assets/icons
-  output: /wittybird/assets/icons
-  categories:
-  - image
-  rename: false
-  operations: false
-- name: scenes
-  label: 场景
-  input: 03_代码/src/assets/scenes
-  output: /wittybird/assets/scenes
-  categories:
-  - image
-  rename: false
-  operations: false
 - name: shared-ui
   label: 通用界面
   input: 03_代码/src/assets/shared/ui
