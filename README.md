@@ -1,22 +1,23 @@
 # 笨鸟先飞 · Web 项目工作台
 
-[游戏配置](#游戏配置) · [美术资源](#美术资源) · [题库](#题库) · [策划案](./01_需求/策划案/) · [提交记录](https://github.com/NYQ3316/wittybird/commits/cms-trial/) · [正式游戏 ↗](https://nyq3316.github.io/wittybird/)
+[游戏配置](#游戏配置) · [美术资源](#美术资源) · [题库](#题库) · [项目需求](./01_需求/策划案/) · [提交记录](https://github.com/NYQ3316/wittybird/commits/cms-trial/) · [正式游戏 v1.222 ↗](https://nyq3316.github.io/wittybird/)
 
-当前工作区为 `cms-trial`。在这里提交不会更新正式游戏。合并到 `main` 后可查看[发布结果](https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml)。
+正式发布记录：[v1.222 · bd4ade6d](https://github.com/NYQ3316/wittybird/commit/bd4ade6dc311a3325f83ac31aa24d3b12680224f)。当前工作区为 `cms-trial`。在这里提交不会更新正式游戏。合并到 `main` 后可查看[发布结果](https://github.com/NYQ3316/wittybird/actions/workflows/deploy-pages.yml)。
 
 | [组队竞答](https://github.com/NYQ3316/wittybird/tree/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/team) | [通用背景](https://github.com/NYQ3316/wittybird/tree/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/shared/backgrounds) | [页面美术](https://github.com/NYQ3316/wittybird/tree/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/ui) |
 |:--:|:--:|:--:|
-| <a href="https://github.com/NYQ3316/wittybird/tree/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/team"><img src="./03_代码/src/assets/team/05/场景与取景框/campus.png" width="260" alt="组队竞答"></a> | <a href="https://github.com/NYQ3316/wittybird/tree/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/shared/backgrounds"><img src="./03_代码/src/assets/shared/backgrounds/scene-noon-lake.png" width="260" alt="通用背景"></a> | <a href="https://github.com/NYQ3316/wittybird/tree/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/ui"><img src="./03_代码/src/assets/shared/backgrounds/scene-sky-arena.png" width="260" alt="页面美术"></a> |
+| <a href="https://github.com/NYQ3316/wittybird/tree/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/team"><img src="./03_代码/src/assets/team/05/场景与取景框/campus.png" width="260" alt="组队竞答"></a> | <a href="https://github.com/NYQ3316/wittybird/tree/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/shared/backgrounds"><img src="./03_代码/src/assets/shared/backgrounds/scene-noon-lake.png" width="260" alt="通用背景"></a> | <a href="https://github.com/NYQ3316/wittybird/tree/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/ui"><img src="./03_代码/src/assets/ui/page-01/login/campus-background.png" width="260" alt="页面美术"></a> |
 
 ## 游戏配置
 
 | 配置 | 查看 | 修改 |
 |---|---|---|
 | 颁奖动作 | [award-motion-v1.8.1.json](https://github.com/NYQ3316/wittybird/blob/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/ui/page-11/award-motion-v1.8.1.json) | [编辑](https://github.com/NYQ3316/wittybird/edit/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/ui/page-11/award-motion-v1.8.1.json) |
-| 大厅拼装 | [assembly.json](https://github.com/NYQ3316/wittybird/blob/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/ui/lobby-v11/assembly.json) | [编辑](https://github.com/NYQ3316/wittybird/edit/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/ui/lobby-v11/assembly.json) |
-| 首页资源清单 | [manifest.json](https://github.com/NYQ3316/wittybird/blob/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/ui/page-01/manifest.json) | [编辑](https://github.com/NYQ3316/wittybird/edit/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/ui/page-01/manifest.json) |
+| 大厅拼装（运行配置） | [assembly.js](https://github.com/NYQ3316/wittybird/blob/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/ui/lobby-v11/assembly.js) | [编辑](https://github.com/NYQ3316/wittybird/edit/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/ui/lobby-v11/assembly.js) |
 | 连答特效锚点 | [anchors.json](https://github.com/NYQ3316/wittybird/blob/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/shared/ui/question/page07-streak-v51/anchors.json) | [编辑](https://github.com/NYQ3316/wittybird/edit/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/shared/ui/question/page07-streak-v51/anchors.json) |
 | 连答特效清单 | [manifest.json](https://github.com/NYQ3316/wittybird/blob/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/shared/ui/question/page07-streak-v51/manifest.json) | [编辑](https://github.com/NYQ3316/wittybird/edit/cms-trial/03_%E4%BB%A3%E7%A0%81/src/assets/shared/ui/question/page07-streak-v51/manifest.json) |
+
+大厅布局校验使用 [assembly.json](./03_代码/src/assets/ui/lobby-v11/assembly.json)，修改运行配置时需同步核对。
 
 ## 美术资源
 
