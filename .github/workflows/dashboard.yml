@@ -64,8 +64,9 @@ jobs:
           DATE_TEXT: ${{ steps.live.outputs.date }}
         run: |
           set -euo pipefail
-          python3 -m pip install pillow
-          python3 -I .github/dashboard.py source desk "$SHA" "$DATE_TEXT" "$(git -C source log -1 --format=%s)"
+          python3 -m venv .venv
+          .venv/bin/python -m pip install pillow
+          .venv/bin/python -I .github/dashboard.py source desk "$SHA" "$DATE_TEXT" "$(git -C source log -1 --format=%s)"
           cd desk
           git add README.md gallery
           if git diff --cached --quiet; then exit 0; fi
