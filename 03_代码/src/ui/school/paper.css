@@ -1,0 +1,141 @@
+#board {
+  position: absolute;
+  width: 1256px;
+  height: 320px;
+  background: transparent;
+}
+
+#head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0 28px 0 34px;
+  color: #fff5d9;
+  background:
+    linear-gradient(180deg, rgba(255, 231, 173, 0.14), transparent 25%, rgba(48, 5, 13, 0.24)),
+    linear-gradient(105deg, #7c1823, #9c3131 52%, #811d29);
+  border: 2px solid #d5aa57;
+  border-bottom: 4px solid #b88b43;
+  border-radius: 9px 9px 3px 3px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 239, 189, 0.48),
+    inset 0 -5px 10px rgba(42, 4, 11, 0.35),
+    0 5px 12px rgba(48, 24, 14, 0.25);
+  text-shadow: 0 1px 2px #421018;
+}
+
+#head strong {
+  flex: 0 0 auto;
+  min-width: 0;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+#subject,
+#count {
+  flex: 0 0 auto;
+  font-size: 36px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#lives {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
+
+#lives img {
+  display: block;
+  width: 72px;
+  height: 72px;
+  box-sizing: border-box;
+  object-fit: contain;
+  padding: 0;
+  border: 2px solid #a74c45;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 25%, rgba(255, 237, 190, 0.65), transparent 35%),
+    linear-gradient(145deg, #9e3037, #531019);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 224, 167, 0.38),
+    inset 0 -4px 8px rgba(35, 4, 10, 0.4),
+    0 2px 5px rgba(38, 4, 10, 0.35);
+  filter: saturate(1.12) brightness(1.08);
+}
+
+#lives img.lost {
+  filter: grayscale(1) brightness(0.48) saturate(0.35);
+  opacity: 0.68;
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.16),
+    inset 0 -4px 8px rgba(20, 20, 20, 0.5),
+    0 1px 3px rgba(25, 8, 8, 0.35);
+}
+
+#page {
+  position: absolute;
+  top: 110px;
+  left: 0;
+  width: 100%;
+  height: 210px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(233, 222, 195, 0.72), transparent 20px),
+    #fff9e9;
+  border-left: 5px solid #c6ad7d;
+  border-radius: 2px 4px 4px 2px;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.95),
+    inset 10px 0 14px rgba(113, 82, 45, 0.12),
+    0 9px 18px rgba(38, 24, 14, 0.26);
+  transition: height 0.5s ease;
+}
+
+body[data-phase="intro"] #page {
+  height: 430px;
+}
+main#game{background:linear-gradient(90deg,#ffe8c584,transparent 17% 83%,#ffe8c584),url(../../assets/school/毕业考试_V1.0/softbg.png) center -62px/1920px 1080px no-repeat}
+#game:before,#board:before,#board:after{display:none}
+#board{box-shadow:none}
+#subject{color:#ffe193}
+#page:before{content:"密　封　线";position:absolute;left:17px;top:0;height:100%;border-right:2px dashed #c79e73;padding-right:14px;writing-mode:vertical-rl;color:#a08665;font:22px Microsoft YaHei}
+#stem{top:2px;height:124px}
+#watch{left:77px;top:104px;width:98px;height:98px}
+#track{top:155px;height:13px}
+body[data-phase=intro] #notice{padding-top:14px}
+body[data-phase=intro] #watch{top:271px}
+#deck{inset:924px 0 0;background:linear-gradient(#fff7de,#f3d497 24px,#bd8748 25px,#fff4ce 29px,#ecd398 33px,#a76939 35px,#90382c 37px,#bb5540 44px,#933929 93%,#692515);box-shadow:0 -3px #dfbd85,0 -7px #fffced,0 -13px 24px #6a3c1422}
+#deck:after{content:"";position:absolute;inset:53px 0 12px;border-block:2px dashed #ffce886e}
+#ticket{top:1000px;color:#ffedbc}
+#ticket span,#ticket i+i{border-color:#f4c586}
+#shadow{left:862px;top:909px}
+#page:before{display:none}
+#board:before{display:block;top:110px;left:0;width:53px;height:210px;padding:0;text-align:center;line-height:53px;background:#f6ebd0;z-index:2;border-right:3px dashed #b3926b;box-shadow:2px 0 3px #74482518}
+body[data-phase=intro] #board:before{height:430px}
+#page{transform-origin:55px 100%;clip-path:inset(0 -20px -25px 54px)}
+#page[data-tear]{clip-path:polygon(54px 0,100% 0,100% 100%,54px 100%,60px 90%,52px 80%,61px 70%,53px 60%,61px 50%,54px 40%,61px 30%,53px 20%,61px 10%)}
+
+#lives{cursor:pointer}
+
+.box,.box.selected{box-sizing:border-box;border:3px solid #c37e63;border-radius:5px;background:#fffef6;color:#152941;box-shadow:0 4px #e8c49c,0 6px #b97155;filter:drop-shadow(0 5px 4px #78351620)}
+.box:after{content:"";position:absolute;bottom:25px;left:30px;right:30px;border-bottom:2px dashed #dfbaa1}
+.box.selected{background:#fff3ca;border-color:#dc8623;box-shadow:0 4px #ffd775,0 6px #cb731c,0 0 16px #ffc33e91}
+.box.selected:after{border-color:#dea64b}
+#ticket{left:56px;top:1006px;width:auto;transform:scale(.74);transform-origin:left center;opacity:.69}
+#guide{display:none;top:977px;pointer-events:none;filter:drop-shadow(0 2px 1px #57160755)}
+body[data-phase=answer] #guide{display:block}
+#game #guide .track{background:#ffce8b80}
+#game #guide .side{border-color:#ffebaf}
+#game #guide .step{filter:drop-shadow(0 1px 0 #fff5df) drop-shadow(0 -1px 0 #fff5df)}
+.flying{pointer-events:none;z-index:3}
+#lives span.lost{opacity:1;transform:none;filter:none}#lives svg g{transform-origin:28px 28px}#game #guide .step{filter:brightness(0) invert(1) sepia(.4) drop-shadow(0 2px 1px #782812)}

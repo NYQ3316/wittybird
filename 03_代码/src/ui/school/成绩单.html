@@ -1,0 +1,123 @@
+<!doctype html><meta charset=utf-8><script src="travel.js"></script><script src="school-rules.js"></script><script src="journey.js"></script><title>升学挑战 · 成绩单</title>
+<style>
+@font-face{font-family:game;src:url(../../assets/ui/team-result/WB.woff2);font-weight:700}
+body{margin:0;overflow:hidden;background:#291c1b;font:700 36px game,Microsoft YaHei;color:#243752}
+main{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:url(../../assets/school/成绩单_V1.0/desk.png) center/cover;text-align:center;overflow:hidden}
+article{position:absolute;inset:78px 405px 208px}
+h1{font-size:76px;color:#9f3329;letter-spacing:8px;margin:0;padding:8px 0 20px;border-bottom:8px double #bd6a50}
+#body{display:grid;grid-template-columns:390px 1fr;gap:48px;margin-top:35px}
+aside{border-right:3px dashed #d3ac80;padding-right:40px;color:#7a4836}
+#total{color:#a43c27;font-size:48px;line-height:1.2}
+#total b{font-size:106px}
+img{width:220px;height:220px;object-fit:contain;filter:drop-shadow(0 8px 2px #97652926)}
+.row,header{display:grid;grid-template-columns:45% 32% 23%;align-items:center;height:67px;border-bottom:2px solid #dfceb2}
+.row span:first-child,header span:first-child{text-align:left;padding-left:18px}
+header{color:#844c37;background:#f4e3c6;font-size:31px;height:59px;border-radius:12px 12px 0 0}
+.grade{color:#ad4528;font:italic 900 44px Georgia}
+.perfect .grade{color:#13806b}
+.visible{animation:pop .24s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.8)}75%{transform:scale(1.09)}}
+footer{position:absolute;bottom:48px;left:0;width:100%;display:flex;justify-content:center;gap:66px}
+button{font:inherit;color:white;background:linear-gradient(#62acf0,#2772bc);border:4px solid #fff9e6;box-shadow:0 6px #1c5083,0 12px 14px #75391c33;border-radius:60px;width:355px;height:92px;cursor:pointer;text-shadow:0 2px #0004}
+button:last-child{background:linear-gradient(#34c79f,#06876d);box-shadow:0 6px #066652,0 12px 14px #75391c33}
+button:hover,button:focus-visible{filter:brightness(1.12);transform:translateY(-3px)}
+[hidden]{display:none!important}
+#out{padding-top:225px}#out h1{margin-bottom:70px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.pass #total{color:#07856a}
+.pass img{transform:rotate(-9deg) translateY(-8px)}
+aside img{width:202px;height:202px}
+aside{position:relative}
+.photo{width:180px;height:216px;background:linear-gradient(#82b8de,#d3ecfa);margin:3px auto 0;border:9px solid white;outline:2px solid #cbb390;box-shadow:2px 5px 9px #69411c26}
+.photo img,.pass .photo img{width:100%;height:100%;display:block;filter:none;transform:none}
+.number{font-size:27px;line-height:48px;letter-spacing:2px;color:#846244;border-bottom:2px solid #dac3a1;width:292px;margin:auto;padding-bottom:6px}
+.number b{font:700 30px monospace;letter-spacing:4px;color:#4b3b30}
+.label{font-size:29px;margin-top:15px}
+#total{line-height:1.08;font-size:40px}
+#total b{font-size:88px}
+
+#rows{padding:0 10px}
+.row{display:flex;height:75px;border-bottom:2px solid #e7d7bb;gap:14px}
+.row span:first-child{padding-left:8px;font-size:36px}
+.score{margin-left:auto;text-align:right;color:#79644d;font:700 30px Arial;letter-spacing:1px}
+.grade{margin-left:0;width:94px;font:700 49px/1 "Segoe Print",cursive;transform:rotate(-6deg);color:#ac492d}
+.grade.visible{animation:ink .32s ease-out}
+@keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.marks .score[data-icons]{font-size:0;letter-spacing:0}
+.marks .score[data-icons]:after{content:attr(data-icons);font:700 30px "Segoe UI Symbol";letter-spacing:4px}
+@media(prefers-reduced-motion:reduce){.grade.visible{animation:none}}
+#sheet{position:absolute;inset:0;filter:drop-shadow(5px 11px 7px #622b163e)}
+#sheet:before{content:"";position:absolute;inset:0;background:url(../../assets/school/成绩单_V1.0/report-desk.png);clip-path:polygon(13.9% 10.2%,15.5% 9.8%,15.5% 7%,17.5% 7%,17.6% 5%,45% 6.8%,82.4% 4.5%,82.6% 6.8%,84.5% 6.8%,84.5% 9.7%,85.8% 9.9%,85% 43%,86.1% 75.2%,84.7% 75.4%,84.7% 77.6%,83% 77.6%,82.9% 80.1%,52% 78%,17.6% 80.9%,17.4% 77.8%,15.4% 77.7%,15.4% 75.6%,14.4% 75.4%,15.3% 44%)}
+#sheet{visibility:hidden}#sheet.ready{visibility:visible}
+#title{font-size:67px;text-align:center;padding:29px 0 20px 0;letter-spacing:6px}
+#body{margin-top:23px}
+.row{height:73px}
+aside{display:flex;flex-direction:column;align-items:center;gap:16px}
+.number{margin:0;order:3;border-bottom:none;border-top:2px solid #dac3a1;padding-top:10px}
+#camera{position:absolute;top:201px;left:50%;margin-left:-61px;width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:white}
+#camera:after{content:"";position:absolute;inset:0;background:url(../../assets/shared/ui/question/选档头像框·副.png) center/contain no-repeat}
+#camera img,.pass #camera img{width:77px;height:77px;object-fit:cover;border-radius:50%;transform:none;filter:none}
+.number{margin-top:48px}
+aside{padding-top:50px;min-height:475px;box-sizing:border-box} .number{margin-top:90px;font-size:30px;padding-top:18px} .photo{width:210px;height:252px}
+#camera{top:287px}
+#status{position:absolute;right:26px;top:24px;padding:10px 17px 11px 22px;border:5px solid currentColor;border-radius:7px;color:#c12c1e;font-size:51px;letter-spacing:5px;line-height:1.1;transform:rotate(-6deg);mix-blend-mode:multiply}
+#status:after{content:"";position:absolute;inset:4px;border:2px solid currentColor;border-radius:2px}
+.learn #status{font-size:32px;letter-spacing:1px;right:6px}.learn #title{font-size:61px}
+</style><main id="stage"><div id="sheet"><article id="paper">
+<h1 id="title"></h1><div id="body"><aside><div class="photo" ><img id="student" alt="角色头像"></div><div class="number">考号 <b></b></div><div id="camera" hidden><img alt="摄像机头像"></div></aside><div id="status"></div>
+<section><div id="rows"></div></section></div>
+</article><div id="celebration"></div></div><footer id="actions" hidden><button id="back">返回主界面</button><button id="go"></button></footer>
+<article id="out" hidden></article></main><script src="score.js"></script><script>
+const $=id=>document.getElementById(id)
+onresize=()=>$('stage').style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1920,innerHeight/1080)+')';onresize()
+let photoVersion=0
+window.setCameraPhoto=async src=>{
+ const version=++photoVersion,frame=$('camera'),img=frame.firstElementChild
+ frame.hidden=true;img.removeAttribute('src')
+ if(!src)return
+ img.src=src
+ try{await img.decode();if(version===photoVersion)frame.hidden=false}catch{}
+}
+
+const kinds=['learn','fail','pass'],k=Math.max(0,kinds.indexOf(new URLSearchParams(location.search).get('case')||'pass'))
+$('paper').className=kinds[k];const subjects=['数学','语文','英语','科学','道德与法治','计算机与 AI','课外知识']
+const records=Journey.session.records
+$('student').src=Journey.avatar
+$('title').textContent=k?Journey.school+'毕业成绩':Journey.label+'学习成绩单'
+$('status').textContent=['本轮学习结束','下次再来','考试通过'][k]
+
+$('go').textContent=['重新挑战','再考一次','领取毕业证'][k]
+const query=new URLSearchParams(location.search)
+document.body.classList.toggle('marks',query.get('view')==='marks')
+for(const r of aggregate(records)){
+const row=document.createElement('div');row.className='row'+(r.correct===r.total?' perfect':'')
+for(const [cls,v] of [['',r.subject],['score',r.correct+'/'+r.total],['grade',r.rating]]){
+const el=document.createElement('span');el.className=cls;el.textContent=v;row.append(el)}
+$('rows').append(row)}
+let skip=()=>{},started=false
+function replay(){
+ if(started)skip()
+ started=true
+ $('stage').getAnimations({subtree:true}).forEach(a=>a.cancel())
+ $('actions').hidden=true
+ $('sheet').classList.add('ready')
+ skip=playReport(()=>{})
+}
+document.querySelector('.number b').textContent=Journey.session.ticket
+const portraitReady=setCameraPhoto(Journey.session.photo)
+window.addEventListener('load',async()=>{await portraitReady;replay()})
+Array.from($('rows').children).forEach(el=>{
+ const list=records.filter(r=>r.subject===el.firstChild.textContent)
+ if(list.length<=5)el.children[1].dataset.icons=list.map(r=>r.result==='correct'?'✓':'×').join('')
+})
+$('sheet').onclick=()=>skip()
+$('back').onclick=()=>parent.schoolHome()
+$('go').onclick=()=>Journey.retry(k)
+onkeydown=e=>{
+ if(e.repeat)return
+ if(e.key==='Escape')return parent.schoolHome()
+ if($('actions').hidden){if(e.key==='Enter')skip();return}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight')$(e.key==='ArrowLeft'?'back':'go').focus()
+ if(['Enter',' '].includes(e.key)){e.preventDefault();(document.activeElement===$('back')?$('back'):$('go')).click()}
+}
+</script>

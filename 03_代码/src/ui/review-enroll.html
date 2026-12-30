@@ -73,7 +73,7 @@ img{position:absolute;object-fit:contain;cursor:pointer;user-select:none;-webkit
 <script>
 const initialPlayer=session.role;
 const identityImages=document.querySelectorAll('svg image');
-const photo=profile(session.id).photo;
+const photo=schoolEnrollment?null:profile(session.id).photo;
 if(photo)identityImages[4].setAttribute('href',photo);
 else identityImages[4].style.display='none';
 identityImages[3].setAttribute('href',profileAvatar(initialPlayer));
@@ -361,7 +361,15 @@ identityImages[8].setAttribute('width',188);
     document.getElementById('step0').setAttribute('opacity',+(state!=='hold'));
     document.getElementById('step1').setAttribute('opacity',+(state==='hold'));
   }
-  check(local?'raise':'enter');
+  if(schoolEnrollment){
+    stage.dataset.flow='play';
+    stage.style.backgroundImage='url('+art.bg[1]+')';
+    card.remove();notice.remove();
+    window.schoolInput=({left,right,jump})=>{
+      window.gesture(left,right);
+      if(jump)confirm();
+    };
+  }else check(local?'raise':'enter');
   function simulate(){if(local)check('ready',session.id)}
   intro.onclick=simulate;
   window.reviewInput=({state,id,left,right,jump})=>{
@@ -436,6 +444,7 @@ identityImages[8].setAttribute('width',188);
 })();</script></html>
 <script>
 addEventListener('enrollment:next',e=>{
+ if(schoolEnrollment)return setTimeout(()=>parent.schoolBegin(e.detail.roleIndex),260);
  if(!session.verified)return;
  session.role=e.detail.roleIndex;
  setTimeout(()=>location.replace('review-game.html?v=shared24'),260);

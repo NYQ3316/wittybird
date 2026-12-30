@@ -2843,6 +2843,7 @@ const Lobby = {
       GameAudio.effect('ready');
       const advance = () => {
         if (this.page !== 'setup' || this.current() !== 'ready') return;
+        if(this.mode===2) return enterSchool();
         if (this.replay) this.startQuiz(this.lastGame);
         else this.beginSubjects();
       };
@@ -5712,5 +5713,5 @@ window.quizBoardFrame = (id, elapsed) => {
 /* 启动 */
 Game.init();
 </script>
-</body>
+<script src="./ui/school-host.js"></script></body>
 </html>

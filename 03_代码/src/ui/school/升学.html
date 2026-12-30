@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="travel.js"></script><script src="school-rules.js"></script><script src="journey.js"></script><title>升学之路 · 四校升学之路</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      background: #edf2f8;
+      color: #14233b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;grid-template-columns:100%;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .player {
+      min-width:0; width: min(100%, 1680px, max(310px, calc((100dvh - 116px) * 16 / 9)));
+    }
+
+    #stage {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #101a2b;
+      border-radius: 12px;
+      box-shadow: 0 12px 36px rgba(18, 35, 59, .14);
+    }
+
+    .control-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 58px;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #102b50;
+      color: #f5f8fc;
+      box-shadow: 0 5px 18px rgba(16, 43, 80, .16);
+      font-size: 13px;
+    }
+
+    button, select, input { font: inherit; }
+
+    button, select {
+      min-height: 34px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 6px;
+      padding: 0 10px;
+      background: #183b66;
+      color: #fff;
+    }
+
+    button {
+      cursor: pointer;
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    button:hover, select:hover { background: #214a7b; }
+    button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid #f2bb55;
+      outline-offset: 2px;
+    }
+
+    .segments {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .segments button[aria-pressed="true"] {
+      border-color: #f2bb55;
+      color: #ffd984;
+    }
+
+    .role-label, .time {
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+
+    .role-select { max-width: 145px; }
+
+    .seek {
+      flex: 1 1 90px;
+      min-width: 50px;
+      height: 18px;
+      margin: 0 2px;
+      accent-color: #f2bb55;
+      cursor: pointer;
+    }
+
+    .loop {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+
+    .loop input { accent-color: #f2bb55; }
+
+    @media (max-width: 1240px), (max-height: 800px) {
+      body { padding: 8px; } .player {width:min(100%,max(300px,calc((100dvh - 184px)*16/9)))}
+      .control-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px;
+      }
+      .segments {
+        width: 100%;
+        overflow-x: auto;
+      }
+      .segments button { flex: 1 0 auto; }
+      .seek { order: 3; flex-basis: 100%; }
+      .time { order: 4; }
+      .loop { margin-left: auto; }
+    }
+
+    @media (max-width: 390px) {
+      .segments button { padding: 0 7px; font-size: 12px; }
+      .control-bar { font-size: 12px; }
+      .role-select { max-width: 112px; }
+    }
+  @media(max-width:540px){.segments{display:grid;grid-template-columns:1fr 1fr}} </style>
+<style>
+#stage{container-type:inline-size}
+#campus,#veil{position:absolute;inset:0;pointer-events:none}
+#bird{position:absolute;width:6.85%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;box-shadow:0 3px 6px #62381855}
+#faceLocal{width:100%;border:.28cqw solid white;border-radius:50%;background:white;z-index:1}
+#label{transform:translateY(-50%);position:absolute;left:80%;top:50%;height:3.9cqw;width:10.75cqw;box-sizing:border-box;display:grid;place-items:center;padding-left:1.35cqw;border-radius:0 3cqw 3cqw 0;background:linear-gradient(#337eac,#195384);border:.23cqw solid #fff9df;box-shadow:0 .24cqw .24cqw #60351b55;color:white;font:900 2.1cqw/1 "Microsoft YaHei",sans-serif;text-shadow:0 .13cqw #123c68;transform-origin:left center;white-space:nowrap}
+#endTitle{position:absolute;top:8%;left:30%;transform:translateX(-50%);font:900 3.1cqw/1.25 "Microsoft YaHei";color:#fff6bb;-webkit-text-stroke:.48cqw #923c14;paint-order:stroke fill;filter:drop-shadow(0 .25cqw #a9571b)}
+#veil{background:radial-gradient(ellipse,#fffdf2,#ffe8aa)}
+.control-bar{flex-wrap:wrap}
+</style><style>body{padding:0;background:#162944}.player{width:min(100vw,177.77778vh)}#stage{border-radius:0}.control-bar{display:none!important}</style></head><body>
+  <main class="player" aria-label="升学之路动画预览">
+    <div id="stage"><img alt="升学之路" style="display:block;width:100%" src="../../assets/school/升学地图_V1.0/总览.png"><svg viewBox="0 0 1344 756" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+<defs><path id="spark" d="M0 -14 Q2 -2 11 0 Q2 2 0 14 Q-2 2 -11 0 Q-2 -2 0 -14Z" fill="#fffbd5" stroke="#ffb42c" stroke-width="2"/></defs>
+<defs>
+<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5e4cb"/><stop offset=".48" stop-color="#fbedda"/><stop offset="1" stop-color="#f9ead5"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#756a42" stop-opacity=".5"/><stop offset=".83" stop-color="#88754a" stop-opacity=".55"/><stop offset="1" stop-color="#87734b" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M-2 677 H115 Q125 677 125 664" fill="none" stroke="url(#edge)" stroke-width="4"/>
+<path d="M-2 678 H116 Q128 678 128 665 V680 Q126 717 153 719 L-2 719Z" fill="#f8e9d3"/>
+<path d="M-2 678 H162 V720 H-2Z" fill="url(#sand)"/>
+<path d="M-2 720 H177" stroke="url(#edge)" stroke-width="1.8"/>
+<g id="trail"  fill="none" stroke-linejoin="round"><path id="line" stroke="#fffede" stroke-width="19"/><path id="gold" stroke="#fa9012" stroke-width="15"/></g>
+<g id="arrival"><use href="#spark" x="-49" y="-14"/><use href="#spark" x="47" y="-26"/></g>
+<g id="actor"><ellipse rx="45" ry="46" cy="3" fill="#713416" opacity=".17"/><circle r="46" fill="white"/><image id="face" x="-42" y="-42" width="84" height="84"/></g></svg><svg viewBox="0 0 1344 756" style="position:absolute;inset:0;width:100%;pointer-events:none">
+<g id="campusLight" style="mix-blend-mode:hard-light" fill="#ffcd50"></g>
+<g id="schoolTag" opacity="0" style="filter:drop-shadow(0 3px 2px #37452555)">
+<path d="M-34 -55H34a23 23 0 0 1 0 46H9L0 0 -9 -9H-34a23 23 0 0 1 0 -46Z" fill="#205e90" stroke="#fff9e6" stroke-width="3"/>
+<text text-anchor="middle" y="-22" font-family="Microsoft YaHei" font-size="28" font-weight="900" fill="white"></text></g></svg><canvas id="sky" width="1344" height="756" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas><div id="campus"><img id="building" style="width:100%;display:block"><svg viewBox="0 0 1344 756" style="position:absolute;inset:0;width:100%"><g id="windows" fill="#ffcd50" style="mix-blend-mode:hard-light"></g></svg><div id="bird"><img id="faceLocal"><span id="label"></span></div><div id="endTitle"></div></div><div id="veil"></div></div>
+
+  </main>
+
+  <script>const pts=[[[-50,699],[147,699],[147,650]],[[147, 699], [236, 699], [302, 619], [417, 619], [417, 577]], [[417, 619], [526, 619], [593, 539], [733, 539], [733, 497]], [[733, 539], [868, 539], [934, 450], [1107, 450], [1107, 408]]],faces={"\u95f9\u95f9": "../../assets/ui/page-05/av0.png", "\u76ae\u76ae": "../../assets/ui/page-05/av1.png", "\u806a\u806a": "../../assets/ui/page-05/congcong-a2.png", "\u4e50\u4e50": "../../assets/ui/page-05/av3.png"};
+const node=id=>document.getElementById(id), clamp=x=>Math.max(0,Math.min(1,x));
+const smooth=x=>clamp(x)**2*(3-2*clamp(x));
+const lengths=pts.map(points=>points.slice(1).reduce((l,[x,y],i)=>l+Math.hypot(x-points[i][0],y-points[i][1]),0));
+const travel=lengths.map((n,i)=>i===0?1260:Math.round(n/0.30));
+window.durations=travel.map((t,i)=>t+(i===0?1430:2660));
+const fx=node('sky').getContext('2d'),pi=Math.PI;
+const shows=[[],[[416,190,92,0],[275,225,52,180],[546,220,60,290]],[[732,108,83,0],[593,189,60,175],[861,153,55,290]],[[933,78,65,0],[1245,88,59,160],[839,159,43,310]]];
+function celebrate(i,end){
+ fx.clearRect(0,0,1344,756);
+ if(end<250)return;
+ const [x,y]=pts[i].at(-1),door=[612,527,447,357][i];
+ fx.save();
+ fx.globalAlpha=Math.sin(pi*clamp((end-250)/630));
+ const light=fx.createRadialGradient(x,door,1,x,door,65);
+ light.addColorStop(0,'#fffcec');light.addColorStop(.34,'#ffe47cdd');light.addColorStop(1,'#ffca3100');
+ fx.fillStyle=light;fx.fillRect(x-66,door-66,132,132);fx.restore();
+ function stroke(x,y,a,b,c,w){fx.strokeStyle=c;fx.lineWidth=w;fx.lineCap='round';fx.beginPath();fx.moveTo(x,y);fx.lineTo(a,b);fx.stroke()}
+ shows[i].forEach(([cx,cy,r,delay],j)=>{
+ const u=(end-865-delay)/930;
+ if(u<-.29||u>=1)return;
+ fx.save();
+ const color=['#ff7312','#ff3762','#166bf4'][j];
+ if(u<0){
+ const h=cy+u*u*910;
+ fx.globalAlpha=clamp((u+.29)*14);
+ stroke(cx,h,cx,h+19,color,5);stroke(cx,h,cx,h+18,'#fff9ac',3);
+ }else{
+ const k=1-(1-u)**3;
+ for(let n=0;n<32;n++){
+ const a=n*pi/16+j*.4,rad=r*(n%2?.65:1)*(.94+.06*Math.cos(n*12));
+ const dx=Math.sin(a)*rad,dy=Math.cos(a)*rad;
+ const pos=v=>[cx+dx*(1-(1-v)**3),cy+dy*(1-(1-v)**3)+v*v*28];
+ const [px,py]=pos(u),[bx,by]=pos(Math.max(0,u-.19));
+ fx.globalAlpha=(1-smooth((u-.48)/.5))*(n%2?.85:1);
+ stroke(bx,by,px,py,color,8*(1-u*.55));stroke(bx,by,px,py,'#fff8ba',2.6*(1-u*.55));
+ if(n%4===0){
+ fx.save();fx.translate(px,py);fx.scale(1,1.18);fx.beginPath();
+ for(let m=0;m<8;m++){let z=(m%2?3.6:9)*(1-.45*u);fx.lineTo(z*Math.sin(m*pi/4),z*Math.cos(m*pi/4))}
+ fx.closePath();fx.lineWidth=2.6;fx.strokeStyle=color;fx.stroke();fx.fillStyle='#fffbd6';fx.fill();fx.restore()
+ }
+ }
+ fx.globalAlpha=1-smooth(u/.4);fx.fillStyle='#fffcec';fx.beginPath();fx.arc(cx,cy,3+11*(1-k),0,2*pi);fx.fill()
+ }
+ fx.restore()
+ });
+}
+
+let last=-1,prev='';
+window.paint=function(i,role,ms){
+ const path=node('gold');
+ if(last!==i){
+  const line='M'+pts[i].join(' L');
+  path.setAttribute('d',line);node('line').setAttribute('d',line);last=i;
+ }
+ if(prev!==role){node('face').setAttribute('href',faces[role]);prev=role}
+ const t=clamp((ms-430)/travel[i]), edge=.21;
+ const k=(t<edge?t*t/(2*edge):t>1-edge?1-edge-(1-t)**2/(2*edge):t-edge/2)/(1-edge);
+ const {x,y}=path.getPointAtLength(k*lengths[i]);
+ const end=ms-430-travel[i],pop=Math.sin(Math.PI*clamp(end/340));
+ const scale=.80+.20*smooth(ms/230)-.23*smooth((t-.78)/.22)+.06*pop;
+ node('actor').setAttribute('transform','translate('+x+' '+y+') scale('+scale+')');
+ const enter=smooth((end-205)/360);
+ node('actor').setAttribute('transform','translate('+x+' '+(y-enter*[38,50,50,51][i])+') scale('+scale*(1-enter*.9)+')');
+ node('actor').setAttribute('opacity',1-smooth((enter-.62)/.38));
+ celebrate(i,end);
+ const tag=node('schoolTag'),light=node('campusLight');
+ const a=i?smooth((end-555)/370):0;
+ tag.setAttribute('opacity',a);
+ tag.setAttribute('transform','translate('+pts[i].at(-1)[0]+' '+([0,345,222,73][i]+12*(1-a))+') scale('+(1+.105*Math.sin(Math.PI*a))+')');
+ tag.querySelector('text').textContent=['','初中','高中','大学'][i];
+ if(light.dataset.school!=i){
+  light.dataset.school=i;
+  light.innerHTML=[[],[[309,470,21,57],[348,470,20,57],[467,470,20,57],[505,470,21,57]],[[597,354,42,28],[597,419,42,29],[711,352,44,29],[827,354,41,28],[827,419,41,29]],[935,1175].map(x=>[255,296,337].map(y=>[x+4,y,x===1175?97:94,23])).flat()][i].map(([x,y,w,h])=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>').join('');
+ }
+ Array.from(light.children).forEach((el,j)=>el.setAttribute('opacity',.76*smooth((end-360-j*62)/275)));
+
+ const [gx,gy]=pts[i].at(-1);
+ node('arrival').setAttribute('transform','translate('+gx+' '+(gy-14*smooth(end/480))+')');
+ node('arrival').setAttribute('opacity',Math.sin(Math.PI*clamp(end/480)));
+ node('trail').setAttribute('opacity',.35+.65*smooth(ms/260));
+};
+
+
+const schools=[{"src": "../../assets/school/升学地图_V1.0/小学.png", "id": 0, "door": [400, 613], "levels": [{"x": 220, "y": 613, "label": "一年级", "windows": [[145, 593, 151, 40], [505, 593, 151, 40]]}, {"x": 220, "y": 541, "label": "二年级", "windows": [[145, 521, 151, 40], [505, 521, 151, 40]]}, {"x": 220, "y": 469, "label": "三年级", "windows": [[145, 449, 151, 40], [342, 449, 117, 40], [505, 449, 151, 40]]}, {"x": 220, "y": 397, "label": "四年级", "windows": [[145, 377, 151, 40], [342, 377, 117, 40], [505, 377, 151, 40]]}, {"x": 220, "y": 325, "label": "五年级", "windows": [[145, 305, 151, 40], [342, 305, 117, 40], [505, 305, 151, 40]]}, {"x": 220, "y": 253, "label": "六年级", "windows": [[145, 233, 151, 40], [342, 233, 117, 40], [505, 233, 151, 40]]}]}, {"src": "../../assets/school/升学地图_V1.0/初中.png", "id": 1, "door": [400, 602], "levels": [{"x": 220, "y": 570, "label": "初一", "windows": [[145, 543, 151, 54], [505, 543, 151, 54]]}, {"x": 220, "y": 464, "label": "初二", "windows": [[145, 437, 151, 54], [505, 437, 151, 54], [342, 438, 117, 49]]}, {"x": 220, "y": 366, "label": "初三", "windows": [[145, 339, 151, 54], [505, 339, 151, 54], [342, 353, 117, 49]]}]}, {"src": "../../assets/school/升学地图_V1.0/高中.png", "id": 2, "door": [400, 600], "levels": [{"x": 218, "y": 570, "label": "高一", "windows": [[145, 543, 39, 54], [215, 543, 81, 54], [505, 543, 81, 54], [617, 543, 39, 54]]}, {"x": 218, "y": 464, "label": "高二", "windows": [[145, 437, 39, 54], [215, 437, 81, 54], [505, 437, 81, 54], [617, 437, 39, 54], [371, 441, 58, 44]]}, {"x": 218, "y": 366, "label": "高三", "windows": [[145, 339, 39, 54], [215, 339, 81, 54], [505, 339, 81, 54], [617, 339, 39, 54], [371, 338, 58, 44]]}]}, {"src": "../../assets/school/升学地图_V1.0/大学.png", "id": 3, "door": [672, 615], "levels": [{"x": 330, "y": 583, "label": "大一", "windows": [[162, 564, 163, 39], [379, 564, 165, 39], [800, 564, 165, 39], [1019, 564, 164, 39]]}, {"x": 330, "y": 513, "label": "大二", "windows": [[162, 494, 163, 39], [379, 494, 165, 39], [800, 494, 165, 39], [1019, 494, 164, 39]]}, {"x": 330, "y": 442, "label": "大三", "windows": [[162, 423, 163, 39], [379, 423, 165, 39], [800, 423, 165, 39], [1019, 423, 164, 39]]}, {"x": 330, "y": 371, "label": "大四", "windows": [[162, 352, 163, 39], [379, 352, 165, 39], [800, 352, 165, 39], [1019, 352, 164, 39]]}]}];
+const mapFrame=window.paint,step=Journey.session.step,role=Journey.names[Journey.session.role];
+let endAt=0;
+const labels=['小学','初中','高中','大学'],starts=[1,7,10,13];
+function floorView(s,f,t,k,e,p){
+ const bird=node('bird'),label=node('label'),group=node('windows'),building=node('building');
+ if(building.dataset.id!=s.id){
+  building.dataset.id=s.id;building.src=s.src;
+  group.innerHTML=s.levels.map(l=>'<g>'+l.windows.map(([x,y,w,h])=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>').join('')+'</g>').join('')
+ }
+ Array.from(group.children).forEach((g,j)=>g.setAttribute('opacity',.84*e*((j===f?1-k:0)+(j===t?k:0))));
+ const a=s.levels[f],b=s.levels[t],x=a.x+(b.x-a.x)*k,y=a.y+(b.y-a.y)*k;
+ bird.style.left=(s.door[0]*(1-e)+x*e)/13.44+'%';
+ bird.style.top=(s.door[1]*(1-e)+y*e-72*Math.sin(Math.PI*e))/7.56+'%';
+ bird.style.opacity=clamp(e*3);bird.style.transform='translate(-50%,-50%) scale('+(.35+.65*clamp(e*3)+.06*p)+')';
+ if(bird.dataset.role!==role){node('faceLocal').src=faces[role];bird.dataset.role=role}
+ label.textContent=k>=.7?b.label:a.label;
+ label.style.opacity=smooth((e-.7)/.3);label.style.color=p>.25?'#ffdf63':'white';
+ label.style.width=s.id?'8.7cqw':'10.75cqw'
+}
+let elapsed=0,running=false,lastTime=null;
+function render(){
+ const n=step,i=starts.filter(j=>j<=n).length-1,s=schools[i],g=n-starts[i],cross=!g&&i>0;
+ const shift=cross?travel[i]-travel[1]:0;
+ const skipIntro=cross?2050:0; const duration=(n===1?4200:n===17?3200:cross?8200+shift:2400)-skipIntro;
+ elapsed=Math.min(duration,elapsed);const t=elapsed+skipIntro;
+ endAt=duration;
+ const title=node('endTitle'),campus=node('campus'),veil=node('veil');
+ title.style.opacity=0;campus.style.opacity=1;veil.style.opacity=0;
+ if(cross||n===1){
+  const cut=cross?6000+shift:2505;
+  const prev=cross&&t<2050,overview=!prev&&t<cut-180;
+  const fade=(at)=>1-smooth(Math.abs(t-at)/300);
+  if(t>=1700&&t<=cut+180)mapFrame(i,role,Math.max(0,t-(cross?2050:0)));
+  campus.style.opacity=prev?1-smooth((t-1700)/350):smooth((t-cut+180)/360);
+  if(prev){
+   const old=schools[i-1],l=old.levels.length-1;
+   floorView(old,l,l,1,1,0);title.textContent=labels[i-1]+'毕业';title.style.left='30%';
+   title.style.opacity=smooth((t-550)/350)*(1-smooth((t-1450)/310))
+  }else if(overview){}
+  else floorView(s,0,0,1,smooth((t-cut-200)/(cross?780:640)),Math.sin(Math.PI*smooth((t-cut-840)/590)))
+ }else if(n===17){
+  floorView(s,3,3,1,1,0);title.textContent='大学毕业';title.style.left='30%';title.style.top='10%';
+  title.style.opacity=smooth((t-450)/450);
+  Array.from(node('windows').children).forEach((el,j)=>el.setAttribute('opacity',.84*(j===3?1:smooth((t-650-190*j)/400))))
+ }else floorView(s,g-1,g,smooth((t-770)/560),1,Math.sin(Math.PI*smooth((t-1200)/520)));
+ if(n!==17)title.style.top='8%'
+}
+function setRun(v){running=v;lastTime=null}
+function restart(){elapsed=0;setRun(true);render()}
+function tick(now){
+ if(running){
+  if(lastTime!==null)elapsed+=now-lastTime;lastTime=now;render();
+  if(elapsed>=endAt){setRun(false);document.body.dataset.done="yes";Journey.arrive()}
+ }
+ requestAnimationFrame(tick)
+}
+document.onvisibilitychange=()=>setRun(!document.hidden);
+
+restart();requestAnimationFrame(tick);</script></body></html>

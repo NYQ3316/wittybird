@@ -1,0 +1,393 @@
+<!doctype html><meta charset=utf-8><script src="travel.js"></script><script src="school-rules.js"></script><script src="journey.js"></script><title>升学挑战 · 年级学习</title>
+<style>
+@font-face{font-family:"WittyBird Game Sans Extended";src:url(../../assets/ui/team-result/WB.woff2);font-weight:700}
+body{margin:0;overflow:hidden;background:#142d49;color:#214365;font:700 36px "WittyBird Game Sans Extended","Microsoft YaHei",sans-serif;user-select:none}
+main{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:url(../../assets/shared/backgrounds/scene-morning.png);overflow:hidden;text-align:center}
+main>*{position:absolute}header{left:350px;width:1220px;height:310px;background:url(../../assets/shared/ui/question/答题题匣.webp)}
+nav{background:url(../../assets/shared/ui/question/v2-drawer.png);width:1232px;margin-left:-6px;line-height:74px;color:white;text-shadow:0 3px #245da3;letter-spacing:2px}
+nav span{margin-left:32px;color:#ffea99}
+canvas{position:absolute;left:60px;top:70px}
+#bar{left:162px;top:261px;position:absolute;width:920px;height:8px;background:url(../../assets/shared/ui/question/timer-fill.png);transform-origin:left}
+.box{top:425.5px;width:308px;height:185px;background:url(../review/文字箱合成.png);display:grid;place-content:center;cursor:pointer;font-size:48px;color:#663d22;filter:drop-shadow(0 9px 2px #74451736)}
+.box b{width:245px;line-height:1.06;overflow-wrap:anywhere}
+.selected{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #ffdb37)}
+#bird{top:711px;width:256px;left:832px;transition:left .14s;cursor:pointer}
+#shadow{top:940px;width:196px;height:38px;border-radius:100%;background:#29699446;transition:left .14s}
+#guide{left:0;top:978px;width:1920px;filter:drop-shadow(0 4px 0 #418aca55)}
+#feedback{left:590px;top:234px;width:740px;height:92px;pointer-events:none}
+#feedback img{position:absolute;max-width:none}
+.cue-caption{position:absolute;transform:translate(-50%,-55.6%);white-space:nowrap;font-size:48px;line-height:1;color:white}
+aside{filter:drop-shadow(0 5px 1px #26548735)}
+#result:not(.p12){z-index:10;inset:0;background:#15385180;display:grid;place-content:center}
+article{width:820px;height:490px;background:url(../review/批改本缩略.png) center/100% 100%;display:grid;place-content:center;gap:36px}
+article strong{font-size:66px;color:#048265}button{font:inherit;color:white;border:4px solid white;border-radius:48px;background:#277dc6;padding:9px 30px;cursor:pointer}
+[hidden]{display:none!important}
+.actions{display:grid;gap:20px;justify-content:center}
+.actions button{width:340px;height:84px;box-shadow:0 5px 0 #15558d;background:linear-gradient(#419eee,#2376c3)}
+.actions #again{background:linear-gradient(#27ba95,#039477);box-shadow:0 5px 0 #086c5c}
+.actions button:hover,.actions button:focus-visible{filter:brightness(1.09)}
+body[data-phase="exam"] #result:not(.p12){padding-top:80px;gap:22px;background:linear-gradient(#143855a3,transparent 45%)} </style><style>
+
+
+#bird{top:682px}#shadow{top:910px}
+
+#rail,#world{inset:0;pointer-events:none}
+#result:not(.p12){gap:34px;background:linear-gradient(#143855ab,transparent 75%);align-content:start;padding-top:150px}
+#result:not(.p12) strong{font-size:78px;color:#fff6bf;text-shadow:0 5px 0 #1e598f,0 8px 16px #17335688}
+#result:not(.p12) button{justify-self:center}
+#game{touch-action:none}
+body[data-phase="exam"] #result:not(.p12){padding-top:80px;gap:22px;background:linear-gradient(#143855a3,transparent 45%)} </style><link rel="stylesheet" href="../pause12.css">
+<style>#game.paused12 > :not(#result){visibility:hidden!important}#bird{aspect-ratio:1;animation:none!important}#game .box div{position:static}</style>
+<script src="../review-motion.js"></script><script src="pause.js"></script><script src="answers.js"></script><body data-phase="intro"><main id="game"><canvas id="world" width="1920" height="1080"></canvas><canvas id="rail" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="15" width="1920" height="1080"></canvas>
+<header id="board"><nav>六年级 · 数学<span id="count"></span></nav><section id="stem"></section><div id="bar"></div></header>
+<div class="box" style="left:526px"></div><div class="box" style="left:1086px"></div>
+<div id="shadow"></div><img id="bird"><div hidden id="feedback"></div><div hidden id="result"></div>
+</main>
+<script src="rail.js"></script><script src="../stem-layout.js"></script><script>
+const CloseCue = (() => {
+  const glints=[[-1,-42,33,0],[1,-42,33,0],[-1,2,22,46],[1,2,22,46],[-1,33,15,100],[1,33,15,100],[-1,-14,13,132],[1,-14,13,132]];
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const smooth=x=>(x=clamp(x),x*x*(3-2*x));
+  const easy=x=>1-(1-clamp(x))**3;
+  const track=(t,points)=>{ for(let i=1;i<points.length;i++){const [a,u]=points[i-1],[b,v]=points[i];if(t<=b)return u+(v-u)*smooth((t-a)/(b-a));} return points[points.length-1][1]; };
+  function judge(correctPos,accepted){
+    if(!correctPos.length)return 'none';
+    if(!correctPos.every(i=>accepted[i]===true))return 'timeout';
+    return accepted.some((hit,i)=>hit&&!correctPos.includes(i))?'complete':'perfect';
+  }
+  function show(host,kind,rng=Math.random){
+    host.replaceChildren(); host.hidden=false; host.setAttribute('aria-label',({complete:'仍需努力',perfect:'完美答题',timeout:'回答超时',none:'本题没有正确答案'})[kind]);
+    const parts={};
+    function part(id,key,w,h,x=0,y=0){const el=document.createElement('img');el.src='../../assets/shared/ui/question/page07-v16-'+key+'.png';el.alt='';el.draggable=false;el.style.width=(w/7.4)+'%';el.style.left=((370+x-w/2)/7.4)+'%';el.style.top=((46+y-h/2)/.92)+'%';host.appendChild(el);parts[id]=el;}
+    if(kind==='perfect'){part('base','perfectSign',740,92);part('star','star',76,74,-107,-2);glints.forEach(([side,y,w],i)=>part('s'+i,'spark',w,w,side*165,0));part('gleam','spark',15,15,-137,-24);part('twinkle','spark',11,11,-76,15);}
+    else if(kind==='complete'){part('base','timeoutSign',740,92);}
+    else if(kind==='timeout'){part('base','timeoutSign',740,92);part('clock','clock',66,66,-103,-2);part('hand','hand',66,66,-103,-2);}
+    else {part('base','none',740,92);part('face','face'+Math.floor(rng()*4),72,80,-194,-8);}
+    const spec={complete:['仍需','努力','#FFF5C7','rgba(57,42,99,.65)',370,200],perfect:['完美','答题','#FFED82','rgba(0,62,46,.75)',400,200],timeout:['回答','超时','#FFF5C7','rgba(57,42,99,.65)',400,200],none:['本题','没有','#FFDC72','rgba(15,52,106,.70)',408,392]}[kind];
+    const caption=document.createElement('div'); caption.className='cue-caption';
+    Object.assign(caption.style,{left:(spec[4]/7.4)+'%',top:(44/.92)+'%',width:(spec[5]/7.4)+'%',textShadow:'0 1.1px 0 '+spec[3]});
+    const accent=document.createElement('span'); accent.style.color=spec[2]; accent.textContent=kind==='perfect'?spec[0]:spec[1];
+    if(kind==='perfect'){caption.append(accent,document.createTextNode(spec[1]));}
+    else if(kind==='timeout'||kind==='complete'){caption.append(document.createTextNode(spec[0]),accent);}
+    else {caption.append(document.createTextNode(spec[0]),accent,document.createTextNode('正确答案'));}
+    host.appendChild(caption);
+    return {host,kind,parts};
+  }
+  function render(cue,t){
+    if(!cue || cue.host.hidden)return; const {host,kind,parts:a}=cue; t=Math.max(0,t);
+    host.style.opacity=kind==='perfect'?easy(t/160):smooth(t/(kind==='timeout'?225:180));
+    if(kind==='perfect'){
+      const lift=track(t,[[0,8],[160,-14],[320,2],[408,0]]),pop=track(t,[[0,.52],[160,1.16],[310,.95],[408,1]]),star=track(t,[[0,-17],[160,8],[340,0]]);
+      a.star.style.transform=`translateY(${lift/.74}%) rotate(${star}deg) scale(${pop})`;
+      glints.forEach(([side,y,w,delay],i)=>{const n=clamp((t-105-delay)/360),v=n===1?0:Math.sin(Math.PI*n)**1.35,r=easy(n);a['s'+i].style.opacity=v;a['s'+i].style.transform=`translate(${side*r*(i<2?43:i<4?75:52)*100/w}%,${y*r*100/w}%) scale(${v}) rotate(${side*(1-r)*36}deg)`;});
+    } else if(kind==='timeout'){a.hand.style.transformOrigin='50% 52.32558%';a.hand.style.transform=`rotate(${-50*(1-easy((t-85)/395))}deg)`;}
+  }
+  return {judge,show,render};
+})();
+
+function learnLoop(bank, emit, ms, grade, initial) {
+  let phase = "idle";
+  let index = 0;
+  let side = null;
+  let deadline = null;
+  let progress = initial;
+  let prior=initial;let started = false;
+  let marks = [];
+  let pending = null;
+  let nextIndex = 0;
+
+  function snapshot() {
+    return {
+      phase,
+      q: bank[index%bank.length],
+      index,
+      side,
+      deadline,
+      progress,
+      marks: marks.slice(-1)
+    };
+  }
+
+  function send(event) {
+    emit(event, snapshot());
+  }
+
+  function beginQuestion(i) {
+    index = i;
+    deadline = null;
+    pending = null;
+    phase = "opening";
+    send("question");
+  }
+
+  function settle(now) {
+    if (phase === "answer" && now >= deadline) {
+      pending = "timeout";
+      nextIndex = index + 1;
+      phase = "feedback";
+      marks = [{ result: "timeout" }];
+      deadline = now+1250;send("feedback");
+    } else if (phase === "jump" && now >= deadline) {
+      const correct = side === bank[index%bank.length].right;
+      pending = correct ? "correct" : "wrong";
+      nextIndex = index + 1;
+      phase = "feedback";
+      prior=progress;progress = Math.max(0, Math.min(grade + 9, progress + (correct ? 1 : -1)));
+      marks = [{ result: pending }];
+      deadline = now+1250;send("feedback");
+    } else if (phase === "feedback" && now >= deadline) {
+      if ((pending === "wrong" && prior === 0) || progress >= grade + 9) {
+        phase = "end";
+        deadline = null;
+        send("end");
+      } else {
+        beginQuestion(nextIndex);
+      }
+    }
+  }
+
+  return {
+    start(now) {
+      if (started) return;
+      started = true;
+      beginQuestion(0);
+    },
+    open(now) {
+      settle(now);
+      if (phase !== "opening") return;
+      phase = "answer";
+      deadline = now + ms;
+      send("ready");
+    },
+    move(newSide, now) {
+      settle(now);
+      if (newSide !== 0 && newSide !== 1) return;
+      if (phase !== "answer") return;
+      side = newSide;
+      send("move");
+    },
+    jump(now) {
+      settle(now);
+      if (phase !== "answer") return;
+      if(side===null)return;phase = "jump";
+      deadline = now + 330;
+      send("jump");
+    },
+    tick(now) {
+      settle(now);
+    }
+  };
+}
+const param=new URLSearchParams(location.search),role=Journey.session.role
+const ms=20000,boxes=[...document.querySelectorAll('.box')]
+const readyBird=parent.reviewBirds.load(role)
+const motion=reviewMotion(role,parent.reviewBirds,bird)
+let s,gameLoop,cue,cueStart
+function resize(){game.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'}
+onresize=resize;resize()
+
+function start(){
+const qs=Journey.deck();
+gameLoop=learnLoop(qs,render,ms,Journey.session.grade,initial);gameLoop.start(nowGame())}
+const historyLog=[];function render(event,state){
+s=state;
+motion.event(event,event==='jump'?{...s,deadline:nowGame()+330}:s,nowGame())
+if(event==='question')parent.GameAudio?.effect('question')
+if(event==='ready')Journey.voice(s.q)
+if(event==='move')parent.GameAudio?.effect('move')
+if(event==='feedback'){
+ Journey.stopVoice()
+ const answer=s.marks.at(-1).result
+ parent.GameAudio?.effect(answer==='correct'?'correct':answer==='timeout'?'timeup':'incorrect')
+}
+phase(s.phase);document.body.dataset.progress=s.progress;rail.setAttribute('aria-valuenow',s.progress)
+if(event==='question'){old=s.progress;kind='idle'}
+if(event==='feedback'){kind=s.marks[0].result;historyLog.push({subject:s.q.subject,result:kind});stamp=nowGame()}
+bar.hidden=s.phase==='feedback';board.style.backgroundImage=bar.hidden?'url(../../assets/shared/ui/question/收题题匣.png)':'url(../../assets/shared/ui/question/答题题匣.webp)'
+if(event==='end'){
+cue=null;feedback.hidden=true;board.hidden=true;bird.hidden=shadow.hidden=true;boxes.forEach(b=>b.hidden=true)
+if(s.progress===capacity){phase('celebrate');celebration=nowGame()}
+else finish(false)
+return}
+let x=[680,1240][s.side]||960
+if(event==='question'||event==='move'){
+bird.hidden=shadow.hidden=board.hidden=false;result.hidden=feedback.hidden=true;cue=null
+if(event==='question'){
+board.querySelector('nav').firstChild.textContent=Journey.label+' · '+s.q.subject;count.textContent='第 '+(s.index+1)+' 题'
+stem.replaceChildren(StemLayout.create(s.q,'年级学习',1100,178,parent.reviewQuestionImages,'#152642'))
+bar.style.transform='none';board.animate([{transform:'translateY(-310px)'},{transform:'translateY(0)'}],220).finished.then(()=>gameLoop.open(nowGame()))
+}
+bird.style.left=x+'px';shadow.style.left=x-98+'px'
+boxes.forEach((b,i)=>{b.hidden=false;b.classList.toggle('selected',s.side===i);});if(event==='question')SchoolAnswers.show(boxes,s.q,parent.reviewQuestionImages)
+}
+if(event==='jump'){
+boxes[s.side].classList.remove('selected')
+bird.getAnimations().filter(a=>a.animationName).forEach(a=>a.cancel())
+
+}
+if(event==='feedback'){
+
+let ok=s.marks.at(-1).result==='correct'
+boxes.forEach((b,i)=>{b.classList.remove('selected');b.animate([{opacity:1},{transform:i===s.side&&s.marks.at(-1).result!=='timeout'?'translateY(-32px)':'none',opacity:0}],160).finished.then(()=>{if(s.phase==='feedback')b.hidden=true})})
+cueStart=nowGame();cue=CloseCue.show(feedback,ok?'perfect':s.marks.at(-1).result==='timeout'?'timeout':'complete');CloseCue.render(cue,0)
+}
+}
+
+const A={},rail=document.getElementById('rail'),rc=rail.getContext('2d'),wc=document.getElementById('world').getContext('2d')
+const phase=p=>document.body.dataset.phase=p,nowGame=SchoolPause.now
+rail.setAttribute('aria-valuemax',capacity)
+let initial=0,old=initial,kind='idle',stamp=0,celebration=null,began
+function finish(win){
+ result.hidden=false
+ Journey.learn(win,historyLog)
+}
+function input(side){
+ if(SchoolPause.paused()||!gameLoop||s.phase!=='answer')return
+ if(s.side===side)gameLoop.jump(nowGame());else gameLoop.move(side,nowGame())
+}
+boxes.forEach((b,i)=>b.onclick=()=>input(i))
+bird.onclick=()=>!SchoolPause.paused()&&gameLoop?.jump(nowGame())
+onkeydown=e=>{
+ if(e.repeat)return
+
+ if(!gameLoop||SchoolPause.paused())return
+ if(['ArrowLeft','ArrowRight'].includes(e.key))gameLoop.move(+(e.key==='ArrowRight'),nowGame())
+ if([' ','ArrowUp','Enter'].includes(e.key)&&result.hidden){e.preventDefault();gameLoop.jump(nowGame())}
+}
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>(1-Math.cos(clamp(x)*Math.PI))/2
+function sprite(pic,x,feet,h,flip=false){
+ const w=h*pic.width/pic.height
+ wc.save();wc.translate(x,feet);if(flip)wc.scale(-1,1)
+ wc.fillStyle='#34563740';wc.beginPath();for(const off of [0]){
+ wc.beginPath();wc.ellipse(off,922-feet,66,12,0,0,7);wc.fill()}
+ wc.drawImage(pic,-w/2,-h,w,h);wc.restore()
+}
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const gateEase = v => {
+  v = clamp01(v);
+  return v * v * v * (v * (v * 6 - 15) + 10);
+};
+const gateMix = (a, b, t) => a + (b - a) * t;
+
+function gateMotion(t, right) {
+  const startX = right ? 1240 : 680;
+  const player = { x: startX, y: 925, h: 232 };
+
+  if (t > 1100 && t < 2100) {
+    const u=(t-1100)/1000;const p=u*u*(3-2*u)+u*u*(u-1)*(190/(1390-startX));
+    player.x = gateMix(startX, 1390, p);
+    player.y = 925 - 16 * Math.sin(3*Math.PI*p)**2;
+    player.h = gateMix(232, 180, p) ;
+  } else if (t >= 2100 && t < 2850) {
+    const u=(t-2100)/750;const p=u*u*(3-2*u)+u*(1-u)*(1-u)*142.5/246;
+    player.x = gateMix(1390, 1636, p);
+    player.y = gateMix(925, 962, p) - 45 * Math.sin(Math.PI * p)**2;
+    player.h = gateMix(180, 158, p) ;
+  } else if (t >= 2850) {
+    player.x = 1636;
+    player.y = 962;
+    player.h = 158;
+  }
+
+  const starts = [
+    { x: 1691, y: 1030, h: 64 },
+    { x: 1738, y: 1030, h: 64 },
+    { x: 1784, y: 1030, h: 58 }
+  ];
+  const ends = [
+    { x: 1718, y: 1050, h: 112 },
+    { x: 1793, y: 1020, h: 115 },
+    { x: 1871, y: 1045, h: 102 }
+  ];
+  const delays = [1800, 1920, 2040];
+
+  const partners = starts.map((start, i) => {
+    const p = gateEase((t - delays[i]) / (2850 - delays[i]));
+    const bounce = t < delays[i] || t >= 2850
+      ? 0
+      : Math.sin(Math.PI * clamp01((t - delays[i]) / (2850 - delays[i])));
+    return {
+      x: gateMix(start.x, ends[i].x, p),
+      y: gateMix(start.y, ends[i].y, p) - (i === 1 ? 12 : 16) * bounce,
+      h: gateMix(start.h, ends[i].h, p)
+    };
+  });
+
+  return [player, ...partners];
+}
+function actor(ctx,img,x,y,h,hop=0){
+ const w=h*img.width/img.height
+ ctx.fillStyle='#24472c40';ctx.beginPath();ctx.ellipse(x,y,w*.4,h*.053,0,0,7);ctx.fill()
+ ctx.drawImage(img,x-w/2,y-h-hop,w,h)
+}
+
+
+function welcome(c){
+ const group=gateMotion(c,s.side)
+ for(let i=1;i<=3;i++){
+  const {x,y,h}=group[i]
+  actor(wc,A['joy'+((role+i)%4+1)],x,1030+36*gateEase((c-1800)/1050),h,1030+36*gateEase((c-1800)/1050)-y)
+ }
+}
+function journey(c){
+ const {x,y,h}=gateMotion(c,s.side)[0]
+ const ground=925+140*gateEase((c-2100)/750)
+ actor(rc,c<1100?A['front'+(role+1)]:c<2160?(role?A["front"+(role+1)]:A.side):A['joy'+(role+1)],x,ground,h,ground-y)
+ if(c>=4300&&result.hidden)finish(true)
+}
+function paint(t){
+ const intro=t-began, c=celebration===null?-1:t-celebration
+ wc.clearRect(0,0,1920,1080)
+ wc.drawImage(A.roof,1540,780);wc.drawImage(A.wall,0,924)
+ const opening=ease((c-1170)/590)
+ wc.drawImage(A.door,1664,910)
+ if(opening>0&&opening<1){
+  wc.save();wc.globalAlpha=1-ease((opening-.8)/.2)
+  wc.drawImage(A.door,33,0,82,167,1664,910,148,167);wc.restore()
+ }
+ if(opening>0){
+  wc.save();wc.beginPath();wc.rect(1738-74*opening,910,148*opening,167);wc.clip()
+  if(opening<1)welcome(c);wc.restore();if(opening>=1)welcome(c)
+ }
+ const door=intro<2850?A.hi:A.wait
+ for(let i=0;i<2;i++){
+  const w=74*(1-opening)
+  if(w>0){
+   wc.save()
+   if(opening>0){
+    wc.globalAlpha=1-ease((opening-.8)/.2);wc.translate(1664+i*(148-w),910);wc.scale(w/74,1);wc.translate(-74*i,0)
+    wc.beginPath();wc.moveTo(0,60);wc.lineTo(16,60);wc.quadraticCurveTo(66,24,132,60);wc.lineTo(148,60);wc.lineTo(148,167);wc.lineTo(0,167);wc.closePath();wc.clip()
+    wc.drawImage(door,74*i,0,74,167,74*i,0,74,167)
+   }else wc.drawImage(door,74*i,0,74,167,1664+74*i,910,74,167)
+   wc.restore()
+  }
+ }
+ if(intro<2850){
+  wc.save();wc.beginPath();wc.rect(1665,910,146,164);wc.clip()
+  wc.drawImage(A.door,48,0,50,42,1664,910,148,164)
+  const peek=ease(intro/390)*(1-ease((intro-2400)/450))
+  const y=931-23*peek-4*Math.sin(intro*.009)
+  wc.drawImage(A.friend,1692,y,92,148)
+  const drop=40*peek
+  wc.beginPath();wc.moveTo(1664,1074);wc.lineTo(1664,970+drop);wc.lineTo(1681,970+drop);wc.quadraticCurveTo(1738,933+drop,1795,970+drop);wc.lineTo(1812,970+drop);wc.lineTo(1812,1074);wc.closePath();wc.clip();wc.drawImage(A.wait,0,42,148,125,1664,952+drop,148,125)
+  wc.restore()
+ }
+ if(intro<3200)sprite((role?A["front"+(role+1)]:A.side),960,925-24*Math.sin(Math.PI*clamp((intro-540)/490)),232)
+ rc.clearRect(0,0,1920,1080);if(intro<3200)introRail(rc,A,initial,intro);else drawRail(rc,A,old,kind,t-stamp);if(c>=0)journey(c)
+}
+function tick(){
+ if(SchoolPause.paused())return requestAnimationFrame(tick)
+ const t=nowGame()
+ if(!gameLoop&&t-began>=3200)start()
+ if(gameLoop){gameLoop.tick(t)
+ if(s.phase==='answer')bar.style.transform='scaleX('+clamp((s.deadline-t)/ms)+')'
+ if(cue)CloseCue.render(cue,t-cueStart)
+ if(!bird.hidden)motion.paint(t)}
+ paint(t)
+ if(result.hidden)requestAnimationFrame(tick)
+}
+board.hidden=bird.hidden=shadow.hidden=true;boxes.forEach(b=>b.hidden=true)
+const sources={"spring": "../../assets/school/年级学习_V7.10/轨道/弹簧.png", "plate": "../../assets/school/年级学习_V7.10/轨道/推板.png", "tile": "../../assets/school/年级学习_V7.10/轨道/积木·常态.png", "side": "../../assets/characters/poses/闹闹·侧身.png", "friend": "../../assets/characters/poses/聪聪·探头.png", "star": "../../assets/school/年级学习_V7.10/轨道/星星.png", "rim": "../../assets/school/年级学习_V7.10/轨道/星星·边光.png", "glow": "../../assets/school/年级学习_V7.10/轨道/星星·外光.png", "hi": "../../assets/school/年级学习_V7.10/校门/校门·招呼.png", "wait": "../../assets/school/年级学习_V7.10/校门/校门·等待.png", "door": "../../assets/school/年级学习_V7.10/校门/校门·开启.png", "wall": "../../assets/school/年级学习_V7.10/轨道/轨道墙体.png", "roof": "../../assets/school/年级学习_V7.10/校门/校门门楣.png", "wrong": "../../assets/school/年级学习_V7.10/轨道/积木·跌落.png", "front2": "../../assets/characters/poses/皮皮·正面.png", "front3": "../../assets/characters/poses/聪聪·正面.png", "front4": "../../assets/characters/poses/乐乐·正面.png", "front1": "../../assets/characters/poses/闹闹·正面.png", "joy1": "../../assets/characters/poses/闹闹·欢跳.png", "joy2": "../../assets/characters/poses/皮皮·欢跳.png", "joy3": "../../assets/characters/poses/聪聪·欢跳.png", "joy4": "../../assets/characters/poses/乐乐·欢跳.png"};
+for(const [k,url] of Object.entries(sources)){A[k]=new Image;A[k].src=url}
+Promise.all([readyBird,document.fonts.load('700 48px "WittyBird Game Sans Extended"'),...[...Object.values(A)].map(f=>f.decode())]).then(()=>{began=nowGame();requestAnimationFrame(tick)}).catch(e=>{result.hidden=false;result.textContent='素材加载失败';console.error(e)})
+</script>

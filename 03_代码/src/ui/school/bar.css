@@ -1,0 +1,76 @@
+#bar {
+  position: absolute;
+  bottom: 1.2%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8cqw;
+  width: 100%;
+  transform: translateX(-50%);
+}
+
+
+
+#bar button {
+  box-sizing: border-box;
+  width: 18cqw;
+  aspect-ratio: 368 / 148;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: url("../../assets/school/毕业合影_V1.0/通用/idle.png") center / 100% 100% no-repeat;
+  color: #5b3320;
+  font-size: 2cqw;
+  font-weight: 900;
+  text-align: center;
+  cursor: pointer;
+}
+
+#bar button:focus {
+  outline: 0;
+}
+
+#bar button:focus,
+#bar button.selected,
+#bar button#shoot {
+  background-image: url("../../assets/school/毕业合影_V1.0/通用/active.png");
+  color: #091951;
+}
+
+#bar button img {
+  display: block;
+  width: 3.4cqw;height:3.4cqw;object-fit:contain;margin-right:.55cqw;
+}
+
+#bar button#shoot,
+#bar button#retry,
+#bar button#continue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding-bottom: 0.35cqw;
+}
+
+#bar button:focus,
+#bar button.selected {
+  padding-top: 0;
+
+}
+
+body[data-phase="live"] #bar button#retry,
+body[data-phase="live"] #bar button#continue,
+body[data-phase="review"] #bar button#shoot,
+body:not([data-phase="live"]):not([data-phase="review"]) #bar button {
+  display: none;
+}
+
+body[data-phase="live"] #bar button#shoot,
+body[data-phase="review"] #bar button#retry,
+body[data-phase="review"] #bar button#continue {
+  display: flex;
+}
+#bar button:is(.selected,#shoot){padding-bottom:.8cqw;font-family:"Microsoft YaHei",sans-serif}#bar button{font-family:"Microsoft YaHei",sans-serif}#shoot img{filter:brightness(.45)}
+body:is([data-phase=flash],[data-phase=leaving]) #bar{display:none}

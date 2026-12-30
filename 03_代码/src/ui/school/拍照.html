@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh"><meta charset="UTF-8"><script src="travel.js"></script><script src="school-rules.js"></script><script src="journey.js"></script><title>小学毕业 · 拍照留念</title>
+<link rel="stylesheet" href="bar.css"><style>
+body{margin:0;background:#302322;height:100vh;display:grid;place-items:center;font-family:"Microsoft YaHei",sans-serif}
+#stage{position:relative;width:min(100vw,177.77778vh);aspect-ratio:16/9;overflow:clip;container-type:inline-size;background:url(../../assets/school/成绩单_V1.0/desk.png) center/cover}
+#guide{display:none;position:absolute;inset:4%;background:linear-gradient(white,white) left top,linear-gradient(white,white) right top,linear-gradient(white,white) left bottom,linear-gradient(white,white) right bottom; background-size:6% .24cqw;background-repeat:no-repeat;filter:drop-shadow(0 .1cqw .12cqw #0005)}
+#guide:after{content:"";position:absolute;inset:0;background:inherit;background-size:.24cqw 6%}
+[data-phase=live] #guide{display:block}
+#label{position:absolute;top:5%;left:4%;font-size:1.18cqw;color:white;background:#263c48ae;border-radius:3cqw;padding:.44cqw 1cqw;display:none}
+[data-phase=live] #label{display:block}
+#white{opacity:0;pointer-events:none}
+#stage{background:url(../../assets/school/毕业合影_V1.0/通用/wood.png) center/cover}
+#rig{will-change:transform;position:absolute;inset:0;transform-origin:33% 42%;--near:translate(17%,1.04%) scale(1.48148148);--still:translate(17%,1.04%) scale(1.33333333)}
+#book{position:absolute;width:100%;height:84%;opacity:1;will-change:opacity}
+#book img{width:100%;display:block}
+#frame{position:absolute;left:19.5%;top:16.666667%;width:27%;aspect-ratio:432/456;overflow:hidden;--paper:0 0 0 .43cqw ivory,0 .85cqw 1.6cqw #68341255}
+#photo{display:block;width:100%;height:100%}
+[data-phase=live] #rig{transform:var(--near)}
+[data-phase=live] #book{opacity:0}
+[data-phase=live] #frame{border-radius:.65cqw;box-shadow:var(--paper)}
+[data-phase=flash] #rig{animation:pull 2550ms both}
+[data-phase=flash] #book{animation:reveal 810ms 1490ms both}
+[data-phase=flash] #frame{animation:seat 510ms 2010ms both}
+@keyframes pull{
+0%,14%{transform:var(--near);animation-timing-function:cubic-bezier(.18,.72,.24,1)}
+32%,58%{transform:var(--still);animation-timing-function:cubic-bezier(.38,.01,.22,1)}
+100%{transform:translate(0,0) scale(1)}}
+@keyframes reveal{from{opacity:0}to{opacity:1}}
+@keyframes seat{from{border-radius:.65cqw;box-shadow:var(--paper)}to{border-radius:0;box-shadow:none}}
+
+[data-phase=returning] #rig{animation:back 620ms cubic-bezier(.36,0,.44,1) both}
+[data-phase=returning] #book{animation:reveal 510ms reverse both}
+[data-phase=returning] #frame{animation:seat 240ms reverse both}
+[data-phase=returning] #bar{display:none}
+@keyframes back{from{transform:none}to{transform:var(--near)}}
+[data-phase=review] #bar,[data-phase=live] #bar{animation:buttons 240ms ease-out both}
+@keyframes buttons{from{opacity:0;translate:0 .5cqw}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){#stage *,#stage:before{animation:none!important;transition:none!important}}
+</style><link rel="stylesheet" href="fx.css">
+<body data-phase="live"><main id="stage">
+<div id="rig"><div id="book"><img src="../../assets/school/毕业合影_V1.0/小学/证书.png" alt="小学毕业证书"></div>
+<div id="frame"><canvas width="430" height="454" id="photo" aria-label="毕业合影"></canvas><div id="guide"></div><div id="shine"></div><i class="spark"></i><i class="spark"></i><i class="spark"></i></div>
+</div><div id="label">示例取景</div>
+<div id="bar"><button id="shoot"><img src="../../assets/school/毕业合影_V1.0/通用/hand.png" alt="">举手拍照</button><button id="retry">重拍</button><button id="continue">前往初中</button></div><div id="white"></div></main>
+<script>
+const canvas=document.querySelector('#photo'),ctx=canvas.getContext('2d')
+const sample=new Image(),button=document.querySelector('#shoot')
+button.disabled=true
+let frozen=false,latest
+function paint(){ctx.drawImage(latest,0,0,430,454)}
+window.setPortraitFrame=frame=>{
+ latest=frame
+ if(!frozen)paint()
+ button.disabled=false
+ document.querySelector('#label').textContent=frame===sample?'示例取景':'实时取景'
+}
+window.freezePhoto=()=>{frozen=true}
+window.resumePhoto=()=>{frozen=false;paint()}
+sample.onload=()=>{if(!latest)setPortraitFrame(sample)}
+const list=['小学','初中','高中','大学']
+const grade=list.indexOf(Journey.school)
+const folder='../../assets/school/毕业合影_V1.0/'+list[grade]+'/'
+const album=document.querySelector('#book img')
+window.schoolPhotoAssets=Object.freeze({
+ campus:folder+'校园.png',hat:folder+'学士帽.png',overlay:folder+'佩戴层.png'
+})
+album.src=folder+'证书.png'
+album.alt=list[grade]+'毕业证书'
+
+document.getElementById('continue').textContent=['前往初中','前往高中','前往大学','完成学业'][grade]
+sample.src=folder+"合影示例.png"
+window.addEventListener('pageshow',e=>{if(e.persisted&&document.body.dataset.phase==='leaving')location.reload()})
+</script><script src="photo.js"></script></body></html>

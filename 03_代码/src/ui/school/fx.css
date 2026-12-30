@@ -1,0 +1,96 @@
+body[data-phase="flash"] #guide {
+  display: block;
+  animation: guide-in 230ms ease-out 0ms forwards,
+    guide-out 1ms linear 260ms forwards;
+}
+
+body[data-phase="flash"] #white {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  animation: white-flash 650ms linear 220ms both;
+}
+
+body[data-phase="flash"] #shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgb(255 255 255 / 0%) 42%,
+    rgb(255 255 255 / 60%) 50%,
+    rgb(255 255 255 / 0%) 58%,
+    transparent 65%
+  );
+  transform: translateX(-130%);
+  animation: glass-sweep 680ms ease-in-out 720ms both;
+}
+
+body[data-phase="flash"] i.spark {
+  position: absolute;
+  width: 4.3cqw;
+  aspect-ratio: 1;
+  pointer-events:none;
+  background:radial-gradient(white 30%,#fff5aa 72%);
+  clip-path:polygon(50% 0,56% 31%,65% 42%,100% 50%,65% 58%,56% 69%,50% 100%,44% 69%,35% 58%,0 50%,35% 42%,44% 31%);
+  filter: drop-shadow(0 0 5px rgb(255 231 151 / 90%));
+}
+
+body[data-phase="flash"] i.spark:nth-of-type(1) {
+  left: 18%;
+  top: 24%;
+  animation: spark-twinkle 450ms ease-out 810ms both;
+}
+
+body[data-phase="flash"] i.spark:nth-of-type(2) {
+  left: 76%;
+  top: 29%;
+  animation: spark-twinkle 450ms ease-out 1010ms both;
+}
+
+body[data-phase="flash"] i.spark:nth-of-type(3) {
+  left: 64%;
+  top: 72%;
+  animation: spark-twinkle 450ms ease-out 1190ms both;
+}
+
+@keyframes guide-in {
+  from { inset: 4%; }
+  to { inset: 19%; }
+}
+
+@keyframes guide-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes white-flash {
+  0% { opacity: 0; }
+  10.77% { opacity: 1; }
+  29.23% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes glass-sweep {
+  from { transform: translateX(-130%); }
+  to { transform: translateX(130%); }
+}
+
+@keyframes spark-twinkle {
+  0%, 100% { opacity: 0; transform: scale(.35) rotate(0deg); }
+  35% { opacity: 1; transform: scale(1.15) rotate(10deg); }
+  65% { opacity: .85; transform: scale(.85) rotate(25deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-phase="flash"] #guide,
+  body[data-phase="flash"] #white,
+  body[data-phase="flash"] #shine,
+  body[data-phase="flash"] i.spark {
+    animation: none;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
