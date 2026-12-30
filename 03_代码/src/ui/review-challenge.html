@@ -13,16 +13,14 @@ button img+img{width:50px;height:50px;left:134px;top:108px}
 span{top:62px;left:253px;max-width:325px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 b{position:absolute;right:121px;top:59px;font-size:50px}
 em{position:absolute;left:739px;top:65px;font:36px sans-serif}
-#back{left:55px;top:42px;cursor:pointer;font-size:55px}
 </style>
 <main><img src="review/选档字标.png" style="left:100px;top:60px"><img src="review/选档双鸟.png" style="left:150px;top:440px"><img src="review/选档活页本.png" style="left:800px;top:50px">
-<header>选择玩家</header><section><article></article></section><span id="back" role="button" aria-label="返回主界面">‹</span></main>
+<header>选择玩家</header><section><article></article></section></main>
 <script src="review-store.js"></script><script src="review-session.js"></script>
 <script>
 const main=document.querySelector('main'),view=document.querySelector('section'),rows=view.firstChild;
 onresize=()=>main.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1920,innerHeight/1080)+')';
 onresize();
-back.onclick=home;
 session.verified=false;
 let players=[],index=0,y=0;
 function choose(n){
