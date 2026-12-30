@@ -145,16 +145,17 @@ async function mount(g,canvas,send){
  window.addEventListener('pagehide',reset);
  document.addEventListener('visibilitychange',reset);
  actions.forEach((el,i)=>{
-   el.onclick=()=>activate(i);
+   if(i===0)el.onclick=()=>activate(0);
    el.onpointerenter=()=>{if(enabled&&!held)select(i,false)};
    el.onfocus=()=>{if(enabled)select(i,false)};
  });
+ const startRetry=window.A2Gesture?.bindRetry?.(actions[1],raiseHands);
  window.addEventListener('keydown',event=>{
    const k=event.key;
    if(!['ArrowLeft','ArrowRight','Enter',' '].includes(k))return;
    event.preventDefault();
    if(!enabled||event.repeat||sent||held)return;
-   if(k.startsWith('Arrow'))select(k==='ArrowLeft'?0:1);else activate(chosen);
+   if(k.startsWith('Arrow'))select(k==='ArrowLeft'?0:1);else if(chosen)startRetry?.(event);else activate(0);
  });
  select(1,false);
 

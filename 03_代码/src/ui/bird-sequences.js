@@ -33,11 +33,13 @@ const BirdSequences = (() => {
     const {directory, action, first, digits} = spec(name, playerIndex);
     return `assets/characters/${directory}/${action}/frame_${String(first + index).padStart(digits, '0')}.png`;
   }
-  function loadGroup(count, actions) {
-    const key = `${count}:${actions.join(',')}`;
+  function loadGroup(count, actions, firstRole=0) {
+    const key = `${firstRole}:${count}:${actions.join(',')}`;
     if (pendingGroups.has(key)) return pendingGroups.get(key);
-    const urls = [...new Set(roleNames.slice(0,count).flatMap((_, playerIndex) =>
-      actions.flatMap(name => Array.from({length: spec(name, playerIndex).count}, (_, index) => path(name, index, playerIndex)))))];
+    const urls = [...new Set(roleNames.slice(firstRole,firstRole+count).flatMap((_, offset) => {
+      const playerIndex=firstRole+offset;
+      return actions.flatMap(name => Array.from({length: spec(name, playerIndex).count}, (_, index) => path(name, index, playerIndex)));
+    }))];
     const promise = (async () => {
       let next = 0, retries = 0;
       const errors = [];
@@ -125,7 +127,7 @@ const BirdSequences = (() => {
     return groundRows[action==='fail-down-quiz'?'fail-down':action]?.[i] ?? 255;
   }
   function groundLift(i=0, action='entrance') { return (256-footRow(i,action))/256; }
-  function grounded(i, action) { return 624 + 162.4*scale(i,action)*groundLift(i,action); }
+  function grounded(i, action, line=661.6) { return line + 162.4*scale(i,action)*groundLift(i,action); }
   // 256 原帧上两瞳中心的平均行：胜起末帧、胜落首帧分别测量。
   function eyeLift(i, action) {
     const row=(action==='success-up'?[88.6,85.7,74.1,62.5]:[93.3,90.1,75.9,61.5])[i];
@@ -156,5 +158,5 @@ const BirdSequences = (() => {
     const t = Math.max(0, Math.min(1, (elapsed - hold) / (land - hold)));
     return t * t * (2 - t);
   }
-  return {loadJump: count=>loadGroup(count,['success-up']), loadIdle: count=>loadGroup(count,["idle"]), idleStart: i=>path("idle",0,i), load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow, grounded, eyeLift, fallOrigin, fallShift, successFallProgress};
+  return {loadReview: i=>loadGroup(1,['idle','sad-idle','success-up','fail-up','success-down','fail-down-quiz'],i), loadJump: count=>loadGroup(count,['success-up']), loadIdle: count=>loadGroup(count,["idle"]), idleStart: i=>path("idle",0,i), load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow, grounded, eyeLift, fallOrigin, fallShift, successFallProgress};
 })();

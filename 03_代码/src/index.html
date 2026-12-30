@@ -499,8 +499,8 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/team-ready.js?v=1.210"></script>
 <script src="./ui/page-05-ready.js?v=1.185"></script>
 <script src="./ui/game-audio.js?v=1.198"></script>
-<script src="./ui/page06-selection.js?v=3.6"></script>
-<script src="./ui/bird-sequences.js?v=1.218"></script>
+<script src="./ui/page06-selection.js?v=3.6.1"></script>
+<script src="./ui/bird-sequences.js?v=1.223"></script>
 <script src="./ui/page07-streak.js?v=1.190"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.165"></script>
 <script>
@@ -1774,7 +1774,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.222',         // 移除局内额外暂停按钮
+  VERSION: '1.223',         // 角色站位、错题动作、选科对齐、结算长按及控件清理
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2645,19 +2645,18 @@ const Lobby = {
     this.screen.removeAttribute('aria-label');
     this.screen.setAttribute('aria-labelledby','lobbyTitle');
     const head = (title, sub = '', kicker = m.name) => `<div class="lobby-kicker">${kicker}</div><h1 id="lobbyTitle">${title}</h1>${sub ? `<p>${sub}</p>` : ''}`;
-    const back = '<button class="lobby-action" type="button" data-action="back">返回（ESC）</button>';
     const status = '<p id="lobbyStatus" role="status"></p>';
     if (phase === 'ready') {
       const instructions = this.replay ? '沿用上一局配置。按玩家键识别，再按一次确认准备。' : '按玩家卡对应的键完成模拟识别，再按一次确认准备。';
       this.screen.innerHTML = head('体感准备',instructions) + `<div class="lobby-options">${Array.from({length:c.players},(_,i) => {
         const team = m.theme === 'team' ? `<span class="ready-team ${i<2?'red':'blue'}">${i<2?'红组':'蓝组'}</span>` : '';
         return `<button type="button" class="lobby-card ready-card" data-action="ready" data-index="${i}"><canvas width="134" height="110" aria-hidden="true"></canvas><strong>${i+1}P · ${this.bodyKey(i)} ${team}</strong><small data-ready-state>等待识别</small></button>`;
-      }).join('')}</div>${status}<div class="lobby-actions">${back}</div>`;
+      }).join('')}</div>${status}`;
       this.updateReady();
     } else {
       this.screen.innerHTML = head('选择人数', `第 ${this.step+1} 步／共 ${m.steps.length} 步`) + `<div class="lobby-options">${this.options().map(([value,label,sub],i) =>
         `<button type="button" class="lobby-card${value===c[phase]?' selected':''}" data-action="option" data-index="${i}" aria-pressed="${value===c[phase]}"><strong>${label}</strong>${sub?`<small>${sub}</small>`:''}</button>`).join('')}</div>` +
-        `<div class="lobby-actions">${back}<button class="lobby-action primary" type="button" data-action="confirm">确认（空格）</button></div>`;
+        `<div class="lobby-actions"><button class="lobby-action primary" type="button" data-action="confirm">确认（空格）</button></div>`;
     }
     this.screen.querySelectorAll('canvas').forEach(canvas => {
       const card = canvas.parentElement;
@@ -2722,7 +2721,7 @@ const Lobby = {
       window.reviewSession={verified:false,voice:CFG.QUESTION_VOICE && this.config().voice!==false};
       window.reviewInput=event=>this.screen.querySelector('iframe[title="错题回顾"]')?.contentWindow?.reviewInput?.(event);
       this.screen.dataset.phase = 'review';
-      this.screen.innerHTML = '<iframe title="错题回顾" src="./ui/review-challenge.html?v=1.221" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+      this.screen.innerHTML = '<iframe title="错题回顾" src="./ui/review-challenge.html?v=1.223" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
       this.screen.querySelector('iframe').focus();
       return;
     }
@@ -2914,7 +2913,7 @@ const Lobby = {
   prepareArena() {
     // 保留准备画面，预取期间不抢焦点、不开始对局。
     const frame=document.createElement('iframe');
-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.222';
+    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.223';
     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
     frame.tabIndex=-1;
     this.screen.appendChild(frame);
@@ -3301,8 +3300,8 @@ const Wonder = (() => {
     // 后段素材本身会伸腿下探，减少末段画布下移速度，避免两次加速叠加。
     return u * u * (2.5 - 1.5 * u);
   }
-  function birdPose(contact,jumpAge,hitAge,correct,playerIndex=0,extraHold=0) {
-    const i=playerIndex, ground=action=>BirdSequences.grounded(i,action);
+  function birdPose(contact,jumpAge,hitAge,correct,playerIndex=0,extraHold=0,line=661.6) {
+    const i=playerIndex, ground=action=>BirdSequences.grounded(i,action,line);
     const lift=action=>headToBottom(action,0,162.4*BirdSequences.scale(i,action),i);
     if(hitAge==null||hitAge<0){
       const t=clamp(jumpAge/IMPACT),start=ground('success-up')-lift('success-up');
@@ -3903,6 +3902,9 @@ const Game = {
     this.pauseOffset = 0;
     this.P = P;
     $('stage').classList.add('quiz-active');
+    const birds=$('birdLayer');
+    if(mode===QUIZ_MODE)$('bottomBar').before(birds);
+    else $('scoreLayer').after(birds);
     // 进入对局时才准备角色图，避免增加登录首屏请求。
     if (!this.quizBirds) this.quizBirds = Array.from({length:4}, (_, i) => {
       const img = new Image(); img.src = GameAssets.character(i + 1); return img;
@@ -4941,7 +4943,7 @@ const Game = {
       $('result').style.display = 'none';
       const frame = $('quizSettlement');
       frame.hidden = false;
-      frame.src = './ui/quiz-settlement.html?v=1.206';
+      frame.src = './ui/quiz-settlement.html?v=1.223';
       return;
     }
     this.startFinale(order);
@@ -5282,8 +5284,9 @@ const Game = {
           this.openingClouds=null;
         }
       }
-      this.openingLayer.style.zIndex = '2';
-      $('bottomBar').style.zIndex = '0';
+      const fixedSeats=this.gameMode===QUIZ_MODE;
+      this.openingLayer.style.zIndex = fixedSeats?'0':'2';
+      $('bottomBar').style.zIndex = fixedSeats?'1':'0';
       scoreLayer.style.zIndex = uncover?'5':'1';
       this.openingBirds.forEach((img, i) => {
         const start = timeline.entranceStarts[i];
@@ -5294,7 +5297,7 @@ const Game = {
           : BirdSequences.frame('idle', Math.max(0, t - timeline.jumpEnd), true, i);
         if (img.src !== frame.src) img.src = frame.src;
         const hopLift = t >= timeline.jumpStart && t < timeline.jumpEnd ? Math.sin(Math.PI * hop) * 35 : 0;
-        const landing = t < timeline.jumpStart ? 0 : t < timeline.jumpEnd ? (hop < .4 ? 0 : 8 * (hop - .4) / .6) : 8;
+        const landing = fixedSeats ? 45.6 * Math.max(0,Math.min(1,(hop-.4)/.6)) : 0;
         // 每个动作使用各自的单一倍率，登场尾帧与待机首帧共用底部锚点。
         const birdSize = 162.4 * (BirdSequences.scale?.(i, entering ? 'entrance' : 'idle') ?? 1);
         img.style.width = `${birdSize}px`;
@@ -5557,7 +5560,8 @@ const Game = {
       // 开场和答题沿用同一脚底地线，画布底部随动作留白补偿。
       let action = this.gameMode === QUIZ_MODE && this.sadIdle?.[i] ? 'sad-idle' : 'idle';
       let elapsed = action === 'sad-idle' ? Math.max(0, now - this.sadIdleAt[i]) : now;
-      let bottom = BirdSequences.grounded(i,action), dx = 0;
+      const line=this.gameMode===2?616:661.6;
+      let bottom = BirdSequences.grounded(i,action,line), dx = 0;
       if (this.gameMode === QUIZ_MODE && answered) {
         const pose = Wonder.displayBird(this, i, now);
         if (pose) {
@@ -5569,7 +5573,7 @@ const Game = {
       }
       if (answered) {
         const jumping = Math.max(0, now - this.jumpAt[i]);
-        const start = BirdSequences.grounded(i,correct?'success-up':'fail-up');
+        const start = BirdSequences.grounded(i,correct?'success-up':'fail-up',line);
         const peak = correct ? 345.96 : 540.5;
         const riseTime = correct ? 500 : 335;
         action = correct ? 'success-up' : 'fail-up';
@@ -5579,11 +5583,11 @@ const Game = {
           action = correct ? 'success-down' : 'fail-down';
           elapsed = now - this.fallAt;
           const fallStart = BirdSequences.fallOrigin(i,correct,peak);
-          const end = BirdSequences.grounded(i,action);
+          const end = BirdSequences.grounded(i,action,line);
           const p = correct ? BirdSequences.successFallProgress(i, elapsed) : Math.min(1,elapsed/430);
           bottom = fallStart + (end - fallStart) * p;
           dx = BirdSequences.fallShift(i,correct)*(1-p);
-          if (correct && elapsed >= 1000) { action = 'idle'; elapsed -= 1000; bottom = BirdSequences.grounded(i,action); }
+          if (correct && elapsed >= 1000) { action = 'idle'; elapsed -= 1000; bottom = BirdSequences.grounded(i,action,line); }
         }
       }
       const image = BirdSequences.frame(action, elapsed, action === 'idle' || action === 'sad-idle', i);
@@ -5676,13 +5680,19 @@ const Game = {
 };
 
 // 组队使用同一套动作、帧时钟和脚底标定；只转换为 1920 舞台坐标。
-window.teamBirdPose=(i,action,elapsed,hitAge,correct)=>{
-  const p=hitAge==null ? {action,elapsed,bottom:BirdSequences.grounded(i,action)}
-    : Wonder.birdPose(610.5/1.5,hitAge+Wonder.impactMs,hitAge,correct,i);
+window.teamBirdPose=(i,action,elapsed,hitAge,correct,line=661.6)=>{
+  const p=hitAge==null ? {action,elapsed,bottom:BirdSequences.grounded(i,action,line)}
+    : Wonder.birdPose(610.5/1.5,hitAge+Wonder.impactMs,hitAge,correct,i,0,line);
   const size=162.4*BirdSequences.scale(i,p.action);
   const bottom=p.bottom??p.top+Wonder.headToBottom(p.action,p.elapsed,size,i);
   return {image:BirdSequences.frame(p.action,p.elapsed,['idle','sad-idle'].includes(p.action),i),
     size:size*1.5,y:(bottom-size/2)*1.5,dx:(p.dx||0)*1.5,action:p.action};
+};
+window.reviewBirds={
+  load:role=>BirdSequences.loadReview(role),
+  impactMs:Wonder.impactMs,
+  feedbackMs:ok=>Wonder.landingMs(ok)-Wonder.impactMs,
+  pose:(...args)=>window.teamBirdPose(...args,616)
 };
 /* 成绩卡按玩家 ID 取本局缓存，不把榜单排序当成席位。 */
 // 总榜专用。各动作尾帧按 Alpha >= 128 测得 [可见高度, 脚底下边界]，统一到最矮尾帧。

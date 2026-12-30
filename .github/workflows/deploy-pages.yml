@@ -1,9 +1,10 @@
 name: 发布游戏到 GitHub Pages
 
-# 每次 push 到 main 校验正式题库后，将生成的单 HTML 和工作台发布到 Pages
+# 普通提交只同步代码。用户确认发布后，更新发布版本文件或从 main 手动运行。
 on:
   push:
     branches: [main]
+    paths: [".github/pages-version.txt"]
   workflow_dispatch:
 
 permissions:

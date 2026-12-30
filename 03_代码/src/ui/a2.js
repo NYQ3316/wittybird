@@ -177,4 +177,33 @@
 
   global.A2Gesture = global.A2Gesture || {};
   global.A2Gesture.mount = mount;
+  global.A2Gesture.bindRetry = function(btn, raise) {
+    let source = null;
+    function start(id) {
+      if (source !== null || btn.disabled || document.hidden) return;
+      source = id;
+      raise(true);
+    }
+    function stop() {
+      if (source === null) return;
+      source = null;
+      raise(false);
+    }
+    btn.onpointerdown = e => {
+      if (e.button === 0 && e.isPrimary) start(e.pointerId);
+    };
+    btn.onpointerup = btn.onpointerleave = btn.onpointercancel = e => {
+      if (source === e.pointerId) stop();
+    };
+    btn.onblur = stop;
+    global.addEventListener('blur', stop);
+    document.addEventListener('visibilitychange', stop);
+    global.addEventListener('keyup', e => {
+      if (source === e.key) stop();
+    });
+    return e => {
+      e.preventDefault();
+      if (!e.repeat) start(e.key);
+    };
+  };
 })(window);

@@ -15,7 +15,7 @@
 #podium[hidden],#cue09[hidden]{display:none!important}
 #veil{z-index:4}
 #stage.paused12 #cue09{visibility:hidden!important}
-</style><style>@font-face{font-family:"WittyBird Game Sans Extended";font-weight:700;src:url('../assets/fonts/wittybird-sans-700.woff2')}</style><script src="./team-sky.js?v=1.182"></script><script src="./stem-layout.js?v=1.219"></script><script src="./team-podium-assets.js?v=1.175"></script><script src="./a2.js?v=1.218"></script><script src="./award-confetti.js?v=1.204"></script><script src="./team-podium.js?v=1.210"></script></head><body><main>
+</style><style>@font-face{font-family:"WittyBird Game Sans Extended";font-weight:700;src:url('../assets/fonts/wittybird-sans-700.woff2')}</style><script src="./team-sky.js?v=1.182"></script><script src="./stem-layout.js?v=1.219"></script><script src="./team-podium-assets.js?v=1.175"></script><script src="./a2.js?v=1.223"></script><script src="./award-confetti.js?v=1.204"></script><script src="./team-podium.js?v=1.223"></script></head><body><main>
 <div id="stage" class="stage"><div class="screen"><canvas id="canvas" width="1920" height="1080" aria-label="四席组队竞答舞台"></canvas><div id="cue09" hidden></div>
 <div id="podium" hidden>
 <button id="backHome" class="action" disabled><span>返回主界面</span></button>
@@ -778,7 +778,8 @@ function drawHeartSplit(image,x,y,w,h,age){
 function visibleLife(){if(!g)return [3,3,3,3];if(phase==='read'||phase==='reveal')return r.startHp.map((h,i)=>Math.max(0,h-Number(wrongAt(i))-(phase==='reveal'&&t>=DROP23.hit?result.damage[i].drop:0)));if(phase==='gap'&&t<HIT)return r.startHp.map((h,i)=>Math.max(0,h-result.damage[i].wrong-result.damage[i].drop));return g.hp;}
 const picks=g=>g.teams.map(x=>x.energy);
 const show=(html)=>{$('veil').hidden=!html;if(html){$('panel').innerHTML=html;$('panel').scrollTop=0;$('panel').querySelector('button:not([disabled]),select')?.focus({preventScroll:true});}};
-function change(p,message=''){phase=p;t=0;last=performance.now();$('status').textContent=message;}
+let retryError=null;
+function change(p,message=''){retryError=null;phase=p;t=0;last=performance.now();$('status').textContent=message;}
 function menu(){absent.clear();stopTimerAudio();stopQuestionAudio();if(window.parent!==window){hostAudio?.leave();window.parent.postMessage({type:'team-close'},location.origin);return;}g=null;r=null;result=null;paused=false;change('menu');show('<div class="eyebrow">WITTYBIRD / 同屏四人</div><h2>组队竞答</h2><p>两人一队，各有三点生命。同题各自判断，只撞自己头顶的答案。先让对手全队归零的一方获胜。</p><div class="actions"><button class="primary" id="choose">选择年级</button></div>');$('choose').onclick=config;}
 function config(){change('config');show(`<div class="eyebrow">开局 · 年级</div><h2>选好年级再入场</h2><p><label>题库年级 <select id="grade">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${n===grade?'selected':''}>${n} 年级</option>`).join('')}</select></label></p><p><label>每题读题时长 <select id="speed"><option value="12000" ${readMs===12000?'selected':''}>12 秒 · 常规试玩</option><option value="7000" ${readMs===7000?'selected':''}>7 秒 · 正式节奏</option><option value="6000" ${readMs===6000?'selected':''}>6 秒 · 快速试玩</option></select></label></p><div class="actions"><button class="primary" id="setup">开始对局</button><button id="back">返回</button></div>`);$('setup').onclick=()=>{grade=+$('grade').value;readMs=+$('speed').value;start();};$('back').onclick=menu;}
 let skyClock=createSkyClock(), paintSky;
@@ -788,7 +789,7 @@ function drawSkyStage(){
  c.drawImage(A.skyStructure,0,0);
 }
 function start(){birdClock=0;skyClock=createSkyClock();stopTimerAudio();stopQuestionAudio();if(window.parent!==window)readMs=7000;hostAudio?.track('entry');window.TeamPodium?.warm(X.length).catch(error=>console.warn('领奖台预加载失败，结算时重试',error));g=R.create(bank,grade,Math.random,X.length);r=null;result=null;paused=false;show('');change('entry','双方入场，三点生命。');}
-function next(){const previous44=carryLife44(),first42=phase==='fold37';dropSoundPlayed=false;result=null;r=R.prepare(g);if(r&&previous44)carry44.set(r,previous44);if(r)r.intro42=first42;if(!r){change('error','题目未能生成，本题未计入。');show('<h2>题目未生成</h2><p>当前题没有计号，也没有计入机会统计。</p><div class="actions"><button id="again" class="primary">重新取题</button><button id="back">退出对局</button></div>');$('again').onclick=()=>{show('');next();};$('back').onclick=menu;return;}if(r.revived.some(i=>i!==null))hostAudio?.effect('revive');change('slide','题板下滑中，尚未公布题目。');}
+function next(){const previous44=carryLife44(),first42=phase==='fold37';dropSoundPlayed=false;result=null;r=R.prepare(g);if(r&&previous44)carry44.set(r,previous44);if(r)r.intro42=first42;if(!r){change('error','题目未能生成，本题未计入。');show('<h2>题目未生成</h2><p>当前题没有计号，也没有计入机会统计。</p>');retryError=()=>{show('');next();};return;}if(r.revived.some(i=>i!==null))hostAudio?.effect('revive');change('slide','题板下滑中，尚未公布题目。');}
 // 第 9 题完整结算后，若未决出胜负则插入决胜说明。
 const messageAt37=660, messageIn37=205, hold37=messageAt37+messageIn37+1500, out37=400;
 function boundary37(){
@@ -2068,8 +2069,8 @@ function gapAudio09(prev,now,s){
  const start=HIT-430;
  if(s.target!=null&&prev<start&&now>=start)hostAudio?.effect('glove');
 }
-function fail(error){window.parent.teamPausePanel?.(window,false);if(window.parent!==window)parent.postMessage({type:'team-failed'},location.origin);console.error('[组队竞答]',error);stopTimerAudio();stopQuestionAudio();while(flowCount>0){hostAudio?.endFlow();flowCount--;}change('error');show('<h2>组队竞答暂时无法启动</h2><p>请重新准备或按 Esc 返回大厅。</p><div class="actions"><button id="retryTeam" class="primary">重新准备</button></div>');
- $('retryTeam').onclick=()=>{if(window.parent===window)location.reload();else parent.postMessage({type:'team-rematch'},location.origin);};}
+function fail(error){window.parent.teamPausePanel?.(window,false);if(window.parent!==window)parent.postMessage({type:'team-failed'},location.origin);console.error('[组队竞答]',error);stopTimerAudio();stopQuestionAudio();while(flowCount>0){hostAudio?.endFlow();flowCount--;}change('error');show('<h2>组队竞答暂时无法启动</h2><p>请重新准备或按 Esc 返回大厅。</p>');
+ retryError=()=>{if(window.parent===window)location.reload();else parent.postMessage({type:'team-rematch'},location.origin);};}
 
 function loop(now){
  try{
@@ -2119,6 +2120,10 @@ window.addEventListener('keydown',e=>{
   e.preventDefault();
   if(phase==='error')menu();else togglePause();
   return;
+ }
+ if(phase==='error' && (e.key==='Enter'||e.key===' ')){
+  e.preventDefault();
+  const retry=retryError;retryError=null;retry?.();return;
  }
  const key=e.key.toLowerCase(),i=keys.includes(key)?keys.indexOf(key):['q','r','u','p'].indexOf(key);
  if(i>=0&&i<X.length&&phase==='read'&&!paused){e.preventDefault();act(i)}

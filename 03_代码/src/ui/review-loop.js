@@ -1,6 +1,6 @@
 "use strict";
 
-function reviewLoop(questions, emit, ms = 7000, initialSide = null) {
+function reviewLoop(questions, emit, ms = 7000, initialSide = null, feedbackMs = () => 1250) {
   const original = questions.map(q => ({
     ...q,
     options: Array.isArray(q.options) ? q.options.slice() : q.options
@@ -43,7 +43,7 @@ function reviewLoop(questions, emit, ms = 7000, initialSide = null) {
       cleared++;
     }
     phase = "feedback";
-    deadline = now + 1250;
+    deadline = now + (result === "timeout" ? 1250 : feedbackMs(result === "correct"));
     send("feedback");
   }
 

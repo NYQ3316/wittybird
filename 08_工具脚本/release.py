@@ -110,6 +110,9 @@ def main():
     if git('ls-remote','origin','refs/heads/main').decode().split()[0]!=base: raise ValueError('请先同步主线')
     allowed=set(args.paths);before=snapshot(allowed)
     v=check_version(git('show','HEAD:'+ENTRY).decode(),Path(ENTRY).read_text('utf8'),ENTRY in allowed)
+    marker='.github/pages-version.txt'
+    if marker not in allowed or Path(marker).read_text('utf8').strip()!=v:
+        raise ValueError('发布前须确认发布并同步 .github/pages-version.txt 与入口版本，普通提交请直接推送 main')
     record=Path('10_项目管理/提交差异记录')/f'{datetime.date.today():%Y%m%d}_WorkBuddy_{args.name}.diff'
     if record.exists() or record.resolve()!=ROOT/record: raise ValueError('归档冲突')
     tests()

@@ -17,8 +17,8 @@ canvas{position:absolute;left:60px;top:70px}
 .box{top:425.5px;width:308px;height:185px;background:url(review/文字箱合成.png);display:grid;place-content:center;cursor:pointer;font-size:48px;color:#663d22;filter:drop-shadow(0 9px 2px #74451736)}
 .box b{width:245px;line-height:1.06;overflow-wrap:anywhere}
 .selected{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #ffdb37)}
-#bird{top:711px;width:256px;left:832px;transition:left .14s;cursor:pointer}
-#shadow{top:940px;width:196px;height:38px;border-radius:100%;background:#29699446;transition:left .14s}
+#bird{top:711px;left:960px;transition:left .14s;cursor:pointer}
+#shadow{top:905px;width:196px;height:38px;border-radius:100%;background:#29699446;transition:left .14s}
 #guide{left:0;top:978px;width:1920px;filter:drop-shadow(0 4px 0 #418aca55)}
 #feedback{left:590px;top:234px;width:740px;height:92px;pointer-events:none}
 #feedback img{position:absolute;max-width:none}
@@ -34,12 +34,12 @@ button{font:inherit;color:white;border:4px solid white;border-radius:48px;backgr
 <div class="box" style="left:526px"></div><div class="box" style="left:1086px"></div>
 <div id="shadow"></div><img id="bird"><div id="guide"></div><div hidden id="feedback"></div><div hidden id="result"></div>
 </main>
-<script src="./stem-layout.js?v=1.219"></script><script src="review/step.js"></script><script src="review/hud.js"></script><script src="review/cue.js"></script><script src="review-loop.js"></script>
-<script src="review-store.js"></script><script src="review-session.js"></script><script src="review-art.js"></script>
+<script src="./stem-layout.js?v=1.219"></script><script src="review/step.js"></script><script src="review/hud.js"></script><script src="review/cue.js"></script><script src="review-loop.js?v=1.223"></script>
+<script src="review-store.js"></script><script src="review-session.js?v=1.223"></script><script src="review-motion.js?v=1.223"></script>
 <script>
 if(!session.verified)throw new Error('请先核对身份')
 const role=session.role
-const ms=7000,boxes=[...document.querySelectorAll('.box')],frames=art.idle[role].map(src=>{let a=new Image;a.src=src;return a})
+const ms=7000,boxes=[...document.querySelectorAll('.box')],motion=reviewMotion(role,parent.reviewBirds,bird)
 let s,gameLoop,cue,cueStart
 function resize(){game.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'}
 onresize=resize;resize()
@@ -62,7 +62,7 @@ function start(){
  try{
   const qs=questions()
   if(!qs.length)return listPlayers()
-  gameLoop=reviewLoop(qs,render,ms,s?.side??null)
+  gameLoop=reviewLoop(qs,render,ms,s?.side??null,parent.reviewBirds.feedbackMs)
   audio?.track('quiz')
   gameLoop.start(nowGame())
  }catch(e){console.error(e);failed=true;failure()}
@@ -74,7 +74,7 @@ window.reviewInput=({id,side,jump})=>{
 }
 onpagehide=stopVoice
 function render(event,state){
-s=state;paintReview(s,event);bar.hidden=s.phase==='feedback';board.style.backgroundImage=bar.hidden?'url(review/收题题匣.png)':'url(review/答题题匣.webp)'
+s=state;motion.event(event,s,nowGame());paintReview(s,event);bar.hidden=s.phase==='feedback';board.style.backgroundImage=bar.hidden?'url(review/收题题匣.png)':'url(review/答题题匣.webp)'
 if(event==='end'){
 audio?.track('result')
 cue=null;feedback.hidden=true;board.hidden=true;bird.hidden=shadow.hidden=true;boxes.forEach(b=>b.hidden=true)
@@ -89,7 +89,7 @@ count.textContent='第 '+(s.index+1)+' 题 / 共 '+s.total+' 题'
 stem.replaceChildren(StemLayout.create(bank.get(s.q.id),'错题回顾',1100,178,parent.reviewQuestionImages,'#152642'))
 bar.style.transform='none';board.animate([{transform:'translateY(-310px)'},{transform:'translateY(0)'}],220).finished.then(openQuestion)
 }
-bird.style.left=x-128+'px';shadow.style.left=x-98+'px'
+bird.style.left=x+'px';shadow.style.left=x-98+'px'
 boxes.forEach((b,i)=>{b.hidden=false;b.classList.toggle('selected',s.side===i)})
 if(event==='question'){
  const sets=s.q.images.map(value=>Array.isArray(value)?value:value?[value]:[])
@@ -121,8 +121,7 @@ if(event==='move')audio?.effect('move')
 if(event==='jump'){
 stopVoice()
 guide.hidden=true;boxes[s.side].classList.remove('selected')
-bird.getAnimations().filter(a=>a.animationName).forEach(a=>a.cancel())
-bird.animate([{transform:'translateY(0)'},{transform:'translateY(-108px)',offset:.5,easing:'ease-in'},{transform:'translateY(0)'}],{duration:660,easing:'linear'})
+bird.getAnimations().forEach(a=>a.cancel())
 }
 if(event==='feedback'){
 guide.hidden=true;let ok=s.marks.at(-1).result==='correct'
@@ -243,6 +242,6 @@ if([' ','Enter','ArrowUp'].includes(e.key)){e.preventDefault();gameLoop.jump(t)}
 }
 function tick(t){if(failed)return;if(pausedAt!==null)return requestAnimationFrame(tick);t-=offsetMs;if(voice&&t>=watchdog)voice.onerror();gameLoop.tick(t);if(s.phase==='answer'&&s.deadline!==null)bar.style.transform='scaleX('+Math.min(1,Math.max(0,(s.deadline-t)/ms))+')'
 if(cue)CloseCue.render(cue,t-cueStart)
-let f=frames[Math.floor(t*.024)%frames.length];if(bird.src!==f.src)bird.src=f.src;requestAnimationFrame(tick)}
-Promise.allSettled([document.fonts.load('900 48px "WittyBird Game Sans Extended"'),document.fonts.load('700 48px "WittyBird Game Sans Extended"'),...frames.map(f=>f.decode())]).then(()=>{start();requestAnimationFrame(tick)})
+if(!bird.hidden)motion.paint(t);requestAnimationFrame(tick)}
+Promise.allSettled([document.fonts.load('900 48px "WittyBird Game Sans Extended"'),document.fonts.load('700 48px "WittyBird Game Sans Extended"'),]).then(()=>parent.reviewBirds.load(role)).then(()=>{start();requestAnimationFrame(tick)}).catch(error=>{console.error(error);failure()})
 </script>

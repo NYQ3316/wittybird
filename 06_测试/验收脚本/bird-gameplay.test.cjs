@@ -948,7 +948,7 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
   for(let i=0;i<4;i++){
     const unit=k=>162.4*sequences.scale(i,k)/256;
     const head=[41,29,55,58][i];
-    near(api.birdPose(414,0,null,true,i).top+([256,255,253,254][i]-head)*unit('success-up'),624);
+    near(api.birdPose(414,0,null,true,i).top+([256,255,253,254][i]-head)*unit('success-up'),661.6);
     for(const ok of [true,false]){
       const up=ok?'success-up':'fail-up',down=ok?'success-down':'fail-down-quiz', at=ok?fall:hold;
       const anchor=ok?head:[81,54,44,39][i];
@@ -968,9 +968,9 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
         previous=pose.bottom;
       }
       const last=api.birdPose(414,impact,at+999,ok,i), idle=api.birdPose(414,impact,at+1000,ok,i);
-      near(last.bottom-(ok?1:[4,4,4,5][i])*unit(down),ok?624:616);
+      near(last.bottom-(ok?1:[4,4,4,5][i])*unit(down),ok?661.6:616);
       assert.equal(idle.action,ok?'idle':'sad-idle');
-      near(idle.bottom-(ok?[9,2,3,2]:[9,3,2,2])[i]*unit(idle.action),624);
+      near(idle.bottom-(ok?[9,2,3,2]:[9,3,2,2])[i]*unit(idle.action),661.6);
     }
   }
   assert.equal(api.birdPose(414,impact,hold-1,false).action,'fail-up');
@@ -1004,10 +1004,10 @@ test('无人起跳时不等待下落，有迟起跳则等待表演',()=>{
 test('开场在各自登场前定格首帧并保持登场坐标',()=>{
   const frames=[], elements={};
   const element=id=>elements[id] ||= {style:{}};
-  const context={Math,$:element,scoreLayer:{style:{}},BirdSequences:{scale:()=>1,frame:(...a)=>{frames.push(a);return {src:a.join(':')}}}};
+  const context={Math,QUIZ_MODE:1,$:element,scoreLayer:{style:{}},BirdSequences:{scale:()=>1,frame:(...a)=>{frames.push(a);return {src:a.join(':')}}}};
   const update=vm.runInNewContext(`({${method('update')}}).update`,context);
   const bird={style:{},src:''};
-  const game={state:'OPENING',openingStart:0,openingTimeline:{rollStart:350,rollEnd:350,jumpStart:4000,jumpEnd:4200,revealAt:5400,entranceStarts:[1000]},openingLayer:{style:{}},openingBirds:[bird],playerX:()=>640};
+  const game={gameMode:1,state:'OPENING',openingStart:0,openingTimeline:{rollStart:350,rollEnd:350,jumpStart:4000,jumpEnd:4200,revealAt:5400,entranceStarts:[1000]},openingLayer:{style:{}},openingBirds:[bird],playerX:()=>640};
   update.call(game,0);assert.equal(element('bottomBar').style.transform,'translateY(104px)');assert.equal(context.scoreLayer.style.transform,'translateY(104px)');assert.equal(game.openingLayer.style.opacity,'0');assert.ok(!bird.style.transform.includes('NaN'));
   update.call(game,230);assert.equal(element('bottomBar').style.transform,'translateY(0px)');
   update.call(game,4400);assert.equal(element('questionBar').style.visibility,'hidden');

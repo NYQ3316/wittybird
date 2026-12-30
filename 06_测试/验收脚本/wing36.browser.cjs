@@ -62,6 +62,24 @@ module.exports = async function checkWing36(page) {
         assert(root.querySelector('.p06-avatar'), '应渲染 .p06-avatar');
         assert(instance.groups[seat].icon.src.endsWith('/'+actualHit.id+'.png') && !instance.groups[seat].icon.hidden, '应渲染 .p06-icon');
 
+        tick(instance, actualJumpAt + 174 + 800);
+        const center = el => {
+          const rect = el.getBoundingClientRect();
+          return rect.left + rect.width / 2;
+        };
+        const aligned = (a,b) => Math.abs(a-b) <= 1;
+        const caught = instance.groups[seat];
+        const rect = caught.plate.getBoundingClientRect();
+        const scale = rect.width / 169;
+        assert(rect.width > 0 && rect.height > 0, '选中后底板可见');
+        assert(aligned(center(bird),center(caught.plate)), '选科底板应与角色水平居中');
+        assert(aligned(center(caught.avatar),center(bird)-35.5*scale), '头像应在底板左侧');
+        assert(aligned(center(caught.icon),center(bird)+36.5*scale), '科目应在底板右侧');
+        for (const group of instance.groups.slice(1)) {
+          assert(aligned(center(group.avatar),center(group.bird)), '未选科头像应与角色水平居中');
+          assert(group.plate.hidden,'未选科不显示底板');
+        }
+
         instance.confirm();
         tick(instance, actualJumpAt + 174 + 800);
         assert(instance.completedPicks && instance.picks.every(Boolean), 'confirm 后应补齐选择');

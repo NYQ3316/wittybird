@@ -142,8 +142,8 @@ window.Page06Selection = class {
       icon.className='p06-sprite p06-icon';
       const stars=Array.from({length:6},()=>span(this.rail,'star','✦'));
       this.place(avatar,x,969,82,82);
-      this.place(plate,x+35.5,966,169,89);
-      return {bird,avatar,plate,icon,stars,name:span(this.seats,'name'),miss:span(this.birds,'miss','？')};
+      this.place(plate,x,966,169,89);
+      return {bird,avatar,frame,plate,icon,stars,name:span(this.seats,'name'),miss:span(this.birds,'miss','？')};
     });
   }
   paintRail(now) {
@@ -208,7 +208,14 @@ window.Page06Selection = class {
       this.place(star,caught.x+(n<3?-1:1)*(144-Math.abs(spread)*24),454+spread*62,32,32);
     });
     g.plate.hidden=age<570||t>=140;
-    if(!g.plate.hidden)g.plate.style.opacity=String(p06Ease((age-570)/170)*(1-p06Ease(t/140)));
+    // 展开时整块底板以角色为中心，收起后头像与边框一起回中。
+    const expanded=g.plate.hidden?0:p06Ease((age-570)/170)*(1-p06Ease(t/140));
+    if(expanded!==g.expanded){
+      g.expanded=expanded;
+      g.plate.style.opacity=String(expanded);
+      for(const el of [g.avatar,g.frame])this.place(el,x-35.5*expanded,969,82,82);
+    }
+    const iconX=x+36.5;
     g.icon.hidden=!pick||(t<0&&age<160)||t>=2850;
     g.name.hidden=t<0||t>=2850;
     if(g.icon.hidden)return;
@@ -221,11 +228,11 @@ window.Page06Selection = class {
       const p=p06Ease((age-220)/150),v=p06Ease((age-220)/550);
       const size=61+58*p-69*v;
       g.icon.style.opacity=String(p06Ease((age-160)/60));
-      this.place(g.icon,caught.x+(x+72-caught.x)*v+135*Math.sin(Math.PI*v),484-106*p+632*v-size/2,size,size);
+      this.place(g.icon,caught.x+(iconX-caught.x)*v+135*Math.sin(Math.PI*v),484-106*p+632*v-size/2,size,size);
       return;
     }
     const progress=p06Ease(t/500),u=1-progress,fade=1-p06Ease((t-2500)/350);
-    const startX=x+72,startY=1010,endX=960+(i-(this.count-1)/2)*300,endY=414;
+    const startX=pick.source==="manual"?iconX:x,startY=1010,endX=960+(i-(this.count-1)/2)*300,endY=414;
     const controlX=startX+235,controlY=startY-300;
     const cx=u*u*startX+2*u*progress*controlX+progress*progress*endX;
     const cy=u*u*startY+2*u*progress*controlY+progress*progress*endY;
