@@ -1,11 +1,11 @@
 /* PAGE-11 V1.8.1 冠军锦旗与并列斜切分屏。 */
 const AwardFinale = (() => {
   const base = '../assets/ui/page-11/';
-  const keys = ['cheer18_1','cheer18_2','cheer18_3','arena','tieTitle','stripBlue','ink','pennant','digits2','portrait1','portrait2','portrait3','portrait4','win','clap','winPipi','clapPipi','win3','clap3','win4','clap4'];
+  const keys = ['cheer18_1','cheer18_2','cheer18_3','arena','tieTitle','stripBlue','ink','pennant','digits2','portrait1','portrait2','portrait3','portrait4'];
   let ready;
   const load = () => ready ||= Promise.all([
     fetch(base+'award-motion-v1.8.1.json?v=b1').then(r => {if(!r.ok)throw Error('冠军动作参数加载失败');return r.json();}),
-    Promise.all(keys.map(k => new Promise((resolve,reject) => {const image=new Image();image.onload=()=>resolve([k,image]);image.onerror=()=>reject(Error('颁奖素材加载失败: '+k));image.src=base+'award-'+k+(/^(arena|win|clap)/.test(k)?'.webp':'.png')+(k==='winPipi'?'?v=b1':'');})))
+    Promise.all(keys.map(k => new Promise((resolve,reject) => {const image=new Image();image.onload=()=>resolve([k,image]);image.onerror=()=>reject(Error('颁奖素材加载失败: '+k));image.src=base+'award-'+k+(k==='arena'?'.webp':'.png');})))
   ]).then(([pack,images]) => ({params:pack.params,images:Object.fromEntries(images)})).catch(error=>{ready=null;throw error;});
   const clamp = x => Math.max(0,Math.min(1,x));
   const ease = x => {x=clamp(x);return x*x*(3-2*x);};
@@ -190,7 +190,13 @@ const AwardFinale = (() => {
     const visibility=()=>{cancelAnimationFrame(raf);last=null;if(!document.hidden&&!stopped)raf=requestAnimationFrame(tick);};
     function stop(){stopped=true;cancelAnimationFrame(raf);document.removeEventListener('visibilitychange',visibility);}
     let data;
-    function actor(k,t,x,y,h){const c=data.params[k],q=pose(c,t),height=h*c.size,width=height*c.w/c.h,xx=x+c.offsetX*h/700+q.dx*height,yy=y+c.offsetY*h/700;g.drawImage(data.images[k],q.f%c.cols*c.w,Math.floor(q.f/c.cols)*c.h,c.w,c.h,xx-width/2,yy-height*q.ground,width,height);}
+    cache ||= AwardFrames.create();
+    const required=[...winners.map(p=>winKey(p.id)),...clappers.map(p=>clapKey(p.id))];
+    const motions=Promise.all(required.map(async key=>{
+      await cache[key].loaded;
+      if(cache[key].state!=='ready')throw new Error('角色动作加载失败 '+key);
+    }));
+    function actor(k,t,x,y,h){const c=data.params[k],q=pose(c,t),height=h*c.size,width=height*c.w/c.h,xx=x+c.offsetX*h/700+q.dx*height,yy=y+c.offsetY*h/700;g.drawImage(cache[k].images[q.f],cache[k].sx,cache[k].sy,c.w,c.h,xx-width/2,yy-height*q.ground,width,height);}
     function role(p, t, center, feet, maxHeight) {
       const key = winKey(p.id), c = data.params[key], q = pose(c,t);
       const f = t*c.fps/1000;
@@ -220,7 +226,7 @@ const AwardFinale = (() => {
       };
       effectLayer(g,p.id,f,x,y,fxScale,false);
       burst(false);
-      g.drawImage(data.images[key], q.f%c.cols*c.w, Math.floor(q.f/c.cols)*c.h, c.w,c.h,
+      g.drawImage(cache[key].images[q.f], cache[key].sx, cache[key].sy, c.w,c.h,
         x+(q.dx*c.h-c.w/2)*scale, y-q.ground*c.h*scale, c.w*scale,c.h*scale);
       burst(true);
       effectLayer(g,p.id,f,x,y,fxScale,true);
@@ -258,7 +264,7 @@ const AwardFinale = (() => {
       return end;
     }
     function tick(now){if(stopped||document.hidden)return;if(last!==null)elapsed+=Math.min(66,Math.max(0,now-last));last=now;const end=draw(elapsed);if(elapsed>=end){stop();done();}else raf=requestAnimationFrame(tick);}
-    Promise.all([load(),...Array.from(avatars.values(),im=>im.decode().catch(()=>{}))]).then(([v])=>{if(stopped)return;data=v;document.addEventListener('visibilitychange',visibility);if(!started){started=true;window.parent.GameAudio?.effect('champion');}if(!document.hidden)raf=requestAnimationFrame(tick);}).catch(e=>{if(!stopped){stop();onError(e);}});
+    Promise.all([load(),motions,...Array.from(avatars.values(),im=>im.decode().catch(()=>{}))]).then(([v])=>{if(stopped)return;data=v;document.addEventListener('visibilitychange',visibility);if(!started){started=true;window.parent.GameAudio?.effect('champion');}if(!document.hidden)raf=requestAnimationFrame(tick);}).catch(e=>{if(!stopped){stop();onError(e);}});
     return stop;
   }
   return {start};

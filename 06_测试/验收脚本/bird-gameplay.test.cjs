@@ -94,7 +94,7 @@ test('场景底图加载兼容已完成、异步完成及加载失败', async ()
 
 test('新版冠军演出覆盖单冠和多种并列并正常结束',async()=>{
   const dir=path.resolve(__dirname,'../../03_代码/src');
-  const script=fs.readFileSync(path.join(dir,'ui/award-confetti.js'),'utf8')+'\n'+fs.readFileSync(path.join(dir,'ui/award-finale.js'),'utf8');
+  const script=['bird-sequences','award-frames'].map(n=>fs.readFileSync(path.join(dir,'ui/'+n+'.js'),'utf8')).join('\n')+'\n'+fs.readFileSync(path.join(dir,'ui/award-confetti.js'),'utf8')+'\n'+fs.readFileSync(path.join(dir,'ui/award-finale.js'),'utf8');
   const params=JSON.parse(fs.readFileSync(path.join(dir,'assets/ui/page-11/award-motion-v1.8.1.json'),'utf8'));
   for(const ids of [[1],[2],[3],[4],[1,2],[1,2,3],[1,2,3,4]]){
     const count=ids.length;
@@ -112,11 +112,13 @@ test('新版冠军演出覆盖单冠和多种并列并正常结束',async()=>{
         stageY=y+681*h/1080;
         if(count===1)assert.ok(x<=0 && y<=0 && x+w>=1920 && y+h>=1080);
       }
-      const key=url.match(/award-(win(?:Pipi|3|4)?)\.webp$/)?.[1];
+      const role=url.match(/(naonao|pipi|congcong|lele)-sequences\/victory\//)?.[1];
+      const key={naonao:'win',pipi:'winPipi',congcong:'win3',lele:'win4'}[role];
       if(!key)return;
       const c=params.params[key];
       const [sx,sy,sw,sh,,dy,,height]=args;
-      const f=sy/sh*c.cols+sx/sw;
+      const f=Math.min(71,Math.floor(clock*24/1000));
+      assert.equal(url,'../'+sandbox.paths[key][f]);
       assert.ok(Number.isInteger(f)&&f>=0&&f<c.count);
       if(!seen.has(key))seen.set(key,new Set());
       seen.get(key).add(f);
@@ -125,10 +127,11 @@ test('新版冠军演出覆盖单冠和多种并列并正常结束',async()=>{
       assert.ok(delta>=-0.01 && (airborne||delta<0.01),key+' sole at '+f);
     }
     const context=new Proxy({drawImage:record,ellipse(){landings++;},createRadialGradient(){return {addColorStop(){}};}},{get(t,k){return k in t?t[k]:()=>{};},set(t,k,v){t[k]=v;return true;}});
-    const sandbox={Image:ImageMock,fetch:async()=>({ok:true,json:async()=>params}),document:{hidden:false,addEventListener(){},removeEventListener(){}},window:{parent:{GameAudio:{effect(){}}}},requestAnimationFrame:fn=>(raf=fn,1),cancelAnimationFrame(){raf=null;},console};
+    const sandbox={setTimeout,clearTimeout,Image:ImageMock,fetch:async()=>({ok:true,json:async()=>params}),document:{hidden:false,addEventListener(){},removeEventListener(){}},window:{parent:{GameAudio:{effect(){}}}},requestAnimationFrame:fn=>(raf=fn,1),cancelAnimationFrame(){raf=null;},console};
     const bursts=[];let lastScale;context.scale=(x,y)=>{lastScale=[x,y];};
     sandbox.recordBurst=(age,front)=>bursts.push({age,front,clock,scale:lastScale});
     const api=vm.runInNewContext(script.replace('drawAwardConfetti(g,age,front,0,true);','recordBurst(age,front);drawAwardConfetti(g,age,front,0,true);')+';AwardFinale',sandbox);
+    sandbox.paths=Object.fromEntries(['win','winPipi','win3','win4'].map((k,i)=>[k,selectionIdle.urls('victory',i)]));
     const players=Array.from({length:4},(_,i)=>({id:i+1,score:100}));
     api.start({getContext:()=>context},{winners:players.filter(p=>ids.includes(p.id)),clappers:players.filter(p=>!ids.includes(p.id))},null,null,()=>completed++,e=>error=e);
     await new Promise(resolve=>setImmediate(resolve));
@@ -142,7 +145,7 @@ test('新版冠军演出覆盖单冠和多种并列并正常结束',async()=>{
     for(const burst of bursts)assert.deepEqual(burst.scale,[1.32,800/600]);
     assert.equal(bursts.filter(b=>b.clock===2975).length,2*count);
     assert.ok(bursts.every(b=>b.age>=0&&b.age<2760&&Math.abs(b.age-(b.clock-71000/24))<.001));
-    for(const [i,key] of ['win','winPipi','win3','win4'].entries())assert.equal(draws.some(v=>v.endsWith('award-'+key+'.webp')),ids.includes(i+1));
+    for(const [i,key] of ['win','winPipi','win3','win4'].entries())assert.equal(seen.has(key),ids.includes(i+1));
     for(const frames of seen.values())assert.equal(frames.size,72);
     if(count===4)assert.equal(draws.some(v=>v.includes('cheer18_')),false);
     else assert.ok(draws.some(v=>v.endsWith('award-cheer18_'+(4-count)+'.png')));
@@ -333,7 +336,7 @@ test('总榜直接绘制本局缓存：名次不改变角色、单帧失败保�
   class Image { set src(url){loads++;this.url=url;this.naturalWidth=256;this.complete=true;queueMicrotask(()=>this.onload());} }
   const parent={},Game={P:4,state:'RESULT'};
   const api=vm.runInNewContext(fs.readFileSync(path.join(dir,'bird-sequences.js'),'utf8')+'\n'+host+'\nBirdSequences',{Image,window:parent,Game,setTimeout,clearTimeout});
-  await api.loadOpening(4);assert.equal(loads,398);
+  await api.loadOpening(4);assert.equal(loads,378);
   for(let id=1;id<=4;id++)for(const action of ['entrance','idle']){
     const metrics=parent.quizBoardMetrics(id,action);
     assert.ok(metrics.scale>0 && metrics.scale<=1);
@@ -364,7 +367,7 @@ test('总榜直接绘制本局缓存：名次不改变角色、单帧失败保�
       assert.ok(cards[i].canvas.url.endsWith('idle/frame_'+String(n).padStart(4,'0')+'.png'));
     }
   }
-  assert.equal(loads,398);const next=raf;root.isConnected=false;raf=null;next(4100);assert.equal(raf,null);
+  assert.equal(loads,378);const next=raf;root.isConnected=false;raf=null;next(4100);assert.equal(raf,null);
   Game.state='MENU';assert.equal(frame(1,0),null);
 });
 
@@ -405,7 +408,7 @@ test('四色庆祝逐帧地面和台面缩放保持有效',()=>{
     }
   }
   assert.ok(api.nearGroundShadow(62,'win4').groundY>1003.845-(512-357)*1.05);
-  assert.match(html,/congcong.*victory-atlas|action}-atlas\.png/);
+  assert.ok(html.includes("AwardFrames.create()"));
 });
 
 test('结算覆盖不同人数、全零并列与单冠军',()=>{

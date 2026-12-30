@@ -22,15 +22,85 @@ const BirdSequences = (() => {
       return {directory:`${role}-sequences`, action:name === 'success-down' ? 'success-down-v187' : 'fail-down-v187', count:24, first:0, digits:4};
     }
     const counts = roleCounts[playerIndex] || roleCounts[0];
+    if(name==='victory'||name==='applause') return {directory:role+'-sequences',action:name,count:72,first:0,digits:4};
     const [count, first, digits] = definitions[name];
     return {directory:`${role}-sequences`, action:name, count:counts[name] ?? count, first, digits};
   }
   const cache = new Map();
   let pending = null;
   const pendingGroups = new Map();
+  // 重复帧只复用图片，24 fps 逻辑帧号、动作时长和循环点保持不变。
+  const aliases = {
+  "naonao/applause": {
+    "7": 6,
+    "23": 22,
+    "36": 35,
+    "41": 40,
+    "49": 48
+  },
+  "naonao/entrance": {
+    "12": 11,
+    "36": 35,
+    "60": 59
+  },
+  "naonao/idle": {
+    "25": 0
+  },
+  "naonao/victory": {
+    "36": 35
+  },
+  "pipi/applause": {
+    "3": 2,
+    "7": 6,
+    "13": 12,
+    "17": 16,
+    "23": 22,
+    "29": 28,
+    "33": 32,
+    "36": 35,
+    "41": 40,
+    "45": 44,
+    "49": 48
+  },
+  "congcong/applause": {
+    "36": 35
+  },
+  "congcong/entrance": {
+    "3": 2,
+    "9": 8,
+    "15": 14,
+    "21": 20,
+    "27": 26,
+    "33": 32,
+    "39": 38,
+    "45": 44,
+    "51": 50,
+    "57": 56,
+    "63": 62,
+    "69": 68
+  },
+  "congcong/idle": {
+    "17": 16
+  },
+  "lele/applause": {
+    "36": 35
+  },
+  "lele/entrance": {
+    "12": 11,
+    "36": 35,
+    "60": 59
+  },
+  "lele/victory": {
+    "36": 35
+  }
+};
+  function urls(name,i) {
+    return Array.from({length:spec(name,i).count},(_,n)=>path(name,n,i));
+  }
   // 为某个玩家和动作生成资源路径，缺省动作回退闹闹。
   function path(name, index, playerIndex = 0) {
     const {directory, action, first, digits} = spec(name, playerIndex);
+    index=aliases[roleNames[playerIndex]+'/'+action]?.[index] ?? index;
     return `assets/characters/${directory}/${action}/frame_${String(first + index).padStart(digits, '0')}.png`;
   }
   function loadGroup(count, actions, firstRole=0) {
@@ -158,5 +228,5 @@ const BirdSequences = (() => {
     const t = Math.max(0, Math.min(1, (elapsed - hold) / (land - hold)));
     return t * t * (2 - t);
   }
-  return {loadReview: i=>loadGroup(1,['idle','sad-idle','success-up','fail-up','success-down','fail-down-quiz'],i), loadJump: count=>loadGroup(count,['success-up']), loadIdle: count=>loadGroup(count,["idle"]), idleStart: i=>path("idle",0,i), load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow, grounded, eyeLift, fallOrigin, fallShift, successFallProgress};
+  return {path, urls, fps:FPS, loadReview: i=>loadGroup(1,['idle','sad-idle','success-up','fail-up','success-down','fail-down-quiz'],i), loadJump: count=>loadGroup(count,['success-up']), loadIdle: count=>loadGroup(count,["idle"]), idleStart: i=>path("idle",0,i), load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow, grounded, eyeLift, fallOrigin, fallShift, successFallProgress};
 })();

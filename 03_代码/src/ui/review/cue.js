@@ -12,7 +12,7 @@ const CloseCue = (() => {
   function show(host,kind,rng=Math.random){
     host.replaceChildren(); host.hidden=false; host.setAttribute('aria-label',({complete:'仍需努力',perfect:'成功消除',timeout:'仍需努力',none:'本题没有正确答案'})[kind]);
     const parts={};
-    function part(id,key,w,h,x=0,y=0){const el=document.createElement('img');el.src='review/收题反馈·cue'+key+'.png';el.alt='';el.draggable=false;el.style.width=(w/7.4)+'%';el.style.left=((370+x-w/2)/7.4)+'%';el.style.top=((46+y-h/2)/.92)+'%';host.appendChild(el);parts[id]=el;}
+    function part(id,key,w,h,x=0,y=0){const el=document.createElement('img');el.src='../assets/shared/ui/question/page07-v16-'+key+'.png';el.alt='';el.draggable=false;el.style.width=(w/7.4)+'%';el.style.left=((370+x-w/2)/7.4)+'%';el.style.top=((46+y-h/2)/.92)+'%';host.appendChild(el);parts[id]=el;}
     if(kind==='perfect'){part('base','perfectSign',740,92);part('star','star',76,74,-107,-2);glints.forEach(([side,y,w],i)=>part('s'+i,'spark',w,w,side*165,0));part('gleam','spark',15,15,-137,-24);part('twinkle','spark',11,11,-76,15);}
     else if(kind==='complete'){part('base','timeoutSign',740,92);}
     else if(kind==='timeout'){part('base','timeoutSign',740,92);part('clock','clock',66,66,-103,-2);part('hand','hand',66,66,-103,-2);}

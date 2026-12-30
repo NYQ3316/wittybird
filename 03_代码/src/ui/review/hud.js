@@ -94,13 +94,13 @@
         const mark = marks[i] && marks[i].result;
         if (mark === 'correct') {
           const img = document.createElement('img');
-          img.src = 'review/绿勾.png';
+          img.src = '../assets/shared/ui/question/v2-judge1.png';
           img.alt = '';
           img.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:32px;height:32px;object-fit:contain;';
           cell.appendChild(img);
         } else if (mark === 'wrong' || mark === 'timeout') {
           const img = document.createElement('img');
-          img.src = 'review/红叉.png';
+          img.src = '../assets/shared/ui/question/v2-judge0.png';
           img.alt = '';
           img.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:32px;height:32px;object-fit:contain;';
           cell.appendChild(img);

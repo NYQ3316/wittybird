@@ -226,49 +226,26 @@ for (const resource of RESOURCES) {
   if (resource.type === '正式角色三视图' && ['CHAR-BIRD-YELLOW','CHAR-BIRD-TEAL','CHAR-BIRD-BLUE','CHAR-BIRD-PURPLE'].includes(resource.id)) resource.reviewBase = 'ed640e531c968d8d19dcdc51d2116298507cddf7';
 }
 
-// 闹闹运行序列按已有动作制作位登记；代表帧不等于完整动作验收。
-const NAONAO_SEQUENCE_INFO = {
-  G0: [['登场 · 36 帧', 'entrance/frame_001.png']],
-  G1: [['待机 · 12 帧', 'idle-12/frame_0000.png']],
-  G2: [['答对起跳 · 6 帧', 'success-up-6/frame_0000.png'], ['答错起跳 · 6 帧', 'fail-up-6/frame_0000.png']],
-  G6: [['答对下落 · 6 帧', 'success-down-6/frame_0000.png']],
-  G7: [['答错下落 · 6 帧', 'fail-down-6/frame_0000.png']]
-};
+// 公共 24fps 角色动作。物理图片可在多个逻辑帧位复用。
 for (const resource of RESOURCES) {
-  const frames = resource.role === 'yellow' && NAONAO_SEQUENCE_INFO[resource.actionCode];
-  if (!frames) continue;
-  resource.previews = frames.map(([label, file]) => ({label, path:`../assets/characters/naonao-sequences/${file}`}));
-  // 跟踪整组序列帧，而不仅仅跟踪卡片里的首帧。
-  const root = '../assets/characters/naonao-sequences/';
-  resource.path = root + frames[0][1].split('/')[0] + '/';
-  if (frames.length > 1) resource.archivePath = root + frames[1][1].split('/')[0] + '/';
-  resource.previewKind = '序列代表帧';
-  resource.status = '待确认';
-  resource.planningGap = false;
-  resource.format = 'PNG 序列帧 · 12 fps';
-  resource.note = `游戏已接入闹闹序列，12 fps；预览为代表帧，动态验收以实际对局为准。${resource.actionCode === 'G0' ? '登场不等同于完整打招呼需求。' : ''}`;
-}
-
-// 四色动作资源登记在已有动作位，不新增重复条目；缺失的下落使用本角色普通待机。
-for (const resource of RESOURCES) {
-  const role = {teal:'pipi', blue:'congcong', purple:'lele'}[resource.role];
-  if (!role) continue;
-  const actions = {
-    G0:[['登场 · 36 帧','entrance']],
-    G1:[['待机 · 12 帧','idle'],[`失落待机 · ${role === 'lele' ? 13 : 12} 帧`,'sad-idle']],
-    G2:[['答对起跳 · 15 帧','success-up'],['答错起跳 · 6 帧','fail-up']]
+  const i=['yellow','teal','blue','purple'].indexOf(resource.role);
+  if(i<0)continue;
+  const role=['naonao','pipi','congcong','lele'][i];
+  const actions={
+    G0:[['登场',72,'entrance']],
+    G1:[['待机',[26,24,34,26][i],'idle'],['失落待机',[26,25,26,26][i],'sad-idle']],
+    G2:[['答对起跳',i<2?12:24,'success-up'],['答错起跳',12,'fail-up']],
+    G6:[['答对下落',24,'success-down-v187']],
+    G7:[['答错下落',24,'fail-down-v187']]
   }[resource.actionCode];
-  if (actions) {
-    const root=`../assets/characters/${role}-sequences/`;
-    resource.previews=actions.map(([label,folder])=>({label,path:`${root}${folder}/frame_0000.png`}));
-    resource.path=`${root}${actions[0][1]}/`;
-    if(actions[1]) resource.archivePath=`${root}${actions[1][1]}/`;
-    resource.previewKind='序列代表帧';resource.status='待确认';resource.planningGap=false;
-    resource.format='PNG 序列帧 · 12 fps';
-    resource.note='已接入对应角色的动作序列；同一动作共用一个全局最终缩放值。预览为代表帧，动态验收以实际对局为准。';
-  } else if (['G6','G7'].includes(resource.actionCode)) {
-    resource.note='本角色正式下落序列暂缺，游戏临时使用本角色普通待机首帧；不代表正式下落动作已交付。';
-  }
+  if(!actions)continue;
+  const root='../assets/characters/'+role+'-sequences/';
+  resource.previews=actions.map(([name,count,folder])=>({label:name+' · '+count+' 帧',path:root+folder+'/frame_0000.png'}));
+  resource.path=root+actions[0][2]+'/';
+  if(actions[1])resource.archivePath=root+actions[1][2]+'/';
+  resource.previewKind='序列代表帧';resource.status='待确认';resource.planningGap=false;
+  resource.format='PNG 序列帧 · 24 fps';
+  resource.note='共用角色动作库。帧数按播放时序统计，重复帧复用同一张图片。';
 }
 
 // 仅复核本次调整定义的旧节点；状态和关联文件不变。

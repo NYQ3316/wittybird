@@ -13,7 +13,7 @@ el.innerHTML=`<i class="track"></i><i class="side"></i><i class="side r"></i><sv
 <ellipse class="shoe" cx="-47" cy="140" rx="39" ry="16"/><ellipse class="shoe" cx="47" cy="140" rx="39" ry="16"/>
 <g class="torso"><ellipse cx="-118" cy="26" rx="29" ry="72" transform="rotate(44 -118 26)"/><ellipse cx="118" cy="26" rx="29" ry="72" transform="rotate(-44 118 26)"/>
 <path fill-rule="evenodd" d="M-76 -83H76V-9H-76Z M0 -139 C89 -139 119 -64 128 19 Q145 138 0 138 Q-145 138 -128 19 C-119 -64 -89 -139 0 -139Z"/>
-<g transform="rotate(10 -2 -38) translate(-161 -181)"><image href="review/A2右手·常态.png" x="-105" y="-184" width="560" height="560" clip-path="url(#headMask)"/></g></g></svg>`
+<g transform="rotate(10 -2 -38) translate(-161 -181)"><image href="a2/right.png" x="-105" y="-184" width="560" height="560" clip-path="url(#headMask)"/></g></g></svg>`
 const duration=2000
 const play=(e,frames)=>e.animate(frames,{duration,iterations:Infinity})
 const times=[0,.08,.24,.39,.5,.58,.74,.89,1]

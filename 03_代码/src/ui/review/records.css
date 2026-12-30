@@ -1,4 +1,4 @@
-#summary{background:url("选档湖畔净景.png") center/cover;position:absolute;inset:0;display:grid;place-content:center;gap:26px;--review-book:url("批改记录本.png");--review-cell:none;--review-tick:url("绿勾.png");--review-cross:url("红叉.png");--review-seal-red:url("剩余错题红章.png");--review-seal-green:url("清零绿章.png");--review-lake:url("选档湖畔净景.png");}
+#summary{background:url("选档湖畔净景.png") center/cover;position:absolute;inset:0;display:grid;place-content:center;gap:26px;--review-book:url("批改记录本.png");--review-cell:none;--review-tick:url("../../assets/shared/ui/question/v2-judge1.png");--review-cross:url("../../assets/shared/ui/question/v2-judge0.png");--review-seal-red:url("剩余错题红章.png");--review-seal-green:url("清零绿章.png");--review-lake:url("选档湖畔净景.png");}
 #summary *{box-sizing:border-box}#summary h2{margin:0}
 #summary .record-book{position:relative;width:1194px;padding:16px 80px 56px 85px;color:#141f50;isolation:isolate}
 #summary .record-book::before{content:"";position:absolute;inset:0;z-index:-1;border:54px solid transparent;border-image:var(--review-book) 54 fill stretch;pointer-events:none}

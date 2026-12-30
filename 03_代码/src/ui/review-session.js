@@ -4,9 +4,10 @@ const store=parent.reviewDB();
 const audio=parent.GameAudio;
 const names=['闹闹','皮皮','聪聪','乐乐'];
 const profile=id=>parent.reviewProfile?.(id)||{};
+function profileAvatar(i){return '../assets/ui/page-05/'+(i===2?'congcong-a2':'av'+i)+'.png'}
 function listPlayers(){
   audio?.track('lobby');
-  location.replace('review-challenge.html?v=1.223');
+  location.replace('review-challenge.html?v=shared24');
 }
 function home(){parent.postMessage({type:'review-close'},location.origin)}
 function failure(){

@@ -30,28 +30,29 @@ test('四个角色实际加载的每一张序列帧都存在', async () => {
     for(const [name,counts] of Object.entries(specs)){
       const folder=name==='success-down'?'success-down-v187':name.startsWith('fail-down')?'fail-down-v187':name;
       const prefix=`assets/characters/${role}-sequences/${folder}/`;
-      assert.equal([...h.attempts.keys()].filter(url=>url.startsWith(prefix)).length,counts[i],prefix);
+      assert.equal([...h.attempts.keys()].filter(url=>url.startsWith(prefix)).length,new Set(h.api.urls(name,i)).size,prefix);
     }
   }
 });
-test('新增角色序列和结算图集尺寸完整', () => {
+test('公共角色动作帧位与物理图片尺寸完整', () => {
   const pngSize = file => { const bytes=fs.readFileSync(file); assert.equal(bytes.subarray(1,4).toString(), 'PNG'); return [bytes.readUInt32BE(16),bytes.readUInt32BE(20)]; };
-  for (const role of ['pipi','congcong','lele']) {
+  const api=harness().api;
+  for (const role of roles) {
     const dir=path.join(root,'assets/characters',`${role}-sequences`);
     const counts={entrance:72,'fail-up':12,victory:72,applause:72,'success-down-v187':24,'fail-down-v187':24};
     for(const key of ['idle','sad-idle','success-up'])counts[key]=specs[key][roles.indexOf(role)];
     for (const [action,count] of Object.entries(counts)) {
       const folder=path.join(dir,action);
       const files=fs.readdirSync(folder).filter(name=>/^frame_\d{4}\.png$/.test(name)).sort();
-      assert.equal(files.length,count,`${role}/${action}`);
-      for(let i=0;i<count;i++) {
-        assert.equal(files[i],`frame_${String(i).padStart(4,'0')}.png`);
+      const urls=api.urls(action.replace("-v187",""),roles.indexOf(role));
+      assert.equal(urls.length,count);
+      assert.equal(files.length,new Set(urls).size,`${role}/${action}`);
+      for(let i=0;i<files.length;i++) {
+        assert.ok(urls.some(url=>url.endsWith('/'+files[i])));
         const size=action==='victory'?512:256;
         assert.deepEqual(pngSize(path.join(folder,files[i])),[size,size]);
       }
     }
-    assert.deepEqual(pngSize(path.join(dir,'victory-atlas.png')),[3072,6144]);
-    assert.deepEqual(pngSize(path.join(dir,'applause-atlas.png')),[1536,3072]);
   }
 });
 test('按人数计算入局时间，结果阅读与动作并行', () => {
@@ -90,7 +91,7 @@ test('四角色七动作首尾使用同一实测倍率，失败下落两个别�
       let sum=0;
       for(const [index,width] of [[0,first],[counts[i]-1,last]]) {
         const frame=api.frame(action,Math.ceil(index*1000/24),false,i);
-        assert.equal(path.basename(frame.src),`frame_${String(index).padStart(4,'0')}.png`,label);
+        assert.equal(frame.src,api.path(action,index,i),label);
         const scale=api.scale(i,action);
         assert.equal(scale,expected,`${label} 第 ${index} 帧倍率`);
         assert.ok(Math.abs(width*scale/targets[i]-1)<0.051,`${label} 第 ${index} 帧宽度`);
@@ -112,7 +113,7 @@ test('共享缓存、失败重试、并发上限和 24fps 定格与循环', asyn
   for(const [url,n] of h.attempts)if(url!==fail)assert.equal(n,1,url);
   for(const [i,role] of roles.entries())for(const [name,counts] of Object.entries(specs)){
     const folder=name==='success-down'?'success-down-v187':name.startsWith('fail-down')?'fail-down-v187':name;
-    const url=n=>`assets/characters/${role}-sequences/${folder}/frame_${String(n).padStart(4,'0')}.png`;
+    const url=n=>h.api.path(name,n,i);
     const count=counts[i];
     for(const ms of [0,41,42,84,417,500,999,1000,2000,3001]){
       const f=Math.floor(ms*24/1000);

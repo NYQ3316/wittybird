@@ -20,13 +20,13 @@ function podiumPose(age,i,win,tie,frames){
 
 // Alpha >= 128 的动作尾帧 [可见高度, 底部留白]，每段动作固定缩放，保留起伏。
 const podiumTails={
- entrance:[[342,0],[327,1],[341,0],[318,2]],
- idle:[[300,1],[294,1],[293,1],[293,2]],
- applause:[[284,0],[285,0],[280,0],[278,1]]
+ entrance:[[204,20],[221,10],[214,19],[182,29]],
+ idle:[[234,9],[246,2],[248,3],[251,2]],
+ applause:[[250,0],[251,1],[248,0],[249,1]]
 };
 function podiumScale(i,action){
  const [height,pad]=podiumTails[action][i];
- return {scale:278/height,pad};
+ return {scale:182/height,pad};
 }
 function paperTime(t) {
   if (!Number.isFinite(t) || t < 1060) return 0;
@@ -43,7 +43,7 @@ function buildResult(g){
 const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>x*x*(3-2*x),ramp=(t,a,b)=>smooth(clamp((t-a)/(b-a)));
 function load(url){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(Error('图像载入失败'));im.src=url})}
 
-// Warm the compressed frames during play with limited parallelism.
+// Warm shared frames during play with limited parallelism.
 // The final draw selects four sequences using the actual result.
 const preloads=new Map();
 const frameImages=new Map();

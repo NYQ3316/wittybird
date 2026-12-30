@@ -70,6 +70,7 @@ test('嵌入页资源就绪后握手、入场绘制并进入首题', async () =>
   assert.equal(layout.parse({stem:'△ 有几条边？'}).groups.length,0);
   assert.equal(layout.parse({stem:'几个？',pic:{assetId:'a',n:3,b:{assetId:'b',n:2}}}).groups.length,6);
   const app = source.match(/<\/script><script>\s*'use strict';([\s\S]*?)<\/script><\/body>/)[1];
+  vm.runInContext(fs.readFileSync(path.join(uiRoot,'bird-sequences.js'),'utf8'),ctx);
   vm.runInContext("'use strict';"+app,ctx);
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(posts[0].data.type,'team-ready');assert.equal(posts[0].origin,'https://example.test');
@@ -257,7 +258,7 @@ test('第9题未撞正确箱不伤', () => {
 });
 const uiRoot=path.resolve(__dirname,'../../03_代码/src/ui');
 const podium=fs.readFileSync(path.join(uiRoot,'team-podium.js'),'utf8');
-const assets=fs.readFileSync(path.join(uiRoot,'team-podium-assets.js'),'utf8');
+const assets=fs.readFileSync(path.join(uiRoot,'bird-sequences.js'),'utf8')+'\n'+fs.readFileSync(path.join(uiRoot,'team-podium-assets.js'),'utf8');
 test('PAGE-30 未判胜负不结算，红蓝胜负和平局独立于分数',()=>{
   const window={};vm.runInNewContext(podium,{window});
   const players=[4,5,7,5].map(correct=>({correct}));
@@ -465,11 +466,11 @@ test('第九轮结算先检查终局，否则仅此轮进入决胜说明',()=>{
   const initial = [0, 7, 17, 12];
   const modulus = [26, 24, 34, 26];
 
-  test('frame advances at 12 fps with per-seat offsets and wraps', () => {
+  test('frame advances at 24 fps with per-seat offsets and wraps', () => {
     for (let i = 0; i < 4; i++) {
       assert.equal(entryPose09(i, 0).frame, initial[i]);
-      assert.equal(entryPose09(i, 1000).frame, (12 + initial[i]) % modulus[i]);
-      assert.equal(entryPose09(i, 100000).frame, (1200 + initial[i]) % modulus[i]);
+      assert.equal(entryPose09(i, 1000).frame, (24 + initial[i]) % modulus[i]);
+      assert.equal(entryPose09(i, 100000).frame, (2400 + initial[i]) % modulus[i]);
     }
   });
 
@@ -478,7 +479,7 @@ test('第九轮结算先检查终局，否则仅此轮进入决胜说明',()=>{
       const glyph = i === 0 || i === 3 ? '!' : '?';
       for (const ms of [starts[i] - 1, starts[i], ends[i], ends[i] + 1]) {
         assert.deepEqual({...entryPose09(i, ms)}, {
-          frame: (Math.floor(ms * 12 / 1000) + initial[i]) % modulus[i],
+          frame: (Math.floor(ms * 24 / 1000) + initial[i]) % modulus[i],
           glyph: null,
           scale: 0
         });
@@ -681,7 +682,7 @@ test('syncFlow：重叠传输只开始和结束一次，切到 gap 后停止', (
 test('组队四席连对按知识抢答分档，显示实际次数，错答仅重置本人',()=>{
   const ctx={g:{},X:[300,700,1200,1600],birdSize:[200,200,200,200],moving:true,
     phase:'read',hurt31(){},answerAge:()=>650};
-  vm.runInNewContext(source.slice(source.indexOf('const teamViews='),source.indexOf('function drawPersonal')),ctx);
+  vm.runInNewContext(fs.readFileSync(path.join(uiRoot,'bird-sequences.js'),'utf8')+'\n'+source.slice(source.indexOf('const teamViews='),source.indexOf('function drawPersonal')),ctx);
   const tiers=[0,0,2,3,3,5,5,5,8,8,8,8,8];
   for(let n=1;n<=12;n++){
     ctx.r={inputs:[0,0,0,0],options:Array(4).fill({correct:true}),
@@ -745,7 +746,7 @@ test('拳击失落跨题保留，未答、队友答对和本人答错均不解�
  assert.equal(p.wasWrong,false);
  const ctx={g,r:hit,X:[300,700,1200,1600],birdSize:[200,200,200,200],moving:true,
   phase:'slide',hurt31(){},answerAge:()=>-1,birdClock:2400};
- vm.runInNewContext(source.slice(source.indexOf('const teamViews='),source.indexOf('function drawPersonal')),ctx);
+ vm.runInNewContext(fs.readFileSync(path.join(uiRoot,'bird-sequences.js'),'utf8')+'\n'+source.slice(source.indexOf('const teamViews='),source.indexOf('function drawPersonal')),ctx);
  const action=()=>ctx.lanes09(g.hp)[i].b.action;
  assert.equal(action(),'idle');
  ctx.r=rules.prepare(g);assert.equal(action(),'sad-idle');
@@ -820,10 +821,10 @@ test('两种总榜按真实尾帧校对四席可见身高和脚底，动作切�
    const seq=window.TeamPodiumAssets.frames[action+i];
    const tail=await bounds(path.resolve(uiRoot,seq.at(-1)[0]));
    const m=helpers.podiumScale(i,action);
-   assert.ok(m.scale<=1 && Math.abs(tail.visible*m.scale-278)<1e-6);
+   assert.ok(m.scale<=1 && Math.abs(tail.visible*m.scale-182)<1e-6);
    assert.equal(m.pad,tail.pad);
    if(action==='applause')continue;
-   const frame=action==='entrance'?71:[25,23,33,25][i];
+   const frame=action==='entrance'?71:[0,23,33,25][i];
    const quiz=await bounds(path.join(uiRoot,'../assets/characters',name+'-sequences',action,'frame_'+String(frame).padStart(4,'0')+'.png'));
    const q=window.quizBoardMetrics(i+1,action);
    assert.ok(q.scale<=1 && Math.abs(quiz.visible*q.scale-182)<1e-6);

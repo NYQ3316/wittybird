@@ -176,7 +176,7 @@ window.Page06Selection = class {
       g.miss.style.opacity=String(Math.min(1,(1-miss)/.3));
     }
     if(seated){
-      if(!g.sitting)g.bird.src=P06_BASE+'sit/'+i+'.png';
+      if(!g.sitting)g.bird.src='assets/characters/sit/'+i+'.png';
       g.sitting=true;
       this.place(g.bird,x,765,181*[107/181,107/180,113/180,129/181][i],181);
       return;
