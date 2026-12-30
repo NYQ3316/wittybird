@@ -1,0 +1,74 @@
+name: 同步正式游戏到工作台
+on:
+  workflow_run:
+    workflows: ["发布游戏到 GitHub Pages"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  deployments: read
+concurrency:
+  group: dashboard-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+          persist-credentials: false
+      - name: 核对正式发布
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          for i in {1..18}; do
+            sha=$(curl -fsS --max-time 15 "https://nyq3316.github.io/wittybird/release-sha.txt?run=$GITHUB_RUN_ID-$i")
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || exit 1
+            if [[ -z "$EXPECTED" || "$sha" == "$EXPECTED" ]]; then break; fi
+            sleep 10
+          done
+          [[ -z "$EXPECTED" || "$sha" == "$EXPECTED" ]]
+          id=$(gh api "repos/$GITHUB_REPOSITORY/deployments?sha=$sha&environment=github-pages" --jq '.[0].id')
+          date=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[0] | select(.state=="success") | .created_at')
+          test -n "$date"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "date=$(TZ=Asia/Shanghai date -d "$date" '+%F %R') 北京时间" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.live.outputs.sha }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            03_代码/src/assets
+            03_代码/src/ui
+            04_配置/游戏配置/question-images
+      - uses: actions/checkout@v4
+        with:
+          ref: cms-trial
+          path: desk
+          sparse-checkout: |
+            01_需求/策划案
+            gallery
+            screens
+      - name: 生成并提交首页和美术图册
+        env:
+          SHA: ${{ steps.live.outputs.sha }}
+          DATE_TEXT: ${{ steps.live.outputs.date }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install pillow
+          python3 -I .github/dashboard.py source desk "$SHA" "$DATE_TEXT" "$(git -C source log -1 --format=%s)"
+          cd desk
+          git add README.md gallery
+          if git diff --cached --quiet; then exit 0; fi
+          test "$(curl -fsS "https://nyq3316.github.io/wittybird/release-sha.txt?verify=$GITHUB_RUN_ID")" = "$SHA"
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "同步正式发布 ${SHA:0:8} 的工作台索引"
+          git push origin HEAD:cms-trial
