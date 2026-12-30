@@ -1,0 +1,86 @@
+content:
+- name: award
+  label: 颁奖动作
+  type: file
+  path: 03_代码/src/assets/ui/page-11/award-motion-v1.8.1.json
+- name: lobby
+  label: 大厅拼装
+  type: file
+  path: 03_代码/src/assets/ui/lobby-v11/assembly.json
+- name: home
+  label: 首页资源清单
+  type: file
+  path: 03_代码/src/assets/ui/page-01/manifest.json
+- name: anchors
+  label: 连答特效锚点
+  type: file
+  path: 03_代码/src/assets/shared/ui/question/page07-streak-v51/anchors.json
+- name: streak
+  label: 连答特效清单
+  type: file
+  path: 03_代码/src/assets/shared/ui/question/page07-streak-v51/manifest.json
+media:
+- name: characters
+  label: 角色
+  input: 03_代码/src/assets/characters
+  output: /wittybird/assets/characters
+  categories:
+  - image
+  rename: false
+  operations: false
+- name: team
+  label: 组队竞答
+  input: 03_代码/src/assets/team
+  output: /wittybird/assets/team
+  categories:
+  - image
+  rename: false
+  operations: false
+- name: ui
+  label: 页面美术
+  input: 03_代码/src/assets/ui
+  output: /wittybird/assets/ui
+  categories:
+  - image
+  rename: false
+  operations: false
+- name: icons
+  label: 图标
+  input: 03_代码/src/assets/icons
+  output: /wittybird/assets/icons
+  categories:
+  - image
+  rename: false
+  operations: false
+- name: scenes
+  label: 场景
+  input: 03_代码/src/assets/scenes
+  output: /wittybird/assets/scenes
+  categories:
+  - image
+  rename: false
+  operations: false
+- name: shared-ui
+  label: 通用界面
+  input: 03_代码/src/assets/shared/ui
+  output: /wittybird/assets/shared/ui
+  categories:
+  - image
+  rename: false
+  operations: false
+- name: shared-characters
+  label: 通用角色
+  input: 03_代码/src/assets/shared/characters
+  output: /wittybird/assets/shared/characters
+  categories:
+  - image
+  rename: false
+  operations: false
+- name: shared-backgrounds
+  label: 通用背景
+  input: 03_代码/src/assets/shared/backgrounds
+  output: /wittybird/assets/shared/backgrounds
+  categories:
+  - image
+  rename: false
+  operations: false
