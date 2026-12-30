@@ -19,6 +19,21 @@ content:
   label: 连答特效清单
   type: file
   path: 03_代码/src/assets/shared/ui/question/page07-streak-v51/manifest.json
+- name: question-bank
+  label: 正式题库
+  type: file
+  path: 04_配置/游戏配置/question-bank.json
+  operations: false
+- name: question-bank-schema
+  label: 题库结构规范
+  type: file
+  path: 04_配置/游戏配置/question-bank.schema.json
+  operations: false
+- name: question-image-index
+  label: 题图索引
+  type: file
+  path: 04_配置/游戏配置/question-image-index.json
+  operations: false
 media:
 - name: characters
   label: 角色
@@ -27,7 +42,6 @@ media:
   categories:
   - image
   rename: false
-  operations: false
 - name: team
   label: 组队竞答
   input: 03_代码/src/assets/team
@@ -35,15 +49,15 @@ media:
   categories:
   - image
   rename: false
-  operations: false
 - name: ui
-  label: 页面美术
+  label: 页面美术、字体与视频
   input: 03_代码/src/assets/ui
   output: /wittybird/assets/ui
   categories:
   - image
+  - font
+  - video
   rename: false
-  operations: false
 - name: shared-ui
   label: 通用界面
   input: 03_代码/src/assets/shared/ui
@@ -51,7 +65,6 @@ media:
   categories:
   - image
   rename: false
-  operations: false
 - name: shared-characters
   label: 通用角色
   input: 03_代码/src/assets/shared/characters
@@ -59,7 +72,6 @@ media:
   categories:
   - image
   rename: false
-  operations: false
 - name: shared-backgrounds
   label: 通用背景
   input: 03_代码/src/assets/shared/backgrounds
@@ -67,4 +79,31 @@ media:
   categories:
   - image
   rename: false
-  operations: false
+- name: a2
+  label: 举手提示
+  input: 03_代码/src/ui/a2
+  output: /wittybird/ui/a2
+  categories:
+  - image
+  rename: false
+- name: review
+  label: 错题回顾
+  input: 03_代码/src/ui/review
+  output: /wittybird/ui/review
+  categories:
+  - image
+  rename: false
+- name: fonts
+  label: 通用字体
+  input: 03_代码/src/assets/fonts
+  output: /wittybird/assets/fonts
+  categories:
+  - font
+  rename: false
+- name: question-images
+  label: 正式题图
+  input: 04_配置/游戏配置/question-images
+  output: /wittybird/workbench/question-bank/runtime
+  categories:
+  - image
+  rename: false
