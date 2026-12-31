@@ -41,6 +41,7 @@ aside{position:relative}
 .row span:first-child{padding-left:8px;font-size:36px}
 .score{margin-left:auto;text-align:right;color:#79644d;font:700 30px Arial;letter-spacing:1px}
 .grade{margin-left:0;width:94px;font:700 49px/1 "Segoe Print",cursive;transform:rotate(-6deg);color:#ac492d}
+.grade.unrated{font-size:27px;white-space:nowrap}
 .grade.visible{animation:ink .32s ease-out}
 @keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 .marks .score[data-icons]{font-size:0;letter-spacing:0}
@@ -89,10 +90,10 @@ $('status').textContent=['本轮学习结束','下次再来','考试通过'][k]
 $('go').textContent=['重新挑战','再考一次','领取毕业证'][k]
 const query=new URLSearchParams(location.search)
 document.body.classList.toggle('marks',query.get('view')==='marks')
-for(const r of aggregate(records)){
-const row=document.createElement('div');row.className='row'+(r.correct===r.total?' perfect':'')
-for(const [cls,v] of [['',r.subject],['score',r.correct+'/'+r.total],['grade',r.rating]]){
-const el=document.createElement('span');el.className=cls;el.textContent=v;row.append(el)}
+for(const r of aggregate(records,k!==0)){
+const row=document.createElement('div');row.className='row'+(r.total&&r.correct===r.total?' perfect':'')
+for(const [cls,v] of [['',r.subject],['score',r.total?r.correct+'/'+r.total:'—'],['grade',r.rating]]){
+const el=document.createElement('span');el.className=cls+(v==='不评级'?' unrated':'');el.textContent=v;row.append(el)}
 $('rows').append(row)}
 let skip=()=>{},started=false
 function replay(){
@@ -107,8 +108,8 @@ document.querySelector('.number b').textContent=Journey.session.ticket
 const portraitReady=setCameraPhoto(Journey.session.photo)
 window.addEventListener('load',async()=>{await portraitReady;replay()})
 Array.from($('rows').children).forEach(el=>{
- const list=records.filter(r=>r.subject===el.firstChild.textContent)
- if(list.length<=5)el.children[1].dataset.icons=list.map(r=>r.result==='correct'?'✓':'×').join('')
+ const list=records.filter(r=>['correct','wrong','timeout'].includes(r.result)&&r.subject===el.firstChild.textContent)
+ if(list.length&&list.length<=5)el.children[1].dataset.icons=list.map(r=>r.result==='correct'?'✓':'×').join('')
 })
 $('sheet').onclick=()=>skip()
 $('back').onclick=()=>parent.schoolHome()

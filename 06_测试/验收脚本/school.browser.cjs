@@ -3,8 +3,7 @@ module.exports=async page=>{
  await page.evaluate(()=>{Lobby.mode=2;Lobby.config().grade=6;Lobby.enter()});
  await page.waitForFunction(()=>Lobby.current()==='grade');
  await page.evaluate(()=>Lobby.confirm());
- await page.waitForFunction(()=>Lobby.current()==='ready');
- await page.keyboard.press('q');
+
  const holder=page.locator('iframe[title="升学挑战"]');
  await holder.waitFor({timeout:20000});
  const frame=async()=> (await holder.elementHandle()).contentFrame();
@@ -14,6 +13,17 @@ module.exports=async page=>{
    return f;
  };
  let f=await wait('review-enroll');
+ await f.waitForSelector('#stage[data-flow=ready]');
+ await f.waitForSelector('#card');
+ assert.equal(await f.locator('#card > text').textContent(),'体感准备');
+ const input=state=>page.evaluate(state=>schoolInput({state,id:'device:test'}),state);
+ await input('hold');await page.waitForTimeout(300);await input('away');
+ await page.waitForTimeout(800);
+ assert.equal(await f.locator('#stage').getAttribute('data-flow'),'ready');
+ await input('hold');await page.waitForTimeout(500);await input('hold');
+ assert.equal(await f.locator('#stage').getAttribute('data-flow'),'ready');
+ await f.waitForSelector('#stage[data-flow=verify]');
+ assert.equal(await page.evaluate(()=>schoolSession.id),'device:test');
  await f.waitForSelector('#stage[data-flow=play]');
  assert.equal(await f.locator('#card').count(),0);
  const start=await page.evaluate(()=>schoolSession.role);
@@ -40,16 +50,25 @@ module.exports=async page=>{
    f=await wait('成绩单.html?case='+outcome);
    await f.waitForSelector('#go:visible');
    assert.ok(await f.locator('#rows .row').count());
+   if(outcome!=='learn'){
+     const rows=await f.locator('#rows .row').evaluateAll(nodes=>nodes.map(el=>[el.querySelector('.score').textContent,el.querySelector('.grade').textContent]));
+     assert.equal(rows.reduce((n,[score])=>n+Number(score.split('/')[1]),0),outcome==='pass'?20:3);
+     if(outcome==='pass')for(const [score,grade] of rows)assert.equal(grade,Number(score.split('/')[1])>=3?'A+':'A');
+   }
    await f.locator('#go').click();
  }
  await answer(false);await report('learn');
  f=await wait('学习.html');
  for(let i=0;i<15;i++)await answer(true);
  f=await wait('毕业考试.html');
- for(let i=0;i<3;i++)await answer(false);
+ await ready();
+ assert.match(await f.locator('#count').textContent(),/1 \/ 20/);
+ await f.waitForFunction(()=>s.lives===2);
+ assert.equal(await f.evaluate(()=>s.marks[0].result),'timeout');
+ for(let i=0;i<2;i++)await answer(false);
  await report('fail');
  f=await wait('毕业考试.html');
- for(let i=0;i<24;i++)await answer(true);
+ for(let i=0;i<20;i++)await answer(true);
  await report('pass');
  f=await wait('拍照.html');
  await f.waitForSelector('#shoot:enabled');

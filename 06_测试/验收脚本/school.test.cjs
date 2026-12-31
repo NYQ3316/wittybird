@@ -117,8 +117,8 @@ test('deck removes duplicate stems and rejects wrong options overlapping any cor
   assert.ok(deck.every((item) => item.options[item.right] !== item.options[1 - item.right]));
 });
 
-test('deck throws when fewer than 24 eligible questions are available', () => {
-  const bank = Array.from({ length: 23 }, (_, i) => ({
+test('deck throws when fewer than 20 eligible questions are available', () => {
+  const bank = Array.from({ length: 19 }, (_, i) => ({
     grade: 3,
     subjectLabel: '语文',
     id: `short-${i}`,

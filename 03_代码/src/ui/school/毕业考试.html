@@ -72,7 +72,7 @@ body[data-phase=opening] #track{opacity:0}
 </style><link rel="stylesheet" href="paper.css"><link rel="stylesheet" href="../pause12.css">
 <style>#game.paused12 > :not(#result){visibility:hidden!important}#bird{aspect-ratio:1;animation:none!important}#game .box div{position:static}</style>
 <script src="../review-motion.js"></script><script src="pause.js"></script><script src="answers.js"></script><body data-phase="intro"><main id="game">
-<header id="board"><div id="head"><strong>小学毕业考试</strong><span id="subject">六年级</span><span id="count">共 24 题</span><div id="lives"></div></div>
+<header id="board"><div id="head"><strong>小学毕业考试</strong><span id="subject">六年级</span><span id="count">共 20 题</span><div id="lives"></div></div>
 <section id="page"><div id="notice"><small>考 试 须 知</small><strong>准备开考</strong>答错或超时扣 1 次机会，第 3 次失误结束</div>
 <div id="stem"></div><canvas id="watch" width="160" height="160"></canvas><div id="track"><div id="bar"></div></div></section></header><div id="deck"></div>
 <div id="ticket">考号<span><i>0</i><i>6</i><i>0</i><i>1</i><i>0</i><i>0</i><i>2</i><i>4</i></span></div>
@@ -128,7 +128,7 @@ function resize(){game.style.transform='translate(-50%,-50%) scale('+Math.min(in
 onresize=resize;resize()
 
 
-const bank=Journey.deck().slice(0,24)
+const bank=Journey.deck().slice(0,SchoolRules.examSize)
 subject.textContent=Journey.label
 document.querySelector('#head strong').textContent=Journey.school+'毕业考试'
 document.querySelectorAll('#ticket i').forEach((el,i)=>el.textContent=Journey.session.ticket[i])
@@ -154,7 +154,7 @@ if(event==='question'||event==='move'){
 bird.hidden=shadow.hidden=board.hidden=false;result.hidden=feedback.hidden=true;cue=null
 if(event==='question'){
 const sheet=document.querySelector('#page');delete sheet.dataset.tear;sheet.getAnimations().forEach(a=>a.cancel())
-count.textContent='第 '+(s.index+1)+' / 24 题'
+count.textContent='第 '+(s.index+1)+' / '+bank.length+' 题'
 subject.textContent=s.q.subject
 stem.replaceChildren(StemLayout.create(s.q,'升学挑战',1080,137,parent.reviewQuestionImages,'#172b45'))
 document.querySelector("#page").animate([{opacity:0,transform:"translateY(16px)"},{opacity:1,transform:"none"}],s.index===0?700:220).finished.then(()=>gameLoop.open(nowGame()))

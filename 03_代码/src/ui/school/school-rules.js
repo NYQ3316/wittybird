@@ -84,8 +84,8 @@ const SchoolRules = (() => {
       }
     }
 
-    if (selected.length < 24) {
-      throw new RangeError("not enough unique valid questions for 24 cards");
+    if (selected.length < SchoolRules.examSize) {
+      throw new RangeError("not enough unique valid questions for graduation exam");
     }
 
     return selected.map(({ subject, item, wrong }) => {
@@ -110,7 +110,7 @@ const SchoolRules = (() => {
     });
   }
 
-  return { school, limit, after, deck };
+  return { school, limit, after, deck, examSize:20 };
 })();
 
 if (typeof module !== "undefined" && module.exports) {

@@ -1,4 +1,4 @@
-function aggregate(records) {
+function aggregate(records, exam = true) {
   const subjects = ["数学", "语文", "英语", "科学", "道德与法治", "计算机与 AI", "课外知识"];
   const counts = new Map();
 
@@ -9,6 +9,7 @@ function aggregate(records) {
       counts.set(record.subject, { correct: 0, total: 0 });
     }
 
+    if (!["correct","wrong","timeout"].includes(record.result)) continue;
     const count = counts.get(record.subject);
     count.total += 1;
     if (record.result === "correct") count.correct += 1;
@@ -19,7 +20,7 @@ function aggregate(records) {
     .map(subject => {
       const { correct, total } = counts.get(subject);
       const wrong = total - correct;
-      const rating = wrong === 0 ? "A+" : wrong === 1 ? "A" : wrong === 2 ? "B" : "C";
+      const rating = !total ? "不评级" : wrong>=3 ? "C" : wrong===2 ? "B" : wrong===1 || (exam && total<3) ? "A" : "A+";
       return { subject, correct, total, rating };
     });
 }

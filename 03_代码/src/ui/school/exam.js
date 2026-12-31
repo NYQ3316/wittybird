@@ -39,7 +39,7 @@ function examLoop(bank, emit, ms) {
   }
 
   function beginQuestion(now) {
-    if (lives <= 0 || index >= 24 || index >= bank.length) {
+    if (lives <= 0 || index >= SchoolRules.examSize || index >= bank.length) {
       finish(now);
       return;
     }
@@ -102,7 +102,7 @@ function examLoop(bank, emit, ms) {
     } else if (phase === "answer" && deadline !== null && now >= deadline) {
       resolve("timeout", deadline);
     } else if (phase === "feedback" && now >= feedbackAt) {
-      if (lives <= 0 || index + 1 >= 24 || index + 1 >= bank.length) {
+      if (lives <= 0 || index + 1 >= SchoolRules.examSize || index + 1 >= bank.length) {
         finish(now);
       } else {
         index += 1;

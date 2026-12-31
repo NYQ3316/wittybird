@@ -1,4 +1,4 @@
-// 升学挑战沿用大厅的年级和单人准备状态。各阶段共享同一局数据。
+// 升学挑战从年级选择进入共用单人准备与选角。各阶段共享同一局数据。
 function schoolFrame(url){
   Lobby.resetReady();
   Lobby.page='school';
@@ -13,7 +13,7 @@ function schoolFrame(url){
 }
 function enterSchool(){
   const grade=Lobby.config().grade;
-  window.schoolSession={grade,role:Math.floor(Math.random()*4),step:grade,
+  window.schoolSession={grade,role:null,step:grade,
     voice:CFG.QUESTION_VOICE && Lobby.config().voice!==false,records:[],ticket:String(grade).padStart(2,'0')+String(Math.floor(Math.random()*1e6)).padStart(6,'0')};
   schoolFrame('review-enroll.html?school=1');
 }
@@ -40,9 +40,9 @@ window.schoolCameraPhoto=src=>{
   window.schoolSession.photo=src;
   schoolWindow()?.setCameraPhoto?.(src);
 };
-window.addEventListener('keydown',e=>{
+for(const type of ['keydown','keyup'])window.addEventListener(type,e=>{
   const win=schoolWindow();
   if(!win)return;
   e.preventDefault();e.stopImmediatePropagation();
-  win.document.dispatchEvent(new win.KeyboardEvent('keydown',{key:e.key,code:e.code,repeat:e.repeat,bubbles:true,cancelable:true}));
+  win.document.dispatchEvent(new win.KeyboardEvent(type,{key:e.key,code:e.code,repeat:e.repeat,bubbles:true,cancelable:true}));
 },true);

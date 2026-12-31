@@ -94,7 +94,7 @@ function resolvePaper(){
  f.animate([{transform:'translateY(-5px)'},{transform:'translate('+x*.55+'px,'+(y-35)+'px) rotate('+dir*14+'deg)',opacity:1,offset:.42},{transform:'translate('+x+'px,'+(y+90)+'px) rotate('+dir*45+'deg)',opacity:0}],410).finished.then(()=>f.remove())
  })
  }
- if(s.lives&&s.index<23)setTimeout(()=>{
+ if(s.lives&&s.index+1<SchoolRules.examSize)setTimeout(()=>{
  if(s.phase!=='feedback')return
  q.dataset.tear=''
  q.animate([{transform:'none'},{transform:'translate(35px,0) rotate(3deg)',offset:.45},{transform:'translate(195px,46px) rotate(7deg)',opacity:0}],{duration:305,fill:'forwards',easing:'ease-in'})

@@ -2614,6 +2614,7 @@ const Lobby = {
     $('menu').toggleAttribute('data-lake',lake);
     this.pending = LAKE_STEPS.has(phase) ? c[phase] : null;
     if (phase === 'subjects') return;
+    if (phase === 'ready' && this.mode===2) return enterSchool();
     if (lake) {
       this.screen.dataset.ready = m.theme === 'team' ? 'team' : 'glass';
       this.screen.innerHTML = phase === 'home' ? LakeLobby.home(LOBBY_MODES) :
@@ -2844,7 +2845,6 @@ const Lobby = {
       GameAudio.effect('ready');
       const advance = () => {
         if (this.page !== 'setup' || this.current() !== 'ready') return;
-        if(this.mode===2) return enterSchool();
         if (this.replay) this.startQuiz(this.lastGame);
         else this.beginSubjects();
       };
