@@ -72,6 +72,43 @@ img{position:absolute;object-fit:contain;cursor:pointer;user-select:none;-webkit
 <script src="enrollment-ready.js"></script><script src="review-store.js"></script><script src="review-session.js?v=shared24"></script><script src="bird-sequences.js?v=24.1"></script><script src="review-art.js?v=shared24"></script>
 <script>
 const identityRole=session.role;
+// 256 原图非透明边界。待机以循环接缝正面帧为轴，脚底使用公共站立行；胜起使用末帧。
+const enrollmentBounds={
+  idle:[[73,13,187],[61,7,189],[67,4,194],[42,4,215]].map((row,i)=>[...row,BirdSequences.footRow(i,'idle')+1]),
+  'success-up':[[47,3,208,256],[58,6,199,241],[68,4,188,195],[61,4,192,189]]
+};
+function fitEnrollmentBird(el, role, action, size, cx, anchorY, edge) {
+  const scale = BirdSequences.scale(role, action);
+  const canvasSize = size * scale;
+  const [left, top, right, bottom] = enrollmentBounds[action][role];
+  const visibleWidth = (right - left) * canvasSize / 256;
+  const visibleHeight = (bottom - top) * canvasSize / 256;
+  const visibleLeft = cx - visibleWidth / 2;
+  const visibleTop = edge === "foot"
+    ? anchorY - visibleHeight
+    : anchorY;
+
+  const canvasLeft = visibleLeft - left * canvasSize / 256;
+  const canvasTop = visibleTop - top * canvasSize / 256;
+
+  el.style.left = `${canvasLeft}px`;
+  el.style.top = `${canvasTop}px`;
+  el.style.width = `${canvasSize}px`;
+  el.style.height = `${canvasSize}px`;
+  el.style.transformOrigin = `${(cx - canvasLeft) / canvasSize * 100}% ${bottom / 256 * 100}%`;
+  el.dataset.action = action;
+
+  return {
+    left: visibleLeft,
+    top: visibleTop,
+    width: visibleWidth,
+    height: visibleHeight,
+    canvasLeft,
+    canvasTop,
+    canvasSize
+  };
+}
+
 const initialPlayer=session.role=Math.floor(Math.random()*4);
 const identityImages=document.querySelectorAll('svg image');
 const photo=schoolEnrollment?null:profile(session.id).photo;
@@ -128,7 +165,12 @@ identityImages[8].setAttribute('width',188);
     return animation;
   };
 
+  const poses=art.win.map(src=>{const image=new Image();image.src=src;return image});
+  let idlePose;
   const setImages = () => {
+    idlePose=fitEnrollmentBird(hero,role,'idle',256,960,862,'foot');
+    fitEnrollmentBird(prev,modulo(role-1,4),'idle',190,542,690,'head');
+    fitEnrollmentBird(next,modulo(role+1,4),'idle',190,1378,690,'head');
     hero.src = art.birds[role];
     prev.src = art.birds[modulo(role - 1, 4)];
     next.src = art.birds[modulo(role + 1, 4)];
@@ -145,7 +187,7 @@ identityImages[8].setAttribute('width',188);
   const frames=art.idle.map(seq=>seq.map(src=>{let im=new Image();im.src=src;return im}));
   let last=-1;
   function tick(t){
-    const list=frames[role],idx=Math.floor(t*24/1000)%list.length;
+    const list=frames[role],idx=Math.floor(t*BirdSequences.fps/1000)%list.length;
     if(!locked&&last!==role*100+idx&&list[idx].complete){hero.src=list[idx].src;last=role*100+idx}
     requestAnimationFrame(tick)
   }
@@ -210,8 +252,8 @@ identityImages[8].setAttribute('width',188);
 
     peek();fx.replaceChildren();trail(direction);
     const dx=418*direction;
-    const exit=hero.cloneNode(false);exit.removeAttribute('id');exit.src=art.birds[role];
-    exit.style.cssText='left:832px;top:'+hero.offsetTop+'px;width:256px;height:256px;transform-origin:50% 100%;pointer-events:none';
+    const exit=hero.cloneNode(false);exit.removeAttribute('id');
+    exit.style.pointerEvents='none';
     fx.append(exit);
     exit.animate([{transform:'none'},{transform:'translate('+(-dx*.5)+'px,0px) scale(.84)'},{transform:'translate('+(-dx)+'px,-8px) scale(.78)'}],{duration:385,easing:'ease-in-out'}).onfinish=()=>exit.remove();
     role=targetRole;setImages();busy=false;
@@ -233,22 +275,19 @@ identityImages[8].setAttribute('width',188);
     }
   }
   const confirm=()=>{
-    if(locked)return;
+    if(locked||stage.dataset.flow!=='play')return;
     try{ac??=new AudioContext();ac.resume().catch(()=>{})}catch{}
     locked=true;clearTimeout(idleTimer);const id=++transitionId;
     stopAnimation(hero);stopAnimation(box);fx.replaceChildren();stage.dataset.phase='jump';
     const h=box.getBoundingClientRect();
-    hero.src=art.birds[role];const dy=box.offsetTop+box.offsetHeight-hero.offsetTop-[24,19,15,16][role];
-    const pose=new Image();pose.src=art.win[role];
+    const contact=box.offsetTop+box.offsetHeight;
+    const dy=contact-idlePose.top;
     const jump=animate(hero,[{transform:'none'},{transform:'scale(.99,.82)',offset:.425},{transform:'translateY('+dy+'px)'}],{duration:320,easing:'linear',fill:'forwards'});
     jump.finished.then(()=>{
       if(id!==transitionId)return;
-      // 仅还原原图裁切窗口，动作图片来自公共起跳尾帧。
-      const [left,top,w,h]=[[47,3,161,253],[58,5,141,236],[68,4,120,191],[61,3,132,187]][role];
-      hero.style.objectFit='none';
-      hero.style.objectPosition=(128-left-w/2)+'px '+(128-top-h/2)+'px';
-      hero.style.clipPath='inset('+((256-h)/2)+'px '+((256-w)/2)+'px)';
-      hero.src=pose.src;hero.style.transform='translateY('+(465-hero.offsetTop)+'px)';jump.cancel();
+      jump.cancel();
+      fitEnrollmentBird(hero,role,'success-up',256,960,contact,'head');
+      hero.src=poses[role].src;
       stage.dataset.phase='confirmed';impact();
       animate(box,[{transform:'none'},{transform:'translateY(-17px) scale(1.09,.89)',offset:.14,filter:'brightness(1.28) drop-shadow(0 0 25px #fff48b)'},{transform:'translateY(-30px) scale(.98,1.04)',offset:.33},{transform:'translateY(3px)',offset:.7},{transform:'none'}],{duration:470,easing:'ease-out'});
       const ring=document.createElement('span');fx.append(ring);
@@ -293,9 +332,6 @@ identityImages[8].setAttribute('width',188);
   stage.style.backgroundImage = `url("${art.bg[1]}")`;
   stage.dataset.variant = "1";
   stage.dataset.phase = "idle";
-  hero.style.transformOrigin = "50% 100%";
-  prev.style.transformOrigin = "50% 100%";
-  next.style.transformOrigin = "50% 100%";
   resetIdleTimer();
 
   const intro=document.getElementById('intro'),card=document.getElementById('card'),ctx=intro.firstChild.getContext('2d');
