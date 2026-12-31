@@ -1,0 +1,117 @@
+main#game {
+  position: absolute;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: url("../../assets/shared/backgrounds/lake-0.webp") center / cover no-repeat;
+}
+
+#board {
+  position: absolute;
+  left: 490px;
+  top: 0;
+  width: 940px;
+  height: 362px;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+#board::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-style: solid;
+  border-width: 180px 0 118px;
+  border-image: url("../../assets/quiz29/board.png") 180 0 118 fill / 180px 0 118px stretch;
+  pointer-events: none;
+}
+
+nav {
+  position: absolute;
+  top: 48px;
+  left: 0;
+  width: 100%;
+  height: 57px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  color: #17364b;
+  font-size: 32px;
+}
+
+#count {
+  display: inline;
+}
+
+#stem {
+  position: absolute;
+  top: 110px;
+  left: 0;
+  width: 940px;
+  height: 233px;
+  background: url("../../assets/quiz29/tall.png") center / 100% 100% no-repeat;
+}
+
+#stem canvas {
+  position: absolute;
+  left: 33px;
+  top: 6px;
+  width: 876px;
+  height: 168px;
+}
+
+#track {
+  position: absolute;
+  left: 161px;
+  top: 193px;
+  width: 654px;
+  height: 10px;
+  border-radius: 999px;
+  background: #d8dfe2;
+}
+
+#track::before {
+  content: "";
+  position: absolute;
+  left: -42px;
+  top: -9px;
+  width: 27px;
+  height: 27px;
+  background: url("../../assets/quiz29/clock.png") center / contain no-repeat;
+}
+
+#bar {
+  height: 100%;
+  border-radius: inherit;
+  background: #359684;
+  transform-origin: left center;
+}
+
+.box {
+  position: absolute;
+  top: 425.5px;
+  width: 308px;
+  height: 185px;
+  box-sizing: border-box;
+  background: url("../../assets/quiz29/box.png") center / 266px 185px no-repeat;
+  filter: drop-shadow(0 8px 4px #25403b38);
+  cursor: pointer;
+  color: #17364b;
+}
+
+.box.selected {
+  filter: drop-shadow(0 0 4px white) drop-shadow(0 0 14px #ffc033);
+}
+.box > div > div {color:#17364b!important}
+
+#board:not(.tall) { height:299px }
+#board:not(.tall) #stem { height:170px; background-image:url("../../assets/quiz29/paper.png") }
+#board:not(.tall) canvas { height:106px }
+#board:not(.tall) #track { top:130px }
+#board:not(.tall) ~ #feedback { top:234px }
+#board.tall ~ #feedback { top:291px }
+#game .box > div {width:228px!important; height:136px!important; top:calc(50% - 2px)!important}
+#feedback { z-index:2 }
+.grade-chip {pointer-events:none}

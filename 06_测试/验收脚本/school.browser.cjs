@@ -32,6 +32,7 @@ module.exports=async page=>{
  f=await wait('学习.html');
  const ready=async()=>f.waitForFunction(()=>typeof s!=='undefined'&&s?.phase==='answer');
  await ready();
+ await require('./grade232.browser.cjs')(page,f);
  assert.equal(await page.evaluate(()=>schoolSession.role),2);
  await f.waitForFunction(()=>bird.naturalWidth>0&&bird.src.includes('congcong-sequences'));
  await page.keyboard.press('Escape');
@@ -57,6 +58,7 @@ module.exports=async page=>{
    }
    await f.locator('#go').click();
  }
+ await require('./grade232-cycle.browser.cjs')(page,f);
  await answer(false);await report('learn');
  f=await wait('学习.html');
  for(let i=0;i<15;i++)await answer(true);

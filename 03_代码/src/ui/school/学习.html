@@ -2,19 +2,12 @@
 <style>
 @font-face{font-family:"WittyBird Game Sans Extended";src:url(../../assets/ui/team-result/WB.woff2);font-weight:700}
 body{margin:0;overflow:hidden;background:#142d49;color:#214365;font:700 36px "WittyBird Game Sans Extended","Microsoft YaHei",sans-serif;user-select:none}
-main{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:url(../../assets/shared/backgrounds/scene-morning.png);overflow:hidden;text-align:center}
-main>*{position:absolute}header{left:350px;width:1220px;height:310px;background:url(../../assets/shared/ui/question/答题题匣.webp)}
-nav{background:url(../../assets/shared/ui/question/v2-drawer.png);width:1232px;margin-left:-6px;line-height:74px;color:white;text-shadow:0 3px #245da3;letter-spacing:2px}
-nav span{margin-left:32px;color:#ffea99}
-canvas{position:absolute;left:60px;top:70px}
-#bar{left:162px;top:261px;position:absolute;width:920px;height:8px;background:url(../../assets/shared/ui/question/timer-fill.png);transform-origin:left}
-.box{top:425.5px;width:308px;height:185px;background:url(../review/文字箱合成.png);display:grid;place-content:center;cursor:pointer;font-size:48px;color:#663d22;filter:drop-shadow(0 9px 2px #74451736)}
-.box b{width:245px;line-height:1.06;overflow-wrap:anywhere}
-.selected{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #ffdb37)}
+main{left:50%;top:50%;text-align:center}
+main>*{position:absolute}
 #bird{top:711px;width:256px;left:832px;transition:left .14s;cursor:pointer}
 #shadow{top:940px;width:196px;height:38px;border-radius:100%;background:#29699446;transition:left .14s}
 #guide{left:0;top:978px;width:1920px;filter:drop-shadow(0 4px 0 #418aca55)}
-#feedback{left:590px;top:234px;width:740px;height:92px;pointer-events:none}
+#feedback{left:590px;top:298px;width:740px;height:92px;pointer-events:none}
 #feedback img{position:absolute;max-width:none}
 .cue-caption{position:absolute;transform:translate(-50%,-55.6%);white-space:nowrap;font-size:48px;line-height:1;color:white}
 aside{filter:drop-shadow(0 5px 1px #26548735)}
@@ -38,12 +31,13 @@ body[data-phase="exam"] #result:not(.p12){padding-top:80px;gap:22px;background:l
 #game{touch-action:none}
 body[data-phase="exam"] #result:not(.p12){padding-top:80px;gap:22px;background:linear-gradient(#143855a3,transparent 45%)} </style><link rel="stylesheet" href="../pause12.css">
 <style>#game.paused12 > :not(#result){visibility:hidden!important}#bird{aspect-ratio:1;animation:none!important}#game .box div{position:static}</style>
+<link rel="stylesheet" href="grade.css">
 <script src="../review-motion.js"></script><script src="pause.js"></script><script src="answers.js"></script><body data-phase="intro"><main id="game"><canvas id="world" width="1920" height="1080"></canvas><canvas id="rail" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="15" width="1920" height="1080"></canvas>
-<header id="board"><nav>六年级 · 数学<span id="count"></span></nav><section id="stem"></section><div id="bar"></div></header>
+<header id="board"><nav>六年级 · 数学<span id="count"></span></nav><section id="stem"><div id="track"><div id="bar"></div></div></section></header>
 <div class="box" style="left:526px"></div><div class="box" style="left:1086px"></div>
 <div id="shadow"></div><img id="bird"><div hidden id="feedback"></div><div hidden id="result"></div>
 </main>
-<script src="rail.js"></script><script src="../stem-layout.js"></script><script>
+<script src="grade-impact.js"></script><script src="rail.js"></script><script src="../stem-layout.js"></script><script>
 const CloseCue = (() => {
   const glints=[[-1,-42,33,0],[1,-42,33,0],[-1,2,22,46],[1,2,22,46],[-1,33,15,100],[1,33,15,100],[-1,-14,13,132],[1,-14,13,132]];
   const clamp=x=>Math.max(0,Math.min(1,x));
@@ -58,11 +52,11 @@ const CloseCue = (() => {
   function show(host,kind,rng=Math.random){
     host.replaceChildren(); host.hidden=false; host.setAttribute('aria-label',({complete:'仍需努力',perfect:'完美答题',timeout:'回答超时',none:'本题没有正确答案'})[kind]);
     const parts={};
-    function part(id,key,w,h,x=0,y=0){const el=document.createElement('img');el.src='../../assets/shared/ui/question/page07-v16-'+key+'.png';el.alt='';el.draggable=false;el.style.width=(w/7.4)+'%';el.style.left=((370+x-w/2)/7.4)+'%';el.style.top=((46+y-h/2)/.92)+'%';host.appendChild(el);parts[id]=el;}
-    if(kind==='perfect'){part('base','perfectSign',740,92);part('star','star',76,74,-107,-2);glints.forEach(([side,y,w],i)=>part('s'+i,'spark',w,w,side*165,0));part('gleam','spark',15,15,-137,-24);part('twinkle','spark',11,11,-76,15);}
-    else if(kind==='complete'){part('base','timeoutSign',740,92);}
-    else if(kind==='timeout'){part('base','timeoutSign',740,92);part('clock','clock',66,66,-103,-2);part('hand','hand',66,66,-103,-2);}
-    else {part('base','none',740,92);part('face','face'+Math.floor(rng()*4),72,80,-194,-8);}
+    function part(id,key,w,h,x=0,y=0){const el=document.createElement('img');el.src=id==='base'?'../../assets/quiz29/'+kind+'.png':'../../assets/shared/ui/question/page07-v16-'+key+'.png';el.alt='';el.draggable=false;el.style.width=(w/7.4)+'%';el.style.left=((370+x-w/2)/7.4)+'%';el.style.top=((46+y-h/2)/.92)+'%';host.appendChild(el);parts[id]=el;}
+    if(kind==='perfect'){part('base','perfectSign',384,144);part('star','star',76,74,-107,-2);glints.forEach(([side,y,w],i)=>part('s'+i,'spark',w,w,side*165,0));part('gleam','spark',15,15,-137,-24);part('twinkle','spark',11,11,-76,15);}
+    else if(kind==='complete'){part('base','timeoutSign',339,144);}
+    else if(kind==='timeout'){part('base','timeoutSign',384,144);part('clock','clock',66,66,-103,-2);part('hand','hand',66,66,-103,-2);}
+    else {part('base','none',573,144);part('face','face'+Math.floor(rng()*4),72,80,-194,-8);}
     const spec={complete:['仍需','努力','#FFF5C7','rgba(57,42,99,.65)',370,200],perfect:['完美','答题','#FFED82','rgba(0,62,46,.75)',400,200],timeout:['回答','超时','#FFF5C7','rgba(57,42,99,.65)',400,200],none:['本题','没有','#FFDC72','rgba(15,52,106,.70)',408,392]}[kind];
     const caption=document.createElement('div'); caption.className='cue-caption';
     Object.assign(caption.style,{left:(spec[4]/7.4)+'%',top:(44/.92)+'%',width:(spec[5]/7.4)+'%',textShadow:'0 1.1px 0 '+spec[3]});
@@ -203,7 +197,7 @@ if(event==='feedback'){
 phase(s.phase);document.body.dataset.progress=s.progress;rail.setAttribute('aria-valuenow',s.progress)
 if(event==='question'){old=s.progress;kind='idle'}
 if(event==='feedback'){kind=s.marks[0].result;historyLog.push({subject:s.q.subject,result:kind});stamp=nowGame()}
-bar.hidden=s.phase==='feedback';board.style.backgroundImage=bar.hidden?'url(../../assets/shared/ui/question/收题题匣.png)':'url(../../assets/shared/ui/question/答题题匣.webp)'
+document.getElementById('track').hidden=s.phase==='feedback'
 if(event==='end'){
 cue=null;feedback.hidden=true;board.hidden=true;bird.hidden=shadow.hidden=true;boxes.forEach(b=>b.hidden=true)
 if(s.progress===capacity){phase('celebrate');celebration=nowGame()}
@@ -214,8 +208,12 @@ if(event==='question'||event==='move'){
 bird.hidden=shadow.hidden=board.hidden=false;result.hidden=feedback.hidden=true;cue=null
 if(event==='question'){
 board.querySelector('nav').firstChild.textContent=Journey.label+' · '+s.q.subject;count.textContent='第 '+(s.index+1)+' 题'
-stem.replaceChildren(StemLayout.create(s.q,'年级学习',1100,178,parent.reviewQuestionImages,'#152642'))
-bar.style.transform='none';board.animate([{transform:'translateY(-310px)'},{transform:'translateY(0)'}],220).finished.then(()=>gameLoop.open(nowGame()))
+const q=s.q
+const tall=!!(q.pic||q.stemImage||q.material||/[\r\n]/.test(q.stem)||Array.from(q.stem||'').reduce((n,c)=>n+(c.charCodeAt(0)>255?1:.55),0)>20)
+board.classList.toggle('tall',tall)
+stem.querySelector('canvas')?.remove()
+stem.prepend(StemLayout.create(s.q,'年级学习',876,tall?168:106,parent.reviewQuestionImages,'#17364b'))
+bar.style.transform='none';(s.index===0?board:stem).animate(s.index===0?[{transform:'translateY(-368px)'},{transform:'translateY(0)'}]:[{transform:'translateY(-12px)',opacity:0},{transform:'translateY(0)',opacity:1}],220).finished.then(()=>gameLoop.open(nowGame()))
 }
 bird.style.left=x+'px';shadow.style.left=x-98+'px'
 boxes.forEach((b,i)=>{b.hidden=false;b.classList.toggle('selected',s.side===i);});if(event==='question')SchoolAnswers.show(boxes,s.q,parent.reviewQuestionImages)
@@ -228,7 +226,7 @@ bird.getAnimations().filter(a=>a.animationName).forEach(a=>a.cancel())
 if(event==='feedback'){
 
 let ok=s.marks.at(-1).result==='correct'
-boxes.forEach((b,i)=>{b.classList.remove('selected');b.animate([{opacity:1},{transform:i===s.side&&s.marks.at(-1).result!=='timeout'?'translateY(-32px)':'none',opacity:0}],160).finished.then(()=>{if(s.phase==='feedback')b.hidden=true})})
+gradeImpact(boxes,s.side,s.marks.at(-1).result)
 cueStart=nowGame();cue=CloseCue.show(feedback,ok?'perfect':s.marks.at(-1).result==='timeout'?'timeout':'complete');CloseCue.render(cue,0)
 }
 }
@@ -335,10 +333,17 @@ function journey(c){
  actor(rc,c<1100?A['front'+(role+1)]:c<2160?(role?A["front"+(role+1)]:A.side):A['joy'+(role+1)],x,ground,h,ground-y)
  if(c>=4300&&result.hidden)finish(true)
 }
+// Clip the opaque source at the eaves so the lake remains visible around the gate.
+const gateSilhouette = new Path2D('M24 61 L68 23 Q68 11 76 13 L198 15 L326 13 Q332 13 332 23 L374 60 L366 63 L366 69 L337 83 L337 122 L331 126 L330 144 H71 V137 L66 134 V125 L61 122 V82 L32 69 V63 Z')
 function paint(t){
  const intro=t-began, c=celebration===null?-1:t-celebration
  wc.clearRect(0,0,1920,1080)
- wc.drawImage(A.roof,1540,780);wc.drawImage(A.wall,0,924)
+ wc.save()
+ wc.translate(1540,780)
+ wc.clip(gateSilhouette)
+ wc.drawImage(A.roof,0,0)
+ wc.restore()
+ wc.drawImage(A.wall,0,924)
  const opening=ease((c-1170)/590)
  wc.drawImage(A.door,1664,910)
  if(opening>0&&opening<1){
