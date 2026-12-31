@@ -30,9 +30,9 @@ body[data-phase="exam"] #result:not(.p12){padding-top:80px;gap:22px;background:l
 #result:not(.p12) button{justify-self:center}
 #game{touch-action:none}
 body[data-phase="exam"] #result:not(.p12){padding-top:80px;gap:22px;background:linear-gradient(#143855a3,transparent 45%)} </style><link rel="stylesheet" href="../pause12.css">
-<style>#game.paused12 > :not(#result){visibility:hidden!important}#bird{aspect-ratio:1;animation:none!important}#game .box div{position:static}</style>
+<style>#game.paused12 > :not(#result){visibility:hidden!important}#bird{aspect-ratio:1;animation:none!important}</style>
 <link rel="stylesheet" href="grade.css">
-<script src="../review-motion.js"></script><script src="pause.js"></script><script src="answers.js"></script><body data-phase="intro"><main id="game"><canvas id="world" width="1920" height="1080"></canvas><canvas id="rail" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="15" width="1920" height="1080"></canvas>
+<script src="../review-motion.js"></script><script src="pause.js"></script><body data-phase="intro"><main id="game"><canvas id="world" width="1920" height="1080"></canvas><canvas id="rail" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="15" width="1920" height="1080"></canvas>
 <header id="board"><nav>六年级 · 数学<span id="count"></span></nav><section id="stem"><div id="track"><div id="bar"></div></div></section></header>
 <div class="box" style="left:526px"></div><div class="box" style="left:1086px"></div>
 <div id="shadow"></div><img id="bird"><div hidden id="feedback"></div><div hidden id="result"></div>
@@ -180,6 +180,31 @@ let s,gameLoop,cue,cueStart
 function resize(){game.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'}
 onresize=resize;resize()
 
+function showGradeAnswers(q, images) {
+  const imageOnly = q.type === 'image'
+  const labels = q.options.map(value => imageOnly ? '' : String(value ?? ''))
+  const icons = q.options.map((value,i) => images.get(imageOnly ? value : q.icons?.[i]))
+  // Both answers use one plan in unscaled 1920×1080 design coordinates.
+  const plan = AnswerLayout.fit(labels,228,icons.some(Boolean) ? 84 : 136,undefined,q.id,'年级学习')
+  boxes.forEach((box,i) => {
+    const face = document.createElement('div')
+    face.className = 'grade-face'
+    if (icons[i]) {
+      const image = new Image()
+      image.src = icons[i]
+      image.alt = ''
+      image.height = imageOnly ? 125 : 52
+      face.append(image)
+    }
+    if (labels[i]) {
+      const label = document.createElement('span')
+      label.className = 'grade-label'
+      AnswerLayout.apply(label,plan,i)
+      face.append(label)
+    }
+    box.replaceChildren(face)
+  })
+}
 function start(){
 const qs=Journey.deck();
 gameLoop=learnLoop(qs,render,ms,Journey.session.grade,initial);gameLoop.start(nowGame())}
@@ -216,7 +241,7 @@ stem.prepend(StemLayout.create(s.q,'年级学习',876,tall?168:106,parent.review
 bar.style.transform='none';(s.index===0?board:stem).animate(s.index===0?[{transform:'translateY(-368px)'},{transform:'translateY(0)'}]:[{transform:'translateY(-12px)',opacity:0},{transform:'translateY(0)',opacity:1}],220).finished.then(()=>gameLoop.open(nowGame()))
 }
 bird.style.left=x+'px';shadow.style.left=x-98+'px'
-boxes.forEach((b,i)=>{b.hidden=false;b.classList.toggle('selected',s.side===i);});if(event==='question')SchoolAnswers.show(boxes,s.q,parent.reviewQuestionImages)
+boxes.forEach((b,i)=>{b.hidden=false;b.classList.toggle('selected',s.side===i);});if(event==='question')showGradeAnswers(s.q,parent.reviewQuestionImages)
 }
 if(event==='jump'){
 boxes[s.side].classList.remove('selected')

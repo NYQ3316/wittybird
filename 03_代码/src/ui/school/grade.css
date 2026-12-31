@@ -104,7 +104,7 @@ nav {
 .box.selected {
   filter: drop-shadow(0 0 4px white) drop-shadow(0 0 14px #ffc033);
 }
-.box > div > div {color:#17364b!important}
+
 
 #board:not(.tall) { height:299px }
 #board:not(.tall) #stem { height:170px; background-image:url("../../assets/quiz29/paper.png") }
@@ -112,6 +112,18 @@ nav {
 #board:not(.tall) #track { top:130px }
 #board:not(.tall) ~ #feedback { top:234px }
 #board.tall ~ #feedback { top:291px }
-#game .box > div {width:228px!important; height:136px!important; top:calc(50% - 2px)!important}
+.grade-face {
+  position: absolute;
+  left: 40px;
+  top: 22.5px;
+  width: 228px;
+  height: 136px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.grade-face img { max-width:100%; object-fit:contain }
+.grade-label { flex:none }
 #feedback { z-index:2 }
 .grade-chip {pointer-events:none}
