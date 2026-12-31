@@ -39,6 +39,7 @@ img{position:absolute;object-fit:contain;cursor:pointer;user-select:none;-webkit
 #box{position:absolute;cursor:pointer}
 #stage #hero{left:832px;width:256px;height:256px;top:606px}
 #stage #box{left:770px;top:305px;width:380px;height:172px}
+#box .enroll-label{position:absolute;inset:39px 0 auto;height:68px;text-align:center;font:700 46px/68px "Microsoft YaHei",sans-serif;letter-spacing:3px;padding-left:3px;color:#68341f;pointer-events:none;user-select:none}
 #box img{inset:0;width:100%;height:100%}
 #key{display:none}
 #stage[data-phase=confirmed] #case{display:none}
@@ -62,7 +63,7 @@ img{position:absolute;object-fit:contain;cursor:pointer;user-select:none;-webkit
 #intro{position:absolute;inset:0;z-index:30;overflow:hidden;cursor:pointer;background:#b1dff8}
 #intro img,#intro canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #stage[data-flow=play] #intro{display:none}
-</style><main><div id=stage data-flow=ready><div id=intro><canvas width=1920 height=1080></canvas></div><div class=shadow></div><div id=path></div><img id=prev><img id=next><div id=box><img id=key><img id=case></div><img id=hero><img id=lh><img id=rh><div id=fx></div></div><svg id="card" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 756" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><defs>
+</style><main><div id=stage data-flow=ready><div id=intro><canvas width=1920 height=1080></canvas></div><div class=shadow></div><div id=path></div><img id=prev><img id=next><div id=box><img id=key alt=""><img id=case alt=""><span class="enroll-label">入学</span></div><img id=hero><img id=lh><img id=rh><div id=fx></div></div><svg id="card" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 756" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><defs>
 <clipPath id="portrait"><circle cx="481" cy="369" r="74"/></clipPath>
 <clipPath id="camera"><circle cx="481" cy="450" r="31"/></clipPath>
 <clipPath id="feed"><rect x="612" y="274" width="337" height="248" rx="16"/></clipPath>
@@ -182,8 +183,8 @@ identityImages[8].setAttribute('width',188);
     stage.dataset.role = String(role);
   };
 
-  document.getElementById('key').src='review/入学飞翼开关·按下.png';
-  document.getElementById('case').src='review/入学飞翼开关·常态.png';
+  document.getElementById('key').src='review/入学飞翼开关·按下.png?v=blank1';
+  document.getElementById('case').src='review/入学飞翼开关·常态.png?v=blank1';
   const frames=art.idle.map(seq=>seq.map(src=>{let im=new Image();im.src=src;return im}));
   let last=-1;
   function tick(t){
