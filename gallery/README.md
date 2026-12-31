@@ -1,6 +1,6 @@
 # 美术图册
 
-[返回工作台](../README.md) · [正式源码](https://github.com/NYQ3316/wittybird/tree/3f91ad7e723ab2e6d2fb0442bec89ab20146d362) · 2,137 张
+[返回工作台](../README.md) · [正式源码](https://github.com/NYQ3316/wittybird/tree/cb614e59218ce454cbc3598850c5a227619d5418) · 2,137 张
 
 收录 Web 美术目录及题图中的 PNG、JPEG 和 WebP，排除已归档素材。目录归属不代表游戏实际引用。点击缩略图查看原文件。
 
