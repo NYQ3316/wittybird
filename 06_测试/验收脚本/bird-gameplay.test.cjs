@@ -172,13 +172,13 @@ test('六个年级逐一切换，始终保留四张完整卡片与一个选中�
   }
 });
 
-test('V2.0 两类木箱大小固定，题匣、木箱与题干由游戏时钟分段推进',async()=>{
+test('V2.9 图文同箱，题匣、木箱与题干由游戏时钟分段推进',async()=>{
   const block=source.slice(source.indexOf('const Wonder = (() => {'),source.indexOf('\n/* ============================================================\n   游戏主对象'));
   const nodes={},urls=[];
   const api=vm.runInNewContext(block+';Wonder',{$:id=>nodes[id]??={style:{},getContext:()=>({})},Image:class{set src(url){urls.push(url);this.onload();}}});
-  await api.load();assert.equal(new Set(urls).size,17);
-  for(const url of urls){assert.match(url,/question\/v2-/);assert.ok(fs.existsSync(path.resolve(__dirname,'../../03_代码/src',url)));}
-  for(const image of [true,false]){const {w,h}=api.size(image);assert.equal(w*1.5,image?208:308);assert.equal(h*1.5,185);assert.equal(518/1.5+h/2,407);}
+  await api.load();assert.equal(new Set(urls).size,21);
+  for(const url of urls){assert.match(url,/question\/v2-|quiz29\//);assert.ok(fs.existsSync(path.resolve(__dirname,'../../03_代码/src',url)));}
+  for(const image of [true,false]){const {w,h}=api.size(image);assert.equal(w*1.5,266);assert.equal(h*1.5,185);assert.equal(518/1.5+h/2,407);}
   const el={style:{}},g={blocks:[{el}],drawerStart:100,drawerDuration:360};
   api.reveal(g,100);assert.equal(nodes.quizPaper.style.transform,'translateY(-180px)');
   api.reveal(g,154);assert.equal(el.style.opacity,'0');
@@ -538,7 +538,7 @@ test('已收录的题号语音清单与实际资源一致',()=>{
 test('题干编号开关覆盖文字题和数图题且不修改原题',()=>{
   const make=()=>({children:[],textContent:'',hidden:false,classList:{remove(){},toggle(){}},appendChild(child){this.children.push(child);}});
   const el=make(),area=make(),cfg={SHOW_QUESTION_ID:true};
-  const context={StemLayout:{create:q=>({style:{},textContent:q.stem})},CFG:cfg,$:id=>id==='qStem'?el:area,BANK_IMAGES:new Set(['apple']),document:{createElement:make},makeBankImage:()=>make(),fitStemText:(target,text)=>{target.textContent=text;},setFitFont(){},FIT_CANVAS:{measureText:s=>({width:s.length*10})},normStemText:s=>s};
+  const context={QUIZ_MODE:1,StemLayout:{create:q=>({style:{},textContent:q.stem})},CFG:cfg,$:id=>id==='qStem'?el:area,BANK_IMAGES:new Set(['apple']),document:{createElement:make},makeBankImage:()=>make(),fitStemText:(target,text)=>{target.textContent=text;},setFitFont(){},FIT_CANVAS:{measureText:s=>({width:s.length*10})},normStemText:s=>s};
   const render=vm.runInNewContext(`({${method('renderStem')}}).renderStem`,context);
   const text={id:123,stem:'题目？',subjectLabel:'数学',grade:5,month:10};render(text);assert.equal(el.children[0].textContent,'Q123 ');assert.equal(el.children[1].textContent,'题目？');assert.equal(text.stem,'题目？');
   cfg.SHOW_QUESTION_ID=false;el.children=[];render(text);assert.equal(el.children[0].textContent,'题目？');
@@ -596,14 +596,14 @@ test('S20 提前收题停止，正常到时不截断',()=>{
     assert.equal(g.countdownAudio,early?null:cue);
   }
 });
-test('四种收题标题显示期间题干和配图保留，标题结束后合匣',()=>{
+test('四种收题标题显示期间题干和配图保留，标题结束后开始撕页',()=>{
   for(const kind of ['none','timeout','perfect','complete']) {
     const timers=[], nodes={}; const node=id=>nodes[id]||=({style:{},hidden:false,classList:{remove(){}}});
     const ctx={$:node,CloseCue:{judge:()=>kind,show:el=>(el.hidden=false,{}),render(){}},GameAudio:{effect(key){sounds.push(key)}},Wonder:{feedbackEnd:()=>0,landingMs:()=>0},Page07Streak:{endAt:()=>0,extraHold:()=>0}};
     const show=vm.runInNewContext(`({${method('showCloseCue')}})`,ctx).showCloseCue;
     const game={round:0,state:'SETTLE',correctPos:[],answered:[],blocks:[],gameNow:()=>1000,gameTimeout(fn,ms){timers.push({fn,ms})},nextRound(){}};
     const sounds=[];show.call(game);assert.deepEqual(sounds,[{none:'noCorrect',perfect:'closePerfect',complete:'closeTimeout',timeout:'closeTimeout'}[kind]]);assert.equal(node('quizCue').hidden,false);assert.notEqual(node('qStem').style.visibility,'hidden');assert.notEqual(node('qStemImage').style.visibility,'hidden');assert.notEqual(node('quizPaper').style.backgroundImage,"url('assets/shared/ui/question/v21-crate-closed.png')");
-    timers.shift().fn();assert.equal(node('quizCue').hidden,true);assert.match(node('quizPaper').style.animation,/quiz-drawer-close/);assert.notEqual(node('qStem').style.visibility,'hidden');
+    let turns=0;game.turnPage=()=>turns++;timers.shift().fn();assert.equal(node('quizCue').hidden,true);assert.equal(turns,1);assert.notEqual(node('qStem').style.visibility,'hidden');
   }
 });
 test('截止前起跳、截止后撞击并追加定格时，收题等待角色落地',()=>{
@@ -615,13 +615,14 @@ test('截止前起跳、截止后撞击并追加定格时，收题等待角色�
   const show=vm.runInNewContext(`({${method('showCloseCue')}})`,ctx).showCloseCue;
   const g={round:1,state:'SETTLE',correctPos:[0],answered:[true],jumpAt:[9990],blocks:[{impactDone:false,isCorrect:true}],
     gameNow:()=>now,gameTimeout(fn,ms){timers.push({fn,ms})},nextRound(){closed=true}};
+  g.turnPage=()=>{closed=true};
   show.call(g);const initial=timers.shift();assert.equal(initial.ms,800);
   // 模拟到时之后撞击，演出时长变化使额外定格在撞击后才可知。
   now=10800;g.blocks[0].impactDone=true;hold=700;initial.fn();
   assert.equal(node('blocks').style.visibility,undefined);
   now=13450;timers.shift().fn();assert.equal(node('blocks').style.visibility,undefined);
   now=13490;timers.shift().fn();assert.equal(node('blocks').style.visibility,'hidden');
-  timers.shift().fn();timers.shift().fn();assert.equal(closed,true);
+  assert.equal(closed,true);
 });
 
 test('正确位全部撞击后提前结束，迟起跳表演与阅读并行',()=>{

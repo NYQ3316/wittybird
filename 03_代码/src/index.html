@@ -409,6 +409,7 @@ body.touch.portrait #rotateHint{display:flex}
 <link rel="stylesheet" href="./assets/fonts/core.css">
 <link rel="stylesheet" href="./ui/lake-lobby.css?v=1.197">
 <link rel="stylesheet" href="./ui/pause12.css">
+<link rel="stylesheet" href="./ui/quiz29.css">
 </head>
 <body>
 <!-- 答题期间的秒表走时声使用公共音效。
@@ -1774,7 +1775,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.224',         // 升学挑战全流程、公共角色动作库
+  VERSION: '1.225',         // 知识抢答 PAGE-07 V2.9
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -3041,11 +3042,11 @@ const CloseCue = (() => {
   function show(host,kind,rng=Math.random){
     host.replaceChildren(); host.hidden=false; host.setAttribute('aria-label',({complete:'回答结束',perfect:'完美回答',timeout:'回答超时',none:'本题没有正确答案'})[kind]);
     const parts={};
-    function part(id,key,w,h,x=0,y=0){const el=document.createElement('img');el.src='assets/shared/ui/question/page07-v16-'+key+'.png';el.alt='';el.draggable=false;el.style.width=(w/7.4)+'%';el.style.left=((370+x-w/2)/7.4)+'%';el.style.top=((46+y-h/2)/.92)+'%';host.appendChild(el);parts[id]=el;}
-    if(kind==='perfect'){part('base','perfectSign',740,92);part('star','star',76,74,-107,-2);glints.forEach(([side,y,w],i)=>part('s'+i,'spark',w,w,side*165,0));part('gleam','spark',15,15,-137,-24);part('twinkle','spark',11,11,-76,15);}
-    else if(kind==='complete'){part('base','timeoutSign',740,92);}
-    else if(kind==='timeout'){part('base','timeoutSign',740,92);part('clock','clock',66,66,-103,-2);part('hand','hand',66,66,-103,-2);}
-    else {part('base','none',740,92);part('face','face'+Math.floor(rng()*4),72,80,-194,-8);}
+    function part(id,key,w,h,x=0,y=0){const el=document.createElement('img');el.src=id==='base'?'assets/quiz29/'+kind+'.png':'assets/shared/ui/question/page07-v16-'+key+'.png';el.alt='';el.draggable=false;el.style.width=(w/7.4)+'%';el.style.left=((370+x-w/2)/7.4)+'%';el.style.top=((46+y-h/2)/.92)+'%';host.appendChild(el);parts[id]=el;}
+    if(kind==='perfect'){part('base','perfectSign',384,144);part('star','star',76,74,-107,-2);glints.forEach(([side,y,w],i)=>part('s'+i,'spark',w,w,side*165,0));part('gleam','spark',15,15,-137,-24);part('twinkle','spark',11,11,-76,15);}
+    else if(kind==='complete'){part('base','timeoutSign',339,144);}
+    else if(kind==='timeout'){part('base','timeoutSign',384,144);part('clock','clock',66,66,-103,-2);part('hand','hand',66,66,-103,-2);}
+    else {part('base','none',573,144);part('face','face'+Math.floor(rng()*4),72,80,-194,-2);}
     const spec={complete:['回答','结束','#FFF5C7','rgba(57,42,99,.65)',370,200],perfect:['完美','回答','#FFED82','rgba(0,62,46,.75)',400,200],timeout:['回答','超时','#FFF5C7','rgba(57,42,99,.65)',400,200],none:['本题','没有','#FFDC72','rgba(15,52,106,.70)',408,392]}[kind];
     const caption=document.createElement('div'); caption.className='cue-caption';
     Object.assign(caption.style,{left:(spec[4]/7.4)+'%',top:(44/.92)+'%',width:(spec[5]/7.4)+'%',textShadow:'0 1.1px 0 '+spec[3]});
@@ -3097,28 +3098,24 @@ const Wonder = (() => {
     if (loading) return loading;
     const image = url => new Promise((resolve,reject) => { const im=new Image(); im.onload=()=>resolve(im); im.onerror=()=>reject(new Error('撞箱素材加载失败: '+url)); im.src=url; });
     const base='assets/shared/ui/question/v2-';
-    const files=['text','image','paper','judge0','judge1', ...tracks.flatMap((_,j)=>['chip0'+j,'chip1'+j])];
+    const files=['paper','judge0','judge1','box','board','tall','clock','badge','deck','score','complete','timeout','perfect','none','regular',...tracks.map((_,j)=>'chip'+j)];
     loading=Promise.all(files.map(async key=>{
-      images[key]=await image(base+key+(key.startsWith('chip')?'.webp':'.png'));
+      const path=key==='paper'||key.startsWith('judge')?base+key:'assets/quiz29/'+(key==='regular'?'paper':key);
+      images[key]=await image(path+'.png');
     })).catch(e=>{loading=null;throw e;});
     return loading;
   }
-  // 设计稿以 1920 为基准。便笺和箱体均为四倍图，文字只在纸内适配。
-  const size = image => ({w:(image?208:308)/1.5,h:185/1.5});
+  // 设计稿以 1920 为基准。图文共用同一箱体，便笺仅用于撞击后的飘纸。
+  const size = image => ({w:266/1.5,h:185/1.5});
   const shape = image => ({...size(image),cy:518/1.5});
   function format(game, imageOnly) {
     for (const b of game.blocks) {
       const el=b.el, content=document.createElement('div');content.className='wb-answer-face';
       const box=shape(imageOnly);
-      const face=imageOnly ? {w:140/1.5,h:116/1.5,x:0,y:5.5/1.5} :
-        {w:248.75/1.5,h:136.25/1.5,x:.625/1.5,y:5.125/1.5};
+      const face={w:228/1.5,h:(imageOnly?135:136)/1.5,x:0,y:-2/1.5};
       el.style.top=(box.cy-box.h/2)+'px';
       Object.assign(content.style,{left:((box.w-face.w)/2+face.x)+'px',top:((box.h-face.h)/2+face.y)+'px',width:face.w+'px',height:face.h+'px'});
-      if (!imageOnly) {
-        const paper=images.paper.cloneNode();paper.className='wb-paper';paper.alt='';
-        Object.assign(paper.style,{width:box.w+'px',height:box.h+'px',left:(-121/6)+'px',top:(-118/6)+'px'});
-        content.append(paper);
-      } else el.classList.add('wonder-image');
+      if(imageOnly)el.classList.add('wonder-image');
       content.append(...el.childNodes);el.append(content);el.classList.add('wonder-ready');
       mounted.set(el,{image:imageOnly,content,face});
     }
@@ -3162,14 +3159,14 @@ const Wonder = (() => {
     if(shade){c.shadowColor='rgba(45,39,57,.23)';c.shadowBlur=shade/1.5;c.shadowOffsetY=shade*.68/1.5;}
     c.drawImage(im,-p.w/2,-p.h/2,p.w,p.h);c.restore();
   }
-  const designBoxes=[308,208].map(w=>({cx:0,cy:518,w,h:185}));
+  const designBoxes=[266,266].map(w=>({cx:0,cy:518,w,h:185}));
   const travel=designBoxes.map(box=>calibrate(box,384));
   function scatter(e,f) {
     if(f>42)return;
     const k=Number(e.image),box=designBoxes[k],sc=travel[k],spread=smooth(clamp(f/6));
     c.save();c.globalAlpha=1-clamp((f-32)/10);
     tracks.forEach((track,j)=>{
-      const m=local(track,j,box,f),im=images['chip'+k+j];
+      const m=local(track,j,box,f),im=images['chip'+j];
       const w=box.w*(j<4?.5:.18)*(1-spread)+([91,101,87,87,42,42][j])*(k?.84:1)*spread;
       const h=w*im.height/im.width;
       const half=(Math.abs(Math.cos(m.angle))*w+Math.abs(Math.sin(m.angle))*h)/2;
@@ -3229,7 +3226,7 @@ const Wonder = (() => {
     const sheet=document.createElement('canvas');
     sheet.width=Math.ceil(face.w*3);sheet.height=Math.ceil(face.h*3);
     const ctx=sheet.getContext('2d');ctx.scale(sheet.width/face.w,sheet.height/face.h);
-    if(content.querySelector('.wb-paper'))ctx.drawImage(images.paper,121,118,995,545,0,0,face.w,face.h);
+    ctx.drawImage(images.paper,121,118,995,545,0,0,face.w,face.h);
     const bounds=content.getBoundingClientRect();
     if(!bounds.width||!bounds.height)return sheet;
     const sx=face.w/bounds.width,sy=face.h/bounds.height;
@@ -3267,14 +3264,14 @@ const Wonder = (() => {
   }
   function place(el,face,x,y,alpha,tail='') {el.style.transform=`translate(${x-face.w/2}px,${y-face.h/2}px)${tail}`;el.style.opacity=String(alpha);el.style.visibility=alpha>0?'visible':'hidden';}
   function render(game,now) {
-    c.clearRect(0,0,CFG.W,CFG.H); if(game.gameMode!==QUIZ_MODE||!['DROP','SETTLE','REVEAL'].includes(game.state))return;
+    c.clearRect(0,0,CFG.W,CFG.H); if(game.tear||game.gameMode!==QUIZ_MODE||!['DROP','SETTLE','REVEAL'].includes(game.state))return;
     if(game.state==='REVEAL'&&!game.voiceRevealPending)reveal(game,now);
     game.blocks.forEach((b,i)=>{
       const v=mounted.get(b.el),e=effects.get(i); if(!v||!b.el.isConnected||e?.correct)return;
       const box=e?.box||boxOf(game,i,b.el,v),op=b.el.classList.contains('pending')||b.el.style.visibility==='hidden'?0:(parseFloat(getComputedStyle(b.el).opacity)||0);
       if(!op)return;const missed=e&&!e.correct,p=missed?missedPose(box,Math.max(0,now-e.at),e.release):{x:box.cx,y:box.cy,angle:0,alpha:op};
       if(!p.alpha)return;c.save();c.globalAlpha=p.alpha;if(missed)c.filter='saturate(0)';
-      paint(images[v.image?'image':'text'],{x:p.x,y:p.y,w:box.w,h:box.h,angle:p.angle},missed?8:9);c.restore();
+      paint(images.box,{x:p.x,y:p.y,w:box.w,h:box.h,angle:p.angle},missed?8:9);c.restore();
     });
     for(const [i,e] of effects){
       if(game.blocks[i]!==e.b||!e.el.isConnected){e.answer.remove();e.mark.remove();effects.delete(i);continue;}
@@ -3903,6 +3900,7 @@ const Game = {
     this.pauseOffset = 0;
     this.P = P;
     $('stage').classList.add('quiz-active');
+    $('stage').classList.toggle('quiz29',mode===QUIZ_MODE);
     const birds=$('birdLayer');
     if(mode===QUIZ_MODE)$('bottomBar').before(birds);
     else $('scoreLayer').after(birds);
@@ -4088,13 +4086,17 @@ const Game = {
     el.classList.remove('stemStacked');
     el.textContent = '';
     if (!q) return;
-    let width=1140;
+    const quiz=this.gameMode===QUIZ_MODE;
+    const tall=quiz&&!!(q.pic||q.stemImage||q.material||/[\r\n]/.test(q.stem)||Array.from(q.stem||'').reduce((n,c)=>n+(c.charCodeAt(0)>255?1:.55),0)>20);
+    $('questionBar').classList.toggle('tall',tall);
+    const height=quiz?(tall?168:106):162;
+    let width=quiz?876:1140;
     if (CFG.SHOW_QUESTION_ID && q.id != null) {
       const id=document.createElement('span');id.className='stemId';id.textContent=`Q${q.id} `;
       el.appendChild(id);width-=Math.ceil(id.offsetWidth*1.5);
     }
-    const canvas=StemLayout.create(q,this?.gameMode===2?'升学挑战':'知识抢答',width,162,BANK_IMAGES);
-    canvas.style.cssText=`width:${width/1.5}px;height:108px;display:block`;
+    const canvas=StemLayout.create(q,this?.gameMode===2?'升学挑战':'知识抢答',width,height,BANK_IMAGES);
+    canvas.style.cssText=`width:${width/1.5}px;height:${height/1.5}px;display:block`;
     el.appendChild(canvas);
   },
 
@@ -4186,14 +4188,7 @@ const Game = {
   },
 
   /* ---------- 进入下一轮 ---------- */
-  nextRound() {
-    Wonder.clear();
-    Page07Streak.nextRound(this.P);
-    this.stopQuestionVoice();
-    // 换题清除上一题音效引用；收题状态在下一题真正揭示时复位。
-    this.s17Audio = null; // 收题音效自然播放完毕，暂停和离局由 GameAudio 管理。
-    $('quizCue').hidden = true;
-    if (this.round >= this.rounds) return this.finish();
+  selectRound() {
     const c = this.counts[this.round];
     // 单人局陷阱轮：清空正确位→该轮头顶全部显示错误答案，正确做法是不跳（不加不扣）；
     // 若玩家误跳则 isCorrect=false 扣分。多人局不受影响，仍按公平性表分配。
@@ -4310,6 +4305,23 @@ const Game = {
       }
     }
 
+  },
+
+  nextRound(prepared) {
+    this.resetTear();
+    Wonder.clear();
+    Page07Streak.nextRound(this.P);
+    this.stopQuestionVoice();
+    // 换题清除上一题音效引用；收题状态在下一题真正揭示时复位。
+    this.s17Audio = null; // 收题音效自然播放完毕，暂停和离局由 GameAudio 管理。
+    $('quizCue').hidden = true;
+    if (this.round >= this.rounds) return this.finish();
+    const c = this.counts[this.round];
+    if (prepared) {
+      const {q,correctPos,usedQ,kpUse,imgBoards}=prepared;
+      Object.assign(this,{q,correctPos,usedQ,kpUse,imgBoards});
+    } else this.selectRound();
+
     // 题目最终确定后立即预加载；转场和载入可以并行。
     this.prepareQuestionVoice();
     $('quizWindow').style.visibility = 'hidden';
@@ -4383,8 +4395,9 @@ const Game = {
     const vals = displayed.map(entry => entry.val);
     const imageCount=Math.max(0,...displayed.map(entry=>Array.isArray(entry.assetId)?entry.assetId.length:0));
     const labels=displayed.map(entry=>imageOnly||Array.isArray(entry.assetId)?'':entry.val);
-    const plan=AnswerLayout.fit(labels,242,126,undefined,this.q.id,this.gameMode===QUIZ_MODE?'知识抢答':'升学挑战');
-    const diameter=AnswerLayout.diameter(imageCount,242,126)/1.5;
+    const faceW=this.gameMode===QUIZ_MODE?228:242,faceH=this.gameMode===QUIZ_MODE?136:126;
+    const plan=AnswerLayout.fit(labels,faceW,faceH,undefined,this.q.id,this.gameMode===QUIZ_MODE?'知识抢答':'升学挑战');
+    const diameter=AnswerLayout.diameter(imageCount,faceW,faceH)/1.5;
     this.answerMs = 7000; // 知识抢答每题固定 7 秒
     const bsize = this.gameMode === QUIZ_MODE ? Wonder.size(imageOnly) :
       (imageOnly ? {w:205,h:123} : blockSizeFor(vals,this.P));
@@ -4412,7 +4425,7 @@ const Game = {
       const group=Array.isArray(assetId)?makeOptionGroup(assetId,val):null;
       const img = group || makeBankImage(assetId, 'optionImage', imageOnly ? '图片选项' : '');
       if (img) el.appendChild(img);
-      if(imageOnly && img)Object.assign(img.style,{width:'69px',height:'69px',objectFit:'contain'});
+      if(imageOnly && img)Object.assign(img.style,{width:this.gameMode===QUIZ_MODE?'100%':'69px',height:this.gameMode===QUIZ_MODE?'100%':'69px',objectFit:'contain'});
       blocksEl.appendChild(el);
       if(group){
         group.style.gap=(8/1.5)+'px';
@@ -4474,7 +4487,6 @@ const Game = {
     if (!isLevel && !isOpening) {
       this.clearIntro();
       this.sceneIndex = targetScene;
-      $('quizPaper').style.backgroundImage = "url('assets/shared/ui/question/v21-crate-closed.png')";
       $('qStem').style.visibility = 'hidden';
       $('timeTrack').style.visibility = 'hidden';
       this.beginQuestionReveal();
@@ -4675,7 +4687,7 @@ const Game = {
     $('timeFill').style.width = '100%';
     const nodes = [$('quizPaper'), $('timeTrack'), ...this.blocks.map(b => b.el)];
     nodes.forEach(el => { el.classList.remove('entering', 'pending', 'pop'); });
-    const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 360;
+    const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : (this.gameMode===QUIZ_MODE?720:360);
     const quiz=this.gameMode===QUIZ_MODE;
     if(quiz){
       this.drawerStart=this.gameNow();this.drawerDuration=duration;
@@ -4907,7 +4919,7 @@ const Game = {
   finish() {
     Wonder.clear();
     this.closeCueShown = false;
-    $('stage').classList.remove('quiz-active');
+    $('stage').classList.remove('quiz-active','quiz29');
     this.state = 'RESULT';
     Sfx.stopTimerLoop();   // 整局结束兜底停走时声（正常已在 settle 停过）
     console.log('[公平性自测] 各玩家实际获得正确次数:', this.correctGot.join(','));
@@ -5209,6 +5221,7 @@ const Game = {
 
   /* ---------- 返回菜单 ---------- */
   toMenu(keepSettlement = false) {
+    this.resetTear();
     GameAudio.leave();
     GameAudio.track('lobby');
     GameAudio.effect('back');
@@ -5217,7 +5230,7 @@ const Game = {
     this.discardPause();
     this._startId = (this._startId || 0) + 1;
     this.state = 'MENU';
-    $('stage').classList.remove('quiz-active');
+    $('stage').classList.remove('quiz-active','quiz29');
     Sfx.stopTimerLoop();   // 中途回菜单 → 停走时声（作答阶段可能仍在响）
     // 1.2：表演进行中直接回菜单（点了"返回选人"或调试），先把表演层与定时器清干净
     this.clearFinale();
@@ -5252,6 +5265,7 @@ const Game = {
     this.update(now);
     this.renderScene(now);
     Wonder.render(this, now);
+    if(this.tear && this.state==="SETTLE")this.drawTear(now);
     if (this.state === 'SETTLE' && this.closeCueShown) CloseCue.render(this.closeCue, now - this.closeCueAt);
     this.renderParticles();
   },
@@ -5349,9 +5363,59 @@ const Game = {
   },
 
   /* PAGE-07 V1.6：截止时按已接受起跳选择三态，原换题及撞击等待时序不变。 */
+  resetTear() {
+    if(!this.tear)return;
+    this.tear.header.remove();
+    this.tear=null;
+    for(const id of ['qRound','qSubject','quizPaper'])$(id).style.opacity='';
+    Object.assign($('quizPaper').style,{clipPath:'',transform:''});
+  },
+
+  turnPage() {
+    const round=this.round+1;
+    if(round>=this.rounds || round%CFG.LEVEL_SIZE===0){
+      this.round=round;
+      this.nextRound();
+      return;
+    }
+    // 用独立的抽题记录预选一次，完成交接才提交本轮状态。
+    const draft=Object.assign(Object.create(this),{round,usedQ:new Set(this.usedQ),
+      kpUse:{...this.kpUse},imgBoards:new Set(this.imgBoards)});
+    draft.selectRound();
+    const header=document.createElement('div');
+    header.className='next-header';
+    header.classList.toggle('sprint',round>=this.rounds-Math.max(1,Math.round(this.rounds*CFG.SPRINT_RATIO)));
+    header.style.opacity='0';
+    for(const text of ['第 '+(round+1)+' / '+this.rounds+' 轮',questionSubjectLabel(draft.q,false)]){
+      const label=document.createElement('span');
+      label.textContent=text;
+      header.append(label);
+    }
+    $('questionBar').append(header);
+    this.tear={header,at:this.gameNow()};
+    this.gameTimeout(()=>{
+      if(this.tear?.header!==header || this.state!=='SETTLE')return;
+      this.round=round;
+      this.nextRound(draft);
+    },1000);
+  },
+
+  drawTear(now) {
+    const {header,at}=this.tear,t=now-at;
+    const phase=(start,len)=>{const x=Math.min(1,Math.max(0,(t-start)/len));return x*x*(3-2*x)};
+    const peel=phase(160,200),fall=phase(360,440),mix=phase(640,260);
+    const style=$('quizPaper').style;
+    if(t>=160){
+      style.clipPath='polygon(0 '+(9*peel)+'%, '+(100*peel)+'% 0,100% 0,100% 100%,0 100%)';
+      style.transform='translateY('+(200*fall)+'px) rotate('+(-3*peel-8*fall)+'deg) scaleY('+(1-.22*fall)+')';
+      style.opacity=String(1-fall);
+    }
+    $('qRound').style.opacity=$('qSubject').style.opacity=String(1-mix);
+    header.style.opacity=String(mix);
+  },
+
   showCloseCue() {
     this.closeCueShown = true;
-    const paper = $('quizPaper');
     const round = this.round;
     $('timeTrack').style.visibility = 'hidden';
     // 题目结束时清掉答案箱，但要等本轮撞击反馈播完再清：截止瞬间才起跳的玩家
@@ -5374,12 +5438,7 @@ const Game = {
         if (this.round !== round || this.state !== 'SETTLE') return;
         clearAnswerBox();
         $('quizCue').hidden = true;
-        // 标题离场后题干和配图才随题板一起收起。
-        paper.classList.remove('entering');
-        paper.style.animation = 'quiz-drawer-close .3s ease-in both';
-        this.gameTimeout(() => {
-          this.gameTimeout(() => { this.round++; this.nextRound(); }, 200);
-        }, 300);
+        this.turnPage();
       };
       let waited = 0;
       const waitImpact = () => {
