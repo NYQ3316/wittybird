@@ -60,8 +60,10 @@ const list=['小学','初中','高中','大学']
 const grade=list.indexOf(Journey.school)
 const folder='../../assets/school/毕业合影_V1.0/'+list[grade]+'/'
 const album=document.querySelector('#book img')
+// 两个宿主字段共用透明佩戴层。示例及已合成帧直接绘制，避免重复叠帽。
+const hatOverlay=folder+'佩戴层.png'
 window.schoolPhotoAssets=Object.freeze({
- campus:folder+'校园.png',hat:folder+'学士帽.png',overlay:folder+'佩戴层.png'
+ campus:folder+'校园.png',hat:hatOverlay,overlay:hatOverlay
 })
 album.src=folder+'证书.png'
 album.alt=list[grade]+'毕业证书'
