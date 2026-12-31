@@ -14,15 +14,19 @@ module.exports = async (page, f, expected) => {
       const region = (x, y, width, height) =>
         ctx.getImageData(x, y, width, height).data;
 
-      const beam = region(1600, 810, 270, 12);
-      let cyan = 0;
-      let beamPixels = 0;
-      for (let i = 0; i < beam.length; i += 4) {
-        beamPixels++;
-        if (beam[i + 3] > 0 && beam[i] < 100 && beam[i + 1] > 120 && beam[i + 2] > 120) cyan++;
-      }
+      const countBlueRoofPixels = (x, y, width, height) => {
+        const data = region(x, y, width, height);
+        let count = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i + 3] > 200 && data[i + 2] > data[i] + 20) count++;
+        }
+        return count;
+      };
 
-      const text = region(1660, 850, 156, 47);
+      const roofBluePixels = countBlueRoofPixels(1568, 768, 340, 100);
+      const towerBluePixels = countBlueRoofPixels(40, 790, 160, 90);
+
+      const text = region(1660, 852, 156, 56);
       let darkOpaque = 0;
       for (let i = 0; i < text.length; i += 4) {
         if (text[i + 3] > 0 && text[i] < 100 && text[i + 1] < 100 && text[i + 2] < 100) {
@@ -30,29 +34,45 @@ module.exports = async (page, f, expected) => {
         }
       }
 
+      const railCanvas = document.querySelector('#rail');
+      const railCtx = railCanvas && railCanvas.getContext('2d', { willReadFrequently: true });
+      const railPixel = railCtx
+        ? Array.from(railCtx.getImageData(390, 1005, 1, 1).data)
+        : null;
+
       return {
         complete: image.complete,
         naturalWidth: image.naturalWidth,
         naturalHeight: image.naturalHeight,
         src: image.src,
         gateLabel: gateLabel,
-        transparentCorner: pixel(1568, 804)[3] === 0,
-        cyanRatio: cyan / beamPixels,
+        transparentCorner: pixel(1568, 768)[3] === 0,
+        roofBluePixels,
+        towerBluePixels,
         darkOpaque,
-        railValue: parseInt(document.querySelector('#rail').getAttribute('aria-valuenow'),10)
+        railValue: parseInt(document.querySelector('#rail').getAttribute('aria-valuenow'), 10),
+        railPixel
       };
     });
 
     assert.equal(result.error, undefined, result.error);
     assert.equal(result.complete, true, 'A.roof.complete');
     assert.equal(result.naturalWidth, 340, 'A.roof.naturalWidth');
-    assert.equal(result.naturalHeight, 120, 'A.roof.naturalHeight');
-    assert.match(result.src, /gate-lake\.png/, 'A.roof.src');
+    assert.equal(result.naturalHeight, 156, 'A.roof.naturalHeight');
+    assert.match(result.src, /campus-roof\.png/, 'A.roof.src');
     assert.equal(result.gateLabel, expected, 'gateLabel');
-    assert.equal(result.transparentCorner, true, 'Canvas pixel (1568,804) must be transparent');
-    assert.ok(result.cyanRatio > 0.55, `Cyan beam pixel ratio was ${result.cyanRatio}`);
+    assert.equal(result.transparentCorner, true, 'Canvas pixel (1568,768) must be transparent');
+    assert.ok(result.roofBluePixels > 500, `Blue roof pixels were ${result.roofBluePixels}`);
+    assert.ok(result.towerBluePixels >= 300, `Left tower blue pixels were ${result.towerBluePixels}`);
     assert.ok(result.darkOpaque > 120, `Dark opaque text pixels were ${result.darkOpaque}`);
     assert.ok(Number.isFinite(result.railValue) && result.railValue >= 0, `#rail aria-valuenow was ${result.railValue}`);
+    assert.ok(
+      result.railValue === 0 && result.railPixel &&
+        result.railPixel[3] > 0 &&
+        result.railPixel[0] > result.railPixel[2] &&
+        result.railPixel[0] > 110,
+      `#rail first-cell center should be a visible warm-gray pixel, got ${result.railPixel}`
+    );
   };
 
   await verify();
