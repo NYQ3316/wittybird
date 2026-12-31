@@ -4,6 +4,6 @@
 
 | 预览 | 文件与目录 | 像素 |
 |:---:|:---|---:|
-| [![预览](./thumb/ad/ad40473b877e7584e065187e.webp)](https://github.com/NYQ3316/wittybird/blob/b9887b359272dba6a8e8a222542fc7a64ad174d6/03_%E4%BB%A3%E7%A0%81/src/assets/team/05/%E5%9C%BA%E6%99%AF%E4%B8%8E%E5%8F%96%E6%99%AF%E6%A1%86/campus.png) | [campus.png](https://github.com/NYQ3316/wittybird/blob/b9887b359272dba6a8e8a222542fc7a64ad174d6/03_%E4%BB%A3%E7%A0%81/src/assets/team/05/%E5%9C%BA%E6%99%AF%E4%B8%8E%E5%8F%96%E6%99%AF%E6%A1%86/campus.png)<br><sub>assets/team/05/场景与取景框</sub> | 1920 × 1080 |
+| [![预览](./thumb/ad/ad40473b877e7584e065187e.webp)](https://github.com/NYQ3316/wittybird/blob/7e89a4d992d402281fb30eea3e409594b0e1844b/03_%E4%BB%A3%E7%A0%81/src/assets/team/05/%E5%9C%BA%E6%99%AF%E4%B8%8E%E5%8F%96%E6%99%AF%E6%A1%86/campus.png) | [campus.png](https://github.com/NYQ3316/wittybird/blob/7e89a4d992d402281fb30eea3e409594b0e1844b/03_%E4%BB%A3%E7%A0%81/src/assets/team/05/%E5%9C%BA%E6%99%AF%E4%B8%8E%E5%8F%96%E6%99%AF%E6%A1%86/campus.png)<br><sub>assets/team/05/场景与取景框</sub> | 1920 × 1080 |
 
 [全部分类](./README.md)　 [1](./ddfab7c077-1.md)
