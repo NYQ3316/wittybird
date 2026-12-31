@@ -15,7 +15,7 @@ function enterSchool(){
   const grade=Lobby.config().grade;
   window.schoolSession={grade,role:null,step:grade,
     voice:CFG.QUESTION_VOICE && Lobby.config().voice!==false,records:[],ticket:String(grade).padStart(2,'0')+String(Math.floor(Math.random()*1e6)).padStart(6,'0')};
-  schoolFrame('review-enroll.html?school=1');
+  schoolFrame('review-enroll.html?school=1&v=1.230');
 }
 window.schoolHome=()=>{
   if(Lobby.page!=='school')return;

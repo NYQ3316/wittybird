@@ -496,7 +496,7 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/pause-route.js"></script>
 <script src="./ui/lake-lobby.js?v=1.213"></script>
 <link rel="stylesheet" href="./ui/team-ready.css?v=1.210">
-<script src="./ui/a2.js?v=1.218"></script>
+<script src="./ui/a2.js?v=1.230"></script>
 <script src="./ui/team-ready.js?v=1.210"></script>
 <script src="./ui/page-05-ready.js?v=1.185"></script>
 <script src="./ui/game-audio.js?v=1.198"></script>
@@ -1775,7 +1775,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.229',         // 入学开关独立文本
+  VERSION: '1.230',         // 体感准备举手图例统一暖白描边
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2723,7 +2723,7 @@ const Lobby = {
       window.reviewSession={verified:false,voice:CFG.QUESTION_VOICE && this.config().voice!==false};
       window.reviewInput=event=>this.screen.querySelector('iframe[title="错题回顾"]')?.contentWindow?.reviewInput?.(event);
       this.screen.dataset.phase = 'review';
-      this.screen.innerHTML = '<iframe title="错题回顾" src="./ui/review-challenge.html?v=shared24" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
+      this.screen.innerHTML = '<iframe title="错题回顾" src="./ui/review-challenge.html?v=1.230" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6ead0"></iframe>';
       this.screen.querySelector('iframe').focus();
       return;
     }
@@ -5772,5 +5772,5 @@ window.quizBoardFrame = (id, elapsed) => {
 /* 启动 */
 Game.init();
 </script>
-<script src="./ui/school-host.js"></script></body>
+<script src="./ui/school-host.js?v=1.230"></script></body>
 </html>

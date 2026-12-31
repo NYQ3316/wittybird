@@ -19,6 +19,27 @@
     return imageCache.get(url);
   }
 
+  function readyLayer(base, render) {
+      var image = loadImage(new URL("ready-base.png", base).href);
+
+      if (!image.complete || image.naturalWidth === 0) {
+          image.addEventListener("load", render, { once: true });
+      }
+
+      return image;
+  }
+
+  function paintReadyBase(context, image, offsetY) {
+      if (!image || !image.complete || image.naturalWidth === 0) {
+          return;
+      }
+
+      context.save();
+      context.globalCompositeOperation = "destination-over";
+      context.drawImage(image, 0, offsetY, 560, 560);
+      context.restore();
+  }
+
   function smoothstep(value) {
     value = Math.max(0, Math.min(1, value));
     return value * value * (3 - 2 * value);
@@ -51,6 +72,7 @@
       active: loadImage(new URL(mode + "-on.png", base).href)
     };
 
+    var backing = both ? null : readyLayer(base, render);
     var disposed = false;
     var raf = 0;
     var current = 0, face = 0, faceFrom = 0;
@@ -105,6 +127,10 @@
         context.fillStyle = "#10AD80";
         context.fillRect(0, bottom - height, 560, height);
         context.restore();
+      }
+      // Keep the face and round outline outside the progress tint.
+      if (backing && ((face < 1 && images.idle.naturalWidth) || (face > 0 && images.active.naturalWidth))) {
+        paintReadyBase(context, backing, -rightLift(current));
       }
     }
 
