@@ -2,16 +2,16 @@ const railPitch=(1603-362)/capacity
 function drawSlots(ctx,A){
  ctx.save()
  const fill=ctx.createLinearGradient(0,985,0,1025)
- fill.addColorStop(0,'#77685e')
- fill.addColorStop(.24,'#958678')
- fill.addColorStop(1,'#ae9f8d')
+ fill.addColorStop(0,'#554940')
+ fill.addColorStop(.24,'#82756a')
+ fill.addColorStop(1,'#a49989')
  for(let i=0;i<capacity;i++){
   const x=362+i*railPitch+3.5
   ctx.beginPath();ctx.roundRect(x,987,railPitch-7,38,7)
   ctx.lineWidth=2;ctx.strokeStyle='#f8ead3';ctx.stroke()
   ctx.beginPath();ctx.roundRect(x,985,railPitch-7,38,7)
   ctx.fillStyle=fill;ctx.fill()
-  ctx.strokeStyle='#756357';ctx.stroke()
+  ctx.strokeStyle='#675647';ctx.stroke()
  }
  ctx.restore()
 }
