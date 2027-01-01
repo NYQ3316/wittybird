@@ -1,12 +1,12 @@
 # 美术图册
 
-[返回工作台](../README.md) · [正式源码](https://github.com/NYQ3316/wittybird/tree/0e521dc8ead4a21eee12afc9c0ca79a315baea21) · 2,148 张
+[返回工作台](../README.md) · [正式源码](https://github.com/NYQ3316/wittybird/tree/bbfae202225225829ef13a813a55cec19d8a71f9) · 2,156 张
 
 收录 Web 美术目录及题图中的 PNG、JPEG 和 WebP，排除已归档素材。目录归属不代表游戏实际引用。点击缩略图查看原文件。
 
 | 分类 | 图片数 | 分页 |
 |:---|---:|:---|
-| 共用素材 / backgrounds | 14 | [1](./6f1e178cab-1.md) |
+| 共用素材 / backgrounds | 22 | [1](./6f1e178cab-1.md) |
 | 共用素材 / characters | 4 | [1](./e38d3f64be-1.md) |
 | 共用素材 / ui | 129 | [1](./7f513b8241-1.md) · [2](./7f513b8241-2.md) · [3](./7f513b8241-3.md) |
 | 其他 | 18 | [1](./d2909f1647-1.md) |
