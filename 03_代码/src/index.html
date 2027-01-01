@@ -499,6 +499,8 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/a2.js?v=1.230"></script>
 <script src="./ui/team-ready.js?v=1.210"></script>
 <script src="./ui/page-05-ready.js?v=1.185"></script>
+<script src="./ui/run-clock.js?v=1.242"></script>
+<script src="./ui/run-wings.js?v=1.242"></script>
 <script src="./ui/game-audio.js?v=1.198"></script>
 <script src="./ui/page06-selection.js?v=shared24"></script>
 <script src="./ui/bird-sequences.js?v=24.1"></script>
@@ -1775,7 +1777,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.241',         // 知识抢答闹闹云四季
+  VERSION: '1.242',         // 知识抢答跑赢时间
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -3759,6 +3761,7 @@ const Game = {
   pauseGame() {
     if (this.paused || !['OPENING','INTRO','REVEAL','DROP','SETTLE'].includes(this.state)) return;
     this.pauseStarted = performance.now();
+    this.runClock?.advance(this.gameNow());
     this.paused = true;
     for (const timer of this.gameTimers) {
       timer.remaining = Math.max(0, timer.due - this.pauseStarted);
@@ -3782,6 +3785,7 @@ const Game = {
   resumeGame() {
     if (!this.paused) return;
     this.pauseOffset += performance.now() - this.pauseStarted;
+    this.runClock?.resetTracking(performance.now()-this.pauseOffset);
     GameAudio.resume();
     GameAudio.effect('confirm');
     this.paused = false;
@@ -3803,6 +3807,8 @@ const Game = {
   },
   // 离局取消旧回调及已冻结动画，不恢复旧局音效。
   discardPause() {
+    if(this.runClock) this.closeRun();
+    this.runIds = null;
     this.stopQuestionVoice();
     this.clearGameTimers();
     for (const animation of this.pausedAnimations || []) animation.cancel();
@@ -3984,6 +3990,7 @@ const Game = {
   async start(P, mode, selectionStage = null) {
     // 本局模式在加载前固定，避免局前状态变动影响作答规则。
     this.gameMode = mode;
+    this.runIds = mode === QUIZ_MODE ? Array.from({length:P},()=>crypto.randomUUID?.() || Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')) : null;
     this.reviewPlayers=Array.from({length:P},(_,seat)=>window.reviewPlayer(seat));
     QuizLake.reset();
     if (mode === QUIZ_MODE) QuizLake.prepare(CFG.ROUND_CHOICES.includes(this.selRounds) ? this.selRounds : CFG.ROUNDS);
@@ -3995,7 +4002,7 @@ const Game = {
     $('ui').style.visibility = 'hidden';
     if (!selectionStage) $('menu').style.display = 'none';
     $('result').style.display = 'none';
-    try { await Promise.all([BirdSequences.loadOpening(P), loadQuizFont(), loadGameplayBackground(), ...(mode === QUIZ_MODE ? [Wonder.load(), Page07Streak.load()] : [])]); }
+    try { await Promise.all([BirdSequences.loadOpening(P), loadQuizFont(), loadGameplayBackground(), ...(mode === QUIZ_MODE ? [Wonder.load(), Page07Streak.load(), RunWings.load()] : [])]); }
     catch (error) {
       if (this._startId === startId) {
         $('ui').style.visibility = '';
@@ -4748,6 +4755,11 @@ const Game = {
     if (this.state !== 'DROP' || this.paused || this.voiceCountdownWaiting || this.dropStart != null) return;
     this.voiceCountdownPending = false;
     this.dropStart = this.gameNow();
+    if (this.runIds) {
+      this.runClock = new RunClock(this.dropStart, this.answerMs || CFG.ANSWER_MS, this.runIds);
+      this.answered.forEach((done,i)=>{ if(done)this.runClock.submit(i,this.dropStart); });
+      this.lastAward = null;
+    }
     this.countdownStarted = false;
     this.countdownFinished = false;
     this.countdownAudio = null;
@@ -4836,11 +4848,19 @@ const Game = {
      方块静止悬停，跳跃只表达一个二元决策，跳的早晚完全不影响能否顶到。
      这样摄像头 33ms 解析延迟 + 数十毫秒判定延迟都不会影响游戏结果，
      唯一的约束是一次跳跃只判一次（防连跳刷分）。 */
+  closeRun() {
+    this.runClock=null;
+    RunWings.clear();
+    if(this.countdownAudio) GameAudio.stopEffect(this.countdownAudio);
+    this.countdownAudio=null;
+    const timer=Sfx.getTimerEl();
+    if(timer) timer.playbackRate=1;
+  },
   onJump(idx, tJump) {
     if (this.paused || this.state !== 'DROP') return;
     // 帧更新可能晚于输入事件；先按局内时间关闭已到期的作答窗口。
     if (this.gameMode === QUIZ_MODE &&
-        ((this.dropStart != null && tJump - this.dropStart >= (this.answerMs || CFG.ANSWER_MS)) ||
+        ((this.dropStart != null && (this.runClock ? !this.runClock.advance(tJump).remaining : tJump - this.dropStart >= (this.answerMs || CFG.ANSWER_MS))) ||
          (this.answerWaitUntil != null && tJump >= this.answerWaitUntil))) {
       this.settle();
       return;
@@ -4850,6 +4870,12 @@ const Game = {
     if (this.gameMode === QUIZ_MODE && this.answerWaitUntil != null) this.answerWaitUntil = tJump + 1000;
     // 抢在 0.5s 内就点：立刻让答案现身，保证玩家能看到自己顶的是哪个答案
     if (!this.revealed) this.revealAnswers();
+    if(this.runClock){
+      this.runClock.submit(idx,tJump);
+      RunWings.draw(this.runClock,tJump);
+      if(this.countdownAudio){ GameAudio.stopEffect(this.countdownAudio); this.countdownAudio=null; }
+      if(this.runClock.done.every(Boolean)) Sfx.stopTimerLoop();
+    }
     this.answered[idx] = true;
     this.jumpAt[idx] = tJump;
     Sfx.jump();
@@ -5004,6 +5030,7 @@ const Game = {
       }
     }
     // 提前收题按需求立即停止倒计时音；自然到时则等已启动音频结束再展示标题。
+    if(this.runClock) this.closeRun();
     const early = this.gameMode === QUIZ_MODE && this.dropStart != null && this.answerWaitUntil != null && this.answerWaitUntil < this.dropStart + (this.answerMs || CFG.ANSWER_MS) && this.gameNow() >= this.answerWaitUntil;
     if (early && this.countdownAudio) { GameAudio.stopEffect(this.countdownAudio); this.countdownAudio = null; }
     this.state = 'SETTLE';
@@ -5455,14 +5482,19 @@ const Game = {
       // 作答窗口倒计时：题目一出现就开始走进度条；方块不移动，跳的早晚都不影响命中
       // 窗口长度按本轮"阅读量"取（answerMs = 题干 + 答案字数），读得越慢的题给的时间越多
       const win = this.answerMs || CFG.ANSWER_MS;
-      const elapsed = this.dropStart == null ? 0 : now - this.dropStart;
+      const clock = this.runClock?.advance(now);
+      const elapsed = clock ? win-clock.remaining : this.dropStart == null ? 0 : now - this.dropStart;
       $('timeFill').style.width = Math.max(0, 100 - elapsed / win * 100) + '%';
       // S20 仅在自然计时剩余三秒触发一次；提前收题不补播。
-      if (this.gameMode === QUIZ_MODE && this.dropStart != null && !this.countdownStarted && elapsed >= win - 3000 && elapsed < win && !(this.answerWaitUntil != null && now >= this.answerWaitUntil)) {
+      if (this.gameMode === QUIZ_MODE && this.dropStart != null && !this.countdownStarted && !clock?.done.every(Boolean) && elapsed >= win - 3000 && elapsed < win && !(this.answerWaitUntil != null && now >= this.answerWaitUntil)) {
         this.countdownStarted = true;
         Sfx.stopTimerLoop();
         this.countdownAudio = GameAudio.effect('countdown') || null;
         if (this.countdownAudio) { const audio = this.countdownAudio; audio.addEventListener('ended', () => { if (this.countdownAudio === audio) this.countdownFinished = true; }, {once:true}); }
+      }
+      if(clock && elapsed < win){
+        RunWings.draw(clock,now);
+        syncRunAudio(this,clock,now);
       }
       if (elapsed >= win || (this.gameMode === QUIZ_MODE && this.answerWaitUntil != null && now >= this.answerWaitUntil)) this.settle();
     } else if (this.state === 'SETTLE') {

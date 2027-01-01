@@ -765,7 +765,7 @@ test('选科交接等待素材时保留结果画面，失败可返回',async()=>
   const nodes=Object.fromEntries(['ui','menu','result'].map(id=>[id,{style:{}}]));
   let resolveLoad,rejectLoad,alerts=0;
   const pending=new Promise((resolve,reject)=>{resolveLoad=resolve;rejectLoad=reject;});
-  const context={QUIZ_MODE:1,window:{reviewPlayer:seat=>String(seat+1)},CFG:{ROUND_CHOICES:[12,24,48],ROUNDS:12},QuizLake:{reset(){},prepare(n){assert.equal(n,12)}},$:id=>nodes[id],BirdSequences:{loadOpening:()=>pending,loadPlayers:()=>Promise.resolve()},loadQuizFont:()=>Promise.resolve(),loadGameplayBackground:()=>Promise.resolve(),Wonder:{load:()=>Promise.resolve()},console:{error(){}},alert:()=>alerts++};
+  const context={crypto:require("node:crypto"),RunWings:{load:async()=>{}},Page07Streak:{load:async()=>{}},QUIZ_MODE:1,window:{reviewPlayer:seat=>String(seat+1)},CFG:{ROUND_CHOICES:[12,24,48],ROUNDS:12},QuizLake:{reset(){},prepare(n){assert.equal(n,12)}},$:id=>nodes[id],BirdSequences:{loadOpening:()=>pending,loadPlayers:()=>Promise.resolve()},loadQuizFont:()=>Promise.resolve(),loadGameplayBackground:()=>Promise.resolve(),Wonder:{load:()=>Promise.resolve()},console:{error(){}},alert:()=>alerts++};
   const run=vm.runInNewContext(`({${start}}).start`,context);
   const game={state:'MENU',toMenu(){this.state='MENU';}};
   const waiting=run.call(game,2,1,{});
