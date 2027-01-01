@@ -5,7 +5,7 @@ body{margin:0;overflow:hidden;background:#142d49;color:#214365;font:700 36px "Wi
 main{left:50%;top:50%;text-align:center}
 main>*{position:absolute}
 #bird{top:711px;width:256px;left:832px;transition:left .14s;cursor:pointer}
-#shadow{top:940px;width:196px;height:38px;border-radius:100%;background:#29699446;transition:left .14s}
+#shadow{top:925px;width:124px;height:9px;transform:translateX(-50%);background:radial-gradient(ellipse closest-side,#513e302e,transparent);pointer-events:none;transition:left .14s}
 #guide{left:0;top:978px;width:1920px;filter:drop-shadow(0 4px 0 #418aca55)}
 #feedback{left:590px;top:298px;width:740px;height:92px;pointer-events:none}
 #feedback img{position:absolute;max-width:none}
@@ -22,7 +22,7 @@ article strong{font-size:66px;color:#048265}button{font:inherit;color:white;bord
 body[data-phase="exam"] #result:not(.p12){padding-top:80px;gap:22px;background:linear-gradient(#143855a3,transparent 45%)} </style><style>
 
 
-#bird{top:682px}#shadow{top:910px}
+#bird{top:682px}
 
 #rail,#world{inset:0;pointer-events:none}
 #result:not(.p12){gap:34px;background:linear-gradient(#143855ab,transparent 75%);align-content:start;padding-top:150px}
@@ -240,10 +240,11 @@ stem.querySelector('canvas')?.remove()
 stem.prepend(StemLayout.create(s.q,'年级学习',876,tall?168:106,parent.reviewQuestionImages,'#17364b'))
 bar.style.transform='none';(s.index===0?board:stem).animate(s.index===0?[{transform:'translateY(-368px)'},{transform:'translateY(0)'}]:[{transform:'translateY(-12px)',opacity:0},{transform:'translateY(0)',opacity:1}],220).finished.then(()=>gameLoop.open(nowGame()))
 }
-bird.style.left=x+'px';shadow.style.left=x-98+'px'
+bird.style.left=x+'px';shadow.style.left=bird.style.left
 boxes.forEach((b,i)=>{b.hidden=false;b.classList.toggle('selected',s.side===i);});if(event==='question')showGradeAnswers(s.q,parent.reviewQuestionImages)
 }
 if(event==='jump'){
+shadow.hidden=true
 boxes[s.side].classList.remove('selected')
 bird.getAnimations().filter(a=>a.animationName).forEach(a=>a.cancel())
 
@@ -281,8 +282,6 @@ const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>(1-Math.cos(clamp(x)*Math.PI))/
 function sprite(pic,x,feet,h,flip=false){
  const w=h*pic.width/pic.height
  wc.save();wc.translate(x,feet);if(flip)wc.scale(-1,1)
- wc.fillStyle='#34563740';wc.beginPath();for(const off of [0]){
- wc.beginPath();wc.ellipse(off,922-feet,66,12,0,0,7);wc.fill()}
  wc.drawImage(pic,-w/2,-h,w,h);wc.restore()
 }
 const clamp01 = v => Math.max(0, Math.min(1, v));
@@ -340,7 +339,6 @@ function gateMotion(t, right) {
 }
 function actor(ctx,img,x,y,h,hop=0){
  const w=h*img.width/img.height
- ctx.fillStyle='#24472c40';ctx.beginPath();ctx.ellipse(x,y,w*.4,h*.053,0,0,7);ctx.fill()
  ctx.drawImage(img,x-w/2,y-h-hop,w,h)
 }
 
