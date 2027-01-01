@@ -34,7 +34,7 @@ function loadLake() {
       this._src = '';
     }
     set src(value) {
-      this._src = String(value); this.onload?.();
+      this._src = String(value).split("?")[0]; this.onload?.();
     }
     get src() {
       return this._src;

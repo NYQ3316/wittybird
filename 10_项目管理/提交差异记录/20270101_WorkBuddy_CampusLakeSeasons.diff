@@ -1,0 +1,199 @@
+diff --git a/.github/pages-version.txt b/.github/pages-version.txt
+index 37b63856e1c99ba0a5457420ad6308678b7e01ef..adade920f21ecb597796004845b658ff5cf9af38 100644
+--- a/.github/pages-version.txt
++++ b/.github/pages-version.txt
+@@ -1 +1 @@
+-1.239
++1.240
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-1.webp" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-1.webp"
+index 05e0387f97158630962565abf5a34d20e3734d61..b55cf4e580dbbc1d51b68074e95d90b41dfa6efc 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-1.webp" and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-1.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-2.webp" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-2.webp"
+index 171a382325953146c766999e413dbe7f1a6448fa..b215a5bd0971d20c2e7db5f8503d4b30c547c244 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-2.webp" and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-2.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-3.webp" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-3.webp"
+index 2ccf17cda151426477694c5287ec090d516a7bfc..820a9f00fb9f8abed28b7378cb0fe66310ec85cd 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-3.webp" and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-3.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-4.webp" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-4.webp"
+index f9cb85359a22d192b1821d3f401a1ad2caa2a3c0..1140341bc38be3a1a252e82b7907f4dbd80a0bdc 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-4.webp" and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-4.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-5.webp" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-5.webp"
+index 32e153d030807d9d5108598ce3fe599afb3f3cb2..2352c54429a69933fd8574a16a66d16d29203391 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-5.webp" and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-5.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-6.webp" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-6.webp"
+index d5551936f79b37534f81ca1df32744da7ace2fcf..982c103626b54d725790ce3563d470736d704fb6 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-6.webp" and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-6.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-7.webp" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-7.webp"
+index 0528d6d29d6e09cb49c8d66577b6a6caa9011450..85f1e6b4b0e7f4e92405f6afd95dd5c7d743e924 100644
+Binary files "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-7.webp" and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/lake-7.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 81bb228e1b4b9085ec5a96e55ed36dee764ea2ca..6383cc8114e16df8596616c0366b0c08f1f5f0d5 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1775,7 +1775,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.239',         // 年级学习双脚接触影与落脚位置
++  VERSION: '1.240',         // 知识抢答校园湖畔四季
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -2915,7 +2915,7 @@ const Lobby = {
+   prepareArena() {
+     // 保留准备画面，预取期间不抢焦点、不开始对局。
+     const frame=document.createElement('iframe');
+-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=shared24';
++    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.240';
+     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
+     frame.tabIndex=-1;
+     this.screen.appendChild(frame);
+@@ -3382,7 +3382,7 @@ const QuizLake = (() => {
+     for(let i=0;i<count;i++){
+       const [dx,dy]=[[0,0],[-48,-9],[-56,10],[-106,-4]][i];
+       const bx=x+dx;
+-      const y=359+12*Math.sin(6.28*p+i*.32)+5*Math.sin(12*p);
++      const y=392+4*Math.sin(6.28*p+i*.32)+2*Math.sin(12*p);
+       const t=p*6,beat=t*8.4+i*2.2;
+ 
+ 
+@@ -3423,7 +3423,7 @@ const QuizLake = (() => {
+     image.onerror = () => {
+       pending.delete(index);
+     };
+-    image.src = `${BASE}${index}.webp`;
++    image.src = `${BASE}${index}.webp?v=1.240`;
+   }
+ 
+   function prepare(rounds) {
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-campus-lake.browser.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-campus-lake.browser.cjs"
+new file mode 100644
+index 0000000000000000000000000000000000000000..b3d05ba22eee22e390d7494222c4e1e8a10de61d
+--- /dev/null
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-campus-lake.browser.cjs"
+@@ -0,0 +1,112 @@
++const assert = require('node:assert/strict');
++
++module.exports = async page => {
++  try {
++    const result = await page.evaluate(async () => {
++      const timeoutMs = 30000;
++      const deadline = Date.now() + timeoutMs;
++      const images = Array.from({ length: 8 }, (_, i) => {
++        const image = new Image();
++        image.src = new URL(`assets/shared/backgrounds/lake-${i}.webp?v=1.240`, location.href).href;
++        return image;
++      });
++
++      while (images.some(image => !image.complete || !image.naturalWidth)) {
++        if (Date.now() > deadline) throw new Error('Timed out loading lake backgrounds');
++        await new Promise(resolve => requestAnimationFrame(resolve));
++      }
++      await Promise.all(images.map(image => image.decode()));
++
++      const canvas = document.createElement('canvas');
++      canvas.width = 1280;
++      canvas.height = 720;
++      const ctx = canvas.getContext('2d', { willReadFrequently: true });
++      const expected = images.map(image => {
++        const source = document.createElement('canvas');
++        source.width = 1280;
++        source.height = 720;
++        const sourceCtx = source.getContext('2d', { willReadFrequently: true });
++        sourceCtx.drawImage(image, 0, 0, 1280, 720);
++        return sourceCtx.getImageData(0, 0, 1280, 720).data;
++      });
++
++      const points = [];
++      for (let y = 0; y < 720; y += 12) {
++        for (let x = 0; x < 1280; x += 12) points.push([x, y]);
++      }
++      const flags = points.filter(([x, y]) => y < 136 && (x < 230 || x >= 1050));
++      const pixelError = (actual, reference, selected) => {
++        let error = 0;
++        let count = 0;
++        for (const [x, y] of selected) {
++          const offset = (y * 1280 + x) * 4;
++          for (let c = 0; c < 3; c++) {
++            error += Math.abs(actual[offset + c] - reference[offset + c]);
++            count++;
++          }
++        }
++        return error / count;
++      };
++
++      const snapshots = [];
++      const runs = [
++        { rounds: 48, frames: [2, 3, 4, 5, 6, 7, 0] },
++        { rounds: 24, frames: [0, 1, 2] },
++        { rounds: 12, frames: [0] }
++      ];
++
++      for (const run of runs) {
++        QuizLake.reset();
++        QuizLake.prepare(run.rounds);
++
++        const drawUntilFrame = async (round, ms, frame) => {
++          while (true) {
++            const ready = QuizLake.draw(ctx, round, ms);
++            if (ready !== false) {
++              const actual = ctx.getImageData(0, 0, 1280, 720).data;
++              if (pixelError(actual, expected[frame], points) < 2) return actual;
++            }
++            if (Date.now() > deadline) throw new Error(`Timed out rendering lake-${frame}.webp`);
++            await new Promise(resolve => requestAnimationFrame(resolve));
++          }
++        };
++
++        let initial = await drawUntilFrame(0, 0, run.frames[0]);
++        snapshots.push({ frame: run.frames[0], flags: pixelError(initial, expected[0], flags) });
++
++        for (let step = 2; step < run.frames.length; step += 2) {
++          const round = step * 6;
++          QuizLake.intro(round, 1000);
++          for (const [ms, frameIndex] of [
++            [1000, step - 2],
++            [2050, step - 1],
++            [2850, step]
++          ]) {
++            const frame = run.frames[frameIndex];
++            const actual = await drawUntilFrame(round, ms, frame);
++            snapshots.push({ frame, flags: pixelError(actual, expected[0], flags) });
++          }
++        }
++      }
++
++      return {
++        dimensions: images.map(image => [image.naturalWidth, image.naturalHeight]),
++        snapshots
++      };
++    });
++
++    result.dimensions.forEach((size, frame) => {
++      assert.deepEqual(size, [1920, 1080], `lake-${frame}.webp must be 1920x1080`);
++    });
++    for (const snapshot of result.snapshots) {
++      assert.ok(
++        snapshot.flags < 4,
++        `lake-${snapshot.frame}.webp campus pennant sky mismatch: corner mean RGB error ${snapshot.flags}`
++      );
++    }
++  } finally {
++    await page.evaluate(() => {
++      if (typeof QuizLake !== 'undefined') QuizLake.reset();
++    });
++  }
++};
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-lake.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-lake.test.cjs"
+index 95c723397ff8428e7a05bbed5e4269c1512f4700..55f292d050b59b04f131c99bdbf3dd90d2455d5d 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-lake.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-lake.test.cjs"
+@@ -34,7 +34,7 @@ function loadLake() {
+       this._src = '';
+     }
+     set src(value) {
+-      this._src = String(value); this.onload?.();
++      this._src = String(value).split("?")[0]; this.onload?.();
+     }
+     get src() {
+       return this._src;

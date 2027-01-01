@@ -1775,7 +1775,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.239',         // 年级学习双脚接触影与落脚位置
+  VERSION: '1.240',         // 知识抢答校园湖畔四季
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2915,7 +2915,7 @@ const Lobby = {
   prepareArena() {
     // 保留准备画面，预取期间不抢焦点、不开始对局。
     const frame=document.createElement('iframe');
-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=shared24';
+    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.240';
     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
     frame.tabIndex=-1;
     this.screen.appendChild(frame);
@@ -3382,7 +3382,7 @@ const QuizLake = (() => {
     for(let i=0;i<count;i++){
       const [dx,dy]=[[0,0],[-48,-9],[-56,10],[-106,-4]][i];
       const bx=x+dx;
-      const y=359+12*Math.sin(6.28*p+i*.32)+5*Math.sin(12*p);
+      const y=392+4*Math.sin(6.28*p+i*.32)+2*Math.sin(12*p);
       const t=p*6,beat=t*8.4+i*2.2;
 
 
@@ -3423,7 +3423,7 @@ const QuizLake = (() => {
     image.onerror = () => {
       pending.delete(index);
     };
-    image.src = `${BASE}${index}.webp`;
+    image.src = `${BASE}${index}.webp?v=1.240`;
   }
 
   function prepare(rounds) {
