@@ -5,7 +5,10 @@ body{margin:0;overflow:hidden;background:#142d49;color:#214365;font:700 36px "Wi
 main{left:50%;top:50%;text-align:center}
 main>*{position:absolute}
 #bird{top:711px;width:256px;left:832px;transition:left .14s;cursor:pointer}
-#shadow{top:925px;width:124px;height:9px;transform:translateX(-50%);background:radial-gradient(ellipse closest-side,#513e302e,transparent);pointer-events:none;transition:left .14s}
+#shadow{top:925px;width:112px;height:9.5px;transform:translateX(-50%);
+ background:radial-gradient(ellipse 23px 3px at 32% 5px,#75380680,transparent),
+ radial-gradient(ellipse 23px 3px at 68% 5px,#75380680,transparent),
+ radial-gradient(ellipse closest-side,#66402242,transparent);pointer-events:none;transition:left .14s}
 #guide{left:0;top:978px;width:1920px;filter:drop-shadow(0 4px 0 #418aca55)}
 #feedback{left:590px;top:298px;width:740px;height:92px;pointer-events:none}
 #feedback img{position:absolute;max-width:none}
@@ -22,7 +25,7 @@ article strong{font-size:66px;color:#048265}button{font:inherit;color:white;bord
 body[data-phase="exam"] #result:not(.p12){padding-top:80px;gap:22px;background:linear-gradient(#143855a3,transparent 45%)} </style><style>
 
 
-#bird{top:682px}
+#bird{top:682px;translate:0 5px}
 
 #rail,#world{inset:0;pointer-events:none}
 #result:not(.p12){gap:34px;background:linear-gradient(#143855ab,transparent 75%);align-content:start;padding-top:150px}
@@ -293,17 +296,17 @@ const gateMix = (a, b, t) => a + (b - a) * t;
 
 function gateMotion(t, right) {
   const startX = right ? 1240 : 680;
-  const player = { x: startX, y: 925, h: 232 };
+  const player = { x: startX, y: 930, h: 232 };
 
   if (t > 1100 && t < 2100) {
     const u=(t-1100)/1000;const p=u*u*(3-2*u)+u*u*(u-1)*(190/(1390-startX));
     player.x = gateMix(startX, 1390, p);
-    player.y = 925 - 16 * Math.sin(3*Math.PI*p)**2;
+    player.y = 930 - 16 * Math.sin(3*Math.PI*p)**2;
     player.h = gateMix(232, 180, p) ;
   } else if (t >= 2100 && t < 2850) {
     const u=(t-2100)/750;const p=u*u*(3-2*u)+u*(1-u)*(1-u)*142.5/246;
     player.x = gateMix(1390, 1636, p);
-    player.y = gateMix(925, 962, p) - 45 * Math.sin(Math.PI * p)**2;
+    player.y = gateMix(930, 962, p) - 45 * Math.sin(Math.PI * p)**2;
     player.h = gateMix(180, 158, p) ;
   } else if (t >= 2850) {
     player.x = 1636;
@@ -352,7 +355,7 @@ function welcome(c){
 }
 function journey(c){
  const {x,y,h}=gateMotion(c,s.side)[0]
- const ground=925+140*gateEase((c-2100)/750)
+ const ground=930+135*gateEase((c-2100)/750)
  actor(rc,c<1100?A['front'+(role+1)]:c<2160?(role?A["front"+(role+1)]:A.side):A['joy'+(role+1)],x,ground,h,ground-y)
  if(c>=4300&&result.hidden)finish(true)
 }
@@ -404,7 +407,7 @@ function paint(t){
   wc.beginPath();wc.moveTo(1664,1074);wc.lineTo(1664,970+drop);wc.lineTo(1681,970+drop);wc.quadraticCurveTo(1738,933+drop,1795,970+drop);wc.lineTo(1812,970+drop);wc.lineTo(1812,1074);wc.closePath();wc.clip();wc.drawImage(A.wait,0,42,148,125,1664,952+drop,148,125)
   wc.restore()
  }
- if(intro<3200)sprite((role?A["front"+(role+1)]:A.side),960,925-24*Math.sin(Math.PI*clamp((intro-540)/490)),232)
+ if(intro<3200)sprite((role?A["front"+(role+1)]:A.side),960,930-24*Math.sin(Math.PI*clamp((intro-540)/490)),232)
  rc.clearRect(0,0,1920,1080);if(intro<3200)introRail(rc,A,initial,intro);else drawRail(rc,A,old,kind,t-stamp);if(c>=0)journey(c)
 }
 function tick(){
