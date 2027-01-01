@@ -1,0 +1,776 @@
+diff --git a/.github/pages-version.txt b/.github/pages-version.txt
+index adade920f21ecb597796004845b658ff5cf9af38..cbe4af0f192bc8013b4badb10f56eb0e2568393a 100644
+--- a/.github/pages-version.txt
++++ b/.github/pages-version.txt
+@@ -1 +1 @@
+-1.240
++1.241
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/campus-h-0.webp" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/campus-h-0.webp"
+new file mode 100644
+index 0000000000000000000000000000000000000000..9efc6e4858c8d217e7e4ce0903f36e155f4a4a59
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/campus-h-0.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/campus-h-1.webp" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/campus-h-1.webp"
+new file mode 100644
+index 0000000000000000000000000000000000000000..69f989202cd3fceae3f89bdaac55c1cf732c8a53
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/campus-h-1.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/campus-h-2.webp" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/campus-h-2.webp"
+new file mode 100644
+index 0000000000000000000000000000000000000000..d6c61adde32c178e463f593e434358c22642febd
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/campus-h-2.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/campus-h-3.webp" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/campus-h-3.webp"
+new file mode 100644
+index 0000000000000000000000000000000000000000..00ba70eae9b32093807032236937dd79ea35b855
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/campus-h-3.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/cloud-h-0.webp" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/cloud-h-0.webp"
+new file mode 100644
+index 0000000000000000000000000000000000000000..b36e6304824c857873389df400fcc0e0313c4052
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/cloud-h-0.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/cloud-h-1.webp" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/cloud-h-1.webp"
+new file mode 100644
+index 0000000000000000000000000000000000000000..fc9206c4977533286d67bf52336e371d71940e6a
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/cloud-h-1.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/cloud-h-2.webp" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/cloud-h-2.webp"
+new file mode 100644
+index 0000000000000000000000000000000000000000..51d1f2ef5428220a5c5dc4288fc2aa6129a8a80e
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/cloud-h-2.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/cloud-h-3.webp" "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/cloud-h-3.webp"
+new file mode 100644
+index 0000000000000000000000000000000000000000..1b2f37c463fc619eafdbce6eda150461a1b4bbc1
+Binary files /dev/null and "b/03_\344\273\243\347\240\201/src/assets/shared/backgrounds/cloud-h-3.webp" differ
+diff --git "a/03_\344\273\243\347\240\201/src/index.html" "b/03_\344\273\243\347\240\201/src/index.html"
+index 6383cc8114e16df8596616c0366b0c08f1f5f0d5..f0d795dcff99ede4bc5855b2ad37cdaa3fd8aec5 100644
+--- "a/03_\344\273\243\347\240\201/src/index.html"
++++ "b/03_\344\273\243\347\240\201/src/index.html"
+@@ -1775,7 +1775,7 @@ const CFG = {
+   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
+ 
+   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
+-  VERSION: '1.240',         // 知识抢答校园湖畔四季
++  VERSION: '1.241',         // 知识抢答闹闹云四季
+   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
+   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
+   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
+@@ -2915,7 +2915,7 @@ const Lobby = {
+   prepareArena() {
+     // 保留准备画面，预取期间不抢焦点、不开始对局。
+     const frame=document.createElement('iframe');
+-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.240';
++    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.241';
+     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
+     frame.tabIndex=-1;
+     this.screen.appendChild(frame);
+@@ -3360,7 +3360,7 @@ const Wonder = (() => {
+ const QuizLake = (() => {
+   "use strict";
+ 
+-  const BASE = "assets/shared/backgrounds/lake-";
++  const BASE = "assets/shared/backgrounds/";
+   const SEASONS = 4;
+   const images = Array.from({ length: SEASONS * 2 }, () => null);
+   const pending = new Set();
+@@ -3371,7 +3371,7 @@ const QuizLake = (() => {
+   let target = 0;
+   let startedAt = 0;
+   let initialized = false;
+-  let previous = null;
++  let previous = 0;
+ 
+   let flock = null;
+ 
+@@ -3408,8 +3408,10 @@ const QuizLake = (() => {
+     return (offset + Math.floor(Math.max(0, Number(round) || 0) / 12)) % SEASONS;
+   }
+ 
+-  function middleIndex() {
+-    return (target * 2 + images.length - 1) % images.length;
++  // First four slots are campus landscapes, last four are transparent clouds.
++  function loadSeason(season) {
++    load(season);
++    load(season + SEASONS);
+   }
+ 
+   function load(index) {
+@@ -3423,29 +3425,31 @@ const QuizLake = (() => {
+     image.onerror = () => {
+       pending.delete(index);
+     };
+-    image.src = `${BASE}${index}.webp?v=1.240`;
++    const name = index < SEASONS ? 'campus-h-' : 'cloud-h-';
++    image.src = `${BASE}${name}${index % SEASONS}.webp?v=1.241`;
+   }
+ 
+   function prepare(rounds) {
+     const count = Math.max(1, Number(rounds) || 1);
+     offset = count === 48 ? 1 : 0;
+     target = offset;
+-    const max = Math.min(images.length - 2, 2 * Math.floor((count - 1) / 12));
+-    for (let i = 0; i <= max; i++) load((offset * 2 + i) % images.length);
++    previous = target;
++    for (let i = 0; i < Math.min(SEASONS, Math.ceil(count / 12)); i++) {
++      loadSeason((offset + i) % SEASONS);
++    }
+   }
+ 
+   function intro(round, now) {
+     const next = level(round);
+     if (!initialized || next !== target) {
+-      previous = images[target * 2] || previous;
++      previous = target;
+       target = next;
+       startedAt = Number(now) || 0;
+       initialized = true;
+       flock = null;
+ 
+     }
+-    load(target * 2);
+-    load(middleIndex());
++    loadSeason(target);
+   }
+ 
+   function reveal(round, now) {
+@@ -3461,54 +3465,166 @@ const QuizLake = (() => {
+     };
+   }
+ 
+-  function paint(ctx, image) {
+-    if (!image || !image.complete || !image.naturalWidth) return false;
+-    ctx.drawImage(image, 0, 0, 1280, 720);
+-    return true;
+-  }
++  function paintSeasons(ctx, oldImage, newImage, oldCloud, newCloud, oldSeason, newSeason, elapsed, now, reduce) {
++    const width = 1280;
++    const height = 720;
++    const start = 400;
++    const end = 2650;
++    const transitionWidth = 840;
++
++    function smooth(t) {
++      t = Math.max(0, Math.min(1, t));
++      return t * t * (3 - 2 * t);
++    }
++
++    function drawFull(image) {
++      if (image) ctx.drawImage(image, 0, 0, width, height);
++    }
++
++    const fallbackImage = newImage || oldImage;
++    if (!fallbackImage) return;
++
++    if (!oldImage || reduce || elapsed >= end) {
++      drawFull(fallbackImage);
++    } else if (!newImage || elapsed < start) {
++      drawFull(oldImage);
++    } else if (typeof document === "undefined") {
++      drawFull(oldImage);
++      drawFull(newImage);
++    } else {
++      const cache = paintSeasons._cache || (paintSeasons._cache = {});
++      if (!cache.canvas) {
++        cache.canvas = typeof OffscreenCanvas !== "undefined"
++          ? new OffscreenCanvas(width, height)
++          : document.createElement("canvas");
++      }
++
++      const layer = cache.canvas;
++      if (layer.width !== width) layer.width = width;
++      if (layer.height !== height) layer.height = height;
++
++      const layerCtx = layer.getContext("2d");
++      if (layerCtx) {
++        layerCtx.save();
++        try {
++          layerCtx.clearRect(0, 0, width, height);
++          layerCtx.globalCompositeOperation = "source-over";
++          layerCtx.globalAlpha = 1;
++          layerCtx.filter = "none";
++          layerCtx.drawImage(newImage, 0, 0, width, height);
++
++          const progress = smooth((elapsed - start) / (end - start));
++          const center = -420 + 2120 * progress;
++          const left = center - transitionWidth / 2;
++          const gradient = layerCtx.createLinearGradient(left, 0, left + transitionWidth, 0);
++          gradient.addColorStop(0, "rgba(255,255,255,1)");
++          gradient.addColorStop(1, "rgba(255,255,255,0)");
++
++          layerCtx.globalCompositeOperation = "destination-in";
++          layerCtx.fillStyle = gradient;
++          layerCtx.fillRect(0, 0, width, height);
++        } finally {
++          layerCtx.restore();
++        }
+ 
+-  function draw(ctx, round, now) {
+-    const destination = images[target * 2];
+-    let painted = false;
+-
+-    if (destination && destination.complete && destination.naturalWidth) {
+-      const elapsed = (Number(now) || 0) - startedAt;
+-      if (!initialized || reducedMotion || elapsed >= 1850) {
+-        painted = paint(ctx, destination);
+-        if (painted) previous = destination;
+-      } else if (elapsed < 250) {
+-        painted = paint(ctx, previous) || paint(ctx, destination);
+-      } else {
+-        const p = Math.max(0, Math.min(1, (elapsed - 250) / 1600));
+-        const eased = p * p * (3 - 2 * p);
+-        const middle = images[middleIndex()];
+-        const hasMiddle = middle && middle.complete && middle.naturalWidth;
+-        const base = previous && previous.complete && previous.naturalWidth
+-          ? previous : destination;
+-        painted = paint(ctx, base);
+         ctx.save();
+-        if (hasMiddle) {
+-          ctx.globalAlpha = Math.min(1, eased * 2);
+-          paint(ctx, middle);
+-          ctx.globalAlpha = Math.max(0, eased * 2 - 1);
+-          paint(ctx, destination);
+-        } else {
+-          ctx.globalAlpha = eased;
+-          paint(ctx, destination);
++        try {
++          ctx.drawImage(oldImage, 0, 0, width, height);
++          ctx.drawImage(layer, 0, 0, width, height);
++        } finally {
++          ctx.restore();
+         }
+-        ctx.restore();
+-        painted = true;
++      } else {
++        drawFull(oldImage);
++        drawFull(newImage);
+       }
+-    } else {
+-      painted = paint(ctx, previous);
+     }
+ 
+-    if (painted && !reducedMotion && flock) {
++    if (typeof document === "undefined") return;
++
++    const cloudFrom = oldCloud || newCloud;
++    const cloudTo = newCloud || oldCloud;
++    if (!cloudFrom && !cloudTo) return;
++
++    const p = elapsed / 1000;
++    const u = (p - 0.08) / 1.60;
++    const blend = smooth((u - 0.10) / 0.80);
++    const veil = Math.sin(Math.PI * blend) ** 2;
++    const lift = reduce
++      ? 0
++      : smooth(p / 1.08) * (1 - smooth((p - 1.72) / 1.28));
++    const time = now / 1000;
++    const winter = (oldSeason === 3 ? 1 - blend : 0) + (newSeason === 3 ? blend : 0);
++    const tremor = winter * Math.pow(Math.max(0, Math.sin(time * 3)), 4) * Math.sin(time * 50);
++    const y = reduce ? 177 : 177 + 2.8 * Math.sin(time * 1.55) - 6 * lift + 1.1 * tremor;
++
++    if (reduce || elapsed >= 3000 || elapsed <= 0) {
++      const cloud = reduce || elapsed >= 3000 ? cloudTo : cloudFrom;
++      const h = 194 * cloud.naturalHeight / cloud.naturalWidth;
++      ctx.drawImage(cloud, 57, y - h / 2, 194, h);
++      return;
++    }
++
++    const cache = paintSeasons._cloudCache || (paintSeasons._cloudCache = {});
++    if (!cache.canvas) {
++      cache.canvas = typeof OffscreenCanvas !== "undefined"
++        ? new OffscreenCanvas(320, 220)
++        : document.createElement("canvas");
++    }
++
++    const puff = cache.canvas;
++    if (puff.width !== 320) puff.width = 320;
++    if (puff.height !== 220) puff.height = 220;
++    const g = puff.getContext("2d");
++    if (!g) return;
++
++    g.save();
++    try {
++      g.clearRect(0, 0, 320, 220);
++      g.globalCompositeOperation = "lighter";
++      g.globalAlpha = 1;
++
++      for (const [cloud, alpha] of [[cloudFrom, 1 - blend], [cloudTo, blend]]) {
++        if (!cloud || alpha <= 0) continue;
++        const w = 194 * (1 + 0.10 * lift);
++        const h = w * cloud.height / cloud.width;
++        g.globalAlpha = alpha;
++        g.drawImage(cloud, 160 - w / 2, 110 - h / 2, w, h);
++      }
++
++      g.globalAlpha = 1;
++      g.globalCompositeOperation = "source-atop";
++      const light = g.createRadialGradient(160, 126, 8, 160, 126, 82);
++      light.addColorStop(0, "rgba(255,250,238," + (0.77 * veil) + ")");
++      light.addColorStop(1, "rgba(255,250,238,0)");
++      g.fillStyle = light;
++      g.fillRect(0, 0, 320, 220);
++    } finally {
++      g.restore();
++    }
++
++    ctx.save();
++    try {
++      if (!reduce && veil > 0.005) ctx.filter = "blur(" + (veil * 1.65) + "px)";
++      ctx.drawImage(puff, -6, y - 110);
++    } finally {
++      ctx.restore();
++    }
++  }
++
++  function draw(ctx, round, now) {
++    const destination = images[target];
++    const base = images[previous];
++    if (!destination && !base) return false;
++    const elapsed = initialized ? Math.max(0, now - startedAt) : 3000;
++    paintSeasons(ctx, base, destination, images[previous + SEASONS],
++      images[target + SEASONS], previous, target, elapsed, now, reducedMotion);
++    if (!reducedMotion && flock) {
+       const p = ((Number(now) || 0) - flock.startedAt) / 6000;
+       if (p >= 0 && p <= 1) flight(ctx, p, flock.dir, flock.count);
+       else if (p > 1) flock = null;
+     }
+-    return painted;
++    return true;
+   }
+ 
+   function reset() {
+@@ -3517,7 +3633,7 @@ const QuizLake = (() => {
+     target = 0;
+     startedAt = 0;
+     initialized = false;
+-    previous = null;
++    previous = 0;
+ 
+   }
+ 
+@@ -4494,7 +4610,7 @@ const Game = {
+     }
+ 
+     // ---- 关卡轮 ----
+-    const dur = isLevel ? CFG.LEVEL_INTRO_MS : CFG.OPENING_INTRO_MS;
++    const dur = isLevel ? (this.gameMode === QUIZ_MODE ? 3000 : CFG.LEVEL_INTRO_MS) : CFG.OPENING_INTRO_MS;
+     const seasonal = this.gameMode === QUIZ_MODE;
+     const sc = seasonal ? [
+       {name:'万物复春',desc:'春燕归来，湖岸又绿了'},
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-campus-lake.browser.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-campus-lake.browser.cjs"
+index b3d05ba22eee22e390d7494222c4e1e8a10de61d..5848799f19b52136941dba5ee11cab5f351d896a 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-campus-lake.browser.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-campus-lake.browser.cjs"
+@@ -1,112 +1,243 @@
+-const assert = require('node:assert/strict');
+-
+ module.exports = async page => {
+-  try {
+-    const result = await page.evaluate(async () => {
+-      const timeoutMs = 30000;
+-      const deadline = Date.now() + timeoutMs;
+-      const images = Array.from({ length: 8 }, (_, i) => {
+-        const image = new Image();
+-        image.src = new URL(`assets/shared/backgrounds/lake-${i}.webp?v=1.240`, location.href).href;
++  const result = await page.evaluate(async () => {
++    const assert = (condition, message) => {
++      if (!condition) throw new Error(message);
++    };
++
++    const width = 1280;
++    const height = 720;
++    const version = '?v=1.241';
++    const seasons = [0, 1, 2, 3];
++
++    const loadImage = async url => {
++      const image = new Image();
++      image.src = url;
++      await image.decode();
++      return image;
++    };
++
++    const backgrounds = await Promise.all(
++      seasons.map(async season => {
++        const image = await loadImage(
++          `assets/shared/backgrounds/campus-h-${season}.webp${version}`
++        );
++        assert(
++          image.naturalWidth === 1920 && image.naturalHeight === 1080,
++          `底图季节${season}尺寸错误：${image.naturalWidth}x${image.naturalHeight}`
++        );
+         return image;
+-      });
++      })
++    );
++    const clouds = await Promise.all(
++      seasons.map(season =>
++        loadImage(`assets/shared/backgrounds/cloud-h-${season}.webp${version}`)
++      )
++    );
++
++    const canvas = document.createElement('canvas');
++    canvas.width = width;
++    canvas.height = height;
++    const ctx = canvas.getContext('2d', { willReadFrequently: true });
++    assert(ctx, '无法创建测试 canvas');
+ 
+-      while (images.some(image => !image.complete || !image.naturalWidth)) {
+-        if (Date.now() > deadline) throw new Error('Timed out loading lake backgrounds');
+-        await new Promise(resolve => requestAnimationFrame(resolve));
++    const referenceCanvas = document.createElement('canvas');
++    referenceCanvas.width = width;
++    referenceCanvas.height = height;
++    const referenceCtx = referenceCanvas.getContext('2d', {
++      willReadFrequently: true
++    });
++    assert(referenceCtx, '无法创建参考 canvas');
++
++    const cloudPosition = (season, now) => {
++      const time = now / 1000;
++      let y = 177 + 2.8 * Math.sin(time * 1.55);
++      if (season === 3) {
++        y +=
++          1.1 *
++          Math.max(0, Math.sin(time * 3)) ** 4 *
++          Math.sin(time * 50);
+       }
+-      await Promise.all(images.map(image => image.decode()));
+-
+-      const canvas = document.createElement('canvas');
+-      canvas.width = 1280;
+-      canvas.height = 720;
+-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+-      const expected = images.map(image => {
+-        const source = document.createElement('canvas');
+-        source.width = 1280;
+-        source.height = 720;
+-        const sourceCtx = source.getContext('2d', { willReadFrequently: true });
+-        sourceCtx.drawImage(image, 0, 0, 1280, 720);
+-        return sourceCtx.getImageData(0, 0, 1280, 720).data;
+-      });
+-
+-      const points = [];
+-      for (let y = 0; y < 720; y += 12) {
+-        for (let x = 0; x < 1280; x += 12) points.push([x, y]);
++      return y;
++    };
++
++    const drawReference = (season, now, withCloud = true) => {
++      referenceCtx.clearRect(0, 0, width, height);
++      referenceCtx.drawImage(backgrounds[season], 0, 0, width, height);
++      if (withCloud) {
++        const cloud = clouds[season];
++        const cloudHeight = cloud.naturalHeight * (194 / cloud.naturalWidth);
++        referenceCtx.drawImage(
++          cloud,
++          154 - 194 / 2,
++          cloudPosition(season, now) - cloudHeight / 2,
++          194,
++          cloudHeight
++        );
+       }
+-      const flags = points.filter(([x, y]) => y < 136 && (x < 230 || x >= 1050));
+-      const pixelError = (actual, reference, selected) => {
+-        let error = 0;
+-        let count = 0;
+-        for (const [x, y] of selected) {
+-          const offset = (y * 1280 + x) * 4;
+-          for (let c = 0; c < 3; c++) {
+-            error += Math.abs(actual[offset + c] - reference[offset + c]);
+-            count++;
++      return referenceCtx.getImageData(0, 0, width, height).data;
++    };
++
++    const actualPixels = () => ctx.getImageData(0, 0, width, height).data;
++
++    const checkRegion = (actual, expected, label, bounds, tolerance = 12) => {
++      const [x0, y0, x1, y1] = bounds;
++      let samples = 0;
++      let differenceSum = 0;
++      for (let y = y0; y < y1; y += 7) {
++        for (let x = x0; x < x1; x += 7) {
++          const i = (y * width + x) * 4;
++          for (let channel = 0; channel < 3; channel++) {
++            const difference = Math.abs(actual[i + channel] - expected[i + channel]);
++            assert(
++              difference <= tolerance,
++              `${label}像素不匹配，坐标(${x},${y})通道${channel}，差值${difference}`
++            );
++            differenceSum += difference;
++            samples++;
+           }
+         }
+-        return error / count;
+-      };
+-
+-      const snapshots = [];
+-      const runs = [
+-        { rounds: 48, frames: [2, 3, 4, 5, 6, 7, 0] },
+-        { rounds: 24, frames: [0, 1, 2] },
+-        { rounds: 12, frames: [0] }
+-      ];
+-
+-      for (const run of runs) {
+-        QuizLake.reset();
+-        QuizLake.prepare(run.rounds);
+-
+-        const drawUntilFrame = async (round, ms, frame) => {
+-          while (true) {
+-            const ready = QuizLake.draw(ctx, round, ms);
+-            if (ready !== false) {
+-              const actual = ctx.getImageData(0, 0, 1280, 720).data;
+-              if (pixelError(actual, expected[frame], points) < 2) return actual;
++      }
++      assert(
++        samples > 0 && differenceSum / samples < 2,
++        `${label}整体像素偏差过大`
++      );
++    };
++
++    const checkSeason = (actual, season, now, label, bounds) => {
++      checkRegion(
++        actual,
++        drawReference(season, now, false),
++        label,
++        bounds,
++        12
++      );
++    };
++
++    const checkCloud = (actual, season, now, label) => {
++      const [x0, y0, x1, y1] = [48, 71, 260, 283];
++      const expected = drawReference(season, now, true);
++      checkRegion(actual, expected, `${label}云合成`, [x0, y0, x1, y1], 18);
++
++      const background = drawReference(season, now, false);
++      let difference = 0;
++      let samples = 0;
++      for (let y = y0; y < y1; y += 4) {
++        for (let x = x0; x < x1; x += 4) {
++          const i = (y * width + x) * 4;
++          difference +=
++            Math.abs(actual[i] - background[i]) +
++            Math.abs(actual[i + 1] - background[i + 1]) +
++            Math.abs(actual[i + 2] - background[i + 2]);
++          samples++;
++        }
++      }
++      assert(difference > samples * 2, `${label}没有检测到云`);
++    };
++
++    const waitForReady = async (round, now, season) => {
++      const expectedBackground = drawReference(season, now, false);
++      const expectedCloud = drawReference(season, now, true);
++      for (let attempt = 0; attempt < 120; attempt++) {
++        ctx.clearRect(0, 0, width, height);
++        QuizLake.draw(ctx, round, now);
++        const actual = actualPixels();
++        let backgroundVisible = 0;
++        let cloudVisible = 0;
++
++        for (let y = 300; y < height && backgroundVisible < 20; y += 35) {
++          for (let x = 280; x < width && backgroundVisible < 20; x += 35) {
++            const i = (y * width + x) * 4;
++            const j = (y * width + x) * 4;
++            if (
++              Math.abs(actual[i] - expectedBackground[j]) < 8 &&
++              Math.abs(actual[i + 1] - expectedBackground[j + 1]) < 8 &&
++              Math.abs(actual[i + 2] - expectedBackground[j + 2]) < 8
++            ) {
++              backgroundVisible++;
+             }
+-            if (Date.now() > deadline) throw new Error(`Timed out rendering lake-${frame}.webp`);
+-            await new Promise(resolve => requestAnimationFrame(resolve));
+           }
+-        };
+-
+-        let initial = await drawUntilFrame(0, 0, run.frames[0]);
+-        snapshots.push({ frame: run.frames[0], flags: pixelError(initial, expected[0], flags) });
+-
+-        for (let step = 2; step < run.frames.length; step += 2) {
+-          const round = step * 6;
+-          QuizLake.intro(round, 1000);
+-          for (const [ms, frameIndex] of [
+-            [1000, step - 2],
+-            [2050, step - 1],
+-            [2850, step]
+-          ]) {
+-            const frame = run.frames[frameIndex];
+-            const actual = await drawUntilFrame(round, ms, frame);
+-            snapshots.push({ frame, flags: pixelError(actual, expected[0], flags) });
++        }
++
++        for (let y = 80; y < 275 && cloudVisible < 12; y += 19) {
++          for (let x = 60; x < 250 && cloudVisible < 12; x += 19) {
++            const i = (y * width + x) * 4;
++            const delta =
++              Math.abs(actual[i] - expectedCloud[i]) +
++              Math.abs(actual[i + 1] - expectedCloud[i + 1]) +
++              Math.abs(actual[i + 2] - expectedCloud[i + 2]);
++            if (delta <= 24 && Math.abs(expectedCloud[i] - expectedBackground[i]) + Math.abs(expectedCloud[i + 2] - expectedBackground[i + 2]) > 18) cloudVisible++;
+           }
+         }
++
++        if (backgroundVisible >= 20 && cloudVisible >= 12) return;
++        await new Promise(resolve => setTimeout(resolve, 50));
+       }
++      throw new Error(`题号${round + 1} 时刻${now}：底图或云加载超时`);
++    };
+ 
+-      return {
+-        dimensions: images.map(image => [image.naturalWidth, image.naturalHeight]),
+-        snapshots
+-      };
+-    });
++    const runGame = async sequence => {
++      QuizLake.reset();
++      QuizLake.prepare(sequence.length);
+ 
+-    result.dimensions.forEach((size, frame) => {
+-      assert.deepEqual(size, [1920, 1080], `lake-${frame}.webp must be 1920x1080`);
+-    });
+-    for (const snapshot of result.snapshots) {
+-      assert.ok(
+-        snapshot.flags < 4,
+-        `lake-${snapshot.frame}.webp campus pennant sky mismatch: corner mean RGB error ${snapshot.flags}`
+-      );
++      const firstSeason = sequence[0];
++      await waitForReady(0, 0, firstSeason);
++      let actual = actualPixels();
++      checkSeason(actual, firstSeason, 0, '题号1 时刻0 开场底图', [280, 45, width, height]);
++      checkCloud(actual, firstSeason, 0, '题号1 时刻0 开场');
++
++      for (let index = 1; index < sequence.length; index++) {
++        const oldSeason = sequence[index - 1];
++        const newSeason = sequence[index];
++        if (oldSeason === newSeason) continue;
++
++        const round = index;
++        QuizLake.intro(round, 1000);
++        await waitForReady(round, 4000, newSeason);
++
++        for (const now of [1000, 1880, 2525, 4000]) {
++          ctx.clearRect(0, 0, width, height);
++          QuizLake.draw(ctx, round, now);
++          actual = actualPixels();
++          const label = `题号${round + 1} 时刻${now}`;
++
++          if (now === 1000) {
++            checkSeason(actual, oldSeason, now, `${label}全景`, [280, 45, width, height]);
++            checkCloud(actual, oldSeason, now, label);
++          } else if (now === 1880) {
++            const cloudReference = drawReference(oldSeason, now, false);
++            let difference = 0;
++            for (let y = 71; y < 283; y += 5) {
++              for (let x = 48; x < 260; x += 5) {
++                const i = (y * width + x) * 4;
++                difference +=
++                  Math.abs(actual[i] - cloudReference[i]) +
++                  Math.abs(actual[i + 1] - cloudReference[i + 1]) +
++                  Math.abs(actual[i + 2] - cloudReference[i + 2]);
++              }
++            }
++            assert(difference > 500, `${label}云区域应与单纯底图不同`);
++          } else if (now === 2525) {
++            checkSeason(actual, newSeason, now, label + ' 左侧新景', [0, 291, 190, height]);
++            checkSeason(actual, oldSeason, now, label + ' 右侧旧景', [1090, 291, width, height]);
++          } else {
++            checkSeason(actual, newSeason, now, `${label}全景`, [280, 45, width, height]);
++            checkCloud(actual, newSeason, now, label);
++          }
++        }
++      }
++    };
++
++    try {
++      await runGame(Array.from({ length: 48 }, (_, index) => [1, 2, 3, 0][Math.floor(index / 12)]));
++      await runGame(Array.from({ length: 24 }, (_, index) => [0, 1][Math.floor(index / 12)]));
++      await runGame(Array.from({ length: 12 }, () => 0));
++      return { ok: true };
++    } finally {
++      QuizLake.reset();
+     }
+-  } finally {
+-    await page.evaluate(() => {
+-      if (typeof QuizLake !== 'undefined') QuizLake.reset();
+-    });
++  });
++
++  if (!result || result.ok !== true) {
++    throw new Error('QuizLake canvas 测试未通过');
+   }
+ };
+diff --git "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-lake.test.cjs" "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-lake.test.cjs"
+index 55f292d050b59b04f131c99bdbf3dd90d2455d5d..54660755a662c94f915d770873b5bdf37831c0c7 100644
+--- "a/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-lake.test.cjs"
++++ "b/06_\346\265\213\350\257\225/\351\252\214\346\224\266\350\204\232\346\234\254/quiz-lake.test.cjs"
+@@ -86,38 +86,38 @@ test('reset, preparation, and season levels use zero-based 12-question cycles',
+     assert.equal(lake.level(count - 1), count === 12 ? 0 : 1);
+     const {ctx, drawn} = makeContext();
+     lake.draw(ctx, 0, 0);
+-    assert.ok(drawn.at(-1).endsWith('lake-0.webp'));
++    assert.ok(drawn.at(-1).endsWith('campus-h-0.webp'));
+   }
+ });
+ 
+-test('draw uses one of the lake backgrounds and intro changes scene after 1850ms', () => {
++test('draw uses one of the lake backgrounds and intro changes scene after 2650ms', () => {
+   const { lake } = loadLake();
+   lake.reset();
+   lake.prepare(48);
+ 
+   const { ctx, drawn } = makeContext();
+   lake.draw(ctx, 0, 0);
+-  assert.ok(drawn.at(-1).endsWith('lake-2.webp'));
++  assert.ok(drawn.at(-1).endsWith('campus-h-1.webp'));
+   assert.ok(
+-    drawn.some((src) => /lake-[0-7]\.webp$/.test(src)),
++    drawn.some((src) => /campus-h-[0-3]\.webp$/.test(src)),
+     'draw should paint a lake background'
+   );
+   assert.ok(
+-    drawn.every((src) => typeof src === 'string' && /lake-[0-7]\.webp$/.test(src)),
+-    'background paths should end in lake-0.webp through lake-7.webp'
++    drawn.every((src) => typeof src === 'string' && /campus-h-[0-3]\.webp$/.test(src)),
++    'background paths should end in campus-h-0.webp through campus-h-3.webp'
+   );
+ 
+   drawn.length = 0;
+   lake.intro(12, 1000);
+-  lake.draw(ctx, 12, 2849);
++  lake.draw(ctx, 12, 3649);
+   const beforeEnd = drawn.slice();
+   drawn.length = 0;
+-  lake.draw(ctx, 12, 2850);
++  lake.draw(ctx, 12, 3650);
+   const afterEnd = drawn.slice();
+ 
+   assert.ok(beforeEnd.length > 0, 'intro should still draw during its transition');
+   assert.ok(afterEnd.length > 0, 'draw should paint after the transition ends');
+-  assert.notDeepEqual(afterEnd, beforeEnd, 'the scene should have changed at 1850ms');
++  assert.notDeepEqual(afterEnd, beforeEnd, 'the scene should have changed at 2650ms');
+ });
+ 
+ test('seasonal reveal launches the expected flights; ordinary reveals keep flying', () => {
+@@ -151,21 +151,21 @@ test('seasonal reveal launches the expected flights; ordinary reveals keep flyin
+   assert.ok(flights.length > 0, 'ordinary question changes should not stop flight');
+ });
+ 
+-test('each transition passes through its own intermediate image and resets to spring', () => {
++test('each transition draws the old and new landscapes and resets to spring', () => {
+   const {lake, flights}=loadLake();
+   const {ctx,drawn}=makeContext();
+   lake.prepare(48);
+   for(const n of [12,24,36]){
+     lake.intro(n,0);
+     drawn.length=0;
+-    lake.draw(ctx,n,1050);
+-    assert.ok(drawn.some(path=>path.endsWith('lake-'+(n/6+1)+'.webp')));
+-    lake.draw(ctx,n,1850);
+-    assert.ok(drawn.at(-1).endsWith('lake-'+((n/6+2)%8)+'.webp'));
++    lake.draw(ctx,n,1525);
++    assert.deepEqual(drawn.map(src=>src.split('/').pop()), [n/12, (n/12+1)%4].map(i=>'campus-h-'+i+'.webp'));
++    lake.draw(ctx,n,2650);
++    assert.ok(drawn.at(-1).endsWith('campus-h-'+((n/12+1)%4)+'.webp'));
+   }
+   lake.reveal(37,2000);
+   lake.reset();
+   lake.draw(ctx,0,2100);
+-  assert.ok(drawn.at(-1).endsWith('lake-0.webp'));
++  assert.ok(drawn.at(-1).endsWith('campus-h-0.webp'));
+   assert.equal(flights.length,0);
+ });

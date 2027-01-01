@@ -86,38 +86,38 @@ test('reset, preparation, and season levels use zero-based 12-question cycles', 
     assert.equal(lake.level(count - 1), count === 12 ? 0 : 1);
     const {ctx, drawn} = makeContext();
     lake.draw(ctx, 0, 0);
-    assert.ok(drawn.at(-1).endsWith('lake-0.webp'));
+    assert.ok(drawn.at(-1).endsWith('campus-h-0.webp'));
   }
 });
 
-test('draw uses one of the lake backgrounds and intro changes scene after 1850ms', () => {
+test('draw uses one of the lake backgrounds and intro changes scene after 2650ms', () => {
   const { lake } = loadLake();
   lake.reset();
   lake.prepare(48);
 
   const { ctx, drawn } = makeContext();
   lake.draw(ctx, 0, 0);
-  assert.ok(drawn.at(-1).endsWith('lake-2.webp'));
+  assert.ok(drawn.at(-1).endsWith('campus-h-1.webp'));
   assert.ok(
-    drawn.some((src) => /lake-[0-7]\.webp$/.test(src)),
+    drawn.some((src) => /campus-h-[0-3]\.webp$/.test(src)),
     'draw should paint a lake background'
   );
   assert.ok(
-    drawn.every((src) => typeof src === 'string' && /lake-[0-7]\.webp$/.test(src)),
-    'background paths should end in lake-0.webp through lake-7.webp'
+    drawn.every((src) => typeof src === 'string' && /campus-h-[0-3]\.webp$/.test(src)),
+    'background paths should end in campus-h-0.webp through campus-h-3.webp'
   );
 
   drawn.length = 0;
   lake.intro(12, 1000);
-  lake.draw(ctx, 12, 2849);
+  lake.draw(ctx, 12, 3649);
   const beforeEnd = drawn.slice();
   drawn.length = 0;
-  lake.draw(ctx, 12, 2850);
+  lake.draw(ctx, 12, 3650);
   const afterEnd = drawn.slice();
 
   assert.ok(beforeEnd.length > 0, 'intro should still draw during its transition');
   assert.ok(afterEnd.length > 0, 'draw should paint after the transition ends');
-  assert.notDeepEqual(afterEnd, beforeEnd, 'the scene should have changed at 1850ms');
+  assert.notDeepEqual(afterEnd, beforeEnd, 'the scene should have changed at 2650ms');
 });
 
 test('seasonal reveal launches the expected flights; ordinary reveals keep flying', () => {
@@ -151,21 +151,21 @@ test('seasonal reveal launches the expected flights; ordinary reveals keep flyin
   assert.ok(flights.length > 0, 'ordinary question changes should not stop flight');
 });
 
-test('each transition passes through its own intermediate image and resets to spring', () => {
+test('each transition draws the old and new landscapes and resets to spring', () => {
   const {lake, flights}=loadLake();
   const {ctx,drawn}=makeContext();
   lake.prepare(48);
   for(const n of [12,24,36]){
     lake.intro(n,0);
     drawn.length=0;
-    lake.draw(ctx,n,1050);
-    assert.ok(drawn.some(path=>path.endsWith('lake-'+(n/6+1)+'.webp')));
-    lake.draw(ctx,n,1850);
-    assert.ok(drawn.at(-1).endsWith('lake-'+((n/6+2)%8)+'.webp'));
+    lake.draw(ctx,n,1525);
+    assert.deepEqual(drawn.map(src=>src.split('/').pop()), [n/12, (n/12+1)%4].map(i=>'campus-h-'+i+'.webp'));
+    lake.draw(ctx,n,2650);
+    assert.ok(drawn.at(-1).endsWith('campus-h-'+((n/12+1)%4)+'.webp'));
   }
   lake.reveal(37,2000);
   lake.reset();
   lake.draw(ctx,0,2100);
-  assert.ok(drawn.at(-1).endsWith('lake-0.webp'));
+  assert.ok(drawn.at(-1).endsWith('campus-h-0.webp'));
   assert.equal(flights.length,0);
 });

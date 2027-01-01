@@ -1775,7 +1775,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.240',         // 知识抢答校园湖畔四季
+  VERSION: '1.241',         // 知识抢答闹闹云四季
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2915,7 +2915,7 @@ const Lobby = {
   prepareArena() {
     // 保留准备画面，预取期间不抢焦点、不开始对局。
     const frame=document.createElement('iframe');
-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.240';
+    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.241';
     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
     frame.tabIndex=-1;
     this.screen.appendChild(frame);
@@ -3360,7 +3360,7 @@ const Wonder = (() => {
 const QuizLake = (() => {
   "use strict";
 
-  const BASE = "assets/shared/backgrounds/lake-";
+  const BASE = "assets/shared/backgrounds/";
   const SEASONS = 4;
   const images = Array.from({ length: SEASONS * 2 }, () => null);
   const pending = new Set();
@@ -3371,7 +3371,7 @@ const QuizLake = (() => {
   let target = 0;
   let startedAt = 0;
   let initialized = false;
-  let previous = null;
+  let previous = 0;
 
   let flock = null;
 
@@ -3408,8 +3408,10 @@ const QuizLake = (() => {
     return (offset + Math.floor(Math.max(0, Number(round) || 0) / 12)) % SEASONS;
   }
 
-  function middleIndex() {
-    return (target * 2 + images.length - 1) % images.length;
+  // First four slots are campus landscapes, last four are transparent clouds.
+  function loadSeason(season) {
+    load(season);
+    load(season + SEASONS);
   }
 
   function load(index) {
@@ -3423,29 +3425,31 @@ const QuizLake = (() => {
     image.onerror = () => {
       pending.delete(index);
     };
-    image.src = `${BASE}${index}.webp?v=1.240`;
+    const name = index < SEASONS ? 'campus-h-' : 'cloud-h-';
+    image.src = `${BASE}${name}${index % SEASONS}.webp?v=1.241`;
   }
 
   function prepare(rounds) {
     const count = Math.max(1, Number(rounds) || 1);
     offset = count === 48 ? 1 : 0;
     target = offset;
-    const max = Math.min(images.length - 2, 2 * Math.floor((count - 1) / 12));
-    for (let i = 0; i <= max; i++) load((offset * 2 + i) % images.length);
+    previous = target;
+    for (let i = 0; i < Math.min(SEASONS, Math.ceil(count / 12)); i++) {
+      loadSeason((offset + i) % SEASONS);
+    }
   }
 
   function intro(round, now) {
     const next = level(round);
     if (!initialized || next !== target) {
-      previous = images[target * 2] || previous;
+      previous = target;
       target = next;
       startedAt = Number(now) || 0;
       initialized = true;
       flock = null;
 
     }
-    load(target * 2);
-    load(middleIndex());
+    loadSeason(target);
   }
 
   function reveal(round, now) {
@@ -3461,54 +3465,166 @@ const QuizLake = (() => {
     };
   }
 
-  function paint(ctx, image) {
-    if (!image || !image.complete || !image.naturalWidth) return false;
-    ctx.drawImage(image, 0, 0, 1280, 720);
-    return true;
+  function paintSeasons(ctx, oldImage, newImage, oldCloud, newCloud, oldSeason, newSeason, elapsed, now, reduce) {
+    const width = 1280;
+    const height = 720;
+    const start = 400;
+    const end = 2650;
+    const transitionWidth = 840;
+
+    function smooth(t) {
+      t = Math.max(0, Math.min(1, t));
+      return t * t * (3 - 2 * t);
+    }
+
+    function drawFull(image) {
+      if (image) ctx.drawImage(image, 0, 0, width, height);
+    }
+
+    const fallbackImage = newImage || oldImage;
+    if (!fallbackImage) return;
+
+    if (!oldImage || reduce || elapsed >= end) {
+      drawFull(fallbackImage);
+    } else if (!newImage || elapsed < start) {
+      drawFull(oldImage);
+    } else if (typeof document === "undefined") {
+      drawFull(oldImage);
+      drawFull(newImage);
+    } else {
+      const cache = paintSeasons._cache || (paintSeasons._cache = {});
+      if (!cache.canvas) {
+        cache.canvas = typeof OffscreenCanvas !== "undefined"
+          ? new OffscreenCanvas(width, height)
+          : document.createElement("canvas");
+      }
+
+      const layer = cache.canvas;
+      if (layer.width !== width) layer.width = width;
+      if (layer.height !== height) layer.height = height;
+
+      const layerCtx = layer.getContext("2d");
+      if (layerCtx) {
+        layerCtx.save();
+        try {
+          layerCtx.clearRect(0, 0, width, height);
+          layerCtx.globalCompositeOperation = "source-over";
+          layerCtx.globalAlpha = 1;
+          layerCtx.filter = "none";
+          layerCtx.drawImage(newImage, 0, 0, width, height);
+
+          const progress = smooth((elapsed - start) / (end - start));
+          const center = -420 + 2120 * progress;
+          const left = center - transitionWidth / 2;
+          const gradient = layerCtx.createLinearGradient(left, 0, left + transitionWidth, 0);
+          gradient.addColorStop(0, "rgba(255,255,255,1)");
+          gradient.addColorStop(1, "rgba(255,255,255,0)");
+
+          layerCtx.globalCompositeOperation = "destination-in";
+          layerCtx.fillStyle = gradient;
+          layerCtx.fillRect(0, 0, width, height);
+        } finally {
+          layerCtx.restore();
+        }
+
+        ctx.save();
+        try {
+          ctx.drawImage(oldImage, 0, 0, width, height);
+          ctx.drawImage(layer, 0, 0, width, height);
+        } finally {
+          ctx.restore();
+        }
+      } else {
+        drawFull(oldImage);
+        drawFull(newImage);
+      }
+    }
+
+    if (typeof document === "undefined") return;
+
+    const cloudFrom = oldCloud || newCloud;
+    const cloudTo = newCloud || oldCloud;
+    if (!cloudFrom && !cloudTo) return;
+
+    const p = elapsed / 1000;
+    const u = (p - 0.08) / 1.60;
+    const blend = smooth((u - 0.10) / 0.80);
+    const veil = Math.sin(Math.PI * blend) ** 2;
+    const lift = reduce
+      ? 0
+      : smooth(p / 1.08) * (1 - smooth((p - 1.72) / 1.28));
+    const time = now / 1000;
+    const winter = (oldSeason === 3 ? 1 - blend : 0) + (newSeason === 3 ? blend : 0);
+    const tremor = winter * Math.pow(Math.max(0, Math.sin(time * 3)), 4) * Math.sin(time * 50);
+    const y = reduce ? 177 : 177 + 2.8 * Math.sin(time * 1.55) - 6 * lift + 1.1 * tremor;
+
+    if (reduce || elapsed >= 3000 || elapsed <= 0) {
+      const cloud = reduce || elapsed >= 3000 ? cloudTo : cloudFrom;
+      const h = 194 * cloud.naturalHeight / cloud.naturalWidth;
+      ctx.drawImage(cloud, 57, y - h / 2, 194, h);
+      return;
+    }
+
+    const cache = paintSeasons._cloudCache || (paintSeasons._cloudCache = {});
+    if (!cache.canvas) {
+      cache.canvas = typeof OffscreenCanvas !== "undefined"
+        ? new OffscreenCanvas(320, 220)
+        : document.createElement("canvas");
+    }
+
+    const puff = cache.canvas;
+    if (puff.width !== 320) puff.width = 320;
+    if (puff.height !== 220) puff.height = 220;
+    const g = puff.getContext("2d");
+    if (!g) return;
+
+    g.save();
+    try {
+      g.clearRect(0, 0, 320, 220);
+      g.globalCompositeOperation = "lighter";
+      g.globalAlpha = 1;
+
+      for (const [cloud, alpha] of [[cloudFrom, 1 - blend], [cloudTo, blend]]) {
+        if (!cloud || alpha <= 0) continue;
+        const w = 194 * (1 + 0.10 * lift);
+        const h = w * cloud.height / cloud.width;
+        g.globalAlpha = alpha;
+        g.drawImage(cloud, 160 - w / 2, 110 - h / 2, w, h);
+      }
+
+      g.globalAlpha = 1;
+      g.globalCompositeOperation = "source-atop";
+      const light = g.createRadialGradient(160, 126, 8, 160, 126, 82);
+      light.addColorStop(0, "rgba(255,250,238," + (0.77 * veil) + ")");
+      light.addColorStop(1, "rgba(255,250,238,0)");
+      g.fillStyle = light;
+      g.fillRect(0, 0, 320, 220);
+    } finally {
+      g.restore();
+    }
+
+    ctx.save();
+    try {
+      if (!reduce && veil > 0.005) ctx.filter = "blur(" + (veil * 1.65) + "px)";
+      ctx.drawImage(puff, -6, y - 110);
+    } finally {
+      ctx.restore();
+    }
   }
 
   function draw(ctx, round, now) {
-    const destination = images[target * 2];
-    let painted = false;
-
-    if (destination && destination.complete && destination.naturalWidth) {
-      const elapsed = (Number(now) || 0) - startedAt;
-      if (!initialized || reducedMotion || elapsed >= 1850) {
-        painted = paint(ctx, destination);
-        if (painted) previous = destination;
-      } else if (elapsed < 250) {
-        painted = paint(ctx, previous) || paint(ctx, destination);
-      } else {
-        const p = Math.max(0, Math.min(1, (elapsed - 250) / 1600));
-        const eased = p * p * (3 - 2 * p);
-        const middle = images[middleIndex()];
-        const hasMiddle = middle && middle.complete && middle.naturalWidth;
-        const base = previous && previous.complete && previous.naturalWidth
-          ? previous : destination;
-        painted = paint(ctx, base);
-        ctx.save();
-        if (hasMiddle) {
-          ctx.globalAlpha = Math.min(1, eased * 2);
-          paint(ctx, middle);
-          ctx.globalAlpha = Math.max(0, eased * 2 - 1);
-          paint(ctx, destination);
-        } else {
-          ctx.globalAlpha = eased;
-          paint(ctx, destination);
-        }
-        ctx.restore();
-        painted = true;
-      }
-    } else {
-      painted = paint(ctx, previous);
-    }
-
-    if (painted && !reducedMotion && flock) {
+    const destination = images[target];
+    const base = images[previous];
+    if (!destination && !base) return false;
+    const elapsed = initialized ? Math.max(0, now - startedAt) : 3000;
+    paintSeasons(ctx, base, destination, images[previous + SEASONS],
+      images[target + SEASONS], previous, target, elapsed, now, reducedMotion);
+    if (!reducedMotion && flock) {
       const p = ((Number(now) || 0) - flock.startedAt) / 6000;
       if (p >= 0 && p <= 1) flight(ctx, p, flock.dir, flock.count);
       else if (p > 1) flock = null;
     }
-    return painted;
+    return true;
   }
 
   function reset() {
@@ -3517,7 +3633,7 @@ const QuizLake = (() => {
     target = 0;
     startedAt = 0;
     initialized = false;
-    previous = null;
+    previous = 0;
 
   }
 
@@ -4494,7 +4610,7 @@ const Game = {
     }
 
     // ---- 关卡轮 ----
-    const dur = isLevel ? CFG.LEVEL_INTRO_MS : CFG.OPENING_INTRO_MS;
+    const dur = isLevel ? (this.gameMode === QUIZ_MODE ? 3000 : CFG.LEVEL_INTRO_MS) : CFG.OPENING_INTRO_MS;
     const seasonal = this.gameMode === QUIZ_MODE;
     const sc = seasonal ? [
       {name:'万物复春',desc:'春燕归来，湖岸又绿了'},
