@@ -4,6 +4,7 @@
 
 | 版本 | 北京时间 | 图册数量 | 较上次 | 发布提交摘要 |
 |---|---|---:|---:|---|
+| [v1.247](https://github.com/NYQ3316/wittybird/commit/d0a4c62a09e89a351b458e46f60b1f1c847f59ea) | 2027-01-02 20:25 | 2174 | +0 | Web v1.247 直飞校门缩至600毫秒，到达时展示当前年级完成标题 |
 | [v1.246](https://github.com/NYQ3316/wittybird/commit/580549513ed379b4b2098c9ec4438b2462e528a2) | 2027-01-02 20:14 | 2174 | +0 | Web v1.246 年级达标后直接飞向校门，与伙伴空中集合 |
 | [v1.245](https://github.com/NYQ3316/wittybird/commit/78111f0134db14b1761736407376097dd1ad327a) | 2027-01-02 17:43 | 2174 | +0 | Web v1.245 统一年级钟楼塔身与塔基透视，校正弹簧出口并清理门板残色 |
 | [v1.244](https://github.com/NYQ3316/wittybird/commit/a4dc32d19ade8c0a984bdc159bff1e47f9ceb23f) | 2027-01-02 17:33 | 2174 | +0 | Revert &quot;升学挑战校内升级延长至4.2秒并展示目标年级 v1.245&quot; |
