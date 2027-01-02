@@ -4,6 +4,7 @@
 
 | 版本 | 北京时间 | 图册数量 | 较上次 | 发布提交摘要 |
 |---|---|---:|---:|---|
+| [v1.244](https://github.com/NYQ3316/wittybird/commit/a4dc32d19ade8c0a984bdc159bff1e47f9ceb23f) | 2027-01-02 17:33 | 2174 | +0 | Revert &quot;升学挑战校内升级延长至4.2秒并展示目标年级 v1.245&quot; |
 | [v1.245](https://github.com/NYQ3316/wittybird/commit/af66f5fc3cce6af924a41667c81a548ba22e1bf0) | 2027-01-02 17:26 | 2174 | +0 | 升学挑战校内升级延长至4.2秒并展示目标年级 v1.245 |
 | [v1.244](https://github.com/NYQ3316/wittybird/commit/1ec69dec9f622ca9149d457c63d61508dbce3c49) | 2027-01-02 12:36 | 2174 | +0 | 胜利下落缩短至800毫秒，同步四角色帧率映射和收题时序 v1.244 |
 | [v1.243](https://github.com/NYQ3316/wittybird/commit/38afa1f118e4684f9109ae8981b3a76d0d0b2ed5) | 2027-01-02 11:39 | 2174 | +4 | 知识抢答首次进场接入双动作教学并更新四鸟扑翼素材 v1.243 |
