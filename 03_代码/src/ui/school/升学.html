@@ -270,7 +270,7 @@ let elapsed=0,running=false,lastTime=null;
 function render(){
  const n=step,i=starts.filter(j=>j<=n).length-1,s=schools[i],g=n-starts[i],cross=!g&&i>0;
  const shift=cross?travel[i]-travel[1]:0;
- const skipIntro=cross?2050:0; const duration=(n===1?4200:n===17?3200:cross?8200+shift:2400)-skipIntro;
+ const skipIntro=cross?2050:0; const duration=(n===1?4200:n===17?3200:cross?8200+shift:4200)-skipIntro;
  elapsed=Math.min(duration,elapsed);const t=elapsed+skipIntro;
  endAt=duration;
  const title=node('endTitle'),campus=node('campus'),veil=node('veil');
@@ -291,7 +291,16 @@ function render(){
   floorView(s,3,3,1,1,0);title.textContent='大学毕业';title.style.left='30%';title.style.top='10%';
   title.style.opacity=smooth((t-450)/450);
   Array.from(node('windows').children).forEach((el,j)=>el.setAttribute('opacity',.84*(j===3?1:smooth((t-650-190*j)/400))))
- }else floorView(s,g-1,g,smooth((t-770)/560),1,Math.sin(Math.PI*smooth((t-1200)/520)));
+ }else{
+  // 校内升年级：先展示原楼层，再升层 1 秒，到达后庆祝并留出阅读时间。
+  const move=smooth((t-900)/1000), cheer=Math.sin(Math.PI*smooth((t-1900)/800));
+  floorView(s,g-1,g,move,1,cheer);
+  const enter=smooth((t-900)/400);
+  title.textContent='恭喜升入'+s.levels[g].label+'！';
+  title.style.left=s.id===3?'28%':'50%';
+  title.style.transform='translate(-50%,'+(-24*(1-enter))+'%) scale('+(0.88+0.12*enter+0.06*cheer)+')';
+  title.style.opacity=enter*(1-smooth((t-3950)/250));
+ }
  if(n!==17)title.style.top='8%'
 }
 function setRun(v){running=v;lastTime=null}
