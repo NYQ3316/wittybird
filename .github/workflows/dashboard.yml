@@ -16,7 +16,7 @@ jobs:
   sync:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,9 +47,9 @@ jobs:
           path: source
           persist-credentials: false
           sparse-checkout: |
-            03_代码/src/assets
-            03_代码/src/ui
-            04_配置/游戏配置/question-images
+            .github
+            03_代码/src
+            04_配置
       - uses: actions/checkout@v4
         with:
           ref: cms-trial
@@ -58,7 +58,22 @@ jobs:
             01_需求/策划案
             gallery
             screens
-      - name: 生成并提交首页和美术图册
+            board
+      - name: 核对版本并采集正式页面
+        env:
+          SHA: ${{ steps.live.outputs.sha }}
+          WB_CHANNEL: chrome
+        run: |
+          set -euo pipefail
+          if [[ "$(cat desk/screens/release.txt 2>/dev/null || true)" != "$SHA" ]] || [[ ! -s desk/screens/5.jpg ]]; then
+            npm install --prefix "$RUNNER_TEMP/wb" --ignore-scripts --no-package-lock playwright@1.55.1
+            export NODE_PATH="$RUNNER_TEMP/wb/node_modules"
+            sudo apt-get update -qq
+            sudo apt-get install -y fonts-noto-cjk
+            node .github/wb_screens.cjs https://nyq3316.github.io/wittybird/ desk/screens "$(tr -d '[:space:]' < source/.github/pages-version.txt)"
+            echo "$SHA" > desk/screens/release.txt
+          fi
+      - name: 生成并提交工作台
         env:
           SHA: ${{ steps.live.outputs.sha }}
           DATE_TEXT: ${{ steps.live.outputs.date }}
@@ -68,7 +83,7 @@ jobs:
           .venv/bin/python -m pip install pillow
           .venv/bin/python -I .github/dashboard.py source desk "$SHA" "$DATE_TEXT" "$(git -C source log -1 --format=%s)"
           cd desk
-          git add README.md gallery
+          git add README.md gallery board screens
           if git diff --cached --quiet; then exit 0; fi
           test "$(curl -fsS "https://nyq3316.github.io/wittybird/release-sha.txt?verify=$GITHUB_RUN_ID")" = "$SHA"
           git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "同步正式发布 ${SHA:0:8} 的工作台索引"
