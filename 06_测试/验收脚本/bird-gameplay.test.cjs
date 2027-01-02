@@ -444,7 +444,7 @@ function method(name) {
 function create(audio) {
   let now = 10000; const timers = [];
   const element = {classList:{remove(){}}, querySelector(){return {};}, hidden:true};
-  const context = {performance:{now:()=>now}, QUIZ_MODE:1, Wonder:{impactMs:1000/30,landingMs:correct=>correct?2300:1430}, CFG:{ANSWER_MS:6000,IMPACT_MS:450,BIRD_IMPACT:{success:300,fail:300}}, Sfx:{jump(){},stopTimerLoop(){}}, setTimeout:(fn,ms)=>timers.push({fn,ms}), $:()=>element, GameAssets:{question:()=>''}, BirdSequences:{settleAt:(end,ends)=>Math.max(end+3000,...ends)}};
+  const context = {performance:{now:()=>now}, QUIZ_MODE:1, Wonder:{winDropMs:800,impactMs:1000/30,landingMs:correct=>correct?2300:1430}, CFG:{ANSWER_MS:6000,IMPACT_MS:450,BIRD_IMPACT:{success:300,fail:300}}, Sfx:{jump(){},stopTimerLoop(){}}, setTimeout:(fn,ms)=>timers.push({fn,ms}), $:()=>element, GameAssets:{question:()=>''}, BirdSequences:{settleAt:(end,ends)=>Math.max(end+3000,...ends)}};
   if (audio) context.GameAudio = audio;
   const methods = vm.runInNewContext(`({${method('onJump')},${method('settle')}})`, context);
   const blocks = [true,false,true].map(isCorrect=>({isCorrect,el:{classList:{remove(){}}}}));
@@ -629,7 +629,7 @@ test('正确位全部撞击后提前结束，迟起跳表演与阅读并行',()=
   const h=create(),g=h.game; g.onJump(0,10000); g.onJump(2,11000);
   assert.equal(h.timers[0].ms,300); assert.equal(h.timers[1].ms,300);
   h.setNow(11300); h.timers[0].fn(); assert.equal(g.state,'DROP'); h.timers[1].fn();
-  assert.equal(g.state,'SETTLE'); assert.equal(g.fallAt,14300); assert.equal(g.fallEnd,15300);
+  assert.equal(g.state,'SETTLE'); assert.equal(g.fallAt,14300); assert.equal(g.fallEnd,15100);
 });
 test('知识抢答正确位置全部撞击后等待，新的作答重置，重复输入无效',()=>{
   const h=create(),g=h.game; g.gameMode=1;g.dropStart=10000;
@@ -823,7 +823,7 @@ test('选科开场与循环首尾保持同一间距，运动不回跳',()=>{
 test('角色按独立坐标与时间完成起跳和下落',()=>{
   const frames=[], draws=[];
   const real=vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/bird-sequences.js'),'utf8')+';BirdSequences');
-  const context={QUIZ_MODE:1,BirdSequences:{...real,frame:(...args)=>{frames.push(args);return {};}},ctx:{drawImage:(...args)=>draws.push(args)}};
+  const context={QUIZ_MODE:1,Wonder:{winDropMs:800},BirdSequences:{...real,frame:(...args)=>{frames.push(args);return {};}},ctx:{drawImage:(...args)=>draws.push(args)}};
   const draw=vm.runInNewContext(`({${method('drawAnimal')}}).drawAnimal`,context);
   const game={state:'DROP',answered:[true],jumpAt:[1000],blocks:[{isCorrect:true}],playerX:()=>640};
   const check=(now,action,bottom,scale)=>{draw.call(game,0,now);const args=draws.pop(),size=162.4*scale;assert.equal(frames.pop()[0],action);assert.ok(Math.abs(args[2]+size-bottom)<1e-7);assert.ok(Math.abs(args[3]-size)<1e-7);};
@@ -834,8 +834,8 @@ test('角色按独立坐标与时间完成起跳和下落',()=>{
     const peak=ok?345.96:540.5, from=real.fallOrigin(0,ok,peak), to=real.grounded(0,down);
     verify(1000,up,real.grounded(0,up));verify(1500,up,peak);verify(2500,up,peak);
     game.state='SETTLE';game.fallAt=3000;verify(3000,down,from);
-    verify(3250,down,from+(to-from)*(ok?real.successFallProgress(0,250):250/430));
-    verify(3880,down,to);if(ok)verify(4000,'idle',real.grounded(0,'idle'));
+    verify(3250,down,from+(to-from)*(ok?real.successFallProgress(0,312.5):250/430));
+    verify(ok?3799:3880,down,to);if(ok)verify(3800,'idle',real.grounded(0,'idle'));
   }
 });
 
@@ -886,53 +886,53 @@ test('PAGE-07 / PAGE-09 四角色答对下落匹配素材接地帧，30/60Hz 均
   const birds=vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/bird-sequences.js'),'utf8')+';BirdSequences',{Image,setTimeout,clearTimeout});
   await birds.load();
   const api=vm.runInNewContext(block+';Wonder',{ $:()=>({getContext:()=>({})}),CFG:{W:1280,H:720},BirdSequences:birds });
-  const fall=2800-api.impactMs-1000;
+  const fall=1800-api.impactMs;
   const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} ≠ ${b}`);
   const team=vm.runInNewContext('const window={};'+source.slice(source.indexOf('window.teamBirdPose='),source.indexOf('/* 成绩卡按玩家 ID'))+';window.teamBirdPose',{BirdSequences:birds,Wonder:api});
   for(const [i,[release,contact]] of [[2,20],[3,11],[1,13],[2,11]].entries()){
-    const hold=release*1000/24, land=contact*1000/24;
+    const hold=release*800/24, land=contact*800/24;
     const pose=ms=>api.birdPose(414,api.impactMs,fall+ms,true,i);
     const frameAt=ms=>{
       const {action,elapsed}=pose(ms);
       return path.basename(birds.frame(action,elapsed,action==='idle',i).url);
     };
-    // 每个 24fps 帧区间取中点，覆盖滞空、位移及接地后继续收势。
+    // 原片 24 帧按 1.25 倍速播放，每个帧区间取中点，覆盖滞空、位移及接地后继续收势。
     for(let n=0;n<24;n++){
-      const ms=(n+.5)*1000/24;
+      const ms=(n+.5)*800/24;
       assert.equal(pose(ms).action,'success-down');
       assert.equal(frameAt(ms),`frame_${String(n).padStart(4,'0')}.png`);
     }
     assert.equal(frameAt(0),'frame_0000.png');
     assert.equal(frameAt(land+.001),'frame_'+String(contact).padStart(4,'0')+'.png');
     for(const n of [0,release,contact-1,contact,23]){
-      const age=(n+.5)*1000/24;
+      const age=(n+.5)*800/24;
       const a=team(i,'idle',0,fall+age,true);
       const b=api.birdPose(407,0,fall+age,true,i);
       near(a.y+a.size/2,b.bottom*1.5);
       assert.equal(a.action,'success-down');
       if(n>=contact)near(a.dx,0);
     }
-    assert.equal(frameAt(999.999),'frame_0023.png');
-    assert.equal(frameAt(1000),'frame_0000.png');
+    assert.equal(frameAt(799.999),'frame_0023.png');
+    assert.equal(frameAt(800),'frame_0000.png');
     const start=pose(0).bottom, end=birds.grounded(i,'success-down');
     assert.ok(start<end);
     for(const ms of [0,hold,(hold+land)/2,land-.001]){
       const p=pose(ms), t=Math.max(0,(ms-hold)/(land-hold));
       assert.equal(p.action,'success-down');
-      near(p.elapsed,ms);
+      near(p.elapsed,ms*1.25);
       near(p.bottom,start+(end-start)*t*t*(2.5-1.5*t));
     }
-    for(const ms of [land,land+1,999.999]){
+    for(const ms of [land,land+1,799.999]){
       const p=pose(ms);
       assert.equal(p.action,'success-down');
       near(p.bottom,end);
     }
-    assert.equal(pose(1000).action,'idle');
-    near(pose(1000).elapsed,0);
+    assert.equal(pose(800).action,'idle');
+    near(pose(800).elapsed,0);
     for(const hz of [30,60]){
       const tick=1000/hz;
       const samples=Array.from({length:hz+2},(_,n)=>n*1000/hz);
-      for(const [target,check] of [[hold,p=>p.bottom>start+1e-7],[land,p=>p.bottom>=end-1e-7],[1000,p=>p.action==='idle']]){
+      for(const [target,check] of [[hold,p=>p.bottom>start+1e-7],[land,p=>p.bottom>=end-1e-7],[800,p=>p.action==='idle']]){
         const first=samples.find(ms=>check(pose(ms)));
         assert.ok(first>=target-1e-7 && first<=target+tick+1e-7,`角色${i+1} ${hz}Hz 节点 ${target}ms 实际 ${first}ms`);
       }
@@ -944,7 +944,7 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
   const canvas={getContext:()=>({clearRect(){}})};
   const sequences=vm.runInNewContext(fs.readFileSync(path.resolve(__dirname,'../../03_代码/src/ui/bird-sequences.js'),'utf8')+';BirdSequences');
   const api=vm.runInNewContext(block+';Wonder',{ $:()=>canvas, CFG:{W:1280,H:720},BirdSequences:sequences,Math,Map,WeakMap });
-  const impact=api.impactMs,hold=1000-impact,fall=2800-impact-1000;
+  const impact=api.impactMs,hold=1000-impact,fall=1800-impact;
   const before=api.birdPose(414,impact/2,null,false),beforeOther=api.birdPose(414,impact/2,null,true);
   assert.equal(JSON.stringify(before),JSON.stringify(beforeOther));
   // 起跳首帧和落地末帧的可见脚底与待机一致；碰箱前后头壳仍贴箱底。
@@ -966,12 +966,13 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
         near(first.bottom-[4,4,4,5][i]*unit(down),616);
       }
       let previous=first.bottom;
-      for(let age=0;age<1000;age+=10){
+      for(let age=0;age<(ok?800:1000);age+=10){
         const pose=api.birdPose(414,impact,at+age,ok,i);
         assert.ok(pose.bottom>=previous-1e-7 && pose.bottom<=sequences.grounded(i,down)+1e-7);
         previous=pose.bottom;
       }
-      const last=api.birdPose(414,impact,at+999,ok,i), idle=api.birdPose(414,impact,at+1000,ok,i);
+      const duration=ok?800:1000;
+      const last=api.birdPose(414,impact,at+duration-1,ok,i), idle=api.birdPose(414,impact,at+duration,ok,i);
       near(last.bottom-(ok?1:[4,4,4,5][i])*unit(down),ok?661.6:616);
       assert.equal(idle.action,ok?'idle':'sad-idle');
       near(idle.bottom-(ok?[9,2,3,2]:[9,3,2,2])[i]*unit(idle.action),661.6);
@@ -983,16 +984,17 @@ test('角色轨迹命中前不泄露对错，按个人时钟落地',()=>{
   assert.equal(api.birdPose(414,impact,hold+1000,false).action,'sad-idle');
   assert.equal(api.landingMs(false),2000);
   assert.equal(api.birdPose(414,impact,fall-1,true).action,'success-up');
-  assert.equal(api.birdPose(414,impact,fall+999,true).action,'success-down');
-  assert.equal(api.birdPose(414,impact,fall+1000,true).action,'idle');
+  assert.equal(api.birdPose(414,impact,fall+799,true).action,'success-down');
+  assert.equal(api.birdPose(414,impact,fall+800,true).action,'idle');
+  assert.equal(api.landingMs(true),2600);
   const box={cx:300,cy:350,w:160,h:100},release={side:1,angle:.1,ramp:100,halfLane:120};
   assert.equal(api.missedPose(box,hold,release).y,350);
   const pose=api.missedPose(box,hold+215,release);assert.ok(pose.y>350);assert.ok(pose.angle>0);assert.ok(api.missedPose(box,hold+855,release).alpha<1e-12);
 });
 
 test('统一下落按已作答角色中最长动作等待',()=>{
-  // 已答角色等待完整 12 帧，无人作答不等待下落。
-  for (const [answered, expected] of [[[true,false,false],1000],[[false,true,false],1000],[[true,true,false],1000],[[false,false,false],0]]) {
+  // 正确 800ms，错误 1000ms，混合取最长，无人作答不等待下落。
+  for (const [answered, expected] of [[[true,false,false],800],[[false,true,false],1000],[[true,true,false],1000],[[false,false,false],0]]) {
     const h=create(),g=h.game; g.answered=answered; g.settle();
     assert.equal(g.fallEnd-g.fallAt,expected);
   }
@@ -1000,7 +1002,7 @@ test('统一下落按已作答角色中最长动作等待',()=>{
 
 test('无人起跳时不等待下落，有迟起跳则等待表演',()=>{
   const h=create(),g=h.game; g.settle(); assert.equal(g.fallAt,13000); assert.equal(g.fallEnd,13000);
-  const h2=create(),g2=h2.game; g2.answered[0]=true; g2.jumpAt[0]=12000; h2.setNow(10500); g2.settle(); assert.equal(g2.fallAt,13500); assert.equal(g2.fallEnd,14500);
+  const h2=create(),g2=h2.game; g2.answered[0]=true; g2.jumpAt[0]=12000; h2.setNow(10500); g2.settle(); assert.equal(g2.fallAt,13500); assert.equal(g2.fallEnd,14300);
   // 迟到的失败动作在结果阅读结束后仍需播满 1000ms。
   const h3=create(),g3=h3.game; g3.answered[1]=true; g3.jumpAt[1]=12900; g3.settle(); assert.equal(g3.fallAt,13400); assert.equal(g3.fallEnd,14400);
 });

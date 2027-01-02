@@ -1778,7 +1778,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.243',         // 知识抢答双动作引导
+  VERSION: '1.244',         // 胜利下落提速
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2918,7 +2918,7 @@ const Lobby = {
   prepareArena() {
     // 保留准备画面，预取期间不抢焦点、不开始对局。
     const frame=document.createElement('iframe');
-    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.241';
+    frame.title='组队竞答'; frame.src='./ui/team-competition.html?v=1.244';
     frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden;z-index:100';
     frame.tabIndex=-1;
     this.screen.appendChild(frame);
@@ -3079,7 +3079,7 @@ const Wonder = (() => {
   const answers = $('wonderAnswers'), marks = $('wonderMarks');
   const images = {}, effects = new Map(), mounted = new WeakMap();
   // 仅知识抢答采用试玩确认的撞箱与落地时序。
-  const IMPACT=1000/30, MISS_HOLD=1000-IMPACT, MISS_DROP=430, WIN_RISE=200, WIN_DROP=1000, WIN_AIR=2800, WIN_FALL=WIN_AIR-IMPACT-WIN_DROP;
+  const IMPACT=1000/30, MISS_HOLD=1000-IMPACT, MISS_DROP=430, WIN_RISE=200, WIN_DROP=800, WIN_FALL=1800-IMPACT, WIN_AIR=1800+WIN_DROP;
   const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
   const smooth = t => t*t*(3-2*t);
   const tracks = [
@@ -3318,9 +3318,10 @@ const Wonder = (() => {
       const p=clamp(hitAge/WIN_RISE);
       return {action:'success-up',elapsed:300+hitAge,top:contact+(peak-contact)*(1-(1-p)*(1-p))};
     }
-    if(age+1e-7>=WIN_DROP){
+    const duration=correct?WIN_DROP:1000;
+    if(age+1e-7>=duration){
       const action=correct?'idle':'sad-idle';
-      return {action,elapsed:Math.max(0,age-WIN_DROP),bottom:ground(action)};
+      return {action,elapsed:Math.max(0,age-duration),bottom:ground(action)};
     }
     // 失败素材自带下落，脚底落在组件上沿；播完才切回待机地线。
     if(!correct){
@@ -3330,8 +3331,10 @@ const Wonder = (() => {
     }
     const action='success-down';
     const start=eyeLine+BirdSequences.eyeLift(i,action);
-    const p=quizDropProgress(i,age);
-    return {action,elapsed:age,bottom:start+(ground(action)-start)*p,dx:BirdSequences.fallShift(i,true)*(1-p)};
+    // 只加速胜利下落段，位移和素材共用原片时间。
+    const elapsed=age*1000/WIN_DROP;
+    const p=quizDropProgress(i,elapsed);
+    return {action,elapsed,bottom:start+(ground(action)-start)*p,dx:BirdSequences.fallShift(i,true)*(1-p)};
   }
   function displayBird(game,i,now) {
     const el=game.blocks[i]?.el;if(!el||!game.answered[i])return null;
@@ -3354,7 +3357,7 @@ const Wonder = (() => {
     if(!e||e.b!==game.blocks[idx])return 0;
     return e.at+(e.correct?wind[idx%wind.length].life:MISS_HOLD+MISS_DROP+425);
   }
-  return {load,size,reveal,format,start,clear,render,displayBird,drawBird,birdPose,headToBottom,missedPose,paperPose,feedbackEnd,impactMs:IMPACT,landingMs:correct=>correct?WIN_AIR:2000};
+  return {load,size,reveal,format,start,clear,render,displayBird,drawBird,birdPose,headToBottom,missedPose,paperPose,feedbackEnd,impactMs:IMPACT,winFallMs:WIN_FALL,winDropMs:WIN_DROP,landingMs:correct=>correct?WIN_AIR:2000};
 })();
 
 /* ============================================================
@@ -5045,13 +5048,13 @@ const Game = {
     // 结果阅读与每位玩家独立动作并行；未作答不参与等待。
     if (this.gameMode === QUIZ_MODE) {
       const landings = this.jumpAt.flatMap((at, i) => this.answered[i]
-        ? [at + Wonder.landingMs(this.blocks[i].isCorrect) + (this.blocks[i].isCorrect ? Page07Streak.extraHold(i, 2800-1000/30-1000) : 0)] : []);
+        ? [at + Wonder.landingMs(this.blocks[i].isCorrect) + (this.blocks[i].isCorrect ? Page07Streak.extraHold(i, Wonder.winFallMs) : 0)] : []);
       this.fallAt = null;
       this.fallEnd = Math.max(this.phaseStart + 3000, ...landings);
     } else {
       const jumpEnds = this.jumpAt.flatMap((at, i) => this.answered[i] ? [at + 500] : []);
       this.fallAt = BirdSequences.settleAt(this.phaseStart, jumpEnds);
-      this.fallEnd = this.fallAt + (this.answered.some(Boolean) ? 1000 : 0);
+      this.fallEnd = this.fallAt + Math.max(0,...this.answered.map((yes,i)=>yes ? (this.blocks[i].isCorrect ? Wonder.winDropMs : 1000) : 0));
     }
     Sfx.stopTimerLoop();   // 作答窗口结束 → 停走时声
     // 即使抢答发生在出现延迟前，也要让所有答案可见，再统一揭示结果。
@@ -5602,7 +5605,7 @@ const Game = {
         if (this.round !== round || this.state !== 'SETTLE') return;
         const pending = this.answered.some((answered, i) => answered &&
           (!this.blocks[i].impactDone || this.gameNow() < Math.max(Wonder.feedbackEnd(this, i), Page07Streak.endAt(i),
-            this.jumpAt[i] + Wonder.landingMs(this.blocks[i].isCorrect) + (this.blocks[i].isCorrect ? Page07Streak.extraHold(i, 2800-1000/30-1000) : 0))));
+            this.jumpAt[i] + Wonder.landingMs(this.blocks[i].isCorrect) + (this.blocks[i].isCorrect ? Page07Streak.extraHold(i, Wonder.winFallMs) : 0))));
         // 兜底最多再等 5 秒，素材异常时不把整局卡在挂签上。
         if (pending && waited < 100) { waited++; this.gameTimeout(waitImpact, 50); return; }
         startClose();
@@ -5798,13 +5801,13 @@ const Game = {
         bottom = start + (peak - start) * Math.min(1, jumping / riseTime);
         if (this.state === 'SETTLE' && this.fallAt != null && now >= this.fallAt) {
           action = correct ? 'success-down' : 'fail-down';
-          elapsed = now - this.fallAt;
+          elapsed = (now - this.fallAt) * (correct ? 1000 / Wonder.winDropMs : 1);
           const fallStart = BirdSequences.fallOrigin(i,correct,peak);
           const end = BirdSequences.grounded(i,action,line);
           const p = correct ? BirdSequences.successFallProgress(i, elapsed) : Math.min(1,elapsed/430);
           bottom = fallStart + (end - fallStart) * p;
           dx = BirdSequences.fallShift(i,correct)*(1-p);
-          if (correct && elapsed >= 1000) { action = 'idle'; elapsed -= 1000; bottom = BirdSequences.grounded(i,action,line); }
+          if (correct && elapsed >= 1000) { action = 'idle'; elapsed = now - this.fallAt - Wonder.winDropMs; bottom = BirdSequences.grounded(i,action,line); }
         }
       }
       const image = BirdSequences.frame(action, elapsed, action === 'idle' || action === 'sad-idle', i);
@@ -5897,6 +5900,7 @@ const Game = {
 };
 
 // 组队使用同一套动作、帧时钟和脚底标定；只转换为 1920 舞台坐标。
+window.teamLandingMs=Wonder.landingMs;
 window.teamBirdPose=(i,action,elapsed,hitAge,correct,line=661.6)=>{
   const p=hitAge==null ? {action,elapsed,bottom:BirdSequences.grounded(i,action,line)}
     : Wonder.birdPose(610.5/1.5,hitAge+Wonder.impactMs,hitAge,correct,i,0,line);

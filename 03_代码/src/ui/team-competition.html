@@ -669,7 +669,7 @@ const closeAt=()=>r?.endAt??readMs;
 const DROP23={mark:360,fall:1000-1000/30,hit:1000-1000/30+430};
 function revealSpan(){
  const end=closeAt(),tokens=chargeVisual([0,0],r.options,r.inputs,end,end,true).tokens;
- const finish=r.inputs.map((at,i)=>at===null?0:at+IMPACT_MS+(r.options[i].correct?2800-IMPACT_MS:2000-IMPACT_MS)-end);
+ const finish=r.inputs.map((at,i)=>at===null?0:at+(window.parent.teamLandingMs?.(r.options[i].correct) ?? (r.options[i].correct?2600:2000))-end);
  return Math.max(spans.reveal,result?.damage?.some(d=>d.drop)?DROP23.hit+650:0,...finish,...tokens.map(p=>p.arrive-end+230));
 }
 const wrongAt=i=>r?.inputs[i]!=null&&r.options[i]&&!r.options[i].correct&&answerAge(i)>=0;
