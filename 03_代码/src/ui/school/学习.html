@@ -294,15 +294,20 @@ const gateEase = v => {
 };
 const gateMix = (a, b, t) => a + (b - a) * t;
 
+// 延续最后一次撞箱的成功序列，坐标包含 #bird 的 5px 贴地校正。
+function airPose(){
+ return parent.reviewBirds.pose(role,'idle',1580,1250,true)
+}
 function gateMotion(t, right) {
-  const startX = right ? 1240 : 680;
-  const player = { x: startX, y: 930, h: 232 };
-
-  const u = clamp01((t - 1100) / 600);
-  const p = u*u*(3-2*u);
-  player.x = gateMix(startX, 1636, p);
-  player.y = gateMix(930, 962, p) - (right ? 106 : 154)*4*p*(1-p);
-  player.h = gateMix(232, 158, p);
+  const pose=airPose()
+  const startX=(right?1240:680)+pose.dx
+  const u=clamp01((t-1100)/600)
+  const p=u*u*(3-2*u)
+  const player={
+    x:gateMix(startX,1636,p),
+    y:gateMix(pose.y+5,705,p)-24*4*p*(1-p),
+    h:gateMix(pose.size,pose.size*.86,p)
+  }
 
   const starts = [
     { x: 1691, y: 1030, h: 64 },
@@ -343,7 +348,10 @@ function welcome(c){
   actor(wc,A['joy'+((role+i)%4+1)],x,y,h)
  }
 }
-function drawCompletion(ctx, t, grade) {
+function drawIntroTitle(ctx,t){
+  drawCompletion(ctx,t+1500,Journey.session.grade,'开始')
+}
+function drawCompletion(ctx, t, grade, suffix='完成') {
   if (t < 1700 || t >= 3100 || !Number.isInteger(grade) || grade < 1 || grade > 16) return;
 
   const labels = [
@@ -354,7 +362,7 @@ function drawCompletion(ctx, t, grade) {
   ];
 
   let cache = drawCompletion._cache;
-  if (!cache || cache.grade !== grade || cache.width !== ctx.canvas.width || cache.height !== ctx.canvas.height) {
+  if (!cache || cache.suffix !== suffix || cache.grade !== grade || cache.width !== ctx.canvas.width || cache.height !== ctx.canvas.height) {
     const canvas = typeof OffscreenCanvas !== "undefined"
       ? new OffscreenCanvas(ctx.canvas.width, ctx.canvas.height)
       : ctx.canvas.ownerDocument.createElement("canvas");
@@ -364,12 +372,12 @@ function drawCompletion(ctx, t, grade) {
     const cacheCtx = canvas.getContext("2d");
     cacheCtx.save();
     cacheCtx.globalAlpha = 1;
-    paintCompletion(cacheCtx, labels[grade - 1] + "完成");
+    paintCompletion(cacheCtx, labels[grade - 1] + suffix);
     cacheCtx.restore();
 
     cache = drawCompletion._cache = {
       canvas,
-      grade,
+      suffix, grade,
       width: ctx.canvas.width,
       height: ctx.canvas.height
     };
@@ -435,9 +443,9 @@ function journey(c){
  const {x,y,h}=gateMotion(c,s.side)[0]
  const tilt = .15*Math.sin(Math.PI*clamp01((c-1100)/600))
  rc.save()
- rc.translate(x,y-h/2)
+ rc.translate(x,y)
  rc.rotate(tilt)
- actor(rc,A[(c<1100?'front':'joy')+(role+1)],0,h/2,h)
+ rc.drawImage(airPose().image,-h/2,-h/2,h,h)
  rc.restore()
  drawCompletion(rc,c,Journey.session.grade)
  if(c>=3150&&result.hidden)finish(true)
@@ -490,8 +498,12 @@ function paint(t){
   wc.beginPath();wc.moveTo(1664,1074);wc.lineTo(1664,970+drop);wc.lineTo(1681,970+drop);wc.quadraticCurveTo(1738,933+drop,1795,970+drop);wc.lineTo(1812,970+drop);wc.lineTo(1812,1074);wc.closePath();wc.clip();wc.drawImage(A.wait,0,42,148,125,1664,952+drop,148,125)
   wc.restore()
  }
- if(intro<3200)sprite((role?A["front"+(role+1)]:A.side),960,930-24*Math.sin(Math.PI*clamp((intro-540)/490)),232)
- rc.clearRect(0,0,1920,1080);if(intro<3200)introRail(rc,A,initial,intro);else drawRail(rc,A,old,kind,t-stamp);if(c>=0)journey(c)
+ if(intro<3200){
+  const pose=parent.reviewBirds.pose(role,'idle',0,null,false)
+  const hop=24*Math.sin(Math.PI*clamp((intro-540)/490))
+  wc.drawImage(pose.image,960+pose.dx-pose.size/2,pose.y+5-pose.size/2-hop,pose.size,pose.size)
+ }
+ rc.clearRect(0,0,1920,1080);if(intro<3200)introRail(rc,A,initial,intro);else drawRail(rc,A,old,kind,t-stamp);if(intro<3200)drawIntroTitle(rc,intro);if(c>=0)journey(c)
 }
 function tick(){
  if(SchoolPause.paused())return requestAnimationFrame(tick)

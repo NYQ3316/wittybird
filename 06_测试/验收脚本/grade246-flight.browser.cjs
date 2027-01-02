@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 
 module.exports = async function (page, f) {
+  await checkAirIntro(f);
   await checkCompletion(f);
   const result = await f.evaluate(() => {
     const motion = window.gateMotion;
@@ -48,7 +49,7 @@ module.exports = async function (page, f) {
           const actors = motion(t, right);
           const checks = actors.slice(0,1).map(({ x, y, h }) => {
             const cx = Math.round(x);
-            const cy = Math.round(y - h / 2);
+            const cy = Math.round(y);
             const left = Math.max(0, cx - 18);
             const top = Math.max(0, cy - 18);
             const width = Math.min(canvas.width - left, 37);
@@ -80,14 +81,15 @@ module.exports = async function (page, f) {
       return frame.actors[0];
     };
 
-    const startX = right ? 1240 : 680;
+    const startX = at(0).x;
+    assert.ok(Math.abs(startX-(right?1240:680))<30);
     assert.equal(at(0).x, startX, `initial x for side=${right}`);
     assert.equal(at(1100).x, startX, `launch x for side=${right}`);
-    assert.equal(at(1100).y, 930, `launch y for side=${right}`);
-    assert.equal(at(1100).h, 232, `launch height for side=${right}`);
+    assert.equal(at(1100).y, at(0).y, `launch y for side=${right}`);
+    assert.equal(at(1100).h, at(0).h, `launch height for side=${right}`);
     assert.equal(at(1700).x, 1636, `arrival x for side=${right}`);
-    assert.equal(at(1700).y, 962, `arrival y for side=${right}`);
-    assert.equal(at(1700).h, 158, `arrival height for side=${right}`);
+    assert.equal(at(1700).y, 705, `arrival y for side=${right}`);
+    assert.equal(at(1700).h, at(0).h*.86, `arrival height for side=${right}`);
 
     let previousX = at(0).x;
     for (const frame of frames) {
@@ -102,7 +104,7 @@ module.exports = async function (page, f) {
     const peakIndex = flight.reduce((best, frame, index) =>
       frame.actors[0].y < flight[best].actors[0].y ? index : best, 0);
     const peakY = flight[peakIndex].actors[0].y;
-    assert.ok(930 - peakY > 70, `rise exceeds 70px for side=${right}`);
+    assert.ok(peakY <= at(0).y, `flight stays high for side=${right}`);
     for (let i = 1; i <= peakIndex; i++) {
       assert.ok(flight[i].actors[0].y <= flight[i - 1].actors[0].y,
         `vertical ascent is monotonic for side=${right}`);
@@ -170,4 +172,150 @@ async function checkCompletion(f) {
   });
   assert.deepEqual(result.states, [false, true, false]);
   assert.deepEqual(result.titlesByGrade,['一年级完成','四年级完成','初一完成','高一完成','大四完成']);
+}
+
+async function checkAirIntro(f) {
+  const samples = await f.evaluate(() => {
+    const times = [0, 1000, 1100, 1250, 1400, 1550, 1700, 2100];
+    const results = [];
+
+    const savedPixels = rc.getImageData(0, 0, 1920, 1080);
+    const savedSide = s.side;
+
+    function clear() {
+      rc.clearRect(0, 0, 1920, 1080);
+    }
+
+    function boundsFor(side, t) {
+      s.side = side;
+      clear();
+      journey(t);
+
+      const pixels = rc.getImageData(0, 0, 1920, 1080).data;
+      let minX = 1920;
+      let maxX = -1;
+      let minY = 1080;
+      let maxY = -1;
+
+      for (let y = 420; y < 1080; y++) {
+        for (let x = t >= 1700 ? 1500 : 0; x < 1920; x++) {
+          const alpha = pixels[(y * 1920 + x) * 4 + 3];
+          if (alpha > 100) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      if (maxX < 0) return null;
+      return {
+        left: minX,
+        right: maxX,
+        top: minY,
+        bottom: maxY,
+        centerX: (minX + maxX) / 2,
+        centerY: (minY + maxY) / 2,
+        height: maxY - minY + 1
+      };
+    }
+
+    function titlePixelCount(t) {
+      clear();
+      drawIntroTitle(rc, t);
+      const pixels = rc.getImageData(0, 0, 1920, 1080).data;
+      let count = 0;
+      for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i] > 8) count++;
+      }
+      return count;
+    }
+
+    try {
+      for (const side of [0, 1]) {
+        const frames = times.map(t => boundsFor(side, t));
+        results.push({ side, frames });
+      }
+
+      const titles = {
+        atZero: titlePixelCount(0),
+        at900: titlePixelCount(900),
+        at3000: titlePixelCount(3000)
+      };
+
+      return { results, titles };
+    } finally {
+      s.side = savedSide;
+      rc.putImageData(savedPixels, 0, 0);
+    }
+  });
+
+  const times = [0, 1000, 1100, 1250, 1400, 1550, 1700, 2100];
+
+  for (const { side, frames } of samples.results) {
+    assert.equal(
+      frames.length,
+      times.length,
+      `side ${side}: expected a measurement for every journey time`
+    );
+    assert.ok(
+      frames.every(Boolean),
+      `side ${side}: no opaque character pixels found in the requested bounds`
+    );
+
+    const start = frames[0];
+    assert.ok(
+      start.centerY < 700,
+      `side ${side}: starting character center should be above y=700, got ${start.centerY}`
+    );
+    assert.ok(
+      frames[1].centerY < 700 && frames[2].centerY < 700,
+      `side ${side}: character should remain airborne through 1100ms`
+    );
+    assert.ok(
+      Math.abs(frames[1].centerY - start.centerY) <= 4 &&
+        Math.abs(frames[2].centerY - start.centerY) <= 4,
+      `side ${side}: airborne character moved vertically before flight began`
+    );
+
+    for (const frame of frames) {
+      assert.ok(
+        frame.bottom < 900,
+        `side ${side}: character's feet reached y=${frame.bottom}, expected below 900`
+      );
+      assert.ok(
+        frame.height <= start.height * 1.12,
+        `side ${side}: character height ${frame.height} exceeds 1.12x starting height ${start.height}`
+      );
+    }
+
+    for (let i = 1; i < frames.length; i++) {
+      assert.ok(
+        frames[i].centerX + 4 >= frames[i - 1].centerX,
+        `side ${side}: character moved backward between ${times[i - 1]}ms and ${times[i]}ms`
+      );
+    }
+
+    const end = frames[frames.length - 1];
+    assert.ok(
+      Math.abs(end.centerX - 1636) < 40,
+      `side ${side}: final character center x=${end.centerX}, expected within 40px of 1636`
+    );
+  }
+
+  assert.equal(
+    samples.titles.atZero,
+    0,
+    `intro title should be absent at 0ms (found ${samples.titles.atZero} opaque pixels)`
+  );
+  assert.ok(
+    samples.titles.at900 > 0,
+    "intro title should be visible at 900ms"
+  );
+  assert.equal(
+    samples.titles.at3000,
+    0,
+    `intro title should be absent at 3000ms (found ${samples.titles.at3000} opaque pixels)`
+  );
 }
