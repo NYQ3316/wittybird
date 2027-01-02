@@ -16,13 +16,14 @@ function drawSlots(ctx,A){
  ctx.restore()
 }
 function drawSpring(ctx, A, width) {
-  const x = 142;
+  const x = 162; // Spring emerges from the tower side.
   const y = 983;
   const sourceWidth = 176;
   const height = 44;
   const endWidth = 9;
 
-  const targetWidth = Math.max(92, Math.min(176, Math.round(width)));
+  const plateX = 142 + Math.max(92, Math.min(176, Math.round(width)));
+  const targetWidth = plateX - x;
   const middleWidth = targetWidth - endWidth * 2;
 
   ctx.save();
@@ -50,7 +51,6 @@ function drawSpring(ctx, A, width) {
     height
   );
 
-  const plateX = x + targetWidth;
   ctx.drawImage(A.plate, plateX, y, 44, height);
   ctx.restore();
 
