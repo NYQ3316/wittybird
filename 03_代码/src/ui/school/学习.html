@@ -298,21 +298,11 @@ function gateMotion(t, right) {
   const startX = right ? 1240 : 680;
   const player = { x: startX, y: 930, h: 232 };
 
-  if (t > 1100 && t < 2100) {
-    const u=(t-1100)/1000;const p=u*u*(3-2*u)+u*u*(u-1)*(190/(1390-startX));
-    player.x = gateMix(startX, 1390, p);
-    player.y = 930 - 16 * Math.sin(3*Math.PI*p)**2;
-    player.h = gateMix(232, 180, p) ;
-  } else if (t >= 2100 && t < 2850) {
-    const u=(t-2100)/750;const p=u*u*(3-2*u)+u*(1-u)*(1-u)*142.5/246;
-    player.x = gateMix(1390, 1636, p);
-    player.y = gateMix(930, 962, p) - 45 * Math.sin(Math.PI * p)**2;
-    player.h = gateMix(180, 158, p) ;
-  } else if (t >= 2850) {
-    player.x = 1636;
-    player.y = 962;
-    player.h = 158;
-  }
+  const u = clamp01((t - 1100) / 1100);
+  const p = u*u*(3-2*u);
+  player.x = gateMix(startX, 1636, p);
+  player.y = gateMix(930, 962, p) - (right ? 106 : 154)*4*p*(1-p);
+  player.h = gateMix(232, 158, p);
 
   const starts = [
     { x: 1691, y: 1030, h: 64 },
@@ -324,13 +314,13 @@ function gateMotion(t, right) {
     { x: 1793, y: 1020, h: 115 },
     { x: 1871, y: 1045, h: 102 }
   ];
-  const delays = [1800, 1920, 2040];
+  const delays = [1580, 1690, 1800];
 
   const partners = starts.map((start, i) => {
-    const p = gateEase((t - delays[i]) / (2850 - delays[i]));
-    const bounce = t < delays[i] || t >= 2850
+    const p = gateEase((t - delays[i]) / (2400 - delays[i]));
+    const bounce = t < delays[i] || t >= 2400
       ? 0
-      : Math.sin(Math.PI * clamp01((t - delays[i]) / (2850 - delays[i])));
+      : Math.sin(Math.PI * clamp01((t - delays[i]) / (2400 - delays[i])));
     return {
       x: gateMix(start.x, ends[i].x, p),
       y: gateMix(start.y, ends[i].y, p) - (i === 1 ? 12 : 16) * bounce,
@@ -350,14 +340,18 @@ function welcome(c){
  const group=gateMotion(c,s.side)
  for(let i=1;i<=3;i++){
   const {x,y,h}=group[i]
-  actor(wc,A['joy'+((role+i)%4+1)],x,1030+36*gateEase((c-1800)/1050),h,1030+36*gateEase((c-1800)/1050)-y)
+  actor(wc,A['joy'+((role+i)%4+1)],x,y,h)
  }
 }
 function journey(c){
  const {x,y,h}=gateMotion(c,s.side)[0]
- const ground=930+135*gateEase((c-2100)/750)
- actor(rc,c<1100?A['front'+(role+1)]:c<2160?(role?A["front"+(role+1)]:A.side):A['joy'+(role+1)],x,ground,h,ground-y)
- if(c>=4300&&result.hidden)finish(true)
+ const tilt = .15*Math.sin(Math.PI*clamp01((c-1100)/1100))
+ rc.save()
+ rc.translate(x,y-h/2)
+ rc.rotate(tilt)
+ actor(rc,A[(c<1100?'front':'joy')+(role+1)],0,h/2,h)
+ rc.restore()
+ if(c>=3850&&result.hidden)finish(true)
 }
 const gateLabel = SchoolRules.after(Journey.session.grade) === 'exam'
   ? '毕业考'
