@@ -13,7 +13,7 @@ const RunWings = (() => {
    return loading ||= Promise.all(names.map(name=>{
      const image=new Image();
      imgs.push(image);
-     image.src='assets/shared/ui/question/run/'+name+'.png';
+     image.src='assets/shared/ui/question/run/'+name+'.png?v=1.243';
      return image.decode();
    })).then(()=>{ready=true}).catch(()=>console.warn('跑赢时间图层加载失败'));
  }
@@ -93,7 +93,7 @@ function stamp(i,x,y,h,sx=1){let im=imgs[i],w=h*im.width/im.height*sx;ctx.drawIm
  });
  ctx.restore()
 }
- return {draw,clear,load};
+ return {draw,clear,load, guideImages:()=>[imgs[1],...imgs.slice(3,6)]};
 })();
 
 // The adapter binds device identities to opaque match IDs. Input timestamps use performance.now().

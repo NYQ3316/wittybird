@@ -500,10 +500,11 @@ body.touch.portrait #rotateHint{display:flex}
 <script src="./ui/team-ready.js?v=1.210"></script>
 <script src="./ui/page-05-ready.js?v=1.185"></script>
 <script src="./ui/run-clock.js?v=1.242"></script>
-<script src="./ui/run-wings.js?v=1.242"></script>
+<script src="./ui/run-wings.js?v=1.243"></script>
 <script src="./ui/game-audio.js?v=1.198"></script>
 <script src="./ui/page06-selection.js?v=shared24"></script>
-<script src="./ui/bird-sequences.js?v=24.1"></script>
+<script src="./ui/bird-sequences.js?v=24.1.243"></script>
+<script src="./ui/entry-guide.js?v=1.243"></script>
 <script src="./ui/page07-streak.js?v=1.190"></script>
 <script src="./assets/shared/audio/questions/voice-index.js?v=1.165"></script>
 <script>
@@ -1777,7 +1778,7 @@ const CFG = {
   BODY_KEYS: ['q','r','u','p'],  // 4 个远距离按键（键盘上排分四区，1-4P 对应 Q/R/U/P）
 
   /* ---------- 1.1 新增：连对加成 / 决胜轮 / 分关 ---------- */
-  VERSION: '1.242',         // 知识抢答跑赢时间
+  VERSION: '1.243',         // 知识抢答双动作引导
   QUESTION_VOICE_TIMEOUT: 8000, // 加载异常时最多等待 8 秒，随后无声出题
   QUESTION_VOICE: true,    // 读题开关：仅配置，不在画面显示
   SHOW_QUESTION_ID: false, // 调试定位题目；关闭后仅显示原题干
@@ -2965,6 +2966,7 @@ const Lobby = {
   tick(now) { if (this.page === 'subjects' && this.selection) this.selection.tick(now); },
   finishSubjects() { if (this.page === 'subjects' && this.selection) { GameAudio.effect('confirm'); this.selection.confirm(); } },
   startQuiz(config) {
+    const replay = this.replay;
     this.selection = null;
     this.page = 'playing';
     this.replay = false;
@@ -2974,7 +2976,7 @@ const Lobby = {
     this.game.selRounds = config.rounds;
     Sfx.init();
     lockLandscape();
-    this.game.start(config.players, QUIZ_MODE, this.screen.querySelector('.p06-stage'));
+    this.game.start(config.players, QUIZ_MODE, this.screen.querySelector('.p06-stage'), replay);
   },
 
   // 局前按键在菜单态消费，避免最后一个准备键或结束选科的空格落入答题阶段。
@@ -3987,7 +3989,7 @@ const Game = {
   },
 
   /* ---------- 开始新的一局 ---------- */
-  async start(P, mode, selectionStage = null) {
+  async start(P, mode, selectionStage = null, replay = false) {
     // 本局模式在加载前固定，避免局前状态变动影响作答规则。
     this.gameMode = mode;
     this.runIds = mode === QUIZ_MODE ? Array.from({length:P},()=>crypto.randomUUID?.() || Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')) : null;
@@ -4002,7 +4004,11 @@ const Game = {
     $('ui').style.visibility = 'hidden';
     if (!selectionStage) $('menu').style.display = 'none';
     $('result').style.display = 'none';
-    try { await Promise.all([BirdSequences.loadOpening(P), loadQuizFont(), loadGameplayBackground(), ...(mode === QUIZ_MODE ? [Wonder.load(), Page07Streak.load(), RunWings.load()] : [])]); }
+    try {
+      const [guide] = await Promise.all([mode === QUIZ_MODE && !replay && EntryGuide.load(),
+        BirdSequences.loadOpening(P), loadQuizFont(), loadGameplayBackground(), ...(mode === QUIZ_MODE ? [Wonder.load(), Page07Streak.load(), RunWings.load()] : [])]);
+      if(this._startId===startId) this.guideDelay = guide ? 9200 : 0;
+    }
     catch (error) {
       if (this._startId === startId) {
         $('ui').style.visibility = '';
@@ -4588,6 +4594,7 @@ const Game = {
       GameAudio.track('entry');
       this.clearIntro();
       this.openingTimeline = BirdSequences.opening(this.P);
+      if(this.guideDelay) this.openingTimeline.revealAt += this.guideDelay;
       this.openingStart = this.gameNow();
       this.state = 'OPENING';
       $('questionBar').style.visibility = 'hidden';
@@ -5328,6 +5335,7 @@ const Game = {
      结算、返回菜单、开局重来时都要调：转场是三个 setTimeout 驱动的，
      不及时清会出现在结算页上压着一张"第 N 关"卡、或者下一局开局带着上一局的暗场。 */
   clearIntro() {
+    if(this.guideDelay) EntryGuide.clear();
     this.clearGameTimer(this._revealTimer);
     this._revealId = (this._revealId || 0) + 1;
     this.clearGameTimer(this._rcTimer);
@@ -5465,7 +5473,8 @@ const Game = {
         const baseBottom = 616 - hopLift + landing + groundLift;
         img.style.transform = `translate(${this.playerX(i) - birdSize / 2}px, ${baseBottom - birdSize}px)`;
       });
-      const u = t - timeline.jumpEnd, bar = ease((u - 200) / 280), info = ease((u - 480) / 220);
+      if(this.guideDelay) EntryGuide.show(t - timeline.jumpEnd);
+      const u = t - timeline.jumpEnd - (this.guideDelay || 0), bar = ease((u - 200) / 280), info = ease((u - 480) / 220);
       $('questionBar').style.visibility = bar > 0 ? '' : 'hidden';
       $('questionBar').style.opacity = String(bar);
       $('questionBar').style.transform = `translateY(${-85 * (2 / 3) * (1 - bar)}px)`;

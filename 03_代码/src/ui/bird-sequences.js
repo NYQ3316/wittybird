@@ -228,5 +228,5 @@ const BirdSequences = (() => {
     const t = Math.max(0, Math.min(1, (elapsed - hold) / (land - hold)));
     return t * t * (2 - t);
   }
-  return {path, urls, fps:FPS, loadReview: i=>loadGroup(1,['idle','sad-idle','success-up','fail-up','success-down','fail-down-quiz'],i), loadJump: count=>loadGroup(count,['success-up']), loadIdle: count=>loadGroup(count,["idle"]), idleStart: i=>path("idle",0,i), load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow, grounded, eyeLift, fallOrigin, fallShift, successFallProgress};
+  return {path, urls, fps:FPS, loadGuide:()=>loadGroup(1,["success-up","success-down"]), loadReview: i=>loadGroup(1,['idle','sad-idle','success-up','fail-up','success-down','fail-down-quiz'],i), loadJump: count=>loadGroup(count,['success-up']), loadIdle: count=>loadGroup(count,["idle"]), idleStart: i=>path("idle",0,i), load, loadOpening, loadPlayers, frame, opening, settleAt, scale, groundLift, footRow, grounded, eyeLift, fallOrigin, fallShift, successFallProgress};
 })();

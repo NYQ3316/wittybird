@@ -761,11 +761,11 @@ test('选科按实际人数补齐且只交接一次',()=>{
 });
 
 test('选科交接等待素材时保留结果画面，失败可返回',async()=>{
-  const start=source.slice(source.indexOf('  async start(P, mode, selectionStage = null) {'),source.indexOf('\n  /* ---------- 建立玩家分数牌',source.indexOf('  async start(P, mode, selectionStage = null) {'))).trim().replace(/,$/,'');
+  const start=source.slice(source.indexOf('  async start(P, mode, selectionStage = null, replay = false) {'),source.indexOf('\n  /* ---------- 建立玩家分数牌',source.indexOf('  async start(P, mode, selectionStage = null, replay = false) {'))).trim().replace(/,$/,'');
   const nodes=Object.fromEntries(['ui','menu','result'].map(id=>[id,{style:{}}]));
   let resolveLoad,rejectLoad,alerts=0;
   const pending=new Promise((resolve,reject)=>{resolveLoad=resolve;rejectLoad=reject;});
-  const context={crypto:require("node:crypto"),RunWings:{load:async()=>{}},Page07Streak:{load:async()=>{}},QUIZ_MODE:1,window:{reviewPlayer:seat=>String(seat+1)},CFG:{ROUND_CHOICES:[12,24,48],ROUNDS:12},QuizLake:{reset(){},prepare(n){assert.equal(n,12)}},$:id=>nodes[id],BirdSequences:{loadOpening:()=>pending,loadPlayers:()=>Promise.resolve()},loadQuizFont:()=>Promise.resolve(),loadGameplayBackground:()=>Promise.resolve(),Wonder:{load:()=>Promise.resolve()},console:{error(){}},alert:()=>alerts++};
+  const context={crypto:require("node:crypto"),EntryGuide:{load:async()=>true},RunWings:{load:async()=>{}},Page07Streak:{load:async()=>{}},QUIZ_MODE:1,window:{reviewPlayer:seat=>String(seat+1)},CFG:{ROUND_CHOICES:[12,24,48],ROUNDS:12},QuizLake:{reset(){},prepare(n){assert.equal(n,12)}},$:id=>nodes[id],BirdSequences:{loadOpening:()=>pending,loadPlayers:()=>Promise.resolve()},loadQuizFont:()=>Promise.resolve(),loadGameplayBackground:()=>Promise.resolve(),Wonder:{load:()=>Promise.resolve()},console:{error(){}},alert:()=>alerts++};
   const run=vm.runInNewContext(`({${start}}).start`,context);
   const game={state:'MENU',toMenu(){this.state='MENU';}};
   const waiting=run.call(game,2,1,{});
