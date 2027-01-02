@@ -1,0 +1,16 @@
+name: 策划案更新后刷新工作台
+on:
+  push:
+    branches: [cms-trial]
+    paths:
+      - '01_需求/策划案/**'
+permissions:
+  actions: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 调用主分支的正式同步流程
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run dashboard.yml --ref main --repo "$GITHUB_REPOSITORY"
