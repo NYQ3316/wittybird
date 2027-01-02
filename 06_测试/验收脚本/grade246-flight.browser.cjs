@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 
 module.exports = async function (page, f) {
+  await checkCompletion(f);
   const result = await f.evaluate(() => {
     const motion = window.gateMotion;
     const journey = window.journey;
@@ -39,7 +40,7 @@ module.exports = async function (page, f) {
         }
 
         const pixelChecks = [];
-        for (const t of [1000, 1650, 2400]) {
+        for (const t of [1000, 1400, 1850]) {
           state.side = right;
           canvasContext.clearRect(0, 0, canvas.width, canvas.height);
           journey(t);
@@ -84,9 +85,9 @@ module.exports = async function (page, f) {
     assert.equal(at(1100).x, startX, `launch x for side=${right}`);
     assert.equal(at(1100).y, 930, `launch y for side=${right}`);
     assert.equal(at(1100).h, 232, `launch height for side=${right}`);
-    assert.equal(at(2200).x, 1636, `arrival x for side=${right}`);
-    assert.equal(at(2200).y, 962, `arrival y for side=${right}`);
-    assert.equal(at(2200).h, 158, `arrival height for side=${right}`);
+    assert.equal(at(1700).x, 1636, `arrival x for side=${right}`);
+    assert.equal(at(1700).y, 962, `arrival y for side=${right}`);
+    assert.equal(at(1700).h, 158, `arrival height for side=${right}`);
 
     let previousX = at(0).x;
     for (const frame of frames) {
@@ -97,7 +98,7 @@ module.exports = async function (page, f) {
       previousX = player.x;
     }
 
-    const flight = frames.filter(({ t }) => t >= 1100 && t <= 2200);
+    const flight = frames.filter(({ t }) => t >= 1100 && t <= 1700);
     const peakIndex = flight.reduce((best, frame, index) =>
       frame.actors[0].y < flight[best].actors[0].y ? index : best, 0);
     const peakY = flight[peakIndex].actors[0].y;
@@ -111,9 +112,9 @@ module.exports = async function (page, f) {
         `vertical descent is monotonic for side=${right}`);
     }
 
-    for (const frame of frames.filter(({ t }) => t >= 2400)) {
-      assert.deepEqual(frame.actors[0], at(2400), `player is stationary at ${frame.t}ms for side=${right}`);
-      assert.deepEqual(frame.actors.slice(1), frames.find(({ t }) => t === 2400).actors.slice(1),
+    for (const frame of frames.filter(({ t }) => t >= 1850)) {
+      assert.deepEqual(frame.actors[0], at(1850), `player is stationary at ${frame.t}ms for side=${right}`);
+      assert.deepEqual(frame.actors.slice(1), frames.find(({ t }) => t === 1850).actors.slice(1),
         `partners are stationary at ${frame.t}ms for side=${right}`);
     }
 
@@ -124,3 +125,49 @@ module.exports = async function (page, f) {
     }
   }
 };
+
+async function checkCompletion(f) {
+  const result = await f.evaluate(() => {
+    const ctx = rc;
+    const canvas = ctx.canvas;
+    const region = { x: 600, y: 230, width: 720, height: 230 };
+
+    function hasInk() {
+      const pixels = ctx.getImageData(
+        region.x,
+        region.y,
+        region.width,
+        region.height
+      ).data;
+
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i + 3] !== 0) return true;
+      }
+      return false;
+    }
+
+    const snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const original = paintCompletion;
+    const states = [], titlesByGrade = [];
+    try {
+      for (const time of [1600, 2100, 3100]) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        journey(time);
+        states.push(hasInk());
+      }
+      paintCompletion = (layer, label) => {
+        titlesByGrade.push(label);
+        original(layer,label);
+      };
+      drawCompletion._cache = null;
+      for (const grade of [1, 4, 7, 10, 16]) drawCompletion(ctx,2100,grade);
+    } finally {
+      paintCompletion = original;
+      drawCompletion._cache = null;
+      ctx.putImageData(snapshot, 0, 0);
+    }
+    return { states, titlesByGrade };
+  });
+  assert.deepEqual(result.states, [false, true, false]);
+  assert.deepEqual(result.titlesByGrade,['一年级完成','四年级完成','初一完成','高一完成','大四完成']);
+}

@@ -298,7 +298,7 @@ function gateMotion(t, right) {
   const startX = right ? 1240 : 680;
   const player = { x: startX, y: 930, h: 232 };
 
-  const u = clamp01((t - 1100) / 1100);
+  const u = clamp01((t - 1100) / 600);
   const p = u*u*(3-2*u);
   player.x = gateMix(startX, 1636, p);
   player.y = gateMix(930, 962, p) - (right ? 106 : 154)*4*p*(1-p);
@@ -314,13 +314,13 @@ function gateMotion(t, right) {
     { x: 1793, y: 1020, h: 115 },
     { x: 1871, y: 1045, h: 102 }
   ];
-  const delays = [1580, 1690, 1800];
+  const delays = [1350, 1430, 1510];
 
   const partners = starts.map((start, i) => {
-    const p = gateEase((t - delays[i]) / (2400 - delays[i]));
-    const bounce = t < delays[i] || t >= 2400
+    const p = gateEase((t - delays[i]) / (1850 - delays[i]));
+    const bounce = t < delays[i] || t >= 1850
       ? 0
-      : Math.sin(Math.PI * clamp01((t - delays[i]) / (2400 - delays[i])));
+      : Math.sin(Math.PI * clamp01((t - delays[i]) / (1850 - delays[i])));
     return {
       x: gateMix(start.x, ends[i].x, p),
       y: gateMix(start.y, ends[i].y, p) - (i === 1 ? 12 : 16) * bounce,
@@ -343,15 +343,104 @@ function welcome(c){
   actor(wc,A['joy'+((role+i)%4+1)],x,y,h)
  }
 }
+function drawCompletion(ctx, t, grade) {
+  if (t < 1700 || t >= 3100 || !Number.isInteger(grade) || grade < 1 || grade > 16) return;
+
+  const labels = [
+    "一年级", "二年级", "三年级", "四年级", "五年级", "六年级",
+    "初一", "初二", "初三",
+    "高一", "高二", "高三",
+    "大一", "大二", "大三", "大四"
+  ];
+
+  let cache = drawCompletion._cache;
+  if (!cache || cache.grade !== grade || cache.width !== ctx.canvas.width || cache.height !== ctx.canvas.height) {
+    const canvas = typeof OffscreenCanvas !== "undefined"
+      ? new OffscreenCanvas(ctx.canvas.width, ctx.canvas.height)
+      : ctx.canvas.ownerDocument.createElement("canvas");
+    canvas.width = ctx.canvas.width;
+    canvas.height = ctx.canvas.height;
+
+    const cacheCtx = canvas.getContext("2d");
+    cacheCtx.save();
+    cacheCtx.globalAlpha = 1;
+    paintCompletion(cacheCtx, labels[grade - 1] + "完成");
+    cacheCtx.restore();
+
+    cache = drawCompletion._cache = {
+      canvas,
+      grade,
+      width: ctx.canvas.width,
+      height: ctx.canvas.height
+    };
+  }
+
+  const enter = Math.max(0, Math.min(1, (t - 1700) / 150));
+  const easedEnter = 1 - Math.pow(1 - enter, 3);
+  const scale = 0.84 + 0.16 * easedEnter;
+  const fadeOut = Math.max(0, Math.min(1, (3100 - t) / 190));
+
+  ctx.save();
+  ctx.translate(960, 408);
+  ctx.scale(scale, scale);
+  ctx.translate(-960, -345);
+  ctx.globalAlpha *= fadeOut;
+  ctx.drawImage(cache.canvas, 0, 0);
+  ctx.restore();
+}
+// 沿用组队竞答的胜利飘带与描边字，顶部使用年级轨道的星星。
+function paintCompletion(c,label){
+function glint48(x,y,w,alpha){
+ if(alpha<=0||w<=0)return;c.globalAlpha=alpha;c.drawImage(A.spark,x-w/2,y-w*.65,w,w*1.3);
+}
+function ribbons51(red){
+ const pal=red?['#fa4741','#ff8270','#ae213e']:['#2363dc','#48cfff','#153eaa'];
+ c.save();c.beginPath();
+ // 中央轴只在字后柔化，不重画背景；放射光向边缘自然消隐。
+ c.save();c.translate(960,344);c.scale(1.94,1);
+ const glow=c.createRadialGradient(0,0,4,0,0,259);
+ glow.addColorStop(0,'#fffbe6');glow.addColorStop(.38,'#fff4ba');glow.addColorStop(1,'rgba(255,249,211,0)');
+ c.globalAlpha=.77;c.fillStyle=glow;c.fillRect(-260,-260,520,520);
+ c.rotate(.17);c.globalAlpha=.48;
+ for(let i=0;i<22;i++){c.rotate(Math.PI/11);const w=i%2?12:23;c.beginPath();c.moveTo(0,0);c.lineTo(262,-w);c.lineTo(262,w);c.closePath();c.fill();}c.restore();
+ // 队色卷带的正面、折回的暗面及金色镶边分开受光。
+ for(const side of [-1,1]){
+  const wave=0;
+  c.save();c.translate(960+side*279,342);c.scale(side,1);c.globalAlpha=1;
+  const paint=(a,b)=>{const g=c.createLinearGradient(20,0,212,0);g.addColorStop(0,a);g.addColorStop(.53,b);g.addColorStop(1,a);c.fillStyle=g;c.fill();};
+  c.beginPath();c.moveTo(145,-68);c.bezierCurveTo(193,-22,176,39,253,24+wave);c.lineTo(238,44+wave);c.lineTo(257,56+wave);c.bezierCurveTo(167,65,194,-4,127,-40);c.closePath();paint(pal[2],pal[0]);
+  c.beginPath();c.moveTo(92,-62);c.bezierCurveTo(134,-128,181,-106,168,-71);c.bezierCurveTo(157,-40,110,-32,126,-19);c.lineTo(105,-2);c.bezierCurveTo(73,-18,137,-59,142,-75);c.bezierCurveTo(145,-85,120,-79,92,-62);c.closePath();paint(pal[2],pal[0]);
+  c.beginPath();c.moveTo(-12,-16);c.bezierCurveTo(62,-1,91,-132+wave,160,-94+wave);c.lineTo(169,-68+wave);c.bezierCurveTo(107,-105+wave,85,37,-12,30);c.closePath();paint(pal[0],pal[1]);
+  c.beginPath();c.moveTo(0,18);c.bezierCurveTo(78,21,109,-113+wave,165,-77+wave);c.lineWidth=4;c.strokeStyle='#ffe696';c.stroke();
+  c.beginPath();c.moveTo(24,41);c.bezierCurveTo(122,128+wave,172,12,207,78+wave);c.bezierCurveTo(168,47,124,166+wave,24,54);c.closePath();paint('#ff9b16','#ffed67');
+  c.restore();
+ }
+ for(const [x,y,w] of [[-488,-104,38],[453,99,37],[366,-131,25],[-382,115,23],[535,-37,19],[-557,17,17]])glint48(960+x,345+y,w,.89);
+ c.restore();
+}
+function title55(str,draw,red){
+ const ink=draw?'#263c5b':red?'#88272a':'#133f80';
+ const fill=c.createLinearGradient(0,-70,0,70);fill.addColorStop(0,'#fffef1');fill.addColorStop(.45,'#fff4c1');fill.addColorStop(1,draw?'#e0f3ff':'#ffca56');
+ c.font='700 148px "WittyBird Game Sans Extended","Microsoft YaHei",system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.letterSpacing='5px';
+ c.strokeStyle=ink;c.lineWidth=8;c.strokeText(str,0,0);c.fillStyle=fill;c.fillText(str,0,0);
+}
+
+ ribbons51(false)
+ c.drawImage(A.star,886,113,148,148)
+ c.translate(960,345)
+ c.scale(.88,.88)
+ title55(label,false,false)
+}
 function journey(c){
  const {x,y,h}=gateMotion(c,s.side)[0]
- const tilt = .15*Math.sin(Math.PI*clamp01((c-1100)/1100))
+ const tilt = .15*Math.sin(Math.PI*clamp01((c-1100)/600))
  rc.save()
  rc.translate(x,y-h/2)
  rc.rotate(tilt)
  actor(rc,A[(c<1100?'front':'joy')+(role+1)],0,h/2,h)
  rc.restore()
- if(c>=3850&&result.hidden)finish(true)
+ drawCompletion(rc,c,Journey.session.grade)
+ if(c>=3150&&result.hidden)finish(true)
 }
 const gateLabel = SchoolRules.after(Journey.session.grade) === 'exam'
   ? '毕业考'
@@ -368,7 +457,7 @@ function paint(t){
  wc.fillText(gateLabel,1738,879)
  wc.restore()
  wc.drawImage(A.wall,0,790)
- const opening=ease((c-1170)/590)
+ const opening=ease((c-1100)/340)
  wc.drawImage(A.door,1664,910)
  if(opening>0&&opening<1){
   wc.save();wc.globalAlpha=1-ease((opening-.8)/.2)
@@ -416,7 +505,7 @@ function tick(){
  if(result.hidden)requestAnimationFrame(tick)
 }
 board.hidden=bird.hidden=shadow.hidden=true;boxes.forEach(b=>b.hidden=true)
-const sources={"spring": "../../assets/school/年级学习_V7.10/轨道/弹簧.png", "plate": "../../assets/school/年级学习_V7.10/轨道/campus-plate.png", "tile": "../../assets/school/年级学习_V7.10/轨道/campus-tile.png", "side": "../../assets/characters/poses/闹闹·侧身.png", "friend": "../../assets/characters/poses/聪聪·探头.png", "star": "../../assets/school/年级学习_V7.10/轨道/星星.png", "rim": "../../assets/school/年级学习_V7.10/轨道/星星·边光.png", "glow": "../../assets/school/年级学习_V7.10/轨道/星星·外光.png", "hi": "../../assets/school/年级学习_V7.10/校门/campus-招呼.png", "wait": "../../assets/school/年级学习_V7.10/校门/campus-等待.png", "door": "../../assets/school/年级学习_V7.10/校门/campus-开启.png", "wall": "../../assets/school/年级学习_V7.10/轨道/campus-wall.png", "roof": "../../assets/school/年级学习_V7.10/校门/campus-roof.png", "wrong": "../../assets/school/年级学习_V7.10/轨道/积木·跌落.png", "front2": "../../assets/characters/poses/皮皮·正面.png", "front3": "../../assets/characters/poses/聪聪·正面.png", "front4": "../../assets/characters/poses/乐乐·正面.png", "front1": "../../assets/characters/poses/闹闹·正面.png", "joy1": "../../assets/characters/poses/闹闹·欢跳.png", "joy2": "../../assets/characters/poses/皮皮·欢跳.png", "joy3": "../../assets/characters/poses/聪聪·欢跳.png", "joy4": "../../assets/characters/poses/乐乐·欢跳.png"};
+const sources={spark:"../../assets/shared/ui/question/page07-v16-spark.png","spring": "../../assets/school/年级学习_V7.10/轨道/弹簧.png", "plate": "../../assets/school/年级学习_V7.10/轨道/campus-plate.png", "tile": "../../assets/school/年级学习_V7.10/轨道/campus-tile.png", "side": "../../assets/characters/poses/闹闹·侧身.png", "friend": "../../assets/characters/poses/聪聪·探头.png", "star": "../../assets/school/年级学习_V7.10/轨道/星星.png", "rim": "../../assets/school/年级学习_V7.10/轨道/星星·边光.png", "glow": "../../assets/school/年级学习_V7.10/轨道/星星·外光.png", "hi": "../../assets/school/年级学习_V7.10/校门/campus-招呼.png", "wait": "../../assets/school/年级学习_V7.10/校门/campus-等待.png", "door": "../../assets/school/年级学习_V7.10/校门/campus-开启.png", "wall": "../../assets/school/年级学习_V7.10/轨道/campus-wall.png", "roof": "../../assets/school/年级学习_V7.10/校门/campus-roof.png", "wrong": "../../assets/school/年级学习_V7.10/轨道/积木·跌落.png", "front2": "../../assets/characters/poses/皮皮·正面.png", "front3": "../../assets/characters/poses/聪聪·正面.png", "front4": "../../assets/characters/poses/乐乐·正面.png", "front1": "../../assets/characters/poses/闹闹·正面.png", "joy1": "../../assets/characters/poses/闹闹·欢跳.png", "joy2": "../../assets/characters/poses/皮皮·欢跳.png", "joy3": "../../assets/characters/poses/聪聪·欢跳.png", "joy4": "../../assets/characters/poses/乐乐·欢跳.png"};
 for(const [k,url] of Object.entries(sources)){A[k]=new Image;A[k].src=url}
 Promise.all([readyBird,document.fonts.load('700 48px "WittyBird Game Sans Extended"'),...[...Object.values(A)].map(f=>f.decode())]).then(()=>{began=nowGame();requestAnimationFrame(tick)}).catch(e=>{result.hidden=false;result.textContent='素材加载失败';console.error(e)})
 </script>
