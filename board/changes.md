@@ -2,7 +2,7 @@
 
 [返回工作台](../README.md)
 
-对照上一次同步 [58054951](https://github.com/NYQ3316/wittybird/commit/580549513ed379b4b2098c9ec4438b2462e528a2)，按图片、字体与音频路径及文件内容比较。
+对照上一次同步 [d0a4c62a](https://github.com/NYQ3316/wittybird/commit/d0a4c62a09e89a351b458e46f60b1f1c847f59ea)，按图片、字体与音频路径及文件内容比较。
 
 ## 新增 · 0
 
